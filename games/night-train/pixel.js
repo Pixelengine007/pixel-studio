@@ -408,7 +408,7 @@
   // you: a cap, a red scarf, a pale shirt. dir 0 towards us, 1 away, 2 left, 3 right
   function hero(b, x, y, dir, ph, o) {
     x = Math.round(x); y = Math.round(y);
-    const id = 2, mv = o.moving, step = mv ? Math.floor(ph) & 1 : -1, bob = mv ? ((Math.floor(ph * 2) & 1) ? 2 : 0) : o.breath ? 1 : 0, side = dir >= 2, f = dir === 2 ? -1 : 1, hem = y - 18, top = hem - 27 - bob, hy = top - 10;
+    const id = 2, mv = o.moving, step = mv ? Math.floor(ph) & 1 : -1, bob = mv ? ((Math.floor(ph * 2) & 1) ? 2 : 0) : o.breath ? 1 : 0, side = dir >= 2, f = dir === 2 ? -1 : 1, leg = o.sit ? 7 : 14, hem = y - 4 - leg, top = hem - (o.sit ? 24 : 27) - bob, hy = top - 10;
     const R = (x0, y0, w, h, ramp, sh) => b.rect(x0, y0, w, h, ramp, sh, id);
     if (side) {
       const sw = mv ? (step ? 5 : -5) : 0;
@@ -419,8 +419,8 @@
       else { const as = Math.round(-sw * f * 0.6); R(x - 2 + as, top + 4, 5, 17, 'belly', (px, py) => (py > top + 18 ? 3 : 2)); R(x - 2 + as, top + 21, 5, 5, 'cream', 3); }
       R(x - 7, top, 15, 5, 'red', (px, py) => (py > top + 3 ? 2 : 3)); R(f > 0 ? x - 11 - (mv ? 2 : 0) : x + 7 + (mv ? 2 : 0), top + 2, 5, 15, 'red', (px, py) => (py > top + 13 && (px & 1) ? 1 : 2));
     } else {
-      for (let s = 0; s < 2; s++) { const lx = s ? x + 2 : x - 9, up = step === s ? 4 : 0; R(lx, hem, 7, 14 - up, 'water', (px) => 3 + s - (px === (s ? lx : lx + 6) ? 1 : 0)); R(lx - (s ? 0 : 1), y - 4 - up, 8, 4, 'ink', SHOE(y - 4 - up)); }
-      R(x - 10, top, 20, 2, 'belly', 3); R(x - 12, top + 2, 24, hem - top - 2, 'belly', (px) => (px < x - 7 ? 2 : px > x + 5 ? 4 : 3)); R(x - 12, hem - 2, 24, 2, 'water', 2);
+      for (let s = 0; s < 2; s++) { const lx = s ? x + 2 : x - 9, up = step === s ? 4 : 0; R(lx, hem, 7, leg - up, 'water', (px) => 3 + s - (px === (s ? lx : lx + 6) ? 1 : 0)); R(lx - (s ? 0 : 1), y - 4 - up, 8, 4, 'ink', SHOE(y - 4 - up)); }
+      R(x - 10, top, 20, 2, 'belly', 3); R(x - 12, top + 2, 24, hem - top - 2, 'belly', (px) => (px < x - 7 ? 2 : px > x + 5 ? 4 : 3)); R(x - 12, hem - 2, 24, 2, 'water', 2); if (o.sit) R(x - 12, hem - 7, 24, 7, 'water', (px, py) => (py === hem - 1 ? 3 : 4));
       const a0 = step === 0 ? 3 : 0, a1 = step === 1 ? 3 : 0;
       R(x - 17, top + 2, 5, 19 - a0, 'belly', (px, py) => (py > top + 17 - a0 ? 3 : 2)); R(x - 17, top + 21 - a0, 5, 5, 'cream', 3); R(x + 12, top + 2, 5, 19 - a1, 'belly', (px, py) => (py > top + 17 - a1 ? 3 : 4)); R(x + 12, top + 21 - a1, 5, 5, 'cream', 4);
       R(x - 11, top, 22, 5, 'red', (px, py) => (py > top + 3 ? 2 : 3));
@@ -478,6 +478,7 @@
     if (inBay && bi >= 0 && bi < NB) hyy = Math.max(hyy, ROW0 + bi * PITCH + 14);
     const back = cub.bolted && !cub.broken ? Math.max(0, hx - 148) : 0; C.bx += clamp(back - C.bx, -dt * 60, dt * 60); if (t < 0.05) C.bx = 0; hx -= C.bx;
     if (sc.state === 'won') hyy -= Math.min(1, sc.endT / 0.7) * 12;      // through the door
+    const sitting = playing && sc.seated && !walking && !sc.searching; if (sitting) { hx = sc.seated.x; hyy = sc.seated.y - 12; C.dir = 0; }      // on a seat you sit down like everybody else
     if (walking && P.run) { C.dustT -= dt; if (C.dustT <= 0) { C.dustT = 0.12; C.dust.push({ x: hx - P.wx * 3, y: hyy, t0: t }); } }
     sc.cases.forEach((c, k) => { if (c.open && !C.wasOpen[k]) C.pops.push({ x: c.x, y: c.y, t0: t, key: sc.hasKey && !C.hadKey }); C.wasOpen[k] = c.open; }); C.hadKey = sc.hasKey;
     // the window on the carriage follows you, a little behind
@@ -508,7 +509,7 @@
       const sx = SX(x) + (up && q.stun > 0 ? Math.round(Math.sin(t * 22) * 3) : 0), sy = SY(y);
       if (seen(sy)) items.push({ y: up ? y : q.seat.y - 12.5, f: () => { if (!dark || strobe) shadow(b, sx, sy - 1, 14, 4); const ey = person(b, sx, sy, CAST[q.cast], o); if (up || (end && q.wrong)) eyes.push({ q, x: sx, y: ey, fy: sy }); } });
     });
-    items.push({ y: P.y, f: () => { shadow(b, SX(hx), SY(hyy) - 1, 14, 4); hero(b, SX(hx), SY(hyy), C.dir, C.ph, { moving, search: playing && sc.searching && !walking ? 1 + (Math.floor(t * 7) & 1) * 2 : 0, breath: Math.floor(t * 1.3) & 1, flash: sc.state === 'lost' || (playing && P.held > 0 && Math.floor(t * 16) % 2 === 1) }); } });
+    items.push({ y: P.y, f: () => { shadow(b, SX(hx), SY(hyy) - 1, 14, 4); hero(b, SX(hx), SY(hyy), C.dir, C.ph, { moving, sit: sitting, search: playing && sc.searching && !walking ? 1 + (Math.floor(t * 7) & 1) * 2 : 0, breath: Math.floor(t * 1.3) & 1, flash: sc.state === 'lost' || (playing && P.held > 0 && Math.floor(t * 16) % 2 === 1) }); } });
     // the cubicle door: open it lies back against the wall; bolted it stands across the gap; broken it lies on the tiles
     { const y0 = cub.y0, dx = SX(157), dy = SY(y0 + 9), dh = wy(y0 + 41) - wy(y0 + 9);
       if (!seen(dy + 40)) { /* off screen */ }
@@ -595,22 +596,25 @@
       // hints: only what applies right now
       const hy = D1 + 9, T = sc.tunnels, D = sc.dark;
       if (sc.msg && sc.msg.str) lines(ctx, [[sc.msg.str, sc.msg.col]], hy);
+      else if (D && sc.stared > 0) lines(ctx, [['IT LOOKS AT YOU. DO NOT MOVE', RED]], hy);
+      else if (D && sc.hidden) lines(ctx, [['HIDDEN. KEEP STILL', '#aee6a0']], hy);
+      else if (D && sc.seenHere) lines(ctx, [['THEY SAW YOU SIT HERE', RED]], hy);
       else if (T === 0 && sc.left > 5 && sc.searched === 0) lines(ctx, [['FIND THE KEY IN THE LUGGAGE', GOLD], [touch ? 'DRAG. STAND STILL BY A CASE' : 'ARROW KEYS. STAND BY A CASE', PALE]], hy);
       else if (T === 0 && !D && sc.left <= 5) lines(ctx, [['A TUNNEL IS COMING', RED]], hy);
       else if (D && T === 1) lines(ctx, [['THEY GO WHERE THEY SAW YOU', RED], [touch ? 'A LIGHT PUSH WALKS SILENTLY' : 'HOLD SHIFT TO WALK SILENTLY', PALE]], hy);
-      else if (!D && T >= 1 && sc.lightT < 4) lines(ctx, [[sc.movedN === 0 ? 'ALL BACK IN THE SAME SEATS' : sc.movedN === 1 ? 'ONE OF THEM CHANGED SEATS' : `${sc.movedN} OF THEM CHANGED SEATS`, GOLD]], hy);
+      else if (!D && T >= 1 && sc.lightT < (T <= 2 ? 6 : 4)) lines(ctx, [[sc.movedN === 0 ? 'ALL BACK IN THE SAME SEATS' : sc.movedN === 1 ? 'ONE OF THEM CHANGED SEATS' : `${sc.movedN} OF THEM CHANGED SEATS`, GOLD]].concat(T <= 2 ? [['TO HIDE, SIT BY A REAL ONE', PALE]] : []), hy);
       else if (D && sc.cub.bolted) lines(ctx, [['BOLTED IN. IT WILL NOT HOLD', GOLD]], hy);
       else if (sc.tooDark && T > 1) lines(ctx, [['TOO DARK TO SEARCH', PALE]], hy);
-      else if (D && T === 2) lines(ctx, [['TWO OF THEM THIS TIME', RED], [touch ? 'THEY HEAR YOU RUN. GO SOFTLY' : 'THEY HEAR YOU RUN. USE SHIFT', PALE]], hy);
+      else if (D && T === 2) lines(ctx, [['TWO OF THEM THIS TIME', RED], ['TO HIDE, SIT BY A REAL ONE', PALE]], hy);
       else if (D && T === 3 && sc.darkT < 4) lines(ctx, [['AISLE BLOCKED? USE THE SEATS', PALE]], hy);
     } else if (sc.state === 'ready') {
       const y = D1 + 16;
       text(ctx, 'THE NIGHT', 180, y, 3, PALE); text(ctx, 'TRAIN', 180, y + 28, 7, GOLD, '#480c1c');
       text(ctx, 'CHAPTER ONE', 180, y + 88, 2, DIMC);
-      panel(ctx, 8, y + 116, 344, 126);
+      panel(ctx, 8, y + 116, 344, 146);
       text(ctx, 'SHE NEVER GOT OFF THIS TRAIN', 180, y + 126, 2, '#ec5550', null);
-      ['FIND THE KEY IN THE LUGGAGE.', 'UNLOCK THE DOOR UP FRONT.', 'IN THE TUNNELS, SOME GET UP', 'AND GO WHERE THEY SAW YOU.'].forEach((s, k) => text(ctx, s, 180, y + 152 + k * 20, 2, PALE, null));
-      panel(ctx, 56, y + 256, 248, 37); text(ctx, touch ? 'TAP TO START' : 'CLICK TO START', 180, y + 264, 3, Math.sin(t * 4) > -0.3 ? GOLD : '#aa6010', null);
+      ['FIND THE KEY IN THE LUGGAGE.', 'UNLOCK THE DOOR UP FRONT.', 'IN THE TUNNELS, SOME GET UP', 'AND GO WHERE THEY SAW YOU.', 'TO HIDE, SIT BY A REAL ONE.'].forEach((s, k) => text(ctx, s, 180, y + 152 + k * 20, 2, PALE, null));
+      panel(ctx, 56, y + 276, 248, 37); text(ctx, touch ? 'TAP TO START' : 'CLICK TO START', 180, y + 284, 3, Math.sin(t * 4) > -0.3 ? GOLD : '#aa6010', null);
     } else if (sc.endT > 0.5) {
       const won = sc.state === 'won', y = H - 146;
       panel(ctx, 14, y - 14, 332, 142);

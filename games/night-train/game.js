@@ -58,6 +58,7 @@
       this.dark = false; this.pi = 0; this.left = SCHED[0][0]; this.darkT = 0; this.lightT = 9; this.seen = null;
       this.log = [];              // every grab, for the test tools
       this.rings = []; this.msg = null; this.shake = 0; this.stick = null; this.clackT = 0; this.noiseT = 0;
+      this.seated = null; this.hidden = false; this.seenHere = false; this.wasHidden = false; this.stared = 0;
       this.freeze = 0; this.beatT = 0; this.musicT = 0.4; this.musicN = 0; this.fear = 0;
       this.cfg = { SEARCH, UNLOCK, CASES, WRONG, PASSENGERS };
       this.touch = 'ontouchstart' in window || (navigator.maxTouchPoints || 0) > 0;
@@ -112,6 +113,16 @@
       }
       const atDoor = this.inAisle(P.x) && P.y < YT + 26;
       if (atDoor && P.still > 0.1) { if (this.hasKey) { this.unlock += dt; if (this.unlock >= UNLOCK) this.finish(true); } else if (!this.msg) this.say('LOCKED. FIND THE KEY', '#ff7a6a'); } else this.unlock = Math.max(0, this.unlock - dt * 2);
+      // sitting down: stand still on an empty seat and you take it. In a tunnel, beside a real passenger and away from where they last saw you, you pass for one of them.
+      // Beside one of the others, it has you at once. Alone on a bench you are just someone standing in the dark.
+      { const seat = P.still > 0.25 ? this.seats.find((s) => !s.who && Math.hypot(s.x - P.x, s.y - P.y) < 10) : null, mate = seat ? this.seats.find((s) => s !== seat && s.i === seat.i && s.side === seat.side) : null, nb = mate && mate.who && mate.who.state === 'sit' ? mate.who : null;
+        this.seated = seat || null; this.hidden = false; this.seenHere = false;
+        if (this.dark && seat && nb) {
+          if (nb.wrong) { this.nerve = Math.max(1, this.nerve - 30); this.shake = Math.max(this.shake, 3); nb.state = 'rise'; nb.wait = 0.2; nb.tx = nb.cx = P.x; nb.ty = nb.cy = P.y; nb.searchT = 0; nb.stun = 0; nb.stare = 0; nb.holding = false; nb.seat.who = null; nb.from = nb.seat; this.say('NOT A PASSENGER!', '#ff7a6a'); S.sfx('pound'); }
+          else if (Math.hypot(seat.x - this.seen.x, seat.y - this.seen.y) > 50) this.hidden = true; else this.seenHere = true;
+        }
+        if (this.wasHidden && !this.hidden && this.dark) this.pass.forEach((q) => { if (q.wrong && q.state !== 'sit' && q.state !== 'rise' && dist(q, P) < 60) { q.tx = P.x; q.ty = P.y; } });      // you moved while one was close: it turns to you
+        this.wasHidden = this.hidden; if (this.stared > 0) this.stared -= dt; }
       if (this.dark) this.pass.forEach((q) => { if (q.wrong && q.state !== 'sit') this.updateWrong(q, dt); });
       const near = this.dark ? Math.min(999, ...this.pass.filter((q) => q.wrong && q.state !== 'sit').map((q) => dist(q, P))) : 999;
       this.fear = near < 130 ? 1 - near / 130 : 0;
@@ -136,7 +147,9 @@
 
     enterDark() {
       const P = this.p; this.darkT = 0; this.tunnels += 1; this.seen = { x: P.x, y: P.y }; S.sfx('whoosh');
-      const up = this.pass.filter((q) => q.wrong).sort((a, b) => dist(a, P) - dist(b, P)).slice(0, Math.min(WRONG, this.tunnels));
+      // who gets up: always the one nearest to you, then others at random, one more each tunnel; from the third tunnel on three get up and one stays seated, so a seat beside a stranger is never certain
+      const byDist = this.pass.filter((q) => q.wrong).sort((a, b) => dist(a, P) - dist(b, P)), rest = byDist.slice(1).map((q) => [this.rand(), q]).sort((a, b) => a[0] - b[0]).map((a) => a[1]);
+      const up = [byDist[0]].concat(rest).slice(0, Math.min(WRONG - 1, this.tunnels));
       up.forEach((q) => { q.state = 'rise'; q.wait = 0.9 + this.rand() * 0.5; q.tx = q.cx = P.x; q.ty = q.cy = P.y; q.searchT = 0; q.stun = 0; q.holding = false; q.seat.who = null; q.from = q.seat; });
     }
 
@@ -166,7 +179,7 @@
       if (this.state !== 'playing') return;
       if (w.state === 'rise') { w.wait -= dt; if (w.wait <= 0) w.state = 'hunt'; return; }
       if (w.stun > 0) { w.stun -= dt; return; }                 // you tore yourself loose: it reels for a moment
-      const touching = dist(w, P) < GRAB + (w.holding ? 7 : 0) && !(this.inCub(P.x, P.y) && cub.bolted);
+      const touching = dist(w, P) < GRAB + (w.holding ? 7 : 0) && !(this.inCub(P.x, P.y) && cub.bolted) && !(this.hidden && !w.holding);
       if (touching) {                                            // it has hold of you: nerve drains, you move at half speed, it stands where it is
         if (!w.holding) { w.holding = true; this.grabbed(w); }
         this.nerve -= (this.tunnels === 1 ? 30 : DRAIN) * dt; P.held = 0.15;      // the first tunnel is a little kinder, so the lesson is not the end of the run
@@ -174,6 +187,8 @@
         return;
       }
       if (w.holding) { w.holding = false; w.stun = 2; return; }
+      // you are sitting among the passengers: one that comes close stands over you and looks. Keep still: it costs nerve, then it moves on
+      { const st = w.stare || 0; if (st < 0) w.stare = Math.min(0, st + dt); else if (this.hidden && dist(w, P) < 36) { w.stare = st + dt; this.stared = 0.25; this.nerve -= 13 * dt; if (this.nerve <= 0) { this.nerve = 0; this.finish(false); return; } if (w.stare < 1.6) return; w.stare = -4; w.tx = w.lane; w.ty = clamp(P.y + (this.rand() < 0.5 ? -110 : 110), YT + 16, this.YB - 14); w.wait = 0.9; } else w.stare = 0; }
       let gx = w.tx, gy = w.ty; const shut = this.inCub(gx, gy) && cub.bolted;
       if (shut) { gx = w.lane; gy = cy; }
       const x0 = w.x, y0 = w.y, there = this.walk(w, gx, gy, WSPD * dt);
@@ -182,7 +197,8 @@
         if (shut) { cub.hp -= 20 * dt; if ((w.stepT -= dt) <= 0) { w.stepT = 0.42; S.sfx('pound'); this.shake = Math.max(this.shake, 2); } if (cub.hp <= 0) { cub.hp = 0; cub.broken = true; cub.bolted = false; this.say('THE DOOR GAVE WAY', '#ff7a6a'); } }
         else {   // nothing here: feel around, a little wider all the time
           w.state = 'search'; w.searchT += dt;
-          if ((w.wait -= dt) <= 0) { w.wait = 0.9; const R = 90 + 10 * w.searchT, spots = this.seats.map((q) => ({ x: q.x, y: q.y })).concat(Array.from({ length: this.n }, (q, i) => ({ x: w.lane, y: ROW0 + i * PITCH + 25 })), [{ x: w.lane, y: YT + 16 }, { x: w.lane, y: this.YB - 14 }, { x: SEATX[0][0], y: cy }]).filter((q) => Math.hypot(q.x - w.cx, q.y - w.cy) < R && Math.hypot(q.x - w.x, q.y - w.y) > 8); if (spots.length) { const q = spots[Math.floor(this.rand() * spots.length)]; w.tx = q.x; w.ty = q.y; } }
+          if ((w.wait -= dt) <= 0) { w.wait = 0.9; const R = 90 + 10 * w.searchT, spots = this.seats.map((q) => ({ x: q.x, y: q.y })).concat(Array.from({ length: this.n }, (q, i) => ({ x: w.lane, y: ROW0 + i * PITCH + 25 })), [{ x: w.lane, y: YT + 16 }, { x: w.lane, y: this.YB - 14 }, { x: SEATX[0][0], y: cy }]).filter((q) => Math.hypot(q.x - w.cx, q.y - w.cy) < R && Math.hypot(q.x - w.x, q.y - w.y) > 8); const mine = this.hidden && this.seated && Math.hypot(this.seated.x - w.cx, this.seated.y - w.cy) < R && this.rand() < 0.4;      // they look the seated passengers over, and you are one of them
+            if (mine) { w.tx = this.seated.x; w.ty = this.seated.y; } else if (spots.length) { const q = spots[Math.floor(this.rand() * spots.length)]; w.tx = q.x; w.ty = q.y; } }
         }
       }
     }
@@ -206,12 +222,14 @@
 
     // ---------- test bot (it knows who the wrong ones are; a player has to work that out) ----------
     registerTools() {
-      const self = this;
+      const self = this, known = new Set();
+      const mateOf = (s) => self.seats.find((q) => q !== s && q.i === s.i && q.side === s.side), beside = (s, ok) => { const m = mateOf(s); return !s.who && m && m.who && m.who.state === 'sit' && ok(m.who); };
       const plan = () => {    // a window seat far from all of them to end up in, and a place a few bays away to be seen in when the light goes
         const wrongs = self.pass.filter((q) => q.wrong), cyW = wrongs.reduce((a, q) => a + q.y, 0) / wrongs.length;
-        const free = self.seats.filter((s) => s.win && !s.who);
+        const safe = self.seats.filter((s) => beside(s, (q) => !q.wrong)), free = safe.length ? safe : self.seats.filter((s) => s.win && !s.who);      // it sits beside someone it knows to be real
         const h = free.map((s) => ({ s, m: Math.min(...wrongs.map((q) => Math.hypot(q.x - s.x, q.y - s.y))) })).sort((a, b) => b.m - a.m)[0].s;
-        let dy = h.y + (cyW < h.y ? -185 : 185); if (dy < YT + 14 || dy > self.YB - 14) dy = h.y + (cyW < h.y ? 185 : -185);
+        const far = safe.length ? 72 : 185;      // beside a real passenger it only needs to be seen a bay and a half away; a seat alone needs distance
+        let dy = h.y + (cyW < h.y ? -far : far); if (dy < YT + 14 || dy > self.YB - 14) dy = h.y + (cyW < h.y ? far : -far);
         return { h: { x: h.x, y: h.y }, d: { x: 180, y: clamp(dy, YT + 14, self.YB - 14) } };
       };
       const blind = (kind) => {   // what a sensible newcomer might do, knowing nothing about who they are
@@ -219,6 +237,7 @@
         if (kind === 'wc2') return { d: { x: 180, y: self.cub.y0 + 25 }, h: { x: 92, y: self.cub.y0 + 25 } };      // seen in the aisle by the WC, then inside and bolted
         if (kind === 'vest') return { d: { x: 180, y: ROW0 + Math.floor(self.n / 2) * PITCH + 25 }, h: { x: 180, y: YT + 14 } };      // seen in the middle, then stand at the front door
         const mid = Math.floor(self.n / 2), up = self.tunnels % 2 === 0, i = clamp(mid + (up ? -3 : 3), 0, self.n - 2), cand = self.seats.filter((q) => q.win && q.i === i && !q.who);
+        if (kind === 'sit' || kind === 'sit0') { if (kind === 'sit') self.pass.forEach((q) => { if (q.moved) known.add(q.id); }); const c2 = self.seats.filter((s) => Math.abs(s.i - mid) >= 2 && beside(s, (q) => !known.has(q.id))); if (c2.length) { const h2 = c2[(self.tunnels * 3) % c2.length]; return { d: { x: 180, y: clamp(h2.y + (h2.i < mid ? 72 : -72), YT + 14, self.YB - 14) }, h: { x: h2.x, y: h2.y } }; } }      // sits beside anyone it has not seen change seats
         const h = cand[0] || self.seats.filter((q) => q.win && !q.who && Math.abs(q.i - mid) >= 3)[0] || self.seats.filter((q) => q.win && !q.who)[0];
         return { d: { x: 180, y: ROW0 + mid * PITCH + 25 }, h: { x: h.x, y: h.y } };
       };
@@ -252,6 +271,7 @@
           if (kind === 'camper') return goTo({ x: 92, y: self.cub.y0 + 25 }, 0.45);
           if (panic > 0) { panic -= dt; if (panic > 0) return goTo(pl.flee, 1); pl = kind ? blind(kind) : plan(); }       // grabbed: run, then go quiet somewhere else
           if (!pl || !pl.h) pl = kind ? blind(kind) : plan();
+          if (self.hidden) return centre;      // sitting among them: keep still whatever comes
           const near = up.find((q) => Math.hypot(q.x - P.x, q.y - P.y) < (self.inAisle(q.x) && self.inAisle(P.x) ? 115 : 70));
           if (near && self.inAisle(P.x) && self.bayOf(P.y) >= 0) { const i = self.bayOf(P.y), sd = near.x < P.x ? 1 : 0, st = self.seatAt(i, sd, true) || self.seatAt(i, 1 - sd, true); return goTo({ x: st.x, y: st.y }, 0.45); }      // let it pass
           if (near && !self.inAisle(P.x)) return goTo({ x: P.x < 180 ? SEATX[0][0] : SEATX[1][0], y: ROW0 + self.bayOf(P.y) * PITCH + 25 }, 0.45);
@@ -262,7 +282,7 @@
         observe: () => ({ t: this.t, dark: this.dark, left: this.left, nerve: Math.round(this.nerve), grabs: this.grabs, searched: this.searched, key: this.hasKey, tunnels: this.tunnels, p: [Math.round(this.p.x), Math.round(this.p.y)], door: Math.round(this.cub.hp), log: this.log, wrong: this.pass.filter((q) => q.wrong).map((q) => [q.state, Math.round(q.x), Math.round(q.y)]) }),
         status: () => ({ state: this.state, score: this.searched * 10 + Math.round(this.nerve / 10) + (this.state === 'won' ? 100 : 0), time: this.t }),
         reset: (seed) => { S.seed = seed; this.scene.restart(); },
-        policies: { intended: make(), showcase: make(), naive: make('naive'), still: make('still'), camper: make('camper'), wc2: make('wc2'), vest: make('vest') },
+        policies: { sit: make('sit'), sit0: make('sit0'), intended: make(), showcase: make(), naive: make('naive'), still: make('still'), camper: make('camper'), wc2: make('wc2'), vest: make('vest') },
       });
     }
 
