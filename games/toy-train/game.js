@@ -7,6 +7,8 @@
 //   5. In the first tunnel one of them gets up, in the second two, and so on. You cannot squeeze past one in the aisle: step into a seat bay and let it go by.
 // The mission: find the key in the luggage and unlock the door at the front.
 // While one of them has hold of you your nerve drains fast and you move at half speed: tear yourself loose at once. Standing still in its grip is the end.
+// Version 2 (after a double check): the carriage is the same length on every screen; every run seats the passengers differently; the toy waits for a tap before it starts;
+// passengers carry a letter so you can see who moved; the WC and both ends of the aisle are searched like any other place.
 (function () {
   'use strict';
   const S = window.Studio, RES = 2, TAU = Math.PI * 2;
@@ -14,7 +16,7 @@
   const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
   const RUN = 115, TIP = 56, WSPD = 60, DRAIN = 45, CASES = 7, KEY_AT = 5, SEARCH = 2.5, UNLOCK = 2.5, HEAR = 220, GRAB = 20, PASSENGERS = 11, WRONG = 4;
   const SCHED = [[12, 7], [10, 8], [10, 9], [10, 10]], AFTER = [9, 10];      // seconds of light, then seconds of tunnel
-  const CX0 = 64, CX1 = 296, AX0 = 164, AX1 = 196, YT = 112, ROW0 = 158, PITCH = 50;      // the carriage starts below the top strip and the hint lines
+  const CX0 = 64, CX1 = 296, AX0 = 164, AX1 = 196, YT = 112, ROW0 = 158, PITCH = 50, NBAY = 8;      // the carriage starts below the top strip and the hint lines
   const SEATX = [[92, 136], [268, 224]];                                       // [side][window, aisle]
 
   S.defineSfx('clack', [{ type: 'noise', at: 0, dur: 0.025, vol: 0.05 }, { type: 'noise', at: 0.11, dur: 0.025, vol: 0.04 }]);
@@ -29,24 +31,26 @@
   S.defineSfx('won', [523, 659, 784, 1047].map((f, i) => ({ type: 'triangle', f0: f, f1: f, at: i * 0.1, dur: 0.22, vol: 0.12 })));
   S.defineSfx('lost', [{ type: 'sawtooth', f0: 200, f1: 50, at: 0, dur: 0.8, vol: 0.14 }]);
 
-  let current = null;
+  let current = null, started = false, runs = 0;      // the first run waits for a tap; later runs start at once, each with new seating
 
   class Toy extends Phaser.Scene {
     constructor() { super('toy'); }
 
     create() {
       current = this;
-      const H = this.H = S.view.height; this.YB = H - 34;
+      this.H = S.view.height;
+      const n = this.n = NBAY; this.YB = ROW0 + n * PITCH + 36;      // the same carriage on every screen: a taller phone only gets more room below it for the thumb
+      if (!S.fixed) { runs += 1; S.seed = (Date.now() % 1000003) + runs * 7919; }      // the test tools pass a seed; a person gets different seating every run
       if (!window.__ttHooked) { window.__ttHooked = true; this.game.events.on('postrender', () => current && current.draw()); }
       this.rand = S.rng(S.seed); this.fx = S.rng(S.seed * 7 + 3);
-      const n = this.n = Math.floor((this.YB - 36 - ROW0) / PITCH);
-      this.t = 0; this.state = 'playing'; this.endT = 0;
+      this.t = 0; this.state = S.fixed || started ? 'playing' : 'ready'; this.endT = 0;
       this.p = { x: 180, y: this.YB - 16, wx: 0, wy: 0, held: 0, still: 0, run: false };
       // seats: every bay has a window seat and an aisle seat, except the cubicle (last bay on the left)
       this.seats = [];
       for (let i = 0; i < n; i++) for (let side = 0; side < 2; side++) { if (i === n - 1 && side === 0) continue; for (let k = 0; k < 2; k++) this.seats.push({ i, side, win: k === 0, x: SEATX[side][k], y: ROW0 + i * PITCH + 25, who: null }); }
       const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(this.rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-      this.pass = shuffle(this.seats.slice()).slice(0, PASSENGERS).map((s, k) => { const q = { id: k, seat: s, x: s.x, y: s.y, wrong: k < WRONG, state: 'sit', tx: 0, ty: 0, cx: 0, cy: 0, lane: k % 2 ? 177 : 183, wait: 0, searchT: 0, stepT: 0, stun: 0, holding: false, moved: false }; s.who = q; return q; });
+      const names = shuffle('ABCDEFGHIJKLMNOPRSTUVWXZ'.split(''));       // a letter each, so that you can tell who has moved
+      this.pass = shuffle(this.seats.slice()).slice(0, PASSENGERS).map((s, k) => { const q = { id: k, name: names[k], seat: s, x: s.x, y: s.y, wrong: k < WRONG, state: 'sit', tx: 0, ty: 0, cx: 0, cy: 0, lane: k % 2 ? 177 : 183, wait: 0, searchT: 0, stepT: 0, stun: 0, holding: false, moved: false }; s.who = q; return q; });
       const bays = []; for (let i = 0; i < n; i++) for (let side = 0; side < 2; side++) if (!(i === n - 1 && side === 0)) bays.push({ i, side });
       this.cases = shuffle(bays).slice(0, CASES).map((b) => ({ i: b.i, side: b.side, x: b.side ? CX1 - 12 : CX0 + 12, y: ROW0 + b.i * PITCH + 25, open: false, prog: 0 }));
       this.cub = { i: n - 1, y0: ROW0 + (n - 1) * PITCH, hp: 100, bolted: false, broken: false };
@@ -74,6 +78,7 @@
       this.t += dt; this.shake = Math.max(0, this.shake - dt * 14);
       this.rings.forEach((r) => { r.a += dt; }); this.rings = this.rings.filter((r) => r.a < 0.6);
       if (this.msg && (this.msg.t -= dt) <= 0) this.msg = null;
+      if (this.state === 'ready') { if (S.input.pressed || (this.keys && this.keys.ENTER.isDown)) { this.state = 'playing'; started = true; } return; }      // nothing runs until you tap
       if (this.state !== 'playing') { this.endT += dt; if (this.endT > 1.2 && (S.input.pressed || (this.keys && this.keys.ENTER.isDown))) this.scene.restart(); return; }
       if ((this.clackT -= dt) <= 0) { this.clackT = 0.62; S.sfx('clack', this.dark ? 0.8 : 1); }
       // the track: light, then tunnel, then light
@@ -93,7 +98,7 @@
       if (mag > 0.05) { const sp = (P.run ? RUN : TIP) * (P.held > 0 ? 0.45 : 1); this.movePlayer(wx / mag * sp * dt, wy / mag * sp * dt); P.still = 0; if (this.cub.bolted) this.cub.bolted = false; if (P.run && (this.noiseT -= dt) <= 0) { this.noiseT = 0.28; this.noise(P.x, P.y, 1); } }
       else { P.still += dt; this.noiseT = 0; }
       // the cubicle bolts when you stand still inside it; searching a case and working the lock both need you to stand still
-      if (this.inCub(P.x, P.y) && P.still > 0.3 && !this.cub.broken && !this.cub.bolted) { this.cub.bolted = true; S.sfx('nothing', 1.5); }
+      if (this.inCub(P.x, P.y) && P.still > 0.3 && !this.cub.broken && !this.cub.bolted) { this.cub.bolted = true; S.sfx('nothing', 1.5); if (this.dark) this.noise(P.x + 60, P.y, 0.55); }      // the bolt clacks: anything close to the door hears it
       const bay = this.inAisle(P.x) ? -1 : this.bayOf(P.y), side = P.x < 180 ? 0 : 1;
       const byCase = bay >= 0 && P.still > 0.15 ? this.cases.find((q) => !q.open && q.i === bay && q.side === side && Math.hypot(q.x - P.x, q.y - P.y) < 66) : null;
       const c = this.dark ? null : byCase; this.tooDark = this.dark && !!byCase;      // you cannot search what you cannot see
@@ -133,7 +138,7 @@
       this.lightT = 0; S.sfx('buzz');
       // when the light comes back each of them is simply sitting in the nearest empty seat
       this.movedN = 0;
-      this.pass.forEach((q) => { if (!q.wrong || q.state === 'sit') return; const free = this.seats.filter((s) => !s.who && Math.hypot(s.x - this.p.x, s.y - this.p.y) > 16).sort((a, b) => Math.hypot(a.x - q.x, a.y - q.y) - Math.hypot(b.x - q.x, b.y - q.y))[0]; q.moved = free !== q.from; if (q.moved) this.movedN += 1; q.seat = free; free.who = q; q.x = free.x; q.y = free.y; q.state = 'sit'; });
+      this.pass.forEach((q) => { q.holding = false; q.stun = 0; if (!q.wrong || q.state === 'sit') return; const free = this.seats.filter((s) => !s.who && Math.hypot(s.x - this.p.x, s.y - this.p.y) > 16).sort((a, b) => Math.hypot(a.x - q.x, a.y - q.y) - Math.hypot(b.x - q.x, b.y - q.y))[0]; q.moved = free !== q.from; if (q.moved) this.movedN += 1; q.seat = free; free.who = q; q.x = free.x; q.y = free.y; q.state = 'sit'; });
     }
 
     // out of the bay, along the aisle, into the bay: returns true on arrival
@@ -152,6 +157,7 @@
 
     updateWrong(w, dt) {
       const P = this.p, cub = this.cub, cy = cub.y0 + 25;
+      if (this.state !== 'playing') return;
       if (w.state === 'rise') { w.wait -= dt; if (w.wait <= 0) w.state = 'hunt'; return; }
       if (w.stun > 0) { w.stun -= dt; return; }                 // you tore yourself loose: it reels for a moment
       const touching = dist(w, P) < GRAB + (w.holding ? 7 : 0) && !(this.inCub(P.x, P.y) && cub.bolted);
@@ -170,7 +176,7 @@
         if (shut) { cub.hp -= 20 * dt; if ((w.stepT -= dt) <= 0) { w.stepT = 0.42; S.sfx('pound'); this.shake = Math.max(this.shake, 2); } if (cub.hp <= 0) { cub.hp = 0; cub.broken = true; cub.bolted = false; this.say('THE DOOR GAVE WAY', '#ff7a6a'); } }
         else {   // nothing here: feel around, a little wider all the time
           w.state = 'search'; w.searchT += dt;
-          if ((w.wait -= dt) <= 0) { w.wait = 0.9; const R = 90 + 10 * w.searchT, spots = this.seats.map((q) => ({ x: q.x, y: q.y })).concat(Array.from({ length: this.n }, (q, i) => ({ x: w.lane, y: ROW0 + i * PITCH + 25 }))).filter((q) => Math.hypot(q.x - w.cx, q.y - w.cy) < R && Math.hypot(q.x - w.x, q.y - w.y) > 8); if (spots.length) { const q = spots[Math.floor(this.rand() * spots.length)]; w.tx = q.x; w.ty = q.y; } }
+          if ((w.wait -= dt) <= 0) { w.wait = 0.9; const R = 90 + 10 * w.searchT, spots = this.seats.map((q) => ({ x: q.x, y: q.y })).concat(Array.from({ length: this.n }, (q, i) => ({ x: w.lane, y: ROW0 + i * PITCH + 25 })), [{ x: w.lane, y: YT + 16 }, { x: w.lane, y: this.YB - 14 }, { x: SEATX[0][0], y: cy }]).filter((q) => Math.hypot(q.x - w.cx, q.y - w.cy) < R && Math.hypot(q.x - w.x, q.y - w.y) > 8); if (spots.length) { const q = spots[Math.floor(this.rand() * spots.length)]; w.tx = q.x; w.ty = q.y; } }
         }
       }
     }
@@ -181,7 +187,7 @@
       this.pass.forEach((q) => { if (q.wrong && q !== w && q.state !== 'rise' && q.state !== 'sit') { q.tx = q.cx = P.x; q.ty = q.cy = P.y; q.searchT = 0; q.state = 'hunt'; } });      // the others turn towards the struggle
     }
 
-    finish(won) { this.state = won ? 'won' : 'lost'; this.endT = 0; S.sfx(won ? 'won' : 'lost'); }
+    finish(won) { if (this.state !== 'playing') return; this.state = won ? 'won' : 'lost'; this.endT = 0; S.sfx(won ? 'won' : 'lost'); }
 
     // ---------- test bot (it knows who the wrong ones are; a player has to work that out) ----------
     registerTools() {
@@ -195,6 +201,8 @@
       };
       const blind = (kind) => {   // what a sensible newcomer might do, knowing nothing about who they are
         if (kind === 'camper') return { d: { x: 92, y: self.cub.y0 + 25 }, h: { x: 92, y: self.cub.y0 + 25 } };
+        if (kind === 'wc2') return { d: { x: 180, y: self.cub.y0 + 25 }, h: { x: 92, y: self.cub.y0 + 25 } };      // seen in the aisle by the WC, then inside and bolted
+        if (kind === 'vest') return { d: { x: 180, y: ROW0 + Math.floor(self.n / 2) * PITCH + 25 }, h: { x: 180, y: YT + 14 } };      // seen in the middle, then stand at the front door
         const mid = Math.floor(self.n / 2), up = self.tunnels % 2 === 0, i = clamp(mid + (up ? -3 : 3), 0, self.n - 2), cand = self.seats.filter((q) => q.win && q.i === i && !q.who);
         const h = cand[0] || self.seats.filter((q) => q.win && !q.who && Math.abs(q.i - mid) >= 3)[0] || self.seats.filter((q) => q.win && !q.who)[0];
         return { d: { x: 180, y: ROW0 + mid * PITCH + 25 }, h: { x: h.x, y: h.y } };
@@ -239,7 +247,7 @@
         observe: () => ({ t: this.t, dark: this.dark, left: this.left, nerve: Math.round(this.nerve), grabs: this.grabs, searched: this.searched, key: this.hasKey, tunnels: this.tunnels, p: [Math.round(this.p.x), Math.round(this.p.y)], door: Math.round(this.cub.hp), log: this.log, wrong: this.pass.filter((q) => q.wrong).map((q) => [q.state, Math.round(q.x), Math.round(q.y)]) }),
         status: () => ({ state: this.state, score: this.searched * 10 + Math.round(this.nerve / 10) + (this.state === 'won' ? 100 : 0), time: this.t }),
         reset: (seed) => { S.seed = seed; this.scene.restart(); },
-        policies: { intended: make(), showcase: make(), naive: make('naive'), still: make('still'), camper: make('camper') },
+        policies: { intended: make(), showcase: make(), naive: make('naive'), still: make('still'), camper: make('camper'), wc2: make('wc2'), vest: make('vest') },
       });
     }
 
@@ -248,6 +256,7 @@
       const ctx = this.game.context; if (S.mode === 'bot' || !ctx) return;
       const H = this.H, YB = this.YB, P = this.p, t = this.t, n = this.n, cub = this.cub;
       const dark = this.dark && this.state === 'playing';
+      const outline = () => { ctx.strokeRect(CX0, YT - 14, CX1 - CX0, YB - YT + 28); ctx.beginPath(); for (let i = 0; i <= n; i++) { const y = ROW0 + i * PITCH; ctx.moveTo(CX0 + 2, y); ctx.lineTo(AX0 - 4, y); ctx.moveTo(AX1 + 4, y); ctx.lineTo(CX1 - 2, y); } ctx.stroke(); };
       const dying = dark && this.darkT < 0.45, strobe = dark && (dying ? Math.floor(this.darkT * 18) % 2 === 0 : (this.darkT % 0.95) < 0.1);
       const flicker = !this.dark && this.lightT < 0.35 && Math.floor(this.lightT * 22) % 2 === 0;
       ctx.save(); ctx.setTransform(RES, 0, 0, RES, 0, 0);
@@ -256,6 +265,8 @@
       ctx.translate(Math.sin(t * 2.3) * 0.9 + (this.shake > 0.3 ? Math.sin(t * 70) * this.shake * 0.6 : 0), this.shake > 0.3 ? Math.cos(t * 53) * this.shake * 0.6 : 0);
       // sleepers rushing past outside, so the train reads as moving
       ctx.fillStyle = '#1d2027'; for (let k = 0; k < 16; k++) { const y = ((k * 48 + t * 260) % (H + 48)) - 24; ctx.fillRect(40, y, 16, 5); ctx.fillRect(304, y, 16, 5); }
+      // the carriage you came from, where a taller screen leaves room; your thumb rests there
+      if (H - YB > 60) { ctx.fillStyle = '#1b1e25'; ctx.fillRect(CX0, YB + 34, CX1 - CX0, H - YB); ctx.strokeStyle = '#30353f'; ctx.lineWidth = 3; ctx.strokeRect(CX0, YB + 34, CX1 - CX0, H - YB); ctx.fillStyle = '#30353f'; ctx.fillRect(173, YB + 14, 14, 20); }
       // the carriage
       ctx.fillStyle = '#2b3039'; ctx.fillRect(CX0, YT - 14, CX1 - CX0, YB - YT + 28);
       ctx.fillStyle = '#323843'; ctx.fillRect(AX0, YT - 14, AX1 - AX0, YB - YT + 28);
@@ -276,7 +287,7 @@
       if (this.unlock > 0) { ctx.strokeStyle = '#7fd88b'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(180, YT + 4, 15, -TAU / 4, -TAU / 4 + TAU * this.unlock / UNLOCK); ctx.stroke(); }
       ctx.fillStyle = '#8b93a5'; ctx.font = '9px monospace'; ctx.fillText(this.hasKey ? 'DOOR' : 'LOCKED', 180, YT + 2);
       // passengers: in the light they all look the same
-      this.pass.forEach((q) => { const up = q.wrong && q.state !== 'sit'; ctx.fillStyle = up ? (q.stun > 0 ? '#474d58' : q.holding ? '#b0544a' : '#6c7482') : '#9aa3b2'; ctx.beginPath(); ctx.arc(q.x, q.y + (up ? 0 : Math.sin(t * 1.3 + q.id) * 0.6), up ? 10.5 : 9, 0, TAU); ctx.fill(); ctx.fillStyle = '#2b3039'; ctx.beginPath(); ctx.arc(q.x, q.y - 3, 3.2, 0, TAU); ctx.fill(); });
+      this.pass.forEach((q) => { const up = q.wrong && q.state !== 'sit'; ctx.fillStyle = up ? (q.stun > 0 ? '#474d58' : q.holding ? '#b0544a' : '#6c7482') : '#9aa3b2'; ctx.beginPath(); ctx.arc(q.x, q.y, up ? 11 : 10, 0, TAU); ctx.fill(); ctx.fillStyle = '#1a1c22'; ctx.font = 'bold 11px monospace'; ctx.textAlign = 'center'; ctx.fillText(q.name, q.x, q.y + 4); });
       // you
       { ctx.fillStyle = P.held > 0 && Math.floor(t * 16) % 2 ? '#ff7a6a' : '#ffffff'; ctx.beginPath(); ctx.arc(P.x, P.y, 7, 0, TAU); ctx.fill(); ctx.fillStyle = '#23272f'; ctx.beginPath(); ctx.arc(P.x + P.wx * 3, P.y + P.wy * 3, 2.4, 0, TAU); ctx.fill(); }
       // the dark: you see a small circle round yourself, and everything for an instant when a tunnel lamp passes
@@ -284,6 +295,7 @@
         ctx.fillStyle = `rgba(4,5,8,${strobe ? 0.5 : flicker ? 0.8 : 0.96})`;
         ctx.beginPath(); ctx.rect(-20, -20, 400, H + 40); if (!flicker) ctx.arc(P.x, P.y, 44, 0, TAU, true); ctx.fill('evenodd');
         if (!flicker && !strobe) { ctx.fillStyle = 'rgba(4,5,8,0.45)'; ctx.beginPath(); ctx.arc(P.x, P.y, 44, 0, TAU); ctx.arc(P.x, P.y, 26, 0, TAU, true); ctx.fill('evenodd'); }
+        if (dark && !strobe) { ctx.strokeStyle = 'rgba(139,147,165,0.2)'; ctx.lineWidth = 2; outline(); }
         if (strobe) { ctx.fillStyle = '#e8edf5'; for (let i = 0; i < n; i++) { ctx.fillRect(CX0 - 3, ROW0 + i * PITCH + 12, 5, 26); ctx.fillRect(CX1 - 2, ROW0 + i * PITCH + 12, 5, 26); } }
         if (dark) this.pass.forEach((q) => { if (!q.wrong || q.state === 'sit') return; const d = dist(q, P); if (d > 130 && !strobe) return; ctx.fillStyle = d < 60 ? '#ff7a6a' : '#e8edf5'; ctx.fillRect(q.x - 4, q.y - 4, 2.5, 2.5); ctx.fillRect(q.x + 1.5, q.y - 4, 2.5, 2.5); });     // their eyes
       }
@@ -303,7 +315,7 @@
       ctx.fillStyle = '#ffffff'; ctx.fillRect(X0 - 14, YL - 6, 16, 13); ctx.fillStyle = '#0d0f13'; ctx.fillRect(X0 - 11, YL - 3, 4, 4); ctx.fillRect(X0 - 5, YL - 3, 4, 4);
       ctx.textAlign = 'center'; ctx.font = 'bold 13px monospace';
       const secs = Math.ceil(this.left);
-      if (this.state === 'playing') { if (this.dark) { ctx.fillStyle = '#e8edf5'; ctx.fillText(`LIGHT IN ${secs}`, 180, 57); } else { ctx.fillStyle = secs <= 4 ? '#ff7a6a' : '#c8cedb'; ctx.fillText(`TUNNEL IN ${secs}`, 180, 57); } }
+      if (this.state === 'playing' || this.state === 'ready') { if (this.dark) { ctx.fillStyle = '#e8edf5'; ctx.fillText(`IN THE TUNNEL. LIGHT IN ${secs}`, 180, 57); } else { ctx.fillStyle = secs <= 4 ? '#ff7a6a' : '#c8cedb'; ctx.fillText(`TUNNEL IN ${secs}`, 180, 57); } }
       // ---------- hints: only what applies right now ----------
       const line = (s, y, col) => { ctx.font = 'bold 12px monospace'; ctx.fillStyle = 'rgba(8,9,12,0.8)'; const w = ctx.measureText(s).width + 14; ctx.fillRect(180 - w / 2, y - 12, w, 17); ctx.fillStyle = col; ctx.fillText(s, 180, y); };
       if (this.state === 'playing') {
@@ -317,16 +329,25 @@
         else if (this.tooDark && this.tunnels > 1) line('TOO DARK TO SEARCH', hy, '#c8cedb');
         else if (this.dark && this.tunnels === 2) { line('TWO OF THEM THIS TIME', hy - 18, '#ff7a6a'); line(this.touch ? 'RUNNING IS HEARD. A LIGHT PUSH IS SILENT' : 'RUNNING IS HEARD. SHIFT WALKS SILENTLY', hy, '#c8cedb'); }
         else if (this.dark && this.tunnels === 3 && this.darkT < 4) line('NO WAY PAST THEM IN THE AISLE: USE THE SEATS', hy, '#c8cedb');
+      } else if (this.state === 'ready') {
+        ctx.fillStyle = 'rgba(8,9,12,0.78)'; ctx.fillRect(0, 100, 360, H);
+        const y = Math.round(Math.min(H, 640) * 0.36);
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 22px monospace'; ctx.fillText('THE NIGHT TRAIN', 180, y);
+        ctx.fillStyle = '#8b93a5'; ctx.font = '12px monospace'; ctx.fillText('GREY TOY: ONE CARRIAGE, NO ART', 180, y + 22);
+        ctx.fillStyle = '#c8cedb'; ctx.font = 'bold 12px monospace';
+        ['FIND THE KEY IN THE LUGGAGE.', 'UNLOCK THE DOOR AT THE FRONT.', 'IN THE TUNNELS SOME PASSENGERS GET UP.', 'THEY GO TO WHERE THEY LAST SAW YOU.'].forEach((str, k) => ctx.fillText(str, 180, y + 58 + k * 20));
+        ctx.fillStyle = Math.sin(t * 4) > -0.3 ? '#ffd23a' : '#8a6c36'; ctx.font = 'bold 15px monospace'; ctx.fillText(this.touch ? 'TAP TO START' : 'CLICK TO START', 180, y + 164);
       } else {
-        const won = this.state === 'won';
+        const won = this.state === 'won', EY = Math.round(Math.min(H, 640) * 0.36);
         ctx.fillStyle = 'rgba(8,9,12,0.84)'; ctx.fillRect(0, 0, 360, H);
-        ctx.fillStyle = won ? '#7fd88b' : '#ff7a6a'; ctx.font = 'bold 20px monospace'; ctx.fillText(won ? 'THROUGH THE DOOR' : 'THEY HAVE YOU', 180, H * 0.36);
-        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13px monospace'; ctx.fillText(won ? 'THE NEXT CARRIAGE IS DARKER' : 'THE TRAIN GOES ON WITHOUT YOU', 180, H * 0.36 + 30);
-        ctx.font = '12px monospace'; ctx.fillStyle = '#c8cedb'; ctx.fillText(`TUNNELS ${this.tunnels}   NERVE LEFT ${Math.round(this.nerve)}%   TIME ${Math.round(this.t)}s`, 180, H * 0.36 + 56);
+        ctx.strokeStyle = 'rgba(255,122,106,0.8)'; ctx.lineWidth = 2.5; this.pass.forEach((q) => { if (q.wrong) { ctx.beginPath(); ctx.arc(q.x, q.y, 13, 0, TAU); ctx.stroke(); ctx.fillStyle = '#ff7a6a'; ctx.font = 'bold 11px monospace'; ctx.fillText(q.name, q.x, q.y + 4); } });
+        ctx.fillStyle = 'rgba(8,9,12,0.93)'; ctx.fillRect(14, EY - 30, 332, 162); ctx.strokeStyle = '#3a404b'; ctx.lineWidth = 2; ctx.strokeRect(14, EY - 30, 332, 162);
+        ctx.fillStyle = won ? '#7fd88b' : '#ff7a6a'; ctx.font = 'bold 20px monospace'; ctx.fillText(won ? 'THROUGH THE DOOR' : 'THEY HAVE YOU', 180, EY);
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13px monospace'; ctx.fillText(won ? 'THE NEXT CARRIAGE IS DARKER' : 'THE TRAIN GOES ON WITHOUT YOU', 180, EY + 30);
+        ctx.font = '12px monospace'; ctx.fillStyle = '#c8cedb'; ctx.fillText(`TUNNELS ${this.tunnels}   NERVE LEFT ${Math.round(this.nerve)}%   TIME ${Math.round(this.t)}s`, 180, EY + 56);
         // after the run you may know: which of them were never passengers
-        ctx.fillText(`${WRONG} OF THE ${PASSENGERS} WERE NOT PASSENGERS (RED)`, 180, H * 0.36 + 76);
-        ctx.strokeStyle = 'rgba(255,122,106,0.8)'; ctx.lineWidth = 2.5; this.pass.forEach((q) => { if (q.wrong) { ctx.beginPath(); ctx.arc(q.x, q.y, 12, 0, TAU); ctx.stroke(); } });
-        if (this.endT > 1.2 && Math.sin(t * 4) > -0.3) { ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13px monospace'; ctx.fillText('TAP OR PRESS ENTER TO PLAY AGAIN', 180, H * 0.36 + 118); }
+        ctx.fillText(`NOT PASSENGERS: ${this.pass.filter((q) => q.wrong).map((q) => q.name).sort().join(', ')} (RINGED IN RED)`, 180, EY + 76);
+        if (this.endT > 1.2) { ctx.fillStyle = Math.sin(t * 4) > -0.3 ? '#ffffff' : '#8b93a5'; ctx.font = 'bold 13px monospace'; ctx.fillText(this.touch ? 'TAP TO PLAY AGAIN' : 'CLICK OR PRESS ENTER TO PLAY AGAIN', 180, EY + 118); }
       }
       ctx.restore();
     }

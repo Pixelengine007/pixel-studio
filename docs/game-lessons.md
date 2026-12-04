@@ -55,3 +55,11 @@ Read before starting a new game. Newest game first; each lesson says what to do 
 - Idle, mashing, holding and random all lost, and the toy was still broken: a player who searched as fast as possible and never reacted to the dark won nine runs in ten. The standard trivial strategies do not find this.
 - For every game with a threat, add a test player that pursues the goal and ignores the threat, and one that pursues it sensibly without inside knowledge. The first must lose; the second must win a fair share.
 - Trace why the test player dies (where, how long still, how far from where it was seen) before changing numbers. Half the early deaths were a bug in the test player, not in the game.
+
+## What a second check found that the first did not (Night Train toy, 4 Dec 2026)
+- The test tools run every game at 360 x 640. If anything in the rules depends on the screen height, a tall phone plays a different game from the one that was tested. Keep the rules independent of screen size, or test at the tall size as well.
+- In normal play the seed is always 1. A game with random seating must pick a new seed per run in normal play, or every retry is the same.
+- A toy must wait for a tap. Thomas opens the link and reads first; a game that starts on load can be dark or lost before he looks.
+- Think like a lazy player: is there a place that is never searched, or a door that is never tried? Write a test player for each such idea.
+- Report only numbers that were measured on the build that is sent. "12 of 12" had been 6 of 6, and 11 of 12 one change earlier.
+- Identical grey shapes cannot carry a "who moved?" mechanic. In a grey toy give each a letter.
