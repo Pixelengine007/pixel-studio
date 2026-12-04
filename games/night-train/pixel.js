@@ -282,7 +282,7 @@
     const posts = [], lamps = [];
     for (let i = 0; i <= NB; i++) for (let s = 0; s < 2; s++) {
       const y0 = ROW0 + i * PITCH, bench = i < NB && !(i === NB - 1 && s === 0), cubWall = s === 0 && i >= NB - 1, plx = cubWall ? 157 : s ? 200 : 156;
-      posts.push({ lx: plx, y: y0, body: !cubWall });
+      posts.push({ lx: plx, y: y0, body: !cubWall, n: i < NB ? i + 1 : 0 });
       lamps.push([wx(plx) + 6, wy(y0) - 41]);
       if (cubWall) continue;
       const x0 = wx(s ? 200 : 66), w = u(94), yT = wy(y0 - 7);
@@ -294,6 +294,11 @@
       [x0, x0 + w - 5].forEach((ex) => wb.rect(ex, yT + 8, 5, 42, 'wood', (px) => (px === ex ? 1 : px === ex + 4 ? 3 : 2)));
       wb.rect(x0, yT + 48, w, 2, 'wood', 1); wb.rect(x0, yT + 50, w, 3, 'plank', 1);
     }
+    { const prop = (i, s, k, fn) => { const x0 = wx(s ? 200 : 66), cw = Math.floor((u(94) - 12) / 2); fn(x0 + 5 + k * (cw + 2) + Math.floor(cw / 2), wy(ROW0 + i * PITCH - 7) + 34); };      // things left lying on the seats
+      prop(1, 0, 1, (x, y) => { wb.rect(x + 16, y - 6, 24, 13, 'cream', (px, py) => (py === y - 6 ? 4 : (py - y) % 3 === 0 && px > x + 18 && px < x + 37 ? 1 : 3), 40); wb.rect(x + 27, y - 6, 1, 13, 'cream', 2, 40); wb.outline(40, false); });
+      prop(3, 1, 0, (x, y) => { wb.rect(x - 36, y - 5, 16, 11, 'red', (px, py) => (py === y - 5 ? 4 : 3), 41); wb.rect(x - 36, y + 4, 16, 2, 'cream', 4, 41); wb.rect(x - 32, y - 2, 8, 1, 'gold', 4, 41); wb.outline(41, false); });
+      prop(4, 0, 0, (x, y) => { wb.rect(x + 18, y - 6, 28, 13, 'sp1', (px, py) => ((py - y + 6) % 4 === 3 ? 1 : px > x + 38 ? 3 : 2), 42); wb.outline(42, false); });
+      prop(6, 1, 1, (x, y) => { wb.ell(x - 28, y - 2, 9, 5.5, 'ink', (px, py, nx, ny) => (ny < -0.2 ? 3 : 2), 43); wb.rect(x - 40, y + 1, 24, 3, 'ink', 3, 43); wb.rect(x - 36, y - 1, 16, 2, 'tent', 3, 43); wb.outline(43, false); }); }
     // windows in the side walls, with a curtain bunched at each end
     for (let i = 0; i < NB; i++) for (let s = 0; s < 2; s++) {
       const y0 = ROW0 + i * PITCH, wc = i === NB - 1 && s === 0, x = s ? wx(CX1) + 3 : wx(WL) + 3, ya = wy(y0 + 12), yb = wy(y0 + 38);
@@ -324,7 +329,7 @@
       for (let y = wy(80); y < wy(602); y++) for (let x = wx(WL); x < wx(WR); x++) { let m = 0; for (let k = 0; k < n; k++) { const dx = x - lamps[k][0], dy = y - lamps[k][1], d2 = dx * dx + dy * dy; if (d2 < 21025) { const v = d2 < 484 ? 3 : d2 < 4225 ? 2 : 1; if (v > m) m = v; } } const ex = x - dxp, ey = y - dyp, e2 = ex * ex + ey * ey; if (m < 2 && e2 < 1225) m = 2; else if (m < 1 && e2 < 7225) m = 1; Lv[y * W2 + x] = m; }
       for (let i = 0; i < NB; i++) for (let s = 0; s < 2; s++) { const yc = wy(ROW0 + i * PITCH + 25), wc = i === NB - 1 && s === 0; for (let d = 1; d <= 70; d++) { const hh = 46 - (d > 40 ? (d - 40) * 0.8 : 0), x = s ? wx(WR) - 1 + d : wx(WL) - d; if (x < 0 || x >= W2) continue; for (let y = Math.ceil(yc - hh); y <= yc + hh; y++) Lv[y * W2 + x] = wc ? (d < 30 ? 1 : 0) : d < 14 ? 2 : d < 52 ? 1 : 0; } } }
     const img = ctx.createImageData(W, H);
-    return { H, D0, D1, GY, top, farT: rangeTile(31, 26, 9, 'hill', 2, false), nearT: rangeTile(47, 13, 4, 'pine', 1, true), mistT: mistBand(5), cloudT: cloudTile(9), b, wb, inr, Lv, posts, img, out32: new Uint32Array(img.data.buffer), gnd: streakTile(false, 11), tun: streakTile(true, 3), dir: 0, ph: 0, lastT: 0, bx: 0, prev: {}, cx: 0, cy: 0, camOK: false, snap: false };
+    return { H, D0, D1, GY, top, farT: rangeTile(31, 26, 9, 'hill', 2, false), nearT: rangeTile(47, 13, 4, 'pine', 1, true), mistT: mistBand(5), cloudT: cloudTile(9), b, wb, inr, Lv, posts, img, out32: new Uint32Array(img.data.buffer), gnd: streakTile(false, 11), tun: streakTile(true, 3), dir: 0, ph: 0, lastT: 0, bx: 0, prev: {}, cx: 0, cy: 0, camOK: false, snap: false, wasOpen: {}, pops: [], dust: [], dustT: 0, hadKey: false };
   }
 
   // ---------- people ----------
@@ -344,11 +349,14 @@
   ];
   const SKIN = (px, py, nx, ny) => { const l = nx * 0.5 - ny * 0.7; return l > 0.35 ? 4 : l > -0.45 ? 3 : 2; };
   const SHOE = (y0) => (px, py) => (py === y0 ? 3 : 1);
+  const DIG = { 1: ['010', '110', '010', '010', '111'], 2: ['111', '001', '111', '100', '111'], 3: ['111', '001', '111', '001', '111'], 4: ['101', '101', '111', '001', '001'], 5: ['111', '100', '111', '001', '111'], 6: ['111', '100', '111', '101', '111'], 7: ['111', '001', '010', '010', '010'], 8: ['111', '101', '111', '101', '111'] };
+  // a soft shadow on the floor under whatever stands there: one shade darker, never on other things standing
+  function shadow(b, x, y, rx, ry) { for (let py = Math.ceil(y - ry); py <= y + ry; py++) { if (py < 0 || py >= b.H) continue; for (let px = Math.ceil(x - rx); px <= x + rx; px++) { if (px < 0 || px >= b.W) continue; const nx = (px - x) / rx, ny = (py - y) / ry, i = py * b.W + px; if (nx * nx + ny * ny <= 1 && b.ID[i] === 0 && b.EM[i] === 0 && b.S[i] > 0) b.S[i] -= 1; } } }
   // (x, y) is the middle of the feet, in screen pixels. Returns the row of the eyes.
   function person(b, x, y, c, o) {
     x = Math.round(x); y = Math.round(y);
     const id = o.id, sit = o.sit ? 1 : 0, sm = c.small ? 7 : 0, wd = c.wide ? 2 : 0, leg = sit ? 7 : 14, cr = c.coat[0], cl = c.coat[1], sk = c.skin;
-    const step = o.walk !== undefined ? Math.floor(o.walk) & 1 : -1, hem = y - 4 - leg, top = hem - (sit ? 24 : 27) + sm - (step === 1 ? 2 : 0), hy = top - 10;
+    const step = o.walk !== undefined ? Math.floor(o.walk) & 1 : -1, hem = y - 4 - leg, top = hem - (sit ? 24 : 27) + sm - (step === 1 ? 2 : 0) - (o.breath ? 1 : 0), hy = top - 10, lk = o.look | 0;
     const R = (x0, y0, w, h, ramp, sh, em) => b.rect(x0, y0, w, h, ramp, sh, id, em);
     const cs = (px) => cl + (px < x - 7 ? 0 : px > x + 5 ? 2 : 1), dk = Math.max(0, cl - 1), hw = 12 + wd;
     if (c.long) { R(x - 13, hem, 26, leg, cr, (px) => ((px - x + 13) % 7 === 6 ? dk : cs(px))); R(x - 9, y - 4, 8, 4, 'ink', SHOE(y - 4)); R(x + 2, y - 4, 8, 4, 'ink', SHOE(y - 4)); }
@@ -390,7 +398,7 @@
     if (o.up) { R(x - 8, fy - 1, 5, 6, 'ink', 0); R(x + 3, fy - 1, 5, 6, 'ink', 0); R(x - 3, fy + 7, 6, 4, 'ink', 0); }      // risen: hollow eyes, an open mouth
     else if (c.glasses) { [x - 9, x + 2].forEach((gx) => { R(gx, fy - 1, 7, 7, 'gold', 3); R(gx + 1, fy, 5, 5, 'water', 4); R(gx + 2, fy + 1, 2, 1, 'white', 5); }); R(x - 2, fy + 1, 4, 1, 'gold', 3); }
     else {
-      if (o.blink) { R(x - 7, fy + 3, 3, 1, sk, 1); R(x + 4, fy + 3, 3, 1, sk, 1); } else { R(x - 7, fy, 3, 5, 'ink', 1); R(x + 4, fy, 3, 5, 'ink', 1); R(x - 6, fy + 1, 1, 1, 'white', 5); R(x + 5, fy + 1, 1, 1, 'white', 5); }
+      if (o.blink) { R(x - 7, fy + 3, 3, 1, sk, 1); R(x + 4, fy + 3, 3, 1, sk, 1); } else { R(x - 7 + lk, fy, 3, 5, 'ink', 1); R(x + 4 + lk, fy, 3, 5, 'ink', 1); R(x - 6 + lk, fy + 1, 1, 1, 'white', 5); R(x + 5 + lk, fy + 1, 1, 1, 'white', 5); }
       if (hat !== 'peak' && hat !== 'fedora' && hat !== 'wide') { R(x - 8, fy - 3, 5, 1, sk, 1); R(x + 3, fy - 3, 5, 1, sk, 1); }
     }
     if (!o.up) { R(x - 1, fy + 4, 2, 2, sk, 2); if (c.moust) { R(x - 5, fy + 6, 10, 2, hr[0], hr[1]); R(x - 6, fy + 7, 2, 2, hr[0], hr[1]); R(x + 4, fy + 7, 2, 2, hr[0], hr[1]); } else if (!c.beard) R(x - 3, fy + 8, 6, 1, sk, 1); }
@@ -400,14 +408,15 @@
   // you: a cap, a red scarf, a pale shirt. dir 0 towards us, 1 away, 2 left, 3 right
   function hero(b, x, y, dir, ph, o) {
     x = Math.round(x); y = Math.round(y);
-    const id = 2, mv = o.moving, step = mv ? Math.floor(ph) & 1 : -1, bob = mv && (Math.floor(ph * 2) & 1) ? 2 : 0, side = dir >= 2, f = dir === 2 ? -1 : 1, hem = y - 18, top = hem - 27 - bob, hy = top - 10;
+    const id = 2, mv = o.moving, step = mv ? Math.floor(ph) & 1 : -1, bob = mv ? ((Math.floor(ph * 2) & 1) ? 2 : 0) : o.breath ? 1 : 0, side = dir >= 2, f = dir === 2 ? -1 : 1, hem = y - 18, top = hem - 27 - bob, hy = top - 10;
     const R = (x0, y0, w, h, ramp, sh) => b.rect(x0, y0, w, h, ramp, sh, id);
     if (side) {
       const sw = mv ? (step ? 5 : -5) : 0;
       R(x - 4 - sw * f, hem, 7, 14, 'water', 3); R(x - 4 - sw * f + (f > 0 ? 0 : -2), y - 4, 9, 4, 'ink', SHOE(y - 4));
       R(x - 3 + sw * f, hem, 7, 14, 'water', 4); R(x - 3 + sw * f + (f > 0 ? 0 : -2), y - 4, 9, 4, 'ink', SHOE(y - 4));
       R(x - 7, top + 2, 15, hem - top - 2, 'belly', (px) => ((f > 0 ? px > x + 3 : px < x - 3) ? 4 : (f > 0 ? px < x - 4 : px > x + 4) ? 2 : 3)); R(x - 5, top, 11, 2, 'belly', 3);
-      const as = Math.round(-sw * f * 0.6); R(x - 2 + as, top + 4, 5, 17, 'belly', (px, py) => (py > top + 18 ? 3 : 2)); R(x - 2 + as, top + 21, 5, 5, 'cream', 3);
+      if (o.search) { R(f > 0 ? x + 1 : x - 13, top + 8 + o.search, 12, 5, 'belly', (px, py) => (py === top + 8 + o.search ? 4 : 3)); R(f > 0 ? x + 13 : x - 18, top + 8 + o.search, 5, 5, 'cream', 4); }      // rummaging: an arm out in front
+      else { const as = Math.round(-sw * f * 0.6); R(x - 2 + as, top + 4, 5, 17, 'belly', (px, py) => (py > top + 18 ? 3 : 2)); R(x - 2 + as, top + 21, 5, 5, 'cream', 3); }
       R(x - 7, top, 15, 5, 'red', (px, py) => (py > top + 3 ? 2 : 3)); R(f > 0 ? x - 11 - (mv ? 2 : 0) : x + 7 + (mv ? 2 : 0), top + 2, 5, 15, 'red', (px, py) => (py > top + 13 && (px & 1) ? 1 : 2));
     } else {
       for (let s = 0; s < 2; s++) { const lx = s ? x + 2 : x - 9, up = step === s ? 4 : 0; R(lx, hem, 7, 14 - up, 'water', (px) => 3 + s - (px === (s ? lx : lx + 6) ? 1 : 0)); R(lx - (s ? 0 : 1), y - 4 - up, 8, 4, 'ink', SHOE(y - 4 - up)); }
@@ -445,9 +454,10 @@
     if (!quiet && ((t * 0.9 + k * 0.37) % 1) < 0.14) { const gx = x + 9, gy = y - 22; b.rect(gx, gy, 2, 2, 'white', 5, 0, 1); [[-3, 0], [3, 0], [0, -3], [0, 3]].forEach(([a, c]) => b.rect(gx + a, gy + c, 2, 2, 'gold', 5, 0, 1)); }      // a glint: not searched yet
   }
   // a turned bench-end post with its lamp; (x, y) is the left edge and the row of the partition
-  function post(b, x, y, body, on) {
+  function post(b, x, y, body, on, n) {
     if (body) { b.rect(x, y - 25, 12, 57, 'wood', (px) => (px < x + 2 ? 1 : px < x + 4 ? 2 : px > x + 9 ? 4 : 3)); [y - 20, y + 25].forEach((ry) => b.rect(x - 1, ry, 14, 3, 'wood', (px, py) => (py === ry ? 4 : py === ry + 2 ? 1 : 3))); b.rect(x - 1, y - 28, 14, 3, 'gold', (px, py) => (py === y - 28 ? 3 : 2)); }
     b.rect(x + 4, y - 34, 4, 6, 'gold', 3);
+    if (body && n) { b.rect(x + 1, y - 15, 10, 14, 'gold', (px, py) => (py === y - 15 ? 4 : 3)); DIG[n].forEach((row, j) => { for (let i = 0; i < 3; i++) if (row[i] === '1') b.rect(x + 3 + i * 2, y - 13 + j * 2, 2, 2, 'ink', 0); }); }      // the number of the bay, on a brass plate
     if (on) { b.ell(x + 6, y - 41, 8.5, 8.5, 'fire', (px, py, nx, ny) => (nx * nx + ny * ny < 0.35 ? 5 : 4), 0, 1); [[0, -13], [-13, 0], [12, 0], [-9, -9], [8, -9]].forEach(([a, c]) => b.rect(x + 6 + a, y - 41 + c, 2, 2, 'fire', 3, 0, 1)); }
     else b.ell(x + 6, y - 41, 8.5, 8.5, 'ink', (px, py, nx, ny) => (nx > 0.1 && ny < -0.1 && nx * nx + ny * ny < 0.6 ? 5 : 3), 0, 3);
   }
@@ -461,13 +471,17 @@
     const flicker = !sc.dark && playing && sc.lightT < 0.35 && Math.floor(sc.lightT * 22) % 2 === 0, lit = !dark && !flicker;
     const warn = !sc.dark && playing && sc.left < 1.3 && Math.floor(sc.left * 10) % 4 === 0 ? 1 : 0;      // the lamps falter just before a tunnel
     // you: where you are drawn (never standing on a bench; and one step back from the cubicle door once it is bolted)
-    const mag = Math.hypot(P.wx, P.wy), moving = playing && mag > 0.05, dt = t >= C.lastT ? Math.min(0.05, t - C.lastT) : 0; C.lastT = t;
-    if (moving) { C.dir = Math.abs(P.wx) > Math.abs(P.wy) ? (P.wx < 0 ? 2 : 3) : P.wy < 0 ? 1 : 0; C.ph += dt * (P.run ? 11 : 5.5); }
+    if (t < C.lastT) { C.wasOpen = {}; C.pops = []; C.dust = []; C.hadKey = false; C.prev = {}; }      // a new run
+    const mag = Math.hypot(P.wx, P.wy), walking = playing && mag > 0.05, winWalk = sc.state === 'won' && sc.endT < 0.7, moving = walking || winWalk, dt = t >= C.lastT ? Math.min(0.05, t - C.lastT) : 0; C.lastT = t;
+    if (winWalk) { C.dir = 1; C.ph += dt * 6; } else if (walking) { C.dir = Math.abs(P.wx) > Math.abs(P.wy) ? (P.wx < 0 ? 2 : 3) : P.wy < 0 ? 1 : 0; C.ph += dt * (P.run ? 11 : 5.5); } else if (playing && sc.searching) C.dir = sc.searching.x < P.x ? 2 : 3;
     let hx = P.x, hyy = P.y; const inBay = hx < 164 || hx > 196, bi = Math.floor((hyy - ROW0) / PITCH);
     if (inBay && bi >= 0 && bi < NB) hyy = Math.max(hyy, ROW0 + bi * PITCH + 14);
     const back = cub.bolted && !cub.broken ? Math.max(0, hx - 148) : 0; C.bx += clamp(back - C.bx, -dt * 60, dt * 60); if (t < 0.05) C.bx = 0; hx -= C.bx;
+    if (sc.state === 'won') hyy -= Math.min(1, sc.endT / 0.7) * 12;      // through the door
+    if (walking && P.run) { C.dustT -= dt; if (C.dustT <= 0) { C.dustT = 0.12; C.dust.push({ x: hx - P.wx * 3, y: hyy, t0: t }); } }
+    sc.cases.forEach((c, k) => { if (c.open && !C.wasOpen[k]) C.pops.push({ x: c.x, y: c.y, t0: t, key: sc.hasKey && !C.hadKey }); C.wasOpen[k] = c.open; }); C.hadKey = sc.hasKey;
     // the window on the carriage follows you, a little behind
-    const tx = clamp(wx(hx) - W / 2, 0, W2 - W), ty = clamp(wy(hyy) - 30 - Math.round(VH * 0.5), 0, H2 - VH);
+    const la = walking ? 1 : 0, tx = clamp(wx(hx) - W / 2 + Math.round(P.wx * 22 * la), 0, W2 - W), ty = clamp(wy(hyy) - 30 - Math.round(VH * 0.5) + Math.round(P.wy * 36 * la), 0, H2 - VH);      // it looks a little ahead of where you are going
     if (!C.camOK || C.snap || t < 0.05) { C.cx = tx; C.cy = ty; C.camOK = true; C.snap = false; } else { const k = 1 - Math.exp(-dt * 7); C.cx += (tx - C.cx) * k; C.cy += (ty - C.cy) * k; }
     const camX = Math.round(C.cx), camY = Math.round(C.cy), SX = (lx) => wx(lx) - camX, SY = (ly) => wy(ly) - camY + D1, seen = (sy) => sy > D1 - 20 && sy < H + 90;
     for (let y = D1; y < H; y++) { const s = (camY + y - D1) * W2 + camX, d = y * W; b.R.set(wbR.subarray(s, s + W), d); b.S.set(wbS.subarray(s, s + W), d); b.EM.set(wbE.subarray(s, s + W), d); }
@@ -483,24 +497,25 @@
     if (lit) [120, 228].forEach((lx) => b.rect(SX(lx), SY(622), 30, 12, 'fire', (px, py) => (py < SY(622) + 2 ? 2 : 3), 0, 1));      // skylights of the carriage you came from
     // everything that stands on the floor, back to front
     const items = [], eyes = [];
-    C.posts.forEach((q) => { const sy = SY(q.y); if (seen(sy)) items.push({ y: q.y + 12.6, f: () => post(b, SX(q.lx), sy, q.body, lit && !(warn && hash(q.lx + q.y, 4) > 0.4)) }); });
-    sc.cases.forEach((c, k) => { const sy = SY(c.y + 9); if (seen(sy)) items.push({ y: c.y + 9, f: () => luggage(b, SX(c.x), sy, k, c.open || !lit, 30 + k, t, c.open) }); });
+    C.posts.forEach((q) => { const sy = SY(q.y); if (seen(sy)) items.push({ y: q.y + 12.6, f: () => post(b, SX(q.lx), sy, q.body, lit && !(warn && hash(q.lx + q.y, 4) > 0.4), q.n) }); });
+    sc.cases.forEach((c, k) => { const sy = SY(c.y + 9); if (seen(sy)) items.push({ y: c.y + 9, f: () => { shadow(b, SX(c.x) + 2, sy - 1, 21, 4); luggage(b, SX(c.x), sy, k, c.open || !lit, 30 + k, t, c.open); } }); });
     sc.pass.forEach((q) => {
       const up = q.wrong && q.state !== 'sit', o = { id: 10 + q.id }; let x = q.x, y = q.y;
-      if (!up) { x = q.seat.x; y = q.seat.y - 12; o.sit = 1; o.blink = ((t * 0.31 + q.id * 0.173) % 1) < 0.035; }
+      if (!up) { x = q.seat.x; y = q.seat.y - 12; o.sit = 1; o.blink = ((t * 0.31 + q.id * 0.173) % 1) < 0.035; o.breath = ((t * 0.42 + q.id * 0.29) % 1) < 0.45; const ddx = P.x - x; o.look = Math.hypot(ddx, P.y - q.seat.y) < 110 ? (ddx < -10 ? -1 : ddx > 10 ? 1 : 0) : 0; }      // they breathe, and their eyes follow you when you are near: all of them, false or not
       else if (q.state === 'rise') { const k = clamp(1.1 - q.wait, 0, 1); y = q.y - 12 + 12 * k; o.sit = k < 0.4; o.up = k > 0.4; }
-      else { o.up = 1; const pv = C.prev[q.id], went = pv && (Math.abs(pv[0] - q.x) + Math.abs(pv[1] - q.y) > 0.01); if (went) { q._ph = (q._ph || 0) + dt * 4.5; o.walk = q._ph; } o.reach = q.holding; }
+      else { o.up = 1; const pv = C.prev[q.id], went = pv && (Math.abs(pv[0] - q.x) + Math.abs(pv[1] - q.y) > 0.01); if (went) { q._ph = (q._ph || 0) + dt * 4.5; o.walk = q._ph; x += Math.sin(q._ph * Math.PI) * 0.8; } o.reach = q.holding || Math.hypot(q.x - P.x, q.y - P.y) < 46; }
       C.prev[q.id] = [q.x, q.y];
       const sx = SX(x) + (up && q.stun > 0 ? Math.round(Math.sin(t * 22) * 3) : 0), sy = SY(y);
-      if (seen(sy)) items.push({ y: up ? y : q.seat.y - 12.5, f: () => { const ey = person(b, sx, sy, CAST[q.cast], o); if (up || (end && q.wrong)) eyes.push({ q, x: sx, y: ey, fy: sy }); } });
+      if (seen(sy)) items.push({ y: up ? y : q.seat.y - 12.5, f: () => { if (!dark || strobe) shadow(b, sx, sy - 1, 14, 4); const ey = person(b, sx, sy, CAST[q.cast], o); if (up || (end && q.wrong)) eyes.push({ q, x: sx, y: ey, fy: sy }); } });
     });
-    items.push({ y: P.y, f: () => hero(b, SX(hx), SY(hyy), C.dir, C.ph, { moving, flash: sc.state === 'lost' || (playing && P.held > 0 && Math.floor(t * 16) % 2 === 1) }) });
+    items.push({ y: P.y, f: () => { shadow(b, SX(hx), SY(hyy) - 1, 14, 4); hero(b, SX(hx), SY(hyy), C.dir, C.ph, { moving, search: playing && sc.searching && !walking ? 1 + (Math.floor(t * 7) & 1) * 2 : 0, breath: Math.floor(t * 1.3) & 1, flash: sc.state === 'lost' || (playing && P.held > 0 && Math.floor(t * 16) % 2 === 1) }); } });
     // the cubicle door: open it lies back against the wall; bolted it stands across the gap; broken it lies on the tiles
     { const y0 = cub.y0, dx = SX(157), dy = SY(y0 + 9), dh = wy(y0 + 41) - wy(y0 + 9);
       if (!seen(dy + 40)) { /* off screen */ }
       else if (cub.broken) items.push({ y: y0 + 9.5, f: () => { b.rect(dx - 70, dy + 34, 54, 10, 'plank', (px, py) => (py === dy + 34 ? 4 : px % 17 === 0 ? 1 : 3)); b.rect(dx - 52, dy + 56, 34, 8, 'plank', (px, py) => (py === dy + 56 ? 3 : 2)); b.rect(dx - 12, dy + 70, 14, 7, 'plank', 3); b.rect(dx - 86, dy + 62, 9, 4, 'plank', 2); } });
       else if (cub.bolted) items.push({ y: y0 + 41, f: () => { const sx = dx + (sc.shake > 1 ? Math.round(Math.sin(t * 60) * 2) : 0); b.rect(sx, dy, 13, dh, 'plank', (px, py) => (py < dy + 2 ? 5 : (py - dy) % 20 === 19 ? 1 : px === sx ? 2 : 3)); b.rect(sx + 3, dy + 34, 7, 12, 'gold', (px, py) => (py < dy + 37 ? 5 : 3), 0, 1); if (cub.hp < 70) { b.line(sx + 2, dy + 6, sx + 9, dy + 26, 'ink', 0, 2); b.line(sx + 9, dy + 26, sx + 5, dy + 31, 'ink', 0, 2); } if (cub.hp < 40) { b.line(sx + 10, dy + 50, sx + 3, dy + 72, 'ink', 0, 2); b.line(sx + 3, dy + 72, sx + 8, dy + 78, 'ink', 0, 2); } } });
       else items.push({ y: y0 + 9.5, f: () => { b.rect(dx - 56, dy, 60, 7, 'plank', (px, py) => (py < dy + 2 ? 5 : py === dy + 6 ? 1 : 3)); b.rect(dx - 50, dy + 2, 4, 3, 'gold', 4); } }); }
+    C.dust = C.dust.filter((d) => t - d.t0 < 0.45); C.dust.forEach((d) => { const a = (t - d.t0) / 0.45, r = 3 + a * 5; b.ell(SX(d.x), SY(d.y) - 3 - a * 7, r, r * 0.6, 'dust', a < 0.5 ? 3 : 2, 0, 3); });      // dust kicked up by running
     items.sort((a, c) => a.y - c.y).forEach((q) => q.f());
     // the door at the front: a red lamp while it is locked, green once you hold the key; it stands open when you are through
     { const lx = SX(180), ly = SY(86); if (seen(ly + 60)) { b.rect(lx - 6, ly, 12, 5, 'ink', 1, 0, 3); b.rect(lx - 4, ly + 1, 8, 4, sc.hasKey ? 'sp3' : 'red', (px, py) => (py === ly + 1 ? 5 : 4), 0, 1);
@@ -559,6 +574,12 @@
     if (sc.searching) bar(ctx, SX(sc.searching.x) - 22, SY(sc.searching.y) - 52, 44, sc.searching.prog / cfg.SEARCH, GOLD);
     if (sc.unlock > 0 && playing) bar(ctx, SX(180) - 28, Math.max(D1 + 6, SY(86) - 14), 56, sc.unlock / cfg.UNLOCK, '#aee6a0');
     if (sc.cub.hp < 100 && !sc.cub.broken && SY(sc.cub.y0) > D1 + 30) bar(ctx, SX(159) - 36, SY(sc.cub.y0) - 4, 72, sc.cub.hp / 100, sc.cub.hp > 40 ? GOLD : RED);
+    // what came out of a case: the key rises from it; anything else is a puff of cloth
+    C.pops = C.pops.filter((p) => t - p.t0 < 1.3); C.pops.forEach((p) => { const a = (t - p.t0) / 1.3, x = SX(p.x), y = SY(p.y) - 56 - Math.round(a * 30); if (p.key) { icon(ctx, KEYI, x - 13, y, GOLD); [[-18, -4], [16, 12], [18, -6], [-14, 12]].forEach(([dx, dy], k) => { if ((Math.floor(t * 10) + k) % 3 === 0) fill(ctx, '#ffffff', x + dx, y + dy, 2, 2); }); } else if (a < 0.6) [[-1, -1], [1, -0.6], [0.2, -1.4]].forEach(([dx, dy]) => fill(ctx, PALE, x + dx * a * 26, y + 26 + dy * a * 22, 3, 3)); });
+    // the edges of the picture redden while one of them holds you, and pulse faintly when your nerve is nearly gone
+    if (playing && (P.held > 0 || sc.nerve < 35)) { ctx.globalAlpha = P.held > 0 ? 0.42 : 0.14 + 0.12 * Math.sin(t * 7); const e = P.held > 0 ? 10 : 6; fill(ctx, '#c42636', 0, D1, W, e); fill(ctx, '#c42636', 0, H - e, W, e); fill(ctx, '#c42636', 0, D1 + e, e, H - D1 - 2 * e); fill(ctx, '#c42636', W - e, D1 + e, e, H - D1 - 2 * e); ctx.globalAlpha = 1; }
+    // with the key in your pocket and the door out of sight, an arrow points the way
+    if (playing && sc.hasKey && SY(112) < D1 - 8) { const ax = clamp(SX(180), 26, 334), ay = D1 + 54 + (Math.floor(t * 3) % 2) * 2; for (let k = 0; k < 6; k++) fill(ctx, '#04030a', ax - 3 - 2 * k, ay + 2 * k - 2, 6 + 4 * k, 4); for (let k = 0; k < 6; k++) fill(ctx, GOLD, ax - 1 - 2 * k, ay + 2 * k, 2 + 4 * k, 2); text(ctx, 'DOOR', ax, ay + 16, 2, GOLD); }
     // top: nerve, luggage, key
     const beat = sc.fear > 0 || sc.nerve < 40 ? (sc.beatT > 0.6 ? 1 : 0) : 0;
     icon(ctx, HEART, 8, 3 - beat, sc.nerve > 35 ? '#ec5550' : RED);
