@@ -63,3 +63,9 @@ Read before starting a new game. Newest game first; each lesson says what to do 
 - Think like a lazy player: is there a place that is never searched, or a door that is never tried? Write a test player for each such idea.
 - Report only numbers that were measured on the build that is sent. "12 of 12" had been 6 of 6, and 11 of 12 one change earlier.
 - Identical grey shapes cannot carry a "who moved?" mechanic. In a grey toy give each a letter.
+
+## The Night Train, chapter one (4 Dec 2026)
+- **Twenty runs is not a measurement.** The toy-2 balance table (16 / 13 / 8 of 20) did not survive 120 seatings (87 / 82 / 68 of 120). Before quoting a win rate: at least 100 runs, and seeds spread out the way a real player's are.
+- **Put the house look where the game's main signal is.** The first build was a tidy interior with a plain HUD strip and did not look like ours next to Night Ferry. Turning the countdown strip into a small painted night (moon, hills, the train, the tunnel coming) fixed the look and the readability at once.
+- **A sprite that only stands for a rule may be drawn a few pixels away from it** (seated people on the bench, you never on a bench), as long as nothing the player must judge by eye depends on those pixels. Write each such offset down.
+- **Darkness must hide by replacing, not by darkening.** Shade 0 of a pale ramp is still paler than shade 0 of a dark one; people out of sight are drawn as the floor behind them.
