@@ -60,5 +60,5 @@ Approval of each new game concept (his verdict after playing its grey-box toy), 
 
 ## Current status
 - Tanglefoot (rope and giants): concept and look approved by Thomas (look 5, 24 Nov 2026). Parked; open: final name, variation between nights, clip.
-- Next game: survival horror. Thomas chooses the concept. His requirement (24 Nov 2026): the idea must be able to grow into a longer story game; the small first version is its first chapter, and the story is what the paid unlock sells.
+- Next game: survival horror. Thomas chose **The Night Train** (4 Dec 2026) from twelve short ideas; grey toy 1 is in `games/toy-train/` and waits for his verdict by playing. On the bench, also marked by him: Station Six, Rot.
 - Plan: "Pixel Game Studio — Step Plan" in the Claude Project.

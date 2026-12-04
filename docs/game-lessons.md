@@ -50,3 +50,8 @@ Read before starting a new game. Newest game first; each lesson says what to do 
 - Play the retry path: from the end screen back into play must be one tap.
 - With a tilted ground, steer in screen directions and convert to ground, not the other way round.
 - Look at the picture itself, not only at situations: exact pixel size, cut into regions, enlarged three times, normal and tall screen. Colours borrowed from another part of the palette (cloud blue for dust), things painted "on top so they are visible" (rope loops), and anything laid flat that should stand up (mist) only show up this way.
+
+## A test player that does the mission but ignores the threat (Night Train toy, 4 Dec 2026)
+- Idle, mashing, holding and random all lost, and the toy was still broken: a player who searched as fast as possible and never reacted to the dark won nine runs in ten. The standard trivial strategies do not find this.
+- For every game with a threat, add a test player that pursues the goal and ignores the threat, and one that pursues it sensibly without inside knowledge. The first must lose; the second must win a fair share.
+- Trace why the test player dies (where, how long still, how far from where it was seen) before changing numbers. Half the early deaths were a bug in the test player, not in the game.
