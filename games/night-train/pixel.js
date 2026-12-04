@@ -264,6 +264,7 @@
     { const e = (x, y, w, h) => wb.rect(x, y, w, h, 'ink', 3, 0, 3);
       e(wx(CX0) - 2, wy(125), 2, wy(596) - wy(125)); e(wx(CX1), wy(125), 2, wy(596) - wy(125)); e(wx(WL), wy(80), wx(WR) - wx(WL), 2);
       e(wx(CX0), wy(125) - 2, wx(157) - wx(CX0), 2); e(wx(203), wy(125) - 2, wx(CX1) - wx(203), 2); e(wx(157) - 2, wy(86) - 2, 2, wy(125) - wy(86) + 2); e(wx(203), wy(86) - 2, 2, wy(125) - wy(86) + 2); e(wx(157), wy(86) - 2, wx(203) - wx(157), 2); }
+    [[CX0, 157], [203, CX1]].forEach(([la, lb]) => { const xs = wx(la) + (la === 203 ? 2 : 0), x1 = wx(lb) - (lb === 157 ? 2 : 0), y0 = wy(80) + 2, y1 = wy(125) - 2; wb.rect(xs, y0, x1 - xs, y1 - y0, 'wood', (px, py) => { const e = Math.min(px - xs, x1 - 1 - px, py - y0, y1 - 1 - py); return e < 3 ? 2 : e === 5 ? 0 : (px - xs) % 24 === 0 ? 0 : 1; }, 0, 3); });      // the tops of the cupboards either side of the door
     flat(WL, 596, WR - WL, 6, 'ink', 2); wb.rect(wx(CX0), wy(596), wx(CX1) - wx(CX0), 2, 'ink', 3, 0, 3); rl(162, 597, 36, 4, 'plank', (px) => (px % 20 === 0 ? 1 : 3));
     // the panelled end walls, facing us: the door at the end of its little corridor, and the wall behind the first seats
     const wall = (lx, ly, lw) => { const x0 = wx(lx), y0 = wy(ly), w = wx(lx + lw) - x0; wb.rect(x0, y0, w, 65, 'wood', (px, py) => { const r = py - y0, c = (px - x0) % 30; return r < 2 ? 1 : r === 40 || r === 41 ? 4 : r === 42 ? 1 : r < 40 ? (c < 2 ? 2 : r < 7 || r > 34 || c < 5 || c > 26 ? 3 : r === 7 || c === 5 ? 1 : r === 34 || c === 26 ? 4 : 2) : (px - x0) % 15 === 0 || r > 62 ? 1 : 2; }); };
@@ -326,10 +327,13 @@
     wb.ID.fill(0); wb.box = {};
     // where the lamps reach: three clean rings round every lamp; and the window light lying on the ground outside
     { const n = lamps.length, dxp = wx(180), dyp = wy(96);
-      for (let y = wy(80); y < wy(602); y++) for (let x = wx(WL); x < wx(WR); x++) { let m = 0; for (let k = 0; k < n; k++) { const dx = x - lamps[k][0], dy = y - lamps[k][1], d2 = dx * dx + dy * dy; if (d2 < 21025) { const v = d2 < 484 ? 3 : d2 < 4225 ? 2 : 1; if (v > m) m = v; } } const ex = x - dxp, ey = y - dyp, e2 = ex * ex + ey * ey; if (m < 2 && e2 < 1225) m = 2; else if (m < 1 && e2 < 7225) m = 1; Lv[y * W2 + x] = m; }
-      for (let i = 0; i < NB; i++) for (let s = 0; s < 2; s++) { const yc = wy(ROW0 + i * PITCH + 25), wc = i === NB - 1 && s === 0; for (let d = 1; d <= 70; d++) { const hh = 46 - (d > 40 ? (d - 40) * 0.8 : 0), x = s ? wx(WR) - 1 + d : wx(WL) - d; if (x < 0 || x >= W2) continue; for (let y = Math.ceil(yc - hh); y <= yc + hh; y++) Lv[y * W2 + x] = wc ? (d < 30 ? 1 : 0) : d < 14 ? 2 : d < 52 ? 1 : 0; } } }
+      for (let y = wy(80); y < wy(602); y++) for (let x = wx(WL); x < wx(WR); x++) { let m = 0; for (let k = 0; k < n; k++) { const dx = x - lamps[k][0], dy = y - lamps[k][1], d2 = dx * dx + dy * dy; if (d2 < 9604) { const v = d2 < 400 ? 3 : d2 < 2809 ? 2 : 1; if (v > m) m = v; } } const ex = x - dxp, ey = y - dyp, e2 = ex * ex + ey * ey; if (m < 2 && e2 < 1225) m = 2; else if (m < 1 && e2 < 7225) m = 1; Lv[y * W2 + x] = m; }
+      for (let i = 0; i < NB; i++) for (let s = 0; s < 2; s++) { const yc = wy(ROW0 + i * PITCH + 25), wc = i === NB - 1 && s === 0; for (let d = 1; d <= 70; d++) { const hh = 46 - (d > 40 ? (d - 40) * 0.8 : 0), x = s ? wx(WR) - 1 + d : wx(WL) - d; if (x < 0 || x >= W2) continue; for (let y = Math.ceil(yc - hh); y <= yc + hh; y++) Lv[y * W2 + x] = !wc && d < 22 ? 1 : 0; } } }
+    // moonlight through the windows on the moon's side: slanted panes of cold light across the seats and the floor
+    const moon = new Uint8Array(W2 * H2);
+    for (let i = 0; i < NB; i++) { const ya = wy(ROW0 + i * PITCH + 12), yb = wy(ROW0 + i * PITCH + 38), mid = (ya + yb) / 2; for (let dx = 1; dx <= 128; dx++) { const x = wx(CX1) - dx, drop = Math.round(dx * 0.42); for (let y = ya + 3; y < yb - 3; y++) { if (Math.abs(y - mid) < 4) continue; const yy = y + drop; if (yy < H2 && inr[yy * W2 + x]) moon[yy * W2 + x] = 1; } } }
     const img = ctx.createImageData(W, H);
-    return { H, D0, D1, GY, top, farT: rangeTile(31, 26, 9, 'hill', 2, false), nearT: rangeTile(47, 13, 4, 'pine', 1, true), mistT: mistBand(5), cloudT: cloudTile(9), b, wb, inr, Lv, posts, img, out32: new Uint32Array(img.data.buffer), gnd: streakTile(false, 11), tun: streakTile(true, 3), dir: 0, ph: 0, lastT: 0, bx: 0, prev: {}, cx: 0, cy: 0, camOK: false, snap: false, wasOpen: {}, pops: [], dust: [], dustT: 0, hadKey: false };
+    return { H, D0, D1, GY, top, moon, farT: rangeTile(31, 26, 9, 'hill', 2, false), nearT: rangeTile(47, 13, 4, 'pine', 1, true), mistT: mistBand(5), cloudT: cloudTile(9), b, wb, inr, Lv, posts, img, out32: new Uint32Array(img.data.buffer), gnd: streakTile(false, 11), tun: streakTile(true, 3), dir: 0, ph: 0, lastT: 0, bx: 0, prev: {}, cx: 0, cy: 0, camOK: false, snap: false, wasOpen: {}, pops: [], dust: [], dustT: 0, hadKey: false };
   }
 
   // ---------- people ----------
@@ -370,7 +374,7 @@
     if (c.bow) { R(x - 6, top + 1, 5, 4, 'red', 3); R(x + 1, top + 1, 5, 4, 'red', 3); R(x - 1, top + 2, 2, 2, 'red', 1); }
     if (c.necklace) for (let k = -4; k <= 4; k += 2) R(x + k, top + 3 - Math.abs(k) / 2, 1, 1, 'white', 5);
     if (c.apron) { R(x - 7, top + 10, 14, hem - top - 10 + (sit ? 0 : leg - 3), 'cream', (px) => (px > x + 3 ? 4 : 3)); R(x - 7, top + 10, 14, 1, 'cream', 2); }
-    if (sit) R(x - hw, hem - 7, hw * 2, 7, c.long ? cr : c.legs[0], (px, py) => (c.long ? cl : c.legs[1]) + (py === hem - 1 ? 1 : 2));      // the lap
+    if (sit) { R(x - hw - 1, hem - 7, hw * 2 + 2, 7, c.long ? cr : c.legs[0], (px, py) => (c.long ? cl : c.legs[1]) + (py === hem - 7 ? 3 : 2)); R(x - hw - 1, hem, hw * 2 + 2, 1, 'ink', 1); }      // the lap, and the edge of the seat under the knees
     const ay = top + 2, al = (sit ? 15 : 19) - (sm ? 4 : 0), lxa = x - hw - 5, rxa = x + hw;
     if (o.reach) { R(lxa, ay, 5, 8, cr, cl); R(rxa, ay, 5, 8, cr, cl + 2); R(lxa + 1, ay + 8, 7, 11, sk, (px, py) => (py > ay + 14 && (px - lxa) % 2 === 0 ? 1 : 3)); R(rxa - 3, ay + 8, 7, 11, sk, (px, py) => (py > ay + 14 && (px - rxa) % 2 === 0 ? 1 : 4)); }
     else { R(lxa, ay, 5, al, cr, (px, py) => (py === ay + al - 1 ? dk : cl)); R(rxa, ay, 5, al, cr, (px, py) => (py === ay + al - 1 ? cl + 1 : cl + 2)); R(lxa, ay + al, 5, 5, sk, 3); R(rxa, ay + al, 5, 5, sk, 4); }
@@ -507,7 +511,7 @@
       else { o.up = 1; const pv = C.prev[q.id], went = pv && (Math.abs(pv[0] - q.x) + Math.abs(pv[1] - q.y) > 0.01); if (went) { q._ph = (q._ph || 0) + dt * 4.5; o.walk = q._ph; x += Math.sin(q._ph * Math.PI) * 0.8; } o.reach = q.holding || Math.hypot(q.x - P.x, q.y - P.y) < 46; }
       C.prev[q.id] = [q.x, q.y];
       const sx = SX(x) + (up && q.stun > 0 ? Math.round(Math.sin(t * 22) * 3) : 0), sy = SY(y);
-      if (seen(sy)) items.push({ y: up ? y : q.seat.y - 12.5, f: () => { if (!dark || strobe) shadow(b, sx, sy - 1, 14, 4); const ey = person(b, sx, sy, CAST[q.cast], o); if (up || (end && q.wrong)) eyes.push({ q, x: sx, y: ey, fy: sy }); } });
+      if (seen(sy)) items.push({ y: up ? y : q.seat.y - 12.5, f: () => { if (!dark || strobe) { shadow(b, sx, sy - 1, 14, 4); if (o.sit) shadow(b, sx + 3, sy - 28, 18, 14); } const ey = person(b, sx, sy, CAST[q.cast], o); if (up || (end && q.wrong)) eyes.push({ q, x: sx, y: ey, fy: sy }); } });
     });
     items.push({ y: P.y, f: () => { shadow(b, SX(hx), SY(hyy) - 1, 14, 4); hero(b, SX(hx), SY(hyy), C.dir, C.ph, { moving, sit: sitting, search: playing && sc.searching && !walking ? 1 + (Math.floor(t * 7) & 1) * 2 : 0, breath: Math.floor(t * 1.3) & 1, flash: sc.state === 'lost' || (playing && P.held > 0 && Math.floor(t * 16) % 2 === 1) }); } });
     // the cubicle door: open it lies back against the wall; bolted it stands across the gap; broken it lies on the tiles
@@ -530,8 +534,8 @@
     b.R.set(C.top.R, 0); b.S.set(C.top.S, 0); b.EM.set(C.top.EM, 0);
     diorama(b, C, sc, t);
     // light in clean steps
-    const R8 = b.R, S8 = b.S, EM = b.EM, ID = b.ID, L = b.L, inr = C.inr, Lv = C.Lv, o32 = C.out32;
-    const dim = sc.state === 'ready' ? 2 : end ? Math.min(2, 1 + Math.floor(sc.endT * 4)) : 0, g = strobe ? 2 : flicker ? 1 : 0, cold = dark && !strobe ? COLD32 : COL32, outAdd = dark ? (strobe ? 1 : -1) : 0;
+    const R8 = b.R, S8 = b.S, EM = b.EM, ID = b.ID, L = b.L, inr = C.inr, Lv = C.Lv, moon = C.moon, o32 = C.out32;
+    const dim = sc.state === 'ready' ? 1 : end ? Math.min(2, 1 + Math.floor(sc.endT * 4)) : 0, g = strobe ? 2 : flicker ? 1 : 0, cold = dark && !strobe ? COLD32 : COL32, outAdd = dark ? (strobe ? 1 : -1) : 0;
     for (let i = 0, n = D1 * W; i < n; i++) { const r = R8[i]; o32[i] = r < 0 ? 0xff000000 : COL32[r * 6 + S8[i]]; }
     for (let y = D1; y < H; y++) { let i = y * W, wi = (camY + y - D1) * W2 + camX;
       for (let x = 0; x < W; x++, i++, wi++) {
@@ -539,7 +543,10 @@
         const em = EM[i]; let sh, lut = COL32;
         if (em === 1) sh = S8[i];
         else if (!inr[wi]) { sh = em === 2 ? 0 : S8[i] + (lit ? Lv[wi] : outAdd) - dim; lut = cold; }
-        else if (lit) sh = em === 2 ? 0 : (em === 3 ? S8[i] : S8[i] + (ID[i] && Lv[wi] > 1 ? 1 : Lv[wi]) - warn) - dim;
+        else if (lit) {      // lamp pools in a dim carriage; where the moon falls and no lamp reaches, the same colours cold (people keep their own colours, one step brighter, so nobody looks dead who is not)
+          if (em === 2) sh = 0; else if (em === 3) sh = S8[i] - dim;
+          else { const lv = Lv[wi]; if (moon[wi] && lv < 2) { sh = S8[i] + lv - warn - dim; if (!ID[i]) lut = COLD32; } else sh = S8[i] + (ID[i] && lv > 2 ? 2 : lv) - 1 - warn - dim; }
+        }
         else {
           let lv = L[i] | 0; if (lv < g) lv = g; lut = cold;
           if (lv === 0) { let s0 = S8[i]; if (ID[i] >= 10 && ID[i] < 30) { r = wbR[wi]; s0 = wbS[wi]; } else if (em === 2) s0 = 0; sh = s0 >= 4 ? 2 : s0 >= 3 ? 1 : 0; }

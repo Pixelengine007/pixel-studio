@@ -37,3 +37,4 @@
 | 4 Dec 2026 | Night Train chapter one, first build (whole carriage on one screen) | Wants it closer | "I want more of a close up so that the map feels bigger" | The whole board at a glance reads as small. He wants a place to move through, not a diagram to look at |
 | 5 Dec 2026 | Night Train chapter one, close-up build | Not there yet | "Improve" | One word, no target. Read as: it does not feel alive and finished enough. Answered with life and feedback, rules untouched; asked what bothers him most |
 | 5 Dec 2026 | Night Train chapter one, after the life-and-feedback pass | Wants the play itself better | "improve the game play" | Polish was not the point. What you do in a run has to be more of a game |
+| 5 Dec 2026 | Night Train chapter one, with the hiding rule | Asks for an art review | "Review the game and improve the art" | No complaint about the new rule in this message. The picture is what he wants better |
