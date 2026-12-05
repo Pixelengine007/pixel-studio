@@ -5,7 +5,10 @@
 //   3. Feuds: some pairs refuse to share a roof. A refused villager is turned away at the door and stands outside.
 //      Every night some of the pairs who shared a roof quarrel; in the morning one of them storms out and the two never share again.
 //   4. The morning hearsay tells you who was taken and who fell out. Nothing else tells you.
-//   5. Seven nights. Win with six or more of the twelve alive at the seventh dawn. Nobody and nothing is chased; there is no monster to see.
+//   5. The knock (added 5 Dec on Thomas's yes): the thing comes out of the forest at the top. On a night when nobody is alone it knocks at the
+//      occupied house nearest the forest. A pair who have slept together before keep still and it passes; a pair on their first night together
+//      open the door and one of them is gone. A candle in the window marks an old pair.
+//   6. Seven nights. Win with six or more of the twelve alive at the seventh dawn. Nobody and nothing is chased; there is no monster to see.
 (function () {
   'use strict';
   const S = window.Studio, RES = 2, TAU = Math.PI * 2;
@@ -13,7 +16,7 @@
   const N = 12, NIGHTS = 7, NEED = 6, WALK = 110, NIGHT_LEN = 5.5, MORNING_LEN = 4.2, FEUDS0 = 3;
   const DAY_LEN = (night) => 19 - night;                                  // seconds of daylight before night 1, 2, ... 7
   const QUARRELS = [0, 1, 2, 2, 3, 3, 4, 4];                              // how many sharing pairs fall out in night 1..7
-  const HW = 76, HH = 54, TOP = 92, ROW = 104, DOOR = HH / 2 + 12;        // DOOR: how far below a house's centre its door line (the lane) runs
+  const HW = 76, HH = 54, TOP = 92, FOREST = 30, ROW = 100, DOOR = HH / 2 + 12;        // FOREST: the band of trees above the village; DOOR: how far below a house's centre its door line (the lane) runs
   const COLS = [70, 180, 290], LANES_X = [125, 235];                      // house columns, and the two corridors between them
   // the twelve, by initial: the circles show the letter, the hearsay uses the name
   const NAMES = ['ANNA', 'BRAM', 'COR', 'DIRK', 'ELS', 'FENNA', 'GERRIT', 'HENDRIK', 'JAN', 'KLAAS', 'LOTTE', 'MARTA'];
@@ -25,6 +28,7 @@
   S.defineSfx('dusk', [{ type: 'sine', f0: 140, f1: 60, at: 0, dur: 1.4, vol: 0.14 }, { type: 'noise', at: 0, dur: 1.2, vol: 0.05 }]);
   S.defineSfx('taken', [{ type: 'sawtooth', f0: 90, f1: 40, at: 0, dur: 0.5, vol: 0.14 }, { type: 'noise', at: 0.05, dur: 0.25, vol: 0.1 }]);
   S.defineSfx('bell', [{ type: 'triangle', f0: 660, f1: 655, at: 0, dur: 0.6, vol: 0.1 }, { type: 'triangle', f0: 990, f1: 985, at: 0.02, dur: 0.4, vol: 0.05 }]);
+  S.defineSfx('knock', [0, 0.22, 0.44].map((at) => ({ type: 'noise', at, dur: 0.05, vol: 0.16 })).concat([0, 0.22, 0.44].map((at) => ({ type: 'sine', f0: 110, f1: 70, at, dur: 0.12, vol: 0.12 }))));
   S.defineSfx('quarrel', [{ type: 'square', f0: 300, f1: 260, at: 0, dur: 0.06, vol: 0.06 }, { type: 'square', f0: 340, f1: 280, at: 0.09, dur: 0.06, vol: 0.06 }]);
   S.defineSfx('won', [523, 659, 784, 1047].map((f, i) => ({ type: 'triangle', f0: f, f1: f, at: i * 0.1, dur: 0.22, vol: 0.12 })));
   S.defineSfx('lost', [{ type: 'sawtooth', f0: 200, f1: 50, at: 0, dur: 0.8, vol: 0.14 }]);
@@ -40,17 +44,17 @@
     create() {
       current = this;
       this.H = S.view.height;
-      this.OY = Math.floor(clamp((this.H - 640) / 2, 0, 90));             // on a tall phone the village sits a little lower, not pressed against the top
+      this.OY = Math.floor(clamp((this.H - 640) / 2, 0, 80));             // on a tall phone the village sits a little lower, not pressed against the top
       if (!S.fixed) { runs += 1; S.seed = (Date.now() % 1000003) + runs * 7919; }
       if (!window.__hsHooked) { window.__hsHooked = true; this.game.events.on('postrender', () => current && current.draw()); }
       this.rand = S.rng(S.seed); this.fx = S.rng(S.seed * 7 + 3);
       this.t = 0; this.state = S.fixed || started ? 'playing' : 'ready'; this.endT = 0;
       // ten houses: three columns by three rows, and one at the bottom in the middle
       const pos = [];
-      for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) pos.push({ x: COLS[c], y: TOP + this.OY + 28 + r * ROW, row: r });
-      pos.push({ x: COLS[1], y: TOP + this.OY + 28 + 3 * ROW, row: 3 });
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) pos.push({ x: COLS[c], y: TOP + FOREST + this.OY + 28 + r * ROW, row: r });
+      pos.push({ x: COLS[1], y: TOP + FOREST + this.OY + 28 + 3 * ROW, row: 3 });
       this.houses = pos.map((p, i) => ({ id: i, x: p.x, y: p.y, row: p.row, occ: [] }));
-      this.laneY = [0, 1, 2, 3].map((r) => TOP + this.OY + 28 + r * ROW + DOOR);
+      this.laneY = [0, 1, 2, 3].map((r) => TOP + FOREST + this.OY + 28 + r * ROW + DOOR);
       const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(this.rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
       // twelve villagers: four pairs share a roof, four sleep alone, two houses stand empty
       const hs = shuffle(this.houses.slice());
@@ -59,9 +63,12 @@
       for (let k = 0; k < 4; k++) { this.place(order[k * 2], hs[k]); this.place(order[k * 2 + 1], hs[k]); }
       for (let k = 8; k < 12; k++) this.place(order[k], hs[k - 4]);
       this.feuds = {};                                                    // 'a:b' with a<b -> true
+      this.slept = {};                                                    // 'a:b' -> nights the two have slept under one roof (the knock spares an old pair)
+      this.houses.forEach((h) => { if (h.occ.length === 2) this.slept[this.key(h.occ[0].id, h.occ[1].id)] = 1; });
+      this.knock = null;                                                  // tonight's knock: { house, settled, victim }
       let tries = 0; while (Object.keys(this.feuds).length < FEUDS0 && tries++ < 100) { const a = Math.floor(this.rand() * N), b = Math.floor(this.rand() * N); if (a !== b && !this.sameHouse(a, b)) this.feud(a, b); }
       this.night = 0; this.phase = 'day'; this.left = DAY_LEN(1); this.sel = null;
-      this.news = ['THE THING TAKES WHOEVER SLEEPS ALONE.', 'TWO TO A HOUSE AND IT PASSES BY.', ...this.feudLines()];
+      this.news = ['THE THING TAKES WHOEVER SLEEPS ALONE.', 'TWO TO A HOUSE AND IT PASSES BY.', 'IF NOBODY IS ALONE IT KNOCKS AT THE HOUSE NEAREST THE FOREST.', 'AN OLD PAIR (CANDLE) KEEPS STILL. A NEW PAIR OPENS THE DOOR.', ...this.feudLines()];
       this.msg = null; this.takenNow = []; this.dead = []; this.log = [];
       this.touch = 'ontouchstart' in window || (navigator.maxTouchPoints || 0) > 0;
       this.registerTools();
@@ -75,6 +82,9 @@
     alive() { return this.v.filter((p) => p.alive); }
     say(str, col) { this.msg = { str, col: col || '#ffffff', t: 2.6 }; }
     feudLines() { return Object.keys(this.feuds).map((k) => k.split(':').map((s) => this.v[+s].name)).map(([a, b]) => `${a} AND ${b} WILL NOT SHARE A ROOF.`); }
+    settled(h) { return h.occ.length === 2 && (this.slept[this.key(h.occ[0].id, h.occ[1].id)] || 0) > 0; }
+    rank(h) { return h.row * 1000 + Math.abs(h.x - 180) + (h.x > 180 ? 1 : 0); }      // nearest the forest first: top row, middle column, then left before right
+    knockTarget() { let best = null; this.houses.forEach((h) => { if (h.occ.length && (!best || this.rank(h) < this.rank(best))) best = h; }); return best; }
     slotPos(h, slot) { return { x: h.x + (slot === 0 ? -17 : 17), y: h.y + 4 }; }
     doorPos(h) { return { x: h.x, y: h.y + DOOR }; }
 
@@ -117,7 +127,7 @@
     arrive(p) {
       const h = this.houses[p.target]; p.target = null;
       const foe = h.occ.find((q) => this.hasFeud(p.id, q.id));
-      if (h.occ.length >= 2) { this.log.push(['full', p.letter, h.id, Math.round(this.t * 10) / 10]); this.standOut(p, h); S.sfx('refuse'); this.say(`NO ROOM FOR ${p.name}`, '#ff7a6a'); return; }
+      if (h.occ.length >= 2) { this.log.push(['full', p.letter, h.id, Math.round(this.t * 10) / 10, h.occ.map((q) => q.letter + (q.state))]); this.standOut(p, h); S.sfx('refuse'); this.say(`NO ROOM FOR ${p.name}`, '#ff7a6a'); return; }
       if (foe) { this.log.push(['refused', p.letter, foe.letter, h.id, Math.round(this.t * 10) / 10]); this.standOut(p, h); S.sfx('refuse'); this.say(`${foe.name} WILL NOT LET ${p.name} IN`, '#ff7a6a'); return; }
       this.place(p, h); S.sfx('door');
     }
@@ -147,6 +157,7 @@
       } else if (this.phase === 'night') {
         this.left -= dt;
         // the taken go one by one through the night
+        if (this.knock && !this.knock.heard && this.left <= this.knock.at) { this.knock.heard = true; S.sfx('knock'); }
         this.takenNow.forEach((p) => { if (p.alive && this.left <= p.at) { p.alive = false; p.fade = 1; this.leave(p); this.dead.push(p.name); S.sfx('taken', 0.9 + this.fx() * 0.3); } });
         if (this.left <= 0) this.dawn();
       } else if (this.phase === 'morning') {
@@ -174,11 +185,22 @@
       this.v.forEach((p) => { if (p.state === 'walk') { p.state = 'out'; p.target = null; p.path = []; p.door = null; } });
       const alone = this.alive().filter((p) => p.state !== 'home' || this.houses[p.house].occ.length < 2);
       this.takenNow = alone.map((p, i) => { p.at = NIGHT_LEN - 1.2 - i * (3.2 / Math.max(1, alone.length)); return p; });
-      this.log.push(['night', this.night, alone.map((p) => p.letter)]);
+      this.knock = null;
+      if (!alone.length) {
+        // nobody to take: it knocks at the occupied house nearest the forest; an old pair keeps still, a new pair opens
+        const h = this.knockTarget();
+        if (h) {
+          const settled = this.settled(h), victim = settled ? null : h.occ[Math.floor(this.rand() * 2)];
+          this.knock = { house: h.id, settled, victim, pair: h.occ.map((q) => q.name), at: NIGHT_LEN - 1.6, heard: false };
+          if (victim) { victim.at = NIGHT_LEN - 2.8; this.takenNow = [victim]; }
+        }
+      }
+      this.log.push(['night', this.night, alone.map((p) => p.letter), this.knock ? [this.knock.house, this.knock.settled, this.knock.victim && this.knock.victim.letter] : null]);
     }
 
     dawn() {
       const taken = this.takenNow.map((p) => p.name); this.takenNow = [];
+      this.houses.forEach((h) => { if (h.occ.length === 2) { const k = this.key(h.occ[0].id, h.occ[1].id); this.slept[k] = (this.slept[k] || 0) + 1; } });
       // quarrels: some of the pairs who shared a roof fall out; one of them storms out and the pair is a feud from now on
       const pairs = this.houses.filter((h) => h.occ.length === 2);
       const n = Math.min(QUARRELS[this.night] || 4, pairs.length), out = [];
@@ -186,6 +208,8 @@
       for (let k = 0; k < n; k++) { const h = pairs[k], a = h.occ[0], b = h.occ[1]; this.feud(a.id, b.id); const w = this.rand() < 0.5 ? a : b; this.leave(w); this.standOut(w, h); out.push([w.name, w === a ? b.name : a.name]); }
       this.news = [];
       this.news.push(taken.length ? `TAKEN IN THE NIGHT: ${taken.join(', ')}.` : 'NOBODY WAS TAKEN. THE DOORS STAYED SHUT.');
+      if (this.knock) this.news.push(this.knock.settled ? `IT KNOCKED AT ${this.knock.pair[0]} AND ${this.knock.pair[1]}'S DOOR. THEY KEPT STILL.` : `IT KNOCKED AT ${this.knock.pair[0]} AND ${this.knock.pair[1]}'S DOOR. ${this.knock.victim.name} OPENED.`);
+      this.knock = null;
       out.forEach(([w, o]) => this.news.push(`${w} STORMED OUT ON ${o}. NEVER AGAIN.`));
       const alive = this.alive().length;
       if (alive < NEED) { this.finish(false); return; }
@@ -220,7 +244,7 @@
       S.registerApi({
         observe: () => ({ t: this.t, phase: this.phase, left: Math.round(this.left * 10) / 10, night: this.night, alive: this.alive().length, sel: this.sel, dead: this.dead, log: this.log,
           villagers: this.v.map((p) => ({ id: p.id, name: p.letter, alive: p.alive, house: p.house, state: p.state, x: Math.round(p.x), y: Math.round(p.y) })),
-          houses: this.houses.map((h) => ({ id: h.id, x: h.x, y: h.y, occ: h.occ.map((q) => q.id) })), feuds: Object.keys(this.feuds) }),
+          houses: this.houses.map((h) => ({ id: h.id, x: h.x, y: h.y, row: h.row, occ: h.occ.map((q) => q.id), settled: this.settled(h) })), feuds: Object.keys(this.feuds), slept: this.slept, knock: this.knock ? { house: this.knock.house, settled: this.knock.settled } : null }),
         status: () => ({ state: this.state, score: this.alive().length * 10 + this.night + (this.state === 'won' ? 100 : 0), time: this.t }),
         reset: (seed) => { S.seed = seed; this.scene.restart(); },
         policies: { intended: make(), showcase: make(), naive: make('naive'), slow: make('', 45), slower: make('', 70), p20: make('', 20), p30: make('', 30), p36: make('', 36) },
@@ -232,24 +256,48 @@
       const alive = this.alive(), r = S.rng(S.seed * 31 + this.night);
       // a matching of everyone alive that avoids feuds: many random greedy tries, keep the largest, and among those the one that leaves most pairs where they are
       const together = (a, b) => a.house !== null && a.house === b.house && a.state === 'home' && b.state === 'home';
+      const old = (a, b) => (this.slept[this.key(a.id, b.id)] || 0) > 0;
+      const worth = (a, b) => (together(a, b) ? 2 : 0) + (old(a, b) ? 3 : 0);
       let best = [], bestScore = -1;
       for (let attempt = 0; attempt < 120; attempt++) {
         const order = alive.slice(); for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
         const used = new Set(), pairs = [];
-        order.forEach((a) => { if (used.has(a.id)) return; const mate = order.find((c) => c !== a && !used.has(c.id) && together(a, c) && !this.hasFeud(a.id, c.id)) || order.find((c) => c !== a && !used.has(c.id) && !this.hasFeud(a.id, c.id)); if (mate) { used.add(a.id); used.add(mate.id); pairs.push([a, mate]); } });
-        const score = pairs.length * 100 + pairs.filter(([a, b]) => together(a, b)).length;
+        order.forEach((a) => { if (used.has(a.id)) return; let mate = null, mw = -1; order.forEach((c) => { if (c === a || used.has(c.id) || this.hasFeud(a.id, c.id)) return; const w = worth(a, c); if (w > mw) { mw = w; mate = c; } }); if (mate) { used.add(a.id); used.add(mate.id); pairs.push([a, mate]); } });
+        const score = pairs.length * 100 + pairs.reduce((acc, [a, b]) => acc + worth(a, b), 0);
         if (score > bestScore) { bestScore = score; best = pairs; }
       }
       this.lastPairs = best.map(([a, b]) => a.letter + b.letter);
-      const taken = new Set(), cmds = [], paired = new Set();
+      const taken = new Set(), paired = new Set();
       best.forEach(([a, b]) => { paired.add(a.id); paired.add(b.id); });
       best.forEach(([a, b]) => { if (a.house !== null && a.house === b.house) taken.add(a.house); });
-      const houseOf = (a, b) => { for (const p of [a, b]) if (p.house !== null && !taken.has(p.house)) return this.houses[p.house]; return this.houses.find((c) => !taken.has(c.id) && c.occ.length === 0) || this.houses.find((c) => !taken.has(c.id)); };
-      const plans = best.map(([a, b]) => { const h = a.house !== null && a.house === b.house ? this.houses[a.house] : houseOf(a, b); taken.add(h.id); return [a, b, h]; });
-      // the unpaired first, into the houses nobody needs, so that they do not block a pair at the door
-      alive.filter((p) => !paired.has(p.id)).forEach((p) => { const h = this.houses.find((c) => !taken.has(c.id)); if (h) { taken.add(h.id); if (p.house !== h.id) cmds.push([p.id, h.id]); } });
-      plans.forEach(([a, b, h]) => [a, b].forEach((p) => { if (!(p.house === h.id && p.state === 'home')) cmds.push([p.id, h.id]); }));
-      return cmds;
+      const emptyHouse = () => this.houses.find((c) => !taken.has(c.id) && c.occ.length === 0);
+      const farEmpty = () => this.houses.filter((c) => !taken.has(c.id) && c.occ.length === 0).sort((x, y) => this.rank(y) - this.rank(x))[0];      // the empty house farthest from the forest
+      const houseOf = (a, b) => { for (const p of [a, b]) if (p.house !== null && !taken.has(p.house)) return this.houses[p.house]; return emptyHouse() || this.houses.find((c) => !taken.has(c.id)); };
+      const plans = best.map(([a, b]) => { const h = a.house !== null && a.house === b.house ? this.houses[a.house] : houseOf(a, b); taken.add(h.id); return { who: [a, b], h }; });
+      // the knock goes to the occupied house nearest the forest: an old pair must hold it. If a new pair holds it, the old pair nearest the forest
+      // takes that house and the new pair goes to an empty house (or, if none is empty, to the old pair's house)
+      if (plans.length > 1) {
+        const top = plans.reduce((x, y) => (this.rank(y.h) < this.rank(x.h) ? y : x));
+        if (!old(top.who[0], top.who[1])) {
+          const olds = plans.filter((pl) => old(pl.who[0], pl.who[1]));
+          if (olds.length) { const g = olds.reduce((x, y) => (this.rank(y.h) < this.rank(x.h) ? y : x)); const e = farEmpty(); const t = top.h; if (e && this.rank(e) > this.rank(t)) { top.h = e; taken.add(e.id); } else top.h = g.h; g.h = t; }
+        }
+      }
+      // the unpaired go to the houses nobody needs, so that they do not block a pair at the door
+      alive.filter((p) => !paired.has(p.id)).forEach((p) => { const h = emptyHouse() || this.houses.find((c) => !taken.has(c.id)); if (h) { taken.add(h.id); plans.push({ who: [p], h }); } });
+      // send the leavers before the arrivers: a pair's commands wait until everyone who must leave its house has been sent (a villager leaves the moment
+      // they are sent). When nothing can go (two pairs swapping houses), the stuck pair takes an empty house instead, or goes anyway if there is none
+      const stays = {}; plans.forEach((pl) => { stays[pl.h.id] = pl.who.map((q) => q.id); });
+      const ordered = [], left = new Set();
+      let rest = plans.slice();
+      const ready = (pl) => pl.h.occ.every((q) => pl.who.includes(q) || left.has(q.id));
+      while (rest.length) {
+        let batch = rest.filter(ready);
+        if (!batch.length) { const pl = rest[0]; const e = farEmpty(); const guard = plans.reduce((x, y) => (this.rank(y.h) < this.rank(x.h) ? y : x)); if (e && pl !== guard && this.rank(e) > this.rank(guard.h)) { delete stays[pl.h.id]; taken.delete(pl.h.id); pl.h = e; taken.add(e.id); stays[e.id] = pl.who.map((q) => q.id); } batch = [pl]; }
+        batch.forEach((pl) => { pl.who.forEach((p) => { left.add(p.id); if (!(p.house === pl.h.id && p.state === 'home')) ordered.push([p.id, pl.h.id]); }); });
+        rest = rest.filter((pl) => !batch.includes(pl));
+      }
+      return ordered;
     }
 
     // ---------- drawing: plain shapes only ----------
@@ -260,10 +308,19 @@
       ctx.save(); ctx.setTransform(RES, 0, 0, RES, 0, 0);
       ctx.fillStyle = night ? '#0b0d14' : '#1a1d26'; ctx.fillRect(-10, -10, 380, H + 20);
       // snow between the houses, and the lanes the villagers walk
-      ctx.fillStyle = night ? '#141722' : '#2a2e3a'; ctx.fillRect(16, TOP + OY, 328, 3 * ROW + 100);
+      ctx.fillStyle = night ? '#141722' : '#2a2e3a'; ctx.fillRect(16, TOP + OY, 328, FOREST + 3 * ROW + 100);
+      // the forest along the top, with the path it comes down in the middle
+      const fy = TOP + OY, fh = FOREST - 10;      // the trees stand in the band above the first roofs; on a tall phone the forest is deeper
+      ctx.fillStyle = night ? '#070a0c' : '#111a16'; ctx.fillRect(0, TOP - 6, 360, OY + fh + 8);
+      ctx.fillStyle = night ? '#0d1612' : '#1b2a22';
+      for (let row = 0, base = fy + fh + 1; base - 20 > TOP - 6; row++, base -= 14) for (let x = 4 + (row % 2) * 10; x < 360; x += 20) { if (x > 150 && x < 196) continue; ctx.beginPath(); ctx.moveTo(x, base); ctx.lineTo(x + 8, base - 20); ctx.lineTo(x + 16, base); ctx.fill(); }
+      ctx.fillStyle = night ? '#141722' : '#2a2e3a'; ctx.fillRect(166, TOP - 6, 28, OY + fh + 8);      // the path out of the trees
+      ctx.fillStyle = night ? '#3a3f55' : '#5a6070'; ctx.font = 'bold 9px monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText('FOREST', 180, fy + fh - 3);
+      const target = this.phase === 'day' ? this.knockTarget() : null;
+      const nobodyAlone = this.phase === 'day' && !this.alive().some((p) => p.state !== 'home' || !this.houses[p.house] || this.houses[p.house].occ.length < 2);
       ctx.fillStyle = night ? '#191c28' : '#30343f';
       this.laneY.forEach((ly, r) => { if (r < 3) ctx.fillRect(16, ly - 7, 328, 14); });
-      LANES_X.forEach((lx) => ctx.fillRect(lx - 7, TOP + OY, 14, 3 * ROW + DOOR + 7));
+      LANES_X.forEach((lx) => ctx.fillRect(lx - 7, TOP + OY + FOREST + 6, 14, 3 * ROW + DOOR + 1));
       ctx.fillRect(LANES_X[0] - 7, this.laneY[3] - 7, LANES_X[1] - LANES_X[0] + 14, 14);      // the short lane to the bottom house
       // houses
       this.houses.forEach((h) => {
@@ -271,7 +328,9 @@
         ctx.fillStyle = night ? (full ? '#2a2b2e' : '#121319') : '#3a3f4c'; ctx.fillRect(x0, y0, HW, HH);
         ctx.strokeStyle = lit ? '#8b93a5' : '#2d313c'; ctx.lineWidth = 2; ctx.strokeRect(x0, y0, HW, HH);
         ctx.fillStyle = lit ? '#2b2f3a' : '#0f1016'; ctx.fillRect(x0 + 8, y0 - 12, HW - 16, 12);      // roof strip
-        if (full) { ctx.fillStyle = night ? '#ffd23a' : '#8b93a5'; ctx.fillRect(h.x - 6, y0 - 9, 12, 6); }      // a lit window: two inside
+        if (full) { const oldPair = this.settled(h); ctx.fillStyle = oldPair ? '#ffd23a' : night ? '#9fb3d9' : '#8b93a5'; ctx.fillRect(h.x - 6, y0 - 9, 12, 6); if (oldPair) { ctx.fillStyle = '#fff2a0'; ctx.fillRect(h.x - 1, y0 - 12, 2, 3); } }      // a window: two inside; a candle: an old pair
+        if (nobodyAlone && target === h) { ctx.strokeStyle = this.settled(h) ? 'rgba(200,206,219,0.8)' : '#ff5a5a'; ctx.lineWidth = 2; ctx.setLineDash([4, 3]); ctx.strokeRect(x0 - 5, y0 - 17, HW + 10, HH + 22); ctx.setLineDash([]); }      // where the knock would go tonight
+        if (night && this.knock && this.knock.heard && this.knock.house === h.id) { const k = clamp((this.knock.at - this.left) / 0.9, 0, 1); ctx.fillStyle = `rgba(255,255,255,${0.9 - 0.8 * k})`; ctx.fillRect(h.x - 7, y0 + HH - 12, 14, 12); ctx.fillStyle = '#ffffff'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText('KNOCK KNOCK', h.x, y0 + HH + 30); }
         if (this.sel !== null && this.phase === 'day') { const s = this.v[this.sel]; const foe = h.occ.find((q) => this.hasFeud(s.id, q.id)); if (foe) { ctx.strokeStyle = '#ff5a5a'; ctx.lineWidth = 2.5; ctx.strokeRect(x0 - 3, y0 - 3, HW + 6, HH + 6); } else if (h.occ.length < 2 && s.house !== h.id) { ctx.strokeStyle = 'rgba(127,216,139,0.7)'; ctx.lineWidth = 2; ctx.strokeRect(x0 - 3, y0 - 3, HW + 6, HH + 6); } }
         ctx.fillStyle = '#5a6070'; ctx.fillRect(h.x - 5, y0 + HH - 10, 10, 10);      // door
       });
@@ -303,9 +362,13 @@
       ctx.fillStyle = '#8b93a5'; ctx.font = '11px monospace';
       ctx.fillText(this.phase === 'day' ? (frac < 0.25 ? 'DUSK IS COMING' : 'DAY: TAP A VILLAGER, THEN A HOUSE') : this.phase === 'night' ? 'NIGHT. THE DOORS ARE SHUT.' : 'MORNING. THE HEARSAY.', 14, 62);
       const outside = this.alive().filter((p) => p.state !== 'home').length, alone = this.alive().filter((p) => p.state === 'home' && this.houses[p.house].occ.length < 2).length;
-      if (this.phase === 'day') { ctx.fillStyle = outside + alone ? '#ff7a6a' : '#7fd88b'; ctx.textAlign = 'right'; ctx.fillText(outside + alone ? `${alone} ALONE, ${outside} OUTSIDE` : 'EVERYONE HAS COMPANY', 346, 78); ctx.textAlign = 'left'; }
+      if (this.phase === 'day') {
+        const edgeOld = target && this.settled(target);
+        ctx.fillStyle = outside + alone ? '#ff7a6a' : edgeOld ? '#7fd88b' : '#ffb347'; ctx.textAlign = 'right';
+        ctx.fillText(outside + alone ? `${alone} ALONE, ${outside} OUTSIDE` : edgeOld ? 'ALL PAIRED. AN OLD PAIR HOLDS THE EDGE' : 'ALL PAIRED. A NEW PAIR IS NEAREST THE FOREST', 346, 78); ctx.textAlign = 'left';
+      }
       // bottom: the message, and the hearsay in the morning
-      const BY = TOP + OY + 28 + 3 * ROW + DOOR + 30;
+      const BY = TOP + FOREST + OY + 28 + 3 * ROW + DOOR + 30;
       if (this.msg) { ctx.fillStyle = this.msg.col; ctx.font = 'bold 13px monospace'; ctx.textAlign = 'center'; ctx.fillText(this.msg.str, 180, BY); }
       if (this.phase === 'morning' || (this.phase === 'day' && this.night === 0 && this.t < 12 && this.state === 'playing')) {
         // each piece of news in its colour, long ones wrapped; then the hint that a tap goes on
@@ -320,12 +383,12 @@
       ctx.textAlign = 'center';
       if (this.state === 'ready') {
         ctx.fillStyle = 'rgba(8,9,12,0.9)'; ctx.fillRect(0, 70, 360, H);
-        const y = Math.round(Math.min(H, 640) * 0.34) + OY;
+        const y = Math.round(Math.min(H, 640) * 0.30) + OY;
         ctx.fillStyle = '#ffffff'; ctx.font = 'bold 22px monospace'; ctx.fillText('HEARSAY', 180, y);
         ctx.fillStyle = '#8b93a5'; ctx.font = '12px monospace'; ctx.fillText('GREY TOY: ONE VILLAGE, NO ART', 180, y + 22);
         ctx.fillStyle = '#c8cedb'; ctx.font = 'bold 12px monospace';
-        ['EVERY NIGHT THE THING TAKES', 'WHOEVER SLEEPS ALONE.', '', 'BY DAY: TAP A VILLAGER, TAP A HOUSE.', 'TWO TO A HOUSE. SOME REFUSE EACH OTHER.', 'EVERY MORNING YOU HEAR WHO FELL OUT.', '', `SEVEN NIGHTS. KEEP ${NEED} OF ${N} ALIVE.`].forEach((str, k) => ctx.fillText(str, 180, y + 56 + k * 18));
-        ctx.fillStyle = Math.sin(t * 4) > -0.3 ? '#ffd23a' : '#8a6c36'; ctx.font = 'bold 15px monospace'; ctx.fillText(this.touch ? 'TAP TO START' : 'CLICK TO START', 180, y + 214);
+        ['EVERY NIGHT THE THING TAKES', 'WHOEVER SLEEPS ALONE.', '', 'BY DAY: TAP A VILLAGER, TAP A HOUSE.', 'TWO TO A HOUSE. SOME REFUSE EACH OTHER.', 'EVERY MORNING YOU HEAR WHO FELL OUT.', '', 'IF NOBODY IS ALONE, IT KNOCKS AT THE', 'HOUSE NEAREST THE FOREST. AN OLD PAIR', '(CANDLE) KEEPS STILL. A NEW PAIR OPENS.', '', `SEVEN NIGHTS. KEEP ${NEED} OF ${N} ALIVE.`].forEach((str, k) => ctx.fillText(str, 180, y + 50 + k * 17));
+        ctx.fillStyle = Math.sin(t * 4) > -0.3 ? '#ffd23a' : '#8a6c36'; ctx.font = 'bold 15px monospace'; ctx.fillText(this.touch ? 'TAP TO START' : 'CLICK TO START', 180, y + 50 + 12 * 17 + 14);
       } else if (this.state !== 'playing') {
         const won = this.state === 'won', EY = Math.round(Math.min(H, 640) * 0.36) + OY;
         ctx.fillStyle = 'rgba(8,9,12,0.9)'; ctx.fillRect(0, 0, 360, H);
