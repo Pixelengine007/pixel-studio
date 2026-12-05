@@ -69,7 +69,7 @@
       let tries = 0; while (Object.keys(this.feuds).length < FEUDS0 && tries++ < 100) { const a = Math.floor(this.rand() * N), b = Math.floor(this.rand() * N); if (a !== b && !this.sameHouse(a, b)) this.feud(a, b); }
       this.night = 0; this.phase = 'day'; this.left = DAY_LEN(1); this.sel = null;
       this.news = ['THE THING TAKES WHOEVER SLEEPS ALONE.', 'TWO TO A HOUSE AND IT PASSES BY.', 'IF NOBODY IS ALONE IT KNOCKS AT THE HOUSE NEAREST THE FOREST.', 'AN OLD PAIR (CANDLE) KEEPS STILL. A NEW PAIR OPENS THE DOOR.', ...this.feudLines()];
-      this.msg = null; this.takenNow = []; this.dead = []; this.log = [];
+      this.msg = null; this.takenNow = []; this.dead = []; this.log = []; this.intro = true;
       this.touch = 'ontouchstart' in window || (navigator.maxTouchPoints || 0) > 0;
       this.registerTools();
       S.bindInput(this);
@@ -152,7 +152,7 @@
             if (d <= s) { p.x = w.x; p.y = w.y; p.path.shift(); s -= d; if (!p.path.length) { this.arrive(p); break; } } else { p.x += dx / d * s; p.y += dy / d * s; s = 0; }
           }
         });
-        if (S.input.pressed) this.tap(S.input.x / RES, S.input.y / RES);
+        if (S.input.pressed) { this.intro = false; this.tap(S.input.x / RES, S.input.y / RES); }
         if (this.left <= 0) this.dusk();
       } else if (this.phase === 'night') {
         this.left -= dt;
@@ -184,7 +184,7 @@
       // anyone still walking is outside when the light goes
       this.v.forEach((p) => { if (p.state === 'walk') { p.state = 'out'; p.target = null; p.path = []; p.door = null; } });
       const alone = this.alive().filter((p) => p.state !== 'home' || this.houses[p.house].occ.length < 2);
-      this.takenNow = alone.map((p, i) => { p.at = NIGHT_LEN - 1.2 - i * (3.2 / Math.max(1, alone.length)); return p; });
+      this.takenNow = alone.map((p, i) => { p.at = NIGHT_LEN - 1.2 - i * (3.2 / Math.max(1, alone.length)); p.why = p.state !== 'home' ? 'OUTSIDE' : 'ALONE'; return p; });
       this.knock = null;
       if (!alone.length) {
         // nobody to take: it knocks at the occupied house nearest the forest; an old pair keeps still, a new pair opens
@@ -192,14 +192,14 @@
         if (h) {
           const settled = this.settled(h), victim = settled ? null : h.occ[Math.floor(this.rand() * 2)];
           this.knock = { house: h.id, settled, victim, pair: h.occ.map((q) => q.name), at: NIGHT_LEN - 1.6, heard: false };
-          if (victim) { victim.at = NIGHT_LEN - 2.8; this.takenNow = [victim]; }
+          if (victim) { victim.at = NIGHT_LEN - 2.8; victim.why = ''; this.takenNow = [victim]; }
         }
       }
       this.log.push(['night', this.night, alone.map((p) => p.letter), this.knock ? [this.knock.house, this.knock.settled, this.knock.victim && this.knock.victim.letter] : null]);
     }
 
     dawn() {
-      const taken = this.takenNow.map((p) => p.name); this.takenNow = [];
+      const taken = this.takenNow.map((p) => p.name + (p.why ? ` (${p.why})` : '')); this.takenNow = [];
       this.houses.forEach((h) => { if (h.occ.length === 2) { const k = this.key(h.occ[0].id, h.occ[1].id); this.slept[k] = (this.slept[k] || 0) + 1; } });
       // quarrels: some of the pairs who shared a roof fall out; one of them storms out and the pair is a feud from now on
       const pairs = this.houses.filter((h) => h.occ.length === 2);
@@ -210,7 +210,8 @@
       this.news.push(taken.length ? `TAKEN IN THE NIGHT: ${taken.join(', ')}.` : 'NOBODY WAS TAKEN. THE DOORS STAYED SHUT.');
       if (this.knock) this.news.push(this.knock.settled ? `IT KNOCKED AT ${this.knock.pair[0]} AND ${this.knock.pair[1]}'S DOOR. THEY KEPT STILL.` : `IT KNOCKED AT ${this.knock.pair[0]} AND ${this.knock.pair[1]}'S DOOR. ${this.knock.victim.name} OPENED.`);
       this.knock = null;
-      out.forEach(([w, o]) => this.news.push(`${w} STORMED OUT ON ${o}. NEVER AGAIN.`));
+      if (out.length >= 3) this.news.push(`STORMED OUT: ${out.map(([w, o]) => `${w} ON ${o}`).join(', ')}. NEVER AGAIN, ANY OF THEM.`);
+      else out.forEach(([w, o]) => this.news.push(`${w} STORMED OUT ON ${o}. NEVER AGAIN.`));
       const alive = this.alive().length;
       if (alive < NEED) { this.finish(false); return; }
       if (this.night >= NIGHTS) { this.finish(true); return; }
@@ -347,7 +348,8 @@
         ctx.fillStyle = '#14161b'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(p.letter, p.x, p.y + 1);
         ctx.globalAlpha = 1;
       });
-      // feud lines from the selected villager to those who refuse them
+      // feud lines: faint ones from everyone who still needs a roof, when nobody is chosen; clear ones from the chosen villager
+      if (this.sel === null && this.phase === 'day') { ctx.strokeStyle = 'rgba(255,90,90,0.28)'; ctx.lineWidth = 1.5; this.alive().forEach((s) => { if (s.state === 'home' && this.houses[s.house] && this.houses[s.house].occ.length === 2) return; this.v.forEach((q) => { if (q.alive && q !== s && this.hasFeud(s.id, q.id)) { ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(q.x, q.y); ctx.stroke(); } }); }); }
       if (this.sel !== null && this.phase === 'day') { const s = this.v[this.sel]; ctx.strokeStyle = 'rgba(255,90,90,0.55)'; ctx.lineWidth = 1.5; this.v.forEach((q) => { if (q.alive && q !== s && this.hasFeud(s.id, q.id)) { ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(q.x, q.y); ctx.stroke(); } }); }
       // top strip: where we are in the week, the clock, the living
       ctx.fillStyle = '#0f1117'; ctx.fillRect(0, 0, 360, TOP - 4);
@@ -370,7 +372,7 @@
       // bottom: the message, and the hearsay in the morning
       const BY = TOP + FOREST + OY + 28 + 3 * ROW + DOOR + 30;
       if (this.msg) { ctx.fillStyle = this.msg.col; ctx.font = 'bold 13px monospace'; ctx.textAlign = 'center'; ctx.fillText(this.msg.str, 180, BY); }
-      if (this.phase === 'morning' || (this.phase === 'day' && this.night === 0 && this.t < 12 && this.state === 'playing')) {
+      if (this.phase === 'morning' || (this.phase === 'day' && this.night === 0 && this.intro && this.t < 14 && this.state === 'playing')) {
         // each piece of news in its colour, long ones wrapped; then the hint that a tap goes on
         const lines = [];
         this.news.forEach((s) => { const col = s.startsWith('TAKEN') ? '#ff7a6a' : s.includes('STORMED') ? '#ffb347' : '#c8cedb'; wrap(s, 48).forEach((l) => lines.push([l, col])); });
@@ -391,7 +393,7 @@
         ctx.fillStyle = Math.sin(t * 4) > -0.3 ? '#ffd23a' : '#8a6c36'; ctx.font = 'bold 15px monospace'; ctx.fillText(this.touch ? 'TAP TO START' : 'CLICK TO START', 180, y + 50 + 12 * 17 + 14);
       } else if (this.state !== 'playing') {
         const won = this.state === 'won', EY = Math.round(Math.min(H, 640) * 0.36) + OY;
-        ctx.fillStyle = 'rgba(8,9,12,0.9)'; ctx.fillRect(0, 0, 360, H);
+        ctx.fillStyle = 'rgba(8,9,12,0.97)'; ctx.fillRect(0, 0, 360, H);
         ctx.fillStyle = won ? '#7fd88b' : '#ff7a6a'; ctx.font = 'bold 20px monospace'; ctx.fillText(won ? 'THE SEVENTH DAWN' : 'TOO FEW TO BURY THE REST', 180, EY);
         ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13px monospace'; ctx.fillText(won ? `${this.alive().length} OF ${N} SAW THE THAW` : `${this.alive().length} LEFT AFTER NIGHT ${this.night}`, 180, EY + 30);
         ctx.font = '12px monospace'; ctx.fillStyle = '#c8cedb';
