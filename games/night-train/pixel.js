@@ -332,8 +332,11 @@
     // moonlight through the windows on the moon's side: slanted panes of cold light across the seats and the floor
     const moon = new Uint8Array(W2 * H2);
     for (let i = 0; i < NB; i++) { const ya = wy(ROW0 + i * PITCH + 12), yb = wy(ROW0 + i * PITCH + 38), mid = (ya + yb) / 2; for (let dx = 1; dx <= 128; dx++) { const x = wx(CX1) - dx, drop = Math.round(dx * 0.42); for (let y = ya + 3; y < yb - 3; y++) { if (Math.abs(y - mid) < 4) continue; const yy = y + drop; if (yy < H2 && inr[yy * W2 + x]) moon[yy * W2 + x] = 1; } } }
+    const vig = new Uint8Array(W * H), motes = [];      // the corners of the picture a step darker; and dust to drift in the light
+    for (let y = D1; y < H; y++) for (let x = 0; x < W; x++) { const nx = (x - 180) / 222, ny = (y - (D1 + H) / 2) / ((H - D1) * 0.6); if (nx * nx + ny * ny > 1) vig[y * W + x] = 1; }
+    for (let k = 0; k < 120; k++) motes.push([wx(66) + hash(k, 81) * (wx(294) - wx(66)), wy(140) + hash(k, 82) * (wy(585) - wy(140)), hash(k, 83) * 6.28]);
     const img = ctx.createImageData(W, H);
-    return { H, D0, D1, GY, top, moon, farT: rangeTile(31, 26, 9, 'hill', 2, false), nearT: rangeTile(47, 13, 4, 'pine', 1, true), mistT: mistBand(5), cloudT: cloudTile(9), b, wb, inr, Lv, posts, img, out32: new Uint32Array(img.data.buffer), gnd: streakTile(false, 11), tun: streakTile(true, 3), dir: 0, ph: 0, lastT: 0, bx: 0, prev: {}, cx: 0, cy: 0, camOK: false, snap: false, wasOpen: {}, pops: [], dust: [], dustT: 0, hadKey: false };
+    return { H, D0, D1, GY, top, moon, vig, motes, lamps, farT: rangeTile(31, 26, 9, 'hill', 2, false), nearT: rangeTile(47, 13, 4, 'pine', 1, true), mistT: mistBand(5), cloudT: cloudTile(9), b, wb, inr, Lv, posts, img, out32: new Uint32Array(img.data.buffer), gnd: streakTile(false, 11), tun: streakTile(true, 3), dir: 0, ph: 0, lastT: 0, bx: 0, prev: {}, cx: 0, cy: 0, camOK: false, snap: false, wasOpen: {}, pops: [], dust: [], dustT: 0, hadKey: false };
   }
 
   // ---------- people ----------
@@ -473,13 +476,57 @@
     else b.ell(x + 6, y - 41, 8.5, 8.5, 'ink', (px, py, nx, ny) => (nx > 0.1 && ny < -0.1 && nx * nx + ny * ny < 0.6 ? 5 : 3), 0, 3);
   }
 
+  // a shadow thrown along the floor from (x0, y0) to (x1, y1): one shade darker, once, and never on things that stand
+  function capsule(b, x0, y0, x1, y1, r) {
+    const k = 2.2, ax = x1 - x0, ay = (y1 - y0) * k, aa = ax * ax + ay * ay || 1;
+    for (let py = Math.floor(Math.min(y0, y1) - r / k); py <= Math.max(y0, y1) + r / k; py++) { if (py < 0 || py >= b.H) continue; for (let px = Math.floor(Math.min(x0, x1) - r); px <= Math.max(x0, x1) + r; px++) { if (px < 0 || px >= b.W) continue; const bx = px - x0, by = (py - y0) * k, uu = clamp((bx * ax + by * ay) / aa, 0, 1), ex = bx - ax * uu, ey = by - ay * uu, rr = r * (1 - 0.35 * uu), i = py * b.W + px; if (ex * ex + ey * ey <= rr * rr && b.ID[i] === 0 && b.EM[i] === 0 && b.S[i] > 0) b.S[i] -= 1; } }
+  }
+  // ---------- the start screen: the train crossing a viaduct under a great moon ----------
+  function titleArt(b, C, t, H) {
+    const D1 = C.D1, VH = H - D1, deck = D1 + Math.round(VH * 0.42), wY = deck + Math.round(VH * 0.14), R8 = b.R, S8 = b.S, EM = b.EM;
+    const P = (x, y, r, s) => { if (x >= 0 && x < W && y >= D1 && y < H) { const i = y * W + x; R8[i] = RI[r]; S8[i] = s; EM[i] = 1; } };
+    const box = (x, y, w, h, r, s) => b.rect(x, y, w, h, r, s, 0, 1);
+    // the sky in clean bands, stars that wink, the moon with two rings round it
+    for (let y = D1; y < H; y++) { const v = (y - D1) / (deck - D1 + 20), r = v < 0.72 ? RI.skyA : RI.skyB, s = v < 0.14 ? 1 : v < 0.3 ? 2 : v < 0.46 ? 3 : v < 0.6 ? 4 : v < 0.72 ? 5 : v < 0.84 ? 0 : v < 0.96 ? 1 : 2; for (let x = 0; x < W; x++) { const i = y * W + x; R8[i] = r; S8[i] = s; EM[i] = 1; } }
+    for (let k = 0; k < 80; k++) { const x = Math.round(hash(k, 91) * 359), y = D1 + 2 + Math.round(hash(k, 92) * (deck - D1) * 0.72); P(x, y, 'white', (Math.floor(t * 2 + k * 1.7) % 9) === 0 ? 5 : hash(k, 93) > 0.6 ? 4 : 2); }
+    const mx = 268, my = D1 + Math.round(VH * 0.17);
+    b.ell(mx, my, 60, 60, 'skyB', 0, 0, 1); b.ell(mx, my, 49, 49, 'skyB', 2, 0, 1); b.ell(mx, my, 37, 37, 'cream', (px, py, nx, ny) => (nx * 0.5 - ny * 0.6 > -0.3 ? 5 : 4), 0, 1);
+    [[-14, -8, 7, 5], [9, 12, 6, 4.5], [14, -15, 4, 3], [-7, 16, 4, 3], [-20, 6, 3, 2.4]].forEach(([a, c, rx, ry]) => b.ell(mx + a, my + c, rx, ry, 'cream', 3, 0, 1));
+    blit(b, C.cloudT, Math.floor(t * 4), my - 64); blit(b, C.cloudT, Math.floor(t * 2.5) + 300, my + 50);
+    // three ranges of hills, mist lying between them, all sliding by at their own speed
+    const layer = (ramp, sh, base, amp, f, sp, seed, rim) => { for (let x = 0; x < W; x++) { const h = Math.round(base + amp * fbm((x + t * sp) * f, seed)), hn = Math.round(base + amp * fbm((x + 1 + t * sp) * f, seed)); for (let y = deck - h; y < wY; y++) { const topPx = y === deck - h; P(x, y, topPx && rim && hn < h ? 'fog' : ramp, topPx ? (rim && hn < h ? 3 : sh + 2) : y < deck - h + 3 && hn < h ? sh + 1 : sh); } } };
+    const mist = (y0, th, sp, seed, sh) => { for (let x = 0; x < W; x++) { const o = Math.round(5 * fbm((x + t * sp) * 0.03, seed)); for (let y = y0 - o; y < y0 + th; y++) P(x, y, 'fog', sh); } };
+    layer('hill', 2, VH * 0.1, VH * 0.2, 0.011, 3, 5, true); mist(deck - Math.round(VH * 0.09), 9, 5, 21, 1);
+    layer('hill', 1, VH * 0.03, VH * 0.13, 0.019, 8, 9, true); mist(deck - Math.round(VH * 0.025), 7, 11, 23, 2);
+    layer('pine', 1, -VH * 0.03, VH * 0.07, 0.03, 16, 13, false);
+    // the river below, with the moon lying broken on it
+    for (let y = wY; y < H; y++) for (let x = 0; x < W; x++) { const d = y - wY, glint = (y % 4 === 1) && hash((x >> 3) + y * 7 + Math.floor(t * 1.5 + y * 0.3), 31) > 0.86; P(x, y, d < 2 ? 'reed' : 'water', d < 2 ? 2 : glint ? 3 : d < 18 ? 2 : 1); }
+    for (let y = wY + 3; y < H; y += 2) { const w = 10 + Math.round(hash(y + Math.floor(t * 4), 33) * 16), o = Math.round((hash(y * 3 + Math.floor(t * 4), 35) - 0.5) * 8); if (hash(y + Math.floor(t * 3), 37) > 0.25) box(mx - (w >> 1) + o, y, w, 1, 'cream', y < wY + 30 ? 4 : 3); }
+    // the viaduct: a deck on piers, an arch between each pair
+    for (let x = 0; x < W; x++) { const u = ((x + 16) % 72 - 36) / 30, pier = Math.abs(u) > 1, drop = pier ? wY - deck : 8 + Math.round(30 * (1 - Math.sqrt(1 - u * u))); for (let y = deck; y < deck + drop && y < wY + 2; y++) { const r = y - deck; P(x, y, 'stone', r === 0 ? 5 : r < 7 ? 3 : r === 7 ? 1 : pier ? (((x + 16) % 72) < 4 ? 1 : ((x + 16) % 72) > 68 ? 4 : (y - deck) % 14 === 0 ? 1 : 3) : 2); } }
+    box(0, deck - 3, W, 1, 'stone', 4); for (let x = 4; x < W; x += 12) box(x, deck - 3, 2, 3, 'stone', 3);
+    // the train: three carriages with every window lit, the tender, the engine and its lamp
+    const car = (x) => { box(x, deck - 22, 62, 2, 'ink', 4); box(x + 1, deck - 20, 60, 1, 'ink', 2); box(x, deck - 19, 62, 15, 'red', 1); box(x, deck - 19, 62, 1, 'red', 2); box(x, deck - 8, 62, 1, 'gold', 2); for (let k = 0; k < 6; k++) { box(x + 5 + k * 9, deck - 17, 6, 7, 'fire', 4); box(x + 5 + k * 9, deck - 17, 6, 1, 'fire', 5); } box(x + 6, deck - 4, 14, 4, 'ink', 0); box(x + 42, deck - 4, 14, 4, 'ink', 0); box(x + 62, deck - 12, 4, 3, 'ink', 1); };
+    [-50, 16, 82].forEach(car);
+    { const e = 148; box(e, deck - 17, 17, 13, 'ink', 2); box(e, deck - 19, 17, 2, 'ink', 0); box(e + 2, deck - 4, 12, 4, 'ink', 0);
+      box(e + 19, deck - 25, 13, 21, 'ink', 2); box(e + 17, deck - 27, 17, 2, 'ink', 4); box(e + 22, deck - 22, 7, 7, 'fire', 3); box(e + 22, deck - 22, 7, 1, 'fire', 5);
+      box(e + 32, deck - 19, 28, 15, 'ink', 2); box(e + 32, deck - 19, 28, 2, 'ink', 4); box(e + 38, deck - 23, 6, 4, 'ink', 3); box(e + 51, deck - 28, 5, 9, 'ink', 3); box(e + 50, deck - 29, 7, 2, 'ink', 4);
+      [e + 24, e + 38, e + 50].forEach((x) => { b.ell(x, deck - 5, 5, 5, 'ink', 0, 0, 1); b.ell(x, deck - 5, 2, 2, 'ink', 3, 0, 1); }); box(e + 60, deck - 8, 6, 8, 'ink', 1); box(e + 20, deck - 8, 38, 1, 'ink', 4);
+      box(e + 60, deck - 17, 4, 4, 'fire', 5); box(e + 64, deck - 17, 10, 4, 'fire', 4); box(e + 74, deck - 19, 16, 8, 'gold', 3); box(e + 90, deck - 21, 26, 12, 'gold', 2);
+      for (let k = 0; k < 10; k++) { const a = (t * 0.3 + k / 10) % 1, r = 4 + a * 15, y = deck - 34 - a * 52 + Math.sin(k * 2.1 + t) * 3; b.ell(e + 53 - a * 190, y, r * 1.4, r, 'cloud', a < 0.2 ? 5 : a < 0.55 ? 4 : 3, 0, 1); } }
+    // the lit windows, too, lie on the water
+    for (let y = wY + 4; y < Math.min(H, wY + 46); y += 3) for (let x = 21; x < 142; x += 9) if (hash(x + y * 5 + Math.floor(t * 2), 39) > 0.74) box(x, y, 5, 1, 'gold', y < wY + 16 ? 3 : 2);
+  }
+
   // ---------- one frame ----------
   function frame(sc, ctx) {
     const H = sc.H; if (!cache || cache.H !== H) cache = build(H, ctx);
     const C = cache, b = C.b, wbR = C.wb.R, wbS = C.wb.S, wbE = C.wb.EM, D1 = C.D1, VH = H - D1, t = sc.t, P = sc.p, cub = sc.cub;
     const playing = sc.state === 'playing', dark = sc.dark && playing, end = sc.state === 'won' || sc.state === 'lost';
-    const dying = dark && sc.darkT < 0.45, strobe = dark && (dying ? Math.floor(sc.darkT * 18) % 2 === 0 : (sc.darkT % 0.95) < 0.1);
-    const flicker = !sc.dark && playing && sc.lightT < 0.35 && Math.floor(sc.lightT * 22) % 2 === 0, lit = !dark && !flicker;
+    const strobe = dark && sc.darkT >= 0.6 && (sc.darkT % 0.95) < 0.1, flicker = false, lit = !dark;
+    // the dark comes down the carriage from the front as you enter a tunnel, lamp after lamp, and the light comes back the same way
+    const waveY = dark && sc.darkT < 0.5 ? wy(80) + (sc.darkT / 0.5) * 1320 : !sc.dark && playing && sc.tunnels > 0 && sc.lightT < 0.4 ? wy(80) + (sc.lightT / 0.4) * 1320 : -1;
+    const litAt = (wyp) => (waveY < 0 ? lit : dark ? wyp > waveY : wyp < waveY);
     const warn = !sc.dark && playing && sc.left < 1.3 && Math.floor(sc.left * 10) % 4 === 0 ? 1 : 0;      // the lamps falter just before a tunnel
     // you: where you are drawn (never standing on a bench; and one step back from the cubicle door once it is bolted)
     if (t < C.lastT) { C.wasOpen = {}; C.pops = []; C.dust = []; C.hadKey = false; C.prev = {}; }      // a new run
@@ -496,6 +543,13 @@
     const la = walking ? 1 : 0, tx = clamp(wx(hx) - W / 2 + Math.round(P.wx * 22 * la), 0, W2 - W), ty = clamp(wy(hyy) - 30 - Math.round(VH * 0.5) + Math.round(P.wy * 36 * la), 0, H2 - VH);      // it looks a little ahead of where you are going
     if (!C.camOK || C.snap || t < 0.05) { C.cx = tx; C.cy = ty; C.camOK = true; C.snap = false; } else { const k = 1 - Math.exp(-dt * 7); C.cx += (tx - C.cx) * k; C.cy += (ty - C.cy) * k; }
     const camX = Math.round(C.cx), camY = Math.round(C.cy), SX = (lx) => wx(lx) - camX, SY = (ly) => wy(ly) - camY + D1, seen = (sy) => sy > D1 - 20 && sy < H + 90;
+    if (sc.state === 'ready') {      // the start screen is a painting of the train on its viaduct, not the carriage
+      titleArt(b, C, t, H); b.R.set(C.top.R, 0); b.S.set(C.top.S, 0); b.EM.set(C.top.EM, 0); diorama(b, C, sc, t);
+      const o = C.out32, Rr = b.R, Ss = b.S; for (let i = 0, n = W * H; i < n; i++) o[i] = Rr[i] < 0 ? 0xff000000 : COL32[Rr[i] * 6 + Ss[i]];
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.putImageData(C.img, 0, 0); ui(sc, ctx, C, { SX, SY, moving: false }); return;
+    }
+    // a standing figure throws its shadow away from the nearest lamp; with the lamps out it is only a patch under the feet
+    const ground = (sx, sy, wxp, wyp) => { let best = null, bd = 78400; if (litAt(wyp)) C.lamps.forEach((q) => { const d = (q[0] - wxp) * (q[0] - wxp) + (q[1] + 70 - wyp) * (q[1] + 70 - wyp); if (d < bd) { bd = d; best = q; } }); if (!best) { shadow(b, sx, sy - 1, 14, 4); return; } const d = Math.sqrt(bd) || 1, len = clamp(12 + d * 0.17, 12, 48); capsule(b, sx, sy - 1, sx + (wxp - best[0]) / d * len, sy - 1 + (wyp - best[1] - 70) / d * len * 0.6, 11); };
     for (let y = D1; y < H; y++) { const s = (camY + y - D1) * W2 + camX, d = y * W; b.R.set(wbR.subarray(s, s + W), d); b.S.set(wbS.subarray(s, s + W), d); b.EM.set(wbE.subarray(s, s + W), d); }
     b.ID.fill(0); b.L.fill(0); b.box = {};
     // outside: the ground, or the tunnel wall, going by; and the track between the carriages
@@ -509,8 +563,8 @@
     if (lit) [120, 228].forEach((lx) => b.rect(SX(lx), SY(622), 30, 12, 'fire', (px, py) => (py < SY(622) + 2 ? 2 : 3), 0, 1));      // skylights of the carriage you came from
     // everything that stands on the floor, back to front
     const items = [], eyes = [];
-    C.posts.forEach((q) => { const sy = SY(q.y); if (seen(sy)) items.push({ y: q.y + 12.6, f: () => post(b, SX(q.lx), sy, q.body, lit && !(warn && hash(q.lx + q.y, 4) > 0.4), q.n) }); });
-    sc.cases.forEach((c, k) => { const sy = SY(c.y + 9); if (seen(sy)) items.push({ y: c.y + 9, f: () => { shadow(b, SX(c.x) + 2, sy - 1, 21, 4); luggage(b, SX(c.x), sy, k, c.open || !lit, 30 + k, t, c.open); } }); });
+    C.posts.forEach((q) => { const sy = SY(q.y); if (seen(sy)) items.push({ y: q.y + 12.6, f: () => post(b, SX(q.lx), sy, q.body, litAt(wy(q.y)) && !(warn && hash(q.lx + q.y, 4) > 0.4), q.n) }); });
+    sc.cases.forEach((c, k) => { const sy = SY(c.y + 9); if (seen(sy)) items.push({ y: c.y + 9, f: () => { shadow(b, SX(c.x) + 2, sy - 1, 21, 4); luggage(b, SX(c.x), sy, k, c.open || !litAt(wy(c.y)), 30 + k, t, c.open); } }); });
     sc.pass.forEach((q) => {
       const up = q.wrong && q.state !== 'sit', o = { id: 10 + q.id }; let x = q.x, y = q.y;
       if (!up) { x = q.seat.x; y = q.seat.y - 12; o.sit = 1; o.blink = ((t * 0.31 + q.id * 0.173) % 1) < 0.035; o.breath = ((t * 0.42 + q.id * 0.29) % 1) < 0.45; const ddx = P.x - x; o.look = Math.hypot(ddx, P.y - q.seat.y) < 110 ? (ddx < -10 ? -1 : ddx > 10 ? 1 : 0) : ((t * 0.07 + q.id * 0.37) % 1) < 0.16 ? (q.id & 1 ? 1 : -1) : 0; if (q.cast === 2 || q.cast === 9) o.nod = Math.round(1 + Math.sin(t * 0.9 + q.id)); if (q.cast === 5) o.swing = Math.floor(t * 2.5) & 1; }      // they breathe, and their eyes follow you when you are near: all of them, false or not
@@ -518,9 +572,9 @@
       else { o.up = 1; const pv = C.prev[q.id], went = pv && (Math.abs(pv[0] - q.x) + Math.abs(pv[1] - q.y) > 0.01); if (went) { q._ph = (q._ph || 0) + dt * 3; o.walk = q._ph; x += Math.sin(q._ph * Math.PI) * 0.8; } o.reach = q.holding || Math.hypot(q.x - P.x, q.y - P.y) < 46; if (q._fw !== undefined) o.walk = q._fw; }
       C.prev[q.id] = [q.x, q.y];
       const sx = SX(x) + (up && q.stun > 0 ? Math.round(Math.sin(t * 22) * 3) : 0), sy = SY(y);
-      if (seen(sy)) items.push({ y: up ? y : q.seat.y - 12.5, f: () => { if (!dark || strobe) { shadow(b, sx, sy - 1, 14, 4); if (o.sit) shadow(b, sx + 3, sy - 28, 18, 14); } const ey = person(b, sx, sy, CAST[q.cast], o); if (up || (end && q.wrong)) eyes.push({ q, x: sx, y: ey, fy: sy }); } });
+      if (seen(sy)) items.push({ y: up ? y : q.seat.y - 12.5, f: () => { if (!dark || strobe) { if (o.sit) { shadow(b, sx, sy - 1, 14, 4); shadow(b, sx + 3, sy - 28, 18, 14); } else ground(sx, sy, wx(x), wy(y)); } const ey = person(b, sx, sy, CAST[q.cast], o); if (up || (end && q.wrong)) eyes.push({ q, x: sx, y: ey, fy: sy }); } });
     });
-    items.push({ y: P.y, f: () => { shadow(b, SX(hx), SY(hyy) - 1, 14, 4); hero(b, SX(hx) + (playing && P.held > 0 ? (Math.floor(t * 20) & 1) * 2 - 1 : 0), SY(hyy), C.dir, C.ph, { moving, sit: sitting, blink: ((t * 0.37) % 1) < 0.045, search: playing && sc.searching && !walking ? 1 + (Math.floor(t * 7) & 1) * 2 : 0, breath: Math.floor(t * 1.3) & 1, flash: sc.state === 'lost' || (playing && P.held > 0 && Math.floor(t * 16) % 2 === 1) }); } });
+    items.push({ y: P.y, f: () => { if (sitting) shadow(b, SX(hx), SY(hyy) - 1, 14, 4); else ground(SX(hx), SY(hyy), wx(hx), wy(hyy)); hero(b, SX(hx) + (playing && P.held > 0 ? (Math.floor(t * 20) & 1) * 2 - 1 : 0), SY(hyy), C.dir, C.ph, { moving, sit: sitting, blink: ((t * 0.37) % 1) < 0.045, search: playing && sc.searching && !walking ? 1 + (Math.floor(t * 7) & 1) * 2 : 0, breath: Math.floor(t * 1.3) & 1, flash: sc.state === 'lost' || (playing && P.held > 0 && Math.floor(t * 16) % 2 === 1) }); } });
     // the cubicle door: open it lies back against the wall; bolted it stands across the gap; broken it lies on the tiles
     { const y0 = cub.y0, dx = SX(157), dy = SY(y0 + 9), dh = wy(y0 + 41) - wy(y0 + 9);
       if (!seen(dy + 40)) { /* off screen */ }
@@ -534,28 +588,31 @@
       if (sc.state === 'won') { const x0 = SX(168), y0 = SY(88) + 5, h = wy(112) - wy(88) - 5; b.rect(x0, y0, 60, h, 'deep', 0, 0, 1); b.rect(x0, y0, 9, h, 'plank', (px) => (px === x0 + 8 ? 1 : 2), 0, 3); } } }
     sc.rings.forEach((r) => { const rr = (8 + r.r * r.a / 0.6) * Z, sx = SX(r.x), sy = SY(r.y) - 5; ring(b, sx, sy, rr, 'white', r.a < 0.3 ? 4 : 2, 6); ring(b, sx, sy, rr + 1, 'white', r.a < 0.3 ? 4 : 2, 6); });
     // their eyes: pale when they are near, red when they are very near; a lamp passing shows them all
-    eyes.forEach((e) => { const d = Math.hypot(e.q.x - P.x, e.q.y - P.y), show = end ? e.q.wrong : dark && (d <= 130 || strobe); if (!show) return; const red = end || d < 60, rp = red ? 'red' : 'white', sh = (px, py) => (red ? (py === e.y + 1 ? 5 : 4) : 5); b.rect(e.x - 7, e.y + 1, 3, 3, rp, sh, 0, 1); b.rect(e.x + 4, e.y + 1, 3, 3, rp, sh, 0, 1); if (end) { ring(b, e.x, e.fy - 33, 40, 'red', 4, 0); ring(b, e.x, e.fy - 33, 41, 'red', 4, 0); } });
+    eyes.forEach((e) => { const d = Math.hypot(e.q.x - P.x, e.q.y - P.y), show = end ? e.q.wrong : dark && (d <= 130 || strobe); if (!show) return; const red = end || d < 60, rp = red ? 'red' : 'white', sh = (px, py) => (red ? (py === e.y + 1 ? 5 : 4) : 5); b.rect(e.x - 8, e.y, 5, 5, red ? 'red' : 'fog', 2, 0, 1); b.rect(e.x + 3, e.y, 5, 5, red ? 'red' : 'fog', 2, 0, 1); b.rect(e.x - 7, e.y + 1, 3, 3, rp, sh, 0, 1); b.rect(e.x + 4, e.y + 1, 3, 3, rp, sh, 0, 1); if (end) { ring(b, e.x, e.fy - 33, 40, 'red', 4, 0); ring(b, e.x, e.fy - 33, 41, 'red', 4, 0); } });
     // in the dark you see a few steps around you and no further
     if (dark) { const vx = SX(hx), vy = SY(hyy) - 20, L = b.L; for (let y = Math.max(D1, vy - 112); y <= Math.min(H - 1, vy + 112); y++) for (let x = Math.max(0, vx - 112); x <= Math.min(W - 1, vx + 112); x++) { const d2 = (x - vx) * (x - vx) + (y - vy) * (y - vy); if (d2 < 12544) L[y * W + x] = d2 < 4624 ? 3 : d2 < 8464 ? 2 : 1; } }
+    // dust in the air: it shows where a lamp is near, and in the moonlight
+    C.motes.forEach((m, k) => { const mx = Math.round(m[0] + Math.sin(t * 0.5 + m[2]) * 9), my = Math.round(m[1] + Math.cos(t * 0.37 + m[2] * 1.7) * 7 - ((t * 5 + m[2] * 20) % 40)), sx = mx - camX, sy = my - camY + D1; if (sx < 0 || sx >= W || sy < D1 || sy >= H || !litAt(my)) return; const wi = my * W2 + mx; if (C.Lv[wi] >= 2) { if ((k + Math.floor(t * 3)) % 3) b.put(sx, sy, 'fire', 3, 0, 1); } else if (C.moon[wi]) b.put(sx, sy, 'fog', 4, 0, 1); });
     // the strip along the top goes back over anything that reached into it, then gets its hills, train and tunnels
     b.R.set(C.top.R, 0); b.S.set(C.top.S, 0); b.EM.set(C.top.EM, 0);
     diorama(b, C, sc, t);
     // light in clean steps
-    const R8 = b.R, S8 = b.S, EM = b.EM, ID = b.ID, L = b.L, inr = C.inr, Lv = C.Lv, moon = C.moon, o32 = C.out32;
+    const R8 = b.R, S8 = b.S, EM = b.EM, ID = b.ID, L = b.L, inr = C.inr, Lv = C.Lv, moon = C.moon, vig = C.vig, o32 = C.out32;
     const dim = sc.state === 'ready' ? 1 : end ? Math.min(2, 1 + Math.floor(sc.endT * 4)) : 0, g = strobe ? 2 : flicker ? 1 : 0, cold = dark && !strobe ? COLD32 : COL32, outAdd = dark ? (strobe ? 1 : -1) : 0;
     for (let i = 0, n = D1 * W; i < n; i++) { const r = R8[i]; o32[i] = r < 0 ? 0xff000000 : COL32[r * 6 + S8[i]]; }
     for (let y = D1; y < H; y++) { let i = y * W, wi = (camY + y - D1) * W2 + camX;
+      const wyp = camY + y - D1, lr = litAt(wyp), gr = lr ? 0 : Math.max(g, waveY >= 0 && Math.abs(wyp - waveY) < 26 ? 1 : 0), coldR = !lr && !strobe ? COLD32 : COL32, outR = lr ? 0 : strobe ? 1 : -1, mrow = lr && fbm((wyp + t * 240) * 0.0035, 7) > 0.42;      // this row: lit or not yet; and whether a tree is between it and the moon just now
       for (let x = 0; x < W; x++, i++, wi++) {
         let r = R8[i]; if (r < 0) { o32[i] = 0xff000000; continue; }
         const em = EM[i]; let sh, lut = COL32;
         if (em === 1) sh = S8[i];
-        else if (!inr[wi]) { sh = em === 2 ? 0 : S8[i] + (lit ? Lv[wi] : outAdd) - dim; lut = cold; }
-        else if (lit) {      // lamp pools in a dim carriage; where the moon falls and no lamp reaches, the same colours cold (people keep their own colours, one step brighter, so nobody looks dead who is not)
+        else if (!inr[wi]) { sh = em === 2 ? 0 : S8[i] + (lr ? Lv[wi] - vig[i] : outR) - dim; lut = coldR; }
+        else if (lr) {      // lamp pools in a dim carriage; where the moon falls and no lamp reaches, the same colours cold (people keep their own colours, one step brighter, so nobody looks dead who is not)
           if (em === 2) sh = 0; else if (em === 3) sh = S8[i] - dim;
-          else { const lv = Lv[wi]; if (moon[wi] && lv < 2) { sh = S8[i] + lv - warn - dim; if (!ID[i]) lut = COLD32; } else sh = S8[i] + (ID[i] && lv > 2 ? 2 : lv) - 1 - warn - dim; }
+          else { const lv = Lv[wi]; if (mrow && moon[wi] && lv < 2) { sh = S8[i] + lv - warn - dim; if (!ID[i]) lut = COLD32; } else sh = S8[i] + (ID[i] && lv > 2 ? 2 : lv) - 1 - warn - dim - (ID[i] ? 0 : vig[i]); }
         }
         else {
-          let lv = L[i] | 0; if (lv < g) lv = g; lut = cold;
+          let lv = L[i] | 0; if (lv < gr) lv = gr; lut = coldR;
           if (lv === 0) { let s0 = S8[i]; if (ID[i] >= 10 && ID[i] < 30) { r = wbR[wi]; s0 = wbS[wi]; } else if (em === 2) s0 = 0; sh = s0 >= 4 ? 2 : s0 >= 3 ? 1 : 0; }
           else sh = em === 2 ? 0 : S8[i] + lv - 2;
         }
@@ -622,9 +679,9 @@
       else if (D && T === 2) lines(ctx, [['TWO OF THEM THIS TIME', RED], ['TO HIDE, SIT BY A REAL ONE', PALE]], hy);
       else if (D && T === 3 && sc.darkT < 4) lines(ctx, [['AISLE BLOCKED? USE THE SEATS', PALE]], hy);
     } else if (sc.state === 'ready') {
-      const y = D1 + 16;
-      text(ctx, 'THE NIGHT', 180, y, 3, PALE); text(ctx, 'TRAIN', 180, y + 28, 7, GOLD, '#480c1c');
-      text(ctx, 'CHAPTER ONE', 180, y + 88, 2, DIMC);
+      const y = H - 348;
+      text(ctx, 'THE NIGHT', 14, D1 + 12, 3, PALE, '#04030a', 'left'); text(ctx, 'TRAIN', 14, D1 + 38, 6, GOLD, '#480c1c', 'left');
+      text(ctx, 'CHAPTER ONE', 16, D1 + 90, 2, DIMC, '#04030a', 'left');
       panel(ctx, 8, y + 116, 344, 146);
       text(ctx, 'SHE NEVER GOT OFF THIS TRAIN', 180, y + 126, 2, '#ec5550', null);
       ['FIND THE KEY IN THE LUGGAGE.', 'UNLOCK THE DOOR UP FRONT.', 'IN THE TUNNELS, SOME GET UP', 'AND GO WHERE THEY SAW YOU.', 'TO HIDE, SIT BY A REAL ONE.'].forEach((s, k) => text(ctx, s, 180, y + 152 + k * 20, 2, PALE, null));

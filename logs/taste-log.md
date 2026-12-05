@@ -38,3 +38,4 @@
 | 5 Dec 2026 | Night Train chapter one, close-up build | Not there yet | "Improve" | One word, no target. Read as: it does not feel alive and finished enough. Answered with life and feedback, rules untouched; asked what bothers him most |
 | 5 Dec 2026 | Night Train chapter one, after the life-and-feedback pass | Wants the play itself better | "improve the game play" | Polish was not the point. What you do in a run has to be more of a game |
 | 5 Dec 2026 | Night Train chapter one, with the hiding rule | Asks for an art review | "Review the game and improve the art" | No complaint about the new rule in this message. The picture is what he wants better |
+| 5 Dec 2026 | Night Train chapter one, after the character pass | Wants a leap, not a step | "it still can be a lot better, take it to the next level, give it the wow facor, you are alowed to take youre time" | Careful passes do not impress him. He wants something you notice in the first second |

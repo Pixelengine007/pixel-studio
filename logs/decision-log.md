@@ -319,3 +319,12 @@ Not checkable by me: sound, real phone speed, and whether the doing is fun.
 - **Drawing:** rounded shoulders, a darker inner line between arm and body and at the cuff, costume details that tell people apart at a glance (the nun's cross, the officer's epaulettes, ties, the boy's sailor collar, a sash, a belt).
 - **Not done:** side and back views for the passengers (the risen still face you while they walk; that is deliberate and cheaper), and a proper turn-around when you change direction.
 - Drawing only; rules untouched. Bot test passes.
+
+## 2026-12-05 — The Night Train: the "wow" pass
+- **Thomas:** "it still can be a lot better, take it to the next level, give it the wow facor". My reading: the passes so far made it correct; none of them gave a moment you would show somebody. So this pass is about moments and about the first second.
+- **A painted start screen.** The train crossing a viaduct under a great moon: three ranges of hills sliding by at their own speeds, mist between them, every carriage window lit, the engine's lamp and smoke, the moon broken on the river. This is the Night Ferry kind of picture that the top-down carriage can never be, and it is the first thing a player or a clip viewer sees.
+- **The dark arrives.** Entering a tunnel no longer flickers: the darkness comes down the carriage from the front in half a second, lamp after lamp going out, and the light returns the same way.
+- **Light that moves.** The moonlight on the seats is broken by trees passing outside, so the panes come and go down the carriage. Standing figures throw a shadow away from the nearest lamp, and it swings round as you walk past. Dust drifts in the lamplight and the moonlight. The corners of the picture are a step darker.
+- **Their eyes glow** (a dim ring round each).
+- All of it is drawing; the rules are untouched. Bot test passes; 4.3 to 4.5 ms a frame; 60 fps; no errors on three screen sizes.
+- **Honest limit:** I judged all of this from still pictures. The sweep of the dark, the moving moonlight and the swinging shadows are things of motion, and whether they land is for Thomas to see.
