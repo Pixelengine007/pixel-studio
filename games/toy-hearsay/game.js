@@ -1,6 +1,6 @@
 // GREY-BOX TOY: Hearsay. Plain shapes, no art. A village in winter seen from above, one screen.
 // What is being tested (the doing, not the look):
-//   1. By day you move people: tap a villager, tap a house, they walk there. Two beds in every house.
+//   1. By day you move people: tap a villager, tap a house, they walk there along the lanes. Two beds in every house.
 //   2. At night the thing takes everyone who sleeps alone, and everyone still outside. Nobody who shares a roof is touched.
 //   3. Feuds: some pairs refuse to share a roof. A refused villager is turned away at the door and stands outside.
 //      Every night some of the pairs who shared a roof quarrel; in the morning one of them storms out and the two never share again.
@@ -10,14 +10,13 @@
   'use strict';
   const S = window.Studio, RES = 2, TAU = Math.PI * 2;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  const N = 12, NIGHTS = 7, NEED = 6, WALK = 95, NIGHT_LEN = 5.5, MORNING_LEN = 4.2, FEUDS0 = 3;
+  const N = 12, NIGHTS = 7, NEED = 6, WALK = 110, NIGHT_LEN = 5.5, MORNING_LEN = 4.2, FEUDS0 = 3;
   const DAY_LEN = (night) => 19 - night;                                  // seconds of daylight before night 1, 2, ... 7
   const QUARRELS = [0, 1, 2, 2, 3, 3, 4, 4];                              // how many sharing pairs fall out in night 1..7
-  const HW = 76, HH = 54, TOP = 92;
-  const HOUSE_POS = [];                                                   // ten houses: three columns, three rows, and one at the bottom middle
-  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) HOUSE_POS.push({ x: 70 + c * 110, y: TOP + 28 + r * 104 });
-  HOUSE_POS.push({ x: 180, y: TOP + 28 + 3 * 104 });
-  const NAMES = 'ABCDEFGHJKLM'.split('');
+  const HW = 76, HH = 54, TOP = 92, ROW = 104, DOOR = HH / 2 + 12;        // DOOR: how far below a house's centre its door line (the lane) runs
+  const COLS = [70, 180, 290], LANES_X = [125, 235];                      // house columns, and the two corridors between them
+  // the twelve, by initial: the circles show the letter, the hearsay uses the name
+  const NAMES = ['ANNA', 'BRAM', 'COR', 'DIRK', 'ELS', 'FENNA', 'GERRIT', 'HENDRIK', 'JAN', 'KLAAS', 'LOTTE', 'MARTA'];
 
   S.defineSfx('tap', [{ type: 'sine', f0: 520, f1: 480, at: 0, dur: 0.05, vol: 0.08 }]);
   S.defineSfx('go', [{ type: 'triangle', f0: 330, f1: 440, at: 0, dur: 0.08, vol: 0.09 }]);
@@ -30,6 +29,9 @@
   S.defineSfx('won', [523, 659, 784, 1047].map((f, i) => ({ type: 'triangle', f0: f, f1: f, at: i * 0.1, dur: 0.22, vol: 0.12 })));
   S.defineSfx('lost', [{ type: 'sawtooth', f0: 200, f1: 50, at: 0, dur: 0.8, vol: 0.14 }]);
 
+  // split a line of text on spaces so that no piece is longer than max characters
+  const wrap = (str, max) => { const out = []; let line = ''; str.split(' ').forEach((w) => { if (line && (line + ' ' + w).length > max) { out.push(line); line = w; } else line = line ? line + ' ' + w : w; }); if (line) out.push(line); return out; };
+
   let current = null, started = false, runs = 0;
 
   class Toy extends Phaser.Scene {
@@ -38,15 +40,21 @@
     create() {
       current = this;
       this.H = S.view.height;
+      this.OY = Math.floor(clamp((this.H - 640) / 2, 0, 90));             // on a tall phone the village sits a little lower, not pressed against the top
       if (!S.fixed) { runs += 1; S.seed = (Date.now() % 1000003) + runs * 7919; }
       if (!window.__hsHooked) { window.__hsHooked = true; this.game.events.on('postrender', () => current && current.draw()); }
       this.rand = S.rng(S.seed); this.fx = S.rng(S.seed * 7 + 3);
       this.t = 0; this.state = S.fixed || started ? 'playing' : 'ready'; this.endT = 0;
-      this.houses = HOUSE_POS.map((p, i) => ({ id: i, x: p.x, y: p.y, occ: [] }));
+      // ten houses: three columns by three rows, and one at the bottom in the middle
+      const pos = [];
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) pos.push({ x: COLS[c], y: TOP + this.OY + 28 + r * ROW, row: r });
+      pos.push({ x: COLS[1], y: TOP + this.OY + 28 + 3 * ROW, row: 3 });
+      this.houses = pos.map((p, i) => ({ id: i, x: p.x, y: p.y, row: p.row, occ: [] }));
+      this.laneY = [0, 1, 2, 3].map((r) => TOP + this.OY + 28 + r * ROW + DOOR);
       const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(this.rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
       // twelve villagers: four pairs share a roof, four sleep alone, two houses stand empty
       const hs = shuffle(this.houses.slice());
-      this.v = NAMES.map((name, id) => ({ id, name, alive: true, house: null, x: 0, y: 0, tx: 0, ty: 0, state: 'home', target: null, slot: 0, fade: 0 }));
+      this.v = NAMES.map((name, id) => ({ id, name, letter: name[0], alive: true, house: null, door: null, x: 0, y: 0, path: [], state: 'home', target: null, slot: 0, fade: 0 }));
       const order = shuffle(this.v.slice());
       for (let k = 0; k < 4; k++) { this.place(order[k * 2], hs[k]); this.place(order[k * 2 + 1], hs[k]); }
       for (let k = 8; k < 12; k++) this.place(order[k], hs[k - 4]);
@@ -65,26 +73,52 @@
     hasFeud(a, b) { return !!this.feuds[this.key(a, b)]; }
     sameHouse(a, b) { return this.v[a].house !== null && this.v[a].house === this.v[b].house; }
     alive() { return this.v.filter((p) => p.alive); }
-    say(str, col) { this.msg = { str, col: col || '#ffffff', t: 2.4 }; }
+    say(str, col) { this.msg = { str, col: col || '#ffffff', t: 2.6 }; }
     feudLines() { return Object.keys(this.feuds).map((k) => k.split(':').map((s) => this.v[+s].name)).map(([a, b]) => `${a} AND ${b} WILL NOT SHARE A ROOF.`); }
     slotPos(h, slot) { return { x: h.x + (slot === 0 ? -17 : 17), y: h.y + 4 }; }
+    doorPos(h) { return { x: h.x, y: h.y + DOOR }; }
 
-    place(p, h) { const slot = h.occ.length === 0 || h.occ[0].slot === 1 ? 0 : 1; p.house = h.id; p.slot = slot; h.occ.push(p); const q = this.slotPos(h, slot); p.x = q.x; p.y = q.y; p.state = 'home'; p.target = null; }
+    place(p, h) { const slot = h.occ.length === 0 || h.occ[0].slot === 1 ? 0 : 1; p.house = h.id; p.door = null; p.slot = slot; h.occ.push(p); const q = this.slotPos(h, slot); p.x = q.x; p.y = q.y; p.state = 'home'; p.target = null; p.path = []; }
     leave(p) { if (p.house === null) return; const h = this.houses[p.house]; h.occ = h.occ.filter((q) => q !== p); p.house = null; }
+    // stand outside a house's door; people already standing there step aside so that everyone can be seen and tapped
+    standOut(p, h) {
+      const k = this.v.filter((q) => q.alive && q !== p && q.state === 'out' && q.door === h.id).length;
+      p.state = 'out'; p.door = h.id; p.target = null; p.path = []; p.x = h.x + ([0, 26, -26, 52, -52][k] || 0); p.y = h.y + DOOR;
+    }
     houseAt(x, y) { return this.houses.find((h) => Math.abs(x - h.x) <= HW / 2 + 6 && Math.abs(y - h.y) <= HH / 2 + 6) || null; }
     villagerAt(x, y) { let best = null, bd = 22; this.v.forEach((p) => { if (!p.alive) return; const d = Math.hypot(p.x - x, p.y - y); if (d < bd) { bd = d; best = p; } }); return best; }
+
+    // the way from where a villager stands to a house's door, along the lanes under the houses and the two corridors between the columns
+    route(p, h) {
+      const goal = this.doorPos(h), path = [];
+      let x = p.x, y = p.y;
+      if (p.state === 'home' && p.house !== null) { const d = this.doorPos(this.houses[p.house]); path.push(d); x = d.x; y = d.y; }      // step out of the door first
+      const onLane = this.laneY.findIndex((ly) => Math.abs(y - ly) < 1);
+      if (onLane < 0) {
+        // sent again while walking: in a corridor between rows, go on to the goal's lane, then along it;
+        // still between bed and door, step down to the nearest lane first
+        const cx = LANES_X.reduce((a, b) => (Math.abs(b - x) < Math.abs(a - x) ? b : a));
+        if (Math.abs(x - cx) > 2) { const ly = this.laneY.reduce((a, b) => (Math.abs(b - y) < Math.abs(a - y) ? b : a)); path.push({ x, y: ly }); y = ly; return path.concat(this.route({ x, y, state: 'out', house: null }, h)); }
+        path.push({ x: cx, y: goal.y }); path.push(goal); return path;
+      }
+      if (Math.abs(y - goal.y) < 1) { path.push(goal); return path; }                                                                       // same lane: walk along it
+      const cx = LANES_X.reduce((a, b) => (Math.abs(b - x) + Math.abs(b - goal.x) < Math.abs(a - x) + Math.abs(a - goal.x) ? b : a));     // the shorter corridor
+      path.push({ x: cx, y }); path.push({ x: cx, y: goal.y }); path.push(goal);
+      return path;
+    }
 
     // tap a villager, then tap a house: they walk to its door
     send(p, h) {
       if (p.house === h.id && p.state === 'home') { this.sel = null; return; }
-      this.leave(p); p.state = 'walk'; p.target = h.id; p.tx = h.x; p.ty = h.y + HH / 2 + 12; this.sel = null; S.sfx('go');
-      this.log.push(['send', p.name, h.id, Math.round(this.t * 10) / 10]);
+      const path = this.route(p, h);
+      this.leave(p); p.state = 'walk'; p.door = null; p.target = h.id; p.path = path; this.sel = null; S.sfx('go');
+      this.log.push(['send', p.letter, h.id, Math.round(this.t * 10) / 10]);
     }
     arrive(p) {
       const h = this.houses[p.target]; p.target = null;
       const foe = h.occ.find((q) => this.hasFeud(p.id, q.id));
-      if (h.occ.length >= 2) { this.log.push(['full', p.name, h.id, Math.round(this.t * 10) / 10]); p.state = 'out'; p.x = h.x; p.y = h.y + HH / 2 + 12; S.sfx('refuse'); this.say(`NO ROOM FOR ${p.name}`, '#ff7a6a'); return; }
-      if (foe) { this.log.push(['refused', p.name, foe.name, h.id, Math.round(this.t * 10) / 10]); p.state = 'out'; p.x = h.x; p.y = h.y + HH / 2 + 12; S.sfx('refuse'); this.say(`${foe.name} WILL NOT LET ${p.name} IN`, '#ff7a6a'); return; }
+      if (h.occ.length >= 2) { this.log.push(['full', p.letter, h.id, Math.round(this.t * 10) / 10]); this.standOut(p, h); S.sfx('refuse'); this.say(`NO ROOM FOR ${p.name}`, '#ff7a6a'); return; }
+      if (foe) { this.log.push(['refused', p.letter, foe.letter, h.id, Math.round(this.t * 10) / 10]); this.standOut(p, h); S.sfx('refuse'); this.say(`${foe.name} WILL NOT LET ${p.name} IN`, '#ff7a6a'); return; }
       this.place(p, h); S.sfx('door');
     }
 
@@ -98,8 +132,16 @@
       this.v.forEach((p) => { if (p.fade > 0) p.fade = Math.max(0, p.fade - dt * 0.9); });
       if (this.phase === 'day') {
         this.left -= dt;
-        // walkers
-        this.v.forEach((p) => { if (p.state !== 'walk') return; const dx = p.tx - p.x, dy = p.ty - p.y, d = Math.hypot(dx, dy), s = WALK * dt; if (d <= s) { p.x = p.tx; p.y = p.ty; this.arrive(p); } else { p.x += dx / d * s; p.y += dy / d * s; } });
+        // walkers follow their path, waypoint by waypoint; a leftover of this frame's step carries into the next leg
+        this.v.forEach((p) => {
+          if (p.state !== 'walk') return;
+          let s = WALK * dt;
+          while (s > 0 && p.state === 'walk') {
+            const w = p.path[0]; if (!w) { this.arrive(p); break; }
+            const dx = w.x - p.x, dy = w.y - p.y, d = Math.hypot(dx, dy);
+            if (d <= s) { p.x = w.x; p.y = w.y; p.path.shift(); s -= d; if (!p.path.length) { this.arrive(p); break; } } else { p.x += dx / d * s; p.y += dy / d * s; s = 0; }
+          }
+        });
         if (S.input.pressed) this.tap(S.input.x / RES, S.input.y / RES);
         if (this.left <= 0) this.dusk();
       } else if (this.phase === 'night') {
@@ -129,10 +171,10 @@
     dusk() {
       this.phase = 'night'; this.night += 1; this.left = NIGHT_LEN; this.sel = null; S.sfx('dusk');
       // anyone still walking is outside when the light goes
-      this.v.forEach((p) => { if (p.state === 'walk') { p.state = 'out'; p.target = null; } });
+      this.v.forEach((p) => { if (p.state === 'walk') { p.state = 'out'; p.target = null; p.path = []; p.door = null; } });
       const alone = this.alive().filter((p) => p.state !== 'home' || this.houses[p.house].occ.length < 2);
       this.takenNow = alone.map((p, i) => { p.at = NIGHT_LEN - 1.2 - i * (3.2 / Math.max(1, alone.length)); return p; });
-      this.log.push(['night', this.night, alone.map((p) => p.name)]);
+      this.log.push(['night', this.night, alone.map((p) => p.letter)]);
     }
 
     dawn() {
@@ -141,10 +183,10 @@
       const pairs = this.houses.filter((h) => h.occ.length === 2);
       const n = Math.min(QUARRELS[this.night] || 4, pairs.length), out = [];
       for (let i = pairs.length - 1; i > 0; i--) { const j = Math.floor(this.rand() * (i + 1)); [pairs[i], pairs[j]] = [pairs[j], pairs[i]]; }
-      for (let k = 0; k < n; k++) { const h = pairs[k], a = h.occ[0], b = h.occ[1]; this.feud(a.id, b.id); const w = this.rand() < 0.5 ? a : b; this.leave(w); w.state = 'out'; w.x = h.x; w.y = h.y + HH / 2 + 12; out.push([w.name, w === a ? b.name : a.name]); }
+      for (let k = 0; k < n; k++) { const h = pairs[k], a = h.occ[0], b = h.occ[1]; this.feud(a.id, b.id); const w = this.rand() < 0.5 ? a : b; this.leave(w); this.standOut(w, h); out.push([w.name, w === a ? b.name : a.name]); }
       this.news = [];
       this.news.push(taken.length ? `TAKEN IN THE NIGHT: ${taken.join(', ')}.` : 'NOBODY WAS TAKEN. THE DOORS STAYED SHUT.');
-      out.forEach(([w, o]) => this.news.push(`${w} STORMED OUT OF ${o}'S HOUSE. NEVER AGAIN, THEY SAY.`));
+      out.forEach(([w, o]) => this.news.push(`${w} STORMED OUT ON ${o}. NEVER AGAIN.`));
       const alive = this.alive().length;
       if (alive < NEED) { this.finish(false); return; }
       if (this.night >= NIGHTS) { this.finish(true); return; }
@@ -162,7 +204,7 @@
         let plan = null, planDay = -1, step = 0, cool = 0;
         return () => {
           if (self.state !== 'playing') return { down: false };
-          if (self.phase === 'morning') { cool += 1; return { down: cool % 2 === 0, x: 180 * RES, y: 600 * RES }; }      // taps until the morning is skipped
+          if (self.phase === 'morning') { cool += 1; return { down: cool % 2 === 0, x: 180 * RES, y: 20 * RES }; }      // taps until the morning is skipped
           if (self.phase !== 'day') { planDay = -1; return { down: false }; }
           if (planDay !== self.night) { planDay = self.night; plan = kind === 'naive' ? [] : self.plan(); step = 0; cool = 2; }
           if (cool > 0) { cool -= 1; return { down: false }; }
@@ -177,7 +219,7 @@
       };
       S.registerApi({
         observe: () => ({ t: this.t, phase: this.phase, left: Math.round(this.left * 10) / 10, night: this.night, alive: this.alive().length, sel: this.sel, dead: this.dead, log: this.log,
-          villagers: this.v.map((p) => ({ id: p.id, name: p.name, alive: p.alive, house: p.house, state: p.state, x: Math.round(p.x), y: Math.round(p.y) })),
+          villagers: this.v.map((p) => ({ id: p.id, name: p.letter, alive: p.alive, house: p.house, state: p.state, x: Math.round(p.x), y: Math.round(p.y) })),
           houses: this.houses.map((h) => ({ id: h.id, x: h.x, y: h.y, occ: h.occ.map((q) => q.id) })), feuds: Object.keys(this.feuds) }),
         status: () => ({ state: this.state, score: this.alive().length * 10 + this.night + (this.state === 'won' ? 100 : 0), time: this.t }),
         reset: (seed) => { S.seed = seed; this.scene.restart(); },
@@ -198,7 +240,7 @@
         const score = pairs.length * 100 + pairs.filter(([a, b]) => together(a, b)).length;
         if (score > bestScore) { bestScore = score; best = pairs; }
       }
-      this.lastPairs = best.map(([a, b]) => a.name + b.name);
+      this.lastPairs = best.map(([a, b]) => a.letter + b.letter);
       const taken = new Set(), cmds = [], paired = new Set();
       best.forEach(([a, b]) => { paired.add(a.id); paired.add(b.id); });
       best.forEach(([a, b]) => { if (a.house !== null && a.house === b.house) taken.add(a.house); });
@@ -213,12 +255,16 @@
     // ---------- drawing: plain shapes only ----------
     draw() {
       const ctx = this.game.context; if (S.mode === 'bot' || !ctx) return;
-      const H = this.H, t = this.t;
+      const H = this.H, t = this.t, OY = this.OY;
       const night = this.phase === 'night' && this.state === 'playing';
       ctx.save(); ctx.setTransform(RES, 0, 0, RES, 0, 0);
       ctx.fillStyle = night ? '#0b0d14' : '#1a1d26'; ctx.fillRect(-10, -10, 380, H + 20);
-      // snow paths between the houses
-      ctx.fillStyle = night ? '#141722' : '#2a2e3a'; ctx.fillRect(16, TOP, 328, 3 * 104 + 100);
+      // snow between the houses, and the lanes the villagers walk
+      ctx.fillStyle = night ? '#141722' : '#2a2e3a'; ctx.fillRect(16, TOP + OY, 328, 3 * ROW + 100);
+      ctx.fillStyle = night ? '#191c28' : '#30343f';
+      this.laneY.forEach((ly, r) => { if (r < 3) ctx.fillRect(16, ly - 7, 328, 14); });
+      LANES_X.forEach((lx) => ctx.fillRect(lx - 7, TOP + OY, 14, 3 * ROW + DOOR + 7));
+      ctx.fillRect(LANES_X[0] - 7, this.laneY[3] - 7, LANES_X[1] - LANES_X[0] + 14, 14);      // the short lane to the bottom house
       // houses
       this.houses.forEach((h) => {
         const x0 = h.x - HW / 2, y0 = h.y - HH / 2, full = h.occ.length === 2, lit = !night || full;
@@ -239,15 +285,16 @@
         if (!p.alive) ctx.fillStyle = '#ff3a3a';
         ctx.beginPath(); ctx.arc(p.x, p.y, 10, 0, TAU); ctx.fill();
         if (this.sel === p.id) { ctx.strokeStyle = '#ffd23a'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(p.x, p.y, 14 + Math.sin(t * 8), 0, TAU); ctx.stroke(); }
-        ctx.fillStyle = '#14161b'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(p.name, p.x, p.y + 1);
+        ctx.fillStyle = '#14161b'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(p.letter, p.x, p.y + 1);
         ctx.globalAlpha = 1;
       });
       // feud lines from the selected villager to those who refuse them
       if (this.sel !== null && this.phase === 'day') { const s = this.v[this.sel]; ctx.strokeStyle = 'rgba(255,90,90,0.55)'; ctx.lineWidth = 1.5; this.v.forEach((q) => { if (q.alive && q !== s && this.hasFeud(s.id, q.id)) { ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(q.x, q.y); ctx.stroke(); } }); }
-      // top strip: night counter, the day clock, the living
+      // top strip: where we are in the week, the clock, the living
       ctx.fillStyle = '#0f1117'; ctx.fillRect(0, 0, 360, TOP - 4);
       ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#c8cedb'; ctx.font = 'bold 13px monospace';
-      ctx.fillText(`NIGHT ${Math.min(NIGHTS, this.night + (this.phase === 'night' ? 0 : 1))} OF ${NIGHTS}`, 14, 24);
+      const when = this.phase === 'night' ? `NIGHT ${this.night} OF ${NIGHTS}` : this.phase === 'morning' ? `DAWN ${this.night}` : `DAY ${Math.min(NIGHTS, this.night + 1)} OF ${NIGHTS}`;
+      ctx.fillText(when, 14, 24);
       ctx.textAlign = 'right'; ctx.fillText(`ALIVE ${this.alive().length} / ${N}   NEED ${NEED}`, 346, 24);
       ctx.textAlign = 'left';
       const total = this.phase === 'day' ? DAY_LEN(this.night + 1) : this.phase === 'night' ? NIGHT_LEN : MORNING_LEN, frac = clamp(this.left / total, 0, 1);
@@ -258,32 +305,38 @@
       const outside = this.alive().filter((p) => p.state !== 'home').length, alone = this.alive().filter((p) => p.state === 'home' && this.houses[p.house].occ.length < 2).length;
       if (this.phase === 'day') { ctx.fillStyle = outside + alone ? '#ff7a6a' : '#7fd88b'; ctx.textAlign = 'right'; ctx.fillText(outside + alone ? `${alone} ALONE, ${outside} OUTSIDE` : 'EVERYONE HAS COMPANY', 346, 78); ctx.textAlign = 'left'; }
       // bottom: the message, and the hearsay in the morning
-      const BY = TOP + 28 + 3 * 104 + 60;
+      const BY = TOP + OY + 28 + 3 * ROW + DOOR + 30;
       if (this.msg) { ctx.fillStyle = this.msg.col; ctx.font = 'bold 13px monospace'; ctx.textAlign = 'center'; ctx.fillText(this.msg.str, 180, BY); }
       if (this.phase === 'morning' || (this.phase === 'day' && this.night === 0 && this.t < 12 && this.state === 'playing')) {
-        const lines = this.news, y0 = Math.min(H - 20 - lines.length * 16, BY + 14);
+        // each piece of news in its colour, long ones wrapped; then the hint that a tap goes on
+        const lines = [];
+        this.news.forEach((s) => { const col = s.startsWith('TAKEN') ? '#ff7a6a' : s.includes('STORMED') ? '#ffb347' : '#c8cedb'; wrap(s, 48).forEach((l) => lines.push([l, col])); });
+        if (this.phase === 'morning' && this.left < MORNING_LEN - 0.6) lines.push(['', ''], ['TAP TO GO ON', Math.sin(t * 4) > -0.3 ? '#ffd23a' : '#8a6c36']);
+        const y0 = Math.min(H - 20 - lines.length * 16, BY + 14);
         ctx.fillStyle = 'rgba(8,9,12,0.86)'; ctx.fillRect(10, y0 - 18, 340, lines.length * 16 + 26); ctx.strokeStyle = '#3a404b'; ctx.lineWidth = 1.5; ctx.strokeRect(10, y0 - 18, 340, lines.length * 16 + 26);
         ctx.textAlign = 'center'; ctx.font = 'bold 11px monospace';
-        lines.forEach((str, k) => { ctx.fillStyle = str.startsWith('TAKEN') ? '#ff7a6a' : str.includes('STORMED') ? '#ffb347' : '#c8cedb'; ctx.fillText(str, 180, y0 + k * 16); });
+        lines.forEach(([str, col], k) => { ctx.fillStyle = col; ctx.fillText(str, 180, y0 + k * 16); });
       }
       ctx.textAlign = 'center';
       if (this.state === 'ready') {
-        ctx.fillStyle = 'rgba(8,9,12,0.8)'; ctx.fillRect(0, 70, 360, H);
-        const y = Math.round(Math.min(H, 640) * 0.34);
+        ctx.fillStyle = 'rgba(8,9,12,0.9)'; ctx.fillRect(0, 70, 360, H);
+        const y = Math.round(Math.min(H, 640) * 0.34) + OY;
         ctx.fillStyle = '#ffffff'; ctx.font = 'bold 22px monospace'; ctx.fillText('HEARSAY', 180, y);
         ctx.fillStyle = '#8b93a5'; ctx.font = '12px monospace'; ctx.fillText('GREY TOY: ONE VILLAGE, NO ART', 180, y + 22);
         ctx.fillStyle = '#c8cedb'; ctx.font = 'bold 12px monospace';
         ['EVERY NIGHT THE THING TAKES', 'WHOEVER SLEEPS ALONE.', '', 'BY DAY: TAP A VILLAGER, TAP A HOUSE.', 'TWO TO A HOUSE. SOME REFUSE EACH OTHER.', 'EVERY MORNING YOU HEAR WHO FELL OUT.', '', `SEVEN NIGHTS. KEEP ${NEED} OF ${N} ALIVE.`].forEach((str, k) => ctx.fillText(str, 180, y + 56 + k * 18));
         ctx.fillStyle = Math.sin(t * 4) > -0.3 ? '#ffd23a' : '#8a6c36'; ctx.font = 'bold 15px monospace'; ctx.fillText(this.touch ? 'TAP TO START' : 'CLICK TO START', 180, y + 214);
       } else if (this.state !== 'playing') {
-        const won = this.state === 'won', EY = Math.round(Math.min(H, 640) * 0.36);
+        const won = this.state === 'won', EY = Math.round(Math.min(H, 640) * 0.36) + OY;
         ctx.fillStyle = 'rgba(8,9,12,0.9)'; ctx.fillRect(0, 0, 360, H);
         ctx.fillStyle = won ? '#7fd88b' : '#ff7a6a'; ctx.font = 'bold 20px monospace'; ctx.fillText(won ? 'THE SEVENTH DAWN' : 'TOO FEW TO BURY THE REST', 180, EY);
         ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13px monospace'; ctx.fillText(won ? `${this.alive().length} OF ${N} SAW THE THAW` : `${this.alive().length} LEFT AFTER NIGHT ${this.night}`, 180, EY + 30);
         ctx.font = '12px monospace'; ctx.fillStyle = '#c8cedb';
-        ctx.fillText(this.dead.length ? `TAKEN: ${this.dead.join(', ')}` : 'NOBODY WAS TAKEN. NOT ONE.', 180, EY + 56);
-        ctx.fillText(`FEUDS AT THE END: ${Object.keys(this.feuds).length}   TIME ${Math.round(this.t)}s`, 180, EY + 76);
-        if (this.endT > 1.2) { ctx.fillStyle = Math.sin(t * 4) > -0.3 ? '#ffffff' : '#8b93a5'; ctx.font = 'bold 13px monospace'; ctx.fillText(this.touch ? 'TAP TO PLAY AGAIN' : 'CLICK TO PLAY AGAIN', 180, EY + 118); }
+        const takenLines = this.dead.length ? wrap(`TAKEN: ${this.dead.join(', ')}`, 44) : ['NOBODY WAS TAKEN. NOT ONE.'];
+        takenLines.forEach((str, k) => ctx.fillText(str, 180, EY + 56 + k * 16));
+        const y2 = EY + 56 + takenLines.length * 16 + 4;
+        ctx.fillText(`FEUDS AT THE END: ${Object.keys(this.feuds).length}   TIME ${Math.round(this.t)}s`, 180, y2);
+        if (this.endT > 1.2) { ctx.fillStyle = Math.sin(t * 4) > -0.3 ? '#ffffff' : '#8b93a5'; ctx.font = 'bold 13px monospace'; ctx.fillText(this.touch ? 'TAP TO PLAY AGAIN' : 'CLICK TO PLAY AGAIN', 180, y2 + 42); }
       }
       ctx.restore();
     }
