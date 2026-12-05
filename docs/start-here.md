@@ -14,6 +14,7 @@ Written on 5 Dec 2026 by the session that built The Night Train, at Thomas's req
 - Keep `logs/taste-log.md` (his words, what they meant), `logs/decision-log.md` (what you decided and why), `logs/research-log.md` (sources).
 
 ## 2. Where things are
+- **The art style:** `docs/visual-standard.md` says what our games look like and how the look is made, and the code in `games/night-train/pixel.js` is the living example. Read both before you draw. Ignore the "90 x 160, 16 colours" in the old Project description: that was the plan before Thomas chose the HD style.
 - Repository: `Pixelengine007/pixel-studio` (GitHub), checked out at `/home/claude/pixel-studio` in a cloud session. Commit to `main`; push with `git -c push.negotiate=true push -q origin HEAD`.
 - `games/night-train/` is the game in progress: `game.js` (rules, test players), `pixel.js` (everything drawn), `index.html`.
 - `games/toy-train/` is the grey toy he approved by playing. `games/tanglefoot/` is the approved, parked rope-and-giants game. `games/night-ferry/pixel.js` is the look he calls ours.

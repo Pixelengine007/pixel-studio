@@ -1,23 +1,30 @@
-# Visual standard
+# The art style of Pixel Studio (rewritten 5 Dec 2026)
 
-The quality bar for every game is **Outrun the Flock (JS edition, Nov 2026)**: code-drawn, original, and good-looking. Nothing below this bar is posted. The template game in `games/_template/` is a pipeline test, not a visual reference.
+This file is the one place that says what our games look like and how that look is made. If another text disagrees (the old Project description says "90 x 160, 16 colours"; the earlier version of this file praised dithering), **this file and `CLAUDE.md` win.** Thomas chose this style on 23 Nov 2026 and confirmed it on 5 Dec ("the artstyle is fine, because i choose that").
 
-## What makes Outrun the Flock look good (all done in code)
+## The style in one paragraph
+**HD pixel art with painted mood.** Real pixel art on a 360-wide portrait screen (360 x 640, taller on tall phones), every pixel placed on that grid. Colour comes from ramps of six clean shade steps. Mood comes from pixel light: lamps, moon and glowing things light their surroundings in clean rings, with layered hills, solid mist bands and a dark, quiet night palette. Look at The Night Train (`games/night-train/`) and Night Ferry (`games/night-ferry/`) before drawing anything: they are the reference, not a description.
 
-1. **Textured ground, never flat fills.** Smooth value noise, ordered (Bayer 4×4) dithering into 3 tones, plus sparse light/dark specks and little tufts (`src/07_bg.js`).
-2. **Edges blend.** Paths, water and sand soften into the grass on their borders instead of hard cuts.
-3. **One-pixel dark outline on every character and prop,** generated automatically, so they read on any ground (`outlined()` in `src/03_sprites.js`).
-4. **Real animation sets:** run cycles with body bob, idle details (tail wag, blink, chew), action poses, separate facings.
-5. **Light and mood per level:** a colour tint per field (dawn, noon, autumn, dusk), drifting cloud shadows, a soft vignette.
-6. **Living world:** swaying grass, butterflies, petals, dragonflies, fireflies, shimmering water.
-7. **Game feel:** dust when running or skidding, light screen shake, sparkles and a hop on success, splash droplets, a "clear!" ribbon.
-8. **Interface with character:** an animated title, a proportional pixel font with lowercase, parchment panels, keycap prompts, iris transitions, star ratings.
-9. **Art and collision from one source:** everything solid is painted from the same mask the game collides with, so the picture never lies about where you can go.
+## Never
+- **No dithering, checker or speckle patterns.** Thomas reads them as a grey filter. Shade with whole steps of a ramp.
+- **No lower resolution and no enlarged pixels.** If something must be bigger, redraw it at that size. Never mix pixel sizes on one screen.
+- **No canvas blend modes** for light or mood (they failed on his phone). Light is computed per pixel, or plain alpha.
+- No image files, no copied characters or designs. Everything is drawn by our own code.
 
-## Checklist before any clip is posted
+## How it is made
+- The engine is the first 160 lines of `games/night-ferry/pixel.js` (copied into `games/night-train/pixel.js`): a buffer where each pixel stores a **ramp and a shade**, drawing calls (`put`, `rect`, `ell`, `poly`, `line`, `outline`), and a last pass that turns ramp and shade into colour. Because light only moves the shade up or down the ramp, colours stay clean under any lamp.
+- Ramps are in `RAMP` (six shades each, dark to light). Add a ramp when a material needs one; do not pick loose colours.
+- Light: lamp pools in rings (three steps), one light direction (upper right) for all shading, cold moonlight as a second colour table, darkness as a cold twin of every colour. People keep their own colours in moonlight.
+- Outlines are selective: a dark rim where a figure meets the background, none inside the figure.
+- Figures are built from shaded rounded limbs (`tube`), `head` and `face`, with a four-frame walk, arm swing, breathing and blinking. Each game designs its own characters and setting; only the technique is reused.
+- The background is drawn once into a buffer; moving things are drawn each frame, back to front; text and bars are drawn last with the 5 x 7 pixel font.
+- Art and collision come from the same numbers, so the picture never lies about where you can go.
 
-- [ ] No flat single-colour areas larger than a few tiles (texture or dither them).
-- [ ] Every character and prop is outlined and has at least run/idle/action frames.
-- [ ] Ground, light and colour fit one mood; there is a vignette or lighting pass.
-- [ ] At least two kinds of ambient motion and three kinds of feedback effects.
-- [ ] Side by side with an Outrun the Flock screenshot, it does not look cheaper.
+## Before anything is shown to Thomas
+- Look at every new drawing **enlarged three or four times**, in lamp light and in the dark. Most faults only show enlarged.
+- Put it beside a Night Ferry or Night Train picture. If it looks cheaper, it is not done.
+- Check for: seams, things that float or slide, mixed pixel sizes, flat empty areas, anything unclear at phone size, text that runs off the screen.
+- Grey-box toys are the exception: plain shapes, no art. They exist to judge the doing, and get art only after Thomas approves by playing.
+
+## What is not as good as it should be yet
+The figures of The Night Train had a detail pass; its walls, windows, luggage and lamps did not, and passengers have only a front view. Thomas wants "very good art, more detail". Drawing by code is slower and less sure than a pixel artist's hand; hiring one or licensing a pack costs money and is his decision.

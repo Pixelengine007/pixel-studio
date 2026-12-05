@@ -33,6 +33,7 @@ Approval of each new idea before it is worked out, approval of each new game con
 - Build games, not systems. No new frameworks, validators or foundries.
 - Small scope: one core action, one screen or room, about 1–3 minutes of play per prototype.
 - Phaser (or plain Canvas 2D) for fast loading on phones. Portrait first. Deliver games to Thomas as links (artifact page or GitHub Pages), never as files to open in a preview.
+- The art style and how it is made are written out in `docs/visual-standard.md`; read it before drawing.
 - Art direction (Thomas, 23 Nov 2026): **HD pixel art with painted mood**: real pixel art at 360 x 640, drawn pixel by pixel in colour ramps (clean shade steps, selective outlines), with B's atmosphere made from pixel light (lanterns, moon, glowing creatures light their surroundings in clean rings), layered parallax and solid mist bands. **No dithering patterns** (Thomas reads them as a grey filter) and **no lower resolution** (looks cheap). Reference: `games/night-ferry/pixel.js`. Every game designs its own characters, setting and mood; samples show technique only. Thomas likes the graphics of Night Ferry and River Run (23 Nov 2026): keep that look and reuse the engine in `games/night-ferry/pixel.js`.
 - No Phaser/Canvas blend modes for light and mood (they failed on Thomas's phone); use additive 'lighter' glows tested on the target, or plain alpha.
 - Visual bar: the painted samples. Nothing below them is posted.
