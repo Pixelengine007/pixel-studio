@@ -310,3 +310,12 @@ Not checkable by me: sound, real phone speed, and whether the doing is fun.
 - **Caught on the way:** in the first try the moonlight turned faces blue, which made ordinary passengers look like the risen ones. People now keep their own colours in moonlight, one step brighter.
 - **Not changed, and why:** the characters stay blocky (a redraw of eleven people is a job of its own and was not the main fault); the left side has no moonlight on purpose (one moon, one side).
 - Rules untouched in this pass. Bot test passes (trivial strategies lose 8 of 8); 4.4 to 4.8 ms a frame.
+
+## 2026-12-05 — The Night Train: characters redrawn in detail and animated properly
+- **Thomas:** "can you make the characters art more profesional and more moving animation. do research on how to improve". Research and sources: `logs/research-log.md`, same date.
+- **Walk:** four frames (contact, passing, contact, passing) for you and for the ones that get up; body one step higher in the passing frames; arms swing against the legs; in side view the back foot leaves the floor. Step rate lowered to fit the stride (it was 11 steps a second running; now 7), so feet slide less.
+- **Something that lags:** the end of your scarf trails the step. You blink; held, you shake.
+- **Idle habits so the seated are not all alike:** everybody breathes, blinks and glances about; two doze (head sinks and lifts); the boy swings his legs. The face itself is never deformed.
+- **Drawing:** rounded shoulders, a darker inner line between arm and body and at the cuff, costume details that tell people apart at a glance (the nun's cross, the officer's epaulettes, ties, the boy's sailor collar, a sash, a belt).
+- **Not done:** side and back views for the passengers (the risen still face you while they walk; that is deliberate and cheaper), and a proper turn-around when you change direction.
+- Drawing only; rules untouched. Bot test passes.
