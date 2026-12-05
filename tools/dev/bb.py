@@ -26,6 +26,9 @@ RUN = """(pol) => {
     if (Math.abs(ir - rowOf(prevItY)) > 1) bad.push('it jumped a row');
     if (ir !== rowOf(prevItY) && lit && !it.frozen) bad.push('it crossed a lit row without sitting');
     if (sc.state === 'lost' && sc.why.startsWith('IT') && (sc.lit(rowOf(P.y)) || lit)) bad.push('caught in light');
+    if (sc.state === 'lost' && sc.why.startsWith('IT') && it.wake > 0) bad.push('caught while it was still getting up');
+    if (sc.smokeY < P.y - 4 && sc.state === 'playing') bad.push('alive inside the smoke');
+    if (sc.open > 0 && !(P.y < Y0 + 14)) bad.push('door opening from afar');
     if (Math.abs(P.th) < 0.05) { waitT += 1 / 60; maxWait = Math.max(maxWait, waitT); } else waitT = 0;
     if (!sc.lit(rowOf(P.y))) inDark += 1 / 60;
     if (passT < 0 && sc.passed) passT = sc.t;

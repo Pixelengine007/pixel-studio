@@ -83,6 +83,8 @@
       const touching = S.fixed ? S.input.down : this.input.activePointer.isDown, px = S.input.x / RES, py = S.input.y / RES;
       if (touching && !this.press) this.press = { x: px, y: py };
       if (this.press) {
+        this.press.x = px;
+        if (Math.abs(py - this.press.y) > PUSH + DRAG) this.press.y = py - Math.sign(py - this.press.y) * (PUSH + DRAG);      // the lever follows the thumb past its range, so turning round is quick
         const dy = py - this.press.y;
         th = -clamp((Math.abs(dy) - DRAG) / PUSH, 0, 1) * Math.sign(dy);
         this.stick = { x: this.press.x, y: this.press.y }; this.knob = { x: this.press.x, y: this.press.y + clamp(dy, -PUSH - DRAG, PUSH + DRAG) };
@@ -118,7 +120,7 @@
         }
       }
       if (!this.passed && it.y > P.y) { this.passed = true; this.say('IT IS BEHIND YOU NOW. KEEP LIGHT BETWEEN YOU', '#ffd23a'); }
-      if (Math.abs(it.y - P.y) < CATCH && !this.lit(this.myRow()) && !this.lit(this.itRow())) { this.lostAt = this.myRow(); this.finish(false, 'IT HAD YOU IN THE DARK OF ROW ' + (this.myRow() + 1)); return; }
+      if (Math.abs(it.y - P.y) < CATCH && it.wake <= 0 && !this.lit(this.myRow()) && !this.lit(this.itRow())) { this.lostAt = this.myRow(); this.finish(false, 'IT HAD YOU IN THE DARK OF ROW ' + (this.myRow() + 1)); return; }
       // ---------- the smoke ----------
       this.smokeY -= SMOKE * dt;
       if (P.y > this.smokeY - 4) { this.finish(false, 'THE SMOKE TOOK YOU IN ROW ' + (this.myRow() + 1)); return; }
@@ -261,7 +263,7 @@
       if (this.stick && !S.fixed && this.state === 'playing') { ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(this.stick.x, this.stick.y - PUSH - DRAG); ctx.lineTo(this.stick.x, this.stick.y + PUSH + DRAG); ctx.stroke(); ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.beginPath(); ctx.arc(this.knob.x, this.knob.y, 9, 0, TAU); ctx.fill(); }
       // ---------- top: rows to go, the smoke, where it was last seen ----------
       ctx.fillStyle = '#07080b'; ctx.fillRect(0, 0, 360, 52);
-      ctx.textAlign = 'left'; ctx.font = 'bold 11px monospace'; ctx.fillStyle = '#c8cedb'; ctx.fillText(`ROWS TO THE DOOR ${my + 1}`, 10, 16);
+      ctx.textAlign = 'left'; ctx.font = 'bold 11px monospace'; ctx.fillStyle = '#c8cedb'; ctx.fillText(`ROWS TO GO ${my}`, 10, 16);
       ctx.fillStyle = '#c8cedb'; ctx.fillText('SMOKE', 206, 16); ctx.fillStyle = '#3a404b'; ctx.fillRect(250, 7, 100, 10); ctx.fillStyle = sy - P.y < 90 ? '#ff7a6a' : '#8b93a5'; ctx.fillRect(250, 7, 100 * clamp(1 - (sy - Y0) / (YB + SMOKE0 - Y0), 0, 1), 10);
       ctx.fillStyle = '#8b93a5'; ctx.font = '10px monospace'; ctx.fillText(this.itVisible() ? `IT SITS IN ROW ${ir + 1}` : `LAST SEEN IN ROW ${it.seenRow + 1}. NOW: UNKNOWN`, 10, 32);
       // ---------- hints: only what applies right now ----------
@@ -269,12 +271,13 @@
       if (this.state === 'playing') {
         const hy = Math.min(H, 640) - 14;
         if (this.msg && this.msg.str) line(this.msg.str, hy, this.msg.col);
-        else if (this.t < 5.5) { line(`THAT IS IT, IN ROW ${ir + 1}. IT ONLY MOVES IN THE DARK`, hy - 18, '#ff7a6a'); line(this.touch ? 'DRAG UP TO WALK TO THE COCKPIT' : 'ARROW KEYS WALK. UP IS FORWARD', hy, '#c8cedb'); }
+        else if (this.t < 5.5 && this.itVisible() && it.moves === 0) { line(`THAT IS IT, IN ROW ${ir + 1}. IT ONLY MOVES IN THE DARK`, hy - 18, '#ff7a6a'); line(this.touch ? 'DRAG UP TO WALK TO THE COCKPIT' : 'ARROW KEYS WALK. UP IS FORWARD', hy, '#c8cedb'); }
         else if (!this.firstMove) line(this.touch ? 'DRAG UP TO WALK. THE SMOKE IS COMING' : 'PRESS UP TO WALK. THE SMOKE IS COMING', hy, '#c8cedb');
         else if (this.itVisible() && ir === my) line('IT IS IN YOUR ROW. THE LIGHT HOLDS IT. GO', hy, '#ff7a6a');
         else if (this.flicker(my)) line('YOUR LIGHT IS GOING. MOVE', hy, '#ffb347');
         else if (sy - P.y < 70) line('THE SMOKE IS ON YOU. UP', hy, '#ff7a6a');
         else if (P.y < Y0 + 14 && this.open < DOOR) line('HOLD STILL. THE DOOR TAKES A MOMENT', hy, '#7fd88b');
+        else if (!this.itVisible() && !this.passed && it.moves > 0 && !this.lit(my) && this.t < 40) line('YOU ARE IN THE DARK AND IT IS LOOSE. FIND LIGHT', hy, '#ff7a6a');
         else if (this.t < 12) line('IT CANNOT CROSS A LIT ROW UNSEEN. A LIT ROW IS SAFE', hy, '#c8cedb');
         else if (!this.itVisible() && !this.passed && it.moves > 0 && this.t < 30) line('IT IS LOOSE IN THE DARK. WAIT IN LIGHT, OR GO WHERE IT CANNOT BE', hy, '#c8cedb');
       } else if (this.state === 'ready') {

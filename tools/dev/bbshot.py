@@ -19,7 +19,7 @@ with serve_repo() as base, sync_playwright() as p:
         page.goto(f'{base}/games/toy-blackbox/index.html?mode={mode}&seed={seed}'); page.wait_for_function('window.__studio && window.__studio.ready', timeout=20000)
         return page
     page = page_for('play', 5); page.wait_for_timeout(900); page.screenshot(path=f'{out}/{W}_ready.png'); page.close()
-    for name, pol, until, seed in [('start', 'fair', 1.0, 112648), ('loose', 'fair', 3.1, 112648), ('sat', 'fair', 3.7, 112648), ('pass', 'intended', 8.1, 112648), ('chase', 'intended', 9.6, 112648), ('lost', 'intended', 99, 112648), ('won', 'fair', 99, 120567)]:
+    for name, pol, until, seed in [('start', 'fair', 1.0, 112648), ('loose', 'naive', 3.4, 112648), ('sat', 'fair', 3.7, 112648), ('pass', 'intended', 8.1, 112648), ('chase', 'intended', 9.6, 112648), ('lost', 'intended', 99, 112648), ('won', 'fair', 99, 120567)]:
         page = page_for('clip', seed)
         page.evaluate('() => { let i = 0; while (!window.__studio.api && i < 120) { window.__studio.step(1); i++; } }')
         r = page.evaluate(STEP, [pol, until]); page.evaluate('() => window.__studio.step(1)'); page.wait_for_timeout(100)

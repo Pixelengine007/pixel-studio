@@ -11,26 +11,42 @@ with socketserver.TCPServer(('127.0.0.1', 0), functools.partial(Q, directory=d))
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     with sync_playwright() as p:
         b = launch(p)
-        for w, h in [(390, 844), (360, 640), (1280, 800)]:
+        for w, h in [(390, 844), (360, 640), (412, 915), (1280, 800)]:
             page = b.new_page(viewport={'width': w, 'height': h}, has_touch=w < 600, is_mobile=w < 600)
             page.on('pageerror', lambda e: errors.append(f'page error: {e}')); page.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
             page.goto(f'http://127.0.0.1:{httpd.server_address[1]}/index.html'); page.wait_for_function('window.__studio && window.__studio.ready', timeout=20000); page.wait_for_timeout(700)
-            s0 = page.evaluate("window.__studio.game.scene.scenes[0].state")
+            sc = lambda expr: page.evaluate(f"(() => {{ const sc = window.__studio.game.scene.scenes[0]; return {expr}; }})()")
+            s0 = sc("sc.state")
             box = page.evaluate("(() => { const r = document.querySelector('canvas').getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; })()")
             cx, cy = box[0] + box[2] / 2, box[1] + box[3] * 0.7
-            (page.touchscreen.tap if w < 600 else page.mouse.click)(cx, cy); page.wait_for_timeout(600)
-            y0 = page.evaluate("window.__studio.game.scene.scenes[0].p.y")
-            # a drag upwards of 60 screen pixels, held for a second: the player must walk forward
-            if w < 600:      # a real touch drag through Chrome's input layer, as a thumb would do it
+            tap = (lambda x, y: page.touchscreen.tap(x, y)) if w < 600 else (lambda x, y: page.mouse.click(x, y))
+            tap(cx, cy); page.wait_for_timeout(600)
+            s1, y0 = sc("sc.state"), sc("sc.p.y")
+            checks = []
+            if w < 600:      # a real touch drag through Chrome's input layer: up, then straight on down without lifting, then lift
                 cdp = page.context.new_cdp_session(page)
                 cdp.send('Input.dispatchTouchEvent', {'type': 'touchStart', 'touchPoints': [{'x': cx, 'y': cy}]})
                 for k in range(1, 9): cdp.send('Input.dispatchTouchEvent', {'type': 'touchMove', 'touchPoints': [{'x': cx, 'y': cy - 8 * k}]}); page.wait_for_timeout(30)
-                page.wait_for_timeout(1000)
-                cdp.send('Input.dispatchTouchEvent', {'type': 'touchEnd', 'touchPoints': []})
+                page.wait_for_timeout(800); y1 = sc("sc.p.y"); lever = sc("[sc.stick ? 1 : 0, sc.knob ? Math.round(sc.knob.y - sc.stick.y) : null]")
+                for k in range(1, 15): cdp.send('Input.dispatchTouchEvent', {'type': 'touchMove', 'touchPoints': [{'x': cx + 20, 'y': cy - 64 + 8 * k}]}); page.wait_for_timeout(30)
+                page.wait_for_timeout(500); y2 = sc("sc.p.y")
+                cdp.send('Input.dispatchTouchEvent', {'type': 'touchEnd', 'touchPoints': []}); page.wait_for_timeout(300); y3 = sc("sc.p.y"); page.wait_for_timeout(400); y4 = sc("sc.p.y")
             else:
-                page.mouse.move(cx, cy); page.mouse.down(); page.mouse.move(cx, cy - 60, steps=6); page.wait_for_timeout(1000); page.mouse.up()
-            y1 = page.evaluate("window.__studio.game.scene.scenes[0].p.y")
-            print(w, h, 'before tap:', s0, '| after:', page.evaluate("(() => { const sc = window.__studio.game.scene.scenes[0]; return [sc.state, sc.H, window.__studio.seed]; })()"), 'canvas', [round(v) for v in box], f'drag moved you {y0 - y1:.0f} up')
+                page.mouse.move(cx, cy); page.mouse.down(); page.mouse.move(cx, cy - 60, steps=6); page.wait_for_timeout(800); y1 = sc("sc.p.y"); lever = sc("[sc.stick ? 1 : 0, sc.knob ? Math.round(sc.knob.y - sc.stick.y) : null]")
+                page.mouse.move(cx + 20, cy + 48, steps=14); page.wait_for_timeout(500); y2 = sc("sc.p.y")
+                page.mouse.up(); page.wait_for_timeout(300); y3 = sc("sc.p.y"); page.wait_for_timeout(400); y4 = sc("sc.p.y")
+            checks.append(('tap starts', s0 == 'ready' and s1 == 'playing'))
+            checks.append(('drag up walks forward', y0 - y1 > 40))
+            checks.append(('lever shown, knob up', lever[0] == 1 and lever[1] is not None and lever[1] < -30))
+            checks.append(('turning round walks back', y2 - y1 > 20))
+            checks.append(('lift stops you', abs(y4 - y3) < 1))
+            # the end card, then a tap plays again with a new cabin
+            seed0 = page.evaluate("window.__studio.seed")
+            page.evaluate("(() => { const sc = window.__studio.game.scene.scenes[0]; sc.finish(false, 'TEST'); sc.endT = 2; })()"); page.wait_for_timeout(200)
+            tap(cx, cy); page.wait_for_timeout(500)
+            checks.append(('tap after the end plays again', sc("sc.state") == 'playing' and sc("sc.t") < 1.5 and page.evaluate("window.__studio.seed") != seed0))
+            checks.append(('no drag carried into the new run', sc("sc.press") is None))
+            print(w, h, 'canvas', [round(v) for v in box], 'H', sc("sc.H"), ' '.join(f"{'ok' if v else 'FAIL'}:{k}" for k, v in checks))
             if w == 390: page.screenshot(path='/home/claude/shots/bb/site_phone.png')
             page.close()
         b.close()
