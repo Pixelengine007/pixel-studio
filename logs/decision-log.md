@@ -390,3 +390,28 @@ Not checkable by me: sound, real phone speed, and whether the doing is fun.
 - Bot test needs `--max-seconds 220` (a full run is ~147 s).
 - **Not checked:** sound, a real phone, and whether it is fun.
 - Web check (done after building, as the rules say): see research log.
+## 2026-12-05 — Thin Ice: grey toy 1
+**Approval:** the sinking-ferry idea was put to Thomas first and he said no. Of four other ideas he picked Thin Ice for a toy. Built only after that.
+**What the toy is:** a lake 1800 long seen from above, a different one every run; you start on the bottom shore and must reach the hut on the far shore. Plain shapes.
+**Rules (my choices, all open to his play):**
+- It hears steps on the ice and swims to where you will be when it has got there and come up: it works out your speed from your last two steps. A red ring shows the place for 0.8 s, then the ice bursts. Walking or running in a straight line always ends in the ring.
+- After coming up it is deaf for 2.2 s. That is the time to run.
+- A stamp (tap; a second finger works while the thumb steers; space on a keyboard) sends it straight to that spot, and a quiet walk does not turn it. The stamp can be used again after 6 s. Before this wait was added, stamping the moment it could hear again made the crossing risk-free, so I added it.
+- A light push walks (42 a second, exact, heard within 130). A full push runs (88, heard anywhere, and on bare ice you slide before stopping).
+- Every strike leaves a hole you cannot cross and cracked ice round it. Thin ice (natural patches and the cracked rings) carries a walk; a run or a stamp breaks it. Snow gives grip, muffles steps and hides the shadow. Rocks are solid ground. Warmth runs out after 50 s.
+- When it hears nothing it follows faint steps slowly, and after 3.5 s of real silence it tries a place near where it last heard you.
+**Two errors found by the test players and fixed before publishing:** a hole at the bank could push you off the lake; the prediction aimed far too far ahead of a runner when it was already close, so a straight runner was not caught.
+**Measured (test players that play perfectly except for the stated weakness; 120 lakes each, two families of seeds):**
+| Player | Wins of 120 | Typical time |
+|---|---|---|
+| Walks, runs only while it is deaf, stamps; reacts at once | 120 | 32 s |
+| Same, sees the ring after 0.25 s | 120 | 34 s |
+| Same, sees the ring after 0.4 s | 107 | 34 s |
+| Runs all the time, never stamps, 0.25 s | 92 | 29 s |
+| Runs all the time, never stamps, 0.4 s | 1 | |
+| Never stamps, runs only while it is deaf | 117 | 42 s |
+| Only ever walks | 50 | 49 s (the cold takes the rest) |
+Blind players (straight walk, straight run, fixed zigzag, run and stamp, random input) and the four simple strategies: 0 wins of 40 each. Official bot test passes.
+**What this does and does not say:** the rules hold and there is a slope from careful to reckless. It says nothing about fun. Real people hesitate, misjudge the stick and take detours, so they will do worse than these numbers; by how much I do not know. Not checked: sound, a real phone, how the slide feels under a thumb.
+**How it could grow into a story game (his requirement):** the crossing is chapter one. Later chapters are other crossings with other ice (a river with a current, spring thaw, pulling a sledge, bringing someone back), and the story is what lives in the lake and why the village on the far shore keeps a light burning.
+**Published** as its own artifact page (slug 240834a3-2b6a-4389-8e84-1affecbd7d48); the bundle's sha256 was checked against the tested file.
