@@ -566,14 +566,15 @@
     const litAt = (wyp) => (waveY < 0 ? lit : dark ? wyp > waveY : wyp < waveY);
     const warn = !sc.dark && playing && sc.left < 1.3 && Math.floor(sc.left * 10) % 4 === 0 ? 1 : 0;      // the lamps falter just before a tunnel
     // you: where you are drawn (never standing on a bench; and one step back from the cubicle door once it is bolted)
-    if (t < C.lastT) { C.wasOpen = {}; C.pops = []; C.dust = []; C.hadKey = false; C.prev = {}; }      // a new run
+    if (t < C.lastT) { C.wasOpen = {}; C.pops = []; C.dust = []; C.hadKey = false; C.prev = {}; C.sitK = 0; C.lastSeat = null; }      // a new run
     const mag = Math.hypot(P.wx, P.wy), walking = playing && mag > 0.05, winWalk = sc.state === 'won' && sc.endT < 0.7, moving = walking || winWalk, dt = t >= C.lastT ? Math.min(0.05, t - C.lastT) : 0; C.lastT = t;
     if (winWalk) { C.dir = 1; C.ph += dt * 6; } else if (walking) { C.dir = Math.abs(P.wx) > Math.abs(P.wy) ? (P.wx < 0 ? 2 : 3) : P.wy < 0 ? 1 : 0; C.ph += dt * (P.run ? 7 : 3.6); } else if (playing && sc.searching) C.dir = sc.searching.x < P.x ? 2 : 3;
     let hx = P.x, hyy = P.y; const inBay = hx < 164 || hx > 196, bi = Math.floor((hyy - ROW0) / PITCH);
     if (inBay && bi >= 0 && bi < NB) hyy = Math.max(hyy, ROW0 + bi * PITCH + 14);
     const back = cub.bolted && !cub.broken ? Math.max(0, hx - 148) : 0; C.bx += clamp(back - C.bx, -dt * 60, dt * 60); if (t < 0.05) C.bx = 0; hx -= C.bx;
     if (sc.state === 'won') hyy -= Math.min(1, sc.endT / 0.7) * 12;      // through the door
-    const sitting = playing && sc.seated && !walking && !sc.searching; if (sitting) { hx = sc.seated.x; hyy = sc.seated.y - 12; C.dir = 0; }      // on a seat you sit down like everybody else
+    const sitting = playing && sc.seated && !walking && !sc.searching; if (sitting) { C.lastSeat = sc.seated; C.dir = 0; }
+    C.sitK = clamp((C.sitK || 0) + (sitting ? dt * 9 : -dt * 9), 0, 1); if (C.sitK > 0 && C.lastSeat) { hx += (C.lastSeat.x - hx) * C.sitK; hyy += (C.lastSeat.y - 12 - hyy) * C.sitK; }      // you ease onto the seat and off it; no jump      // on a seat you sit down like everybody else
     if (walking && P.run) { C.dustT -= dt; if (C.dustT <= 0) { C.dustT = 0.12; C.dust.push({ x: hx - P.wx * 3, y: hyy, t0: t }); } }
     sc.cases.forEach((c, k) => { if (c.open && !C.wasOpen[k]) C.pops.push({ x: c.x, y: c.y, t0: t, key: sc.hasKey && !C.hadKey }); C.wasOpen[k] = c.open; }); C.hadKey = sc.hasKey;
     // the window on the carriage follows you, a little behind
@@ -590,9 +591,9 @@
     for (let y = D1; y < H; y++) { const s = (camY + y - D1) * W2 + camX, d = y * W; b.R.set(wbR.subarray(s, s + W), d); b.S.set(wbS.subarray(s, s + W), d); b.EM.set(wbE.subarray(s, s + W), d); }
     b.ID.fill(0); b.L.fill(0); b.box = {};
     // outside: the ground, or the tunnel wall, going by; and the track between the carriages
-    { const off = Math.floor(t * (dark ? 1300 : 650)), tile = dark ? C.tun : C.gnd, R8 = b.R, S8 = b.S, EM = b.EM;
+    { const off = Math.floor(t * (dark ? 1300 : 650)), tile = dark ? C.tun : C.gnd, R8 = b.R, S8 = b.S, EM = b.EM, xl = clamp(70 - camX, 0, W), xr = clamp(680 - camX, 0, W), yA = wy(80), yB = wy(602);
       for (let y = D1; y < H; y++) { const wyp = camY + y - D1, d0 = y * W, row = ((((wyp - off) % 512) + 512) % 512) * 70, sl = (((wyp - off) % 65) + 65) % 65 < 16, gr = Math.floor((wyp - off) / 9);
-        for (let x = 0; x < W; x++) { if (R8[d0 + x] >= 0) continue; const wxp = camX + x;
+        for (let x = 0; x < W; x++) { if (x === xl && xr > xl && wyp >= yA && wyp < yB) { x = xr - 1; continue; } if (R8[d0 + x] >= 0) continue; const wxp = camX + x;      // beside the carriage only the two strips outside its walls can show the ground
           if (wxp < 70 || wxp >= 680) { const si = row + (wxp < 70 ? 69 - wxp : wxp - 680); R8[d0 + x] = tile.R[si]; S8[d0 + x] = tile.S[si]; }
           else { const rail = (wxp >= 216 && wxp < 221) || (wxp >= 529 && wxp < 534), sleeper = sl && wxp > 165 && wxp < 585; R8[d0 + x] = rail || !sleeper ? RI.rock : RI.wood; S8[d0 + x] = rail ? (wxp === 218 || wxp === 531 ? 5 : 3) : sleeper ? 2 : hash(wxp * 13 + gr * 7, 3) > 0.8 ? 2 : 1; }
           EM[d0 + x] = 0; } } }
@@ -612,7 +613,7 @@
       const sx = SX(x) + (up && q.stun > 0 ? Math.round(Math.sin(t * 22) * 3) : 0), sy = SY(y);
       if (seen(sy)) items.push({ y: up ? y : q.seat.y - 12.5, f: () => { if (!dark || strobe) { if (o.sit) { shadow(b, sx, sy - 1, 14, 4); shadow(b, sx + 3, sy - 28, 18, 14); } else ground(sx, sy, wx(x), wy(y)); } const ey = person(b, sx, sy, CAST[q.cast], o); if (up || (end && q.wrong)) eyes.push({ q, x: sx, y: ey, fy: sy }); } });
     });
-    items.push({ y: P.y, f: () => { if (sitting) shadow(b, SX(hx), SY(hyy) - 1, 14, 4); else ground(SX(hx), SY(hyy), wx(hx), wy(hyy)); hero(b, SX(hx) + (playing && P.held > 0 ? (Math.floor(t * 20) & 1) * 2 - 1 : 0), SY(hyy), C.dir, C.ph, { moving, run: P.run, sit: sitting, blink: ((t * 0.37) % 1) < 0.045, search: playing && sc.searching && !walking ? 1 + (Math.floor(t * 7) & 1) * 2 : 0, breath: Math.floor(t * 1.3) & 1, flash: sc.state === 'lost' || (playing && P.held > 0 && Math.floor(t * 16) % 2 === 1) }); } });
+    items.push({ y: P.y, f: () => { if (sitting) shadow(b, SX(hx), SY(hyy) - 1, 14, 4); else ground(SX(hx), SY(hyy), wx(hx), wy(hyy)); hero(b, SX(hx) + (playing && P.held > 0 ? (Math.floor(t * 20) & 1) * 2 - 1 : 0), SY(hyy), C.dir, C.ph, { moving, run: P.run, sit: sitting && C.sitK > 0.6, blink: ((t * 0.37) % 1) < 0.045, search: playing && sc.searching && !walking ? 1 + (Math.floor(t * 7) & 1) * 2 : 0, breath: Math.floor(t * 1.3) & 1, flash: sc.state === 'lost' || (playing && P.held > 0 && Math.floor(t * 16) % 2 === 1) }); } });
     // the cubicle door: open it lies back against the wall; bolted it stands across the gap; broken it lies on the tiles
     { const y0 = cub.y0, dx = SX(157), dy = SY(y0 + 9), dh = wy(y0 + 41) - wy(y0 + 9);
       if (!seen(dy + 40)) { /* off screen */ }
@@ -710,6 +711,7 @@
       else if (D && sc.stared > 0) lines(ctx, [['IT LOOKS AT YOU. DO NOT MOVE', RED]], hy);
       else if (D && sc.hidden) lines(ctx, [['HIDDEN. KEEP STILL', '#aee6a0']], hy);
       else if (D && sc.seenHere) lines(ctx, [['THEY SAW YOU SIT HERE', RED]], hy);
+      else if (D && sc.alone) lines(ctx, [['ALONE ON A BENCH: NOT HIDDEN', PALE]], hy);
       else if (T === 0 && sc.left > 5 && sc.searched === 0) lines(ctx, [['FIND THE KEY IN THE LUGGAGE', GOLD], [touch ? 'DRAG. STAND STILL BY A CASE' : 'ARROW KEYS. STAND BY A CASE', PALE]], hy);
       else if (T === 0 && !D && sc.left <= 5) lines(ctx, [['A TUNNEL IS COMING', RED]], hy);
       else if (D && T === 1) lines(ctx, [['THEY GO WHERE THEY SAW YOU', RED], [touch ? 'A LIGHT PUSH WALKS SILENTLY' : 'HOLD SHIFT TO WALK SILENTLY', PALE]], hy);

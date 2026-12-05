@@ -61,6 +61,13 @@
       this.seated = null; this.hidden = false; this.seenHere = false; this.wasHidden = false; this.stared = 0;
       this.freeze = 0; this.beatT = 0; this.musicT = 0.4; this.musicN = 0; this.fear = 0;
       this.cfg = { SEARCH, UNLOCK, CASES, WRONG, PASSENGERS };
+      // a short tap that does not drag marks (or clears) the seated passenger under your finger: your own note of whom you suspect
+      this.noTap = 0.5; this.input.off('pointerup');
+      this.input.on('pointerup', (ptr) => {
+        if (this.state !== 'playing' || S.fixed || this.t < this.noTap || ptr.getDuration() > 300 || ptr.getDistance() > 9 || !window.NTPixel.toLogic) return;
+        const w = window.NTPixel.toLogic(ptr.downX / RES, ptr.downY / RES), q = w && this.pass.filter((q) => q.state === 'sit' && Math.abs(q.seat.x - w.x) < 9 && w.y > q.seat.y - 42 && w.y < q.seat.y - 8).sort((a, c) => Math.abs(a.seat.x - w.x) - Math.abs(c.seat.x - w.x))[0];
+        if (q) { q.mark = !q.mark; S.sfx('nothing', q.mark ? 1.6 : 1.1); }
+      });
       this.touch = 'ontouchstart' in window || (navigator.maxTouchPoints || 0) > 0;
       this.registerTools();
       S.bindInput(this);
@@ -82,7 +89,7 @@
       this.t += dt; this.music(dt); this.shake = Math.max(0, this.shake - dt * 14);
       this.rings.forEach((r) => { r.a += dt; }); this.rings = this.rings.filter((r) => r.a < 0.6);
       if (this.msg && (this.msg.t -= dt) <= 0) this.msg = null;
-      if (this.state === 'ready') { if (S.input.pressed || (this.keys && this.keys.ENTER.isDown)) { this.state = 'playing'; started = true; } return; }      // nothing runs until you tap
+      if (this.state === 'ready') { if (S.input.pressed || (this.keys && this.keys.ENTER.isDown)) { this.state = 'playing'; started = true; this.noTap = this.t + 0.5; } return; }      // nothing runs until you tap
       if (this.state !== 'playing') { this.endT += dt; if (this.endT > 1.2 && (S.input.pressed || (this.keys && this.keys.ENTER.isDown))) this.scene.restart(); return; }
       if ((this.clackT -= dt) <= 0) { this.clackT = 0.62; S.sfx('clack', this.dark ? 0.8 : 1); }
       // the track: light, then tunnel, then light
@@ -93,16 +100,11 @@
       let wx = 0, wy = 0;
       const K = this.keys, touching = S.fixed ? S.input.down : this.input.activePointer.isDown;
       if (touching && !this.stick) this.stick = { x: S.input.x / RES, y: S.input.y / RES };
-      // a short tap that does not drag marks (or clears) the seated passenger under your finger: your own note of whom you suspect
-      if (touching && this.stick) { this.tapT = (this.tapT || 0) + dt; this.tapD = Math.max(this.tapD || 0, Math.hypot(S.input.x / RES - this.stick.x, S.input.y / RES - this.stick.y)); }
-      if (!touching) {
-        if (this.stick && !S.fixed && this.tapT < 0.3 && this.tapD < 8 && window.NTPixel.toLogic) { const w = window.NTPixel.toLogic(this.stick.x, this.stick.y), q = w && this.pass.filter((q) => q.state === 'sit' && Math.abs(q.seat.x - w.x) < 9 && w.y > q.seat.y - 42 && w.y < q.seat.y - 8).sort((a, c) => Math.abs(a.seat.x - w.x) - Math.abs(c.seat.x - w.x))[0]; if (q) { q.mark = !q.mark; S.sfx('nothing', q.mark ? 1.6 : 1.1); } }
-        this.stick = null; this.tapT = 0; this.tapD = 0;
-      }
+      if (!touching) this.stick = null;
       this.knob = null;
-      if (this.stick) { const dx = S.input.x / RES - this.stick.x, dy = S.input.y / RES - this.stick.y, d = Math.hypot(dx, dy); if (d > 4) { const k = Math.min(1, d / 40) / d; wx = dx * k; wy = dy * k; } this.knob = { x: this.stick.x + wx * 40, y: this.stick.y + wy * 40 }; }
+      if (this.stick) { const dx = S.input.x / RES - this.stick.x, dy = S.input.y / RES - this.stick.y, d = Math.hypot(dx, dy); if (d > 4) { const k = Math.min(1, d / 40) / d; wx = dx * k; wy = dy * k; } this.knob = { x: this.stick.x + wx * 40, y: this.stick.y + wy * 40 }; if (d > 40) { this.stick.x += dx * (1 - 40 / d); this.stick.y += dy * (1 - 40 / d); } }
       if (K) { const kx = (K.RIGHT.isDown || K.D.isDown ? 1 : 0) - (K.LEFT.isDown || K.A.isDown ? 1 : 0), ky = (K.DOWN.isDown || K.S.isDown ? 1 : 0) - (K.UP.isDown || K.W.isDown ? 1 : 0); if (kx || ky) { const n = Math.hypot(kx, ky), m = K.SHIFT.isDown ? 0.4 : 1; wx = kx / n * m; wy = ky / n * m; } }
-      const mag = Math.hypot(wx, wy); P.run = mag > 0.6; P.wx = wx; P.wy = wy;
+      const mag = Math.hypot(wx, wy); P.run = mag > (P.run ? 0.5 : 0.62); P.wx = wx; P.wy = wy;
       if (P.held > 0) P.held -= dt;
       if (mag > 0.05) { const sp = (P.run ? RUN : TIP) * (P.held > 0 ? 0.45 : 1); this.movePlayer(wx / mag * sp * dt, wy / mag * sp * dt); P.still = 0; if (this.cub.bolted) this.cub.bolted = false; if (P.run && (this.noiseT -= dt) <= 0) { this.noiseT = 0.28; this.noise(P.x, P.y, 1); } }
       else { P.still += dt; this.noiseT = 0; }
@@ -120,8 +122,8 @@
       if (atDoor && P.still > 0.1) { if (this.hasKey) { this.unlock += dt; if (this.unlock >= UNLOCK) this.finish(true); } else if (!this.msg) this.say('LOCKED. FIND THE KEY', '#ff7a6a'); } else this.unlock = Math.max(0, this.unlock - dt * 2);
       // sitting down: stand still on an empty seat and you take it. In a tunnel, beside a real passenger and away from where they last saw you, you pass for one of them.
       // Beside one of the others, it has you at once. Alone on a bench you are just someone standing in the dark.
-      { const seat = P.still > 0.25 ? this.seats.find((s) => !s.who && Math.hypot(s.x - P.x, s.y - P.y) < 10) : null, mate = seat ? this.seats.find((s) => s !== seat && s.i === seat.i && s.side === seat.side) : null, nb = mate && mate.who && mate.who.state === 'sit' ? mate.who : null;
-        this.seated = seat || null; this.hidden = false; this.seenHere = false;
+      { const seat = P.still > 0.25 ? this.seats.find((s) => !s.who && Math.hypot(s.x - P.x, s.y - P.y) < 13) : null, mate = seat ? this.seats.find((s) => s !== seat && s.i === seat.i && s.side === seat.side) : null, nb = mate && mate.who && mate.who.state === 'sit' ? mate.who : null;
+        this.seated = seat || null; this.hidden = false; this.seenHere = false; this.alone = !!(this.dark && seat && !nb);
         if (this.dark && seat && nb) {
           if (nb.wrong) { this.nerve = Math.max(1, this.nerve - 30); this.shake = Math.max(this.shake, 3); nb.state = 'rise'; nb.wait = 0.2; nb.tx = nb.cx = P.x; nb.ty = nb.cy = P.y; nb.searchT = 0; nb.stun = 0; nb.stare = 0; nb.holding = false; nb.seat.who = null; nb.from = nb.seat; this.say('NOT A PASSENGER!', '#ff7a6a'); S.sfx('pound'); }
           else if (Math.hypot(seat.x - this.seen.x, seat.y - this.seen.y) > 50) this.hidden = true; else this.seenHere = true;
@@ -139,8 +141,12 @@
       const P = this.p; let nx = P.x + dx, ny = P.y + dy;
       if (this.inAisle(P.x)) {
         ny = clamp(ny, YT + 12, this.YB - 10);
-        if (nx < AX0 || nx > AX1) { const i = this.bayOf(ny), y0 = ROW0 + i * PITCH; if (i >= 0 && ny >= y0 + 9 && ny <= y0 + 41) nx = clamp(nx, CX0 + 12, CX1 - 12); else nx = clamp(nx, AX0, AX1); }
-      } else { const y0 = ROW0 + this.bayOf(P.y) * PITCH; ny = clamp(ny, y0 + 9, y0 + 41); nx = clamp(nx, CX0 + 12, CX1 - 12); }
+        if (nx < AX0 || nx > AX1) { const i = this.bayOf(ny), y0 = ROW0 + i * PITCH; if (i >= 0 && ny >= y0 + 9 && ny <= y0 + 41) nx = clamp(nx, CX0 + 12, CX1 - 12);
+          else {      // pushing sideways against the end of a bench: slide along it to the nearest way in
+            nx = clamp(nx, AX0, AX1);
+            if (Math.abs(dx) > Math.abs(dy)) { const j = clamp(Math.round((ny - ROW0 - 25) / PITCH), 0, this.n - 1), ty = clamp(ny, ROW0 + j * PITCH + 9, ROW0 + j * PITCH + 41); if (Math.abs(ty - ny) < 20) ny += clamp(ty - ny, -Math.abs(dx), Math.abs(dx)); }
+          } }
+      } else { const y0 = ROW0 + this.bayOf(P.y) * PITCH, want = ny; ny = clamp(ny, y0 + 9, y0 + 41); nx = clamp(nx, CX0 + 12, CX1 - 12); if (want !== ny && Math.abs(dy) > Math.abs(dx) * 1.5) nx += (P.x < 180 ? 1 : -1) * Math.abs(dy); }      // pushing up or down against a bench: you are walked out to the aisle
       P.x = nx; P.y = ny;
     }
 
