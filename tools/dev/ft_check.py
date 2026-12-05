@@ -1,5 +1,5 @@
-"""Floor Thirteen toy: the real play mode on a phone size, driven with real touch events; screenshots of staged moments.
-Usage: python3 tools/dev/ft_check.py [W H]   -> pictures in /home/claude/shots/ft/, checks printed as PASS/FAIL
+"""Floor Thirteen (toy or game): the real play mode on a phone size, driven with real touch events; screenshots of staged moments.
+Usage: python3 tools/dev/ft_check.py [W H [game]]   -> pictures in /home/claude/shots/ft/ (toy) or /home/claude/shots/fh/ (game), checks printed as PASS/FAIL
 Checks: a held start tap does not open the gate; a tap shorter than a frame opens it; a drag climbs and braking stops level;
 pulling the lever back past its end reverses within 80 px; a tap while dragging is not a tap; the end panel appears.
 """
@@ -9,7 +9,9 @@ from playwright.sync_api import sync_playwright
 from browser import launch, serve_repo
 
 W, H = (int(sys.argv[1]), int(sys.argv[2])) if len(sys.argv) > 2 else (390, 844)
-OUT = '/home/claude/shots/ft'
+GAME = sys.argv[3] if len(sys.argv) > 3 else 'toy-thirteen'
+OUT = '/home/claude/shots/ft' if GAME == 'toy-thirteen' else '/home/claude/shots/fh'
+import os; os.makedirs(OUT, exist_ok=True)
 errors, fails = [], []
 def expect(name, ok, detail=''):
     print(('PASS ' if ok else 'FAIL ') + name, detail)
@@ -20,7 +22,7 @@ with serve_repo() as base, sync_playwright() as p:
     page = b.new_page(viewport={'width': W, 'height': H}, has_touch=True, is_mobile=True)
     page.on('pageerror', lambda e: errors.append(f'page error: {e}'))
     page.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
-    page.goto(f'{base}/games/toy-thirteen/index.html')
+    page.goto(f'{base}/games/{GAME}/index.html')
     page.wait_for_function('window.__studio && window.__studio.ready', timeout=20000); page.wait_for_timeout(600)
     page.screenshot(path=f'{OUT}/{W}_ready.png')
     sc = lambda: page.evaluate("(() => { const s = window.__studio.game.scene.scenes[0]; return { st: s.state, y: Math.round(s.car.y), v: Math.round(s.car.v), th: +s.car.th.toFixed(2), lv: s.level(), wait: s.waiting().map(g => g.floor), served: s.served, it: s.it.floor, opens: s.log.length }; })()")

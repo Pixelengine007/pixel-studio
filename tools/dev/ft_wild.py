@@ -1,5 +1,5 @@
 """Floor Thirteen toy: many runs of test players and of wild random input, with the rules checked on every frame.
-Usage: python3 tools/dev/ft_wild.py [policies] [runs] [offset]     e.g.  ft_wild.py intended,naive,rough,wild 60 0
+Usage: python3 tools/dev/ft_wild.py [policies] [runs] [offset] [game]     e.g.  ft_wild.py intended,naive,rough,wild 60 0 floor-thirteen
 Policies: intended (reads the lamps), naive (answers the nearest bell), rough (full lever, brakes by the numbers), wild (random taps and drags).
 Checks: car inside the shaft, speed within the limit, no bad numbers, at most two waiting and never two on one floor,
 the other caller never on a floor a guest waits at or rides to, served/walked within their limits, the rider is a boarded guest.
@@ -12,6 +12,7 @@ from browser import launch, open_game, serve_repo
 policies = (sys.argv[1] if len(sys.argv) > 1 else 'intended,naive,rough,wild').split(',')
 runs = int(sys.argv[2]) if len(sys.argv) > 2 else 20
 off = int(sys.argv[3]) if len(sys.argv) > 3 else 0
+GAME = sys.argv[4] if len(sys.argv) > 4 else 'toy-thirteen'
 MAXF = 200 * 60
 
 EPISODE = r"""
@@ -69,7 +70,7 @@ with serve_repo() as base, sync_playwright() as p:
     for pol in policies:
         res = []
         for seed in range(1 + off, runs + 1 + off):
-            page = open_game(b, base, 'toy-thirteen', 'bot', seed, errors)
+            page = open_game(b, base, GAME, 'bot', seed, errors)
             res.append(page.evaluate(EPISODE, [pol, MAXF])); page.close()
         wins = sum(x['state'] == 'won' for x in res)
         bad = [x for x in res if x['bad']]
