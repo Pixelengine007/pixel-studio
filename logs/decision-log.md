@@ -338,3 +338,11 @@ Not checkable by me: sound, real phone speed, and whether the doing is fun.
 - **Caught while checking enlargements:** in profile the face was on the shadow side and went grey (lifted one step); a speckle pattern in the hair read as dithering (replaced by strands).
 - **Limits, said plainly to Thomas:** everything is drawn by code I write, checked by looking at enlargements. That is slower and less sure than a pixel artist's hand; passengers still have only a front view; the walls, windows, luggage and lamps have not had the same treatment yet. If this is still short of "very good", the honest alternatives are a human pixel artist or a licensed character pack, and both cost money, which is his decision.
 - Rules untouched. Bot test passes; 4.4 to 5.5 ms a frame.
+
+## 2026-12-05 — The Night Train: a tell to spot, and marks to keep
+- **Thomas:** "imrpove the gameplay further". My diagnosis: the light phase was still a chore between tunnels (walk, stand by a case) and the only way to learn who is false was to wait for them to change seats.
+- **A tell.** Real passengers breathe and blink (two doze, the boy swings his legs). The false ones sit perfectly still; only their eyes follow you, like everyone's. Watching one person for a few seconds now tells you something, and those seconds come out of the time you have for the luggage: looking or searching is the new choice in the light. The close-up view finally earns its keep.
+- **Marks.** A short tap (or click) on a seated passenger puts a red cross over them, and a second tap takes it off. It is the player's own note; it does nothing in the rules and it stays with the person when they change seats. Taught after the first tunnel.
+- **Teaching:** after a lost run the panel says "TIP: REAL PASSENGERS BREATHE", so the tell is not a secret you can miss for ever.
+- **Not measured:** what the tell does to win rates. My test players either know everything or look at nothing, so they cannot tell me; an attentive person should now be able to play close to the 118 of 120 of the all-knowing player. That may make the game too easy for sharp players; Thomas's play decides.
+- Checked: bot test passes (trivial strategies lose 8 of 8); a 90 ms tap marks and unmarks on a touch screen and does not move you; a tap shorter than one frame may be missed.

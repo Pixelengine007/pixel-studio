@@ -93,7 +93,12 @@
       let wx = 0, wy = 0;
       const K = this.keys, touching = S.fixed ? S.input.down : this.input.activePointer.isDown;
       if (touching && !this.stick) this.stick = { x: S.input.x / RES, y: S.input.y / RES };
-      if (!touching) this.stick = null;
+      // a short tap that does not drag marks (or clears) the seated passenger under your finger: your own note of whom you suspect
+      if (touching && this.stick) { this.tapT = (this.tapT || 0) + dt; this.tapD = Math.max(this.tapD || 0, Math.hypot(S.input.x / RES - this.stick.x, S.input.y / RES - this.stick.y)); }
+      if (!touching) {
+        if (this.stick && !S.fixed && this.tapT < 0.3 && this.tapD < 8 && window.NTPixel.toLogic) { const w = window.NTPixel.toLogic(this.stick.x, this.stick.y), q = w && this.pass.filter((q) => q.state === 'sit' && Math.abs(q.seat.x - w.x) < 9 && w.y > q.seat.y - 42 && w.y < q.seat.y - 8).sort((a, c) => Math.abs(a.seat.x - w.x) - Math.abs(c.seat.x - w.x))[0]; if (q) { q.mark = !q.mark; S.sfx('nothing', q.mark ? 1.6 : 1.1); } }
+        this.stick = null; this.tapT = 0; this.tapD = 0;
+      }
       this.knob = null;
       if (this.stick) { const dx = S.input.x / RES - this.stick.x, dy = S.input.y / RES - this.stick.y, d = Math.hypot(dx, dy); if (d > 4) { const k = Math.min(1, d / 40) / d; wx = dx * k; wy = dy * k; } this.knob = { x: this.stick.x + wx * 40, y: this.stick.y + wy * 40 }; }
       if (K) { const kx = (K.RIGHT.isDown || K.D.isDown ? 1 : 0) - (K.LEFT.isDown || K.A.isDown ? 1 : 0), ky = (K.DOWN.isDown || K.S.isDown ? 1 : 0) - (K.UP.isDown || K.W.isDown ? 1 : 0); if (kx || ky) { const n = Math.hypot(kx, ky), m = K.SHIFT.isDown ? 0.4 : 1; wx = kx / n * m; wy = ky / n * m; } }

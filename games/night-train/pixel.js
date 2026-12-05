@@ -579,7 +579,7 @@
     // the window on the carriage follows you, a little behind
     const la = walking ? 1 : 0, tx = clamp(wx(hx) - W / 2 + Math.round(P.wx * 22 * la), 0, W2 - W), ty = clamp(wy(hyy) - 30 - Math.round(VH * 0.5) + Math.round(P.wy * 36 * la), 0, H2 - VH);      // it looks a little ahead of where you are going
     if (!C.camOK || C.snap || t < 0.05) { C.cx = tx; C.cy = ty; C.camOK = true; C.snap = false; } else { const k = 1 - Math.exp(-dt * 7); C.cx += (tx - C.cx) * k; C.cy += (ty - C.cy) * k; }
-    const camX = Math.round(C.cx), camY = Math.round(C.cy), SX = (lx) => wx(lx) - camX, SY = (ly) => wy(ly) - camY + D1, seen = (sy) => sy > D1 - 20 && sy < H + 90;
+    const camX = Math.round(C.cx), camY = Math.round(C.cy), SX = (lx) => wx(lx) - camX, SY = (ly) => wy(ly) - camY + D1, seen = (sy) => sy > D1 - 20 && sy < H + 90; C.camX = camX; C.camY = camY;
     if (sc.state === 'ready') {      // the start screen is a painting of the train on its viaduct, not the carriage
       titleArt(b, C, t, H); b.R.set(C.top.R, 0); b.S.set(C.top.S, 0); b.EM.set(C.top.EM, 0); diorama(b, C, sc, t);
       const o = C.out32, Rr = b.R, Ss = b.S; for (let i = 0, n = W * H; i < n; i++) o[i] = Rr[i] < 0 ? 0xff000000 : COL32[Rr[i] * 6 + Ss[i]];
@@ -602,9 +602,10 @@
     const items = [], eyes = [];
     C.posts.forEach((q) => { const sy = SY(q.y); if (seen(sy)) items.push({ y: q.y + 12.6, f: () => post(b, SX(q.lx), sy, q.body, litAt(wy(q.y)) && !(warn && hash(q.lx + q.y, 4) > 0.4), q.n) }); });
     sc.cases.forEach((c, k) => { const sy = SY(c.y + 9); if (seen(sy)) items.push({ y: c.y + 9, f: () => { shadow(b, SX(c.x) + 2, sy - 1, 21, 4); luggage(b, SX(c.x), sy, k, c.open || !litAt(wy(c.y)), 30 + k, t, c.open); } }); });
+    // the tell: a real passenger breathes and blinks (and may doze or fidget); the others sit perfectly still
     sc.pass.forEach((q) => {
       const up = q.wrong && q.state !== 'sit', o = { id: 10 + q.id }; let x = q.x, y = q.y;
-      if (!up) { x = q.seat.x; y = q.seat.y - 12; o.sit = 1; o.blink = ((t * 0.31 + q.id * 0.173) % 1) < 0.035; o.breath = ((t * 0.42 + q.id * 0.29) % 1) < 0.45; const ddx = P.x - x; o.look = Math.hypot(ddx, P.y - q.seat.y) < 110 ? (ddx < -10 ? -1 : ddx > 10 ? 1 : 0) : ((t * 0.07 + q.id * 0.37) % 1) < 0.16 ? (q.id & 1 ? 1 : -1) : 0; if (q.cast === 2 || q.cast === 9) o.nod = Math.round(1 + Math.sin(t * 0.9 + q.id)); if (q.cast === 5) o.swing = Math.floor(t * 2.5) & 1; }      // they breathe, and their eyes follow you when you are near: all of them, false or not
+      if (!up) { x = q.seat.x; y = q.seat.y - 12; o.sit = 1; o.blink = !q.wrong && ((t * 0.31 + q.id * 0.173) % 1) < 0.035; o.breath = !q.wrong && ((t * 0.42 + q.id * 0.29) % 1) < 0.45; const ddx = P.x - x; o.look = Math.hypot(ddx, P.y - q.seat.y) < 110 ? (ddx < -10 ? -1 : ddx > 10 ? 1 : 0) : ((t * 0.07 + q.id * 0.37) % 1) < 0.16 ? (q.id & 1 ? 1 : -1) : 0; if (!q.wrong && (q.cast === 2 || q.cast === 9)) o.nod = Math.round(1 + Math.sin(t * 0.9 + q.id)); if (!q.wrong && q.cast === 5) o.swing = Math.floor(t * 2.5) & 1; }      // they breathe, and their eyes follow you when you are near: all of them, false or not
       else if (q.state === 'rise') { const k = clamp(1.1 - q.wait, 0, 1); y = q.y - 12 + 12 * k; o.sit = k < 0.4; o.up = k > 0.4; }
       else { o.up = 1; const pv = C.prev[q.id], went = pv && (Math.abs(pv[0] - q.x) + Math.abs(pv[1] - q.y) > 0.01); if (went) { q._ph = (q._ph || 0) + dt * 3; o.walk = q._ph; x += Math.sin(q._ph * Math.PI) * 0.8; } o.reach = q.holding || Math.hypot(q.x - P.x, q.y - P.y) < 46; if (q._fw !== undefined) o.walk = q._fw; }
       C.prev[q.id] = [q.x, q.y];
@@ -685,6 +686,8 @@
     if (sc.cub.hp < 100 && !sc.cub.broken && SY(sc.cub.y0) > D1 + 30) bar(ctx, SX(159) - 36, SY(sc.cub.y0) - 4, 72, sc.cub.hp / 100, sc.cub.hp > 40 ? GOLD : RED);
     // what came out of a case: the key rises from it; anything else is a puff of cloth
     C.pops = C.pops.filter((p) => t - p.t0 < 1.3); C.pops.forEach((p) => { const a = (t - p.t0) / 1.3, x = SX(p.x), y = SY(p.y) - 56 - Math.round(a * 30); if (p.key) { icon(ctx, KEYI, x - 13, y, GOLD); [[-18, -4], [16, 12], [18, -6], [-14, 12]].forEach(([dx, dy], k) => { if ((Math.floor(t * 10) + k) % 3 === 0) fill(ctx, '#ffffff', x + dx, y + dy, 2, 2); }); } else if (a < 0.6) [[-1, -1], [1, -0.6], [0.2, -1.4]].forEach(([dx, dy]) => fill(ctx, PALE, x + dx * a * 26, y + 26 + dy * a * 22, 3, 3)); });
+    // your own marks: a red cross over anyone you tapped
+    if (playing && !sc.dark) sc.pass.forEach((q) => { if (!q.mark || q.state !== 'sit') return; const x = SX(q.seat.x), y = SY(q.seat.y - 12) - 84; if (y < D1 + 2 || y > H) return; for (let k = 0; k < 9; k++) { fill(ctx, '#04030a', x - 5 + k, y + k - 1, 4, 4); fill(ctx, '#04030a', x + 3 - k, y + k - 1, 4, 4); } for (let k = 0; k < 9; k++) { fill(ctx, RED, x - 4 + k, y + k, 2, 2); fill(ctx, RED, x + 4 - k, y + k, 2, 2); } });
     // the edges of the picture redden while one of them holds you, and pulse faintly when your nerve is nearly gone
     if (playing && (P.held > 0 || sc.nerve < 35)) { ctx.globalAlpha = P.held > 0 ? 0.42 : 0.14 + 0.12 * Math.sin(t * 7); const e = P.held > 0 ? 10 : 6; fill(ctx, '#c42636', 0, D1, W, e); fill(ctx, '#c42636', 0, H - e, W, e); fill(ctx, '#c42636', 0, D1 + e, e, H - D1 - 2 * e); fill(ctx, '#c42636', W - e, D1 + e, e, H - D1 - 2 * e); ctx.globalAlpha = 1; }
     // with the key in your pocket and the door out of sight, an arrow points the way
@@ -710,7 +713,7 @@
       else if (T === 0 && sc.left > 5 && sc.searched === 0) lines(ctx, [['FIND THE KEY IN THE LUGGAGE', GOLD], [touch ? 'DRAG. STAND STILL BY A CASE' : 'ARROW KEYS. STAND BY A CASE', PALE]], hy);
       else if (T === 0 && !D && sc.left <= 5) lines(ctx, [['A TUNNEL IS COMING', RED]], hy);
       else if (D && T === 1) lines(ctx, [['THEY GO WHERE THEY SAW YOU', RED], [touch ? 'A LIGHT PUSH WALKS SILENTLY' : 'HOLD SHIFT TO WALK SILENTLY', PALE]], hy);
-      else if (!D && T >= 1 && sc.lightT < (T <= 2 ? 6 : 4)) lines(ctx, [[sc.movedN === 0 ? 'ALL BACK IN THE SAME SEATS' : sc.movedN === 1 ? 'ONE OF THEM CHANGED SEATS' : `${sc.movedN} OF THEM CHANGED SEATS`, GOLD]].concat(T <= 2 ? [['TO HIDE, SIT BY A REAL ONE', PALE]] : []), hy);
+      else if (!D && T >= 1 && sc.lightT < (T <= 2 ? 6 : 4)) lines(ctx, [[sc.movedN === 0 ? 'ALL BACK IN THE SAME SEATS' : sc.movedN === 1 ? 'ONE OF THEM CHANGED SEATS' : `${sc.movedN} OF THEM CHANGED SEATS`, GOLD]].concat(T === 1 ? [[touch ? 'TAP A PASSENGER TO MARK THEM' : 'CLICK A PASSENGER TO MARK', PALE]] : T === 2 ? [['TO HIDE, SIT BY A REAL ONE', PALE]] : []), hy);
       else if (D && sc.cub.bolted) lines(ctx, [['BOLTED IN. IT WILL NOT HOLD', GOLD]], hy);
       else if (sc.tooDark && T > 1) lines(ctx, [['TOO DARK TO SEARCH', PALE]], hy);
       else if (D && T === 2) lines(ctx, [['TWO OF THEM THIS TIME', RED], ['TO HIDE, SIT BY A REAL ONE', PALE]], hy);
@@ -728,11 +731,11 @@
       panel(ctx, 14, y - 14, 332, 142);
       text(ctx, won ? 'THROUGH THE DOOR' : 'THEY HAVE YOU', 180, y, 3, won ? '#aee6a0' : RED, null);
       text(ctx, won ? 'THE NEXT CARRIAGE IS DARKER' : 'YOU NEVER LEFT THE TRAIN', 180, y + 32, 2, '#ffffff', null);
-      text(ctx, `TUNNELS ${sc.tunnels}   TIME ${Math.round(sc.t)}`, 180, y + 58, 2, PALE, null);
+      text(ctx, won ? `TUNNELS ${sc.tunnels}   TIME ${Math.round(sc.t)}` : 'TIP: REAL PASSENGERS BREATHE', 180, y + 58, 2, PALE, null);
       text(ctx, 'IN RED: NEVER PASSENGERS', 180, y + 80, 2, RED, null);
       if (sc.endT > 1.2) text(ctx, touch ? 'TAP TO PLAY AGAIN' : 'CLICK OR PRESS ENTER', 180, y + 106, 2, Math.sin(t * 4) > -0.3 ? '#ffffff' : DIMC, null);
     }
   }
 
-  window.NTPixel = { frame, cache: () => cache };
+  window.NTPixel = { frame, cache: () => cache, toLogic: (sx, sy) => (cache && cache.camOK ? { x: (sx + cache.camX) / Z + LX0, y: (sy - cache.D1 + cache.camY) / Z + LY0 } : null) };
 })();
