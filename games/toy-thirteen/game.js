@@ -13,8 +13,8 @@
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const FLOORS = 12, FH = 40, Y0 = 580, SX0 = 150, SX1 = 210, CW = 54, CH = 34;      // floors 1..12 above the lobby (0); the shaft; the car
   const ACC = 240, VMAX = 150, BRAKE = 300, SNAP = 8, LEVEL = 5;                    // car motion: it takes about a floor to stop from full speed
-  const GUESTS = 6, PATIENCE = 22, WALKOFFS = 2, DAWN = 170, SPAWN = 7, WAITING = 2;  // the night
-  const TAP = 0.22, DRAG = 6, OPENT = 0.6, DOOR = 2.2;                               // input and the gate
+  const GUESTS = 6, PATIENCE = 22, FIRST = 32, WALKOFFS = 2, DAWN = 170, SPAWN = 7, WAITING = 2;  // the night; the first guest waits longer while you learn the lever
+  const TAP = 0.22, DRAG = 6, REACH = 66, OPENT = 0.6, DOOR = 2.2, SETTLE = 0.5;    // input and the gate; taps are ignored for a moment after a start
   const fy = (f) => Y0 - f * FH;
 
   S.defineSfx('hum', [{ type: 'sine', f0: 70, f1: 70, at: 0, dur: 0.3, vol: 0.05 }]);
@@ -41,9 +41,10 @@
       if (!window.__ftHooked) { window.__ftHooked = true; this.game.events.on('postrender', () => current && current.draw()); }
       this.rand = S.rng(S.seed); this.fx = S.rng(S.seed * 7 + 3);
       this.t = 0; this.state = S.fixed || started ? 'playing' : 'ready'; this.endT = 0;
-      this.car = { y: fy(0), v: 0, th: 0, open: 0, levelT: 0, floor: 0 };      // th: throttle -1..1 from the drag
-      this.guests = []; this.spawned = 0; this.served = 0; this.walked = 0; this.spawnT = 2.5; this.rider = null;
-      this.it = { floor: -1, ringing: false, moveT: 0, seen: 0, atT: 0, active: false };
+      this.car = { y: fy(0), v: 0, th: 0, open: 0, floor: 0 };      // th: throttle -1..1 from the drag
+      this.guests = []; this.spawned = 0; this.served = 0; this.walked = 0; this.spawnT = 2.5; this.rider = null; this.dawnLeft = DAWN;
+      this.it = { floor: -1, ringing: false, moveT: 0, rings: 0, atT: 0, active: false };
+      this.ignoreT = SETTLE;
       this.board = Array.from({ length: FLOORS + 1 }, () => false);
       this.msg = null; this.shake = 0; this.stick = null; this.knob = null; this.press = null; this.humT = 0; this.lastDir = 0; this.rattleT = 0;
       this.log = [];
@@ -64,33 +65,42 @@
       S.input.update();
       this.t += dt; this.shake = Math.max(0, this.shake - dt * 14);
       if (this.msg && (this.msg.t -= dt) <= 0) this.msg = null;
-      if (this.state === 'ready') { if (S.input.pressed || (this.keys && this.keys.ENTER.isDown)) { this.state = 'playing'; started = true; } return; }
+      if (this.state === 'ready') { if (S.input.pressed || (this.keys && this.keys.ENTER.isDown)) { this.state = 'playing'; started = true; this.ignoreT = SETTLE; } return; }
       if (this.state !== 'playing') { this.endT += dt; if (this.endT > 1.2 && (S.input.pressed || (this.keys && this.keys.ENTER.isDown))) this.scene.restart(); return; }
       // ---------- input: a vertical drag drives, a short tap opens the gate ----------
       let tap = false, th = 0;
       const touching = S.fixed ? S.input.down : this.input.activePointer.isDown, px = S.input.x / RES, py = S.input.y / RES;
+      if (this.ignoreT > 0) this.ignoreT -= dt;
+      if (!this.press && S.input.pressed && !touching) tap = true;      // a tap that began and ended between two frames still counts
       if (touching && !this.press) { this.press = { x: px, y: py, t: 0, moved: false }; }
       if (this.press) {
-        this.press.t += dt;
-        const dy = py - this.press.y;
-        if (Math.abs(dy) > DRAG || Math.abs(px - this.press.x) > DRAG) this.press.moved = true;
-        if (this.press.moved) { th = -clamp((Math.abs(dy) - DRAG) / 60, 0, 1) * Math.sign(dy); this.stick = { x: this.press.x, y: this.press.y }; this.knob = { x: this.press.x, y: this.press.y + clamp(dy, -66, 66) }; } else { this.stick = null; this.knob = null; }
-        if (!touching) { if (!this.press.moved && this.press.t < TAP) tap = true; this.press = null; this.stick = null; this.knob = null; }
+        const P = this.press; P.t += dt;
+        let dy = py - P.y;
+        if (Math.abs(dy) > DRAG || Math.abs(px - P.x) > DRAG) P.moved = true;
+        if (Math.abs(dy) > REACH) { P.y = py - Math.sign(dy) * REACH; dy = py - P.y; }      // the lever follows a thumb that strays past its end, so pulling back answers at once
+        if (P.moved) { th = -clamp((Math.abs(dy) - DRAG) / (REACH - DRAG), 0, 1) * Math.sign(dy); this.stick = { x: P.x, y: P.y }; this.knob = { x: P.x, y: P.y + dy }; } else { this.stick = null; this.knob = null; }
+        if (!touching) { if (!P.moved && P.t < TAP) tap = true; this.press = null; this.stick = null; this.knob = null; }
       }
       const K = this.keys;
       if (K) { if (K.UP.isDown || K.W.isDown) th = 1; else if (K.DOWN.isDown || K.S.isDown) th = -1; if (Phaser.Input.Keyboard.JustDown(K.SPACE) || Phaser.Input.Keyboard.JustDown(K.ENTER)) tap = true; }
+      if (this.ignoreT > 0) tap = false;      // the tap that started the run is not a tap on the gate
       C.th = th;
-      // ---------- the car: throttle accelerates, letting go brakes, nearly level snaps to the floor ----------
-      if (C.open > 0) { C.open -= dt; th = 0; }
-      if (th !== 0) { C.v += -th * ACC * dt; C.v = clamp(C.v, -VMAX * Math.abs(th) - 2, VMAX * Math.abs(th) + 2); if (Math.abs(C.v) > VMAX * Math.abs(th)) C.v = Math.sign(C.v) * VMAX * Math.abs(th); }
-      else if (C.v !== 0) { const s = Math.sign(C.v); C.v -= s * BRAKE * dt; if (Math.sign(C.v) !== s) C.v = 0; if (C.v === 0) S.sfx('stop'); }
+      // ---------- the car: the lever asks for a speed; the car speeds up to it, eases down to it, or brakes when let go or pulled the other way ----------
+      if (C.open > 0) { C.open -= dt; if (th !== 0) C.open = 0; }      // the gate stands open for a moment, but driving on shuts it at once: the lever is never dead
+      const want = -th * VMAX;      // up is a negative speed
+      if (th !== 0 && (C.v === 0 || Math.sign(C.v) === Math.sign(want))) {
+        if (Math.abs(C.v) < Math.abs(want)) { C.v += Math.sign(want) * ACC * dt; if (Math.abs(C.v) > Math.abs(want)) C.v = want; }
+        else if (Math.abs(C.v) > Math.abs(want)) { C.v -= Math.sign(C.v) * BRAKE * dt; if (Math.abs(C.v) < Math.abs(want)) C.v = want; }
+      } else if (C.v !== 0) {
+        const s = Math.sign(C.v), rate = BRAKE + (th !== 0 ? ACC * Math.abs(th) : 0);      // pulling against the motion brakes harder than letting go
+        C.v -= s * rate * dt; if (Math.sign(C.v) !== s) C.v = 0; if (C.v === 0) S.sfx('stop');
+      }
       C.y += C.v * dt;
       if (C.y > fy(0)) { C.y = fy(0); if (C.v > 0) { C.v = 0; this.shake = 3; S.sfx('stop'); } }
       if (C.y < fy(FLOORS)) { C.y = fy(FLOORS); if (C.v < 0) { C.v = 0; this.shake = 3; S.sfx('stop'); } }
       if (th === 0 && Math.abs(C.v) < 3) { const f = this.nearFloor(), d = fy(f) - C.y; if (Math.abs(d) < SNAP) { C.y += d * Math.min(1, 8 * dt); C.v = 0; } }
       if (Math.abs(C.v) > 5 && (this.humT -= dt) <= 0) { this.humT = 0.3; S.sfx('hum', 0.8 + Math.abs(C.v) / VMAX * 0.6); }
       const lv = this.level(); C.floor = lv;
-      C.levelT = lv >= 0 ? C.levelT + dt : 0;
       // ---------- the night: guests ring, wait, walk off ----------
       this.dawnLeft = DAWN - this.t;
       if (this.dawnLeft <= 0) { this.finish(false, 'DAWN. THE NIGHT PORTER IS DONE'); return; }
@@ -98,9 +108,9 @@
       if (this.spawnT <= 0 && this.spawned < GUESTS && this.waiting().length < WAITING) {
         this.spawnT = SPAWN; const floor = this.freeFloor([this.rider ? this.rider.dest : -1]);
         let dest = 0; if (this.rand() < 0.45) { dest = this.freeFloor([floor]); }      // most go down to the lobby, some to another floor
-        this.guests.push({ id: this.spawned, name: 'ABCDEFGH'[this.spawned], floor, dest, state: 'wait', wait: 0, x: 118 }); this.spawned += 1; S.sfx('bell');
+        this.guests.push({ id: this.spawned, name: 'ABCDEFGH'[this.spawned], floor, dest, state: 'wait', wait: 0, patience: this.spawned === 0 ? FIRST : PATIENCE, x: 118 }); this.spawned += 1; S.sfx('bell');
       }
-      this.guests.forEach((g) => { if (g.state === 'wait') { g.wait += dt; if (g.wait >= PATIENCE) { g.state = 'gone'; this.walked += 1; S.sfx('leave'); this.say(this.walked >= WALKOFFS ? 'ANOTHER GUEST WALKED OFF' : 'A GUEST GAVE UP WAITING', '#ff7a6a'); if (this.walked >= WALKOFFS) this.finish(false, 'TWO GUESTS WALKED OFF. YOU ARE FINISHED'); } } });
+      this.guests.forEach((g) => { if (g.state === 'wait') { g.wait += dt; if (g.wait >= g.patience) { g.state = 'gone'; this.walked += 1; S.sfx('leave'); this.say(this.walked >= WALKOFFS ? 'ANOTHER GUEST WALKED OFF' : 'A GUEST GAVE UP WAITING', '#ff7a6a'); if (this.walked >= WALKOFFS) this.finish(false, 'TWO GUESTS WALKED OFF. YOU ARE FINISHED'); } } });
       // ---------- the other caller ----------
       const it = this.it;
       if (!it.active && this.served >= 1) { it.active = true; it.moveT = 1.5; }
@@ -109,8 +119,9 @@
         if (it.moveT <= 0) {      // it climbs to a floor near the car and rings from the dark
           const here = this.nearFloor(); const cand = [];
           const taken = new Set(this.guests.filter((g) => g.state === 'wait' || g.state === 'ride').flatMap((g) => [g.floor, g.dest]));
-          for (let f = Math.max(1, here - 2); f <= Math.min(FLOORS, here + 2); f++) if (f !== it.floor && !taken.has(f)) cand.push(f);
-          if (cand.length) { it.floor = cand[Math.floor(this.rand() * cand.length)]; it.ringing = true; it.atT = 0; S.sfx('wrongbell'); }
+          const first = it.rings === 0;      // its first bell is never at your own floor: you get to see the tell before it is at your gate
+          for (let f = Math.max(1, here - 2); f <= Math.min(FLOORS, here + 2); f++) if (f !== it.floor && !taken.has(f) && !(first && f === here)) cand.push(f);
+          if (cand.length) { it.floor = cand[Math.floor(this.rand() * cand.length)]; it.ringing = true; it.rings += 1; it.atT = 0; S.sfx('wrongbell'); }
           it.moveT = 11 + this.rand() * 6;
         }
         if (it.ringing && lv === it.floor) { it.atT += dt; if ((this.rattleT -= dt) <= 0) { this.rattleT = 0.5; S.sfx('rattle'); this.shake = Math.max(this.shake, 1.5); } if (it.atT >= DOOR) { this.finish(false, 'IT OPENED THE GATE ITSELF'); return; } } else it.atT = 0;
@@ -195,11 +206,11 @@
         if (lit) { ctx.fillStyle = 'rgba(255,210,58,0.12)'; ctx.beginPath(); ctx.arc(36, y - 9, 30, 0, TAU); ctx.fill(); }
         ctx.fillStyle = '#4a515d'; ctx.fillRect(SX0 - 4, y - FH / 2 + 3, 4, FH - 6);      // the landing gate
         // the floor number and its call light on the right
-        ctx.fillStyle = f === lv ? '#ffffff' : '#6f7786'; ctx.fillText(f === 0 ? 'L' : String(f), 232, y + 4);
+        ctx.fillStyle = this.rider && this.rider.dest === f ? '#ffd23a' : f === lv ? '#ffffff' : '#6f7786'; ctx.fillText(f === 0 ? 'L' : String(f), 232, y + 4);      // the rider's floor glows yellow in the column
         if (this.board[f]) { ctx.fillStyle = Math.floor(t * 3) % 2 ? '#ff7a6a' : '#ffd23a'; ctx.beginPath(); ctx.arc(254, y, 4, 0, TAU); ctx.fill(); }
         // whoever stands in the corridor
         const g = this.waiting().find((q) => q.floor === f);
-        if (g) { ctx.fillStyle = '#9aa3b2'; ctx.beginPath(); ctx.arc(g.x, y + 4, 10, 0, TAU); ctx.fill(); ctx.fillStyle = '#1a1c22'; ctx.font = 'bold 11px monospace'; ctx.fillText(g.name, g.x, y + 8); ctx.fillStyle = g.wait > PATIENCE - 7 ? '#ff7a6a' : '#59606d'; ctx.fillRect(g.x - 12, y - 14, 24 * (1 - g.wait / PATIENCE), 3); ctx.font = 'bold 12px monospace'; }
+        if (g) { ctx.fillStyle = '#9aa3b2'; ctx.beginPath(); ctx.arc(g.x, y + 4, 10, 0, TAU); ctx.fill(); ctx.fillStyle = '#1a1c22'; ctx.font = 'bold 11px monospace'; ctx.fillText(g.name, g.x, y + 8); ctx.fillStyle = g.wait > g.patience - 7 ? '#ff7a6a' : '#59606d'; ctx.fillRect(g.x - 12, y - 14, 24 * (1 - g.wait / g.patience), 3); ctx.font = 'bold 12px monospace'; }
         if (it.ringing && it.floor === f) { ctx.fillStyle = '#0d0f13'; ctx.beginPath(); ctx.arc(118, y + 4, 11, 0, TAU); ctx.fill(); if (near) { ctx.fillStyle = lv === f ? '#ff7a6a' : '#e8edf5'; ctx.fillRect(114, y, 2.5, 2.5); ctx.fillRect(119.5, y, 2.5, 2.5); } }
       }
       // the car
@@ -208,8 +219,8 @@
       ctx.strokeStyle = lv >= 0 ? '#c8cedb' : '#59606d'; ctx.lineWidth = 2; ctx.strokeRect(180 - CW / 2, cy - CH / 2, CW, CH);
       ctx.strokeStyle = open ? '#7fd88b' : '#8b93a5'; ctx.lineWidth = 3; ctx.beginPath(); if (open) { ctx.moveTo(SX0 + 2, cy - CH / 2 + 2); ctx.lineTo(SX0 + 2, cy - 4); } else { ctx.moveTo(SX0 + 2, cy - CH / 2 + 2); ctx.lineTo(SX0 + 2, cy + CH / 2 - 2); } ctx.stroke();      // the car gate, on the corridor side
       ctx.fillStyle = '#59606d'; ctx.fillRect(179, fy(FLOORS) - FH / 2, 2, cy - CH / 2 - (fy(FLOORS) - FH / 2));      // the cable
-      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(170, cy + 5, 6, 0, TAU); ctx.fill();      // you, the porter
-      if (this.rider) { ctx.fillStyle = '#9aa3b2'; ctx.beginPath(); ctx.arc(190, cy + 5, 8, 0, TAU); ctx.fill(); ctx.fillStyle = '#1a1c22'; ctx.font = 'bold 10px monospace'; ctx.fillText(this.rider.name, 190, cy + 9); ctx.fillStyle = '#ffd23a'; ctx.font = 'bold 11px monospace'; ctx.fillText('> ' + (this.rider.dest === 0 ? 'L' : this.rider.dest), 180, cy - 8); }
+      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(170, cy + 7, 6, 0, TAU); ctx.fill();      // you, the porter
+      if (this.rider) { ctx.fillStyle = '#9aa3b2'; ctx.beginPath(); ctx.arc(190, cy + 7, 7, 0, TAU); ctx.fill(); ctx.fillStyle = '#1a1c22'; ctx.font = 'bold 10px monospace'; ctx.fillText(this.rider.name, 190, cy + 11); ctx.fillStyle = '#ffd23a'; ctx.font = 'bold 11px monospace'; ctx.fillText('> ' + (this.rider.dest === 0 ? 'L' : this.rider.dest), 180, cy - 5); }
       if (lv >= 0 && it.ringing && it.floor === lv) { ctx.fillStyle = '#ff7a6a'; ctx.fillRect(180 - CW / 2, cy + CH / 2 + 3, CW * Math.min(1, it.atT / DOOR), 3); }
       ctx.restore();
       // the drag lever
@@ -225,11 +236,11 @@
       const line = (s, y, col) => { ctx.font = 'bold 12px monospace'; ctx.fillStyle = 'rgba(8,9,12,0.8)'; const w = ctx.measureText(s).width + 14; ctx.fillRect(180 - w / 2, y - 12, w, 17); ctx.fillStyle = col; ctx.fillText(s, 180, y); };
       if (this.state === 'playing') {
         const hy = Math.min(H, 640) - 14, w = this.waiting();
-        if (this.msg && this.msg.str) line(this.msg.str, hy, this.msg.col);
+        if (lv >= 0 && it.ringing && it.floor === lv) line('IT IS AT THE GATE. DRIVE ON', hy, '#ff7a6a');      // above every other line: the two seconds are short
+        else if (this.msg && this.msg.str) line(this.msg.str, hy, this.msg.col);
         else if (this.served === 0 && !this.rider && !w.length) line('WAIT FOR A BELL', hy, '#c8cedb');
         else if (this.served === 0 && !this.rider) { line(`FLOOR ${w[0].floor} RANG. DRIVE UP, STOP LEVEL, TAP TO OPEN`, hy - 18, '#ffd23a'); line(this.touch ? 'DRAG UP OR DOWN TO DRIVE. LET GO TO BRAKE' : 'ARROWS DRIVE. SPACE OPENS THE GATE', hy, '#c8cedb'); }
         else if (it.ringing && this.served === 1 && !this.rider) { line('A BELL FROM A DARK CORRIDOR', hy - 18, '#ff7a6a'); line('NO LAMP, NO GUEST. DO NOT OPEN THERE', hy, '#c8cedb'); }
-        else if (lv >= 0 && it.ringing && it.floor === lv) line('IT IS AT THE GATE. DRIVE ON', hy, '#ff7a6a');
         else if (this.rider) line(`TAKE ${this.rider.name} TO ${this.rider.dest === 0 ? 'THE LOBBY' : 'FLOOR ' + this.rider.dest}`, hy, '#c8cedb');
         else if (this.served >= GUESTS) line('BACK TO THE LOBBY. OPEN THE GATE THERE', hy, '#7fd88b');
         else if (lv < 0 && Math.abs(C.v) < 3 && C.th === 0) line('NOT LEVEL. NUDGE UP OR DOWN', hy, '#c8cedb');
@@ -248,7 +259,7 @@
         ctx.fillStyle = won ? '#7fd88b' : '#ff7a6a'; ctx.font = 'bold 20px monospace'; ctx.fillText(won ? 'THE LIFT IS DOWN' : 'THE NIGHT IS OVER', 180, EY);
         ctx.fillStyle = '#ffffff'; ctx.font = 'bold 12px monospace'; ctx.fillText(won ? 'TOMORROW IT RINGS AGAIN' : this.why, 180, EY + 30);
         ctx.font = '12px monospace'; ctx.fillStyle = '#c8cedb'; ctx.fillText(`GUESTS ${this.served}/${GUESTS}   WALKED OFF ${this.walked}   TIME ${Math.round(this.t)}s`, 180, EY + 56);
-        if (!won && it.ringing) ctx.fillText('TIP: NO CORRIDOR LAMP, NO GUEST', 180, EY + 76);
+        if (!won && it.ringing) ctx.fillText(this.why.indexOf('ITSELF') >= 0 ? 'TIP: NEVER WAIT LEVEL WITH ITS GATE' : 'TIP: NO CORRIDOR LAMP, NO GUEST', 180, EY + 76);
         if (this.endT > 1.2) { ctx.fillStyle = Math.sin(t * 4) > -0.3 ? '#ffffff' : '#8b93a5'; ctx.font = 'bold 13px monospace'; ctx.fillText(this.touch ? 'TAP TO PLAY AGAIN' : 'CLICK OR PRESS ENTER TO PLAY AGAIN', 180, EY + 106); }
       }
       ctx.restore();
