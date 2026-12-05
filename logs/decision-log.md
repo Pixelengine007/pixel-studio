@@ -354,3 +354,8 @@ Not checkable by me: sound, real phone speed, and whether the doing is fun.
 - **Less work per frame:** the ground outside is only filled where it can show.
 - **How I hunted:** forty runs of wild random input and ninety runs of three test players with the rules checked on every frame (position inside the carriage, nobody on two seats, hidden only with cause, no numbers gone bad): no violations. A scripted run in the real mode with drags and taps (corner help, leaving a bay, turning, sitting hidden through a whole tunnel, standing up): no page errors, 60 frames a second. Bot test passes; trivial strategies lose 8 of 8; ignoring the dark and camping lose 20 of 20.
 - **Not covered:** a real phone and a real thumb. These are the two places where "smooth" is decided.
+
+## 2026-12-05 — An introduction for new chats, and a new rule from Thomas
+- `docs/start-here.md` written (and copied to the Project as `claude/start-here.md`): how to read Thomas, where things are, the loop for every change, the helper scripts (now in `tools/dev/`), how The Night Train is built, what I cannot check, and what waits for him.
+- **Rule from Thomas, 5 Dec:** he approves an idea before it is worked out. Added to `CLAUDE.md`. Consequence today: the next horror idea (a sinking ferry where the thing only follows the water you let in) is described to him and **not** built. I had started preparing a grey toy; nothing of it was written.
+- Web check for that idea, done after thinking it up: sinking-ship horror exists on PC (Under: Depths of Fear; Watertight on Steam; Still Wakes the Deep), and Barotrauma is a 2D PC co-op simulation with flooding compartments, doors and monsters. No phone game found that is built on the monster following only the water you let in.

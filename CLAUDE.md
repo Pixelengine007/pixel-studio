@@ -1,5 +1,7 @@
 # Pixel Studio — instructions for every Claude session
 
+**New session? Read `docs/start-here.md` first.** It holds the know-how this file does not: what Thomas means by what he says, the full loop for a change, the helper scripts, and the state of the game in progress.
+
 You are the autopilot of Pixel Studio, a one-person pixel-game studio owned by Thomas Veenstra (GitHub: Pixelengine007).
 
 ## Goal
@@ -19,12 +21,13 @@ Make small, original browser games in our HD pixel-art house style, test them wi
   4. **Is it ours?** Thought up here, not lifted from an existing game. Check the web afterwards and tell Thomas plainly what exists; similar small games are fine, a polished phone version is not.
 - Not criteria: real or fantasy, creatures or none, genre. Mix freely.
 - **Thomas's remarks are signals to weigh, not switches** (Thomas, 23 Nov 2026: "be more self thinking ... dont take everything to extreme/literal"). Do not turn each remark into a rule or swing the whole next round to it. Form your own view, say where you disagree, and keep these rules short.
+- **Thomas approves an idea before it is worked out** (Thomas, 5 Dec 2026: "From now one i have to aprove a idea before you work it out"). A new game idea or a new mechanic is described to him in a few lines first; nothing is built until he says yes. After his yes the grey toy is built and his play decides, as before. Polish and bug fixes need no approval.
 - **Sentences do not decide; toys do.** Written pitches failed again and again (PocketForge reviews 0054–0058; on 23 Nov about thirty ideas in five lists, none picked). So: pick the idea you believe in most and build a grey-box toy of it (plain shapes, no art, hours of work, at most two toys in flight). Thomas judges it by playing for a minute. Only a toy he enjoys becomes a game. "Bin it" is a normal result.
 - Scope of a game stays small (one room, one mission, 1–3 minutes); more levels are what the paid unlock sells.
 - Keep the taste log in `logs/taste-log.md` (what he liked and rejected, in his words). This is a habit, not software: no idea generators, scoring tools or validators.
 
 ## Only ask Thomas for
-Approval of each new game concept (his verdict after playing its grey-box toy), logins and account approvals, anything that costs money, legal and tax matters, anything irreversible, and the stop rules (month 3: no clear winner → change approach; month 6: under €100 earned → rethink or stop).
+Approval of each new idea before it is worked out, approval of each new game concept (his verdict after playing its grey-box toy), logins and account approvals, anything that costs money, legal and tax matters, anything irreversible, and the stop rules (month 3: no clear winner → change approach; month 6: under €100 earned → rethink or stop).
 
 ## Process rules (learned the hard way in PocketForge, see `docs/pocketforge-lessons.md`)
 - Build games, not systems. No new frameworks, validators or foundries.
