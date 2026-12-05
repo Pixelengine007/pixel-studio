@@ -488,3 +488,41 @@ Blind players (straight walk, straight run, fixed zigzag, run and stamp, random 
 - Published as its own page, slug `70f19347-a185-4e47-9f1f-afe6f0175837` ("Hearsay — chapter one"), sha256 of `index.html` checked against the tested bundle. The toy page stays as it is.
 - **Not checked:** sound (unchanged from the toy), a real phone in hand, and the look beside Night Train on his screen. **Open:** final name, a clip, chapter two (what the village knows; a second village), and whether the village should have a person who is "you".
 - Helpers: `tools/dev/hs_shot.py W H prefix stages` (staged pictures of chapter one), `tools/dev/c1_phone.py` (the bundle on a phone, day and night), `tools/dev/c1_check.py` (every state drawn, frame cost); the `hs_*` helpers take `HS_GAME=hearsay HS_RES=1`.
+## 2026-12-05 (16:40) — Thin Ice: review pass on "review and improve"
+**Reading:** his standing meaning (find errors, make it smoother, no new rules). No rule was added or removed; numbers were retuned and feedback added.
+
+**What the review found**
+1. **The red ring gave too little time for a thumb.** My first test players reacted in no time, so the table of the first version looked fine. With a person-like player (steering 0.2 s late, the ring answered 0.3 to 0.9 s late) the first version lost a third of its crossings from 0.6 s up (table below).
+2. **A bug in the prediction made it worse.** It only re-aimed when it heard a step, so the ring could open up to one step late, almost on top of a quiet walker. It now keeps reckoning between steps; the ring always opens a full warning ahead.
+3. **A stamp on cooldown turned the hunter into a clock.** After a strike it was so slow to find a quiet walker again (64 a second) that the next stamp was always ready first. In wins of the person-like players it came up on its own 0 times (median); it only came where it was called. Its speed after faint steps is now 100; it comes up on its own once or twice a crossing for a disciplined stamper, eight times for someone who never stamps.
+4. **An unfair death:** the ice round a fresh hole was thin at once, so someone who had just got out of the ring at a run broke through a moment later. The cracks now take 1 s to spread (and are drawn spreading).
+5. **Bugs:** holes could reach into a bank or lie against a rock (the new check caught it in runs of the first version); the thing could follow you under the far shore; a stamp it could not hear (while it is up) used up the 6 s wait without a word; the shadow was drawn over rocks and showed through snow at the edges; crack rings were drawn over the banks and rocks; a key press shorter than a frame was missed; the cause of a loss was not shown; a stamp on land counted as "has stamped" for the hints.
+6. **Controls:** the quiet zone of the stick was 27 points of thumb travel on a 390-wide phone screen, roughly 5 mm. The stick is 40% larger (quiet zone to 35 of 56), shows QUIET or RUN beside it, and on a keyboard arrows now walk and Shift runs (it was the other way round, wrong for a game where walking is the normal pace). The tap that starts the next run can turn straight into a drag.
+7. **Feedback:** nothing showed how long it stays deaf. Now a green bar under the top strip, a green arc round the hole and one round you run out together; red while it is coming up. The first two rings and bursts carry a label on the lake ("IT COMES UP HERE", "NOW RUN"). The end screen waits half a second so the strike is seen, then says why ("IT HEARD YOU RUN...", "YOUR STAMP CALLED IT...", "NEVER STAMP ON THIN ICE"...). Fastest crossing of the sitting is kept. The start screen went from fourteen lines to five plus a key to the three kinds of patch. What comes up in the hole is a ring of teeth, not a star (a star reads as a reward).
+
+**Numbers changed (all existed before):** warning 0.8 s -> 1.2 s after a walk, a probe or a stamp (a stamp had 0.6 s), 0.9 s after a run, so running while it listens stays dangerous; its speed after faint steps 64 -> 100; thin ice holds a runner 0.3 -> 0.5 s; warmth 50 -> 55 s.
+
+**Measured on the published file (game.js sha 4cddb3e0, bundle sha 34b7abe6), 120 lakes each (two families of 60), on a quiet machine:**
+| Player | First version | Now | Typical time now |
+|---|---|---|---|
+| Person-like, answers the ring after 0.30 s | 118* | 120 | 37 s |
+| after 0.45 s | 108* | 120 | 37 s |
+| after 0.60 s | 78 | 119 | 37 s |
+| after 0.75 s | 76 | 119 | 38 s |
+| after 0.90 s | 76 | 107 | 38 s |
+| Reacts at once, stamps, runs only while it is deaf | 120 | 120 | 33 s |
+| Runs all the time, never stamps, 0.25 s | 92 | 101 | 28 s |
+| Runs all the time, never stamps, 0.4 s | 1 | 61 | 28 s |
+| Never stamps, runs only while it is deaf | 117 | 120 | 43 s |
+| Only ever walks | 50 | 117 | 52 s (of 55) |
+| Stands still until it has come up, then runs | not measured | 0 | the cold takes it |
+(*three of those runs were stopped by the new, stricter check for holes in the bank, so the true figures were a little higher. The lower half of the "first version" column is the table of this morning, measured before the person-like players existed.)
+Blind players, 60 lakes each, measured while other work was running: straight walk 0, straight run 0, fast weave 0, stop-and-go 0, run and stamp 0, random input 0, idle 0, hold 0, tap 0. **Slow zigzag 2** (and only 16 of 60 were caught; the cold took the rest). Official bot test passes. No rule check failed in any run; every frame of 134 whole runs was drawn without an error (`tools/dev/icedraw.py`); 32 real pointer, touch and keyboard checks pass on three screen sizes (`tools/dev/icelive.py`).
+
+**What this does not say:** the person-like players are a model I made up, not people. They never panic, never misjudge the stick and never run onto thin ice by mistake. Whether it is fun is not measured at all. Not checked: sound, a real phone, how the slide and the larger stick feel under a thumb.
+
+**Two things I did not change, for Thomas to decide:**
+- A steady slow zigzag is rarely caught, because it only reckons from your last two steps. That is the skill the toy teaches ("do not walk in a straight line") and the cold stops the blind version, but someone who has found the rhythm is hard to catch. Making it learn a rhythm would be a new rule: his call.
+- With the longer warning, running all the time became possible for quick players (61 of 120 at 0.4 s, in 28 s against 37). It is a risk for a faster time, which I think is right; if he finds running too safe, the 0.9 s after a run is the number to lower.
+
+**A measuring lesson:** two measurements of the same file differed in one run of 720; the only difference was screenshots and other browser work running at the same time. The table above is from the quiet run.
