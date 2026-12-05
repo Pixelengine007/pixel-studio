@@ -52,6 +52,7 @@ They have absolute paths to `/home/claude/pixel-studio` and write pictures to `/
 - Test players measure whether rules hold and how hard they are. They never measure fun; his play and, later, audience numbers do.
 
 ## 7. Waiting for Thomas
+- **Hearsay grey toy** (chosen 5 Dec 02:06 from sixteen ideas; built in `games/toy-hearsay/`, published as artifact slug `6dae79c1-5e6d-40bb-b4fd-e3796991e9e5`). A village in winter; the thing takes whoever sleeps alone; you pair people into houses; feuds grow each night. His play decides. Bot test needs `--max-seconds 220`.
 - His verdict on The Night Train as it is now (look, the smoother controls, and the rules added on 5 Dec).
 - **A next horror idea, proposed and not built** (he must approve first): a sinking night ferry seen from the side, three decks. You open and shut watertight doors and hatches to choose where the sea comes in, because the thing in the water can only go where the water goes; dry floor is safe. Fetch the crank handle from the lowest deck, climb, lower the lifeboat. Web check on 5 Dec: sinking-ship horror exists on PC (Under: Depths of Fear, Watertight, Still Wakes the Deep) and Barotrauma has flooding compartments, doors and monsters as a PC co-op simulation; I found no phone game built on "the monster only follows the water you let in". If he says yes: grey toy in `games/toy-flood/`, plain shapes, one screen, then he plays it.
 - On the bench from earlier, marked by him: Station Six, Rot.
