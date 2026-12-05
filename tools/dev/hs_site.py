@@ -1,8 +1,9 @@
-import sys, functools, http.server, socketserver, threading
+import sys, os, functools, http.server, socketserver, threading
+GAME = os.environ.get('HS_GAME', 'toy-hearsay')
 sys.path.insert(0, '/home/claude/pixel-studio/tools')
 from playwright.sync_api import sync_playwright
 from browser import launch
-d = '/home/claude/pixel-studio/dist/toy-hearsay-site'
+d = f'/home/claude/pixel-studio/dist/{GAME}-site'
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 errors = []
