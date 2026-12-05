@@ -328,3 +328,13 @@ Not checkable by me: sound, real phone speed, and whether the doing is fun.
 - **Their eyes glow** (a dim ring round each).
 - All of it is drawing; the rules are untouched. Bot test passes; 4.3 to 4.5 ms a frame; 60 fps; no errors on three screen sizes.
 - **Honest limit:** I judged all of this from still pictures. The sweep of the dark, the moving moonlight and the swinging shadows are things of motion, and whether they land is for Thomas to see.
+
+## 2026-12-05 — The Night Train: the drawings themselves redone
+- **Thomas:** "would you call this next level, its still the same art ... i want better art, more detail, needs to be very good art". He was right. The two passes before this changed lighting, motion and the title; the figures were still boxes with a face on.
+- **Characters are now built as figures, not boxes** (`tube`, `head`, `face` in `pixel.js`): limbs are tapering tubes shaded across their width as cylinders lit from the upper right, with an elbow; torsos have sloped shoulders and shading across the chest; heads have a skull-and-jaw outline instead of an oval; faces have whites, iris and an upper lid, brows, a nose with a shadow and a glint, lips, a blush on some; skirts are bells with folds that swing; coats have lapels over a shirt front, a closing line, pocket flaps; hands have a thumb; shoes a sole and a toe-cap glint.
+- **You** got rolled sleeves, braces, a belt with a buckle, boots, a knotted scarf whose tail streams behind when you run, a cap with seams; in profile the legs angle with the stride.
+- **The risen** have sunken cheeks and teeth in the open mouth.
+- **Surroundings, a first step:** quilted and buttoned bench backs, a carpet with a diamond border and nested medallions, floorboards of slightly different tones.
+- **Caught while checking enlargements:** in profile the face was on the shadow side and went grey (lifted one step); a speckle pattern in the hair read as dithering (replaced by strands).
+- **Limits, said plainly to Thomas:** everything is drawn by code I write, checked by looking at enlargements. That is slower and less sure than a pixel artist's hand; passengers still have only a front view; the walls, windows, luggage and lamps have not had the same treatment yet. If this is still short of "very good", the honest alternatives are a human pixel artist or a licensed character pack, and both cost money, which is his decision.
+- Rules untouched. Bot test passes; 4.4 to 5.5 ms a frame.

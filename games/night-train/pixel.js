@@ -255,10 +255,10 @@
     // the shell: solid everywhere first, then the floor is laid in it
     for (let y = wy(80); y < wy(602); y++) for (let x = wx(WL); x < wx(WR); x++) inr[y * W2 + x] = 1;
     flat(WL, 80, WR - WL, 522, 'ink', 1);
-    const fx0 = wx(CX0), plank = (px, py) => { const c = (px - fx0) % 20, col = Math.floor((px - fx0) / 20), j = (py + col * 83) % 170; if (c === 0 || j === 0) return 1; if (c === 1) return 3; const g = hash(col * 31 + Math.floor((py + col * 40) / 26), 5); return g > 0.8 && c === 4 + (Math.floor(g * 971) % 13) ? 1 : (j === 3 || j === 166) && (c === 5 || c === 15) ? 0 : 2; };
+    const fx0 = wx(CX0), plank = (px, py) => { const c = (px - fx0) % 20, col = Math.floor((px - fx0) / 20), j = (py + col * 83) % 170; if (c === 0 || j === 0) return 1; if (c === 1) return 3; const g = hash(col * 31 + Math.floor((py + col * 40) / 26), 5); return g > 0.8 && c === 4 + (Math.floor(g * 971) % 13) ? 1 : (j === 3 || j === 166) && (c === 5 || c === 15) ? 0 : hash(col * 7 + Math.floor((py + col * 83) / 170) * 13, 9) > 0.74 ? 3 : 2; };      // some boards are a little paler than their neighbours
     rl(CX0, 125, CX1 - CX0, 471, 'plank', plank); rl(157, 112, 46, 13, 'plank', plank);
     { const x0 = wx(164), x1 = wx(196), ya = wy(112), yb = wy(596);      // the runner down the aisle
-      wb.rect(x0, ya, x1 - x0, yb - ya, 'wine', (px, py) => { const e = Math.min(px - x0, x1 - 1 - px), dx = Math.abs(px - 375), dy = Math.abs(((py + 40) % 125) - 62), m = dx + dy; return e < 2 ? 0 : e === 7 || e === 8 ? 2 : (m < 21 && m >= 16) || m < 7 ? 2 : 1; });
+      wb.rect(x0, ya, x1 - x0, yb - ya, 'wine', (px, py) => { const e = Math.min(px - x0, x1 - 1 - px), dx = Math.abs(px - 375), dy = Math.abs(((py + 40) % 125) - 62), m = dx + dy; return e < 2 ? 0 : e === 9 || e === 10 ? 2 : e < 8 ? (Math.abs(((py + 4) % 14) - 7) + Math.abs(e - 5) < 3 ? 2 : 1) : (m < 21 && m >= 16) || m < 7 || (m < 13 && m >= 11) ? 2 : 1; });      // a border of small diamonds, medallions down the middle
       wb.rect(x0 + 4, ya, 1, yb - ya, 'gold', 0); wb.rect(x1 - 5, ya, 1, yb - ya, 'gold', 0); }
     flat(WL, 80, 6, 522, 'ink', 2); flat(CX1, 80, 6, 522, 'ink', 2);
     { const e = (x, y, w, h) => wb.rect(x, y, w, h, 'ink', 3, 0, 3);
@@ -289,7 +289,7 @@
       const x0 = wx(s ? 200 : 66), w = u(94), yT = wy(y0 - 7);
       wb.rect(x0, yT, w, 8, 'wood', (px, py) => (py < yT + 2 ? 4 : py === yT + 7 ? 2 : 3));
       if (!bench) { wb.rect(x0, yT + 8, w, 5, 'wood', 1); continue; }
-      wb.rect(x0, yT + 8, w, 18, 'velvet', (px, py) => { const r = py - yT - 8, c = (px - x0 + 11) % 22; return r < 3 ? 3 : r === 3 ? 1 : (r === 10 || r === 11) && c < 2 ? 0 : r === 12 && c < 2 ? 3 : 2; });
+      wb.rect(x0, yT + 8, w, 18, 'velvet', (px, py) => { const r = py - yT - 8, c = (px - x0 + 11) % 22; return r < 3 ? 3 : r === 3 ? 1 : (r === 10 || r === 11) && c < 2 ? 0 : r === 12 && c < 2 ? 3 : r > 4 && Math.abs(Math.abs(c - 11) - Math.abs(r - 11) * 1.3) < 0.8 ? 1 : 2; });      // buttoned and quilted
       const cw = Math.floor((w - 12) / 2);
       for (let k = 0; k < 2; k++) { const cx = x0 + 5 + k * (cw + 2); wb.rect(cx, yT + 26, cw, 17, 'velvet', (px, py) => { const r = py - yT - 26, e = Math.min(px - cx, cx + cw - 1 - px); return r < 2 ? 4 : e < 1 || r > 14 ? 2 : 3; }); wb.rect(cx, yT + 43, cw, 5, 'velvet', (px, py) => (py === yT + 43 ? 2 : 1)); }
       [x0, x0 + w - 5].forEach((ex) => wb.rect(ex, yT + 8, 5, 42, 'wood', (px) => (px === ex ? 1 : px === ex + 4 ? 3 : 2)));
@@ -359,6 +359,35 @@
   const DIG = { 1: ['010', '110', '010', '010', '111'], 2: ['111', '001', '111', '100', '111'], 3: ['111', '001', '111', '001', '111'], 4: ['101', '101', '111', '001', '001'], 5: ['111', '100', '111', '001', '111'], 6: ['111', '100', '111', '101', '111'], 7: ['111', '001', '010', '010', '010'], 8: ['111', '101', '111', '101', '111'] };
   // a soft shadow on the floor under whatever stands there: one shade darker, never on other things standing
   function shadow(b, x, y, rx, ry) { for (let py = Math.ceil(y - ry); py <= y + ry; py++) { if (py < 0 || py >= b.H) continue; for (let px = Math.ceil(x - rx); px <= x + rx; px++) { if (px < 0 || px >= b.W) continue; const nx = (px - x) / rx, ny = (py - y) / ry, i = py * b.W + px; if (nx * nx + ny * ny <= 1 && b.ID[i] === 0 && b.EM[i] === 0 && b.S[i] > 0) b.S[i] -= 1; } } }
+  // ---------- drawing a figure: rounded limbs, a shaped head, a real face ----------
+  // a limb: a tapering tube, shaded across its width like a cylinder lit from the upper right
+  function tube(b, x0, y0, x1, y1, w0, w1, ramp, base, id) {
+    const dx = x1 - x0, dy = y1 - y0, l2 = dx * dx + dy * dy || 1, m = Math.max(w0, w1);
+    for (let py = Math.floor(Math.min(y0, y1) - m); py <= Math.ceil(Math.max(y0, y1) + m); py++) for (let px = Math.floor(Math.min(x0, x1) - m); px <= Math.ceil(Math.max(x0, x1) + m); px++) {
+      const q = clamp(((px + 0.5 - x0) * dx + (py + 0.5 - y0) * dy) / l2, 0, 1), ex = px + 0.5 - x0 - dx * q, ey = py + 0.5 - y0 - dy * q, h = w0 + (w1 - w0) * q;
+      if (ex * ex + ey * ey > h * h) continue; const s = (ex * 0.8 - ey * 0.6) / h;
+      b.put(px, py, ramp, base + (s > 0.35 ? 2 : s > -0.4 ? 1 : 0), id);
+    }
+  }
+  const HEADW = [6, 8, 10, 11, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 11, 11, 10, 9, 8, 6, 4];      // half the width of a head, row by row from crown to chin
+  function head(b, x, hy, sk, id, dark) { for (let r = 0; r < 23; r++) { const w = HEADW[r], py = hy - 11 + r; for (let px = x - w; px < x + w; px++) { const l = (px - x + 0.5) / 12 * 0.55 - (r - 11) / 11.5 * 0.5; b.put(px, py, sk, (l > 0.3 ? 4 : l > -0.3 ? 3 : 2) - dark - (r > 19 && px < x ? 1 : 0), id); } } }
+  // the face: eyes with whites and a lid, brows, a nose, a mouth. fy is the row of the upper lid
+  function face(b, x, fy, sk, id, o) {
+    const R = (x0, y0, w, h, ramp, sh) => b.rect(x0, y0, w, h, ramp, sh, id), lk = o.lk | 0;
+    if (o.up) {      // risen: hollow sockets, sunken cheeks, the mouth hanging open on its teeth
+      R(x - 9, fy - 1, 6, 6, 'ink', 0); R(x + 3, fy - 1, 6, 6, 'ink', 0); R(x - 8, fy + 5, 4, 1, sk, 1); R(x + 4, fy + 5, 4, 1, sk, 1); R(x - 1, fy + 4, 2, 2, sk, 1);
+      R(x - 4, fy + 7, 8, 5, 'ink', 0); R(x - 3, fy + 7, 6, 1, 'white', 4); R(x - 2, fy + 11, 4, 1, 'white', 3); return;
+    }
+    if (o.glasses) { [x - 9, x + 2].forEach((gx) => { R(gx, fy - 1, 7, 7, 'gold', 3); R(gx + 1, fy, 5, 5, 'water', 4); R(gx + 2, fy + 1, 2, 1, 'white', 5); R(gx + 1, fy + 4, 5, 1, 'water', 3); }); R(x - 2, fy + 1, 4, 1, 'gold', 3); }
+    else if (o.blink) { R(x - 8, fy + 3, 5, 1, 'ink', 1); R(x + 3, fy + 3, 5, 1, 'ink', 1); }
+    else [x - 8, x + 3].forEach((ex) => { R(ex, fy + 1, 5, 4, 'white', 4); R(ex + 1 + lk, fy + 1, 3, 4, 'ink', 1); R(ex + 1 + lk, fy + 1, 1, 1, 'white', 5); R(ex, fy, 5, 1, 'ink', 1); });
+    if (o.brow) { R(x - 9, fy - 3, 5, 1, o.brow[0], o.brow[1]); R(x + 4, fy - 3, 5, 1, o.brow[0], o.brow[1]); }
+    R(x - 1, fy + 5, 2, 2, sk, 2); R(x, fy + 4, 1, 1, sk, 5);
+    if (o.blush) { R(x - 10, fy + 6, 2, 1, 'red', 5); R(x + 7, fy + 6, 2, 1, 'red', 5); }
+    if (o.moust) { R(x - 5, fy + 7, 10, 2, o.moust[0], o.moust[1]); R(x - 6, fy + 8, 2, 2, o.moust[0], o.moust[1]); R(x + 4, fy + 8, 2, 2, o.moust[0], o.moust[1]); }
+    else if (o.beard) R(x - 3, fy + 8, 6, 1, sk, 1);
+    else { R(x - 3, fy + 8, 6, 1, 'red', 2); R(x - 2, fy + 9, 4, 1, sk, 2); }
+  }
   // (x, y) is the middle of the feet, in screen pixels. Returns the row of the eyes.
   function person(b, x, y, c, o) {
     x = Math.round(x); y = Math.round(y);
@@ -367,13 +396,16 @@
     const hem = y - 4 - leg, top = hem - (sit ? 24 : 27) + sm - (f === 1 || f === 3 ? 2 : 0) - (o.breath ? 1 : 0), hy = top - 10 + (o.nod | 0), lk = o.look | 0;
     const R = (x0, y0, w, h, ramp, sh, em) => b.rect(x0, y0, w, h, ramp, sh, id, em);
     const cs = (px) => cl + (px < x - 7 ? 0 : px > x + 5 ? 2 : 1), dk = Math.max(0, cl - 1), hw = 12 + wd;
-    if (c.long) { R(x - 13, hem, 26, leg, cr, (px) => ((px - x + 13) % 7 === 6 ? dk : cs(px))); R(x - 9, y - 4, 8, 4, 'ink', SHOE(y - 4)); R(x + 2, y - 4, 8, 4, 'ink', SHOE(y - 4)); }
-    else for (let s = 0; s < 2; s++) { const lx = s ? x + 2 : x - 9, up = (s ? upR : upL) + (sit && o.swing === s ? 2 : 0); R(lx, hem, 7, leg - up, c.legs[0], (px) => c.legs[1] + s - (px === (s ? lx : lx + 6) ? 1 : 0)); R(lx - (s ? 0 : 1), y - 4 - up, 8, 4, 'ink', SHOE(y - 4 - up)); }
-    R(x - hw + 4, top, hw * 2 - 8, 1, cr, cs); R(x - hw + 2, top + 1, hw * 2 - 4, 2, cr, cs); R(x - hw, top + 3, hw * 2, hem - top - 3, cr, cs);      // rounded shoulders
-    if (!c.long && !c.wide && !sit) { R(x - hw, hem - 9, 1, 8, cr, dk); R(x + hw - 1, hem - 9, 1, 8, cr, cl + 1); }
-    if (!sit && !c.long) R(x - hw, hem - 1, hw * 2, 1, cr, dk);
-    if (c.vee) for (let k = 0; k < 10; k++) { const h2 = k >> 1; if (8 - 2 * h2 > 0) R(x - 4 + h2, top + k, 8 - 2 * h2, 1, c.vee, k < 2 ? 4 : 3); b.put(x - 5 + h2, top + k, cr, dk, id); b.put(x + 4 - h2, top + k, cr, dk, id); }
-    if (c.buttons) for (let k = 0; k < 3; k++) R(x - 1, top + 12 + k * 5 - (c.vee ? 0 : 8), 2, 2, 'gold', 4);
+    const T = (x0, y0, x1, y1, w0, w1, ramp, base) => tube(b, x0, y0, x1, y1, w0, w1, ramp, base, id), tb = hem - top;
+    if (c.long) {      // a skirt or a habit: a bell with folds, and the folds swing with the step
+      const sway = f < 0 ? 0 : [-1, 0, 1, 0][f];
+      for (let r = 0; r < leg + 3; r++) { const w = 12 + Math.round(r * 0.3), py = hem - 3 + r; for (let px = x - w; px < x + w; px++) { const u = (px - x + 0.5) / w, fold = Math.sin(u * 7.5 + 0.6 + sway * r * 0.12); b.put(px, py, cr, cl + (u > 0.5 ? 2 : u < -0.62 ? 0 : fold > 0.55 ? 2 : fold < -0.55 ? 0 : 1), id); } }
+      [x - 8, x + 2].forEach((sx) => { R(sx, y - 4, 7, 4, 'ink', (px, py) => (py === y - 4 ? 3 : 1)); R(sx + 4, y - 4, 2, 1, 'ink', 5); });
+    } else for (let s = 0; s < 2; s++) { const up = (s ? upR : upL) + (sit && o.swing === s ? 2 : 0), lx = s ? x + 5.5 : x - 5.5, fy0 = y - 4 - up; T(lx, hem + 1, lx, fy0 - 1, 4.2, 3.5, c.legs[0], Math.max(0, c.legs[1] - (s ? 0 : 1))); R(Math.round(lx) - 4, fy0, 9, 4, 'ink', (px, py) => (py === fy0 ? 3 : py === fy0 + 3 ? 0 : 1)); R(Math.round(lx) + (s ? 2 : -3), fy0, 2, 1, 'ink', 5); }
+    for (let r = 0; r < tb; r++) { const w = r < 1 ? hw - 5 : r < 2 ? hw - 3 : r < 4 ? hw - 1 : hw - (c.long && r > tb * 0.5 && r < tb * 0.8 ? 1 : 0), py = top + r; for (let px = x - w; px < x + w; px++) { const u = (px - x + 0.5) / hw; b.put(px, py, cr, cl + (u > 0.42 ? 2 : u > -0.5 ? 1 : 0) - (r < 2 ? 1 : 0), id); } }
+    if (!c.long) { R(x, top + 4, 1, tb - 4, cr, dk); R(x - hw + 3, top + 17, 6, 1, cr, dk); R(x + hw - 9, top + 17, 6, 1, cr, dk); R(x - hw, hem - 1, hw * 2, 1, cr, dk); }      // the closing of the coat, pocket flaps, the hem
+    if (c.vee) for (let k = 0; k < 11; k++) { const h2 = k >> 1; if (9 - 2 * h2 > 0) R(x - 4 + h2, top + k, 9 - 2 * h2, 1, c.vee, k < 2 ? 4 : 3); b.put(x - 5 + h2, top + k, cr, cl + 2, id); b.put(x - 6 + h2, top + k, cr, dk, id); b.put(x + 5 - h2, top + k, cr, cl + 2, id); b.put(x + 6 - h2, top + k, cr, dk, id); }      // lapels over a shirt front
+    if (c.buttons) for (let k = 0; k < 3; k++) { R(x + (c.vee ? 2 : -1), top + 13 + k * 5 - (c.vee ? 0 : 8), 2, 2, 'gold', 4); }
     if (c.belt) { R(x - hw, top + 17, hw * 2, 2, 'ink', 1); R(x - 2, top + 16, 4, 4, 'gold', 3); }
     if (c.collar) { R(x - 6, top, 12, 2, 'white', 4); R(x - 1, top + 2, 2, 3, 'white', 4); }
     if (c.bow) { R(x - 6, top + 1, 5, 4, 'red', 3); R(x + 1, top + 1, 5, 4, 'red', 3); R(x - 1, top + 2, 2, 2, 'red', 1); }
@@ -383,18 +415,23 @@
     if (c.tie) { R(x - 2, top + 1, 4, 2, c.tie, 2); R(x - 1, top + 3, 2, 8, c.tie, 3); }
     if (c.sailor) { R(x - 8, top, 16, 4, 'white', (px, py) => (py === top + 3 ? 3 : 4)); R(x - 2, top + 4, 4, 5, 'red', 3); }
     if (c.sash) R(x - hw, top + 15, hw * 2, 3, c.sash, (px, py) => (py === top + 15 ? 4 : 3));
-    if (c.apron) { R(x - 7, top + 10, 14, hem - top - 10 + (sit ? 0 : leg - 3), 'cream', (px) => (px > x + 3 ? 4 : 3)); R(x - 7, top + 10, 14, 1, 'cream', 2); }
-    if (sit) { R(x - hw - 1, hem - 7, hw * 2 + 2, 7, c.long ? cr : c.legs[0], (px, py) => (c.long ? cl : c.legs[1]) + (py === hem - 7 ? 3 : 2)); R(x - hw - 1, hem, hw * 2 + 2, 1, 'ink', 1); }      // the lap, and the edge of the seat under the knees
-    const ay = top + 2, al = (sit ? 15 : 19) - (sm ? 4 : 0), lxa = x - hw - 5, rxa = x + hw;
-    if (o.reach) { R(lxa, ay, 5, 8, cr, cl); R(rxa, ay, 5, 8, cr, cl + 2); R(lxa + 1, ay + 8, 7, 11, sk, (px, py) => (py > ay + 14 && (px - lxa) % 2 === 0 ? 1 : 3)); R(rxa - 3, ay + 8, 7, 11, sk, (px, py) => (py > ay + 14 && (px - rxa) % 2 === 0 ? 1 : 4)); }
-    else { const aL = al + swL, aR = al - swL; R(lxa, ay, 5, aL, cr, (px, py) => (py === ay + aL - 1 || px === lxa + 4 ? dk : cl)); R(rxa, ay, 5, aR, cr, (px, py) => (py === ay + aR - 1 || px === rxa ? cl + 1 : cl + 2)); R(lxa, ay + aL, 5, 5, sk, (px, py) => (py === ay + aL + 4 && px === lxa ? 2 : 3)); R(rxa, ay + aR, 5, 5, sk, (px, py) => (py === ay + aR + 4 && px === rxa + 4 ? 3 : 4)); }
+    if (c.apron) { R(x - 7, top + 10, 14, tb - 10 + (sit ? 0 : leg - 3), 'cream', (px) => (px > x + 3 ? 4 : 3)); R(x - 7, top + 10, 14, 1, 'cream', 2); }
+    if (sit) { b.ell(x, hem - 3, hw + 1, 4.5, c.long ? cr : c.legs[0], (px, py, nx, ny) => (c.long ? cl : c.legs[1]) + (ny < -0.15 ? 2 : 1), id); R(x - hw - 1, hem + 1, hw * 2 + 2, 1, 'ink', 1); }      // the lap, and the edge of the seat under the knees
+    { const al = (sit ? 14 : 19) - (sm ? 4 : 0);      // arms: shoulder to elbow to wrist, a cuff, a hand with its thumb
+      [[-1, al + swL, 0], [1, al - swL, 1]].forEach(([sd, a, li]) => {
+        const sx0 = x + sd * (hw + 1), ex = x + sd * (hw + 3), base = Math.max(0, cl - 1 + li);
+        if (o.reach) { T(sx0, top + 4, x + sd * (hw + 2), top + 9, 3.2, 3, cr, base); b.ell(x + sd * (hw - 1), top + 14, 4.4, 4.8, sk, (px, py, nx, ny) => (ny > 0.3 && px % 2 === 0 ? 1 : li ? 4 : 3), id); return; }
+        const wxp = sit ? x + sd * (hw - 3) : ex - sd * 0.5, wyp = top + 4 + a - (sit ? 2 : 0);
+        T(sx0, top + 4, ex, top + 12, 3.2, 3, cr, base); T(ex, top + 12, wxp, wyp, 2.9, 2.5, cr, base); R(Math.round(wxp) - 3, Math.round(wyp) - 1, 6, 1, cr, dk);
+        b.ell(wxp, wyp + 2.5, 2.9, 3, sk, li ? 4 : 3, id); b.put(Math.round(wxp - sd * 3), Math.round(wyp + 2), sk, li ? 3 : 2, id);
+      }); }
     // the head, then whatever is worn on it
     const cap = (cyo, rx, ry, r1, ramp, sh, r0) => { for (let py = r0 !== undefined ? hy + r0 : Math.floor(hy + cyo - ry); py <= hy + r1; py++) for (let px = x - 22; px <= x + 22; px++) { const nx = (px - x) / rx, ny = (py - hy - cyo) / ry; if (nx * nx + ny * ny <= 1) b.put(px, py, ramp, typeof sh === 'function' ? sh(px, py) : sh, id); } };
     const hl = (s) => (px) => s + (px > x + 3 ? 1 : 0);
     const hr = c.hair, hc = c.hc, hat = c.hat, fy = hat === 'wimple' ? hy + 2 : hy + 1;
     if (hat === 'wimple') { cap(0, 16, 15, 13, 'ink', hl(1)); cap(0, 13, 12.4, 11, 'white', hl(3)); R(x - 8, hy + 10, 17, 6, 'white', (px, py) => (py > hy + 13 ? 3 : 4)); b.ell(x + 0.5, hy + 1.5, 9.6, 9, sk, (px, py, nx, ny) => SKIN(px, py, nx, ny) - (ny < -0.55 ? 1 : 0), id); }
     else {
-      b.ell(x + 0.5, hy + 0.5, 12.4, 11.4, sk, c.veil ? (px, py, nx, ny) => SKIN(px, py, nx, ny) - 1 : SKIN, id);
+      head(b, x, hy, sk, id, (c.veil ? 1 : 0) + (o.up ? 1 : 0));
       R(x - 13, hy, 2, 5, sk, 2); R(x + 12, hy, 2, 5, sk, 3);      // ears
       if (hr && hat !== 'bald') cap(0, 12.4, 11.4, -6, hr[0], hl(hr[1]));
     }
@@ -408,46 +445,46 @@
     else if (hat === 'scarf') { cap(0, 14, 13, -4, hc[0], hl(hc[1])); R(x - 14, hy - 4, 4, 14, hc[0], hc[1] - 1); R(x + 11, hy - 4, 4, 14, hc[0], hc[1]); R(x - 9, hy - 5, 19, 1, hc[0], hc[1] - 1); R(x - 3, hy + 11, 7, 4, hc[0], hc[1]); }
     else if (hat === 'fedora') { R(x - 10, hy - 19, 21, 9, hc[0], hl(hc[1])); R(x - 1, hy - 19, 3, 4, hc[0], hc[1] - 1); R(x - 10, hy - 12, 21, 3, 'ink', 1); R(x - 18, hy - 9, 37, 3, hc[0], (px, py) => (py === hy - 9 ? hc[1] + 1 : hc[1] - 1)); }
     else if (hat === 'bob') { cap(0, 13.6, 12.6, -5, hr[0], hl(hr[1])); R(x - 13, hy - 5, 4, 14, hr[0], hr[1]); R(x + 10, hy - 5, 4, 14, hr[0], hr[1] + 1); R(x - 9, hy - 5, 19, 2, hr[0], hr[1]); R(x + 3, hy - 10, 5, 1, hr[0], hr[1] + 2); }
-    if (c.beard) { cap(0, 12.4, 11.4, 11, hr[0], hl(hr[1]), 5); R(x - 3, fy + 7, 6, 1, sk, 1); }
-    if (o.up) { R(x - 8, fy - 1, 5, 6, 'ink', 0); R(x + 3, fy - 1, 5, 6, 'ink', 0); R(x - 3, fy + 7, 6, 4, 'ink', 0); }      // risen: hollow eyes, an open mouth
-    else if (c.glasses) { [x - 9, x + 2].forEach((gx) => { R(gx, fy - 1, 7, 7, 'gold', 3); R(gx + 1, fy, 5, 5, 'water', 4); R(gx + 2, fy + 1, 2, 1, 'white', 5); }); R(x - 2, fy + 1, 4, 1, 'gold', 3); }
-    else {
-      if (o.blink) { R(x - 7, fy + 3, 3, 1, sk, 1); R(x + 4, fy + 3, 3, 1, sk, 1); } else { R(x - 7 + lk, fy, 3, 5, 'ink', 1); R(x + 4 + lk, fy, 3, 5, 'ink', 1); R(x - 6 + lk, fy + 1, 1, 1, 'white', 5); R(x + 5 + lk, fy + 1, 1, 1, 'white', 5); }
-      if (hat !== 'peak' && hat !== 'fedora' && hat !== 'wide') { R(x - 8, fy - 3, 5, 1, sk, 1); R(x + 3, fy - 3, 5, 1, sk, 1); }
-    }
-    if (!o.up) { R(x - 1, fy + 4, 2, 2, sk, 2); if (c.moust) { R(x - 5, fy + 6, 10, 2, hr[0], hr[1]); R(x - 6, fy + 7, 2, 2, hr[0], hr[1]); R(x + 4, fy + 7, 2, 2, hr[0], hr[1]); } else if (!c.beard) R(x - 3, fy + 8, 6, 1, sk, 1); }
+    if (c.beard) cap(0, 12.4, 11.4, 11, hr[0], hl(hr[1]), 5);
+    face(b, x, fy, sk, id, { lk, blink: o.blink, up: o.up, glasses: c.glasses, beard: c.beard, moust: c.moust ? hr : null, blush: (c.long && !c.veil && hat !== 'wimple') || c.small, brow: c.veil || hat === 'peak' || hat === 'fedora' || hat === 'wide' || hat === 'cloche' ? null : hr ? [hr[0], Math.max(0, hr[1] - 1)] : ['ink', 1] });
     b.outline(id, true);
     return fy;
   }
-  // you: a cap, a red scarf, a pale shirt. dir 0 towards us, 1 away, 2 left, 3 right
+  // you: a cap, a red scarf, a shirt with rolled sleeves and braces. dir 0 towards us, 1 away, 2 left, 3 right
   function hero(b, x, y, dir, ph, o) {
     x = Math.round(x); y = Math.round(y);
-    const id = 2, mv = o.moving, f4 = mv ? Math.floor(ph * 2) & 3 : -1, bob = mv ? (f4 & 1 ? 2 : 0) : o.breath ? 1 : 0, side = dir >= 2, f = dir === 2 ? -1 : 1, leg = o.sit ? 7 : 14, hem = y - 4 - leg, top = hem - (o.sit ? 24 : 27) - bob, hy = top - 10;
-    const R = (x0, y0, w, h, ramp, sh) => b.rect(x0, y0, w, h, ramp, sh, id);
+    const id = 2, mv = o.moving, f4 = mv ? Math.floor(ph * 2) & 3 : -1, bob = mv ? (f4 & 1 ? 2 : 0) : o.breath ? 1 : 0, side = dir >= 2, f = dir === 2 ? -1 : 1, leg = o.sit ? 7 : 14, hem = y - 4 - leg, top = hem - (o.sit ? 24 : 27) - bob, hy = top - 10, tb = hem - top;
+    const R = (x0, y0, w, h, ramp, sh) => b.rect(x0, y0, w, h, ramp, sh, id), T = (x0, y0, x1, y1, w0, w1, ramp, base) => tube(b, x0, y0, x1, y1, w0, w1, ramp, base, id);
+    const boot = (bx, by, d) => { bx = Math.round(bx); R(bx - 4 + d, by, 9, 4, 'wood', (px, py) => (py === by ? 3 : py === by + 3 ? 0 : 2)); R(bx - 4 + d + (d >= 0 ? 6 : 1), by, 2, 1, 'wood', 4); };
     if (side) {
-      const sw = mv ? [5, 0, -5, 0][f4] : 0, lift = mv && (f4 & 1) ? 3 : 0;      // contact, passing with the back foot off the floor, contact, passing
-      R(x - 4 - sw * f, hem, 7, 14 - lift, 'water', 3); R(x - 4 - sw * f + (f > 0 ? 0 : -2), y - 4 - lift, 9, 4, 'ink', SHOE(y - 4 - lift));
-      R(x - 3 + sw * f, hem, 7, 14, 'water', 4); R(x - 3 + sw * f + (f > 0 ? 0 : -2), y - 4, 9, 4, 'ink', SHOE(y - 4));
-      R(x - 7, top + 2, 15, hem - top - 2, 'belly', (px) => ((f > 0 ? px > x + 3 : px < x - 3) ? 4 : (f > 0 ? px < x - 4 : px > x + 4) ? 2 : 3)); R(x - 5, top, 11, 2, 'belly', 3);
-      if (o.search) { R(f > 0 ? x + 1 : x - 13, top + 8 + o.search, 12, 5, 'belly', (px, py) => (py === top + 8 + o.search ? 4 : 3)); R(f > 0 ? x + 13 : x - 18, top + 8 + o.search, 5, 5, 'cream', 4); }      // rummaging: an arm out in front
-      else { const as = Math.round(-sw * f * 0.6); R(x - 2 + as, top + 4, 5, 17, 'belly', (px, py) => (py > top + 18 ? 3 : 2)); R(x - 2 + as, top + 21, 5, 5, 'cream', 3); }
-      R(x - 7, top, 15, 5, 'red', (px, py) => (py > top + 3 ? 2 : 3)); R(f > 0 ? x - 11 - (mv ? 2 : 0) : x + 7 + (mv ? 2 : 0), top + 2, 5, 15, 'red', (px, py) => (py > top + 13 && (px & 1) ? 1 : 2));
+      const sw = mv ? [6, 0, -6, 0][f4] : 0, lift = mv && (f4 & 1) ? 3 : 0, lean = o.run && mv ? 2 : 0;
+      T(x - 1, hem + 1, x - 1 - sw * f, y - 5 - lift, 4, 3.3, 'water', 2); boot(x - 1 - sw * f, y - 4 - lift, f);      // the far leg, a shade darker
+      T(x, hem + 1, x + sw * f, y - 5, 4.2, 3.4, 'water', 3); boot(x + sw * f, y - 4, f);
+      for (let r = 0; r < tb; r++) { const w = r < 2 ? 5 : 7, py = top + r, ln = Math.round(f * lean * (1 - r / tb)); for (let px = x - w + ln; px < x + w + ln; px++) { const u = (px - x - ln + 0.5) / 7 * f; b.put(px, py, 'belly', u > 0.3 ? 4 : u > -0.5 ? 3 : 2, id); } }
+      R(x - 7, hem - 3, 14, 3, 'wood', 1); R(x - 2 + f, top + 4, 2, tb - 7, 'dirt', 2);      // belt, and a brace over the shoulder
+      if (o.search) { T(x + f * 2, top + 6, x + f * 13, top + 9 + o.search, 3, 2.6, 'belly', 2); b.ell(x + f * 15, top + 10 + o.search, 3, 3, 'cream', 4, id); }
+      else { const as = -sw * f * 0.9; T(x, top + 5, x + as * 0.4, top + 13, 3.1, 2.8, 'belly', 2); T(x + as * 0.4, top + 13, x + as, top + 21, 2.6, 2.3, 'cream', 2); b.ell(x + as, top + 23, 2.8, 2.8, 'cream', 3, id); }
+      R(x - 7, top, 14, 5, 'red', (px, py) => (py > top + 3 ? 2 : 3)); T(x - f * 6, top + 3, x - f * (12 + (mv ? 5 : 0)), top + 13 - (mv ? 4 : 0) + (f4 < 0 ? 3 : [0, 2, 3, 1][f4]), 2.8, 2.2, 'red', 1);      // the scarf, and its tail streaming behind
     } else {
-      for (let s = 0; s < 2; s++) { const lx = s ? x + 2 : x - 9, up = f4 < 0 ? 0 : (s ? [4, 2, 0, 0] : [0, 0, 4, 2])[f4]; R(lx, hem, 7, leg - up, 'water', (px) => 3 + s - (px === (s ? lx : lx + 6) ? 1 : 0)); R(lx - (s ? 0 : 1), y - 4 - up, 8, 4, 'ink', SHOE(y - 4 - up)); }
-      R(x - 10, top, 20, 2, 'belly', 3); R(x - 12, top + 2, 24, hem - top - 2, 'belly', (px) => (px < x - 7 ? 2 : px > x + 5 ? 4 : 3)); R(x - 12, hem - 2, 24, 2, 'water', 2); if (o.sit) R(x - 12, hem - 7, 24, 7, 'water', (px, py) => (py === hem - 1 ? 3 : 4));
-      const a0 = f4 < 0 ? 0 : [3, 1, 0, 1][f4], a1 = f4 < 0 ? 0 : [0, 1, 3, 1][f4], tw = f4 < 0 ? 0 : [0, 1, 0, -1][f4];      // the scarf end lags behind the step
-      R(x - 17, top + 2, 5, 19 - a0, 'belly', (px, py) => (py > top + 17 - a0 ? 3 : 2)); R(x - 17, top + 21 - a0, 5, 5, 'cream', 3); R(x + 12, top + 2, 5, 19 - a1, 'belly', (px, py) => (py > top + 17 - a1 ? 3 : 4)); R(x + 12, top + 21 - a1, 5, 5, 'cream', 4);
+      for (let s = 0; s < 2; s++) { const up = f4 < 0 ? 0 : (s ? [4, 2, 0, 0] : [0, 0, 4, 2])[f4], lx = s ? x + 5.5 : x - 5.5; T(lx, hem + 1, lx, y - 5 - up, 4.2, 3.5, 'water', 2 + s); boot(lx, y - 4 - up, s ? 1 : -1); }
+      for (let r = 0; r < tb; r++) { const w = r < 1 ? 7 : r < 2 ? 9 : r < 4 ? 11 : 12, py = top + r; for (let px = x - w; px < x + w; px++) { const u = (px - x + 0.5) / 12; b.put(px, py, 'belly', (u > 0.42 ? 4 : u > -0.5 ? 3 : 2) - (r < 2 ? 1 : 0), id); } }
+      R(x - 12, hem - 3, 24, 3, 'wood', 1); R(x - 2, hem - 3, 4, 3, 'gold', 3);
+      if (dir === 0) { R(x - 8, top + 4, 2, tb - 7, 'dirt', 2); R(x + 6, top + 4, 2, tb - 7, 'dirt', 2); R(x - 1, top + 6, 1, tb - 10, 'belly', 2); [10, 16].forEach((d) => R(x - 2, top + d, 2, 2, 'white', 5)); }
+      else { T(x - 8, top + 3, x + 6, hem - 4, 1, 1, 'dirt', 1); T(x + 7, top + 3, x - 7, hem - 4, 1, 1, 'dirt', 1); }
+      if (o.sit) { b.ell(x, hem - 3, 13, 4.5, 'water', (px, py, nx, ny) => (ny < -0.2 ? 4 : 3), id); R(x - 13, hem + 1, 26, 1, 'ink', 1); }
+      const a0 = f4 < 0 ? 0 : [3, 1, 0, 1][f4], a1 = f4 < 0 ? 0 : [0, 1, 3, 1][f4], tw = f4 < 0 ? 0 : [0, 1, 0, -1][f4];
+      [[-1, a0, 2], [1, a1, 3]].forEach(([sd, a, sh]) => { const wxp = o.sit ? x + sd * 9 : x + sd * 15; T(x + sd * 13, top + 4, x + sd * 15, top + 12, 3.2, 2.9, 'belly', sh - 1); T(x + sd * 15, top + 12, wxp, top + 20 - a, 2.6, 2.3, 'cream', sh - 1); b.ell(wxp, top + 22.5 - a, 2.9, 2.9, 'cream', sh + 1, id); });      // sleeves rolled to the elbow
       R(x - 11, top, 22, 5, 'red', (px, py) => (py > top + 3 ? 2 : 3));
-      if (dir === 0) { R(x + 3 + tw, top + 5, 5, 13, 'red', (px, py) => (px === x + 3 + tw ? 2 : py > top + 15 && (px & 1) ? 1 : 3)); R(x - 4, top + 8, 2, 2, 'ink', 3); R(x - 4, top + 15, 2, 2, 'ink', 3); }
-      else { R(x - 7, top + 5, 5, 13, 'red', 2); R(x + 2, top + 5, 5, 10, 'red', 3); }
+      if (dir === 0) { b.ell(x + 4, top + 5, 3.2, 3, 'red', 4, id); T(x + 4, top + 7, x + 5 + tw, top + 17, 2.6, 2.2, 'red', 1); R(x + 3 + tw, top + 18, 1, 2, 'red', 1); R(x + 6 + tw, top + 18, 1, 2, 'red', 1); }
+      else { T(x - 4, top + 4, x - 5 - tw, top + 16, 2.5, 2, 'red', 1); T(x + 3, top + 4, x + 4 + tw, top + 13, 2.5, 2, 'red', 2); }
     }
-    b.ell(x + 0.5, hy + 0.5, 12.4, 11.4, 'cream', SKIN, id);
-    const hair = (test) => { for (let py = hy - 11; py <= hy + 7; py++) for (let px = x - 12; px <= x + 12; px++) { const nx = (px - x) / 12.4, ny = (py - hy) / 11.4; if (nx * nx + ny * ny <= 1 && test(px, py)) b.put(px, py, 'wood', px > x + 3 ? 3 : 2, id); } };
-    if (dir === 1) hair(() => true); else if (side) hair((px, py) => (f > 0 ? px < x - 3 + (py < hy - 3 ? 6 : 0) : px > x + 3 - (py < hy - 3 ? 6 : 0))); else { hair((px, py) => py < hy - 4 || ((px < x - 9 || px > x + 9) && py < hy + 1)); R(x - 13, hy, 2, 5, 'cream', 2); R(x + 12, hy, 2, 5, 'cream', 3); }
-    for (let py = hy - 15; py <= hy - 7; py++) for (let px = x - 14; px <= x + 14; px++) { const nx = (px - x) / 14, ny = (py - hy + 7) / 8.4; if (nx * nx + ny * ny <= 1) b.put(px, py, 'dirt', px > x + 4 ? 5 : py < hy - 12 ? 5 : 4, id); }
-    R(x - 13, hy - 7, 27, 1, 'dirt', 2);
-    if (dir === 0) { R(x - 10, hy - 6, 21, 2, 'dirt', 3); if (o.blink) { R(x - 7, hy + 4, 3, 1, 'cream', 1); R(x + 4, hy + 4, 3, 1, 'cream', 1); } else { R(x - 7, hy + 1, 3, 5, 'ink', 0); R(x + 4, hy + 1, 3, 5, 'ink', 0); R(x - 6, hy + 2, 1, 1, 'white', 5); R(x + 5, hy + 2, 1, 1, 'white', 5); } R(x - 1, hy + 5, 2, 2, 'cream', 2); R(x - 2, hy + 9, 5, 1, 'cream', 1); }
-    else if (side) { R(f > 0 ? x + 8 : x - 17, hy - 6, 10, 2, 'dirt', 3); R(x + f * 6 - 1, hy + 1, 3, 5, 'ink', 0); R(x + f * 6, hy + 2, 1, 1, 'white', 5); R(f > 0 ? x + 13 : x - 14, hy + 4, 2, 3, 'cream', 3); R(f > 0 ? x + 7 : x - 10, hy + 9, 4, 1, 'cream', 1); }
+    head(b, x, hy, 'cream', id, side && f < 0 ? -1 : 0);      // walking left the face is turned from the light: lift it a step so it does not go grey
+    const hair = (test) => { for (let r = 0; r < 19; r++) { const w = HEADW[r], py = hy - 11 + r; for (let px = x - w; px < x + w; px++) if (test(px, py)) b.put(px, py, 'wood', (px > x + 3 ? 3 : 2) + ((px - x + 20) % 5 === 0 && py > hy - 6 ? 1 : 0), id); } };
+    if (dir === 1) hair(() => true); else if (side) { hair((px, py) => (f > 0 ? px < x - 4 + (py < hy - 3 ? 7 : 0) : px > x + 3 - (py < hy - 3 ? 7 : 0))); R(f > 0 ? x - 5 : x + 2, hy, 3, 5, 'cream', 2); } else { hair((px, py) => py < hy - 4 || ((px < x - 9 || px > x + 8) && py < hy + 2)); R(x - 13, hy, 2, 5, 'cream', 2); R(x + 12, hy, 2, 5, 'cream', 3); }
+    for (let py = hy - 16; py <= hy - 7; py++) for (let px = x - 14; px <= x + 13; px++) { const nx = (px - x + 0.5) / 14, ny = (py - hy + 7) / 9.2; if (nx * nx + ny * ny <= 1) b.put(px, py, 'dirt', (px - x) % 9 === 0 ? 3 : px > x + 4 || py < hy - 13 ? 5 : 4, id); }      // the cap, with its seams
+    R(x - 13, hy - 7, 26, 1, 'dirt', 2); R(x - 1, hy - 17, 2, 1, 'dirt', 5);
+    if (dir === 0) { R(x - 11, hy - 6, 22, 2, 'dirt', 3); R(x - 11, hy - 4, 22, 1, 'cream', 2); face(b, x, hy + 1, 'cream', id, { blink: o.blink, brow: ['wood', 1] }); R(x - 6, hy + 7, 1, 1, 'cream', 2); R(x + 5, hy + 7, 1, 1, 'cream', 2); }
+    else if (side) { R(f > 0 ? x + 6 : x - 17, hy - 6, 11, 2, 'dirt', 3); const ex = f > 0 ? x + 4 : x - 8; R(ex, hy + 2, 4, 4, 'white', 4); R(ex + (f > 0 ? 2 : 0), hy + 2, 2, 4, 'ink', 1); R(ex, hy + 1, 4, 1, 'ink', 1); R(ex, hy - 2, 5, 1, 'wood', 1); R(f > 0 ? x + 12 : x - 14, hy + 4, 2, 3, 'cream', 4); R(f > 0 ? x + 7 : x - 10, hy + 9, 3, 1, 'red', 2); }
     b.outline(id, true);
     if (o.flash) { const bx = b.box[id]; if (bx) for (let py = bx[1]; py <= bx[3]; py++) for (let px = bx[0]; px <= bx[2]; px++) { const i = py * b.W + px; if (b.ID[i] === id && b.EM[i] !== 2) { b.R[i] = RI.red; b.S[i] = Math.max(2, b.S[i]); b.EM[i] = 1; } } }
   }
@@ -574,7 +611,7 @@
       const sx = SX(x) + (up && q.stun > 0 ? Math.round(Math.sin(t * 22) * 3) : 0), sy = SY(y);
       if (seen(sy)) items.push({ y: up ? y : q.seat.y - 12.5, f: () => { if (!dark || strobe) { if (o.sit) { shadow(b, sx, sy - 1, 14, 4); shadow(b, sx + 3, sy - 28, 18, 14); } else ground(sx, sy, wx(x), wy(y)); } const ey = person(b, sx, sy, CAST[q.cast], o); if (up || (end && q.wrong)) eyes.push({ q, x: sx, y: ey, fy: sy }); } });
     });
-    items.push({ y: P.y, f: () => { if (sitting) shadow(b, SX(hx), SY(hyy) - 1, 14, 4); else ground(SX(hx), SY(hyy), wx(hx), wy(hyy)); hero(b, SX(hx) + (playing && P.held > 0 ? (Math.floor(t * 20) & 1) * 2 - 1 : 0), SY(hyy), C.dir, C.ph, { moving, sit: sitting, blink: ((t * 0.37) % 1) < 0.045, search: playing && sc.searching && !walking ? 1 + (Math.floor(t * 7) & 1) * 2 : 0, breath: Math.floor(t * 1.3) & 1, flash: sc.state === 'lost' || (playing && P.held > 0 && Math.floor(t * 16) % 2 === 1) }); } });
+    items.push({ y: P.y, f: () => { if (sitting) shadow(b, SX(hx), SY(hyy) - 1, 14, 4); else ground(SX(hx), SY(hyy), wx(hx), wy(hyy)); hero(b, SX(hx) + (playing && P.held > 0 ? (Math.floor(t * 20) & 1) * 2 - 1 : 0), SY(hyy), C.dir, C.ph, { moving, run: P.run, sit: sitting, blink: ((t * 0.37) % 1) < 0.045, search: playing && sc.searching && !walking ? 1 + (Math.floor(t * 7) & 1) * 2 : 0, breath: Math.floor(t * 1.3) & 1, flash: sc.state === 'lost' || (playing && P.held > 0 && Math.floor(t * 16) % 2 === 1) }); } });
     // the cubicle door: open it lies back against the wall; bolted it stands across the gap; broken it lies on the tiles
     { const y0 = cub.y0, dx = SX(157), dy = SY(y0 + 9), dh = wy(y0 + 41) - wy(y0 + 9);
       if (!seen(dy + 40)) { /* off screen */ }
