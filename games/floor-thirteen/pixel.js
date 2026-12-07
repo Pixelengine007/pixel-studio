@@ -172,7 +172,7 @@
   const WY0 = -100, WY1 = 740;                                     // the world's rows: sky over the roof line (72), street under the lobby (640)
   const CX0 = 18, GX = 154, SX0 = 160, SX1 = 232, IX0 = 238, WX0 = 316, WX1 = 352;      // corridor, landing gate, shaft, indicator wall, windows
   const CARW = 60, CARX = 166, CABX = 174, LAMPX = 199, GUESTX = 134;                    // the cage and where people stand
-  const SCALES = [1, 1.25, 1.5, 1.75, 2], STEP = 0.11, CAMX2 = 178, CAMY1 = 356;         // the zoom's steps and their pace; where the close-up looks; where the whole view looks
+  const SCALES = [1, 1.4, 1.8, 2.2, 2.5], STEP = 0.11, CAMX2 = 188, CAMY1 = 356;         // the zoom's steps and their pace; where the close-up looks; where the whole view looks
   // what your eyes make of the dark: every colour again, drained and blue
   const COLD32 = new Uint32Array(NAMES.length * 6);
   NAMES.forEach((k, i) => RAMP[k].forEach((h, s) => {
@@ -413,8 +413,8 @@
       // the indicator wall: wallpaper, a brass plate with the floor's number, the bell, and beyond it a window on the night
       R(IX0, y - 17, WX1 + 8 - IX0, 34, 'paper', (px, py) => { const r = wy(py) - (y - 17); return g.top(py, y - 17) ? 3 : r < 2 ? 1 : r > 28 ? 1 : r > 27 ? 3 : 2; });
       R(IX0, y + 11, WX1 + 8 - IX0, 6, 'plank', (px, py) => (g.top(py, y + 11) ? 1 : (fl(wx(px)) + 3) % 14 === 0 ? 1 : 2));
-      R(246, y - 8, 30, 16, 'wood', (px, py) => (g.top(py, y - 8) || g.left(px, 246) ? 3 : g.bot(py, y - 8, 16) || g.right(px, 246, 30) ? 0 : 1), 3);
-      g.digits(f === 0 ? 'L' : String(f), 261, y - 5, 2, 'gold', 3, 3);
+      R(240, y - 8, 26, 16, 'wood', (px, py) => (g.top(py, y - 8) || g.left(px, 240) ? 3 : g.bot(py, y - 8, 16) || g.right(px, 240, 26) ? 0 : 1), 3);
+      g.digits(f === 0 ? 'L' : String(f), 253, y - 5, 2, 'gold', 3, 3);
       g.ell(292, y - 3, 5, 4.5, 'gold', (px, py, nx, ny) => (nx * 0.5 - ny * 0.6 > 0.2 ? 4 : nx * 0.5 - ny * 0.6 > -0.4 ? 3 : 1)); R(290, y + 2, 5, 2, 'gold', 2); R(291, y + 4, 3, 1, 'ink', 1);
       R(WX0 - 3, y - 16, WX1 - WX0 + 6, 2, 'wood', (px, py) => (g.top(py, y - 16) ? 4 : 2));
       R(WX0, y - 14, WX1 - WX0, 24, 'wood', (px, py) => (g.left(px, WX0) || g.top(py, y - 14) ? 1 : 3));
@@ -551,7 +551,7 @@
     for (let sx = 0; sx < W; sx++) { const wx = (bx0 + sx + 0.5) / K; colZ[sx] = wx >= CX0 && wx < GX ? 1 : wx >= SX0 && wx < SX1 ? 2 : wx >= IX0 ? 3 : 0; colD[sx] = (wx - 116) * (wx - 116); colDL[sx] = (wx - 118) * (wx - 118); colM[sx] = wx < 44 ? 3 : wx < 66 ? 2 : wx < 84 ? 1 : 0; colDM[sx] = (wx - 138) * (wx - 138) * 0.45; colCH[sx] = (wx - (SX0 + 34)) * (wx - (SX0 + 34)) * 0.6; }
     for (let sy = 0; sy < BY; sy++) for (let x = 0, i = sy * W; x < W; x++, i++) { const r = R8[i]; o32[i] = r < 0 ? 0xff000000 : COL32[r * 6 + S8[i]]; }
     for (let sy = BY; sy < H; sy++) {
-      const wy = (by0 + sy - BY + 0.5) / K + WY0, f = Math.round((Y0 - wy) / FH), inFloor = f >= 0 && f <= NF && Math.abs(wy - fy(f)) < 17, ly = fy(f) - 10, dy2 = (wy - ly) * (wy - ly) * 1.6, dym = (wy - fy(f) + 2) * (wy - fy(f) + 2) * 0.7, lit = inFloor && f > 0 && lamps[f], lobby = inFloor && f === 0, nearCar = Math.abs(wy - cy) < 20;      // the cage's lamp reaches into a corridor only through the gate on its own level
+      const wy = (by0 + sy - BY + 0.5) / K + WY0, f = Math.round((Y0 - wy) / FH), inFloor = f >= 0 && f <= NF && Math.abs(wy - fy(f)) < 17, fdist = Math.abs(wy - cy) / FH, fog = Math.floor((fdist < 1.3 ? 0 : fdist < 2.3 ? 1 : fdist < 3.3 ? 2 : 3) * u + 0.001), ly = fy(f) - 10, dy2 = (wy - ly) * (wy - ly) * 1.6, dym = (wy - fy(f) + 2) * (wy - fy(f) + 2) * 0.7, lit = inFloor && f > 0 && lamps[f], lobby = inFloor && f === 0, nearCar = Math.abs(wy - cy) < 20;      // the cage's lamp reaches into a corridor only through the gate on its own level
       for (let x = 0, i = sy * W; x < W; x++, i++) {
         const r = R8[i]; if (r < 0) { o32[i] = 0xff000000; continue; }
         const em = EM[i]; if (em === 1) { o32[i] = COL32[r * 6 + S8[i]]; continue; }
@@ -562,6 +562,7 @@
         else if (z === 2) { const lc = (L[i] + 0.3) | 0, chd = colCH[x] + (wy - CHY) * (wy - CHY); if (ID[i] || em === 3) { sh = s0 - 2 + lc + (lc >= 3 ? 1 : 0) - dim; if (lc < 1) lut = COLD32; } else if (lc >= 2) { sh = s0 + (lc >= 3 ? 1 : 0) - dim; } else if (chd < 300) { sh = s0 - dim; } else { sh = s0 - 1 + (wy < fy(8) ? 1 : 0) - dim; lut = COLD32; } }      // the chandelier's warm light on the plaster      // the cage and its people by the cage's own lamp; the well's wall pale under the skylight, warm only close to the lamp
         else { const lc = (L[i] + 0.3) | 0; sh = s0 - 1 + lc - dim; if (lc < 1) lut = COLD32; }
         if (em === 2) sh = 0;
+        else if (fog && !(z === 1 && (lit || lobby) && sh > s0)) { sh -= fog; if (fog >= 2 || !ID[i]) lut = COLD32; }
         o32[i] = lut[r * 6 + (sh < 0 ? 0 : sh > 5 ? 5 : sh)];
       }
     }
