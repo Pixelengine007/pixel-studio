@@ -292,7 +292,7 @@
       R(x0 - 2, y - 1, x1 - x0 + 4, 12, 'wood', (px, py) => (g.top(py, y - 1) ? 4 : fl(wx(px)) % 8 === 0 ? 1 : 2)); R(x0 - 2, y - 2, x1 - x0 + 4, 1, 'gold', 3);
       [x0 + 8, x0 + 30].forEach((sx) => { R(sx, y + 4, 6, 2, 'wine', 2); R(sx + 2, y + 6, 2, 5, 'ink', 1); });
     } else if (f === 2) {      // furniture under dust sheets, and the webs of a floor nobody enters
-      [[x0 + 2, 16, 13], [x0 + 20, 12, 9], [x0 + 34, 14, 15]].forEach(([sx, w, h], k) => { for (let r = 0; r < h; r++) { const t = r / h, hw = w * (0.35 + 0.65 * Math.sqrt(t)); R(sx + w / 2 - hw, y + 11 - h + r, hw * 2, 1, 'white', r < 2 ? 4 : ((fl(r * 1.7) + k) % 5 === 0 ? 2 : 3)); } });
+      [[x0 + 2, 16, 13], [x0 + 20, 12, 9], [x0 + 34, 14, 15]].forEach(([sx, w, h], k) => { for (let r = 0; r < h; r++) { const t = r / h, hw = w * (0.35 + 0.65 * Math.sqrt(t)); R(sx + w / 2 - hw, y + 11 - h + r, hw * 2, 1, 'white', r < 2 ? 3 : ((fl(r * 1.7) + k) % 5 === 0 ? 1 : 2)); } });
       cob(x1, y - 17, 14); cob(x0 - 2, y - 17, 9);
     } else if (f === 3) {      // the flooded floor: water across the whole corridor, a chair adrift
       R(20, y + 8, 134, 9, 'water', (px, py) => (g.top(py, y + 8) ? 4 : wy(py) - y > 13 ? 1 : 2), 1);
@@ -315,7 +315,7 @@
       g.ell(CX0 + 14, y + 13, 12, 2.5, 'water', 2, 0, 1); [[x0 - 20, 2], [x0 - 12, 0], [x0 - 4, 1]].forEach(([lx, k]) => g.poly([[lx, y + 10], [lx + 3, y + 8 - k], [lx + 5, y + 11]], 'straw', 2));
     } else if (f === 8) {      // the nursery: a cot, striped paper, blocks; the horse and the mobile move each frame
       R(x0 - 2, y - 16, x1 - x0 + 4, 20, 'rose', (px, py) => (fl(wx(px) - x0) % 6 < 3 ? 3 : 2));
-      R(x0 + 2, y - 2, 18, 13, 'white', (px, py) => (g.top(py, y - 2) ? 4 : fl(wx(px) - x0 - 2) % 3 === 0 ? 2 : 3)); R(x0 + 2, y + 4, 18, 1, 'white', 4);
+      R(x0 + 2, y - 2, 18, 13, 'white', (px, py) => (g.top(py, y - 2) ? 3 : fl(wx(px) - x0 - 2) % 3 === 0 ? 1 : 2)); R(x0 + 2, y + 4, 18, 1, 'white', 3);
       [['red', x0 + 24, 0], ['sp1', x0 + 28, 0], ['gold', x0 + 26, -4]].forEach(([rm, bx, dy]) => R(bx, y + 7 + dy, 4, 4, rm, 3));
     } else if (f === 9) {      // ivy has come in through the landing window and climbs the wall
       [[126, 3], [134, 5], [142, 2]].forEach(([vx, n]) => { for (let k = 0; k < 9; k++) { const px = vx - k * (1.2 + (vx % 3) * 0.6), py = y - 12 + k * 2.4; g.ell(px, py, 2, 1.4, 'lily', k % 2 ? 3 : 2); } });
@@ -325,11 +325,11 @@
       g.line(x0 - 4, y - 13, x1 + 2, y - 11, 'ink', 1, 0.6);
     } else if (f === 11) {      // storage: trunks, a covered mirror, a dress form, webs
       [[x0, 14, 8], [x0 + 2, 10, 6], [x0 + 18, 16, 9]].forEach(([bx, w, h], k) => R(bx, y + 11 - h - (k === 1 ? 8 : 0), w, h, 'wood', (px, py) => (g.top(py, y + 11 - h - (k === 1 ? 8 : 0)) ? 4 : fl(wy(py)) % 4 === 0 ? 1 : 2)));
-      R(x0 + 38, y - 12, 12, 23, 'white', (px, py) => (g.top(py, y - 12) ? 4 : fl(wx(px) - x0) % 5 === 0 ? 2 : 3));
+      R(x0 + 38, y - 12, 12, 23, 'white', (px, py) => (g.top(py, y - 12) ? 3 : fl(wx(px) - x0) % 5 === 0 ? 1 : 2));
       g.ell(x0 + 30, y - 6, 3.5, 5, 'dust', 3); R(x0 + 29, y - 1, 2, 12, 'dust', 2); g.ell(x0 + 30, y + 10, 4, 1.5, 'dust', 1);      // the dress form
       cob(x1, y - 17, 16);
     } else if (f === 12) {      // the top floor is a glasshouse: panes overhead, palms, the moon through the glass
-      R(44, y - 17, 78, 7, 'cloud', (px, py) => (fl(wx(px) - 44) % 13 === 0 || g.bot(py, y - 17, 7) ? 1 : 4), 1);
+      R(44, y - 17, 78, 7, 'cloud', (px, py) => (fl(wx(px) - 44) % 13 === 0 || g.bot(py, y - 17, 7) ? 1 : 3), 1);
       [[x0 + 4, 0], [x0 + 24, 1], [x0 + 42, 0]].forEach(([px, k]) => { R(px - 3, y + 5, 7, 6, 'wine', 2); R(px - 0.5, y - 4, 1, 9, 'wood', 1); [-6, -3, 0, 3, 6].forEach((d, j) => g.poly([[px + d * 0.3, y - 4], [px + d * 2.2, y - 10 - Math.abs(d) * 0.4 - k], [px + d * 2.6 + (d > 0 ? 2 : -2), y - 7]], 'lily', j % 2 ? 3 : 2)); });
     }
   }
@@ -342,7 +342,7 @@
     else if (f === 7) { for (let k = 0; k < 12; k++) { const x = CX0 + 4 + hash(k, 41) * 30 + Math.sin(t * 1.3 + k) * 2, yy = y - 12 + ((t * 70 + k * 23) % 26); g.line(x, yy, x - 0.8, yy + 3, 'cloud', 4, 0.5); } g.poly([[CX0 + 20, y - 15], [CX0 + 24, y - 15], [CX0 + 30 + Math.sin(t * 2.1) * 3, y - 4], [CX0 + 26 + Math.sin(t * 2.1 + 1) * 3, y + 6], [CX0 + 20, y + 9]], 'wine', 2); }      // rain blowing in, the curtain flapping
     else if (f === 8) { const a = Math.sin(t * 2.4) * 0.35, hx = 112, hy = y + 6; g.ell(hx + Math.sin(a) * 2, hy - 2 - Math.cos(a) * 1.5, 5, 2.6, 'rope', 3); R(hx + 2 + Math.sin(a) * 4, hy - 7 + Math.cos(a) * 1.2, 3, 4, 'rope', 3); R(hx - 5, hy + 1, 10, 1.2, 'wood', 2); R(hx - 4 - a * 3, hy + 2, 1.2, 3, 'wood', 2); R(hx + 3 - a * 3, hy + 2, 1.2, 3, 'wood', 2);      // the rocking horse
       const mx = 84, my = y - 15; R(mx - 0.5, my - 2, 1, 3, 'ink', 1); for (let k = 0; k < 3; k++) { const an = t * 0.8 + k * 2.09, px = mx + Math.cos(an) * 5, py = my + 2 + Math.sin(an) * 1.5; R(px - 1, my + 1, 0.5, py - my, 'ink', 1); g.ell(px, py + 1.5, 1.6, 1.6, ['red', 'sp1', 'gold'][k], 4); } }      // the mobile turning
-    else if (f === 10) { [[76, 12], [94, 10], [110, 13]].forEach(([sx, w], k) => { const sw = Math.sin(t * 1.4 + k * 1.3) * 2.5; g.poly([[sx, y - 12], [sx + w, y - 12], [sx + w + sw, y + 4], [sx + w / 2 + sw * 1.3, y + 6], [sx + sw, y + 4]], 'white', k === 1 ? 3 : 4); }); }      // sheets on the line
+    else if (f === 10) { [[76, 12], [94, 10], [110, 13]].forEach(([sx, w], k) => { const sw = Math.sin(t * 1.4 + k * 1.3) * 2.5; g.poly([[sx, y - 12], [sx + w, y - 12], [sx + w + sw, y + 4], [sx + w / 2 + sw * 1.3, y + 6], [sx + sw, y + 4]], 'white', k === 1 ? 2 : 3); }); }      // sheets on the line
   }
 
   // ---------- the hotel, built once per scale ----------
@@ -364,11 +364,11 @@
     for (let f = 0; f <= NF; f++) {
       const y = fy(f), lobby = f === 0;
       // the slab between this floor and the one above: a stone edge, a dark underside
-      if (f === 6) { R(12, y - 23, 32, 6, 'ink', (px, py) => (g.top(py, y - 23) ? 2 : 0), 1); R(122, y - 23, 230, 6, 'ink', (px, py) => (g.top(py, y - 23) ? 2 : 0), 1); }
-      else R(12, y - 23, 340, 6, 'ink', (px, py) => (g.top(py, y - 23) ? 2 : 0), 1);
+      if (f === 6) { R(12, y - 23, 32, 6, 'ink', (px, py) => (g.top(py, y - 23) ? 1 : 0), 1); R(122, y - 23, 230, 6, 'ink', (px, py) => (g.top(py, y - 23) ? 1 : 0), 1); }
+      else R(12, y - 23, 340, 6, 'ink', (px, py) => (g.top(py, y - 23) ? 1 : 0), 1);
       // the corridor: wallpaper with a sparse motif, a dado rail, panelled wainscot, a carpet with a gold border
       const paperR = lobby ? 'rose' : f % 3 === 0 ? 'velvet' : f % 3 === 1 ? 'paper' : 'rose';
-      R(CX0, y - 17, GX - CX0, 21, paperR, (px, py) => { const r = fl(wy(py) - (y - 17)), c = fl(wx(px) - CX0); if (r === 0) return 4; if (r === 1) return 1; const m = ((c + (fl(r / 8) % 2) * 8) % 16), q = r % 8; return (m === 4 && (q === 3 || q === 5)) || ((m === 3 || m === 5) && q === 4) ? 1 : 2; });
+      R(CX0, y - 17, GX - CX0, 21, paperR, (px, py) => { const r = fl(wy(py) - (y - 17)), c = fl(wx(px) - CX0); if (r === 0) return 3; if (r === 1) return 1; const m = ((c + (fl(r / 8) % 2) * 8) % 16), q = r % 8; return (m === 4 && (q === 3 || q === 5)) || ((m === 3 || m === 5) && q === 4) ? 1 : 2; });
       R(CX0, y + 4, GX - CX0, 2, 'wood', (px, py) => (g.top(py, y + 4) ? 4 : 2));
       R(CX0, y + 6, GX - CX0, 5, 'wood', (px, py) => { const c = fl(wx(px) - CX0) % 12; return c === 0 ? 1 : c === 1 ? 3 : g.bot(py, y + 6, 5) ? 1 : 2; });
       R(CX0, y + 11, GX - CX0, 6, 'wine', (px, py) => { const r = fl(wy(py) - (y + 11)), e = Math.min(wx(px) - CX0, GX - wx(px)); return g.top(py, y + 11) ? 0 : e < 3 ? 1 : e >= 4 && e < 5 ? 3 : ((fl(wx(px)) + r * 3) % 9 === 0 && r > 1) ? 2 : 1; });
@@ -380,7 +380,7 @@
         R(118, y - 17, 1, 5, 'gold', 2); g.ell(118.5, y - 10, 6, 3, 'gold', 2); [-4, 0, 4].forEach((d) => R(117 + d, y - 12, 2, 2, 'gold', 4));      // the chandelier's arms (its light is drawn each frame)
       } else {      // the corridor's far end: a tall window on the night, curtains either side; then a room door, a framed picture, now and then a plant
         R(CX0, y - 16, 22, 2, 'wood', (px, py) => (g.top(py, y - 16) ? 4 : 2)); R(CX0, y - 14, 22, 24, 'wood', (px, py) => (g.left(px, CX0) || g.top(py, y - 14) ? 1 : 3));
-        R(CX0 + 2, y - 12, 18, 20, 'cloud', (px, py) => (hash(fl(wx(px)) * 7 + fl(wy(py)) * 13, 9) > 0.985 ? 5 : wy(py) - y < -6 ? 4 : wy(py) - y < 0 ? 3 : 2), 1); R(CX0 + 2, y - 2, 18, 1, 'wood', 1); R(CX0 + 10, y - 12, 1, 20, 'wood', 1);
+        R(CX0 + 2, y - 12, 18, 20, 'cloud', (px, py) => (hash(fl(wx(px)) * 7 + fl(wy(py)) * 13, 9) > 0.985 ? 4 : wy(py) - y < -6 ? 3 : wy(py) - y < 0 ? 2 : 1), 1); R(CX0 + 2, y - 2, 18, 1, 'wood', 1); R(CX0 + 10, y - 12, 1, 20, 'wood', 1);
         [CX0 - 1, CX0 + 17].forEach((cx) => R(cx, y - 15, 6, 25, 'wine', (px, py) => (fl(wx(px) - cx) % 3 === 0 ? 1 : g.top(py, y - 15) ? 3 : 2)));
         R(CX0 - 2, y + 10, 26, 2, 'cream', (px, py) => (g.top(py, y + 10) ? 4 : 2));
         const dx = 48;
@@ -388,7 +388,7 @@
         R(dx + 3, y - 10, 14, 8, 'wood', (px, py) => (g.left(px, dx + 3) || g.top(py, y - 10) ? 1 : g.right(px, dx + 3, 14) || g.bot(py, y - 10, 8) ? 3 : 2)); R(dx + 3, y, 14, 9, 'wood', (px, py) => (g.left(px, dx + 3) || g.top(py, y) ? 1 : g.right(px, dx + 3, 14) || g.bot(py, y, 9) ? 3 : 2));
         R(dx + 15, y - 1, 2, 2, 'gold', 4); g.digits(String(f), dx + 10, y - 9, 1, 'gold', 4, 0);
         R(124, y - 16, 28, 2, 'wood', (px, py) => (g.top(py, y - 16) ? 4 : 2)); R(124, y - 14, 28, 24, 'wood', (px, py) => (g.left(px, 124) || g.top(py, y - 14) ? 1 : 3));
-        R(126, y - 12, 24, 20, 'cloud', (px, py) => (hash(fl(wx(px)) * 7 + fl(wy(py)) * 13, 9) > 0.985 ? 5 : wy(py) - y < -6 ? 4 : wy(py) - y < 0 ? 3 : 2), 1); R(126, y - 2, 24, 1, 'wood', 1); R(137, y - 12, 1, 20, 'wood', 1);
+        R(126, y - 12, 24, 20, 'cloud', (px, py) => (hash(fl(wx(px)) * 7 + fl(wy(py)) * 13, 9) > 0.985 ? 4 : wy(py) - y < -6 ? 3 : wy(py) - y < 0 ? 2 : 1), 1); R(126, y - 2, 24, 1, 'wood', 1); R(137, y - 12, 1, 20, 'wood', 1);
         R(122, y + 10, 32, 2, 'cream', (px, py) => (g.top(py, y + 10) ? 4 : 2));
         // damp stains under the ceiling and a crack or two in the plaster: the hotel is old
         g.ell(90 + hash(f, 23) * 24, y - 14, 6 + hash(f, 24) * 5, 2.5, paperR, 1); g.ell(104 + hash(f, 25) * 10, y - 11, 3, 1.6, paperR, 1);
@@ -413,8 +413,8 @@
       // the indicator wall: wallpaper, a brass plate with the floor's number, the bell, and beyond it a window on the night
       R(IX0, y - 17, WX1 + 8 - IX0, 34, 'paper', (px, py) => { const r = wy(py) - (y - 17); return g.top(py, y - 17) ? 3 : r < 2 ? 1 : r > 28 ? 1 : r > 27 ? 3 : 2; });
       R(IX0, y + 11, WX1 + 8 - IX0, 6, 'plank', (px, py) => (g.top(py, y + 11) ? 1 : (fl(wx(px)) + 3) % 14 === 0 ? 1 : 2));
-      R(246, y - 8, 30, 16, 'gold', (px, py) => (g.top(py, y - 8) || g.left(px, 246) ? 3 : g.bot(py, y - 8, 16) || g.right(px, 246, 30) ? 0 : 1), 3);
-      g.digits(f === 0 ? 'L' : String(f), 261, y - 5, 2, 'ink', 0, 3);
+      R(246, y - 8, 30, 16, 'wood', (px, py) => (g.top(py, y - 8) || g.left(px, 246) ? 3 : g.bot(py, y - 8, 16) || g.right(px, 246, 30) ? 0 : 1), 3);
+      g.digits(f === 0 ? 'L' : String(f), 261, y - 5, 2, 'gold', 3, 3);
       g.ell(292, y - 3, 5, 4.5, 'gold', (px, py, nx, ny) => (nx * 0.5 - ny * 0.6 > 0.2 ? 4 : nx * 0.5 - ny * 0.6 > -0.4 ? 3 : 1)); R(290, y + 2, 5, 2, 'gold', 2); R(291, y + 4, 3, 1, 'ink', 1);
       R(WX0 - 3, y - 16, WX1 - WX0 + 6, 2, 'wood', (px, py) => (g.top(py, y - 16) ? 4 : 2));
       R(WX0, y - 14, WX1 - WX0, 24, 'wood', (px, py) => (g.left(px, WX0) || g.top(py, y - 14) ? 1 : 3));
@@ -540,7 +540,7 @@
     porter(fb, X(CABX + 32), Y(cy + 15), { K, id: 2, breath: Math.floor(t * 1.3) & 1, blink: ((t * 0.37) % 1) < 0.045, lever: C.lever, flash: sc.state === 'lost' && sc.endT < 1.2 && Math.floor(t * 12) % 2 === 0 });
     // light: the cage's lamp, which flickers while it is at the gate; and its spill through the gate into whatever corridor you stand level with
     const flick = atGate ? (hash(Math.floor(t * 14), 17) > 0.3 ? 1 : 0.4) : 1;
-    g.light(LAMPX, cy - 10, 54, 3.3 * flick); g.light(CARX + 2, cy, 46 + 20 * openK, 2.6 * flick);
+    g.light(LAMPX, cy - 10, 72, 3.6 * flick); g.light(CARX + 2, cy, 56 + 20 * openK, 2.9 * flick);
     // its eyes: pale when the cage is near, red when you are level; always at the end of a lost run
     if (eyes) { const d = Math.abs(cy - fy(it.floor)), show = end ? !won : d < FH * 2.6; if (show) { const red = atGate || end; [[-2.5, 2], [1, 2]].forEach(([dx, w]) => fb.rect(Math.round(eyes.x + dx * K), Math.round(eyes.y - 0.5 * K), Math.max(1, Math.round(w * K)), Math.max(1, Math.round(1.5 * K)), red ? 'red' : 'white', red ? 4 : 5, 0, 1)); if (end) ring(fb, eyes.x, eyes.y + 14 * K, 24 * K, 'red', 4); } }
     // light in clean steps: where a pixel is in the hotel decides what the dark does to it
@@ -557,9 +557,9 @@
         const em = EM[i]; if (em === 1) { o32[i] = COL32[r * 6 + S8[i]]; continue; }
         const z = inFloor ? colZ[x] : 0, s0 = em === 2 ? 0 : S8[i]; let sh, lut = COL32;
         if (z === 0 || em === 3) sh = s0 - dim;
-        else if (z === 1) { const dm = colDM[x] + dym, mn = Math.max(colM[x], dm < 260 ? 3 : dm < 900 ? 2 : dm < 2200 ? 1 : 0);      // moonlight from the windows, in rings
+        else if (z === 1) { const dm = colDM[x] + dym, mn = Math.max(colM[x], dm < 260 ? 2 : dm < 900 ? 1 : 0);      // moonlight from the windows, in rings
           if (lobby) { const d2 = colDL[x] + dy2; sh = s0 + (d2 < 500 ? 3 : d2 < 2400 ? 2 : d2 < 7200 ? 1 : 0) - 1 - dim + dawn; } else if (lit) { const d2 = colD[x] + dy2, warm = d2 < 500 ? 3 : d2 < 2400 ? 2 : d2 < 7200 ? 1 : 0; sh = s0 + warm - 1 - dim; if (warm === 0 && mn) { sh = s0 - 2 + (ID[i] ? 0 : mn) - dim; lut = COLD32; } } else { const lc = nearCar ? (L[i] + 0.4) | 0 : 0, moon = ID[i] ? 0 : mn; sh = s0 - (ID[i] ? 2 : 0) + Math.max(lc, moon) - 1 + (moon ? 1 : 0) - dim; if (lc < 1) lut = COLD32; } }
-        else if (z === 2) { const lc = (L[i] + 0.3) | 0, chd = colCH[x] + (wy - CHY) * (wy - CHY); if (ID[i] || em === 3) { sh = s0 - 2 + lc - dim; if (lc < 1) lut = COLD32; } else if (lc >= 3) { sh = s0 - dim; } else if (chd < 520) { sh = s0 + (chd < 200 ? 1 : 0) - dim; } else { sh = s0 - 1 + (wy < fy(8) ? 1 : 0) - dim; lut = COLD32; } }      // the chandelier's warm light on the plaster      // the cage and its people by the cage's own lamp; the well's wall pale under the skylight, warm only close to the lamp
+        else if (z === 2) { const lc = (L[i] + 0.3) | 0, chd = colCH[x] + (wy - CHY) * (wy - CHY); if (ID[i] || em === 3) { sh = s0 - 2 + lc + (lc >= 3 ? 1 : 0) - dim; if (lc < 1) lut = COLD32; } else if (lc >= 2) { sh = s0 + (lc >= 3 ? 1 : 0) - dim; } else if (chd < 300) { sh = s0 - dim; } else { sh = s0 - 1 + (wy < fy(8) ? 1 : 0) - dim; lut = COLD32; } }      // the chandelier's warm light on the plaster      // the cage and its people by the cage's own lamp; the well's wall pale under the skylight, warm only close to the lamp
         else { const lc = (L[i] + 0.3) | 0; sh = s0 - 1 + lc - dim; if (lc < 1) lut = COLD32; }
         if (em === 2) sh = 0;
         o32[i] = lut[r * 6 + (sh < 0 ? 0 : sh > 5 ? 5 : sh)];
@@ -577,11 +577,11 @@
   function dots(ctx, x, y, r, n, sz, col) { ctx.fillStyle = col; for (let i = 0; i < n; i++) { const a = i / n * TAU; ctx.fillRect(Math.round(x + Math.cos(a) * r - sz / 2), Math.round(y + Math.sin(a) * r - sz / 2), sz, sz); } }
   function lines(ctx, rows, y) {      // one or more short lines on a dark plate, the first on row y
     const w = Math.max(...rows.map((q) => q[0].length)) * 12 - 2; panel(ctx, Math.round(180 - w / 2) - 7, y - 5, w + 14, 18 * rows.length + 6);
-    rows.forEach((q, k) => text(ctx, q[0], 180, y + 18 * k, 2, q[1], null));
+    rows.forEach((q, k) => text(ctx, q[0], 180, y + 18 * k, 2, q[1] === '#ffd23a' ? '#e6b63a' : q[1] === '#eadcc4' ? '#c9bc9c' : q[1], null));
   }
   function ui(sc, ctx, C) {
     const H = sc.H, t = sc.t, playing = sc.state === 'playing', touch = sc.touch, it = sc.it, car = sc.car, lv = car.floor, RU = window.FTRules;
-    const GOLD = '#ffd23a', RED = '#ff7a6a', PALE = '#eadcc4', DIMC = '#8a92b4', GREEN = '#aee6a0';
+    const GOLD = '#e6b63a', RED = '#f07a6a', PALE = '#c9bc9c', DIMC = '#8a92b4', GREEN = '#9fd494';
     // the board: numbers on the windows, the night's gauges above them
     for (let f = 1; f <= NF; f++) { const x = 18 + (f - 1) * 27; text(ctx, String(f), x + 12, 36, 2, sc.board[f] ? '#ffd23a' : '#56506a', null); }
     text(ctx, `GUESTS ${sc.served}/${RU.GUESTS}`, 14, 12, 2, PALE, '#04030a', 'left');

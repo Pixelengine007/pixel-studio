@@ -221,3 +221,6 @@ Searched 5 Dec 11:20 (two web searches: "village survival game pair villagers ho
 - A log-rolling duel exists as a recent polished game: Log Splash (Playgama, October 2026, PC, Android, iOS; top-down, balance meter, ten rivals). Also Log Riders, Logrolling Lumberjack.
 - Sumo ring-out with hold-and-release pushing exists many times over (One Button Sumo jam games, Sumo Skirmish, Sumo Spin, SumoPaws, Sumo Kingdom, Sumo Clash, Sumo Party).
 - Not searched: the plain fist fight he then asked for. Nothing to find: block-and-counter boxing against a computer opponent who shows his punches is a whole genre (Punch-Out is the best known). Fist Fight makes no claim to a new idea.
+
+## 7 Dec 2026, 23:30 — how a game is made to look good (for the plan Thomas asked for)
+Six searches on readability/value structure, game feel, hue-shifted palettes, art direction as written rules, the twelve animation principles, and the squint test. Findings and sources in the Project doc `claude/good-looking-games-plan.md`; short form in `docs/good-looking-games-plan.md`. The one finding that changed our method: readability is mostly a value problem, judged by squinting, and it can be measured (`tools/dev/look.py`).
