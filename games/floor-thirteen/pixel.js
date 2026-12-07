@@ -318,15 +318,23 @@
         R(24, y - 2, 40, 13, 'wood', (px, py) => (g.top(py, y - 2) ? 4 : wx(px) > 58 ? 3 : fl(wx(px) - 24) % 10 === 0 ? 1 : 2)); R(26, y - 4, 36, 2, 'wood', 5); R(30, y - 10, 8, 6, 'gold', (px, py) => (wy(py) < y - 8 ? 4 : 2)); R(32, y - 12, 4, 2, 'gold', 3);      // the desk, with a little bell
         R(70, y - 6, 1, 17, 'wood', 1); [-6, -3, 0, 3, 6].forEach((d, k) => g.poly([[71 + d * 0.3, y - 6], [71 + d * 2.2, y - 12 - Math.abs(d) * 0.4], [71 + d * 2.6 + (d > 0 ? 2 : -2), y - 9]], 'lily', k % 2 ? 3 : 2));      // the palm
         R(118, y - 17, 1, 5, 'gold', 2); g.ell(118.5, y - 10, 6, 3, 'gold', 2); [-4, 0, 4].forEach((d) => R(117 + d, y - 12, 2, 2, 'gold', 4));      // the chandelier's arms (its light is drawn each frame)
-      } else {      // a room door, a framed picture, now and then a plant
-        const dx = 40 + Math.round(hash(f, 3) * 30);
+      } else {      // the corridor's far end: a tall window on the night, curtains either side; then a room door, a framed picture, now and then a plant
+        R(CX0, y - 16, 22, 2, 'wood', (px, py) => (g.top(py, y - 16) ? 4 : 2)); R(CX0, y - 14, 22, 24, 'wood', (px, py) => (g.left(px, CX0) || g.top(py, y - 14) ? 1 : 3));
+        R(CX0 + 2, y - 12, 18, 20, 'cloud', (px, py) => (hash(fl(wx(px)) * 7 + fl(wy(py)) * 13, 9) > 0.985 ? 5 : wy(py) - y < -6 ? 4 : wy(py) - y < 0 ? 3 : 2), 1); R(CX0 + 2, y - 2, 18, 1, 'wood', 1); R(CX0 + 10, y - 12, 1, 20, 'wood', 1);
+        [CX0 - 1, CX0 + 17].forEach((cx) => R(cx, y - 15, 6, 25, 'wine', (px, py) => (fl(wx(px) - cx) % 3 === 0 ? 1 : g.top(py, y - 15) ? 3 : 2)));
+        R(CX0 - 2, y + 10, 26, 2, 'cream', (px, py) => (g.top(py, y + 10) ? 4 : 2));
+        const dx = 54 + Math.round(hash(f, 3) * 30);
         R(dx, y - 13, 20, 24, 'wood', (px, py) => (g.left(px, dx) || g.top(py, y - 13) ? 4 : g.right(px, dx, 20) ? 1 : 2));
         R(dx + 3, y - 10, 14, 8, 'wood', (px, py) => (g.left(px, dx + 3) || g.top(py, y - 10) ? 1 : g.right(px, dx + 3, 14) || g.bot(py, y - 10, 8) ? 3 : 2)); R(dx + 3, y, 14, 9, 'wood', (px, py) => (g.left(px, dx + 3) || g.top(py, y) ? 1 : g.right(px, dx + 3, 14) || g.bot(py, y, 9) ? 3 : 2));
         R(dx + 15, y - 1, 2, 2, 'gold', 4); g.digits(String(f), dx + 10, y - 9, 1, 'gold', 4, 0);
-        const px0 = dx + 30; R(px0, y - 12, 16, 11, 'gold', (px, py) => (g.left(px, px0) || g.top(py, y - 12) ? 3 : 1)); R(px0 + 2, y - 10, 12, 7, 'skyB', (px, py) => (wy(py) > y - 6 ? 1 : 3)); R(px0 + 2, y - 6, 12, 1, 'hill', 2); g.ell(px0 + 10, y - 8, 1.5, 1.5, 'cream', 5);
-        if (hash(f, 5) > 0.5) { R(26, y + 4, 8, 7, 'wine', (px, py) => (g.top(py, y + 4) ? 3 : 1)); [-3, 0, 3].forEach((d, k) => g.poly([[30, y + 4], [30 + d * 2.5, y - 6 - (k === 1 ? 3 : 0)], [30 + d * 2.5 + (d >= 0 ? 2 : -2), y - 2]], 'lily', k === 1 ? 3 : 2)); }
+        R(124, y - 16, 28, 2, 'wood', (px, py) => (g.top(py, y - 16) ? 4 : 2)); R(124, y - 14, 28, 24, 'wood', (px, py) => (g.left(px, 124) || g.top(py, y - 14) ? 1 : 3));
+        R(126, y - 12, 24, 20, 'cloud', (px, py) => (hash(fl(wx(px)) * 7 + fl(wy(py)) * 13, 9) > 0.985 ? 5 : wy(py) - y < -6 ? 4 : wy(py) - y < 0 ? 3 : 2), 1); R(126, y - 2, 24, 1, 'wood', 1); R(137, y - 12, 1, 20, 'wood', 1);
+        [123, 148].forEach((cx) => R(cx, y - 15, 5, 25, 'wine', (px, py) => (fl(wx(px) - cx) % 3 === 0 ? 1 : g.top(py, y - 15) ? 3 : 2)));
+        R(122, y + 10, 32, 2, 'cream', (px, py) => (g.top(py, y + 10) ? 4 : 2));
+        const px0 = dx + 24; R(px0, y - 12, 16, 11, 'gold', (px, py) => (g.left(px, px0) || g.top(py, y - 12) ? 3 : 1)); R(px0 + 2, y - 10, 12, 7, 'skyB', (px, py) => (wy(py) > y - 6 ? 1 : 3)); R(px0 + 2, y - 6, 12, 1, 'hill', 2); g.ell(px0 + 10, y - 8, 1.5, 1.5, 'cream', 5);
+        if (hash(f, 5) > 0.5) { R(42, y + 4, 8, 7, 'wine', (px, py) => (g.top(py, y + 4) ? 3 : 1)); [-3, 0, 3].forEach((d, k) => g.poly([[46, y + 4], [46 + d * 2.5, y - 6 - (k === 1 ? 3 : 0)], [46 + d * 2.5 + (d >= 0 ? 2 : -2), y - 2]], 'lily', k === 1 ? 3 : 2)); }
       }
-      R(118, y - 15, 4, 2, 'gold', 3); R(119, y - 13, 2, 3, 'gold', 2);      // the sconce's bracket; its shade is drawn each frame, lit or dark
+      R(114, y - 15, 4, 2, 'gold', 3); R(115, y - 13, 2, 3, 'gold', 2);      // the sconce's bracket, left of the landing window; its shade is drawn each frame, lit or dark
       R(GX, y - 17, 6, 34, 'stone', 1);      // behind the landing gate (the bars are drawn each frame)
       // the shaft: stone, two guide rails, the counterweight's rail
       R(SX0, y - 17, SX1 - SX0, 34, 'stone', (px, py) => (fl(wy(py)) % 12 === 0 ? 0 : ((fl(wx(px)) + (fl(wy(py)) >> 3) * 5) % 17) === 0 ? 0 : 1));
@@ -340,7 +348,7 @@
       g.ell(292, y - 3, 5, 4.5, 'gold', (px, py, nx, ny) => (nx * 0.5 - ny * 0.6 > 0.2 ? 4 : nx * 0.5 - ny * 0.6 > -0.4 ? 3 : 1)); R(290, y + 2, 5, 2, 'gold', 2); R(291, y + 4, 3, 1, 'ink', 1);
       R(WX0 - 3, y - 16, WX1 - WX0 + 6, 2, 'wood', (px, py) => (g.top(py, y - 16) ? 4 : 2));
       R(WX0, y - 14, WX1 - WX0, 24, 'wood', (px, py) => (g.left(px, WX0) || g.top(py, y - 14) ? 1 : 3));
-      R(WX0 + 2, y - 12, WX1 - WX0 - 4, 20, 'skyA', (px, py) => (hash(fl(wx(px)) * 7 + fl(wy(py)) * 13, 9) > 0.985 ? 5 : wy(py) - y < -4 ? 2 : 1), 1); R(WX0 + 2, y - 2, WX1 - WX0 - 4, 1, 'wood', 1); R(WX0 + 17, y - 12, 1, 20, 'wood', 1);
+      R(WX0 + 2, y - 12, WX1 - WX0 - 4, 20, 'cloud', (px, py) => (hash(fl(wx(px)) * 7 + fl(wy(py)) * 13, 9) > 0.985 ? 5 : wy(py) - y < -6 ? 4 : wy(py) - y < 0 ? 3 : 2), 1); R(WX0 + 2, y - 2, WX1 - WX0 - 4, 1, 'wood', 1); R(WX0 + 17, y - 12, 1, 20, 'wood', 1);
       [WX0 - 1, WX1 - 5].forEach((cx) => R(cx, y - 15, 6, 25, 'wine', (px, py) => (fl(wx(px) - cx) % 3 === 0 ? 1 : g.top(py, y - 15) ? 3 : 2)));
       R(WX0 - 2, y + 10, WX1 - WX0 + 4, 2, 'cream', (px, py) => (g.top(py, y + 10) ? 4 : 2));
       if (f === 9) g.ell(WX0 + 26, y - 6, 4, 4, 'cream', (px, py, nx, ny) => (nx * 0.5 - ny * 0.6 > -0.25 ? 5 : 4), 0, 1);
@@ -386,13 +394,24 @@
     const openK = car.open > 0 ? 1 : atGate ? clamp(it.atT / RU.DOOR, 0, 1) : 0;
     // the sky over the roof turns towards dawn as the night runs out
     { const k = won ? 1 : clamp(1 - (sc.dawnLeft === undefined ? RU.DAWN : sc.dawnLeft) / RU.DAWN, 0, 1), R8 = fb.R, S8 = fb.S, top = Math.round(Y(WY0)), bot = Math.round(Y(72)); for (let sy = Math.max(BY, top); sy < Math.min(H, bot); sy++) { const v = (sy - top) / Math.max(1, bot - top); let r, sh; if (k < 0.7) { r = RI.skyA; sh = v < 0.4 ? 1 : v < 0.7 ? 2 : 3; } else if (k < 0.9) { r = RI.dawnA; sh = v < 0.3 ? 0 : v < 0.6 ? 1 : v < 0.85 ? 2 : 3; } else { r = v < 0.45 ? RI.dawnA : RI.dawnB; sh = v < 0.2 ? 2 : v < 0.45 ? 4 : v < 0.7 ? 0 : v < 0.9 ? 1 : 2; } if (k < 0.7 && r === RI.skyA) continue; for (let x = 0, i = sy * W; x < W; x++, i++) { if (R8[i] === RI.skyA || R8[i] === RI.dawnA || R8[i] === RI.dawnB || (k > 0.8 && R8[i] === RI.white)) { R8[i] = r; S8[i] = sh; } } } }
+    // depth: the far city behind every window slides against the hotel as the view moves (parallax); mist drifts through the shaft; dust turns in the cage lamp
+    { const R8 = fb.R, S8 = fb.S, EM8 = fb.EM, px0 = C.cam.x * 0.45, py0 = C.cam.y * 0.25, sky = RI.cloud;
+      for (let sy = BY; sy < H; sy++) { const wy = (by0 + sy - BY + 0.5) / K + WY0; if (wy > 640 || wy < 72) continue;
+        for (let x = 0, i = sy * W; x < W; x++, i++) { if (R8[i] !== sky || EM8[i] !== 1) continue; const wx = (bx0 + x + 0.5) / K;
+          const cx = wx + px0, roofs = 16 + fbm(cx * 0.012, 3) * 14 + (((cx / 23) | 0) % 3) * 4, f = Math.round((Y0 - wy) / FH), local = (wy - fy(f)) + 4 + py0 * 0.2;      // roof line in window rows, below which the city stands
+          if (local > roofs * 0.55 - 4) { const win = hash(((cx / 5) | 0) * 31 + ((local / 4) | 0) * 7, 21); if (win > 0.93 && Math.floor(cx) % 5 === 2 && Math.floor(local) % 4 === 1) { R8[i] = RI.fire; S8[i] = 2; } else { R8[i] = RI.hill; S8[i] = local > roofs * 0.55 + 4 ? 0 : 1; } }
+          else if (local > roofs * 0.55 - 8) { R8[i] = RI.fog; S8[i] = 3; } } }
+      for (let k = 0; k < 3; k++) { const wyb = WY0 + ((t * (4 + k * 1.3) + k * 260) % (WY1 - WY0)), hb = 9 + k * 3;      // mist bands in the shaft, behind the cables and the cage
+        for (let r = 0; r < hb; r++) { const sy = Math.round(Y(wyb + r)); if (sy < BY || sy >= H) continue; const e = Math.min(r, hb - 1 - r), sh = e < 2 ? 0 : 1, wobble = Math.sin(t * 0.7 + k) * 5, ins = e < 1 ? 9 : e < 3 ? 4 : 0;      // soft, rounded ends, the whole band drifting
+          for (let x = Math.round(X(SX0 + 4 + ins + wobble)), x1 = Math.round(X(SX1 - 4 - ins + wobble)); x < x1; x++) { if (x < 0 || x >= W) continue; const i = sy * W + x; if (R8[i] === RI.stone || R8[i] === RI.rock) { R8[i] = RI.fog; S8[i] = sh; EM8[i] = 1; } } } }
+      for (let k = 0; k < 14; k++) { const a = t * (0.15 + k * 0.021) + k * 1.7, dx = Math.cos(a) * 22 + Math.sin(a * 2.3) * 6, dy = Math.sin(a * 0.8) * 10 + ((t * 2 + k * 9) % 26) - 13; g.rect(LAMPX + dx, cy - 10 + dy, 0.5, 0.5, 'cream', 3, 0, 1); } }
     // the lamps: a sconce in every corridor, lit or not; the lobby's chandelier; the bells; the board's windows
     for (let f = 0; f <= NF; f++) {
       const y = fy(f), on = f === 0 || lamps[f];
       if (Y(y + 17) < BY || Y(y - 17) > H) { if (f > 0 && sc.board[f]) { const x = 18 + (f - 1) * 27, blink = Math.floor(t * 3) % 2 === 0; fb.rect(x + 2, 38, 20, 18, 'fire', blink ? 4 : 3, 0, 1); fb.rect(x + 2, 38, 20, 1, 'fire', 5, 0, 1); } continue; }
       if (f === 0) { for (let k = -1; k <= 1; k++) g.ell(118.5 + k * 4, y - 9, 2, 2.6, 'fire', (px, py, nx, ny) => (ny < 0 ? 5 : 4), 0, 1); g.ring(118, y - 9, 9, 'fire', 3); }
-      else g.ell(120.5, y - 10, 4.5, 3, on ? 'fire' : 'cream', on ? (px, py, nx, ny) => (nx * nx + ny * ny < 0.3 ? 5 : 4) : (px, py, nx, ny) => (ny < -0.3 ? 2 : 1), 0, on ? 1 : 0);
-      if (f > 0 && on) [[0, -6], [-6, 0], [6, 0]].forEach(([a, c]) => g.rect(120 + a, y - 10 + c, 1, 1, 'fire', 3, 0, 1));
+      else g.ell(116.5, y - 10, 4.5, 3, on ? 'fire' : 'cream', on ? (px, py, nx, ny) => (nx * nx + ny * ny < 0.3 ? 5 : 4) : (px, py, nx, ny) => (ny < -0.3 ? 2 : 1), 0, on ? 1 : 0);
+      if (f > 0 && on) [[0, -6], [-6, 0], [6, 0]].forEach(([a, c]) => g.rect(116 + a, y - 10 + c, 1, 1, 'fire', 3, 0, 1));
       const bell = f > 0 && sc.board[f], blink = Math.floor(t * 3) % 2 === 0;
       g.ell(292, y - 3, 2.5, 2.5, 'red', bell ? (blink ? 5 : 4) : 1, 0, bell ? 1 : 0);
       if (f > 0 && bell) { const x = 18 + (f - 1) * 27; fb.rect(x + 2, 38, 20, 18, 'fire', blink ? 4 : 3, 0, 1); fb.rect(x + 2, 38, 20, 1, 'fire', 5, 0, 1); }
@@ -448,10 +467,11 @@
     // its eyes: pale when the cage is near, red when you are level; always at the end of a lost run
     if (eyes) { const d = Math.abs(cy - fy(it.floor)), show = end ? !won : d < FH * 2.6; if (show) { const red = atGate || end; [[-2.5, 2], [1, 2]].forEach(([dx, w]) => fb.rect(Math.round(eyes.x + dx * K), Math.round(eyes.y - 0.5 * K), Math.max(1, Math.round(w * K)), Math.max(1, Math.round(1.5 * K)), red ? 'red' : 'white', red ? 4 : 5, 0, 1)); if (end) ring(fb, eyes.x, eyes.y + 14 * K, 24 * K, 'red', 4); } }
     // light in clean steps: where a pixel is in the hotel decides what the dark does to it
-    const R8 = fb.R, S8 = fb.S, EM = fb.EM, L = fb.L, o32 = C.out32;
+    const R8 = fb.R, S8 = fb.S, EM = fb.EM, L = fb.L, ID = fb.ID, o32 = C.out32;
     const dim = end ? Math.min(2, 1 + Math.floor(sc.endT * 4)) : 0, dawn = won ? 1 : 0;
     const colZ = C.colZ || (C.colZ = new Uint8Array(W)), colD = C.colD || (C.colD = new Float32Array(W)), colDL = C.colDL || (C.colDL = new Float32Array(W));
-    for (let sx = 0; sx < W; sx++) { const wx = (bx0 + sx + 0.5) / K; colZ[sx] = wx >= CX0 && wx < GX ? 1 : wx >= SX0 && wx < SX1 ? 2 : wx >= IX0 ? 3 : 0; colD[sx] = (wx - 120) * (wx - 120); colDL[sx] = (wx - 118) * (wx - 118); }
+    const colM = C.colM || (C.colM = new Uint8Array(W));
+    for (let sx = 0; sx < W; sx++) { const wx = (bx0 + sx + 0.5) / K; colZ[sx] = wx >= CX0 && wx < GX ? 1 : wx >= SX0 && wx < SX1 ? 2 : wx >= IX0 ? 3 : 0; colD[sx] = (wx - 116) * (wx - 116); colDL[sx] = (wx - 118) * (wx - 118); colM[sx] = wx < 44 || (wx >= 122 && wx < 154) ? 3 : wx < 66 || (wx >= 108 && wx < 122) ? 2 : wx < 84 || (wx >= 96 && wx < 108) ? 1 : 0; }
     for (let sy = 0; sy < BY; sy++) for (let x = 0, i = sy * W; x < W; x++, i++) { const r = R8[i]; o32[i] = r < 0 ? 0xff000000 : COL32[r * 6 + S8[i]]; }
     for (let sy = BY; sy < H; sy++) {
       const wy = (by0 + sy - BY + 0.5) / K + WY0, f = Math.round((Y0 - wy) / FH), inFloor = f >= 0 && f <= NF && Math.abs(wy - fy(f)) < 17, ly = fy(f) - 10, dy2 = (wy - ly) * (wy - ly) * 1.6, lit = inFloor && f > 0 && lamps[f], lobby = inFloor && f === 0, nearCar = Math.abs(wy - cy) < 20;      // the cage's lamp reaches into a corridor only through the gate on its own level
@@ -460,7 +480,7 @@
         const em = EM[i]; if (em === 1) { o32[i] = COL32[r * 6 + S8[i]]; continue; }
         const z = inFloor ? colZ[x] : 0, s0 = em === 2 ? 0 : S8[i]; let sh, lut = COL32;
         if (z === 0 || em === 3) sh = s0 - dim;
-        else if (z === 1) { if (lobby) { const d2 = colDL[x] + dy2; sh = s0 + (d2 < 500 ? 3 : d2 < 2400 ? 2 : d2 < 7200 ? 1 : 0) - 1 - dim + dawn; } else if (lit) { const d2 = colD[x] + dy2; sh = s0 + (d2 < 500 ? 3 : d2 < 2400 ? 2 : d2 < 7200 ? 1 : 0) - 1 - dim; } else { const lc = nearCar ? (L[i] + 0.4) | 0 : 0; sh = s0 - 2 + lc - dim; if (lc < 1) lut = COLD32; } }
+        else if (z === 1) { if (lobby) { const d2 = colDL[x] + dy2; sh = s0 + (d2 < 500 ? 3 : d2 < 2400 ? 2 : d2 < 7200 ? 1 : 0) - 1 - dim + dawn; } else if (lit) { const d2 = colD[x] + dy2, warm = d2 < 500 ? 3 : d2 < 2400 ? 2 : d2 < 7200 ? 1 : 0; sh = s0 + warm - 1 - dim; if (warm === 0 && colM[x]) { sh = s0 - 2 + (ID[i] ? 0 : colM[x]) - dim; lut = COLD32; } } else { const lc = nearCar ? (L[i] + 0.4) | 0 : 0, moon = ID[i] ? 0 : colM[x]; sh = s0 - 2 + Math.max(lc, moon) - dim; if (lc < 1) lut = COLD32; } }
         else { const lc = (L[i] + 0.3) | 0; sh = s0 - (z === 3 ? 1 : 2) + lc - dim; if (lc < 1) lut = COLD32; }
         if (em === 2) sh = 0;
         o32[i] = lut[r * 6 + (sh < 0 ? 0 : sh > 5 ? 5 : sh)];
