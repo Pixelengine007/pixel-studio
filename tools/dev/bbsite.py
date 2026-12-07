@@ -1,9 +1,9 @@
 # The Black Box bundle on three screens, with a real touch drag: python3 bbsite.py
-import sys, functools, http.server, socketserver, threading
+import sys, os, functools, http.server, socketserver, threading
 sys.path.insert(0, '/home/claude/pixel-studio/tools')
 from playwright.sync_api import sync_playwright
 from browser import launch
-d = '/home/claude/pixel-studio/dist/toy-blackbox-site'
+d = f"/home/claude/pixel-studio/dist/{os.environ.get('BB_GAME', 'toy-blackbox')}-site"      # BB_GAME=black-box for chapter one
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 errors = []
@@ -54,7 +54,7 @@ with socketserver.TCPServer(('127.0.0.1', 0), functools.partial(Q, directory=d))
             checks.append(('no drag carried into the new run', sc("sc.press") is None))
             page.wait_for_timeout(400); checks.append(('restart tap spent no call', sc("sc.calls") == 3))
             print(w, h, 'canvas', [round(v) for v in box], 'H', sc("sc.H"), ' '.join(f"{'ok' if v else 'FAIL'}:{k}" for k, v in checks))
-            if w == 390: page.screenshot(path='/home/claude/shots/bb/site_phone.png')
+            if w == 390: page.screenshot(path=f"/home/claude/shots/bb/site_phone_{os.environ.get('BB_GAME', 'toy')}.png")
             page.close()
         b.close()
     httpd.shutdown()

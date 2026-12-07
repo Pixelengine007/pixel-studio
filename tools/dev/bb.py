@@ -7,14 +7,15 @@ sys.path.insert(0, '/home/claude/pixel-studio/tools')
 from playwright.sync_api import sync_playwright
 from browser import launch, serve_repo
 pols, runs = sys.argv[1].split(','), int(sys.argv[2])
+GAME = os.environ.get('BB_GAME', 'toy-blackbox')      # BB_GAME=black-box for chapter one
 cfg = {}
 for kv in sys.argv[3:]:
     k, v = kv.split('='); cfg[k] = float(v)
 RUN = """(pol) => {
-  const S = window.__studio, sc = S.game.scene.scenes[0], A = S.api, bad = []; let f = 0, wa = 0;
+  const S = window.__studio, sc = S.game.scene.scenes[0], A = S.api, bad = []; let f = 0, wa = 0; const RS = S.game.canvas.width / 360;
   const Y0 = 76, ROWH = 30, ROWS = 16, rowOf = (y) => Math.max(0, Math.min(ROWS - 1, Math.floor((y - Y0) / ROWH)));
-  const wild = (o, f) => { if (f % 30 === 0) wa = (Math.abs(Math.sin(f * 12.9898 + S.seed) * 43758.5453) % 1); return wa < 0.2 ? { down: false } : { down: true, x: 360, y: 800 + (wa < 0.65 ? -90 : 90) * (f % 30 === 0 ? 0 : 1) }; };
-  const basic = { idle: () => ({ down: false }), hold: () => ({ down: true, x: 360, y: 800 }), spam: (o, f) => ({ down: f % 2 === 0, x: 360, y: 800 }), wild };
+  const wild = (o, f) => { if (f % 30 === 0) wa = (Math.abs(Math.sin(f * 12.9898 + S.seed) * 43758.5453) % 1); return wa < 0.2 ? { down: false } : { down: true, x: 180 * RS, y: (400 + (wa < 0.65 ? -45 : 45) * (f % 30 === 0 ? 0 : 1)) * RS }; };
+  const basic = { idle: () => ({ down: false }), hold: () => ({ down: true, x: 180 * RS, y: 400 * RS }), spam: (o, f) => ({ down: f % 2 === 0, x: 180 * RS, y: 400 * RS }), wild };
   let prevItY = sc.it.y, prevLit = sc.lit(rowOf(sc.it.y)), maxWait = 0, waitT = 0, passT = -1, inDark = 0;
   while (A.status().state === 'playing' && f < 60 * 120) {
     S.setInput((basic[pol] || A.policies[pol])(A.observe(), f)); S.step(1); f++;
@@ -50,7 +51,7 @@ with serve_repo() as base, sync_playwright() as p:
             page = ctx.new_page()
             page.on('pageerror', lambda e: errors.append(f'page error: {e}'))
             page.on('console', lambda m: errors.append(f'console {m.type}: {m.text}') if m.type == 'error' else None)
-            page.goto(f'{base}/games/toy-blackbox/index.html?mode=bot&seed={seed}')
+            page.goto(f'{base}/games/{GAME}/index.html?mode=bot&seed={seed}')
             page.wait_for_function('window.__studio && window.__studio.ready', timeout=20000)
             page.evaluate('() => { let i = 0; while (!window.__studio.api && i < 120) { window.__studio.step(1); i++; } }')
             res.append(page.evaluate(RUN, pol)); page.close()
