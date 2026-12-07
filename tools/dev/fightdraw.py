@@ -8,10 +8,11 @@ from browser import launch, open_game, serve_repo
 pols, runs = sys.argv[1].split(','), int(sys.argv[2]); errors = []; seen = collections.Counter(); times = []
 s0 = int(sys.argv[3]) if len(sys.argv) > 3 else -1; step = int(sys.argv[4]) if len(sys.argv) > 4 else 2
 JS = """([pol, s0, step]) => { const S = window.__studio; S.api.reset(S.seed); S.setInput({ down: false }); S.step(1); const A = S.api;
-  let f = 0, err = null, drawn = 0, ms = 0, worst = 0; const tags = {}, shots = [];
+  let f = 0, err = null, drawn = 0, ms = 0, worst = 0; const tags = {}, shots = [];   // a first frame of -2 starts the strip at the first broken guard, -3 at the knockout
   const r = S.rng(S.seed * 7919 + 13), basic = { idle: () => ({ down: false }), spam: (o, f) => ({ down: f % 2 === 0 }), random: () => ({ down: r() < 0.08, left: r() < 0.3 }) };
   const draw = () => { const sc = S.game.scene.scenes[0], m = S.mode, t0 = performance.now(); S.mode = 'play'; try { sc.draw(); drawn++; const d = performance.now() - t0; ms += d; if (d > worst && drawn > 2) worst = d; } catch (e) { err = err || (String(e) + ' @' + sc.state + ' ' + sc.p.st + '/' + sc.e.st); } S.mode = m;
     tags['you ' + sc.p.st + (sc.p.st === 'punch' ? ' ' + sc.p.kind : '')] = 1; tags['he ' + sc.e.st + (sc.e.st === 'punch' ? ' ' + sc.e.kind : '')] = 1; sc.fx.forEach((q) => { tags['spark ' + q.type + (q.big ? ' big' : '')] = 1; }); tags['end ' + sc.state] = 1;
+    if (s0 <= -2 && sc.fx.some((q) => q.type === (s0 === -2 ? 'crack' : 'ko'))) s0 = f;
     if (s0 >= 0 && f >= s0 && (f - s0) % step === 0 && shots.length < 24) shots.push(S.game.canvas.toDataURL('image/png')); };
   while (A.status().state === 'playing' && f < 9000) { S.setInput((basic[pol] || A.policies[pol])(null, f)); S.step(1); f++; draw(); }
   for (let k = 0; k < 150; k++) { S.setInput({ down: false }); S.step(1); f++; draw(); }

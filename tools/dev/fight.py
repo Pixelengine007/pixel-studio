@@ -10,11 +10,20 @@ RUN = """(pol) => {
   const sc = S.game.scene.scenes[0], A = S.api, bad = []; let f = 0;
   const r = S.rng(S.seed * 7919 + 13);
   const basic = { idle: () => ({ down: false }), hold: () => ({ down: true }), spam: (o, f) => ({ down: f % 2 === 0 }), random: () => ({ down: r() < 0.08, left: r() < 0.3, right: r() < 0.3 }),
-    mashguard: (o, f) => ({ left: true, punch: f % 12 === 0 }), slowmash: (o, f) => ({ punch: f % 40 === 0, left: true }) };
+    mashguard: (o, f) => ({ left: true, punch: f % 12 === 0 }), slowmash: (o, f) => ({ punch: f % 40 === 0, left: true }),
+    wild: (o, f) => { const m = Math.floor(f / (80 + S.seed % 70)) % 4; return { left: m === 0 ? true : m === 1 ? false : m === 2 ? Math.floor(f / (9 + S.seed % 17)) % 2 === 0 : r() < 0.5, punch: r() < [0.008, 0.004, 0.03, 0.2][m] }; } };
   const ST = ['guard', 'punch', 'recoil', 'hit', 'stun', 'reel', 'windup', 'swing', 'floored', 'ko', 'win'];
+  let was = null;
   while (A.status().state === 'playing' && f < 60 * 240) {
-    S.setInput((basic[pol] || A.policies[pol])(A.observe(), f)); S.step(1); f++;
+    const inp = (basic[pol] || A.policies[pol])(A.observe(), f); S.setInput(inp); S.step(1); f++;
     const P = sc.p, E = sc.e;
+    if (was) {
+      if (P.hp > was.php || E.hp > was.ehp) bad.push('health went up');
+      if (E.hp < was.ehp && (was.est === 'guard' || was.est === 'punch' || was.est === 'reel' || was.est === 'swing')) bad.push('he was hurt while ' + was.est);
+      if (P.hp < was.php && was.pst === 'guard' && was.block && was.est === 'punch' && (inp.left || inp.block) && !inp.punch && !inp.down) bad.push('a quick punch went through your guard');
+      if (P.hp < was.php && E.st !== 'punch' && E.st !== 'swing' && E.st !== 'recoil' && E.st !== 'win' && E.st !== 'guard') bad.push('you were hurt while he was ' + E.st);
+    }
+    was = { php: P.hp, ehp: E.hp, pst: P.st, est: E.st, block: P.block };
     if (!isFinite(P.x + P.vx + E.x + E.vx + P.hp + E.hp + sc.t + sc.mid + P.t + E.t)) bad.push('NaN');
     if (ST.indexOf(P.st) < 0 || ST.indexOf(E.st) < 0) bad.push('state ' + P.st + '/' + E.st);
     if (Math.abs(P.x) > 80 || Math.abs(E.x) > 80) bad.push('pushed far ' + P.x.toFixed(0) + ' ' + E.x.toFixed(0));

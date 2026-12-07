@@ -111,8 +111,8 @@
   const sat = (u) => clamp(u, 0, 1), ease = (u) => { u = sat(u); return u * u * (3 - 2 * u); }, out = (u) => { u = sat(u); return 1 - (1 - u) * (1 - u); }, inn = (u) => { u = sat(u); return u * u; };
 
   // the frame being drawn: one 32-bit word per pixel
-  let F32 = null, FH = 640;
-  function px(x, y, ri, s) { if (x < 0 || y < 0 || x >= W || y >= FH) return; F32[y * W + x] = COL32[ri * 6 + (s < 0 ? 0 : s > 5 ? 5 : s)]; }
+  let F32 = null, FH = 640, LIFT = 0;      // LIFT: every shade one step lighter, for the instant a man is hit
+  function px(x, y, ri, s) { if (x < 0 || y < 0 || x >= W || y >= FH) return; s += LIFT; F32[y * W + x] = COL32[ri * 6 + (s < 0 ? 0 : s > 5 ? 5 : s)]; }
   function ln(x0, y0, x1, y1, ri, s, th) {
     const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0))), h = (th || 1) >> 1;
     for (let i = 0; i <= n; i++) { const x = Math.round(x0 + (x1 - x0) * i / n), y = Math.round(y0 + (y1 - y0) * i / n); for (let a = 0; a < (th || 1); a++) for (let c = 0; c < (th || 1); c++) px(x + a - h, y + c - h, ri, s); }
@@ -158,9 +158,9 @@
     hookCock: P({ hx: -2, hy: 60, lean: 0.08, tw: -0.8, nf: [-2, 94], ff: [25, 107] }),
     hook: P({ hx: 11, hy: 61, lean: 0.3, tw: 1, nf: [62, 117], ff: [28, 98], na: -11, nl: 4, head: 0.16 }),
     hookThru: P({ hx: 12, hy: 60, lean: 0.4, tw: 1, nf: [44, 126], ff: [28, 95], na: -10, nl: 4, head: 0.2 }),
-    wind: P({ hx: -9, hy: 57, lean: -0.26, tw: -1, nf: [-31, 97], ff: [26, 99], head: 0.26, fa: 14, na: -20 }),
-    swing: P({ hx: 12, hy: 60, lean: 0.46, tw: 1, nf: [66, 111], ff: [30, 92], fa: 24, na: -10, nl: 4, head: 0.2, mouth: 1 }),
-    swingThru: P({ hx: 13, hy: 56, lean: 0.58, tw: 1, nf: [48, 76], ff: [30, 88], fa: 24, na: -8, nl: 3, head: 0.1 }),
+    wind: P({ hx: -8, hy: 58, lean: -0.15, tw: -1, nf: [-37, 90], ff: [31, 106], head: 0.1, fa: 15, na: -21 }),
+    swing: P({ hx: 7, hy: 61, lean: 0.34, tw: 1, nf: [65, 112], ff: [28, 94], fa: 21, na: -12, nl: 4, head: 0.16, mouth: 1 }),
+    swingThru: P({ hx: 8, hy: 57, lean: 0.46, tw: 1, nf: [50, 80], ff: [28, 90], fa: 21, na: -10, nl: 3, head: 0.1 }),
     recoil: P({ hx: -9, hy: 66, lean: -0.24, head: -0.26, ff: [30, 137], nf: [-9, 97], fa: 10, fl: 6, na: -18, eye: 1, mouth: 1 }),
     hit: P({ hx: -7, hy: 63, lean: -0.2, head: -0.55, ff: [17, 97], nf: [7, 94], fa: 14, na: -17, eye: 1, mouth: 1 }),
     stunA: P({ hx: -4, hy: 60, lean: 0.0, head: 0.42, ff: [15, 83], nf: [3, 80], eye: 1 }),
@@ -195,7 +195,7 @@
         break;
       }
       case 'hit': p = mix(POSE.hit, g, ease((t / d - 0.3) / 0.7)); break;
-      case 'stun': { const s = mix(POSE.stunA, POSE.stunB, 0.5 + 0.5 * Math.sin(t * 5.5)); p = t / d > 0.86 ? mix(s, g, ease((t / d - 0.86) / 0.14)) : s; break; }
+      case 'stun': { const s = mix(POSE.stunA, POSE.stunB, 0.5 + 0.5 * Math.sin(t * 5.5)); p = t < 0.34 ? mix(POSE.hit, s, ease(t / 0.34)) : t / d > 0.86 ? mix(s, g, ease((t / d - 0.86) / 0.14)) : s; break; }      // knocked back first, then swaying
       case 'reel': p = mix(POSE.reel, g, ease((t / d - 0.5) / 0.5)); break;
       case 'floored': p = t / d < 0.2 ? mix(POSE.hit, POSE.floored, out(t / d / 0.2)) : mix(POSE.floored, g, ease((t / d - 0.55) / 0.45)); break;
       case 'windup': { p = mix(g, POSE.wind, out(t / 0.24)); const q = sat(t / d); p.hx += Math.sin(t * 46) * 0.7 * q; p.lean -= 0.06 * q; p.nf = [p.nf[0] - 3 * q, p.nf[1] + Math.sin(t * 46) * 0.8]; break; }
@@ -213,6 +213,10 @@
     // a fresh hit snaps the head back, whatever else he is doing
     const h = sat(1 - (T - f.hurt) / 0.14);
     if (h > 0 && f.st !== 'ko') { p.head -= 0.3 * h; p.hx -= 3 * h; p.eye = 1; }
+    // pushed across the floor he steps instead of sliding
+    const v = Math.abs(f.vx);
+    if (v > 18 && f.st !== 'ko') { const s = sat((v - 18) / 50), ph = f.x * 0.75; p.fl += Math.max(0, Math.sin(ph)) * 5 * s; p.nl += Math.max(0, -Math.sin(ph)) * 5 * s; }
+    if (p.eye < 0.5 && (T * 0.31 + (his ? 0.43 : 0)) % 1 < 0.03) p.eye = 1;      // a blink
     return p;
   }
 
@@ -321,7 +325,7 @@
       const bw = lk.bald ? RI.ginger : RI.hair;
       if (p.eye > 0.5) bar(4.6, 0.8, 7.8, 0.4, RI.ink, 1, 1);
       else { bar(5, 1.2, 6.4, 1.2, RI.white, 5, 1); dot(7.2, 1.2, RI.ink, 0); dot(4, 1.2, sk, 2); }
-      bar(3.6, 3.7, 8.4, 2.5, bw, lk.bald ? 2 : 1, 2);
+      bar(3.6, 3.7, 8.4, 2.5, bw, lk.bald ? 2 : 1, lk.bald ? 2 : 1);
       // mouth
       if (p.mouth > 0.5) { const m = hp(7.2, -6.4); oval(1, m[0], m[1], 2.4 * Z, 1.9 * Z, hang, RI.red, 0, lx, ly, false); bar(6.8, -5.4, 8.2, -5.4, RI.white, 5, 1); }
       else bar(6, -6, 8.6, -5.8, sk, 1, 1);
@@ -384,7 +388,7 @@
   let C = null;
   function frame(sc, ctx) {
     const VH = sc.H; if (!C || C.VH !== VH) C = build(VH, ctx);
-    if (!C.rs || C.rs.sc !== sc) C.rs = { sc, mid: sc.mid, pb: 0, eb: 0, T: sc.t, trail: [null, null], seenFx: 0 };
+    if (!C.rs || C.rs.sc !== sc) C.rs = { sc, mid: sc.mid, pb: 0, T: sc.t, man: [{ st: '', t: 0, from: null, pose: null }, { st: '', t: 0, from: null, pose: null }] };
     const rs = C.rs, T = sc.t, oy = C.oy, P0 = sc.p, E0 = sc.e, dT = clamp(T - rs.T, 0, 0.05); rs.T = T;
     F32 = C.f32; FH = VH;
     rs.mid += (sc.mid - rs.mid) * Math.min(1, dT * 7);
@@ -398,23 +402,27 @@
     const fall = (f, x, lo, hi) => (f.st === 'ko' ? x + (clamp(x, lo, hi) - x) * inn(f.t / 0.5) : x);      // a man going down stays inside the picture
     if (E0.st === 'ko') { ex0 = fall(E0, ex0, -40, 166); px0 += (Math.min(px0, ex0 - 64) - px0) * inn(E0.t / 0.5); }
     if (P0.st === 'ko') { px0 = fall(P0, px0, 194, 400); ex0 += (Math.max(ex0, px0 + 64) - ex0) * inn(P0.t / 0.5); }
-    const pp = poseOf(P0, sc, { block: rs.pb }), ep = poseOf(E0, sc, { block: 0 });
+    const SOFT = { punch: 0.06, guard: 0.09, windup: 0.08, swing: 0, win: 0.12 };
+    const posed = (f, n, block) => {
+      let p = poseOf(f, sc, { block });
+      const m = rs.man[n];
+      if (m.st !== f.st || f.t < m.t - 0.001) { m.from = m.pose; m.st = f.st; }
+      m.t = f.t;
+      const d = SOFT[f.st] || 0;
+      if (d && m.from && f.t < d) { const q = mix(m.from, p, ease(f.t / d)); q.eye = p.eye; q.mouth = p.mouth; q.bounce = 0; p = q; }
+      m.pose = p;
+      return p;
+    };
+    const pp = posed(P0, 0, rs.pb), ep = posed(E0, 1, 0);
     const lying = (f, p) => Math.abs(Math.sin(p.rot));
     shadow(C, px0 - lying(P0, pp) * 80, Y + 6, 36 + lying(P0, pp) * 60, 6); shadow(C, ex0 + lying(E0, ep) * 80, Y + 6, 40 + lying(E0, ep) * 60, 6);
     const me = { X: px0, Y, f: 1, pose: pp, look: LOOK[0], T }, him = { X: ex0, Y, f: -1, pose: ep, look: LOOK[1], T };
     // the one who is hitting stands in front
     const himFirst = P0.st === 'punch' || P0.st === 'win' || E0.st === 'ko' || E0.st === 'hit' || E0.st === 'stun' || E0.st === 'reel' || E0.st === 'recoil';
     let mr, hr;
-    if (himFirst) { hr = fighter(him); mr = fighter(me); } else { mr = fighter(me); hr = fighter(him); }
+    const draw = (o, f) => { LIFT = T - f.hurt < 0.05 && f.st !== 'ko' ? 1 : 0; const r = fighter(o); LIFT = 0; return r; };
+    if (himFirst) { hr = draw(him, E0); mr = draw(me, P0); } else { mr = draw(me, P0); hr = draw(him, E0); }
     rs.me = mr; rs.him = hr;
-    [[P0, mr, 0], [E0, hr, 1]].forEach(([f, r, n]) => {
-      const hand = f.st === 'punch' && f.kind === 'jab' ? r.fistF : r.fistN, was = rs.trail[n], fast = (f.st === 'punch' || f.st === 'swing') && dT > 0;
-      if (fast && was && was.far === (hand === r.fistF)) {
-        const dx = hand[0] - was.x, dy = hand[1] - was.y, d = Math.hypot(dx, dy);
-        if (d > 6 && d < 110) { const ux = dx / d, uy = dy / d, back = 8 * Z, nx = -uy * 4, ny = ux * 4, tail = d * 1.5 + 8; for (let q = -1; q <= 1; q++) ln(hand[0] - ux * (back + tail * (q ? 0.7 : 1)) + nx * q, hand[1] - uy * (back + tail * (q ? 0.7 : 1)) + ny * q, hand[0] - ux * back + nx * q, hand[1] - uy * back + ny * q, RI.cream, q ? 4 : 5, q ? 1 : 2); }
-      }
-      rs.trail[n] = fast || f.st === 'windup' || f.st === 'guard' ? { x: hand[0], y: hand[1], far: hand === r.fistF } : null;
-    });
 
     // stars round the head of a man who is open
     [[P0, mr], [E0, hr]].forEach(([f, r]) => {
@@ -422,12 +430,12 @@
     });
     // sparks
     sc.fx.forEach((q) => {
-      if (!q.pos) { const v = q.side < 0 ? mr : hr, w = q.side < 0 ? hr : mr; q.pos = q.type === 'guard' ? [(v.fistF[0] + w.face[0]) / 2 + q.side * -6, v.fistF[1] + 2] : q.type === 'crack' ? [v.fistF[0], v.fistF[1]] : [v.face[0], v.face[1]]; }
+      if (!q.pos) { const v = q.side < 0 ? mr : hr, w = q.side < 0 ? hr : mr; q.pos = q.type === 'guard' ? [(v.fistF[0] + w.face[0]) / 2 + q.side * -6, v.fistF[1] + 2] : q.type === 'crack' ? [(v.face[0] + w.fistN[0]) / 2, (v.face[1] + w.fistN[1]) / 2 + 4] : [v.face[0], v.face[1]]; }
       burst(q, T);
     });
 
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    let sx = 0, sy = 0; if (sc.shake > 0.5) { sx = Math.round(Math.sin(T * 173) * sc.shake * 0.5); sy = Math.round(Math.cos(T * 131) * sc.shake * 0.35); ctx.fillStyle = '#1b202b'; ctx.fillRect(0, 0, W, VH); }
+    let sx = 0, sy = 0; if (sc.shake > 0.5) { sx = Math.round(Math.sin(T * 173) * sc.shake * 0.5); sy = Math.round(Math.cos(T * 131) * sc.shake * 0.35); ctx.fillStyle = '#1b202b'; ctx.fillRect(0, 0, W, VH); ctx.fillStyle = '#333c4c'; ctx.fillRect(0, oy + FLOOR - 26, W, VH); }
     ctx.putImageData(C.img, sx, sy);
     ui(sc, ctx, C);
   }

@@ -22,7 +22,7 @@
   const E_TELL = 0.34, E_NEXT = 0.46, E_LAST = 0.52;          // his quick punches: seen coming for E_TELL, one every E_NEXT
   const E_COUNTER = 0.06;                                     // he answers a punch on his guard after this
   const E_RECOIL = 0.76;                                      // his last punch bounced off your guard: open this long
-  const E_HIT = 0.36, E_STUN = 0.95, E_REEL = 0.62;           // open while hit or stunned; after your hook he reels out of reach
+  const E_HIT = 0.44, E_STUN = 0.95, E_REEL = 0.62;           // open while hit or stunned; after your hook he reels out of reach
   const E_WIND = 0.8, E_SWING = 0.12, E_AFTER = 0.34;         // the big punch
   const P_HIT = 0.28, P_BROKEN = 0.9, P_FLOORED = 0.7;
   const D_JAB = 7, D_CROSS = 8, D_BREAK = 10, D_BIG = 24;
@@ -42,7 +42,7 @@
   S.defineSfx('lost', [{ type: 'sawtooth', f0: 200, f1: 60, at: 0, dur: 0.7, vol: 0.12 }]);
 
   let current = null, started = false, level = 1, fights = 0;
-  const seen = { open: false, big: false, bounce: false, winds: 0 };      // what has been explained once
+  const seen = { open: 0, big: false, bounce: 0, winds: 0 };      // what has been explained once
 
   class Fight extends Phaser.Scene {
     constructor() { super('fight'); }
@@ -80,6 +80,7 @@
       this.input.off('pointerdown');
       this.input.on('pointerdown', (ptr) => { if (ptr.x / RES >= 180) this.tapPunch(); });
       S.bindInput(this);
+      if (!window.__ffMenu) { window.__ffMenu = true; window.addEventListener('contextmenu', (ev) => ev.preventDefault()); }      // a long hold on the guard must not open a menu
       this.registerTools();
       if (this.state === 'playing' && !S.fixed) S.sfx('bell');
     }
@@ -122,7 +123,7 @@
         E.guardT = this.t; this.push(E, 26); this.push(P, 40);
         if (E.st === 'guard') E.counter = E_COUNTER;
         this.spark('guard', E); S.sfx('guard');
-        if (!seen.bounce && !S.fixed) { seen.bounce = true; this.say('HIS GUARD IS UP. WAIT.'); }
+        if (!S.fixed && (seen.bounce += 1) <= 2) this.say('HIS GUARD IS UP. WAIT.', 1.6);
         return;
       }
       const cut = E.st === 'windup';
@@ -163,7 +164,7 @@
         this.blocks += 1; P.guardT = this.t; this.push(P, 34); this.spark('guard', P); S.sfx('guard');
         if (last) {
           this.blockedRow += 1;
-          if (E.stagger) { this.set(E, 'recoil', K.open); this.push(E, 60); if (!seen.open && !S.fixed) { seen.open = true; this.say('HE IS OPEN. PUNCH!'); } }
+          if (E.stagger) { this.set(E, 'recoil', K.open); this.push(E, 60); if (!S.fixed && (seen.open += 1) <= 3) this.say('HE IS OPEN. PUNCH!', 0.8); }
         }
         return;
       }
@@ -290,7 +291,7 @@
           const noticed = this.t - seenAt >= d || (E.st === 'hit');
           let punch = false;
           const most = o.greedy ? 4 : 3;
-          if (noticed && since >= 0.22 && n < most) {
+          if (noticed && since >= (o.tap || 0.22) && n < most) {
             if (open() && (E.st !== 'hit' || n > 0)) punch = true;
             if (E.st === 'windup' && !o.sleepy) punch = true;
           }
@@ -306,7 +307,7 @@
         policies: {
           intended: person(0.05), person20: person(0.2), person30: person(0.3), person40: person(0.4), person50: person(0.5), person60: person(0.6),
           greedy: person(0.2, { greedy: true }), early: person(0.2, { early: true }), sleepy: person(0.25, { sleepy: true }), noguard: person(0.2, { open: true }),
-          turtle: () => ({ left: true }),
+          slowtap: person(0.3, { tap: 0.4 }), turtle: () => ({ left: true }),
         },
       });
     }

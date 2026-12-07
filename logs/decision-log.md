@@ -624,3 +624,19 @@ Blind players, 60 lakes each, measured while other work was running: straight wa
 - This pass closes the organic gap named in the research of his reference: cracks with a branch in the well's plaster and in the room walls, damp stains under the ceilings, ivy hanging into the well from the broken skylight, the landing-window curtains drawn each frame with torn hems that stir in the draught. Moonlight from the windows now falls in rings (distance from the window), not in columns, so the hard vertical seam through the rooms is gone.
 - Rules untouched. Bot test: trivial 0 of 8, intended 8 of 8. Bundle on three screens, touch 9 of 9. Published to the same page; sha256 checked.
 - Not checked: a real phone, motion as a whole, sound.
+
+## 2026-12-07 (23:20) — Fist Fight: review pass on "improving what is already there" (no rule added)
+
+- **Found by looking at whole fights as film strips and at every pose enlarged:**
+  - The white speed streaks behind a fist were drawn across the puncher's own face and the other man's chest. Removed; they were the weakest thing in the picture.
+  - When a guard broke, the two bodies ran into each other and the burst sat at the belly. The big swing no longer leans that far in, the man whose guard breaks is thrown back before he sways, and the burst sits between fist and face.
+  - The wind-up pose was unreadable (head sunk in the shoulder, the cocked fist hidden). Redrawn: fist far behind, other hand out in front, head clear.
+  - Moves began with a jump from wherever the arms were (worst in jab, cross, hook in a row). A new move now starts from the pose the body was in (6 to 12 hundredths of a second); a hit still snaps, on purpose.
+  - A pushed man slid across the floor on planted feet. He now lifts his feet in turn while he is moving.
+  - A shake showed a strip of wall colour along the floor.
+- **Made smoother:** a man who is hit turns one shade lighter for as long as the picture holds still; both blink; a hit man stays open 0.44 s instead of 0.36 s, so three taps as slow as 0.4 s apart still land as jab, cross, hook (measured: a player tapping every 0.4 s wins 20 of 20 with no punch bounced; before, his second punch arrived 0.04 s too late by the numbers).
+- **Hints:** "HE IS OPEN. PUNCH!" the first three times instead of once, "HIT HIM NOW!" at the first three wind-ups (before: only until the first broken guard), the guard hint twice.
+- **Errors looked for:** a wild thumb (phases of guarding, nothing, flicker, mashing) on fights 1, 2, 4 and 6, 30 fights each, with the rules checked on every frame (health never rises; he is never hurt behind his guard or out of reach; a quick punch never passes a held guard): none found. A long hold on the guard can no longer open the browser's menu or select text (never seen, guarded against).
+- **Measured after the pass** (20 fights each on two seed families; bot test 8): unchanged, as it should be: idle, hold, spam, random, guard only, never guarding, wild 0 wins; intended and players 0.3 to 0.5 s late 20 of 20 untouched; 0.6 s late 20 of 20 with 4–100 health left. 45 real touch, mouse and key checks pass on three screens; every frame of 21 fights drawn without error, 1.6 ms a frame; the published file's hash equals the tested one.
+- **Left as it is, because changing it would be a new rule or his call:** guarding costs nothing (fight 1 can be won untouched); the punch on the third tap swings upward like an uppercut though the code calls it a hook; the test fights never reached the big punch landing on an unguarded man (seen only as a staged picture).
+- **Not checked:** sound, a real phone, the motion as motion.
