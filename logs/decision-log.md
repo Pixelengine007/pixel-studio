@@ -677,3 +677,20 @@ Thomas on pass 6: "you made a new look, but not a better look." He is right: pas
 - **Not checked:** sound, a real phone, motion as motion.
 ## 8 Dec 2026, 00:15 — Floor Thirteen pass 8: motion by the twelve principles (on his "contineu")
 Rules untouched. Figures got a lean that carries coat, arms and head while the feet stay: a boarding guest rocks back before the step (anticipation), eases in, overshoots a little and settles (follow-through); a leaving guest eases out of the cage and leans into the walk; a fretting guest shifts weight slowly instead of jittering; the coat's hem swings with each step; the porter leans into the lever's pull; the thing lurches towards the gate as it reaches. The gate's opening shudders the cage for 0.2 s (visual only). Tried and dropped: a diagonal moonbeam from the landing window, because the cage's spill through the gate covers that spot and the shape never read. Bot test trivial 0/8, intended 8/8; touch check 9/9; published to both pages.
+
+## 2026-12-08 (00:30) — Fist Fight version 5: the picture made more fun to watch (no mechanics, game.js untouched)
+
+- **His words:** "witout adding mechanics upgrade the visuals so that it is more fun to watch". Only `pixel.js` changed; the rules file is byte for byte the one of version 4, so nothing was re-measured except the bot test.
+- **What went in, each from the motion and feel list in `claude/good-looking-games-plan.md`:**
+  - **Depth on a plain wall:** each man throws a shadow on the wall behind him (his own figure drawn a second time in one darker tone, up and to the right). It doubles every movement on screen and costs no scenery.
+  - **The view:** it jumps in a little on every hit and clearly on a hard one, creeps closer while he winds up the big punch, and closes in on the knockout. The men are redrawn larger, pixel for pixel (nothing is stretched). It grows from the point between them and never pushes a man out of the picture.
+  - **A hard blow** (your hook, his big punch, a broken guard, the knockout): the wall flashes light for three frames with dark lines flying out from the blow, then light lines running on while the picture still holds; a ring runs outward; the flash at the fist is a four-pointed star instead of a ball; more sweat.
+  - **Knocked off his feet:** a man hit by the hook, the big punch or the knockout leaves the floor for a quarter of a second and comes down in dust; the knocked-out man lands with a thud that shakes the picture once more.
+  - **Dust:** under each step, at a kick-off, at a landing.
+  - **Stretch:** a fist is drawn longer along its path while it flies (up to half again), and back to round at the hit.
+  - **Never still:** both stay on their toes while they wait (heels lifting in turn, the lead hand circling).
+  - **Interface:** a health bar jolts when its man is hurt; the hit count pops; KNOCKOUT lands big and white, then settles.
+- **Tried and taken out again:** a trail of pale discs behind a fast fist. Behind the fist they were hidden by the arm, and when the fist came back they hung in the air in front of it like grey balls. (Second failed attempt at a trail; the stretched fist does the job.)
+- **Checked:** bot test passes; every frame of 22 fights drawn without error; 3.0 ms a frame here (was 1.6: each man is now drawn twice); the bundled page runs at 60 frames a second on three screen sizes in this machine's browser; 61 live touch, mouse and key checks pass; film strips of the hook, the big punch on a guard and the knockout looked at frame by frame; published hash equals the tested file. The start screen says VERSION 5.
+- **Not checked:** how it looks in motion (I judge frame by frame), speed on a real phone (twice the drawing of version 4), sound.
+- **Not done, would be next if he wants more:** no cloth or hair that moves on its own; the second man is the same build of figure in other clothes; the plain wall has only the two shadows.

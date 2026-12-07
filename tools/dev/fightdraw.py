@@ -12,6 +12,7 @@ JS = """([pol, s0, step]) => { const S = window.__studio; S.api.reset(S.seed); S
   const r = S.rng(S.seed * 7919 + 13), basic = { idle: () => ({ down: false }), spam: (o, f) => ({ down: f % 2 === 0 }), random: () => ({ down: r() < 0.08, left: r() < 0.3 }) };
   const draw = () => { const sc = S.game.scene.scenes[0], m = S.mode, t0 = performance.now(); S.mode = 'play'; try { sc.draw(); drawn++; const d = performance.now() - t0; ms += d; if (d > worst && drawn > 2) worst = d; } catch (e) { err = err || (String(e) + ' @' + sc.state + ' ' + sc.p.st + '/' + sc.e.st); } S.mode = m;
     tags['you ' + sc.p.st + (sc.p.st === 'punch' ? ' ' + sc.p.kind : '')] = 1; tags['he ' + sc.e.st + (sc.e.st === 'punch' ? ' ' + sc.e.kind : '')] = 1; sc.fx.forEach((q) => { tags['spark ' + q.type + (q.big ? ' big' : '')] = 1; }); tags['end ' + sc.state] = 1;
+    if (s0 === -7 && sc.p.st === 'punch' && sc.p.kind === 'cross') s0 = f; if (s0 === -8 && sc.e.st === 'swing') s0 = f - 0;      // -7: your cross and hook, -8: his big punch
     if (s0 === -4 && sc.e.st === 'windup') s0 = f + 20; if (s0 === -5 && Math.abs(sc.p.walk) > 1) s0 = f; if (s0 === -6 && Math.abs(sc.e.walk) > 1) s0 = f;      // -4: the big punch, -5: your first step, -6: his first step
     if (s0 <= -2 && sc.fx.some((q) => q.type === (s0 === -2 ? 'crack' : 'ko'))) s0 = f;
     if (s0 >= 0 && f >= s0 && (f - s0) % step === 0 && shots.length < 24) shots.push(S.game.canvas.toDataURL('image/png')); };
