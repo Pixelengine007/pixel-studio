@@ -1,0 +1,72 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>The Night Train: figures, old and new</title>
+<style>html,body{margin:0;background:#04030a;color:#c8b4a0;font:12px monospace}canvas{display:block;width:100vw;max-width:480px;margin:0 auto;image-rendering:pixelated;image-rendering:crisp-edges}</style>
+</head><body>
+<canvas id="c"></canvas>
+<script src="../night-train/pixel.js"></script>
+<script src="figure2.js"></script>
+<script>
+(function () {
+  'use strict';
+  // A look page, not a game: the same passengers drawn the old way (left) and the new way (right), in lamp light and in a tunnel,
+  // standing, walking and seated. The bottom row is a magnifier (3x) for checking, not how the game shows them.
+  const F = window.NTPixel.fig, { Buf, person, CAST, COL32, COLD32 } = F, person2 = window.Figure2.person2;
+  const W = 360, H = 820, cv = document.getElementById('c'); cv.width = W; cv.height = H; const ctx = cv.getContext('2d');
+  const img = ctx.createImageData(W, H), out = new Uint32Array(img.data.buffer);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  function floor(b, y0, y1) { for (let y = y0; y < y1; y++) for (let x = 0; x < W; x++) { const board = Math.floor(x / 17), j = (x + board * 5) % 17; b.put(x, y, 'plank', j === 0 ? 1 : (y + board) % 9 === 0 ? 2 : 3); } }
+  function bench(b, x, y, w) { b.rect(x, y, w, 7, 'velvet', (px, py) => (py === y ? 4 : py < y + 3 ? 3 : 2)); b.rect(x, y + 7, w, 2, 'wood', 1); }
+  function label(ctx, s, x, y, col = '#c8b4a0') { ctx.fillStyle = col; ctx.font = '11px monospace'; ctx.textAlign = 'left'; ctx.fillText(s, x, y); }
+  const b = Buf(W, H), mag = Buf(120, 100);
+  function colour(b, out, lit, lift) {      // lit: lamp light (people a step brighter); not lit: the tunnel, everything a step darker and cold
+    const lut = lit ? COL32 : COLD32;
+    for (let i = 0, n = b.W * b.H; i < n; i++) { const r = b.R[i]; if (r < 0) { out[i] = 0xff04030a; continue; } const em = b.EM[i]; let s = em === 2 ? 0 : b.S[i] + (lit ? (b.ID[i] ? lift : 0) : -1); out[i] = lut[r * 6 + clamp(s, 0, 5)]; }
+  }
+  const rows = [
+    { y: 14, h: 104, lit: true, title: 'LAMP LIGHT  old / new / side / walk' },
+    { y: 132, h: 104, lit: false, title: 'IN A TUNNEL (what you see near you)' },
+    { y: 250, h: 100, lit: true, title: 'SEATED  old / new  (cloche, officer, bald)' },
+    { y: 364, h: 100, lit: true, title: 'SEATED  old / new  (nun, sailor boy, widow)' },
+    { y: 478, h: 96, lit: true, title: 'MORE  old / new  (boater, apron, fedora, bob)' },
+  ];
+  let t0 = null;
+  function frame(now) {
+    if (t0 === null) t0 = now; const t = (now - t0) / 1000;
+    b.R.fill(-1); b.S.fill(0); b.EM.fill(0); b.ID.fill(0); b.box = {};
+    const walk = t * 1.4, blink = (t % 3.1) < 0.12, breath = Math.floor(t * 1.2) & 1;
+    rows.forEach((r) => floor(b, r.y, r.y + r.h));
+    // rows 1 and 2: the bowler man standing, old and new, then the new figure in profile and walking
+    [rows[0], rows[1]].forEach((r) => {
+      const fy = r.y + r.h - 8; bench(b, 0, r.y + 10, W);
+      person(b, 44, fy, CAST[0], { id: 11, blink, breath });
+      person2(b, 118, fy, CAST[0], { id: 12, blink, breath });
+      person2(b, 192, fy, CAST[0], { id: 13, dir: 3, blink, breath });
+      person2(b, 262, fy, CAST[0], { id: 14, dir: 0, walk });
+      person2(b, 326, fy, CAST[0], { id: 15, dir: 2, walk });
+    });
+    // seated pairs, three per row
+    const seated = [[rows[2], [1, 4, 2]], [rows[3], [3, 5, 6]], [rows[4], [7, 8, 9]]];
+    seated.forEach(([r, casts]) => {
+      bench(b, 0, r.y + 24, W); const fy = r.y + r.h - 12;
+      casts.forEach((ci, k) => { const x0 = 32 + k * 120; person(b, x0, fy, CAST[ci], { id: 20 + k * 2, sit: 1, blink, breath, look: k === 1 ? -1 : 0 }); person2(b, x0 + 58, fy, CAST[ci], { id: 21 + k * 2, sit: 1, blink, breath, look: k === 1 ? -1 : 0 }); });
+    });
+    colour(b, out, true, 1);
+    // the tunnel row is recoloured cold
+    { const lut = COLD32; for (let y = rows[1].y; y < rows[1].y + rows[1].h; y++) for (let x = 0; x < W; x++) { const i = y * W + x, r = b.R[i]; if (r < 0) continue; const em = b.EM[i]; out[i] = lut[r * 6 + clamp(em === 2 ? 0 : b.S[i] - 1, 0, 5)]; } }
+    ctx.putImageData(img, 0, 0);
+    // the magnifier: old and new heads and chests at 3x, for checking only
+    mag.R.fill(-1); mag.S.fill(0); mag.EM.fill(0); mag.ID.fill(0); mag.box = {}; floor(mag, 0, 100);
+    person(mag, 30, 96, CAST[0], { id: 31, blink }); person2(mag, 90, 96, CAST[0], { id: 32, blink });
+    const mimg = ctx.createImageData(120, 100), mo = new Uint32Array(mimg.data.buffer); colour(mag, mo, true, 1);
+    const tmp = document.createElement('canvas'); tmp.width = 120; tmp.height = 100; tmp.getContext('2d').putImageData(mimg, 0, 0);
+    ctx.imageSmoothingEnabled = false; ctx.drawImage(tmp, 0, 0, 120, 100, 0, 596, 360, 300);
+    rows.forEach((r) => label(ctx, r.title, 4, r.y - 3));
+    label(ctx, 'MAGNIFIER 3x, old / new (a check, not the game)', 4, 592);
+    label(ctx, 'The Night Train: figures, old (left) and new (right). 7 Dec 2026', 4, 812, '#8a7a70');
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body></html>

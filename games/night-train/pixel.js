@@ -739,5 +739,5 @@
     }
   }
 
-  window.NTPixel = { frame, cache: () => cache, toLogic: (sx, sy) => (cache && cache.camOK ? { x: (sx + cache.camX) / Z + LX0, y: (sy - cache.D1 + cache.camY) / Z + LY0 } : null) };
+  window.NTPixel = { fig: { Buf, tube, head, face, person, hero, shadow, CAST, RAMP, RI, NAMES, COL32, COLD32, lit3, HEADW, SKIN }, frame, cache: () => cache, toLogic: (sx, sy) => (cache && cache.camOK ? { x: (sx + cache.camX) / Z + LX0, y: (sy - cache.D1 + cache.camY) / Z + LY0 } : null) };
 })();

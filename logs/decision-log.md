@@ -526,3 +526,12 @@ Blind players, 60 lakes each, measured while other work was running: straight wa
 - With the longer warning, running all the time became possible for quick players (61 of 120 at 0.4 s, in 28 s against 37). It is a risk for a faster time, which I think is right; if he finds running too safe, the 0.9 s after a run is the number to lower.
 
 **A measuring lesson:** two measurements of the same file differed in one run of 720; the only difference was screenshots and other browser work running at the same time. The table above is from the quiet run.
+
+## 2026-12-07 — Route 1 (better drawing in code): a proof sheet, old beside new
+- Thomas chose "route 1" from the art research (`claude/art-research.md` in the Project): better figures by code alone, no money.
+- Correction to that research: the Night Train figures are already ~68 px tall (the carriage is drawn at 2.5x), not ~30 px. Size is not the problem here; Floor Thirteen's 26 px figures still are.
+- What was wrong with the old figures, seen enlarged: a box head with flat sides, the body shaded in three vertical bands (banding, no volume), sticker eyes of 5x4 px, no neck, no cast shadows from head or arms.
+- New construction (`games/look-figure/figure2.js`, a drop-in for `person()`): oval head with jaw and neck; one curved light/shadow split with a core shadow and reflected light on the body; the head's shadow on the chest, the arms' shadow on the coat, the hem's shadow on the legs; 4x3 eyes with a glint; a real profile (forehead, nose, lips, chin) and a four-frame side walk. Three passes: pass 1 (sphere/cylinder shading) was not better than the old; pass 2 (textbook split, profile) was; pass 3 softened the jaw and sockets.
+- Honest result at 1x: the standing and seated figures look nearly the same as before; the differences show only enlarged. The side view and the walk are real gains (the "front view only" gap closes). This matches the research: code-drawn small figures plateau around "3 of 5"; the leap he asks for is not in pass four.
+- Published as a look page (not a game), old left / new right, lamp light and tunnel, seated casts, a 3x magnifier: artifact slug `63aad558-ac01-4fe9-9186-c87e8290bbe0`. `tools/dev/lookshot.py` takes its pictures. `pixel.js` now exposes its figure primitives as `NTPixel.fig` (no visual change; bot test not needed, rules untouched).
+- Not done: a fresh-eyes review by a second session; putting person2 into the game (needs his verdict on the sheet first).
