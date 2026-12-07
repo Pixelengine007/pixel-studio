@@ -6,7 +6,8 @@ from playwright.sync_api import sync_playwright
 from browser import launch, open_game, serve_repo
 pols, runs = sys.argv[1].split(','), int(sys.argv[2]); game = sys.argv[3] if len(sys.argv) > 3 else 'toy-ice'
 RUN = """(pol) => {
-  const S = window.__studio, sc = S.game.scene.scenes[0], A = S.api, bad = []; let f = 0, wa = 0, wm = 0;
+  const S = window.__studio; S.api.reset(S.seed); S.setInput({ down: false }); S.step(1);      // start every run again under our own stepping: whatever the page did while loading no longer counts
+  const sc = S.game.scene.scenes[0], A = S.api, bad = []; let f = 0, wa = 0, wm = 0;
   const wild = (o, f) => { if (f % 24 === 0) { wa = (Math.sin(f * 12.9898 + S.seed) * 43758.5453) % 6.283; wm = (Math.abs(Math.sin(f * 78.233 + S.seed) * 43758.5453) % 1) < 0.2 ? 0 : (Math.abs(Math.sin(f * 39.3) * 9999) % 1) < 0.5 ? 1 : 0.45; } return { mx: Math.cos(wa) * wm, my: Math.sin(wa) * wm - 0.2 * wm, stamp: f % 97 === 0 }; };
   const basic = { idle: () => ({ down: false }), hold: () => ({ down: true }), spam: (o, f) => ({ down: f % 2 === 0 }), wild };
   while (A.status().state === 'playing' && f < 60 * 200) {

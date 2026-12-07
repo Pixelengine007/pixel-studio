@@ -79,3 +79,11 @@ Read before starting a new game. Newest game first; each lesson says what to do 
 - **A press shorter than a frame must count.** Reading a key once a frame misses it; use the key event. (The same was found in Floor Thirteen that morning.)
 - **Say why the player lost.** One line on the end screen that names the cause teaches more than the start screen does; the start screen went from fourteen lines to five.
 - **Measure on a quiet machine, and freeze the file.** Copy the game to a scratch folder and measure that copy, so editing can go on; but do not run screenshots at the same time: one run in 720 differed between two measurements of the same file when other browser work was running.
+
+## Thin Ice, from toy to game (7 Dec 2026)
+- **Prove "rules unchanged" instead of promising it.** Copy the toy's rules, change only texts and the draw call, then run the same test players on the same seeds in toy and game and compare the output line for line. It must be identical.
+- **A test run must start under the tools' own stepping.** While a page loads the game already runs a few real frames, and how many depends on how heavy the page is; two identical rule sets then give different results. Call the game's `reset(seed)` and step once before each run (`tools/dev/ice.py` does). The official `bot_test.py` does not, so its numbers can shift by a run when a page gets heavier.
+- **When the screen is a close-up, check what the player must be able to see** (the farthest warning, the farthest thing they react to) against the distance to the screen edge, in rule units, before choosing the zoom.
+- **Light the frame row by row.** Working out each ring of the lantern as a span per row halved the time per frame (10 ms to 5) against testing every pixel against every light.
+- **Signs on the ground (rings, arcs) must only be drawn on ground.** The stamp ring crossed the hut wall until it was limited to ice pixels. Seen only in an enlargement.
+- **A sheet of every pose** (`window.TIPixel.poses`, stage `poses` in `tools/dev/iceshot.py`) found a pack floating behind the walker and a tail made of dots within a minute. Make one for every game with figures.
