@@ -42,7 +42,7 @@
   S.defineSfx('lost', [{ type: 'sawtooth', f0: 200, f1: 60, at: 0, dur: 0.7, vol: 0.12 }]);
 
   let current = null, started = false, level = 1, fights = 0;
-  const seen = { open: false, big: false, bounce: false, three: false };      // what has been explained once
+  const seen = { open: false, big: false, bounce: false, winds: 0 };      // what has been explained once
 
   class Fight extends Phaser.Scene {
     constructor() { super('fight'); }
@@ -183,7 +183,7 @@
       if (E.hp < 50) big += 0.08;
       if (R() < Math.min(0.85, big)) {
         const fury = E.hp < 25 ? 0.14 : E.hp < 50 ? 0.07 : 0;
-        this.set(E, 'windup', K.wind - fury); S.sfx('wind');
+        this.set(E, 'windup', K.wind - fury); S.sfx('wind'); if (!S.fixed && (seen.winds += 1) <= 3) this.say('HIT HIM NOW!', 0.9);
       } else this.series(1 + Math.floor(R() * K.most));
     }
     series(n) {
@@ -268,7 +268,6 @@
       } else if (E.st !== 'ko' && E.st !== 'win') {
         if (E.t >= E.dur) { this.set(E, 'guard'); E.gap = 0.35 + this.rand() * 0.4; }
       }
-      if (E.st === 'windup' && !seen.big && !S.fixed && E.t > 0.1 && !this.msg) this.say('HIT HIM NOW!', 1);
     }
 
     throwPunch() {

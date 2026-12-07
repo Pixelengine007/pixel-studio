@@ -1,30 +1,25 @@
 // Fist Fight — HD pixel art renderer (360 pixels wide, real pixels, no dithering).
 // The pixel engine and font are shared with games/night-ferry/pixel.js and games/thin-ice/pixel.js.
-// The hall, the crowd and the ring are built once. The two fighters are jointed figures: every frame their pose is worked out
-// from the state of the fight (game.js) and drawn pixel by pixel in clean shade steps, lit by the one lamp above the ring.
+// The place is plain on purpose: a wall and a floor. The two fighters are jointed figures: every frame their pose is worked out
+// from the state of the fight (game.js) and drawn pixel by pixel in clean shade steps, lit from above.
 // This file only reads the fight; it changes nothing in it (except remembering where a spark belongs).
 (function () {
   'use strict';
   const RAMP = {
-    hall: ['#06050a', '#0b0a13', '#12101d', '#1a1729', '#242037', '#302a48'],
-    warm: ['#15100f', '#221913', '#33261a', '#4a3822', '#66502e', '#8a6e40'],      // air and wall where the lamp reaches
-    night: ['#060a1c', '#0a1230', '#101c44', '#182a5a', '#243c72', '#38588e'],     // the windows
-    crowd: ['#07060d', '#0e0c17', '#171423', '#221e32', '#302a45', '#453d5c'],
-    face: ['#150c0c', '#2a1814', '#44281e', '#623c2c', '#84563e', '#a87456'],      // faces in the dark
-    canvas: ['#24212c', '#423d4a', '#68636c', '#928e90', '#bcb7ae', '#e4decb'],    // the ring floor
-    wine: ['#14040a', '#280812', '#44101c', '#641826', '#882232', '#ac3842'],
-    post: ['#0c0c14', '#1a1b28', '#2c2e40', '#44475c', '#646880', '#8c90a6'],
-    cream: ['#2e2228', '#5a464a', '#94807a', '#c8b4a0', '#eadcc4', '#fff8ea'],
+    slate: ['#0e1118', '#1b202b', '#262d3a', '#333c4c', '#434e60', '#566378'],     // the wall and the floor
     white: ['#262632', '#545468', '#9494a8', '#c6c6d6', '#e6e6f0', '#ffffff'],
+    cream: ['#2e2228', '#5a464a', '#94807a', '#c8b4a0', '#eadcc4', '#fff8ea'],
     red: ['#1e0610', '#480c1c', '#86142a', '#c42636', '#ec5550', '#ff9284'],
     teal: ['#03161a', '#082c32', '#10484e', '#1a686c', '#2a8e8c', '#56bab0'],
+    jeans: ['#080c1c', '#101a36', '#1a2c54', '#284474', '#3a6094', '#5a84b4'],
+    char: ['#0a0a0e', '#16161c', '#24242c', '#35353f', '#4a4a56', '#62626e'],
     gold: ['#3a1806', '#6e360a', '#aa6010', '#e29a1c', '#ffd23a', '#fff4a8'],
     fire: ['#6a1400', '#ac3200', '#e86200', '#ffa018', '#ffd84a', '#fff8c8'],
     skin: ['#2a1612', '#4e2a20', '#7a4632', '#a8684a', '#cc8c66', '#e8b48e'],
     skinB: ['#2c1414', '#542a26', '#84483c', '#b26c58', '#d6957c', '#f0c2a6'],
     hair: ['#090608', '#150c0c', '#231412', '#33201a', '#473024', '#5e4432'],
     ginger: ['#2a0e06', '#4e1c0a', '#7a3010', '#a84a18', '#d06a26', '#ec9448'],
-    boot: ['#09080c', '#141218', '#211d25', '#312a33', '#453c46', '#5d525c'],
+    shoe: ['#0c0a0a', '#1a1614', '#2c2622', '#403832', '#584e46', '#b4aca0'],      // the last step is the pale sole
     ink: ['#04030a', '#0c0a16', '#181426', '#262038', '#3a3250', '#564c6e'],
     sweat: ['#16324a', '#2a5a7a', '#4a8cae', '#7cbcd8', '#b4e0f2', '#eafaff'],
   };
@@ -110,8 +105,8 @@
     ctx.fillStyle = '#26305a'; ctx.fillRect(x + 2, y + 2, w - 4, 1);
   }
 
-  // ---------- Fist Fight: a ring under one lamp ----------
-  const TAU = Math.PI * 2, W = 360, FLOOR = 462, DIST = 84, Z = 1.2;      // Z: the men are drawn this much larger than the rules measure them
+  // ---------- Fist Fight ----------
+  const TAU = Math.PI * 2, W = 360, FLOOR = 462, DIST = 84, Z = 1.3;      // Z: the men are drawn this much larger than the rules measure them
   const P_START = 0.10, E_SWING = 0.12;      // the same two numbers as in game.js: when a punch lands
   const sat = (u) => clamp(u, 0, 1), ease = (u) => { u = sat(u); return u * u * (3 - 2 * u); }, out = (u) => { u = sat(u); return 1 - (1 - u) * (1 - u); }, inn = (u) => { u = sat(u); return u * u; };
 
@@ -222,9 +217,10 @@
   }
 
   // ---------- the two men ----------
+  // Ordinary clothes, bare fists. top/legs are the colours of shirt and trousers.
   const LOOK = [
-    { skin: 'skin', trunks: 'red', stripe: 'white', hair: 'hair', k: 1, hk: 1, belly: 0, bald: false, band: 'red' },
-    { skin: 'skinB', trunks: 'teal', stripe: 'gold', hair: 'ginger', k: 1.13, hk: 1.07, belly: 1, bald: true, band: null },
+    { skin: 'skin', top: 'white', tb: 4, legs: 'jeans', hair: 'hair', k: 1, hk: 1, belly: 0, bald: false },
+    { skin: 'skinB', top: 'teal', tb: 3, legs: 'char', hair: 'ginger', k: 1.13, hk: 1.07, belly: 1, bald: true },
   ];
   function ik(sx, sy, tx, ty, l1, l2, sign) {
     let dx = tx - sx, dy = ty - sy, d = Math.hypot(dx, dy) || 0.001; const dm = l1 + l2 - 0.4;
@@ -238,7 +234,7 @@
     const cr = Math.cos(p.rot), sr = Math.sin(p.rot), lift = 11 * k * Math.abs(sr) + (p.bounce || 0);
     const S = (x, y) => [o.X + f * (x * cr - y * sr) * Z, o.Y - (x * sr + y * cr) * Z - lift];
     const ll = Math.hypot(0.42, 0.9), lx = f * 0.42 / ll, ly = -0.9 / ll;
-    const sk = RI[lk.skin], tr = RI[lk.trunks], wh = RI.white, bt = RI.boot;
+    const sk = RI[lk.skin], tp = RI[lk.top], lg = RI[lk.legs], sh0 = RI.shoe, tb = lk.tb;
     const dir = [Math.sin(p.lean), Math.cos(p.lean)], fw = [Math.cos(p.lean), -Math.sin(p.lean)];
     const hip = [p.hx, p.hy], at = (a, d1, d2) => [a[0] + dir[0] * d1 + fw[0] * d2, a[1] + dir[1] * d1 + fw[1] * d2];
     const chest = at(hip, 31, 0), neck = at(hip, 46, 0), ha = p.lean + p.head, hu = [Math.sin(ha), Math.cos(ha)], hf = [Math.cos(ha), -Math.sin(ha)];
@@ -251,194 +247,103 @@
     const ang = (a, b) => { const A = S(a[0], a[1]), B = S(b[0], b[1]); return Math.atan2(B[1] - A[1], B[0] - A[0]); };
 
     const arm = (sh, e, far) => {
-      const b = far ? 2 : 3, wb = far ? 3 : 4, s = S(sh[0], sh[1]), el = S(e[0], e[1]), fi = S(e[2], e[3]);
+      const b = far ? 2 : 3, sb = far ? tb - 1 : tb, s = S(sh[0], sh[1]), el = S(e[0], e[1]), fi = S(e[2], e[3]);
       const ux = fi[0] - el[0], uy = fi[1] - el[1], ul = Math.hypot(ux, uy) || 1, a = Math.atan2(uy, ux);
-      const wr = [fi[0] - ux / ul * 6 * Z, fi[1] - uy / ul * 6 * Z], mid = [el[0] + ux * 0.6, el[1] + uy * 0.6];
+      const wr = [fi[0] - ux / ul * 5 * Z, fi[1] - uy / ul * 5 * Z], sl = [s[0] + (el[0] - s[0]) * 0.56, s[1] + (el[1] - s[1]) * 0.56], fc = [fi[0] + ux / ul * 1.2, fi[1] + uy / ul * 1.2];
       grp([
-        [oval, s[0], s[1], (far ? 6.2 : 7.3) * k, (far ? 6.2 : 7.3) * k, 0, sk, b, lx, ly, !far],
-        [cap, s[0], s[1], 6.5 * k, el[0], el[1], 5.5 * k, sk, b, lx, ly, !far],
-        [cap, el[0], el[1], 5.7 * k, wr[0], wr[1], 4.7 * k, sk, b, lx, ly, false],
-        [cap, mid[0], mid[1], 5.1 * k, wr[0], wr[1], 5.1 * k, wh, wb, lx, ly, false],
-        [oval, fi[0] + ux / ul * 1.8, fi[1] + uy / ul * 1.8, 7.5 * k, 6.9 * k, a, wh, wb, lx, ly, !far],
+        [cap, s[0], s[1], 6.3 * k, el[0], el[1], 5.5 * k, sk, b, lx, ly, !far],
+        [cap, el[0], el[1], 5.7 * k, wr[0], wr[1], 4.5 * k, sk, b, lx, ly, false],
+        [oval, fc[0], fc[1], 6.6 * k, 6.1 * k, a, sk, b, lx, ly, !far],
+        [oval, s[0], s[1], (far ? 6.4 : 7.4) * k, (far ? 6.4 : 7.4) * k, 0, tp, sb, lx, ly, false],
+        [cap, s[0], s[1], 7 * k, sl[0], sl[1], 6.6 * k, tp, sb, lx, ly, false],
       ]);
-      // the wraps: two turns across the knuckles and a thumb
-      const nx = -uy / ul, ny = ux / ul;
-      for (let q = -1; q <= 1; q += 2) ln(fi[0] + ux / ul * (1.8 + q * 3.1) + nx * 5.4 * kk, fi[1] + uy / ul * (1.8 + q * 3.1) + ny * 5.4 * kk, fi[0] + ux / ul * (1.8 + q * 3.1) - nx * 5.4 * kk, fi[1] + uy / ul * (1.8 + q * 3.1) - ny * 5.4 * kk, wh, wb - 1, 1);
-      const dn = ny > 0 ? 1 : -1;      // the thumb sits on the lower side
-      oval(1, fi[0] + ux / ul * 0.5 + nx * dn * 5.2 * kk, fi[1] + uy / ul * 0.5 + ny * dn * 5.2 * kk, 4, 2.5, a, sk, b, lx, ly, false);
+      // a bare fist: the line of the fingers, the knuckles, and the thumb laid across
+      const nx = -uy / ul, ny = ux / ul, dn = ny > 0 ? 1 : -1;
+      ln(fc[0] + ux / ul * 1.2 * Z + nx * 4.6 * k, fc[1] + uy / ul * 1.2 * Z + ny * 4.6 * k, fc[0] + ux / ul * 1.2 * Z - nx * 4.6 * k, fc[1] + uy / ul * 1.2 * Z - ny * 4.6 * k, sk, b - 1, 1);
+      for (let q = -1; q <= 1; q++) px(Math.round(fc[0] + ux / ul * 5.2 * k + nx * q * 2.8 * k - 0.5), Math.round(fc[1] + uy / ul * 5.2 * k + ny * q * 2.8 * k - 0.5), sk, b + 2);
+      const th = [fc[0] - ux / ul * 0.6 * Z + nx * dn * 3.6 * k, fc[1] - uy / ul * 0.6 * Z + ny * dn * 3.6 * k];
+      oval(0, th[0], th[1], 3.6 * k, 1.9 * k, a, sk, b, lx, ly, false); oval(1, th[0], th[1], 3.6 * k, 1.9 * k, a, sk, b + 1, lx, ly, false);
+      ln(sl[0] + nx * 6 * k, sl[1] + ny * 6 * k, sl[0] - nx * 6 * k, sl[1] - ny * 6 * k, tp, sb - 2, 1);      // the hem of the sleeve
       return fi;
     };
     const leg = (hp0, kn, far) => {
-      const b = far ? 2 : 3, tb = far ? 2 : 3, h = S(hp0[0], hp0[1]), kk = S(kn[0], kn[1]), an = S(kn[2], kn[3]);
-      const liftA = kn[3] - 6, toe = S(kn[2] + 11.5, Math.max(3.2, 3.2 + liftA * 0.35));
-      const th = [h[0] + (kk[0] - h[0]) * 0.52, h[1] + (kk[1] - h[1]) * 0.52], bs = [kk[0] + (an[0] - kk[0]) * 0.6, kk[1] + (an[1] - kk[1]) * 0.6];
-      const cf = S(kn[0] + (kn[2] - kn[0]) * 0.34 - 2.2, kn[1] + (kn[3] - kn[1]) * 0.34), sa = Math.atan2(an[1] - kk[1], an[0] - kk[0]);
+      const b = far ? 2 : 3, h = S(hp0[0], hp0[1]), kc = S(kn[0], kn[1]), an = S(kn[2], kn[3]);
+      const liftA = kn[3] - 6, toe = S(kn[2] + 12, Math.max(3.4, 3.4 + liftA * 0.35));
+      const cu = [kc[0] + (an[0] - kc[0]) * 0.9, kc[1] + (an[1] - kc[1]) * 0.9];
       grp([
-        [cap, h[0], h[1], 9.2 * k, kk[0], kk[1], 7 * k, sk, b, lx, ly, false],
-        [cap, kk[0], kk[1], 6.8 * k, an[0], an[1], 4.8 * k, sk, b, lx, ly, false],
-        [oval, cf[0], cf[1], 9.5 * Z, 5.9 * k, sa, sk, b, lx, ly, false],
-        [cap, h[0], h[1], 10.1 * k, th[0], th[1], 9 * k, tr, tb, lx, ly, false],
-        [cap, bs[0], bs[1], 5.9 * k, an[0], an[1], 5.4 * k, bt, far ? 2 : 3, lx, ly, false],
-        [cap, an[0], an[1] + 1, 4.7 * Z, toe[0], toe[1], 3.7 * Z, bt, far ? 2 : 3, lx, ly, false],
+        [cap, h[0], h[1], 9.6 * k, kc[0], kc[1], 7.4 * k, lg, b, lx, ly, false],
+        [cap, kc[0], kc[1], 7.2 * k, cu[0], cu[1], 6.1 * k, lg, b, lx, ly, false],
+        [cap, an[0], an[1] + 1, 4.9 * Z, toe[0], toe[1], 3.9 * Z, sh0, far ? 2 : 3, lx, ly, false],
       ]);
-      // the stripe down the side of the trunks, laces, and the sole
-      if (!far) ln(h[0] + (kk[0] - h[0]) * 0.06, h[1] + (kk[1] - h[1]) * 0.06, th[0], th[1], RI[lk.stripe], 4, 2);
-      for (let q = 0; q < 3; q++) { const u = 0.2 + q * 0.3, lx0 = bs[0] + (an[0] - bs[0]) * u, ly0 = bs[1] + (an[1] - bs[1]) * u; px(Math.round(lx0 + f * 4.2), Math.round(ly0), wh, far ? 2 : 3); }
-      ln(an[0] - f * 4, an[1] + 1 + 4.7 * Z, toe[0] + f * 2, toe[1] + 3.7 * Z, bt, 0, 1);
+      const ux = an[0] - kc[0], uy = an[1] - kc[1], ul = Math.hypot(ux, uy) || 1;
+      ln(cu[0] - uy / ul * 6 * k, cu[1] + ux / ul * 6 * k, cu[0] + uy / ul * 6 * k, cu[1] - ux / ul * 6 * k, lg, b - 2, 1);      // the turn-up
+      ln(an[0] - f * 5, an[1] + 4.9 * Z - 0.5, toe[0] + f * 3, toe[1] + 3.9 * Z - 1.5, sh0, 5, 1);      // a pale sole
+      // one crease behind the knee
+      ln(kc[0] - f * 5 * k, kc[1] - 1, kc[0] - f * 1 * k, kc[1] + 1, lg, b - 1, 1);
     };
 
     // far side first, near side last
     const fistF = arm(sF, eF, true);
     leg(hipF, kF, true);
     {
-      const H = S(hip[0], hip[1]), Cc = S(chest[0], chest[1]), N = S(neck[0], neck[1]), Sh = S(...at(neck, -7, 0)), Pc = S(...at(chest, -2, 5)), Nk = S(...at(neck, -3, 0)), Hd = S(headC[0] - hu[0] * 5, headC[1] - hu[1] * 5), a = ang(hip, neck);
+      const H = S(hip[0], hip[1]), Cc = S(chest[0], chest[1]), Sh = S(...at(neck, -7, 0)), Pc = S(...at(chest, -2, 5)), Nk = S(...at(neck, -3, 0)), Hd = S(headC[0] - hu[0] * 5, headC[1] - hu[1] * 5), a = ang(hip, neck);
+      const Tk = S(...at(hip, 0, 0));
       const list = [
-        [cap, H[0], H[1], 10.4 * k, Cc[0], Cc[1], 13.3 * k, sk, 3, lx, ly, false],
-        [oval, Sh[0], Sh[1], 7.6 * k, 11.2 * k, a, sk, 3, lx, ly, true],
-        [oval, Pc[0], Pc[1], 8.6 * k, 7.6 * k, a, sk, 3, lx, ly, false],
+        [oval, Tk[0], Tk[1], 9.4 * k, 11.4 * k, a, lg, 3, lx, ly, false],
         [cap, Nk[0], Nk[1], 5.4 * k, Hd[0], Hd[1], 5 * k, sk, 3, lx, ly, false],
+        [cap, S(...at(hip, 7, 0))[0], S(...at(hip, 7, 0))[1], 10.6 * k, Cc[0], Cc[1], 13.3 * k, tp, tb, lx, ly, false],
+        [oval, Sh[0], Sh[1], 7.6 * k, 11.2 * k, a, tp, tb, lx, ly, true],
+        [oval, Pc[0], Pc[1], 8.6 * k, 7.6 * k, a, tp, tb, lx, ly, false],
       ];
-      if (lk.belly) { const B = S(...at(hip, 13, 4)); list.splice(1, 0, [oval, B[0], B[1], 10.5 * Z, 10.5 * Z, a, sk, 3, lx, ly, false]); }
-      const Tk = S(...at(hip, 1, 0)); list.push([oval, Tk[0], Tk[1], 9.6 * k, 11.6 * k, a, tr, 3, lx, ly, false]);
+      if (lk.belly) { const B = S(...at(hip, 14, 4)); list.push([oval, B[0], B[1], 10.5 * Z, 10.5 * Z, a, tp, tb, lx, ly, false]); }
       grp(list);
-      // waistband, the line under the chest, two lines on the belly
-      const w0 = S(...at(hip, 9.5, -10.4 * kk)), w1 = S(...at(hip, 9.5, 10.6 * kk + (lk.belly ? 3 : 0)));
-      ln(w0[0], w0[1], w1[0], w1[1], wh, 3, 3); ln(w0[0], w0[1] - 1, w1[0], w1[1] - 1, wh, 4, 2);
-      const c0 = S(...at(chest, -9, 2)), c1 = S(...at(chest, -8, 12 * kk)); ln(c0[0], c0[1], c1[0], c1[1], sk, 2, 1);
-      if (!lk.belly) { for (let q = 0; q < 2; q++) { const a0 = S(...at(hip, 15 + q * 6, 7)), a1 = S(...at(hip, 15 + q * 6, 10.5)); ln(a0[0], a0[1], a1[0], a1[1], sk, 2, 1); } }
+      // the hem of the shirt over a dark belt, the collar, and two folds
+      const w0 = S(...at(hip, 5.5, -10.6 * kk)), w1 = S(...at(hip, 5.5, 10.8 * kk + (lk.belly ? 4 : 0)));
+      ln(w0[0], w0[1], w1[0], w1[1], RI.ink, 1, 2);
+      const n0 = S(...at(neck, -1.5, -5.4 * kk)), n1 = S(...at(neck, -4.5, 6 * kk)); ln(n0[0], n0[1], n1[0], n1[1], tp, tb - 2, 2);
+      const c0 = S(...at(chest, -10, 3)), c1 = S(...at(chest, -15, 11 * kk)); ln(c0[0], c0[1], c1[0], c1[1], tp, tb - 1, 1);
+      const d0 = S(...at(hip, 12, -8 * kk)), d1 = S(...at(hip, 20, -3 * kk)); ln(d0[0], d0[1], d1[0], d1[1], tp, tb - 1, 1);
     }
     // head
     const hl = lk.hk, hk = lk.hk * Z, hp = (a, b) => S(headC[0] + hf[0] * a * hl + hu[0] * b * hl, headC[1] + hf[1] * a * hl + hu[1] * b * hl);
     const hang = ang(headC, [headC[0] + hf[0], headC[1] + hf[1]]);
     {
       const sc0 = hp(-1, 1), jw = hp(3.2, -6), list = [[oval, sc0[0], sc0[1], 9.6 * hk, 10.6 * hk, hang, sk, 3, lx, ly, lk.bald], [oval, jw[0], jw[1], 6.6 * hk, 5.6 * hk, hang, sk, 3, lx, ly, false]];
-      if (!lk.bald) { const h0 = hp(-3.4, 6.4), h1 = hp(2.6, 10); list.push([oval, h0[0], h0[1], 8.8 * hk, 6 * hk, hang, RI[lk.hair], 2, lx, ly, false], [oval, h1[0], h1[1], 5.4 * hk, 2.6 * hk, hang, RI[lk.hair], 2, lx, ly, false]); }
+      if (!lk.bald) { const h0 = hp(-3.2, 6), h1 = hp(2.8, 9.6); list.push([oval, h0[0], h0[1], 8.9 * hk, 6.4 * hk, hang, RI[lk.hair], 2, lx, ly, false], [oval, h1[0], h1[1], 5.6 * hk, 2.8 * hk, hang, RI[lk.hair], 2, lx, ly, false]); }
       grp(list);
       const dot = (a, b, ri, s) => { const q = hp(a, b); px(Math.floor(q[0]), Math.floor(q[1]), ri, s); };
       const bar = (a0, b0, a1, b1, ri, s, th) => { const q = hp(a0, b0), r = hp(a1, b1); ln(q[0] - 0.5, q[1] - 0.5, r[0] - 0.5, r[1] - 0.5, ri, s, th); };
       // nose, ear
       { const n = hp(10.3, -1.4); oval(0, n[0], n[1], 1.5 * Z, 1.9 * Z, hang, sk, 3, lx, ly, false); oval(1, n[0], n[1], 1.5 * Z, 1.9 * Z, hang, sk, 4, lx, ly, false); const s0 = hp(8, -0.8); oval(1, s0[0], s0[1], 2.4 * Z, 2.6 * Z, hang, sk, 3, lx, ly, false); }
       { const e = hp(-2.6, -0.8); oval(1, e[0], e[1], 2 * Z, 3 * Z, hang, sk, 2, lx, ly, false); bar(-2.6, 0.4, -2.4, -1.6, sk, 1, 1); }
-      // headband with a knot and two tails, or a bare brow
-      if (lk.band) {
-        bar(-10.2, 4.4, 8.6, 5.4, RI[lk.band], 3, 3); bar(-10.2, 5.4, 8.6, 6.4, RI[lk.band], 4, 1);
-        const kx = hp(-10.6, 4.4), w = Math.sin(T * 9) * 2, w2 = Math.cos(T * 7) * 2;
-        ln(kx[0], kx[1], kx[0] - f * (9 + w), kx[1] + 4 + w2, RI[lk.band], 3, 2); ln(kx[0], kx[1] + 1, kx[0] - f * (6 - w), kx[1] + 10 - w2, RI[lk.band], 2, 2);
-      } else { bar(-9.6, -3.6, -6.6, -7.6, sk, 2, 1); }
+      if (lk.bald) bar(-9.6, -3.6, -6.6, -7.6, sk, 2, 1); else bar(-6.4, 1.5, -5.4, -2.6, RI[lk.hair], 2, 2);
       // eye and brow
       const bw = lk.bald ? RI.ginger : RI.hair;
       if (p.eye > 0.5) bar(4.6, 0.8, 7.8, 0.4, RI.ink, 1, 1);
-      else { dot(5.2, 1.2, wh, 4); dot(6.2, 1.2, wh, 5); dot(7.1, 1.2, RI.ink, 0); dot(4.2, 1.2, sk, 2); }
-      bar(3.6, 3.6, 8.4, 2.4, bw, lk.bald ? 2 : 1, lk.bald ? 2 : 1);
+      else { bar(5, 1.2, 6.4, 1.2, RI.white, 5, 1); dot(7.2, 1.2, RI.ink, 0); dot(4, 1.2, sk, 2); }
+      bar(3.6, 3.7, 8.4, 2.5, bw, lk.bald ? 2 : 1, 2);
       // mouth
-      if (p.mouth > 0.5) { const m = hp(7.2, -6.4); oval(1, m[0], m[1], 2.4 * Z, 1.9 * Z, hang, RI.red, 0, lx, ly, false); dot(8, -5.4, wh, 5); dot(7, -5.4, wh, 5); }
+      if (p.mouth > 0.5) { const m = hp(7.2, -6.4); oval(1, m[0], m[1], 2.4 * Z, 1.9 * Z, hang, RI.red, 0, lx, ly, false); bar(6.8, -5.4, 8.2, -5.4, RI.white, 5, 1); }
       else bar(6, -6, 8.6, -5.8, sk, 1, 1);
       if (lk.bald) { const m0 = hp(8, -3.8); oval(1, m0[0], m0[1], 3.4 * Z, 1.5 * Z, hang, RI.ginger, 3, lx, ly, false); const j0 = hp(1.5, -9.4), j1 = hp(6.6, -10.4); ln(j0[0], j0[1], j1[0], j1[1], sk, 2, 1); }
-      else bar(-6.6, 0.5, -5.6, -3, RI[lk.hair], 2, 2);
     }
     leg(hipN, kN, false);
     const fistN = arm(sN, eN, false);
     return { head: S(headC[0], headC[1]), face: hp(9, -1), top: hp(0, 12), fistN, fistF };
   }
 
-  // ---------- the hall, built once ----------
+  // ---------- the place: plain. A wall, a floor, nothing else (Thomas, 7 Dec 2026: "no boxing ring or outfit, plain") ----------
   function to32(b, dark) {
     const o = new Uint32Array(b.W * b.H);
     for (let i = 0; i < o.length; i++) if (b.R[i] >= 0) o[i] = COL32[b.R[i] * 6 + clamp(b.S[i] - (dark && b.ID[i] === 9 ? 1 : 0), 0, 5)];
     return o;
   }
-  function person(seed, r, cell, sh, faces, big) {
-    // one spectator, sitting still and with both fists in the air
-    const w = Math.ceil(cell + 6), h = Math.ceil(r * 2 + 30), made = [];
-    for (let up = 0; up < 2; up++) {
-      const b = Buf(w, h), cx = w / 2 + (hash(seed, 1) - 0.5) * 3, base = h, hy = base - 11 - r - hash(seed, 2) * 3, hat = hash(seed, 3), wide = cell * (0.42 + hash(seed, 4) * 0.1);
-      const tone = (px0, py, nx, ny) => (ny < -0.55 ? sh + 1 : sh);
-      b.ell(cx, base - 2, wide, 11, 'crowd', tone, 1);
-      b.ell(cx, hy, r * 0.86, r, 'crowd', tone, 1);
-      if (faces) b.ell(cx, hy + r * 0.12, r * 0.6, r * 0.7, 'face', (px0, py, nx, ny) => (ny < -0.2 ? faces + 1 : faces), 1);
-      if (hat < 0.3) { b.rect(cx - r * 1.25, hy - r * 0.55, r * 2.5, 2, 'crowd', sh + 1, 1); b.rect(cx - r * 0.8, hy - r * 1.25, r * 1.6, r * 0.75, 'crowd', sh, 1); b.rect(cx - r * 0.8, hy - r * 1.25, r * 1.6, 1, 'crowd', sh + 1, 1); }
-      else if (hat < 0.5) b.ell(cx, hy - r * 0.45, r * 0.95, r * 0.6, 'crowd', (px0, py, nx, ny) => (ny < -0.3 ? sh + 1 : sh), 1);
-      if (up) for (let s = -1; s <= 1; s += 2) { const ax = cx + s * wide * 0.8, ay = base - 9, tx = cx + s * (wide * 0.95 + 2), ty = hy - r * (big ? 1.5 : 1.9); b.line(ax, ay, tx, ty, 'crowd', sh, big ? 5 : 3, 1); b.ell(tx, ty - 1, big ? 4.5 : 2.6, big ? 4.5 : 2.6, faces ? 'face' : 'crowd', faces ? faces + 1 : sh + 1, 1); }
-      made.push({ w, h, d: to32(b) });
-    }
-    return made;
-  }
   function build(VH, ctx) {
-    const oy = Math.round((VH - 640) * 0.5), wall = Buf(W, VH), ring = Buf(W, VH), front = Buf(W, VH);
-    // the back wall: dark, two tall night windows, and the lamp's cone as two clean steps of warm air
-    wall.rect(0, 0, W, VH, 'hall', (x, y) => (y < oy + 232 ? 0 : 1));
-    for (let s = 0; s < 2; s++) {
-      const cx = s ? 276 : 84, x0 = cx - 24, y0 = oy + 84, y1 = oy + 212;
-      wall.rect(x0 - 3, y0 - 2, 54, y1 - y0 + 6, 'hall', 2); wall.ell(cx + 0.5, y0, 27, 26, 'hall', 2);
-      wall.rect(x0, y0, 48, y1 - y0, 'night', (x, y) => (y > oy + 170 ? 3 : y > oy + 120 ? 2 : 1)); wall.ell(cx + 0.5, y0, 24, 23, 'night', 1);
-      wall.rect(cx - 1, y0 - 23, 2, y1 - y0 + 23, 'hall', 1); wall.rect(x0, oy + 126, 48, 2, 'hall', 1); wall.rect(x0, oy + 170, 48, 2, 'hall', 1);
-      wall.rect(x0 - 5, y1 + 2, 58, 3, 'hall', 3);
-    }
-    wall.rect(0, oy + 232, W, 2, 'hall', 2);
-    const coneX = (y, half0, half1) => { const u = (y - (oy + 140)) / 300; return half0 + (half1 - half0) * u; };
-    for (let y = oy + 140; y < oy + 440; y++) for (let x = 0; x < W; x++) {
-      const d = Math.abs(x + 0.5 - 180), i = y * W + x; if (wall.R[i] !== RI.hall) continue;
-      if (d < coneX(y, 9, 92)) { wall.R[i] = RI.warm; wall.S[i] = 1; } else if (d < coneX(y, 17, 158)) { wall.R[i] = RI.warm; wall.S[i] = 0; }
-    }
-    // rafters, the cable and the lamp
-    wall.rect(0, oy + 40, W, 7, 'hall', 2); wall.rect(0, oy + 40, W, 1, 'hall', 3); wall.rect(0, oy + 47, W, 2, 'hall', 0);
-    for (let s = 0; s < 4; s++) wall.rect(40 + s * 93, 0, 6, oy + 40, 'hall', 2);
-    wall.rect(179, 0, 2, oy + 118, 'ink', 3);
-    wall.ell(180, oy + 140, 36, 22, 'warm', 2); wall.ell(180, oy + 140, 24, 14, 'warm', 3); wall.ell(180, oy + 140, 14, 8, 'warm', 4);
-    wall.poly([[167, oy + 119], [193, oy + 119], [207, oy + 138], [153, oy + 138]], 'post', (x) => (x < 168 ? 1 : x < 190 ? 2 : 3));
-    wall.rect(165, oy + 117, 30, 2, 'post', 3); wall.rect(153, oy + 138, 54, 2, 'fire', 3, 0, 1); wall.ell(180, oy + 141, 7, 4, 'fire', 5, 0, 1); wall.rect(176, oy + 139, 8, 1, 'fire', 5, 0, 1);
-
-    // the ring, the balcony front and the floor of the hall
-    ring.rect(0, oy + 282, W, 16, 'hall', 2); ring.rect(0, oy + 282, W, 1, 'hall', 3); ring.rect(0, oy + 296, W, 2, 'hall', 0);
-    for (let x = 6; x < W; x += 16) ring.rect(x, oy + 285, 2, 9, 'hall', 1);
-    const fy0 = oy + 436, fy1 = oy + 481;
-    ring.rect(0, oy + 520, W, VH - (oy + 520), 'hall', (x, y) => (y < oy + 540 ? 1 : 0));
-    // ropes behind the fighters: red, white, teal
-    const ropes = [['red', oy + 336], ['white', oy + 366], ['teal', oy + 396]];
-    ropes.forEach(([rp, y]) => {
-      for (let x = 32; x < 329; x++) { const sag = Math.round(2.4 * (1 - Math.pow((x - 180) / 148, 2))); ring.put(x, y + sag, rp, 4); ring.put(x, y + sag + 1, rp, 3); ring.put(x, y + sag + 2, rp, 1); }
-      for (let s = -1; s <= 1; s += 2) { const xb = 180 + s * 150, xf = 180 + s * 176; for (let q = 0; q <= 26; q++) { const x = Math.round(xb + (xf - xb) * q / 26), yy = Math.round(y + 16 * q / 26); ring.put(x, yy, rp, 4); ring.put(x, yy + 1, rp, 3); ring.put(x, yy + 2, rp, 1); } }
-    });
-    for (let s = -1; s <= 1; s += 2) {      // back posts with their corner pads
-      const x = 180 + s * 150, pad = s < 0 ? 'red' : 'teal';
-      ring.rect(x - 3, oy + 316, 7, 124, 'post', (px0) => (px0 < x - 1 ? 2 : px0 < x + 2 ? 3 : 4)); ring.rect(x - 4, oy + 313, 9, 4, 'post', 4);
-      ring.rect(x - 6, oy + 328, 13, 78, pad, (px0, py) => (py < oy + 330 ? 4 : px0 < x - 3 ? 1 : px0 > x + 3 ? 3 : 2));
-      [oy + 352, oy + 380].forEach((yy) => ring.rect(x - 6, yy, 13, 1, pad, 1));
-    }
-    // the floor: lit canvas, three clean steps of light
-    ring.poly([[26, fy0], [334, fy0], [362, fy1], [-2, fy1]], 'canvas', (x, y) => { const ex = (x - 180) / 158, ey = (y - (oy + 460)) / 25, d = ex * ex + ey * ey; return d < 0.3 ? 5 : d < 1 ? 4 : 3; }, 9);
-    for (let x = 0; x < W; x++) { const i = (fy0) * W + x; if (ring.R[i] === RI.canvas) { ring.S[i] = 2; ring.ID[i] = 0; } }
-    ring.rect(0, fy1, W, 3, 'cream', (x, y) => (y === fy1 ? 4 : 3)); ring.rect(0, fy1 + 3, W, 1, 'ink', 0);
-    ring.rect(0, fy1 + 4, W, 40, 'wine', (x, y) => { const fold = (x + 7) % 18; return y < fy1 + 8 ? 1 : fold < 2 ? 1 : fold < 9 ? 3 : 2; });
-    ring.rect(0, fy1 + 40, W, 2, 'gold', 2); ring.rect(0, fy1 + 42, W, 2, 'ink', 0);
-    for (let x = 30; x < W; x += 60) { const cy = fy1 + 23; for (let q = -4; q <= 4; q++) ring.rect(x - (4 - Math.abs(q)), cy + q, (4 - Math.abs(q)) * 2 + 1, 1, 'gold', q < 0 ? 3 : 2); }
-    // front posts stand before everything
-    for (let s = -1; s <= 1; s += 2) {
-      const x = 180 + s * 176, pad = s < 0 ? 'red' : 'teal';
-      front.rect(x - 4, oy + 330, 9, 156, 'post', (px0) => (px0 < x - 2 ? 2 : px0 < x + 2 ? 3 : 4)); front.rect(x - 5, oy + 326, 11, 5, 'post', 4);
-      front.rect(x - 8, oy + 344, 17, 96, pad, (px0, py) => (py < oy + 346 ? 4 : px0 < x - 4 ? 1 : px0 > x + 4 ? 3 : 2));
-      [oy + 374, oy + 408].forEach((yy) => front.rect(x - 8, yy, 17, 1, pad, 1));
-    }
-    // the crowd: rows of single people, each with a still and a cheering drawing
-    const rows = [[362, 5, 18, 1, 0], [379, 5.5, 19, 1, 0], [397, 6, 20, 1, 1], [417, 6.5, 22, 2, 1], [439, 7, 24, 2, 2]].map(([base, r, cell, sh, faces], n) => {
-      const list = []; for (let x = -cell * (n % 2 ? 0.5 : 0); x < W + cell; x += cell) list.push({ x: Math.round(x), sp: person(n * 100 + list.length, r, cell, sh, faces, false), ph: hash(n * 37 + list.length, 5) * TAU, keen: hash(n * 53 + list.length, 6) });
-      return { base: oy + base, list };
-    });
-    const balcony = { base: oy + 286, list: [] }; for (let x = 4; x < W; x += 21) balcony.list.push({ x, sp: person(900 + x, 5, 17, 1, 0, false), ph: hash(x, 8) * TAU, keen: hash(x, 9) });
-    const fg = { base: VH + 12, list: [] }; for (let x = -18; x < W + 20; x += 47) fg.list.push({ x, sp: person(700 + x, 15, 44, 1, 0, true), ph: hash(x, 11) * TAU, keen: hash(x, 12) });
+    const oy = Math.round((VH - 640) * 0.5), b = Buf(W, VH), fy = oy + FLOOR - 26;
+    b.rect(0, 0, W, fy, 'slate', 1);
+    b.rect(0, fy, W, VH - fy, 'slate', 3, 9); b.rect(0, fy, W, 1, 'slate', 4); b.rect(0, fy - 2, W, 2, 'slate', 0);
     const img = ctx.createImageData(W, VH);
-    return { VH, oy, wall32: to32(wall), ring32: to32(ring), dark32: to32(ring, true), front32: to32(front), rows, balcony, fg, img, f32: new Uint32Array(img.data.buffer), rs: null };
-  }
-  function over(src) { for (let i = 0; i < src.length; i++) { const c = src[i]; if (c) F32[i] = c; } }
-  function stamp(sp, x, y) {
-    const d = sp.d, w = sp.w;
-    for (let r = 0; r < sp.h; r++) { const yy = y + r; if (yy < 0 || yy >= FH) continue; for (let q = 0; q < w; q++) { const c = d[r * w + q]; if (!c) continue; const xx = x + q; if (xx >= 0 && xx < W) F32[yy * W + xx] = c; } }
-  }
-  function people(row, T, cheer, amp, still) {
-    for (let i = 0; i < row.list.length; i++) {
-      const q = row.list[i], up = cheer > 0.25 + q.keen * 0.6, hop = up ? Math.round(Math.abs(Math.sin(T * 9 + q.ph)) * amp) : Math.sin(T * 1.3 + q.ph) > 0.86 ? 1 : 0, sp = q.sp[up && !still ? 1 : 0];
-      stamp(sp, q.x - (sp.w >> 1), row.base - sp.h - hop);
-    }
+    return { VH, oy, bg32: to32(b), dark32: to32(b, true), img, f32: new Uint32Array(img.data.buffer), rs: null };
   }
 
   // ---------- sparks and sweat ----------
@@ -467,9 +372,8 @@
     }
   }
   function star(x, y, ri, s) { x = Math.round(x); y = Math.round(y); px(x, y, ri, s); px(x - 1, y, ri, s - 1); px(x + 1, y, ri, s - 1); px(x, y - 1, ri, s - 1); px(x, y + 1, ri, s - 1); }
-  function flashbulb(x, y, r) { for (let q = -r; q <= r; q++) { px(x + q, y, RI.white, 5); px(x, y + q, RI.white, 5); } for (let q = -1; q <= 1; q++) for (let w = -1; w <= 1; w++) px(x + q, y + w, RI.white, 5); }
   function shadow(C, x, y, rx, ry) {
-    const d = C.dark32, r32 = C.ring32;
+    const d = C.dark32, r32 = C.bg32;
     for (let yy = Math.round(y - ry); yy <= Math.round(y + ry); yy++) for (let xx = Math.round(x - rx); xx <= Math.round(x + rx); xx++) {
       if (xx < 0 || xx >= W || yy < 0 || yy >= FH) continue; const ex = (xx + 0.5 - x) / rx, ey = (yy + 0.5 - y) / ry; if (ex * ex + ey * ey > 1) continue;
       const i = yy * W + xx; if (d[i] !== r32[i]) F32[i] = d[i];
@@ -486,23 +390,17 @@
     rs.mid += (sc.mid - rs.mid) * Math.min(1, dT * 7);
     rs.pb += ((P0.st === 'guard' && P0.block ? 1 : 0) - rs.pb) * Math.min(1, dT * 22);
 
-    F32.set(C.wall32);
-    const cheer = sc.state === 'won' ? 1 : sc.state === 'lost' ? Math.max(sc.cheer, 0.45) : sc.cheer;
-    people(C.balcony, T, cheer, 2, true);
-    over(C.ring32.subarray(0, (oy + 300) * W));      // the balcony front hides their legs
-    for (let i = 0; i < C.rows.length; i++) people(C.rows[i], T, cheer, 3);
-    { const r32 = C.ring32, from = (oy + 300) * W; for (let i = from; i < r32.length; i++) { const c = r32[i]; if (c) F32[i] = c; } }
-    // flashbulbs when a big one lands
-    sc.fx.forEach((q) => { if (q.big && q.a < 0.11) for (let i = 0; i < 4; i++) { const fx = Math.round(20 + hash(i, q.seed) * 320), fy = Math.round(oy + 300 + hash(i, q.seed + 5) * 120); if (hash(i, q.seed + Math.floor(q.a * 30)) > 0.4) flashbulb(fx, fy, 3); } });
+    F32.set(C.bg32);
 
     // where the two stand
-    const Y = oy + FLOOR, cx = 180 + rs.mid * 0.7;
+    const Y = oy + FLOOR, cx = 180 + rs.mid * 0.45;
     let px0 = cx - DIST * Z / 2 - P0.x * Z, ex0 = cx + DIST * Z / 2 + E0.x * Z;
     const fall = (f, x, lo, hi) => (f.st === 'ko' ? x + (clamp(x, lo, hi) - x) * inn(f.t / 0.5) : x);      // a man going down stays inside the picture
-    { const d = fall(P0, px0, 180, 400) - px0 + fall(E0, ex0, -40, 180) - ex0; px0 += d; ex0 += d; }
+    if (E0.st === 'ko') { ex0 = fall(E0, ex0, -40, 166); px0 += (Math.min(px0, ex0 - 64) - px0) * inn(E0.t / 0.5); }
+    if (P0.st === 'ko') { px0 = fall(P0, px0, 194, 400); ex0 += (Math.max(ex0, px0 + 64) - ex0) * inn(P0.t / 0.5); }
     const pp = poseOf(P0, sc, { block: rs.pb }), ep = poseOf(E0, sc, { block: 0 });
     const lying = (f, p) => Math.abs(Math.sin(p.rot));
-    shadow(C, px0 - lying(P0, pp) * 74, Y + 5, 32 + lying(P0, pp) * 56, 6); shadow(C, ex0 + lying(E0, ep) * 74, Y + 5, 36 + lying(E0, ep) * 56, 6);
+    shadow(C, px0 - lying(P0, pp) * 80, Y + 6, 36 + lying(P0, pp) * 60, 6); shadow(C, ex0 + lying(E0, ep) * 80, Y + 6, 40 + lying(E0, ep) * 60, 6);
     const me = { X: px0, Y, f: 1, pose: pp, look: LOOK[0], T }, him = { X: ex0, Y, f: -1, pose: ep, look: LOOK[1], T };
     // the one who is hitting stands in front
     const himFirst = P0.st === 'punch' || P0.st === 'win' || E0.st === 'ko' || E0.st === 'hit' || E0.st === 'stun' || E0.st === 'reel' || E0.st === 'recoil';
@@ -513,7 +411,7 @@
       const hand = f.st === 'punch' && f.kind === 'jab' ? r.fistF : r.fistN, was = rs.trail[n], fast = (f.st === 'punch' || f.st === 'swing') && dT > 0;
       if (fast && was && was.far === (hand === r.fistF)) {
         const dx = hand[0] - was.x, dy = hand[1] - was.y, d = Math.hypot(dx, dy);
-        if (d > 7 && d < 90) { const ux = dx / d, uy = dy / d, back = 9 * Z; ln(was.x - ux * 2, was.y - uy * 2, hand[0] - ux * back, hand[1] - uy * back, RI.white, 3, 5); ln(was.x + ux * d * 0.35, was.y + uy * d * 0.35, hand[0] - ux * back, hand[1] - uy * back, RI.white, 5, 3); }
+        if (d > 6 && d < 110) { const ux = dx / d, uy = dy / d, back = 8 * Z, nx = -uy * 4, ny = ux * 4, tail = d * 1.5 + 8; for (let q = -1; q <= 1; q++) ln(hand[0] - ux * (back + tail * (q ? 0.7 : 1)) + nx * q, hand[1] - uy * (back + tail * (q ? 0.7 : 1)) + ny * q, hand[0] - ux * back + nx * q, hand[1] - uy * back + ny * q, RI.cream, q ? 4 : 5, q ? 1 : 2); }
       }
       rs.trail[n] = fast || f.st === 'windup' || f.st === 'guard' ? { x: hand[0], y: hand[1], far: hand === r.fistF } : null;
     });
@@ -528,10 +426,8 @@
       burst(q, T);
     });
 
-    over(C.front32);
-    people(C.fg, T, cheer * 0.9, 4);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    let sx = 0, sy = 0; if (sc.shake > 0.5) { sx = Math.round(Math.sin(T * 173) * sc.shake * 0.5); sy = Math.round(Math.cos(T * 131) * sc.shake * 0.35); ctx.fillStyle = '#06050a'; ctx.fillRect(0, 0, W, VH); }
+    let sx = 0, sy = 0; if (sc.shake > 0.5) { sx = Math.round(Math.sin(T * 173) * sc.shake * 0.5); sy = Math.round(Math.cos(T * 131) * sc.shake * 0.35); ctx.fillStyle = '#1b202b'; ctx.fillRect(0, 0, W, VH); }
     ctx.putImageData(C.img, sx, sy);
     ui(sc, ctx, C);
   }
@@ -586,9 +482,9 @@
     }
     if (sc.state === 'won' || sc.state === 'lost') {
       const a = sc.endT, won = sc.state === 'won';
-      if (a > 0.5) text(ctx, won ? 'KNOCKOUT!' : 'YOU ARE OUT', 180, C.oy + 150, won ? 5 : 4, won ? '#ffd23a' : '#ec5550');
+      if (a > 0.5) text(ctx, won ? 'KNOCKOUT!' : 'YOU ARE OUT', 180, C.oy + 112, won ? 5 : 4, won ? '#ffd23a' : '#ec5550');
       if (a > 1.3) {
-        const lines = won ? ['HEALTH LEFT: ' + Math.round(P0.hp), 'THE NEXT MAN IS QUICKER.'] : sc.why.split('|'), y = C.oy + 206;
+        const lines = won ? ['HEALTH LEFT: ' + Math.round(P0.hp), 'THE NEXT MAN IS QUICKER.'] : sc.why.split('|'), y = C.oy + 168;
         panel(ctx, 24, y - 10, 312, 30 + lines.length * 18);
         lines.forEach((l, i) => text(ctx, l, 180, y + i * 18, 2, '#e6e6f0'));
         if (a > 1.7 && Math.floor(T * 2.2 + a) % 2 === 0) text(ctx, won ? 'TAP FOR FIGHT ' + (sc.level + 1) : 'TAP TO TRY AGAIN', 180, y + lines.length * 18 + 2, 2, '#ffd23a');
@@ -599,7 +495,7 @@
   // ---------- for checking the drawings: every pose of both men on one sheet ----------
   function sheet(ctx, page, who) {
     who = who || 0;
-    const VH = ctx.canvas.height, img = ctx.createImageData(W, VH); F32 = new Uint32Array(img.data.buffer); FH = VH; F32.fill(COL32[RI.canvas * 6 + 3]);
+    const VH = ctx.canvas.height, img = ctx.createImageData(W, VH); F32 = new Uint32Array(img.data.buffer); FH = VH; F32.fill(COL32[RI.slate * 6 + 1]);
     const names = Object.keys(POSE), per = 6, list = names.slice(page * per, page * per + per);
     list.forEach((n, i) => {
       const y = 190 + Math.floor(i / 2) * 208, x = 90 + (i % 2) * 180, p = Object.assign({}, POSE[n]);
@@ -607,7 +503,7 @@
       fighter({ X: n === 'down' ? x + 70 : x - 14, Y: y, f: 1, pose: p, look: LOOK[who], T: 1 });
     });
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.putImageData(img, 0, 0);
-    list.forEach((n, i) => text(ctx, n, 90 + (i % 2) * 180, 198 + Math.floor(i / 2) * 208, 2, '#04030a', null));
+    list.forEach((n, i) => text(ctx, n, 90 + (i % 2) * 180, 198 + Math.floor(i / 2) * 208, 2, '#c6c6d6', null));
   }
 
   window.FFPixel = { frame, sheet, poses: () => Object.keys(POSE).length };

@@ -87,3 +87,10 @@ Read before starting a new game. Newest game first; each lesson says what to do 
 - **Light the frame row by row.** Working out each ring of the lantern as a span per row halved the time per frame (10 ms to 5) against testing every pixel against every light.
 - **Signs on the ground (rings, arcs) must only be drawn on ground.** The stamp ring crossed the hut wall until it was limited to ice pixels. Seen only in an enlargement.
 - **A sheet of every pose** (`window.TIPixel.poses`, stage `poses` in `tools/dev/iceshot.py`) found a pack floating behind the walker and a tail made of dots within a minute. Make one for every game with figures.
+
+## Fist Fight, first build (7 Dec 2026)
+
+- When Thomas names a known kind of game ("a 1 vs 1 fist fight"), build that. I answered with three twists and he set all three aside; then I dressed it as boxing and he took the ring and the gear off again. "Fist fight" was meant literally, and "plain" was meant literally.
+- A fighter drawn as a jointed figure is cheap to animate well: fists and feet are placed, elbows and knees are solved, and a pose is twenty numbers. Blend poses by the state's own clock and every state can end back in the guard without a jump. A hit should jump (no blend into it): that is the impact.
+- Each part first draws its own dark edge one pixel wider, then its form. Parts that belong together (upper arm, forearm, fist) draw all their edges first, so no line cuts through a joint, while a limb in front of the body gets a line for free.
+- A test helper must take `S.api` after the reset, not before: the old scene's test players still answer, playing a fight that no longer exists (every "person" lost, which looked like a balance problem).
