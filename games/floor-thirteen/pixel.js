@@ -229,9 +229,9 @@
     { coat: ['velvet', 2], legs: ['ink', 1], skin: 'cream', hair: ['straw', 2], hat: 'bowler', hc: ['velvet', 1], bag: null, vee: 1 },
   ];
   function mini(b, x, y, c, o) {
-    const K = o.K, g = kit(b, x, y, K), id = o.id, big = K >= 1.75;
+    const K = o.K, g = kit(b, x, y, K), id = o.id, big = K >= 1.75, off = o.off ? 1 : 0, reach = o.reach || 0;      // off: the one that is not a guest, a little wrong in every measure
     const f = o.walk !== undefined ? Math.floor(o.walk * 2) & 3 : -1, sw = f < 0 ? 0 : [2, 0, -2, 0][f], lift = f === 1 || f === 3 ? 1 : 0, br = o.breath ? 1 : 0;
-    const cr = c.coat[0], cl = c.coat[1], sk = c.skin, top = -18 - lift - br, hem = -8 - lift, hy = top - 5;      // hy: the middle of the head, in world units above the feet
+    const cr = c.coat[0], cl = c.coat[1], sk = c.skin, top = -18 - lift - br - off * 4, hem = -8 - lift - off * 3, hy = top - 5 - off * 0.5;      // hy: the middle of the head, in world units above the feet
     const R = (x0, y0, w, h, ramp, sh) => g.rect(x0, y0, w, h, ramp, sh, id);
     const rows = (y0, y1, fn) => { for (let py = Math.round(y + y0 * K); py < Math.round(y + y1 * K); py++) fn(py, (py + 0.5 - y) / K); };      // pixel rows between two world heights
     const span = (py, x0, x1, fn) => { for (let px = Math.round(x + x0 * K); px < Math.round(x + x1 * K); px++) fn(px, (px + 0.5 - x) / K); };
@@ -242,13 +242,13 @@
     if (c.apron) R(-3, top + 5, 6, hem - top - 1, 'cream', (px) => (g.wx(px) > 0 ? 4 : 3));
     if (!c.long) R(-5, hem - 1, 10, 1, cr, Math.max(0, cl - 1));
     if (big && !c.long && !c.apron) { R(-0.5, top + 4, 1, 1, 'gold', 4); R(-0.5, top + 7, 1, 1, 'gold', 4); }
-    [[-1, 0], [1, 1]].forEach(([sd, li]) => { const ax = sd * 6; g.tube(ax, top + 2, ax + sd * 0.5, top + 10, 1.5, 1.3, cr, Math.max(0, cl - 1 + li), id); R(ax - 1, top + 10, 2, 2, sk, li ? 4 : 3); });
+    [[-1, 0], [1, 1]].forEach(([sd, li]) => { const ax = sd * 6, len = 8 + off * 6, ex = ax + sd * (0.5 + reach * 5), ey = top + 2 + len * (1 - reach * 1.6); g.tube(ax, top + 2, ex, ey, 1.5, 1.3, cr, Math.max(0, cl - 1 + li), id); R(ex - 1, ey, 2, 2 + off, sk, li ? 4 : 3); });
     if (c.bag === 'case') { R(7, -9, 9, 7, 'wood', (px, py) => (g.top(py, -9) ? 4 : g.wx(px) > 13 ? 3 : 2)); R(10, -10, 3, 1, 'wood', 1); R(9, -6, 2, 2, 'gold', 4); if (big) { R(7, -5.5, 9, 0.5, 'wood', 1); R(12, -8, 0.5, 5, 'wood', 1); } }
     else if (c.bag === 'purse') { R(6, -11, 5, 4, 'wood', (px, py) => (g.top(py, -11) ? 3 : 2)); R(7, -12, 3, 1, 'gold', 3); }
     else if (c.bag === 'basket') { R(6, -9, 8, 5, 'straw', (px, py) => (g.top(py, -9) ? 4 : Math.floor(g.wx(px)) % 2 ? 2 : 3)); R(8, -11, 4, 2, 'straw', 2); }
     else if (c.bag === 'cane') { R(7, -9, 1, 8, 'wood', 3); R(6, -10, 3, 1, 'gold', 4); }
     // the head: a 7-wide oval, hair or a hat, two eyes and a mouth
-    g.ell(0.5, hy, 3.6, 3.9, sk, (px, py, nx, ny) => { const l = nx * 0.5 - ny * 0.6; return l > 0.3 ? 4 : l > -0.45 ? 3 : 2; }, id);
+    g.ell(0.5, hy, 3.6 + off * 0.5, 3.9 + off * 0.8, sk, (px, py, nx, ny) => { const l = nx * 0.5 - ny * 0.6; return l > 0.3 ? 4 : l > -0.45 ? 3 : 2; }, id);
     if (c.hair && c.hat !== 'cloche') { g.ell(0.5, hy - 1.5, 3.8, 2.6, c.hair[0], (px) => (g.wx(px) > 1 ? c.hair[1] + 1 : c.hair[1]), id); if (c.hat === 'none' && c.long) { R(-4, hy - 1, 1, 4, c.hair[0], c.hair[1]); R(4, hy - 1, 1, 4, c.hair[0], c.hair[1] + 1); } }
     const hc = c.hc || ['ink', 1];
     if (c.hat === 'bowler') { g.ell(0.5, hy - 4, 3.4, 2.4, hc[0], (px) => (g.wx(px) > 1 ? hc[1] + 1 : hc[1]), id); R(-5, hy - 3, 11, 1, hc[0], hc[1] + 1); R(-5, hy - 2, 11, 1, hc[0], Math.max(0, hc[1] - 1)); }
@@ -256,21 +256,16 @@
     else if (c.hat === 'cap') { R(-4, hy - 5, 9, 3, hc[0], (px, py) => (g.top(py, hy - 5) ? hc[1] + 1 : hc[1])); R(-4, hy - 2, 10, 1, hc[0], Math.max(0, hc[1] - 1)); }
     else if (c.hat === 'top') { R(-3, hy - 9, 7, 7, hc[0], (px) => (g.wx(px) > 1 ? hc[1] + 1 : g.wx(px) < -1 ? Math.max(0, hc[1] - 1) : hc[1])); R(-3, hy - 4, 7, 1, 'red', 2); R(-5, hy - 2, 11, 1, hc[0], hc[1] + 1); }
     else if (c.hat === 'fedora') { R(-3, hy - 7, 7, 5, hc[0], (px, py) => (g.top(py, hy - 7) ? hc[1] - 1 : g.wx(px) > 1 ? hc[1] + 1 : hc[1])); R(-5, hy - 2, 11, 1, hc[0], hc[1] + 1); R(-3, hy - 3, 7, 1, 'ink', 1); }
-    if (o.blink) R(-2, hy, 5, 1, 'ink', 1);
+    if (off) { R(-2.5, hy - 0.5, 2, 1.5, 'white', 5); R(1, hy - 0.5, 2, 1.5, 'white', 5); R(-2, hy + 2.5, 4, 0.7, 'red', 1); }      // eyes with no pupils, a smile too wide
+    else if (o.blink) R(-2, hy, 5, 1, 'ink', 1);
     else if (big) { R(-2.5, hy - 0.5, 2, 1.5, 'white', 5); R(1, hy - 0.5, 2, 1.5, 'white', 5); R(-2, hy, 1, 1, 'ink', 0); R(1.5, hy, 1, 1, 'ink', 0); }
     else { R(-2, hy, 1, 1, 'ink', 0); R(2, hy, 1, 1, 'ink', 0); }
-    R(-0.5, hy + 2, big ? 1.5 : 1, big ? 0.6 : 1, 'red', 2);
+    if (!off) R(-0.5, hy + 2, big ? 1.5 : 1, big ? 0.6 : 1, 'red', 2);
     b.outline(id, true);
+    return { x: x + 0.5 * K, y: y + hy * K };
   }
-  // the thing that rings from the dark: tall, thin, no face; only its eyes catch any light
-  function shade(b, x, y, id, o) {
-    const K = o.K, g = kit(b, x, y, K), sway = Math.sin(o.t * 1.3) * 0.6, reach = o.reach || 0;
-    for (let py = Math.round(y - 24 * K); py < Math.round(y); py++) { const r = (py + 0.5 - y) / K + 24, w = r < 3 ? 2 : r < 5 ? 3 : 4 - Math.floor(r / 12), dx = sway * (1 - r / 24); for (let px = Math.round(x + (dx - w) * K); px < Math.round(x + (dx + w) * K); px++) b.put(px, py, 'ink', 0, id); }
-    g.rect(-3 + sway, -32, 6, 7.5, 'ink', 0, id);
-    [[-1, -5 - reach * 6], [1, 5 + reach * 6]].forEach(([sd, ax]) => g.tube(sd * 4, -22, ax, -6 - reach * 10, 1.4, 1.1, 'ink', 0, id));
-    g.rect(-2, -2, 2, 2, 'ink', 0, id); g.rect(1, -2, 2, 2, 'ink', 0, id);
-    return { x: x + sway * K, y: y - 29 * K };
-  }
+  // the one that rings from the dark: dressed like a guest, and wrong in every measure: too tall, arms too long, head too big, face too pale, no pupils, a smile too wide, no shadow, and it never breathes or blinks
+  const IT = { coat: ['ink', 1], legs: ['ink', 0], skin: 'white', hair: ['ink', 0], hat: 'bowler', hc: ['ink', 0], bag: null, vee: 1 };
   // you, the night porter: a red jacket with brass buttons, a pillbox cap, a hand on the lever (lever: pixel position of the handle)
   function porter(b, x, y, o) {
     const K = o.K, g = kit(b, x, y, K), id = o.id, big = K >= 1.75, br = o.breath ? 1 : 0, top = -18 - br, hem = -8, hy = top - 5;
@@ -374,8 +369,8 @@
     const world = (K) => C.worlds[K] || (C.worlds[K] = buildWorld(K));
     world(1); if (C.built < SCALES.length) { world(SCALES[C.built]); C.built += 1; }
     // the zoom: in on the cage when the night starts, out to the whole hotel when it ends
-    if (C.prevState !== sc.state) { if (sc.state === 'playing') C.zoom = { dir: 1, t0: t }; else if (end) C.zoom = { dir: -1, t0: t }; C.prevState = sc.state; }
-    if (C.zoom) { const z = C.zoom, n = Math.floor((t - z.t0) / STEP); C.level = z.dir > 0 ? Math.min(SCALES.length - 1, n) : Math.max(0, SCALES.length - 1 - n); if (C.level === (z.dir > 0 ? SCALES.length - 1 : 0) && t - z.t0 > STEP * SCALES.length) C.zoom = null; }
+    if (C.prevState !== sc.state) { if (sc.state === 'playing') C.zoom = { dir: 1, t0: t }; else if (end) C.zoom = { dir: -1, t0: t + 0.9 }; C.prevState = sc.state; }      // the end is seen close up for a moment before the view steps back out
+    if (C.zoom) { const z = C.zoom, n = Math.floor((t - z.t0) / STEP), top = SCALES.length - 1; C.level = clamp(z.dir > 0 ? n : top - n, 0, top); if (C.level === (z.dir > 0 ? top : 0) && t - z.t0 > STEP * SCALES.length) C.zoom = null; }
     const K = SCALES[C.level], Wd = world(K), wb = Wd.wb, h = H - BY, u = (K - 1) / (SCALES[SCALES.length - 1] - 1);      // u: how far into the close-up
     // the camera: the whole hotel at 1x, the cage in the close-up; in between it slides from one to the other
     { const tx = 180 + (CAMX2 - 180) * u, ty = CAMY1 + (car.y - CAMY1) * u, a = C.zoom ? 1 : Math.min(1, 7 * dt); C.cam.x += (tx - C.cam.x) * a; C.cam.y += (ty - C.cam.y) * a; }
@@ -443,7 +438,7 @@
       else if (q.state === 'ride' && q === sc.rider) { g.shadow(CABX + 12, cy + 14, 7, 2); mini(fb, X(CABX + 12), Y(cy + 15), c, { K, id: 20 + q.id, blink: blinkOf(q.id), breath: breathOf(q.id) }); }
     });
     let eyes = null;
-    if (it.ringing && onScreen(fy(it.floor))) { const y = fy(it.floor) + 16; eyes = shade(fb, X(GUESTX + 2), Y(y), 19, { K, t, reach: atGate ? clamp(it.atT / RU.DOOR, 0, 1) : 0 }); }
+    if (it.ringing && onScreen(fy(it.floor))) { const y = fy(it.floor) + 16; eyes = mini(fb, X(GUESTX + 2), Y(y), IT, { K, id: 19, off: true, reach: atGate ? clamp(it.atT / RU.DOOR, 0, 1) : 0 }); }
     // you, at the lever
     g.shadow(CABX + 32, cy + 14, 7, 2);
     porter(fb, X(CABX + 32), Y(cy + 15), { K, id: 2, breath: Math.floor(t * 1.3) & 1, blink: ((t * 0.37) % 1) < 0.045, lever: C.lever, flash: sc.state === 'lost' && sc.endT < 1.2 && Math.floor(t * 12) % 2 === 0 });
@@ -451,7 +446,7 @@
     const flick = atGate ? (hash(Math.floor(t * 14), 17) > 0.3 ? 1 : 0.4) : 1;
     g.light(LAMPX, cy - 10, 54, 3.3 * flick); g.light(CARX + 2, cy, 46 + 20 * openK, 2.6 * flick);
     // its eyes: pale when the cage is near, red when you are level; always at the end of a lost run
-    if (eyes) { const d = Math.abs(cy - fy(it.floor)), show = end ? !won : d < FH * 2.6; if (show) { const red = atGate || end, ex = Math.round(eyes.x), ey = Math.round(eyes.y), s = Math.max(1, Math.round(1.6 * K)); [-2, 2].forEach((dx) => fb.rect(ex + Math.round(dx * K) - Math.round(s / 2), ey, s, s, red ? 'red' : 'white', red ? 4 : 5, 0, 1)); if (end) ring(fb, eyes.x, eyes.y + 14 * K, 22 * K, 'red', 4); } }
+    if (eyes) { const d = Math.abs(cy - fy(it.floor)), show = end ? !won : d < FH * 2.6; if (show) { const red = atGate || end; [[-2.5, 2], [1, 2]].forEach(([dx, w]) => fb.rect(Math.round(eyes.x + dx * K), Math.round(eyes.y - 0.5 * K), Math.max(1, Math.round(w * K)), Math.max(1, Math.round(1.5 * K)), red ? 'red' : 'white', red ? 4 : 5, 0, 1)); if (end) ring(fb, eyes.x, eyes.y + 14 * K, 24 * K, 'red', 4); } }
     // light in clean steps: where a pixel is in the hotel decides what the dark does to it
     const R8 = fb.R, S8 = fb.S, EM = fb.EM, L = fb.L, o32 = C.out32;
     const dim = end ? Math.min(2, 1 + Math.floor(sc.endT * 4)) : 0, dawn = won ? 1 : 0;
