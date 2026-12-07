@@ -6,6 +6,7 @@
 //      The moment it is in a lit row it sits still, in a seat, in plain view: it cannot cross a lit row unseen. In a lit row you are safe.
 //   3. In a dark row, if it reaches you, it has you. Smoke rises from the tail, so you cannot wait for ever.
 //   4. Drag up to walk forward, down to walk back (a short drag is slow, a long one fast). Stand still at the cockpit door to open it.
+//   5. (Thomas's yes, 7 Dec) The call button: tap any row to light it for two seconds, three times a run. You make the wall, or the reveal, yourself.
 // The mission: from the tail to the cockpit door, past it, and through.
 (function () {
   'use strict';
@@ -19,6 +20,7 @@
     ON0: 2, ON1: 4, OFF0: 3, OFF1: 6, FLICK: 0.7,            // seconds a sign stays on, stays off, and flickers before going out
     SMOKE: 18, SMOKE0: 160, DOOR: 2,                         // the smoke rises so fast from so far below the tail; the door takes so long
     IT0: 3, IT1: 6, ITLIT: 2.5, STARTLIT: 6,                 // it starts in one of these rows, lit this long; your own row stays lit this long
+    CALLS: 3, CALLT: 2, TAP: 0.3,                            // calls a run, seconds a call lights a row, the longest press that still counts as a tap
   }, window.__bbCfg || {});
   const WALK = C.WALK, VIT = C.VIT, WAKE = C.WAKE, CATCH = C.CATCH, EYES = C.EYES, FLICK = C.FLICK, SMOKE = C.SMOKE, SMOKE0 = C.SMOKE0, DOOR = C.DOOR, DRAG = 5, PUSH = 40;
   const YB = Y0 + ROWS * ROWH;
@@ -52,12 +54,12 @@
       const itRow = C.IT0 + Math.floor(this.rand() * (C.IT1 - C.IT0 + 1));          // between you and the door
       this.it = { y: rowY(itRow) + ROWH / 2, frozen: true, wake: WAKE, seat: itRow % 2, moves: 0, lastRow: itRow, seenRow: itRow, revealed: 0 };
       const onFrac = (C.ON0 + C.ON1) / (C.ON0 + C.ON1 + C.OFF0 + C.OFF1);
-      this.lights = Array.from({ length: ROWS }, () => { const on = this.rand() < onFrac; return { on, left: on ? C.ON0 * 0.5 + this.rand() * C.ON1 : C.OFF0 * 0.5 + this.rand() * C.OFF1 }; });
-      this.lights[itRow] = { on: true, left: C.ITLIT };                             // you see it before anything happens
-      this.lights[ROWS - 1] = { on: true, left: C.STARTLIT };                       // and you see where you stand
-      this.smokeY = YB + SMOKE0; this.open = 0; this.passed = false; this.why = ''; this.lostAt = -1;
+      this.lights = Array.from({ length: ROWS }, () => { const on = this.rand() < onFrac; return { on, left: on ? C.ON0 * 0.5 + this.rand() * C.ON1 : C.OFF0 * 0.5 + this.rand() * C.OFF1, call: 0 }; });
+      this.lights[itRow] = { on: true, left: C.ITLIT, call: 0 };                    // you see it before anything happens
+      this.lights[ROWS - 1] = { on: true, left: C.STARTLIT, call: 0 };              // and you see where you stand
+      this.smokeY = YB + SMOKE0; this.open = 0; this.passed = false; this.why = ''; this.lostAt = -1; this.calls = C.CALLS; this.called = 0;
       this.msg = null; this.shake = 0; this.stick = null; this.knob = null; this.press = null; this.firstMove = false;
-      this.log = [];
+      this.log = []; this.swallow = !!S.input.down;      // a finger still down from the tap that restarted the run
       this.touch = 'ontouchstart' in window || (navigator.maxTouchPoints || 0) > 0;
       this.registerTools();
       S.bindInput(this);
@@ -65,8 +67,14 @@
     }
 
     say(str, col) { this.msg = { str, col: col || '#ffffff', t: 2.4 }; }
-    lit(r) { return this.lights[r].on; }
-    flicker(r) { const L = this.lights[r]; return L.on && L.left < FLICK; }
+    remain(r) { const L = this.lights[r]; return Math.max(L.on ? L.left : 0, L.call); }      // seconds of light left in a row, its own sign or a call
+    lit(r) { return this.remain(r) > 0; }
+    flicker(r) { const x = this.remain(r); return x > 0 && x < FLICK; }
+    // the call button: a tap on a row lights it for a moment, three times a run
+    call(r) {
+      if (this.calls <= 0) { S.sfx('buzz'); this.say('NO CALLS LEFT', '#ffb347'); return false; }
+      this.calls -= 1; this.called += 1; this.lights[r].call = Math.max(this.lights[r].call, C.CALLT); S.sfx('ding'); return true;
+    }
     itRow() { return rowOf(this.it.y); }
     myRow() { return rowOf(this.p.y); }
     itVisible() { return this.lit(this.itRow()); }
@@ -76,32 +84,39 @@
       S.input.update();
       this.t += dt; this.shake = Math.max(0, this.shake - dt * 14);
       if (this.msg && (this.msg.t -= dt) <= 0) this.msg = null;
-      if (this.state === 'ready') { if (S.input.pressed || (this.keys && this.keys.ENTER.isDown)) { this.state = 'playing'; started = true; } return; }
+      if (this.state === 'ready') { if (S.input.pressed || (this.keys && this.keys.ENTER.isDown)) { this.state = 'playing'; started = true; this.swallow = true; } return; }
       if (this.state !== 'playing') { this.endT += dt; if (this.endT > 1.2 && (S.input.pressed || (this.keys && this.keys.ENTER.isDown))) this.scene.restart(); return; }
       // ---------- input: a vertical drag walks; up is forward ----------
       let th = 0;
       const touching = S.fixed ? S.input.down : this.input.activePointer.isDown, px = S.input.x / RES, py = S.input.y / RES;
-      if (touching && !this.press) this.press = { x: px, y: py };
+      if (touching && !this.press) { this.press = { x: px, y: py, ox: px, oy: py, t0: this.t, moved: 0 }; if (this.swallow) this.press.moved = 99; }      // the touch that started the run is not a call
+      else if (S.input.pressed && !touching && !this.press && !this.swallow && py >= Y0 && py < YB && px > CX0 - 12 && px < CX1 + 12) this.call(rowOf(py));      // a tap that began and ended between two frames
+      if (!touching) this.swallow = false;
       if (this.press) {
+        this.press.moved = Math.max(this.press.moved, Math.abs(px - this.press.ox), Math.abs(py - this.press.oy));
         this.press.x = px;
         if (Math.abs(py - this.press.y) > PUSH + DRAG) this.press.y = py - Math.sign(py - this.press.y) * (PUSH + DRAG);      // the lever follows the thumb past its range, so turning round is quick
         const dy = py - this.press.y;
         th = -clamp((Math.abs(dy) - DRAG) / PUSH, 0, 1) * Math.sign(dy);
         this.stick = { x: this.press.x, y: this.press.y }; this.knob = { x: this.press.x, y: this.press.y + clamp(dy, -PUSH - DRAG, PUSH + DRAG) };
-        if (!touching) { this.press = null; this.stick = null; this.knob = null; }
+        if (!touching) {      // a short press that did not move is a tap: it calls the row under the finger
+          const pr = this.press; this.press = null; this.stick = null; this.knob = null; th = 0;
+          if (this.t - pr.t0 < C.TAP && pr.moved < 8 && pr.oy >= Y0 && pr.oy < YB && pr.ox > CX0 - 12 && pr.ox < CX1 + 12) this.call(rowOf(pr.oy));
+        }
       }
       const K = this.keys;
-      if (K) { if (K.UP.isDown || K.W.isDown) th = 1; else if (K.DOWN.isDown || K.S.isDown) th = -1; }
+      if (K) { if (K.UP.isDown || K.W.isDown) th = 1; else if (K.DOWN.isDown || K.S.isDown) th = -1; if (Phaser.Input.Keyboard.JustDown(K.SPACE)) this.call(Math.max(0, this.myRow() - 1)); }
       P.th = th;
       // ---------- you ----------
       if (Math.abs(th) > 0.05) { P.y = clamp(P.y - th * WALK * dt, Y0 + 6, YB - 6); P.still = 0; this.firstMove = true; if ((P.stepT -= Math.abs(th) * dt) <= 0) { P.stepT = 0.34; S.sfx('step', 0.9 + this.fx() * 0.2); } }
       else P.still += dt;
       // ---------- the signs ----------
       for (let r = 0; r < ROWS; r++) {
-        const L = this.lights[r], was = L.on, wasFlick = this.flicker(r);
-        L.left -= dt;
-        if (L.left <= 0) { L.on = !L.on; L.left = L.on ? C.ON0 + this.rand() * (C.ON1 - C.ON0) : C.OFF0 + this.rand() * (C.OFF1 - C.OFF0); if (Math.abs(r - this.myRow()) <= 4) S.sfx(L.on ? 'ding' : 'out'); }
-        if (was && L.on && !wasFlick && this.flicker(r) && Math.abs(r - this.myRow()) <= 2) S.sfx('buzz');
+        const L = this.lights[r], wasLit = this.lit(r), wasFlick = this.flicker(r);
+        L.left -= dt; L.call = Math.max(0, L.call - dt);
+        if (L.left <= 0) { L.on = !L.on; L.left = L.on ? C.ON0 + this.rand() * (C.ON1 - C.ON0) : C.OFF0 + this.rand() * (C.OFF1 - C.OFF0); }
+        if (wasLit !== this.lit(r) && Math.abs(r - this.myRow()) <= 4) S.sfx(this.lit(r) ? 'ding' : 'out');
+        if (wasLit && this.lit(r) && !wasFlick && this.flicker(r) && Math.abs(r - this.myRow()) <= 2) S.sfx('buzz');
       }
       // ---------- it: still in the light, moving in the dark, always towards you ----------
       const r = this.itRow();
@@ -144,6 +159,9 @@
       const make = (kind) => {
         let phase = 'rest', belief = null, lastT = 0;
         const rest = () => { phase = 'rest'; return { down: false, x: AX * RES, y: 400 * RES }; };
+        let tapping = -1, tapNext = -1;
+        const down = (r) => { tapping = r; return { down: true, x: (AX + 70) * RES, y: (rowY(r) + ROWH / 2) * RES }; };
+        const tap = (r) => { if (phase === 'rest') return down(r); phase = 'rest'; tapNext = r; return { down: false, x: AX * RES, y: 400 * RES }; };      // the call button: lift the thumb, touch row r, lift again
         const go = (dir) => {      // dir: +1 forward (up the screen), -1 back, 0 stand
           if (dir === 0) return rest();
           if (phase === 'rest') { phase = 'origin'; return { down: true, x: AX * RES, y: 400 * RES }; }
@@ -153,8 +171,12 @@
         return () => {
           const P = self.p, it = self.it, my = self.myRow(), dt = self.t - lastT; lastT = self.t;
           const smokeNear = self.smokeY - P.y < 48, atDoor = P.y < Y0 + 14;
-          if (atDoor) return go(0);
+          if (tapping >= 0) { const r = tapping; tapping = -1; return { down: false, x: (AX + 70) * RES, y: (rowY(r) + ROWH / 2) * RES }; }      // lift where it touched
+          if (tapNext >= 0) { const r = tapNext; tapNext = -1; return down(r); }
+          const calls = self.calls;
+          if (atDoor) { if (calls > 0 && !self.lit(0) && !self.itVisible() && self.passed) return tap(0); return go(0); }
           if (kind === 'naive') return go(1);
+          if (kind === 'tapper') { if (calls > 0 && my > 0 && !self.lit(my - 1)) return tap(my - 1); return go(1); }      // spends the calls on whatever is dark ahead, never waits
           if (kind === 'lightonly') { if (smokeNear) return go(1); const up = my - 1; if (up < 0) return go(1); return go(self.lit(up) ? 1 : (self.lit(my) ? 0 : 1)); }
           // where it is, or where it could be
           const vis = self.itVisible(), ir = self.itRow();
@@ -182,6 +204,7 @@
           }
           if (above) {      // it is loose in the dark above me, coming
             if (kind === 'fair') {
+              if (calls > 0 && my > 0 && inRange(my - 1) && !self.lit(my - 1) && (!self.lit(my) || self.flicker(my) || smokeNear)) return tap(my - 1);      // make the wall where it may be
               if (self.lit(my) && left(my) > 0.3) return go(inRange(my - 1) || inRange(my) ? 0 : 1);
               const litUp = nearestLit(my, -1, 4), litDown = nearestLit(my, 1, 4);
               const upSafe = litUp >= 0 && !inRange(litUp) && !Array.from({ length: my - litUp }, (_, k) => my - 1 - k).some(inRange);
@@ -189,6 +212,7 @@
               if (!inRange(my - 1) && !inRange(my)) return go(1);
               return go(litDown >= 0 ? -1 : -1);
             }
+            if (calls > 0 && ir < my && ir >= my - 3 && !self.lit(ir) && (!self.lit(my) || self.lights[my].left < 1.0)) return tap(ir);      // reveal it where it is
             // all-knowing: which lit row between us will still be lit when it gets there? wait just below it, then go through as it sits
             let wall = -1, tt = it.wake;
             for (let q = ir + 1; q < my; q++) { tt += ROWH / VIT; if (self.lit(q) && self.lights[q].left > tt + 0.05) { wall = q; break; } }
@@ -205,11 +229,13 @@
           return go(1);
         };
       };
+      // a person: the fair player's decisions, but each one reaches the thumb only after so many frames (27 = 0.45 s, 36 = 0.6 s)
+      const lag = (pol, n) => { const q = []; return () => { q.push(pol()); return q.length > n ? q.shift() : { down: false, x: AX * RES, y: 400 * RES }; }; };
       S.registerApi({
-        observe: () => ({ t: this.t, p: Math.round(this.p.y), row: this.myRow(), it: [Math.round(this.it.y), this.itRow(), this.it.frozen, this.itVisible()], moves: this.it.moves, passed: this.passed, smoke: Math.round(this.smokeY), open: +this.open.toFixed(1), lights: this.lights.map((L) => L.on ? (L.left < FLICK ? 2 : 1) : 0), left: this.lights.map((L) => +L.left.toFixed(1)) }),
+        observe: () => ({ t: this.t, calls: this.calls, p: Math.round(this.p.y), row: this.myRow(), it: [Math.round(this.it.y), this.itRow(), this.it.frozen, this.itVisible()], moves: this.it.moves, passed: this.passed, smoke: Math.round(this.smokeY), open: +this.open.toFixed(1), lights: this.lights.map((L, r) => this.lit(r) ? (this.flicker(r) ? 2 : 1) : 0), left: this.lights.map((L, r) => +this.remain(r).toFixed(1)) }),
         status: () => ({ state: this.state, score: (ROWS - 1 - this.myRow()) * 5 + (this.state === 'won' ? 100 : 0), time: this.t }),
         reset: (seed) => { S.seed = seed; this.scene.restart(); },
-        policies: { intended: make(), showcase: make(), fair: make('fair'), naive: make('naive'), lightonly: make('lightonly') },
+        policies: { intended: make(), showcase: make(), fair: make('fair'), naive: make('naive'), lightonly: make('lightonly'), tapper: make('tapper'), person: lag(make('fair'), 27), person60: lag(make('fair'), 36) },
       });
     }
 
@@ -233,7 +259,7 @@
           ctx.fillStyle = '#4a515d'; for (let k = 0; k < 3; k++) { ctx.fillRect(CX0 + 6 + k * 28, y + 4, 24, 5); ctx.fillRect(AX1 + 4 + k * 28, y + 4, 24, 5); }      // seat backs
         } else { ctx.strokeStyle = 'rgba(60,66,78,0.25)'; ctx.lineWidth = 1; ctx.strokeRect(AX0, y + 0.5, AX1 - AX0, ROWH - 1); }
         // the seatbelt sign over each side of the row
-        const sc = on && !blink ? (fl ? '#ffb347' : '#ffd23a') : '#1a1c22';
+        const sc = on && !blink ? (this.lights[r].call > 0 ? '#ffffff' : fl ? '#ffb347' : '#ffd23a') : '#1a1c22';      // a called row burns white
         ctx.fillStyle = sc; ctx.fillRect(CX0 - 2, y + 11, 6, 8); ctx.fillRect(CX1 - 4, y + 11, 6, 8);
         if (on && !blink) { ctx.fillStyle = 'rgba(255,210,58,0.16)'; ctx.fillRect(CX0 - 2, y + 9, 6, 12); ctx.fillRect(CX1 - 4, y + 9, 6, 12); }
         ctx.fillStyle = on ? '#6f7786' : '#2b3039'; ctx.font = '9px monospace'; ctx.textAlign = 'right'; ctx.fillText(String(r + 1), CX0 - 10, y + 19);
@@ -265,6 +291,8 @@
       ctx.fillStyle = '#07080b'; ctx.fillRect(0, 0, 360, 52);
       ctx.textAlign = 'left'; ctx.font = 'bold 11px monospace'; ctx.fillStyle = '#c8cedb'; ctx.fillText(`ROWS TO GO ${my}`, 10, 16);
       ctx.fillStyle = '#c8cedb'; ctx.fillText('SMOKE', 206, 16); ctx.fillStyle = '#3a404b'; ctx.fillRect(250, 7, 100, 10); ctx.fillStyle = sy - P.y < 90 ? '#ff7a6a' : '#8b93a5'; ctx.fillRect(250, 7, 100 * clamp(1 - (sy - Y0) / (YB + SMOKE0 - Y0), 0, 1), 10);
+      ctx.fillStyle = '#c8cedb'; ctx.font = 'bold 10px monospace'; ctx.textAlign = 'left'; ctx.fillText('CALLS', 250, 34);
+      for (let k = 0; k < C.CALLS; k++) { ctx.fillStyle = k < this.calls ? '#ffffff' : '#2b3039'; ctx.fillRect(292 + k * 14, 26, 10, 9); }
       ctx.fillStyle = '#8b93a5'; ctx.font = '10px monospace'; ctx.fillText(this.itVisible() ? `IT SITS IN ROW ${ir + 1}` : `LAST SEEN IN ROW ${it.seenRow + 1}. NOW: UNKNOWN`, 10, 32);
       // ---------- hints: only what applies right now ----------
       const line = (s, y, col) => { ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(8,9,12,0.85)'; const w = ctx.measureText(s).width + 14; ctx.fillRect(180 - w / 2, y - 12, w, 17); ctx.fillStyle = col; ctx.fillText(s, 180, y); };
@@ -277,8 +305,9 @@
         else if (this.flicker(my)) line('YOUR LIGHT IS GOING. MOVE', hy, '#ffb347');
         else if (sy - P.y < 70) line('THE SMOKE IS ON YOU. UP', hy, '#ff7a6a');
         else if (P.y < Y0 + 14 && this.open < DOOR) line('HOLD STILL. THE DOOR TAKES A MOMENT', hy, '#7fd88b');
-        else if (!this.itVisible() && !this.passed && it.moves > 0 && !this.lit(my) && this.t < 40) line('YOU ARE IN THE DARK AND IT IS LOOSE. FIND LIGHT', hy, '#ff7a6a');
+        else if (!this.itVisible() && !this.passed && it.moves > 0 && !this.lit(my) && this.t < 40) line(this.calls > 0 ? 'IN THE DARK, AND IT IS LOOSE. FIND LIGHT, OR TAP A ROW' : 'YOU ARE IN THE DARK AND IT IS LOOSE. FIND LIGHT', hy, '#ff7a6a');
         else if (this.t < 12) line('IT CANNOT CROSS A LIT ROW UNSEEN. A LIT ROW IS SAFE', hy, '#c8cedb');
+        else if (this.called === 0 && this.t < 24) line(this.touch ? 'TAP ANY ROW TO LIGHT IT FOR 2 S. YOU HAVE 3 CALLS' : 'CLICK ANY ROW TO LIGHT IT FOR 2 S (SPACE: THE ROW AHEAD). 3 CALLS', hy, '#c8cedb');
         else if (!this.itVisible() && !this.passed && it.moves > 0 && this.t < 30) line('IT IS LOOSE IN THE DARK. WAIT IN LIGHT, OR GO WHERE IT CANNOT BE', hy, '#c8cedb');
       } else if (this.state === 'ready') {
         ctx.fillStyle = 'rgba(8,9,12,0.84)'; ctx.fillRect(0, 52, 360, H);
@@ -286,7 +315,7 @@
         ctx.textAlign = 'center'; ctx.fillStyle = '#ffffff'; ctx.font = 'bold 22px monospace'; ctx.fillText('BLACK BOX', 180, y);
         ctx.fillStyle = '#8b93a5'; ctx.font = '12px monospace'; ctx.fillText('GREY TOY: ONE AISLE, NO ART', 180, y + 22);
         ctx.fillStyle = '#c8cedb'; ctx.font = 'bold 12px monospace';
-        ['THE PLANE IS DOWN. THE CABIN IS DARK.', 'ONLY THE SEATBELT SIGNS GIVE LIGHT.', 'SOMETHING SITS IN THE CABIN.', 'IT MOVES WHEN ITS ROW IS DARK. FAST.', 'IN A LIT ROW IT SITS STILL, AND YOU ARE SAFE.', 'SMOKE RISES FROM THE TAIL.', 'GET TO THE COCKPIT DOOR.'].forEach((str, k) => ctx.fillText(str, 180, y + 58 + k * 20));
+        ['THE PLANE IS DOWN. THE CABIN IS DARK.', 'ONLY THE SEATBELT SIGNS GIVE LIGHT.', 'SOMETHING SITS IN THE CABIN.', 'IT MOVES WHEN ITS ROW IS DARK. FAST.', 'IN A LIT ROW IT SITS STILL, AND YOU ARE SAFE.', 'TAP A ROW TO LIGHT IT FOR A MOMENT. THREE CALLS.', 'SMOKE RISES FROM THE TAIL.', 'GET TO THE COCKPIT DOOR.'].forEach((str, k) => ctx.fillText(str, 180, y + 58 + k * 20));
         ctx.fillStyle = Math.sin(t * 4) > -0.3 ? '#ffd23a' : '#8a6c36'; ctx.font = 'bold 15px monospace'; ctx.fillText(this.touch ? 'TAP TO START' : 'CLICK TO START', 180, y + 222);
       } else {
         const won = this.state === 'won', EY = Math.round(Math.min(H, 640) * 0.36);

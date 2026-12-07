@@ -29,13 +29,15 @@ RUN = """(pol) => {
     if (sc.state === 'lost' && sc.why.startsWith('IT') && it.wake > 0) bad.push('caught while it was still getting up');
     if (sc.smokeY < P.y - 4 && sc.state === 'playing') bad.push('alive inside the smoke');
     if (sc.open > 0 && !(P.y < Y0 + 14)) bad.push('door opening from afar');
+    if (sc.calls < 0 || sc.calls > 3 || sc.calls + sc.called !== 3) bad.push('calls miscounted');
+    for (let q = 0; q < ROWS; q++) if (sc.lights[q].call > 0 && !sc.lit(q)) bad.push('a called row is dark');
     if (Math.abs(P.th) < 0.05) { waitT += 1 / 60; maxWait = Math.max(maxWait, waitT); } else waitT = 0;
     if (!sc.lit(rowOf(P.y))) inDark += 1 / 60;
     if (passT < 0 && sc.passed) passT = sc.t;
     prevItY = it.y; prevLit = lit;
     if (bad.length > 5) break;
   }
-  return { state: A.status().state, why: sc.why, t: +sc.t.toFixed(1), row: rowOf(sc.p.y), moves: sc.it.moves, pass: +passT.toFixed(1), wait: +maxWait.toFixed(1), dark: +inDark.toFixed(1), bad: bad.slice(0, 3) };
+  return { state: A.status().state, why: sc.why, t: +sc.t.toFixed(1), row: rowOf(sc.p.y), moves: sc.it.moves, pass: +passT.toFixed(1), wait: +maxWait.toFixed(1), dark: +inDark.toFixed(1), called: sc.called, bad: bad.slice(0, 3) };
 }"""
 errors = []
 with serve_repo() as base, sync_playwright() as p:
@@ -56,6 +58,7 @@ with serve_repo() as base, sync_playwright() as p:
         for r in res:
             if r['state'] != 'won': k = (r['why'] or r['state']).split(' IN ROW')[0]; why[k] = why.get(k, 0) + 1
         pt = sorted(r['pass'] for r in res if r['pass'] >= 0)
-        print(f"{pol:10s} won {len(won):3d}/{runs}  time {ts[0] if ts else '-'}-{ts[len(ts)//2] if ts else '-'}-{ts[-1] if ts else '-'}s  passed it in {len(pt)} runs at {pt[len(pt)//2] if pt else '-'}s  longest wait {max(r['wait'] for r in res)}s  lost: {why}  bad: {[r['bad'] for r in res if r['bad']][:2]}")
+        calls = sum(r['called'] for r in res) / len(res)
+        print(f"{pol:10s} won {len(won):3d}/{runs}  calls {calls:.1f}  time {ts[0] if ts else '-'}-{ts[len(ts)//2] if ts else '-'}-{ts[-1] if ts else '-'}s  passed it in {len(pt)} runs at {pt[len(pt)//2] if pt else '-'}s  longest wait {max(r['wait'] for r in res)}s  lost: {why}  bad: {[r['bad'] for r in res if r['bad']][:2]}")
     b.close()
 print('errors', sorted(set(errors))[:5])
