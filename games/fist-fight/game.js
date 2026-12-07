@@ -37,7 +37,7 @@
   const WALK = 60, E_WALK = 46, E_BACK = 36;                  // steps, in the same units per second
   const E_LUNGE = 110;                                        // he throws his weight in behind the big punch
   const DRAG = 8;                                             // how fast a shove dies out
-  const SLIDE = 18, FOLLOW = 46;                              // the left thumb: past SLIDE pixels sideways you walk; the centre follows a thumb that wanders
+  const SLIDE = 18, FOLLOW = 26;                              // the left thumb: past SLIDE pixels sideways you walk; the centre follows a thumb that wanders
 
   S.defineSfx('jab', [{ type: 'noise', at: 0, dur: 0.05, vol: 0.22 }, { type: 'sine', f0: 190, f1: 90, at: 0, dur: 0.08, vol: 0.26 }]);
   S.defineSfx('hook', [{ type: 'noise', at: 0, dur: 0.1, vol: 0.32 }, { type: 'sine', f0: 150, f1: 50, at: 0, dur: 0.16, vol: 0.36 }]);
@@ -82,7 +82,7 @@
       this.buf = 0; this.comboT = 0; this.blockedRow = 0; this.heldT = 0;
       this.fx = []; this.shake = 0; this.freeze = 0; this.slow = 0; this.msg = null; this.count = 0; this.countT = -9;
       this.landed = 0; this.taken = 0; this.blocks = 0; this.bounced = 0; this.cuts = 0; this.broken = 0; this.dodged = 0; this.air = 0;
-      this.ctl = { guard: false, move: 0 }; this.touchPunch = -9; this.lp = null; this.lx = 0;
+      this.note = null; this.ctl = { guard: false, move: 0 }; this.touchPunch = -9; this.lp = null; this.lx = 0;
       this.keys = !S.fixed && this.input.keyboard ? this.input.keyboard.addKeys('A,D,S,LEFT,RIGHT,DOWN,SHIFT,ENTER') : null;
       if (!S.fixed && this.input.keyboard) {
         ['SPACE', 'J', 'K', 'L', 'UP', 'W'].forEach((c) => { this.input.keyboard.off('keydown-' + c); this.input.keyboard.on('keydown-' + c, (ev) => { if (!ev.repeat) this.tapPunch(); }); });
@@ -136,7 +136,7 @@
       const P = this.p, E = this.e, kind = P.kind;
       if (E.st === 'ko') return;
       if (this.gap() > REACH) {      // too far away: it hits air
-        P.combo = 0; this.air += 1;
+        P.combo = 0; this.air += 1; this.note = { who: -1, t: this.t };
         if (!S.fixed && E.st !== 'reel' && (seen.far += 1) <= 2) this.say('TOO FAR. STEP IN FIRST.', 1.4);
         return;
       }
@@ -168,7 +168,7 @@
       const last = big || E.left === 0;
       if (this.gap() > REACH) {
         // you are not there: it hits air, and a man who misses his last punch is open
-        this.dodged += 1; E.missed = true;
+        this.dodged += 1; E.missed = true; this.note = { who: 1, t: this.t };
         if (big) E.lastBig = true;
         if (last) {
           this.set(E, 'miss', big ? E_MISSBIG : E_MISS, big ? 'big' : ''); this.blockedRow = 0;
