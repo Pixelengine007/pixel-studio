@@ -305,7 +305,7 @@
     for (let f = 0; f <= NF; f++) {
       const y = fy(f), lobby = f === 0;
       // the slab between this floor and the one above: a stone edge, a dark underside
-      R(12, y - 23, 340, 6, 'stone', (px, py) => (g.top(py, y - 23) ? 4 : g.bot(py, y - 23, 6) ? 1 : 2), 1);
+      R(12, y - 23, 340, 6, 'ink', (px, py) => (g.top(py, y - 23) ? 2 : 0), 1);
       // the corridor: wallpaper with a sparse motif, a dado rail, panelled wainscot, a carpet with a gold border
       const paperR = lobby ? 'rose' : f % 3 === 0 ? 'velvet' : f % 3 === 1 ? 'paper' : 'rose';
       R(CX0, y - 17, GX - CX0, 21, paperR, (px, py) => { const r = fl(wy(py) - (y - 17)), c = fl(wx(px) - CX0); if (r === 0) return 4; if (r === 1) return 1; const m = ((c + (fl(r / 8) % 2) * 8) % 16), q = r % 8; return (m === 4 && (q === 3 || q === 5)) || ((m === 3 || m === 5) && q === 4) ? 1 : 2; });
@@ -337,8 +337,13 @@
       R(114, y - 15, 4, 2, 'gold', 3); R(115, y - 13, 2, 3, 'gold', 2);      // the sconce's bracket, left of the landing window; its shade is drawn each frame, lit or dark
       R(GX, y - 17, 6, 34, 'stone', 1);      // behind the landing gate (the bars are drawn each frame)
       // the shaft: stone, two guide rails, the counterweight's rail
-      R(SX0, y - 17, SX1 - SX0, 34, 'stone', (px, py) => (fl(wy(py)) % 12 === 0 ? 0 : ((fl(wx(px)) + (fl(wy(py)) >> 3) * 5) % 17) === 0 ? 0 : 1));
-      R(SX0 + 2, y - 17, 2, 34, 'rock', (px) => (wx(px) >= SX0 + 3 ? 4 : 2)); R(SX1 - 4, y - 17, 2, 34, 'rock', (px) => (wx(px) >= SX1 - 3 ? 4 : 2)); R(SX1 - 10, y - 17, 1, 34, 'rock', 2);
+      R(SX0, y - 17, SX1 - SX0, 34, 'cream', (px, py) => (fl(wy(py)) % 34 === 16 ? 1 : 2));      // the well's far wall: pale plaster, a dado line
+      { const up = f % 2 === 0, x0 = SX0 + 6, x1 = SX1 - 6, w = x1 - x0, n = 9;      // a flight of stairs from this landing to the one above, zig-zagging floor by floor
+        for (let k = 0; k < n; k++) { const sx = up ? x0 + k * w / n : x1 - (k + 1) * w / n, sy = y + 11 - (k + 1) * 34 / n; R(sx, sy, w / n + 0.5, 34 / n - 1.2, 'cream', (px, py) => (g.top(py, sy) ? 3 : 1)); }
+        for (let k = 0; k <= n; k++) { const sx = up ? x0 + k * w / n : x1 - k * w / n, sy = y + 11 - k * 34 / n; R(sx - 0.5, sy - 9, 1, 9, 'wood', 1); }      // balusters
+        g.line(up ? x0 : x1, y + 2, up ? x1 : x0, y - 32, 'wood', 2, 1.2);      // the handrail
+      }
+      R(SX0, y - 17, 3, 34, 'ink', 0); R(SX1 - 3, y - 17, 3, 34, 'ink', 0); R(SX1 - 10, y - 17, 1, 34, 'ink', 1);      // the guide rails and the counterweight's rail, black, in front of the well
       R(SX1, y - 17, IX0 - SX1, 34, 'stone', (px) => (g.left(px, SX1) ? 0 : g.right(px, SX1, IX0 - SX1) ? 3 : 2));
       // the indicator wall: wallpaper, a brass plate with the floor's number, the bell, and beyond it a window on the night
       R(IX0, y - 17, WX1 + 8 - IX0, 34, 'paper', (px, py) => { const r = wy(py) - (y - 17); return g.top(py, y - 17) ? 3 : r < 2 ? 1 : r > 28 ? 1 : r > 27 ? 3 : 2; });
@@ -352,6 +357,13 @@
       [WX0 - 1, WX1 - 5].forEach((cx) => R(cx, y - 15, 6, 25, 'wine', (px, py) => (fl(wx(px) - cx) % 3 === 0 ? 1 : g.top(py, y - 15) ? 3 : 2)));
       R(WX0 - 2, y + 10, WX1 - WX0 + 4, 2, 'cream', (px, py) => (g.top(py, y + 10) ? 4 : 2));
       if (f === 9) g.ell(WX0 + 26, y - 6, 4, 4, 'cream', (px, py, nx, ny) => (nx * 0.5 - ny * 0.6 > -0.25 ? 5 : 4), 0, 1);
+    }
+    { const cx = SX0 + 34, cy = fy(9) + 18, top = fy(NF) - 21;      // the chandelier: chain, brass arms, candles; its glow on the plaster is static, so it is drawn here
+      R(cx - 0.5, top, 1, cy - 10 - top, 'ink', 1);
+      for (let r = 0; r < 12; r++) { const w = 3 + r * 0.9, py = cy - 10 + r; R(cx - w, py, 2 * w, 1, 'gold', (px) => { const u = (wx(px) - cx) / w; return u > 0.3 ? 3 : u < -0.5 ? 1 : 2; }); }
+      R(cx - 14, cy + 2, 28, 2, 'gold', (px, py) => (g.top(py, cy + 2) ? 4 : 2)); R(cx - 10, cy + 4, 20, 1, 'gold', 1);
+      [-12, -6, 0, 6, 12].forEach((d) => { R(cx + d - 1, cy - 3, 2, 5, 'cream', 3); R(cx + d - 1, cy - 6, 2, 3, 'fire', (px, py) => (g.top(py, cy - 6) ? 5 : 4), 1); });
+      for (let qy = Math.round((cy - 24 - WY0) * K); qy < Math.round((cy + 26 - WY0) * K); qy++) for (let qx = Math.round((SX0 + 3) * K); qx < Math.round((SX1 - 3) * K); qx++) { const px = qx / K, py = qy / K + WY0, d2 = (px - cx) * (px - cx) * 0.6 + (py - cy) * (py - cy); if (d2 < 420) { const i = qy * BW + qx; if ((wb.R[i] === RI.cream || wb.R[i] === RI.wood) && wb.EM[i] === 0) wb.S[i] = Math.min(5, wb.S[i] + 1); } }
     }
     return { K, BW, BH, wb };
   }
@@ -401,9 +413,9 @@
           const cx = wx + px0, roofs = 16 + fbm(cx * 0.012, 3) * 14 + (((cx / 23) | 0) % 3) * 4, f = Math.round((Y0 - wy) / FH), local = (wy - fy(f)) + 4 + py0 * 0.2;      // roof line in window rows, below which the city stands
           if (local > roofs * 0.55 - 4) { const win = hash(((cx / 5) | 0) * 31 + ((local / 4) | 0) * 7, 21); if (win > 0.93 && Math.floor(cx) % 5 === 2 && Math.floor(local) % 4 === 1) { R8[i] = RI.fire; S8[i] = 2; } else { R8[i] = RI.hill; S8[i] = local > roofs * 0.55 + 4 ? 0 : 1; } }
           else if (local > roofs * 0.55 - 8) { R8[i] = RI.fog; S8[i] = 3; } } }
-      for (let k = 0; k < 3; k++) { const wyb = WY0 + ((t * (4 + k * 1.3) + k * 260) % (WY1 - WY0)), hb = 9 + k * 3;      // mist bands in the shaft, behind the cables and the cage
-        for (let r = 0; r < hb; r++) { const sy = Math.round(Y(wyb + r)); if (sy < BY || sy >= H) continue; const e = Math.min(r, hb - 1 - r), sh = e < 2 ? 0 : 1, wobble = Math.sin(t * 0.7 + k) * 5, ins = e < 1 ? 9 : e < 3 ? 4 : 0;      // soft, rounded ends, the whole band drifting
-          for (let x = Math.round(X(SX0 + 4 + ins + wobble)), x1 = Math.round(X(SX1 - 4 - ins + wobble)); x < x1; x++) { if (x < 0 || x >= W) continue; const i = sy * W + x; if (R8[i] === RI.stone || R8[i] === RI.rock) { R8[i] = RI.fog; S8[i] = sh; EM8[i] = 1; } } } }
+      for (let k = 0; k < 3; k++) { const wyb = WY0 + ((t * (4 + k * 1.3) + k * 260) % (WY1 - WY0)), hb = 6 + k * 2;      // mist bands in the shaft, behind the cables and the cage
+        for (let r = 0; r < hb; r++) { const sy = Math.round(Y(wyb + r)); if (sy < BY || sy >= H) continue; const e = Math.min(r, hb - 1 - r), sh = 2, wobble = Math.sin(t * 0.7 + k) * 5, ins = e < 1 ? 9 : e < 3 ? 4 : 0;      // soft, rounded ends, the whole band drifting
+          for (let x = Math.round(X(SX0 + 4 + ins + wobble)), x1 = Math.round(X(SX1 - 4 - ins + wobble)); x < x1; x++) { if (x < 0 || x >= W) continue; const i = sy * W + x; if (R8[i] === RI.cream || R8[i] === RI.wood) { R8[i] = RI.fog; S8[i] = sh; EM8[i] = 1; } } } }
       for (let k = 0; k < 14; k++) { const a = t * (0.15 + k * 0.021) + k * 1.7, dx = Math.cos(a) * 22 + Math.sin(a * 2.3) * 6, dy = Math.sin(a * 0.8) * 10 + ((t * 2 + k * 9) % 26) - 13; g.rect(LAMPX + dx, cy - 10 + dy, 0.5, 0.5, 'cream', 3, 0, 1); } }
     // the lamps: a sconce in every corridor, lit or not; the lobby's chandelier; the bells; the board's windows
     for (let f = 0; f <= NF; f++) {
@@ -481,7 +493,8 @@
         const z = inFloor ? colZ[x] : 0, s0 = em === 2 ? 0 : S8[i]; let sh, lut = COL32;
         if (z === 0 || em === 3) sh = s0 - dim;
         else if (z === 1) { if (lobby) { const d2 = colDL[x] + dy2; sh = s0 + (d2 < 500 ? 3 : d2 < 2400 ? 2 : d2 < 7200 ? 1 : 0) - 1 - dim + dawn; } else if (lit) { const d2 = colD[x] + dy2, warm = d2 < 500 ? 3 : d2 < 2400 ? 2 : d2 < 7200 ? 1 : 0; sh = s0 + warm - 1 - dim; if (warm === 0 && colM[x]) { sh = s0 - 2 + (ID[i] ? 0 : colM[x]) - dim; lut = COLD32; } } else { const lc = nearCar ? (L[i] + 0.4) | 0 : 0, moon = ID[i] ? 0 : colM[x]; sh = s0 - 2 + Math.max(lc, moon) - dim; if (lc < 1) lut = COLD32; } }
-        else { const lc = (L[i] + 0.3) | 0; sh = s0 - (z === 3 ? 1 : 2) + lc - dim; if (lc < 1) lut = COLD32; }
+        else if (z === 2) { const lc = (L[i] + 0.3) | 0; if (ID[i] || em === 3) { sh = s0 - 2 + lc - dim; if (lc < 1) lut = COLD32; } else if (lc >= 2) { sh = s0 + lc - 2 - dim; } else { sh = s0 - 1 + (wy < fy(8) ? 1 : 0) - dim; lut = COLD32; } }      // the cage and its people by the cage's own lamp; the well's wall pale under the skylight, warm only close to the lamp
+        else { const lc = (L[i] + 0.3) | 0; sh = s0 - 1 + lc - dim; if (lc < 1) lut = COLD32; }
         if (em === 2) sh = 0;
         o32[i] = lut[r * 6 + (sh < 0 ? 0 : sh > 5 ? 5 : sh)];
       }

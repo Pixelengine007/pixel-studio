@@ -590,3 +590,10 @@ Blind players, 60 lakes each, measured while other work was running: straight wa
 - Also: a far city behind every window that slides against the hotel as the view moves (parallax, 0.45 of the camera), with black roofs, a fog band at the horizon and a few lit windows; three mist bands drifting through the shaft (emissive, dark blue, rounded ends); dust turning in the cage lamp; moonlight spilling from the windows onto wall and carpet (cold, up to +1), which people do not receive, so they stay dark.
 - Rules untouched. Bot test: trivial players 0 of 8, intended 8 of 8. Real touch 9 of 9 on 390x844. Bundle on three screens, no errors. Published to the same page (sha256 of the tested file checked).
 - Not checked: a real phone (the pale windows may read differently on an OLED), the mist in motion, sound.
+
+## 2026-12-07 (22:24) — Floor Thirteen: depth pass 2, on "it can look much better"
+- Judged the first pass against his reference before touching anything: still a grid of near-black boxes; no value range (far should be pale, near black); the shaft a flat dark column; no big silhouette.
+- **The shaft is now an open stairwell:** a pale plaster well behind the cage, lit cold from the skylight (paler above floor 8), stairs zig-zagging up it floor by floor with handrail and balusters, a chandelier on a long chain between floors 9 and 8 (candles emissive, a clean one-step glow on the plaster), the guide rails black in front. The floor slabs are the nearest layer: near-black with one lit edge. The cage and its people are lit by the cage's own lamp; the well wall takes that lamp only close by. Haze bands pale and soft.
+- First try put the cage in the cold branch (porter and guest went dark) and the chandelier's glow was drawn per world unit (a dotted pattern at 2x, the speckle he hates): both fixed; the glow is drawn per pixel.
+- Rules untouched. Bot test: trivial 0 of 8, intended 8 of 8. Bundle on three screens, no errors; touch 9 of 9 on 390x844. Published to the same page; sha256 checked.
+- Not checked: a real phone, the look in motion (the cage passing the chandelier and the stairs), sound.
