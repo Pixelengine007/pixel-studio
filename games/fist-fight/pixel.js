@@ -167,6 +167,8 @@
     stunB: P({ hx: 1, hy: 60, lean: 0.2, head: 0.38, ff: [21, 81], nf: [9, 79], eye: 1 }),
     reel: P({ hx: -14, hy: 62, lean: -0.34, head: -0.5, ff: [22, 130], nf: [-22, 108], fa: 6, fl: 10, na: -22, eye: 1, mouth: 1 }),
     floored: P({ hx: -16, hy: 55, lean: -0.42, head: -0.6, ff: [20, 122], nf: [-26, 96], fa: 8, fl: 13, na: -24, eye: 1, mouth: 1 }),
+    miss: P({ hx: 9, hy: 57, lean: 0.5, tw: 1, head: 0.32, nf: [47, 72], ff: [27, 88], fa: 23, na: -9, nl: 2, mouth: 1 }),
+    missBig: P({ hx: 12, hy: 53, lean: 0.66, tw: 1, head: 0.36, nf: [44, 56], ff: [24, 80], fa: 25, na: -6, nl: 3, mouth: 1 }),
     win: P({ hx: 0, hy: 70, lean: 0.0, head: -0.22, ff: [21, 152], nf: [-5, 150], fa: 12, na: -12, mouth: 1 }),
     down: P({ hx: 0, hy: 69, lean: -0.06, head: -0.3, ff: [22, 92], nf: [10, 78], fa: 6, na: -4, eye: 1, mouth: 1 }),
   };
@@ -175,7 +177,9 @@
     const t = f.t, T = sc.t, d = f.dur || 1, his = f === sc.e, tell = his ? sc.k.tell : P_START;
     const bob = Math.sin(T * 5.2 + (his ? 1.7 : 0)), sway = Math.sin(T * 2.3 + (his ? 0.9 : 0));
     const g = P({ hx: sway * 1.3, hy: G.hy + bob * 1.1, ff: [G.ff[0] + sway * 0.8, G.ff[1] - bob * 0.9], nf: [G.nf[0] + sway * 0.4, G.nf[1] - bob * 0.7] });
-    const ext = (kind) => POSE[kind === 'jab' ? 'jab' : kind === 'cross' ? 'cross' : 'hook'];
+    // a fist stops at the other man's face: closer in, the arm stays bent
+    const D = sc.e.pos - sc.p.pos, lim = (q, far) => { const k = far ? 'ff' : 'nf', mx = D - 15; if (q[k][0] <= mx) return q; const r = Object.assign({}, q); r[k] = [mx, q[k][1]]; r.hx = q.hx - (q[k][0] - mx) * 0.4; return r; };
+    const ext = (kind) => lim(POSE[kind === 'jab' ? 'jab' : kind === 'cross' ? 'cross' : 'hook'], kind === 'jab');
     let p;
     switch (f.st) {
       case 'punch': {
@@ -199,7 +203,8 @@
       case 'reel': p = mix(POSE.reel, g, ease((t / d - 0.5) / 0.5)); break;
       case 'floored': p = t / d < 0.2 ? mix(POSE.hit, POSE.floored, out(t / d / 0.2)) : mix(POSE.floored, g, ease((t / d - 0.55) / 0.45)); break;
       case 'windup': { p = mix(g, POSE.wind, out(t / 0.24)); const q = sat(t / d); p.hx += Math.sin(t * 46) * 0.7 * q; p.lean -= 0.06 * q; p.nf = [p.nf[0] - 3 * q, p.nf[1] + Math.sin(t * 46) * 0.8]; break; }
-      case 'swing': { const u = (t - E_SWING) / (d - E_SWING); p = t < E_SWING ? mix(POSE.wind, POSE.swing, inn(t / E_SWING)) : u < 0.3 ? mix(POSE.swing, POSE.swingThru, out(u / 0.3)) : mix(POSE.swingThru, g, ease((u - 0.3) / 0.7)); break; }
+      case 'swing': { const u = (t - E_SWING) / (d - E_SWING), sw = lim(POSE.swing, false); p = t < E_SWING ? mix(POSE.wind, sw, inn(t / E_SWING)) : u < 0.3 ? mix(sw, POSE.swingThru, out(u / 0.3)) : mix(POSE.swingThru, g, ease((u - 0.3) / 0.7)); break; }
+      case 'miss': { const u = t / d, big = f.kind === 'big', m = big ? POSE.missBig : POSE.miss, w = Math.sin(t * 13) * 0.04; p = u < 0.16 ? mix(big ? POSE.swing : POSE.cross, m, out(u / 0.16)) : u < 0.74 ? P(Object.assign({}, m, { lean: m.lean + w, hx: m.hx + w * 30 })) : mix(m, g, ease((u - 0.74) / 0.26)); break; }      // he has hit air and stumbles after his own fist
       case 'ko': { p = mix(POSE.hit, POSE.down, out(t / 0.25)); p.rot = (Math.PI / 2) * inn(t / 0.5); const b = t - 0.5; p.bounce = b > 0 ? 5 * Math.abs(Math.sin(b * 10)) * Math.exp(-b * 5) : 0; break; }
       case 'win': { const u = ease((t - 0.35) / 0.45); p = mix(g, POSE.win, u); p.hy += Math.abs(Math.sin(Math.max(0, t - 0.8) * 5.5)) * 3 * u; break; }
       default: {
@@ -213,9 +218,14 @@
     // a fresh hit snaps the head back, whatever else he is doing
     const h = sat(1 - (T - f.hurt) / 0.14);
     if (h > 0 && f.st !== 'ko') { p.head -= 0.3 * h; p.hx -= 3 * h; p.eye = 1; }
-    // pushed across the floor he steps instead of sliding
-    const v = Math.abs(f.vx);
-    if (v > 18 && f.st !== 'ko') { const s = sat((v - 18) / 50), ph = f.x * 0.75; p.fl += Math.max(0, Math.sin(ph)) * 5 * s; p.nl += Math.max(0, -Math.sin(ph)) * 5 * s; }
+    // walking, or shoved across the floor: each foot stays where it stands while the body passes over it, then swings to catch up
+    if (rs.step > 0.01 && f.st !== 'ko') {
+      const cyc = -f.pos * f.side / 21, a = rs.step;
+      const foot = (sh) => { const u = ((cyc + sh) % 1 + 1) % 1; if (u < 0.68) return [7 * (1 - 2 * u / 0.68), 0]; const w = (u - 0.68) / 0.32; return [7 * (2 * w - 1), Math.sin(w * Math.PI) * 5]; };
+      const A = foot(0), B = foot(0.5);
+      p.fa += A[0] * a; p.fl += A[1] * a; p.na += B[0] * a; p.nl += B[1] * a; p.hy -= (A[1] + B[1]) * 0.12 * a;
+      p.lean += clamp(-(f.walk + f.vel) * f.side / 60, -1, 1) * 0.05 * a;
+    }
     if (p.eye < 0.5 && (T * 0.31 + (his ? 0.43 : 0)) % 1 < 0.03) p.eye = 1;      // a blink
     return p;
   }
@@ -388,24 +398,24 @@
   let C = null;
   function frame(sc, ctx) {
     const VH = sc.H; if (!C || C.VH !== VH) C = build(VH, ctx);
-    if (!C.rs || C.rs.sc !== sc) C.rs = { sc, mid: sc.mid, pb: 0, T: sc.t, man: [{ st: '', t: 0, from: null, pose: null }, { st: '', t: 0, from: null, pose: null }] };
+    if (!C.rs || C.rs.sc !== sc) C.rs = { sc, pb: 0, T: sc.t, man: [{ st: '', t: 0, from: null, pose: null, step: 0 }, { st: '', t: 0, from: null, pose: null, step: 0 }] };
     const rs = C.rs, T = sc.t, oy = C.oy, P0 = sc.p, E0 = sc.e, dT = clamp(T - rs.T, 0, 0.05); rs.T = T;
     F32 = C.f32; FH = VH;
-    rs.mid += (sc.mid - rs.mid) * Math.min(1, dT * 7);
     rs.pb += ((P0.st === 'guard' && P0.block ? 1 : 0) - rs.pb) * Math.min(1, dT * 22);
 
     F32.set(C.bg32);
 
     // where the two stand
-    const Y = oy + FLOOR, cx = 180 + rs.mid * 0.45;
-    let px0 = cx - DIST * Z / 2 - P0.x * Z, ex0 = cx + DIST * Z / 2 + E0.x * Z;
+    const Y = oy + FLOOR;
+    let px0 = 180 + P0.pos * Z, ex0 = 180 + E0.pos * Z;
     const fall = (f, x, lo, hi) => (f.st === 'ko' ? x + (clamp(x, lo, hi) - x) * inn(f.t / 0.5) : x);      // a man going down stays inside the picture
     if (E0.st === 'ko') { ex0 = fall(E0, ex0, -40, 166); px0 += (Math.min(px0, ex0 - 64) - px0) * inn(E0.t / 0.5); }
     if (P0.st === 'ko') { px0 = fall(P0, px0, 194, 400); ex0 += (Math.max(ex0, px0 + 64) - ex0) * inn(P0.t / 0.5); }
     const SOFT = { punch: 0.06, guard: 0.09, windup: 0.08, swing: 0, win: 0.12 };
     const posed = (f, n, block) => {
-      let p = poseOf(f, sc, { block });
       const m = rs.man[n];
+      m.step += ((Math.abs(f.walk) > 1 || Math.abs(f.vel) > 14 ? 1 : 0) - m.step) * Math.min(1, dT * 12);
+      let p = poseOf(f, sc, { block, step: m.step });
       if (m.st !== f.st || f.t < m.t - 0.001) { m.from = m.pose; m.st = f.st; }
       m.t = f.t;
       const d = SOFT[f.st] || 0;
@@ -426,7 +436,7 @@
 
     // stars round the head of a man who is open
     [[P0, mr], [E0, hr]].forEach(([f, r]) => {
-      if (f.st === 'stun' || (f === E0 && f.st === 'recoil' && f.t > 0.08)) for (let i = 0; i < 3; i++) { const an = T * 7 + i * TAU / 3; star(r.top[0] + Math.cos(an) * 13, r.top[1] - 7 + Math.sin(an) * 4, RI.gold, Math.sin(an) > 0 ? 5 : 4); }
+      if (f.st === 'stun' || (f === E0 && (f.st === 'recoil' || f.st === 'miss') && f.t > 0.08)) for (let i = 0; i < 3; i++) { const an = T * 7 + i * TAU / 3; star(r.top[0] + Math.cos(an) * 13, r.top[1] - 7 + Math.sin(an) * 4, RI.gold, Math.sin(an) > 0 ? 5 : 4); }
     });
     // sparks
     sc.fx.forEach((q) => {
@@ -451,7 +461,7 @@
     ctx.fillStyle = low ? '#ec5550' : '#ffd23a'; if (hp > 0) ctx.fillRect(right ? x + 3 + iw - hp : x + 3, y + 3, hp, 3);
     ctx.fillStyle = low ? '#86142a' : '#aa6010'; if (hp > 0) ctx.fillRect(right ? x + 3 + iw - hp : x + 3, y + 10, hp, 2);
   }
-  function button(ctx, x, y, w, h, on, label, kind) {
+  function button(ctx, x, y, w, h, on, label, kind, move) {
     ctx.globalAlpha = on ? 0.95 : 0.6;
     ctx.fillStyle = '#04030a'; ctx.fillRect(x + 2, y, w - 4, h); ctx.fillRect(x, y + 2, w, h - 4);
     ctx.fillStyle = on ? (kind ? '#86142a' : '#10484e') : '#181426'; ctx.fillRect(x + 2, y + 2, w - 4, h - 4);
@@ -462,6 +472,10 @@
     if (kind) { ctx.fillRect(cx - 9, cy - 6, 15, 12); ctx.fillRect(cx - 11, cy - 4, 2, 9); ctx.fillRect(cx + 6, cy - 3, 4, 8); ctx.fillStyle = '#04030a'; for (let q = 0; q < 3; q++) ctx.fillRect(cx - 5 + q * 4, cy - 6, 1, 6); ctx.fillRect(cx - 9, cy + 1, 15, 1); }
     else { ctx.fillRect(cx - 9, cy - 8, 18, 10); ctx.fillRect(cx - 8, cy + 2, 16, 3); ctx.fillRect(cx - 6, cy + 5, 12, 2); ctx.fillRect(cx - 3, cy + 7, 6, 2); ctx.fillStyle = '#04030a'; ctx.fillRect(cx - 1, cy - 6, 2, 11); ctx.fillRect(cx - 6, cy - 3, 12, 2); }
     text(ctx, label, cx, y + h - 17, 2, col);
+    if (!kind) for (let sd = -1; sd <= 1; sd += 2) {      // the two arrows: slide the thumb to step
+      const ax = cx + sd * (w / 2 - 12), lit = move === sd; ctx.globalAlpha = lit ? 1 : 0.7; ctx.fillStyle = lit ? '#ffd23a' : '#9494a8';
+      for (let q = 0; q < 6; q++) ctx.fillRect(ax + sd * (2 - q), cy - q, 1, q * 2 + 1);
+    }
     ctx.globalAlpha = 1;
   }
   function ui(sc, ctx, C) {
@@ -470,7 +484,7 @@
     panel(ctx, 163, 6, 34, 23); text(ctx, sc.level, 180, 11, 2, '#ffd23a');
     text(ctx, 'YOU', 10, 29, 2, '#e6e6f0', '#04030a', 'left'); text(ctx, 'HIM', 350, 29, 2, '#e6e6f0', '#04030a', 'right');
     const by = VH - 74;
-    button(ctx, 8, by, 104, 64, sc.touchBlock, 'GUARD', 0); button(ctx, 248, by, 104, 64, T - sc.touchPunch < 0.12, 'PUNCH', 1);
+    button(ctx, 8, by, 116, 64, sc.ctl.guard, 'GUARD', 0, sc.ctl.move); button(ctx, 248, by, 104, 64, T - sc.touchPunch < 0.12, 'PUNCH', 1, 0);
     if (sc.state === 'playing' && sc.wait <= 0) {
       // the big punch is on its way
       if (E0.st === 'windup' && rs.him) { const on = Math.floor(T * 12) % 2; text(ctx, '!', rs.him.top[0], rs.him.top[1] - 44, 5, on ? '#ffd23a' : '#ec5550'); }
@@ -482,11 +496,11 @@
       ctx.globalAlpha = 0.62; ctx.fillStyle = '#04030a'; ctx.fillRect(0, 0, W, VH); ctx.globalAlpha = 1;
       const y = C.oy + 96;
       text(ctx, 'FIST FIGHT', 180, y, 5, '#ffd23a');
-      panel(ctx, 30, y + 62, 300, 150);
-      text(ctx, 'HOLD LEFT: GUARD UP', 180, y + 76, 2, '#56bab0'); text(ctx, 'TAP RIGHT: PUNCH', 180, y + 96, 2, '#ec5550');
-      text(ctx, 'HIS GUARD IS UP TOO.', 180, y + 126, 2, '#e6e6f0'); text(ctx, 'HIT HIM WHEN HE STAGGERS', 180, y + 144, 2, '#e6e6f0');
-      text(ctx, 'OR WINDS UP A BIG ONE.', 180, y + 162, 2, '#e6e6f0'); text(ctx, 'A, D OR ARROW KEYS WORK TOO', 180, y + 188, 2, '#9494a8');
-      if (Math.floor(T * 2.2) % 2 === 0) text(ctx, 'TAP TO FIGHT', 180, y + 240, 3, '#fff8ea');
+      panel(ctx, 22, y + 62, 316, 188);
+      text(ctx, 'LEFT THUMB STILL: GUARD', 180, y + 76, 2, '#56bab0'); text(ctx, 'LEFT THUMB SLIDES: STEP', 180, y + 94, 2, '#ffd23a'); text(ctx, 'RIGHT THUMB TAPS: PUNCH', 180, y + 112, 2, '#ec5550');
+      text(ctx, 'HIS GUARD IS UP TOO.', 180, y + 142, 2, '#e6e6f0'); text(ctx, 'HIT HIM WHEN HE STAGGERS,', 180, y + 160, 2, '#e6e6f0');
+      text(ctx, 'MISSES, OR WINDS UP.', 180, y + 178, 2, '#e6e6f0'); text(ctx, 'KEYS: ARROWS, DOWN, SPACE', 180, y + 208, 2, '#9494a8');
+      if (Math.floor(T * 2.2) % 2 === 0) text(ctx, 'TAP TO FIGHT', 180, y + 276, 3, '#fff8ea');
     }
     if (sc.state === 'won' || sc.state === 'lost') {
       const a = sc.endT, won = sc.state === 'won';

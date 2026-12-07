@@ -1,12 +1,14 @@
 // FIST FIGHT (working name): a plain 1 vs 1 fist fight, seen from the side. Thomas, 7 Dec 2026:
 // "needs to be a 1 vs 1 fist fight ... first it needs to be a simpel 1 vs 1 fist fight ... we will later add more things".
-// Two buttons and nothing else:
-//   - hold LEFT  : guard up. A guard stops his quick punches.
-//   - tap RIGHT  : punch. Three in a row: jab, cross, hook.
-// The whole fight in three sentences:
+// Added on his "Let me walk" (7 Dec, 23:21): both men can step forward and back, and a punch only lands within reach.
+//   - LEFT thumb, held still : guard up. A guard stops his quick punches.
+//   - LEFT thumb, slid sideways : step back or step in (the guard is down while you walk).
+//   - RIGHT thumb, tap : punch. Three in a row: jab, cross, hook.
+// The whole fight in four sentences:
 //   - His guard is up, so a punch thrown at it bounces off and he hits you back.
-//   - He is OPEN when his last punch has bounced off your guard (he staggers), and while he winds up his big punch.
-//   - The big punch breaks a guard. Hit him before it comes.
+//   - He is OPEN when his last punch has bounced off your guard, when it has missed because you stepped back, and while he winds up his big punch.
+//   - The big punch breaks a guard. Hit him before it comes, or step out of its way.
+//   - Stepping back costs floor: with the edge of the screen behind you there is nowhere left to go.
 // The picture is drawn by pixel.js (window.FFPixel). Rules and picture are kept apart: pixel.js only reads.
 (function () {
   'use strict';
@@ -21,13 +23,21 @@
   const BUF = 0.2;                                            // a tap is remembered this long
   const E_TELL = 0.34, E_NEXT = 0.46, E_LAST = 0.52;          // his quick punches: seen coming for E_TELL, one every E_NEXT
   const E_COUNTER = 0.06;                                     // he answers a punch on his guard after this
-  const E_RECOIL = 0.76;                                      // his last punch bounced off your guard: open this long
-  const E_HIT = 0.44, E_STUN = 0.95, E_REEL = 0.62;           // open while hit or stunned; after your hook he reels out of reach
+  const E_RECOIL = 0.76;                                      // his last punch bounced off your guard: open this long (in the first fight)
+  const E_MISS = 0.62, E_MISSBIG = 0.9;                       // his last punch, or the big one, hit nothing but air: open this long
+  const E_HIT = 0.44, E_STUN = 0.95, E_REEL = 0.62;           // open while hit or stunned; after your hook he reels away, covered up
   const E_WIND = 0.8, E_SWING = 0.12, E_AFTER = 0.34;         // the big punch
   const P_HIT = 0.28, P_BROKEN = 0.9, P_FLOORED = 0.7;
   const D_JAB = 7, D_CROSS = 8, D_BREAK = 10, D_BIG = 24;
-  const DIST = 84;                                            // between the two at rest
-  const SIDE = 62;                                            // how far the fight can drift from the middle of the ring
+  // the floor: positions are measured from the middle of the screen
+  const DIST = 84;                                            // how far apart they start, and where he likes to stand
+  const REACH = 92;                                           // a punch lands if the two are no farther apart than this
+  const NEAR = 70;                                            // nobody gets closer than this
+  const EDGE = 96;                                            // the edge of the screen, for both
+  const WALK = 60, E_WALK = 46, E_BACK = 36;                  // steps, in the same units per second
+  const E_LUNGE = 110;                                        // he throws his weight in behind the big punch
+  const DRAG = 8;                                             // how fast a shove dies out
+  const SLIDE = 18, FOLLOW = 46;                              // the left thumb: past SLIDE pixels sideways you walk; the centre follows a thumb that wanders
 
   S.defineSfx('jab', [{ type: 'noise', at: 0, dur: 0.05, vol: 0.22 }, { type: 'sine', f0: 190, f1: 90, at: 0, dur: 0.08, vol: 0.26 }]);
   S.defineSfx('hook', [{ type: 'noise', at: 0, dur: 0.1, vol: 0.32 }, { type: 'sine', f0: 150, f1: 50, at: 0, dur: 0.16, vol: 0.36 }]);
@@ -42,7 +52,7 @@
   S.defineSfx('lost', [{ type: 'sawtooth', f0: 200, f1: 60, at: 0, dur: 0.7, vol: 0.12 }]);
 
   let current = null, started = false, level = 1, fights = 0;
-  const seen = { open: 0, big: false, bounce: 0, winds: 0 };      // what has been explained once
+  const seen = { open: 0, big: false, bounce: 0, winds: 0, miss: 0, far: 0 };      // how often each thing has been explained
 
   class Fight extends Phaser.Scene {
     constructor() { super('fight'); }
@@ -60,26 +70,33 @@
       this.k = {
         tell: Math.max(0.26, E_TELL - 0.02 * L), next: Math.max(0.36, E_NEXT - 0.025 * L), wind: Math.max(0.5, E_WIND - 0.06 * L),
         gap0: Math.max(0.3, 0.6 - 0.07 * L), gap1: Math.max(0.6, 1.25 - 0.14 * L), most: Math.min(4, 3 + (L > 1 ? 1 : 0)), dmg: Math.min(4, L),
-        plain: Math.min(0.5, 0.12 * L), open: Math.max(0.56, E_RECOIL - 0.05 * L),      // how often a string of punches ends without a stagger (never in the first fight)
+        plain: Math.min(0.5, 0.12 * L),      // how often a string of punches ends without a stagger (never in the first fight)
+        open: Math.max(0.56, E_RECOIL - 0.05 * L), walk: Math.min(58, E_WALK + 3 * L),
       };
+      this.num = { reach: REACH, dist: DIST, edge: EDGE };
       this.t = 0; this.state = S.fixed || started ? 'playing' : 'ready'; this.endT = 0; this.why = '';
       this.wait = S.fixed ? 0 : 1.15;      // the bell, then it starts
-      const man = (side) => ({ side, hp: HP, lag: HP, st: 'guard', t: 0, dur: 0, kind: '', block: false, done: false, landed: false, x: 0, vx: 0, combo: 0, hurt: -9, guardT: -9, hand: 0 });
+      const man = (side) => ({ side, hp: HP, lag: HP, st: 'guard', t: 0, dur: 0, kind: '', block: false, done: false, landed: false, pos: side * DIST / 2, vel: 0, walk: 0, combo: 0, hurt: -9, guardT: -9 });
       this.p = man(-1); this.e = man(1);
-      this.e.gap = 0.9; this.e.left = 0; this.e.counter = 0; this.e.stagger = true; this.e.first = true; this.e.lastBig = false; this.e.follow = 0;
-      this.mid = 0;                 // where the two stand in the ring (0 = middle, + = toward his ropes)
+      this.e.gap = 0.9; this.e.left = 0; this.e.counter = 0; this.e.stagger = true; this.e.first = true; this.e.lastBig = false; this.e.follow = 0; this.e.missed = false; this.e.chase = false;
       this.buf = 0; this.comboT = 0; this.blockedRow = 0; this.heldT = 0;
-      this.fx = []; this.shake = 0; this.freeze = 0; this.slow = 0; this.cheer = 0; this.msg = null; this.count = 0; this.countT = -9;
-      this.landed = 0; this.taken = 0; this.blocks = 0; this.bounced = 0; this.cuts = 0; this.broken = 0;
-      this.touchBlock = false; this.touchPunch = -9;
-      this.keys = !S.fixed && this.input.keyboard ? this.input.keyboard.addKeys('A,S,LEFT,DOWN,SHIFT,ENTER') : null;
+      this.fx = []; this.shake = 0; this.freeze = 0; this.slow = 0; this.msg = null; this.count = 0; this.countT = -9;
+      this.landed = 0; this.taken = 0; this.blocks = 0; this.bounced = 0; this.cuts = 0; this.broken = 0; this.dodged = 0; this.air = 0;
+      this.ctl = { guard: false, move: 0 }; this.touchPunch = -9; this.lp = null; this.lx = 0;
+      this.keys = !S.fixed && this.input.keyboard ? this.input.keyboard.addKeys('A,D,S,LEFT,RIGHT,DOWN,SHIFT,ENTER') : null;
       if (!S.fixed && this.input.keyboard) {
-        ['D', 'RIGHT', 'SPACE', 'J', 'K', 'L', 'UP', 'W'].forEach((c) => { this.input.keyboard.off('keydown-' + c); this.input.keyboard.on('keydown-' + c, (ev) => { if (!ev.repeat) this.tapPunch(); }); });
+        ['SPACE', 'J', 'K', 'L', 'UP', 'W'].forEach((c) => { this.input.keyboard.off('keydown-' + c); this.input.keyboard.on('keydown-' + c, (ev) => { if (!ev.repeat) this.tapPunch(); }); });
       }
       while (this.input.manager.pointersTotal < 3) this.input.addPointer(1);
       this.input.off('pointerdown');
-      this.input.on('pointerdown', (ptr) => { if (ptr.x / RES >= 180) this.tapPunch(); });
+      this.input.on('pointerdown', (ptr) => {
+        if (ptr.x / RES >= 180) this.tapPunch();
+        else if (!this.lp) { this.lp = ptr; this.lx = ptr.x / RES; }
+      });
       S.bindInput(this);
+      // the tap that starts the next fight may already be the left thumb
+      const ap = this.input.activePointer;
+      if (!S.fixed && started && ap && ap.isDown && ap.x / RES < 180) { this.lp = ap; this.lx = ap.x / RES; }
       if (!window.__ffMenu) { window.__ffMenu = true; window.addEventListener('contextmenu', (ev) => ev.preventDefault()); }      // a long hold on the guard must not open a menu
       this.registerTools();
       if (this.state === 'playing' && !S.fixed) S.sfx('bell');
@@ -89,7 +106,10 @@
     say(text, secs) { this.msg = { text, t: secs || 2.2, life: secs || 2.2 }; }
     spark(type, who, big) { this.fx.push({ type, side: who.side, a: 0, life: type === 'ko' ? 1.2 : big ? 0.42 : 0.3, big: !!big, seed: Math.floor(this.rand() * 1000) }); }
     set(f, st, dur, kind) { f.st = st; f.t = 0; f.dur = dur || 0; f.kind = kind || ''; f.done = false; f.landed = false; }
-    push(f, v) { f.vx += v; }
+    push(f, v) { f.vel += v * f.side; }      // a shove away from the other man
+    gap() { return this.e.pos - this.p.pos; }
+    // a punch that lands carries you after him, so the next one is still in reach (shove: how hard he is knocked away)
+    follow(shove) { const far = this.gap() + shove / DRAG - (DIST + 2); if (far > 0) this.push(this.p, -far * DRAG); }
 
     hurt(f, dmg) {
       f.hp = Math.max(0, f.hp - dmg); f.hurt = this.t;
@@ -97,30 +117,34 @@
       if (f.hp > 0) return false;
       // knocked out
       const w = f === this.e ? this.p : this.e;
-      this.set(f, 'ko', 99); f.block = false; this.push(f, 90);
+      this.set(f, 'ko', 99); f.block = false; this.push(f, 70);
       this.set(w, 'win', 99); w.block = false;
-      this.state = f === this.e ? 'won' : 'lost'; this.endT = 0; this.freeze = 0.3; this.slow = 1.1; this.shake = 9; this.cheer = 1;
+      this.state = f === this.e ? 'won' : 'lost'; this.endT = 0; this.freeze = 0.3; this.slow = 1.1; this.shake = 9;
       this.spark('ko', f, true); S.sfx('down'); S.sfx(this.state);
       if (this.state === 'won') { if (!S.fixed) level += 1; } else this.why = this.cause();
       return true;
     }
     cause() {
       if (this.bounced >= 4 && this.bounced * 8 >= this.taken * 0.4) return 'HIS GUARD WAS UP.|WAIT UNTIL HE STAGGERS.';
-      if (this.broken >= 2) return 'THE BIG PUNCH BREAKS A GUARD.|HIT HIM WHILE HE WINDS UP.';
-      if (this.blocks < 3) return 'HOLD THE LEFT SIDE|TO KEEP YOUR GUARD UP.';
-      return 'BLOCK, THEN HIT BACK.';
+      if (this.broken >= 2) return 'THE BIG PUNCH BREAKS A GUARD.|HIT HIM FIRST OR STEP BACK.';
+      if (this.blocks < 3 && this.dodged < 3) return 'HOLD THE LEFT THUMB STILL|TO KEEP YOUR GUARD UP.';
+      return 'BLOCK OR STEP BACK,|THEN HIT HIM.';
     }
 
     // ---------- your punch arrives ----------
     yourPunch() {
       const P = this.p, E = this.e, kind = P.kind;
       if (E.st === 'ko') return;
-      if (E.st === 'reel') { P.combo = 0; return; }      // out of reach
-      const open = E.st === 'recoil' || E.st === 'stun' || E.st === 'hit' || E.st === 'windup';
+      if (this.gap() > REACH) {      // too far away: it hits air
+        P.combo = 0; this.air += 1;
+        if (!S.fixed && E.st !== 'reel' && (seen.far += 1) <= 2) this.say('TOO FAR. STEP IN FIRST.', 1.4);
+        return;
+      }
+      const open = E.st === 'recoil' || E.st === 'miss' || E.st === 'stun' || E.st === 'hit' || E.st === 'windup';
       if (!open) {
         // it bounces off his guard and he answers
         this.set(P, 'recoil', P_RECOIL); P.combo = 0; this.buf = 0; this.bounced += 1;
-        E.guardT = this.t; this.push(E, 26); this.push(P, 40);
+        E.guardT = this.t; this.push(E, 12); this.push(P, 32);
         if (E.st === 'guard') E.counter = E_COUNTER;
         this.spark('guard', E); S.sfx('guard');
         if (!S.fixed && (seen.bounce += 1) <= 2) this.say('HIS GUARD IS UP. WAIT.', 1.6);
@@ -131,10 +155,9 @@
       this.count = cut || this.t - this.countT > 0.8 ? 1 : this.count + 1; this.countT = this.t;
       const last = kind === 'hook';
       if (this.hurt(E, P_DMG[kind] + (cut ? 3 : 0))) { this.spark('hit', E, true); S.sfx('big'); return; }
-      this.mid = clamp(this.mid + (last ? 14 : 5), -SIDE, SIDE);
-      if (cut) { this.set(E, 'stun', E_STUN); this.cuts += 1; this.push(E, 90); this.freeze = 0.09; this.shake = 4; this.spark('hit', E, true); S.sfx('hook'); this.cheer = Math.max(this.cheer, 0.7); E.left = 0; }
-      else if (last) { this.set(E, 'reel', E_REEL); this.push(E, 260); this.freeze = 0.1; this.shake = 6; this.spark('hit', E, true); S.sfx('hook'); this.cheer = Math.max(this.cheer, 0.8); P.combo = 0; }
-      else { const rest = E.st === 'stun' ? E.dur - E.t : 0; this.set(E, 'hit', Math.max(E_HIT, rest)); this.push(E, 70); this.freeze = 0.05; this.shake = 2; this.spark('hit', E); S.sfx('jab'); this.cheer = Math.max(this.cheer, 0.35); }
+      if (cut) { this.set(E, 'stun', E_STUN); this.cuts += 1; this.push(E, 60); this.follow(60); this.freeze = 0.09; this.shake = 4; this.spark('hit', E, true); S.sfx('hook'); E.left = 0; }
+      else if (last) { this.set(E, 'reel', E_REEL); this.push(E, 190); this.freeze = 0.1; this.shake = 6; this.spark('hit', E, true); S.sfx('hook'); P.combo = 0; }
+      else { const rest = E.st === 'stun' ? E.dur - E.t : 0; this.set(E, 'hit', Math.max(E_HIT, rest)); this.push(E, 30); this.follow(30); this.freeze = 0.05; this.shake = 2; this.spark('hit', E); S.sfx('jab'); }
       E.counter = 0;
     }
 
@@ -142,41 +165,51 @@
     hisPunch(big) {
       const P = this.p, E = this.e, K = this.k;
       if (P.st === 'ko') return;
+      const last = big || E.left === 0;
+      if (this.gap() > REACH) {
+        // you are not there: it hits air, and a man who misses his last punch is open
+        this.dodged += 1; E.missed = true;
+        if (big) E.lastBig = true;
+        if (last) {
+          this.set(E, 'miss', big ? E_MISSBIG : E_MISS, big ? 'big' : ''); this.blockedRow = 0;
+          if (!S.fixed && (seen.miss += 1) <= 3) this.say('HE MISSED. STEP IN, HIT!', 1);
+        }
+        return;
+      }
       const guarded = P.st === 'guard' && P.block;
       if (big) {
         E.lastBig = true;
         if (guarded) {
           // the guard breaks
           this.broken += 1; this.blockedRow = 0;
-          this.spark('crack', P, true); S.sfx('crack'); this.freeze = 0.12; this.shake = 7; this.cheer = Math.max(this.cheer, 0.6);
+          this.spark('crack', P, true); S.sfx('crack'); this.freeze = 0.12; this.shake = 7;
           if (this.hurt(P, D_BREAK + K.dmg)) return;
-          this.set(P, 'stun', P_BROKEN); P.block = false; this.push(P, 150); this.mid = clamp(this.mid - 12, -SIDE, SIDE); E.follow = 2;
-          if (!seen.big && !S.fixed) { seen.big = true; this.say('THE BIG ONE BREAKS A GUARD.|HIT HIM FIRST!', 3); }
+          this.set(P, 'stun', P_BROKEN); P.block = false; this.push(P, 110); E.follow = 2;
+          if (!seen.big && !S.fixed) { seen.big = true; this.say('THE BIG ONE BREAKS A GUARD.|HIT HIM FIRST, OR STEP BACK', 3); }
         } else {
-          this.spark('hit', P, true); S.sfx('big'); this.freeze = 0.14; this.shake = 9; this.cheer = Math.max(this.cheer, 0.8);
+          this.spark('hit', P, true); S.sfx('big'); this.freeze = 0.14; this.shake = 9;
           if (this.hurt(P, D_BIG + K.dmg)) return;
-          this.set(P, 'floored', P_FLOORED); this.push(P, 300); this.mid = clamp(this.mid - 20, -SIDE, SIDE); this.buf = 0; P.combo = 0;
+          this.set(P, 'floored', P_FLOORED); this.push(P, 220); this.buf = 0; P.combo = 0;
         }
         return;
       }
-      const last = E.left === 0;
       if (guarded) {
-        this.blocks += 1; P.guardT = this.t; this.push(P, 34); this.spark('guard', P); S.sfx('guard');
+        this.blocks += 1; P.guardT = this.t; this.spark('guard', P); S.sfx('guard');
         if (last) {
           this.blockedRow += 1;
-          if (E.stagger) { this.set(E, 'recoil', K.open); this.push(E, 60); if (!S.fixed && (seen.open += 1) <= 3) this.say('HE IS OPEN. PUNCH!', 0.8); }
+          if (E.stagger) { this.set(E, 'recoil', K.open); this.push(E, 30); if (!S.fixed && (seen.open += 1) <= 3) this.say('HE IS OPEN. PUNCH!', 0.8); }
         }
         return;
       }
-      this.spark('hit', P, E.kind === 'cross'); S.sfx(E.kind === 'cross' ? 'hook' : 'jab'); this.freeze = 0.05; this.shake = 3; this.cheer = Math.max(this.cheer, 0.3);
+      this.spark('hit', P, E.kind === 'cross'); S.sfx(E.kind === 'cross' ? 'hook' : 'jab'); this.freeze = 0.05; this.shake = 3;
       if (this.hurt(P, (E.kind === 'cross' ? D_CROSS : D_JAB) + K.dmg)) return;
       const rest = P.st === 'stun' ? P.dur - P.t : 0;
-      this.set(P, rest > P_HIT ? 'stun' : 'hit', Math.max(P_HIT, rest)); this.push(P, 80); this.mid = clamp(this.mid - 5, -SIDE, SIDE); this.buf = 0; P.combo = 0;
+      this.set(P, rest > P_HIT ? 'stun' : 'hit', Math.max(P_HIT, rest)); this.push(P, 40); this.buf = 0; P.combo = 0;
     }
 
     // ---------- what he does next ----------
     choose() {
-      const P = this.p, E = this.e, K = this.k, R = this.rand;
+      const E = this.e, K = this.k, R = this.rand;
       if (E.follow > 0) { this.series(E.follow); E.follow = 0; return; }
       if (E.first) { E.first = false; this.series(2); return; }      // the fight always opens with two quick punches
       let big = this.blockedRow >= 1 ? 0.3 + 0.2 * this.blockedRow : this.heldT > 0.5 ? 0.22 : 0.05;
@@ -189,7 +222,7 @@
     }
     series(n) {
       const E = this.e, K = this.k;
-      E.left = n - 1; E.lastBig = false; E.stagger = this.rand() >= K.plain; E.hand = 0;
+      E.left = n - 1; E.lastBig = false; E.stagger = this.rand() >= K.plain; E.missed = false; E.chase = false;
       this.set(E, 'punch', E.left ? K.next : E_LAST, E.left ? 'jab' : 'cross');
     }
     restGap() { const K = this.k, E = this.e, f = E.hp < 25 ? 0.6 : E.hp < 50 ? 0.78 : 1; return (K.gap0 + this.rand() * (K.gap1 - K.gap0)) * f; }
@@ -199,30 +232,43 @@
       const real = Math.min(delta / 1000, 1 / 30), P = this.p, E = this.e, K = this.k;
       S.input.update();
       this.fx.forEach((q) => { q.a += real; }); this.fx = this.fx.filter((q) => q.a < q.life);
-      this.shake = Math.max(0, this.shake - real * 26); this.cheer = Math.max(0, this.cheer - real * 0.9);
+      this.shake = Math.max(0, this.shake - real * 26);
       if (this.msg && (this.msg.t -= real) <= 0) this.msg = null;
       [P, E].forEach((f) => { f.lag = Math.max(f.hp, f.lag - real * 26); });
       const enter = this.keys && this.keys.ENTER.isDown;
       if (this.state === 'ready') { this.t += real; if (S.input.pressed || enter) { this.state = 'playing'; started = true; S.sfx('bell'); } return; }
 
-      // the buttons
-      let block = false;
+      // the buttons: guard (thumb held still), move (-1 back, +1 in), punch (a tap)
+      let block = false, move = 0;
       if (S.fixed) {
         const v = S.input._virtual || {};
-        block = !!(v.left || v.block);
+        block = !!v.block; move = clamp((v.mx || 0) + (v.right ? 1 : 0) - (v.left ? 1 : 0), -1, 1);
         if (S.input.pressed || v.punch) this.buf = BUF;
       } else {
         const Kb = this.keys;
-        block = !!(Kb && (Kb.A.isDown || Kb.S.isDown || Kb.LEFT.isDown || Kb.DOWN.isDown || Kb.SHIFT.isDown));
-        this.input.manager.pointers.forEach((ptr) => { if (ptr && ptr.isDown && ptr.x / RES < 180) block = true; });
+        if (Kb) { block = Kb.S.isDown || Kb.DOWN.isDown || Kb.SHIFT.isDown; move = (Kb.D.isDown || Kb.RIGHT.isDown ? 1 : 0) - (Kb.A.isDown || Kb.LEFT.isDown ? 1 : 0); }
+        if (this.lp && !this.lp.isDown) this.lp = null;
+        if (this.lp) {
+          const x = this.lp.x / RES; let dx = x - this.lx;
+          if (Math.abs(dx) > FOLLOW) { this.lx = x - Math.sign(dx) * FOLLOW; dx = Math.sign(dx) * FOLLOW; }
+          if (Math.abs(dx) > SLIDE) move = Math.sign(dx);
+          else { block = true; this.lx += dx * Math.min(1, real * 1.5); }      // a thumb that drifts slowly stays a guard
+        }
       }
-      this.touchBlock = block;
+      if (move) block = false;
+      this.ctl.guard = block; this.ctl.move = move;
 
       if (this.freeze > 0) { this.freeze -= real; return; }      // a hit holds the picture still for a moment
       let dt = real;
       if (this.slow > 0) { this.slow -= real; dt = real * 0.3; }
       this.t += dt;
-      [P, E].forEach((f) => { f.t += dt; if (f.st === 'ko') f.vx -= f.vx * 5 * dt; else f.vx -= (f.x * 60 + f.vx * 11) * dt; f.x += f.vx * dt; });
+      // shoves die out; nobody leaves the screen, nobody stands inside the other
+      [P, E].forEach((f) => { f.t += dt; f.vel -= f.vel * Math.min(1, DRAG * dt); f.pos = clamp(f.pos + f.vel * dt, -EDGE, EDGE); f.walk = 0; });
+      if (this.gap() < NEAR) {
+        const m = (NEAR - this.gap()) / 2; P.pos -= m; E.pos += m;
+        if (P.pos < -EDGE) { E.pos += -EDGE - P.pos; P.pos = -EDGE; }
+        if (E.pos > EDGE) { P.pos -= E.pos - EDGE; E.pos = EDGE; }
+      }
 
       if (this.state !== 'playing') {
         this.endT += real;
@@ -238,6 +284,7 @@
         P.block = block;
         if (this.comboT <= 0) P.combo = 0;
         if (this.buf > 0) this.throwPunch();
+        else if (move) { const to = clamp(P.pos + move * WALK * dt, -EDGE, E.pos - NEAR); P.walk = (to - P.pos) / dt; P.pos = to; }
       } else if (P.st === 'punch') {
         P.block = false;
         if (!P.done && P.t >= P_START) { P.done = true; this.yourPunch(); }
@@ -252,18 +299,30 @@
       if (this.state !== 'playing') return;
 
       // ---- him ----
+      const step = (v) => { const to = clamp(E.pos + v * dt, P.pos + NEAR, EDGE); E.walk = (to - E.pos) / dt; E.pos = to; };
+      const D = this.gap();
       if (E.st === 'guard') {
-        if (E.counter > 0) { if ((E.counter -= dt) <= 0) { E.counter = 0; this.series(1); } }
-        else if ((E.gap -= dt) <= 0) this.choose();
+        if (E.counter > 0) { if ((E.counter -= dt) <= 0) { E.counter = 0; this.series(1); E.chase = true; } }
+        else {
+          E.gap -= dt;
+          // he comes to you, and keeps his distance
+          if (D > DIST + 4) step(-K.walk); else if (D < DIST - 6) step(E_BACK);
+          if (E.gap <= 0 && D <= REACH - 2) this.choose();
+        }
       } else if (E.st === 'punch') {
         if (!E.done && E.t >= K.tell) { E.done = true; this.hisPunch(false); }
-        if (E.st === 'punch' && E.t >= E.dur) {
-          if (E.left > 0) { E.left -= 1; E.hand = 1 - E.hand; this.set(E, 'punch', E.left ? K.next : E_LAST, E.left ? 'jab' : 'cross'); }
-          else { this.set(E, 'guard'); E.gap = this.restGap(); }
+        if (E.st === 'punch') {
+          // between two punches of a string he closes up again; the punch that answers yours on his guard comes after you
+          if (D > DIST + 2 && ((E.done && E.left > 0) || (E.chase && !E.done))) step(-K.walk * 1.5);
+          if (E.t >= E.dur) {
+            if (E.left > 0) { E.left -= 1; E.missed = false; this.set(E, 'punch', E.left ? K.next : E_LAST, E.left ? 'jab' : 'cross'); }
+            else { this.set(E, 'guard'); E.gap = this.restGap(); }
+          }
         }
       } else if (E.st === 'windup') {
         if (E.t >= E.dur) { this.set(E, 'swing', E_SWING + E_AFTER); S.sfx('swish'); }
       } else if (E.st === 'swing') {
+        if (!E.done) step(-E_LUNGE);
         if (!E.done && E.t >= E_SWING) { E.done = true; this.hisPunch(true); }
         if (E.st === 'swing' && E.t >= E.dur) { this.set(E, 'guard'); E.gap = E.follow ? 0 : this.restGap(); }
       } else if (E.st !== 'ko' && E.st !== 'win') {
@@ -273,7 +332,7 @@
 
     throwPunch() {
       const P = this.p, kind = P_ORDER[Math.min(2, P.combo)];
-      this.buf = 0; P.hand = kind === 'jab' ? 0 : 1;
+      this.buf = 0;
       this.set(P, 'punch', P_START + (kind === 'hook' ? P_REST + 0.12 : P_REST), kind); P.block = false;
       S.sfx('swish');
     }
@@ -281,33 +340,42 @@
     // ---------- test players ----------
     registerTools() {
       const P = this.p, E = this.e;
-      const open = () => E.st === 'recoil' || E.st === 'stun' || E.st === 'hit';
-      // a player who sees what happens `d` seconds late and taps about four times a second
+      const open = () => E.st === 'recoil' || E.st === 'miss' || E.st === 'stun' || E.st === 'hit';
+      // a player who sees what happens `d` seconds late and taps about four times a second.
+      // o.dodge: steps back from the big punch instead of hitting him first; o.slip: also steps back from quick punches.
       const person = (d, o) => {
         o = o || {}; let since = 9, n = 0, was = '', seenAt = 0;
         return () => {
           since += 1 / 60;
-          if (E.st !== was) { was = E.st; seenAt = this.t; if (E.st === 'recoil' || E.st === 'stun' || E.st === 'windup') n = 0; }
-          const noticed = this.t - seenAt >= d || (E.st === 'hit');
-          let punch = false;
+          if (E.st !== was) { was = E.st; seenAt = this.t; if (E.st === 'recoil' || E.st === 'miss' || E.st === 'stun' || E.st === 'windup') n = 0; }
+          const noticed = this.t - seenAt >= d || (E.st === 'hit'), D = this.gap();
+          let punch = false, mx = 0, block = !o.open;
           const most = o.greedy ? 4 : 3;
-          if (noticed && since >= (o.tap || 0.22) && n < most) {
-            if (open() && (E.st !== 'hit' || n > 0)) punch = true;
-            if (E.st === 'windup' && !o.sleepy) punch = true;
+          if (noticed && n < most) {
+            const hit = (open() && (E.st !== 'hit' || n > 0)) || (E.st === 'windup' && !o.sleepy && !o.dodge);
+            if (hit) { if (D > REACH - 1) { mx = 1; block = false; } else if (since >= (o.tap || 0.22)) punch = true; }
           }
-          if (o.early && E.st === 'punch' && E.done && since >= 0.4) punch = true;      // swings back after every blocked punch, staggered or not
+          if (noticed && o.dodge && (E.st === 'windup' || (E.st === 'swing' && !E.done))) { mx = -1; block = false; punch = false; }
+          if (noticed && o.slip && E.st === 'punch' && !E.done && !E.chase && P.pos > -EDGE + 10) { mx = -1; block = false; punch = false; }
+          // swings back after every blocked punch, staggered or not
+          if (o.early && E.st === 'punch' && E.done && since >= 0.4 && D <= REACH) punch = true;
           if (punch) { since = 0; n += 1; }
-          return { left: !o.open, punch };
+          return { block, punch, mx };
         };
       };
       S.registerApi({
-        observe: () => ({ t: +this.t.toFixed(2), you: P.st, he: E.st, hp: [P.hp, E.hp] }),
+        observe: () => ({ t: +this.t.toFixed(2), you: P.st, he: E.st, hp: [P.hp, E.hp], gap: Math.round(this.gap()) }),
         status: () => ({ state: this.state, score: Math.round(this.landed) + (this.state === 'won' ? 100 : 0), time: this.t }),
         reset: (seed) => { S.seed = seed; this.scene.restart(); },
         policies: {
           intended: person(0.05), person20: person(0.2), person30: person(0.3), person40: person(0.4), person50: person(0.5), person60: person(0.6),
           greedy: person(0.2, { greedy: true }), early: person(0.2, { early: true }), sleepy: person(0.25, { sleepy: true }), noguard: person(0.2, { open: true }),
-          slowtap: person(0.3, { tap: 0.4 }), turtle: () => ({ left: true }),
+          slowtap: person(0.3, { tap: 0.4 }),
+          dodger: person(0.05, { dodge: true }), dodge30: person(0.3, { dodge: true }), dodge50: person(0.5, { dodge: true }),
+          slipper: person(0.05, { dodge: true, slip: true }), slip20: person(0.2, { dodge: true, slip: true }), slip30: person(0.3, { dodge: true, slip: true }),
+          slipopen: person(0.2, { dodge: true, slip: true, open: true }),
+          turtle: () => ({ block: true }),
+          runner: () => ({ mx: -1 }), rusher: (o, f) => ({ mx: 1, punch: f % 20 === 0 }), backmash: (o, f) => ({ mx: -1, punch: f % 15 === 0 }),
         },
       });
     }

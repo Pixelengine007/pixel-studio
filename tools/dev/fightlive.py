@@ -4,8 +4,8 @@ sys.path.insert(0, '/home/claude/pixel-studio/tools')
 from playwright.sync_api import sync_playwright
 from browser import launch, serve_repo
 errors = []; fails = []
-G = "(() => { const sc = window.__studio.game.scene.scenes[0], P = sc.p, E = sc.e; return { state: sc.state, st: P.st, kind: P.kind, block: P.block, est: E.st, ehp: E.hp, hp: P.hp, bounced: sc.bounced, level: sc.level, wait: sc.wait, H: sc.H }; })()"
-STILL = "(() => { const sc = window.__studio.game.scene.scenes[0]; sc.wait = 0; sc.e.gap = 999; sc.e.counter = 0; sc.set(sc.e, 'guard'); sc.set(sc.p, 'guard'); sc.buf = 0; })()"
+G = "(() => { const sc = window.__studio.game.scene.scenes[0], P = sc.p, E = sc.e; return { state: sc.state, st: P.st, kind: P.kind, block: P.block, est: E.st, ehp: E.hp, hp: P.hp, bounced: sc.bounced, level: sc.level, wait: sc.wait, H: sc.H, pos: +P.pos.toFixed(1), epos: +E.pos.toFixed(1), air: sc.air, move: sc.ctl.move }; })()"
+STILL = "(() => { const sc = window.__studio.game.scene.scenes[0]; sc.wait = 0; sc.e.gap = 999; sc.e.counter = 0; sc.set(sc.e, 'guard'); sc.set(sc.p, 'guard'); sc.buf = 0; sc.p.pos = -42; sc.e.pos = 42; sc.p.vel = sc.e.vel = 0; })()"
 OPEN = "(() => { const sc = window.__studio.game.scene.scenes[0]; sc.e.gap = 999; sc.set(sc.e, 'stun', 30); })()"
 def check(name, ok, got):
     print(('  ok   ' if ok else '  FAIL ') + name + ': ' + str(got))
@@ -27,8 +27,21 @@ with serve_repo() as base, sync_playwright() as p:
         page.evaluate(STILL); page.wait_for_timeout(80)
         page.mouse.move(*L); page.mouse.down(); page.wait_for_timeout(200)
         g = page.evaluate(G); check('holding the left side raises the guard', g['block'] and g['st'] == 'guard', [g['block'], g['st']])
+        # slide the same thumb: step back, then step in; he follows
+        sx = box[2] / 360.0
+        page.mouse.move(L[0] - 30 * sx, L[1], steps=4); page.wait_for_timeout(500)
+        g = page.evaluate(G); check('sliding the thumb left steps back, guard down', g['pos'] < -60 and not g['block'] and g['move'] == -1, [g['pos'], g['block'], g['move']])
+        check('he follows you', g['epos'] < 40, g['epos'])
+        page.mouse.move(L[0] + 30 * sx, L[1], steps=6); page.wait_for_timeout(700)
+        g2 = page.evaluate(G); check('sliding it right steps in, never closer than 70', g2['pos'] > g['pos'] + 15 and g2['epos'] - g2['pos'] >= 69.9, [g2['pos'], g2['epos']])
+        page.mouse.move(L[0] + 4 * sx, L[1], steps=3); page.wait_for_timeout(700)
+        g = page.evaluate(G); check('back near where it came down: guard again', g['block'] and g['move'] == 0, [g['block'], g['move']])
         page.mouse.up(); page.wait_for_timeout(120)
         g = page.evaluate(G); check('letting go drops it', not g['block'], g['block'])
+        page.evaluate(STILL); page.evaluate("(() => { const sc = window.__studio.game.scene.scenes[0]; sc.p.pos = -70; sc.set(sc.e, 'stun', 30); })()")
+        page.mouse.move(*R); page.mouse.down(); page.wait_for_timeout(40); page.mouse.up(); page.wait_for_timeout(200)
+        g = page.evaluate(G); check('a punch from too far away hits air', g['air'] == 1 and g['ehp'] == 100, [g['air'], g['ehp']])
+        page.wait_for_timeout(300); page.evaluate(STILL); page.wait_for_timeout(60)
         page.evaluate(OPEN); page.wait_for_timeout(60)
         page.mouse.move(*R); page.mouse.down(); page.wait_for_timeout(40); page.mouse.up(); page.wait_for_timeout(60)
         g = page.evaluate(G); check('a tap on the right throws a jab', g['st'] == 'punch' and g['kind'] == 'jab', [g['st'], g['kind']])
@@ -50,10 +63,11 @@ with serve_repo() as base, sync_playwright() as p:
             c.send('Input.dispatchTouchEvent', {'type': 'touchEnd', 'touchPoints': []}); page.wait_for_timeout(150)
             g = page.evaluate(G); check('both thumbs off: guard down', not g['block'], g['block'])
         else:
-            page.evaluate(STILL); page.keyboard.down('a'); page.wait_for_timeout(150); a = page.evaluate(G); page.evaluate(OPEN); page.keyboard.press('d'); page.wait_for_timeout(60); m = page.evaluate(G); page.keyboard.up('a'); page.wait_for_timeout(100)
-            check('keys: A guards, D punches', a['block'] and m['st'] == 'punch', [a['block'], m['st']])
-            page.wait_for_timeout(400); page.evaluate(STILL); page.keyboard.down('ArrowLeft'); page.wait_for_timeout(150); a = page.evaluate(G); page.evaluate(OPEN); page.keyboard.press('Space'); page.wait_for_timeout(60); m = page.evaluate(G); page.keyboard.up('ArrowLeft')
-            check('keys: left arrow guards, space punches', a['block'] and m['st'] == 'punch', [a['block'], m['st']])
+            page.evaluate(STILL); page.keyboard.down('ArrowDown'); page.wait_for_timeout(150); a = page.evaluate(G); page.evaluate(OPEN); page.keyboard.press('Space'); page.wait_for_timeout(60); m = page.evaluate(G); page.keyboard.up('ArrowDown'); page.wait_for_timeout(100)
+            check('keys: down guards, space punches', a['block'] and m['st'] == 'punch', [a['block'], m['st']])
+            page.wait_for_timeout(400); page.evaluate(STILL); page.keyboard.down('ArrowLeft'); page.wait_for_timeout(400); a = page.evaluate(G); page.keyboard.up('ArrowLeft'); page.keyboard.down('d'); page.wait_for_timeout(300); m = page.evaluate(G); page.keyboard.up('d')
+            check('keys: left arrow steps back, D steps in', a['pos'] < -55 and m['pos'] > a['pos'] + 8, [a['pos'], m['pos']])
+            page.evaluate(STILL); page.keyboard.down('s'); page.wait_for_timeout(150); a = page.evaluate(G); page.keyboard.up('s'); check('keys: S guards', a['block'], a['block'])
         # the end: a knockout, then the next fight
         page.wait_for_timeout(500); page.evaluate("(() => { const sc = window.__studio.game.scene.scenes[0]; sc.set(sc.e, 'stun', 30); sc.e.hp = 1; })()")
         page.mouse.move(*R); page.mouse.down(); page.wait_for_timeout(30); page.mouse.up(); page.wait_for_timeout(600)
