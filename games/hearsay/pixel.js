@@ -149,6 +149,13 @@
     ANG.forEach((row, r) => [...row].forEach((ch, c) => { if (ch === 'X') b.put(x0 + c, y0 + r, 'red', r === 0 ? 5 : 4, 0, 1); }));
   }
 
+  // over someone who would be taken if night fell now: a frost flake on a dark badge
+  const FLAKE = ['...X...', '.X.X.X.', '..XXX..', 'XXX.XXX', '..XXX..', '.X.X.X.', '...X...'];
+  function frost(b, x0, y0) {
+    FLAKE.forEach((row, r) => [...row].forEach((ch, c) => { if (ch === 'X') for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) b.put(x0 + c + dx, y0 + r + dy, 'ink', 1, 0, 1); }));
+    FLAKE.forEach((row, r) => [...row].forEach((ch, c) => { if (ch === 'X') b.put(x0 + c, y0 + r, 'ice', 5, 0, 1); }));
+  }
+
   // ---------- the 5x7 font, with an outline and a drop shadow ----------
   const F5 = { '+': '00000001000010011111001000010000000', A: '01110100011000111111100011000110001', B: '11110100011000111110100011000111110', C: '01110100011000010000100001000101110', D: '11110100011000110001100011000111110', E: '11111100001000011110100001000011111', F: '11111100001000011110100001000010000', G: '01110100011000010111100011000101111', H: '10001100011000111111100011000110001', I: '01110001000010000100001000010001110', J: '00111000100001000010000101001001100', K: '10001100101010011000101001001010001', L: '10000100001000010000100001000011111', M: '10001110111010110101100011000110001', N: '10001100011100110101100111000110001', O: '01110100011000110001100011000101110', P: '11110100011000111110100001000010000', Q: '01110100011000110001101011001001101', R: '11110100011000111110101001001010001', S: '01111100001000001110000010000111110', T: '11111001000010000100001000010000100', U: '10001100011000110001100011000101110', V: '10001100011000110001100010101000100', W: '10001100011000110101101011010101010', X: '10001100010101000100010101000110001', Y: '10001100010101000100001000010000100', Z: '11111000010001000100010001000011111', '0': '01110100011001110101110011000101110', '1': '00100011000010000100001000010001110', '2': '01110100010000100010001000100011111', '3': '11111000100010000010000011000101110', '4': '00010001100101010010111110001000010', '5': '11111100001111000001000011000101110', '6': '00110010001000011110100011000101110', '7': '11111000010001000100010000100001000', '8': '01110100011000101110100011000101110', '9': '01110100011000101111000010001001100', '!': '00100001000010000100001000000000100', '.': '00000000000000000000000000110001100', ',': '00000000000000000000011000010001000', "'": '00100001000100000000000000000000000', '-': '00000000000000011111000000000000000', '/': '00001000010001000100010001000010000', ':': '00000011000110000000011000110000000', '?': '01110100010000100010001000000000100', '(': '00010001000100001000010000010000010', ')': '01000001000001000010000100010001000', ' ': '00000000000000000000000000000000000' };
   const TXT = new Map();
@@ -477,7 +484,9 @@
       if (old) { fb.rect(x + 2, y0 + 11, 1, 3, 'fire', 2, 0, 1); fb.put(x + 2, y0 + 10 + ((t * 6) | 0) % 2, 'fire', 5, 0, 1); fb.put(x + 2, y0 + 9, 'fire', 4, 0, 1); }      // the candle on the sill
       if (two) { const sx = h.stoveX; fb.rect(sx + 1, y0 + 12, 5, 3, 'fire', (px, py) => (py === y0 + 12 ? 3 : ((px + ((t * 8) | 0)) % 3) ? 5 : 4), 0, 1); }
       if (two) { const [cx, cy] = h.chimney; for (let k = 0; k < 4; k++) { const q = ((t * 0.6 + k * 0.25 + h.id * 0.1) % 1); fb.put(cx + Math.round(Math.sin(q * 6 + h.id) * 2.5) + (q > 0.5 ? 1 : 0), cy - 2 - q * 14, 'fog', q < 0.5 ? 4 : 3); } }
-      if (night && ev.two[h.id] && !two) ev.flick[h.id] = t; ev.two[h.id] = two;
+      if (night && ev.two[h.id] && !two) ev.flick[h.id] = t;
+      if (day && two && ev.two[h.id] === false) (ev.pairT || (ev.pairT = {}))[h.id] = t;      // a pair made just now: its window flares (below)
+      ev.two[h.id] = two;
       const hush = night && sc.knock && sc.knock.settled && sc.knock.house === h.id && sc.left < sc.knock.at + 0.5 && sc.left > sc.knock.at - 1.6;
       if (glow && two) roomLight(fb, h, hush ? 0.3 : old ? 1.25 : 1);
       else if (glow && ev.flick[h.id] !== undefined && t - ev.flick[h.id] < 0.6) roomLight(fb, h, (((t * 22) | 0) % 2 ? 0.9 : 0.15) * (1 - (t - ev.flick[h.id]) / 0.6));
@@ -526,10 +535,28 @@
       person(fb, px0, feet, c, { id, shake: sq2 < 1 ? [1, 0, -1, 0][((t * 18) | 0) % 4] : 0, run, breath: !walking && (Math.floor(t * 1.2 + p.id) & 1), blink: ((t * 0.37 + p.id * 0.13) % 1) < 0.045, hop, wind: (Math.floor(t * 2.5 + p.id * 0.7) & 1), dark: !p.alive });
       if (sc.sel === p.id && day) { const e = clamp((t - ev.selT) / 0.15, 0, 1); ring(fb, px0, feet - 13, 6 + 11 * (1 - (1 - e) * (1 - e)) + Math.round(Math.sin(t * 8)), 'gold', 4, 0); }
       if (p.alive && p.state === 'out' && (morning || (day && frac > 0.8)) && playing) anger(fb, px0 - 1, feet - 44 - (((t * 5) | 0) & 1));
+      else if (lonely && day && playing && !walking && sc.sel !== p.id) frost(fb, px0 + 9, feet - 36 - (((t * 2 + p.id * 0.3) | 0) & 1));      // beside the head, so it never sits in someone else's room
     });
     if (!playing && !ready) {
       // the end: the dead are a row of dark shapes at the tree line
     }
+    // a pair made: two warm rings swell from the window and sparks go up the chimney (0.7 s)
+    Object.keys(ev.pairT || {}).forEach((k) => {
+      const q = (t - ev.pairT[k]) / 0.7, h = sc.houses[k]; if (q < 0 || q > 1 || !h) return;
+      const wx = h.x, wy = h.y - 27 + 13; ring(fb, wx, wy, 5 + q * 16, 'gold', q < 0.5 ? 5 : 4, 0); if (q > 0.25) ring(fb, wx, wy, 3 + (q - 0.25) * 14, 'fire', 4, 0);
+      const [cx, cy] = h.chimney; for (let i = 0; i < 4; i++) { const u = (q * 1.4 + i * 0.22) % 1; fb.rect(cx + Math.round(Math.sin(i * 2.1 + u * 5) * 3), cy - 2 - u * 16, 1, 1, 'gold', 5, 0, 1); }
+    });
+    // as the light goes, eyes open in the trees: one pair at first, three by dusk, blinking; gone when night falls
+    if (day && playing && frac < 0.32) {
+      const pairs = frac < 0.12 ? 3 : frac < 0.22 ? 2 : 1, TLe = treeLine(sc);
+      for (let i = 0; i < pairs; i++) {
+        const ex = [141, 213, 97][i], ey = TLe - 13 - (i % 2) * 6, shut = ((t * 0.9 + i * 0.41) % 1) < 0.08;
+        if (!shut) { fb.rect(ex, ey, 2, 2, 'gold', 5, 0, 1); fb.rect(ex + 5, ey, 2, 2, 'gold', 5, 0, 1); fb.light(ex + 3, ey + 1, 9, 2.4); }
+      }
+    }
+    // a scarf for each one taken this week, left in the snow where the prints go into the trees
+    { let n = 0; Object.keys(gone).forEach((k) => { const g = gone[k]; if (t - g.t < 2.2) return; const c = CAST[+k], sx = 160 + (n % 5) * 9 + Math.round(hash(+k, 31) * 4) + (n >= 5 ? 4 : 0), sy = treeLine(sc) + 2 + (n >= 5 ? 4 : 0) + Math.round(hash(+k, 37) * 3); n++;
+      fb.rect(sx, sy, 6, 2, c.scarf[0], c.scarf[1], 0, 0); fb.put(sx + (n % 2 ? 6 : -1), sy + 1, c.scarf[0], Math.max(0, c.scarf[1] - 1)); }); }
     // snow falling slowly in two depths; it catches the light by the doors at night
     for (let i = 0; i < 70; i++) {
       const near = i < 22, sp = near ? 16 : 7, fx = (hash(i, 1) * (W + 20) + Math.sin(t * (near ? 0.9 : 0.5) + i) * (near ? 5 : 3) + t * (near ? 4 : 2)) % (W + 20) - 10, fy = (hash(i, 2) * H + t * sp) % H;
@@ -621,7 +648,7 @@
     const GOLD = '#ffd23a', RED = '#ff7a6a', PALE = '#eadcc4', DIMC = '#8a92b4', GREEN = '#aee6a0', ORANGE = '#ffb347', SNOW = '#cfdcee';
     const letters = () => sc.v.forEach((p) => { if (!p.alive) return; text(ctx, p.letter, p.x, p.y + 12, 1, p.state === 'home' ? PALE : '#ffffff', '#04030a'); });
     if (sc.state === 'ready') {
-      band(ctx, 66); text(ctx, 'HEARSAY', 14, 10, 6, SNOW, '#0a0e1a', 'left'); text(ctx, 'CHAPTER ONE', 346, 34, 2, DIMC, '#04030a', 'right'); text(ctx, 'VERSION 9', 346, 52, 1, DIMC, '#04030a', 'right');
+      band(ctx, 66); text(ctx, 'HEARSAY', 14, 10, 6, SNOW, '#0a0e1a', 'left'); text(ctx, 'CHAPTER ONE', 346, 34, 2, DIMC, '#04030a', 'right'); text(ctx, 'VERSION 10', 346, 52, 1, DIMC, '#04030a', 'right');
       const y = H - 212; panel(ctx, 8, y, 344, 134);
       text(ctx, 'IT TAKES WHO SLEEPS ALONE', 180, y + 10, 2, '#ec5550', null);
       ['TAP SOMEONE, THEN A HOUSE.', 'TWO TO A HOUSE. SOME REFUSE.', 'ALL PAIRED? IT KNOCKS AT THE', 'FOREST EDGE. OLD PAIRS HOLD.', 'SEVEN NIGHTS. KEEP 6 OF 12.'].forEach((s, k) => text(ctx, s, 180, y + 34 + k * 19, 2, PALE, null));
