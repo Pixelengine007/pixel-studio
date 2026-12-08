@@ -11,3 +11,9 @@ The full text with sources is the Project doc `claude/good-looking-games-plan.md
 7. **Delivery on a fresh page** for a changed look, with the before/after picture; he judges the picture.
 
 What went wrong before this plan: five passes on Floor Thirteen with no key frame and no measured check; the interface and the windows held the strongest contrast, so the eye went to the top-left, not to the cage. Pass 6 fixed that by measurement (cage lamp brighter and wider; windows, plates, props and the interface a step darker).
+
+## The stop rule (Thomas, 8 Dec 2026: "only stop if the difrence is big enough, when that is not the case do it agaian")
+A round of improvement is finished only when all three hold; otherwise do another round before reporting:
+1. **Thumbnail test**: before and after side by side at about a quarter of phone size; the difference is obvious within two seconds, without being told what changed.
+2. **Three of four axes changed visibly**: composition and scale; light, colour and value; the hero shapes (characters, the central object); motion that shows at thumbnail size. Details you see only when told (a few pixels of swing, small props, moths) count for nothing.
+3. **One sentence** describes the after and could not describe the before.

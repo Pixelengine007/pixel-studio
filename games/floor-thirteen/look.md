@@ -21,3 +21,10 @@ Mood: an old grand hotel at three in the morning. The lift is the one warm thing
 - **The camera** leads the cage a little in the direction it travels.
 - **The scare** (both losses to the thing): the bulb flickers and dies, it stands in the cage with you (red eyes in the dark), the light snaps back on it reaching for you while you shrink back, dark again; the end panel waits until the view has stepped out.
 - **Cost**: frame time unchanged (measured in alternating order; medians equal). Keep per-pixel work column-wise where it depends only on the column.
+
+## Look 4 (8 Dec 2026): the close view on the gate
+- **Camera**: the close-up is 3.6x (was 2.5x), centred on the gate (world x 168), where the game happens: the corridor end of your floor and two floors either side on the left, the cage filling the right (its far edge out of frame). Figures about 85 px. The corridor lamp sits on the pilaster by the landing, so the tell stays in view. No near layer.
+- **Figures close**: faces with whites and pupils, brows, a nose's shadow, a mouth, ears; hands with cuffs; shoes with a highlight; coats with lapels, shirt and tie; the porter's braid, epaulettes and cap badge. Each figure is lit from its light's side (the bulb in the cage, the lamp on the pilaster in a corridor). The thing close up: eyes too big and empty, a smile with teeth.
+- **The frame**: a rounded vignette, two clean steps darker at the edges.
+- **Danger**: when it stands at your gate the cold dark turns blood-red (a third colour twin, COLR32) and the frame closes in on a heartbeat; it comes nearer the gate in sudden lurches.
+- **Cost**: the fan is a lookup table (drawing and its light); the lamp falloff uses squared distance; moonbeams per row; window roofs per column. Draw time about 1.5 ms over look 2 on the test machine.
