@@ -105,3 +105,9 @@ Read before starting a new game. Newest game first; each lesson says what to do 
 - A replay costs little if the picture keeps poses and places rather than pictures: the same drawing code draws the stored moment again from another camera.
 - A camera that eases toward the room a man needs will be late on exactly the frame that matters (the blow). Ease when relaxing, jump when protecting.
 - A start code in a test script that triggers on more than it should films the wrong moment; check that a film shows what its name says before judging it.
+- A drawing cache keyed only on screen size survives PLAY AGAIN. If it keeps anything about the game's own objects (houses, rooms), key it on those objects too, and test play again with the picture on, after a win and after a loss (Hearsay froze there for three days unnoticed).
+- On a slow phone the per-pixel colouring is the cost. Decide the rule once per frame into a table (emission x light x ramp x shade) and keep the pixel loop to one table read. Prove a speed change gives the same picture by drawing old and new from the same state in one page: screenshots of separate runs differ by a few real frames.
+- A sound context started once and never resumed stays silent after a phone interrupts it. Wake it on every touch.
+- Phaser's pause on a hidden page only notes the time; the browser stopping frames does the pausing. Test leaving the app by holding the frames, not by sending the 'hidden' event alone.
+- Text at the font's smallest size is about 7 px tall on a phone: unreadable. Help lines at the normal size, 27 letters a line at most.
+- Red and green frames are one frame to a red-green colour-blind player: give the meaning that matters a shape too (a cross). A pale frame on bright snow vanishes: give its dashes a dark shadow.

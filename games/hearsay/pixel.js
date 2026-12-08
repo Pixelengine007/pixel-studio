@@ -107,7 +107,7 @@
     };
     b.light = (x, y, r, s) => {
       const x0 = Math.max(0, Math.floor(x - r)), x1 = Math.min(W - 1, Math.ceil(x + r)), y0 = Math.max(0, Math.floor(y - r)), y1 = Math.min(H - 1, Math.ceil(y + r));
-      const r2 = r * r; for (let py = y0; py <= y1; py++) for (let px = x0; px <= x1; px++) { const d2 = (px - x) * (px - x) + (py - y) * (py - y); if (d2 < r2) b.L[py * W + px] += s * FALL[(Math.sqrt(d2 / r2) * 256) | 0]; }
+      b.Ld = true; const r2 = r * r; for (let py = y0; py <= y1; py++) for (let px = x0; px <= x1; px++) { const d2 = (px - x) * (px - x) + (py - y) * (py - y); if (d2 < r2) b.L[py * W + px] += s * FALL[(Math.sqrt(d2 / r2) * 256) | 0]; }
     };
     return b;
   }
@@ -127,20 +127,39 @@
   function ring(b, x, y, r, ramp, sh, gap, t0 = 0) { const n = Math.max(12, Math.round(r * 3.2)); for (let i = 0; i < n; i++) { if (gap && ((i + t0) % gap) >= gap / 2) continue; const a = i / n * Math.PI * 2; b.put(x + Math.cos(a) * r, y + Math.sin(a) * r, ramp, sh, 0, 1); } }
   function roomLight(b, h, k) {
     const x = h.x, y0 = h.y - 27, W = b.W;
+    b.Ld = true;
     for (let py = y0 + 8; py < y0 + 54; py++) for (let px = x - 36; px < x + 36; px++) b.L[py * W + px] += 3.4 * k;
     for (let py = y0 + 54; py < y0 + 54 + 34; py++) { const d = (py - y0 - 54) / 34, hw = 6 + d * 20; for (let px = Math.ceil(x - hw); px <= x + hw; px++) { if (px < 0 || px >= W || py >= b.H) continue; const u = Math.abs(px - x) / hw; b.L[py * W + px] += 2.3 * k * (1 - d) * (u < 0.7 ? 1 : (1 - u) / 0.3); } }
     b.light(x, y0 + 28, 50, 0.9 * k);
   }
-  function dashBox(b, x0, y0, w, h, ramp, sh, t0) { let k = Math.floor(t0 || 0); const dot = (x, y) => { if ((k++ % 7) < 4) b.put(x, y, ramp, sh, 0, 1); }; for (let x = x0; x < x0 + w; x++) dot(x, y0); for (let y = y0; y < y0 + h; y++) dot(x0 + w - 1, y); for (let x = x0 + w - 1; x >= x0; x--) dot(x, y0 + h - 1); for (let y = y0 + h - 1; y >= y0; y--) dot(x0, y); }
+  // a dashed frame; each dash has a dark shadow below and to the right, so a pale frame still shows on bright snow
+  function dashBox(b, x0, y0, w, h, ramp, sh, t0) { let k = Math.floor(t0 || 0); const dot = (x, y) => { if ((k++ % 7) < 4) { b.put(x + 1, y + 1, 'ink', 1, 0, 1); b.put(x, y, ramp, sh, 0, 1); } }; for (let x = x0; x < x0 + w; x++) dot(x, y0); for (let y = y0; y < y0 + h; y++) dot(x0 + w - 1, y); for (let x = x0 + w - 1; x >= x0; x--) dot(x, y0 + h - 1); for (let y = y0 + h - 1; y >= y0; y--) dot(x0, y); }
+
+  // a cross, 8 x 7 with strokes two pixels wide and a dark rim: a house that refuses, readable without telling red from green
+  const CROSS = [[0, 1, 6, 7], [1, 2, 5, 6], [2, 3, 4, 5], [3, 4], [2, 3, 4, 5], [1, 2, 5, 6], [0, 1, 6, 7]];
+  function cross(b, x0, y0) {
+    CROSS.forEach((cols, r) => cols.forEach((c) => { for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) b.put(x0 + c + dx, y0 + r + dy, 'ink', 0, 0, 1); }));
+    CROSS.forEach((cols, r) => cols.forEach((c) => b.put(x0 + c, y0 + r, 'red', 4, 0, 1)));
+  }
 
   // ---------- the 5x7 font, with an outline and a drop shadow ----------
   const F5 = { '+': '00000001000010011111001000010000000', A: '01110100011000111111100011000110001', B: '11110100011000111110100011000111110', C: '01110100011000010000100001000101110', D: '11110100011000110001100011000111110', E: '11111100001000011110100001000011111', F: '11111100001000011110100001000010000', G: '01110100011000010111100011000101111', H: '10001100011000111111100011000110001', I: '01110001000010000100001000010001110', J: '00111000100001000010000101001001100', K: '10001100101010011000101001001010001', L: '10000100001000010000100001000011111', M: '10001110111010110101100011000110001', N: '10001100011100110101100111000110001', O: '01110100011000110001100011000101110', P: '11110100011000111110100001000010000', Q: '01110100011000110001101011001001101', R: '11110100011000111110101001001010001', S: '01111100001000001110000010000111110', T: '11111001000010000100001000010000100', U: '10001100011000110001100011000101110', V: '10001100011000110001100010101000100', W: '10001100011000110101101011010101010', X: '10001100010101000100010101000110001', Y: '10001100010101000100001000010000100', Z: '11111000010001000100010001000011111', '0': '01110100011001110101110011000101110', '1': '00100011000010000100001000010001110', '2': '01110100010000100010001000100011111', '3': '11111000100010000010000011000101110', '4': '00010001100101010010111110001000010', '5': '11111100001111000001000011000101110', '6': '00110010001000011110100011000101110', '7': '11111000010001000100010000100001000', '8': '01110100011000101110100011000101110', '9': '01110100011000101111000010001001100', '!': '00100001000010000100001000000000100', '.': '00000000000000000000000000110001100', ',': '00000000000000000000011000010001000', "'": '00100001000100000000000000000000000', '-': '00000000000000011111000000000000000', '/': '00001000010001000100010001000010000', ':': '00000011000110000000011000110000000', '?': '01110100010000100010001000000000100', '(': '00010001000100001000010000010000010', ')': '01000001000001000010000100010001000', ' ': '00000000000000000000000000000000000' };
+  const TXT = new Map();
   function text(ctx, str, x, y, k, col, outline = '#04030a', align = 'center') {
     str = String(str).toUpperCase(); const w = str.length * 6 * k - k; if (align === 'center') x -= w / 2; if (align === 'right') x -= w; x = Math.round(x); y = Math.round(y);
-    const cells = [];
-    [...str].forEach((ch, n) => { const g = F5[ch] || F5[' ']; for (let r = 0; r < 7; r++) for (let q = 0; q < 5; q++) if (g[r * 5 + q] === '1') cells.push([x + (n * 6 + q) * k, y + r * k]); });
-    if (outline) { ctx.fillStyle = outline; cells.forEach(([cx, cy]) => ctx.fillRect(cx - 1, cy - 1, k + 2, k + 2)); cells.forEach(([cx, cy]) => ctx.fillRect(cx + 1, cy + 1, k + 1, k + 1)); }
-    ctx.fillStyle = col; cells.forEach(([cx, cy]) => ctx.fillRect(cx, cy, k, k));
+    if (w <= 0) return;
+    const key = str + '|' + k + '|' + col + '|' + outline;
+    let c = TXT.get(key);
+    if (!c) {
+      c = document.createElement('canvas'); c.width = w + 4; c.height = 7 * k + 4; const g = c.getContext('2d');
+      const cells = [];
+      [...str].forEach((ch, n) => { const gl = F5[ch] || F5[' ']; for (let r = 0; r < 7; r++) for (let q = 0; q < 5; q++) if (gl[r * 5 + q] === '1') cells.push([1 + (n * 6 + q) * k, 1 + r * k]); });
+      if (outline) { g.fillStyle = outline; cells.forEach(([cx, cy]) => g.fillRect(cx - 1, cy - 1, k + 2, k + 2)); cells.forEach(([cx, cy]) => g.fillRect(cx + 1, cy + 1, k + 1, k + 1)); }
+      g.fillStyle = col; cells.forEach(([cx, cy]) => g.fillRect(cx, cy, k, k));
+      if (TXT.size > 600) TXT.clear();
+      TXT.set(key, c);
+    }
+    ctx.drawImage(c, x - 1, y - 1);
   }
   function panel(ctx, x, y, w, h) {
     ctx.fillStyle = '#04030a'; ctx.fillRect(x + 1, y, w - 2, h); ctx.fillRect(x, y + 1, w, h - 2);
@@ -254,7 +273,7 @@
     const wp = [R.LANES_X[1] + 54, LY[3] - 26]; for (let row = 0; row < 3; row++) for (let i = 0; i < 5 - row; i++) { const cx = wp[0] + i * 6 + row * 3, cy = wp[1] + 14 - row * 5; wb.ell(cx, cy, 3, 2.6, 'wood', (px, py, nx, ny) => (nx * nx + ny * ny < 0.45 ? 4 : nx > 0.3 ? 3 : 2)); } wb.rect(wp[0] - 2, wp[1] - 2, 28, 2, 'snow', 5);
     // the strip along the top: a dark plate in a wooden frame, where the day, the clock and the living are written
     const img = ctx.createImageData(W, H);
-    return { H, OY, wb, img, out32: new Uint32Array(img.data.buffer), lastT: 0, prints: [], seen: {} };
+    return { H, OY, houses: sc.houses, wb, img, out32: new Uint32Array(img.data.buffer), lastT: 0, prints: [], seen: {} };
   }
   // no two houses alike: walls, floorboards, the stove's side, the furniture, the rug, the roof's drift, the thing in the yard
   const HOUSES = [
@@ -323,7 +342,7 @@
 
   // ---------- one frame ----------
   function frame(sc, ctx) {
-    const H = sc.H; if (!cache || cache.H !== H || cache.OY !== sc.OY) cache = build(sc, ctx);
+    const H = sc.H; if (!cache || cache.H !== H || cache.OY !== sc.OY || cache.houses !== sc.houses) cache = build(sc, ctx);      // a new game (PLAY AGAIN) has new houses: draw its village afresh
     const C = cache, b = C.wb, t = sc.t, R = RU(), playing = sc.state === 'playing', end = sc.state === 'won' || sc.state === 'lost', won = sc.state === 'won';
     if (t < C.lastT || !C.ev || (sc.state === 'playing' && sc.night === 0 && C.ev.all.length)) C.ev = { sel: null, selT: -9, msg: null, shakeT: -9, shakeA: 0, beat: -1, two: {}, flick: {}, puff: null, visits: null, all: [], causes: { ALONE: 0, OUTSIDE: 0, OPENED: 0 } };
     C.lastT = t; const ev = C.ev;
@@ -335,7 +354,10 @@
       if (last) { const who = sc.v.find((q) => q.letter === last[1]); ev.puff = { h: last[0] === 'full' ? last[2] : last[3], t, who: who ? who.id : -1 }; }
     }
     const fb = C.fb || (C.fb = Buf(W, H));
-    fb.R.set(b.R); fb.S.set(b.S); fb.EM.set(b.EM); fb.ID.fill(0); fb.L.fill(0); fb.box = {};
+    fb.R.set(b.R); fb.S.set(b.S); fb.EM.set(b.EM);
+    for (const id in fb.box) { const bx = fb.box[id]; for (let y = bx[1]; y <= bx[3]; y++) fb.ID.fill(0, y * W + bx[0], y * W + bx[2] + 1); }
+    fb.box = {};
+    if (fb.Ld !== false) { fb.L.fill(0); fb.Ld = false; }
     const ready = sc.state === 'ready';
     const night = sc.phase === 'night' && !end, morning = sc.phase === 'morning', day = sc.phase === 'day' && !end;
     const frac = day ? clamp(sc.left / R.DAY_LEN(sc.night + 1), 0, 1) : 1, evening = day && frac < 0.2, glow = night || evening || ready || end;
@@ -384,7 +406,7 @@
     if (nobodyAlone && target) { const old = sc.settled(target); dashBox(fb, target.x - 42, target.y - 44, 84, 74, old ? 'white' : 'red', old ? 3 : 4, t * 10); }
     if (sc.sel !== null && day) {
       const s = sc.v[sc.sel];
-      sc.houses.forEach((h) => { const foe = h.occ.find((q) => sc.hasFeud(s.id, q.id)); if (foe) dashBox(fb, h.x - 40, h.y - 42, 80, 70, 'red', 4, 0); else if (h.occ.length < 2 && s.house !== h.id) dashBox(fb, h.x - 40, h.y - 42, 80, 70, 'sp3', 3, 0); });
+      sc.houses.forEach((h) => { const foe = h.occ.find((q) => sc.hasFeud(s.id, q.id)); if (foe) { dashBox(fb, h.x - 40, h.y - 42, 80, 70, 'red', 4, 0); cross(fb, h.x - 4, h.y - 41); } else if (h.occ.length < 2 && s.house !== h.id) dashBox(fb, h.x - 40, h.y - 42, 80, 70, 'sp3', 3, 0); });
     }
     const loose = sc.alive().filter((p) => p.state !== 'home' || !sc.houses[p.house] || sc.houses[p.house].occ.length < 2);
     if (day && !ready && sc.sel === null) loose.forEach((s) => s.state !== 'walk' && sc.v.forEach((q) => { if (q.alive && q !== s && sc.hasFeud(s.id, q.id)) fb.line(s.x, s.y - 8, q.x, q.y - 8, 'red', 1, 1, 0, 1); }));
@@ -419,18 +441,43 @@
     const warmA = day && !evening ? clamp((0.4 - frac) / 0.12, 0, 1) : 0, dawnA = day && sc.night > 0 ? clamp((frac - 0.84) / 0.12, 0, 1) : 0;
     const DAYLUT = warmA > 0 ? (warmA >= 1 ? WARM32 : mixLut(COL32, WARM32, warmA)) : dawnA > 0 ? (dawnA >= 1 ? DAWN32 : mixLut(COL32, DAWN32, dawnA)) : COL32;
     const dim = end ? Math.min(2, Math.floor(sc.endT * 3)) : 0;
-    for (let i = 0, n = W * H; i < n; i++) {
-      const r = R8[i]; if (r < 0) { o32[i] = 0xff000000; continue; }
-      const em = EM[i]; if (em === 1) { o32[i] = COL32[r * 6 + S8[i]]; continue; }
-      if (em === 2) { o32[i] = COL32[r * 6]; continue; }
-      const s0 = S8[i]; let sh, lut = COL32;
-      if (night || ready) { const lc = (L[i] + 0.3) | 0; if (em === 3) { sh = s0 - 1; if (lc < 1) { sh = s0 - 2; lut = COLD32; } } else if (lc < 1) { sh = s0 - 4; lut = COLD32; } else sh = s0 - 3 + lc; }
-      else if (evening) { const lc = Math.min(2, (L[i] + 0.3) | 0); sh = s0 - 1 + (em === 3 ? 0 : lc) + (r === PINE ? 1 : 0); lut = WARM32; }
-      else if (morning) { sh = s0 + (r === PINE ? 1 : 0); lut = DAWN32; }
-      else if (end && won) { sh = s0 + (r === PINE ? 1 : 0); lut = DAWN32; }
-      else if (end) { const lc = (L[i] + 0.3) | 0; if (em === 3) { sh = s0 - 1; if (lc < 1) { sh = s0 - 2; lut = COLD32; } } else if (lc < 1) { sh = s0 - 4 + (dim < 2 ? 2 - dim : 0); lut = COLD32; } else sh = s0 - 3 + lc; }
-      else { sh = s0 + (r === PINE ? 1 : 0); lut = DAYLUT; }
-      o32[i] = lut[r * 6 + (sh < 0 ? 0 : sh > 5 ? 5 : sh)];
+    // which rule this frame: 'lit' (night, the title, a lost end, dusk's lamps) depends on the light at each pixel; 'flat' (day, dawn, a won end) does not
+    const N6 = NAMES.length * 6, LM = 8, cl = (v) => (v < 0 ? 0 : v > 5 ? 5 : v);
+    const T = C.tab || (C.tab = { flat: new Uint32Array(N6), lit0: new Uint32Array(N6 * (LM + 1)), lit3: new Uint32Array(N6 * (LM + 1)) });
+    const litMode = night || ready || evening || (end && !won);
+    if (!litMode) {
+      const LUT = morning || (end && won) ? DAWN32 : DAYLUT;
+      for (let r = 0; r < NAMES.length; r++) { const pine = r === PINE ? 1 : 0; for (let s2 = 0; s2 < 6; s2++) T.flat[r * 6 + s2] = LUT[r * 6 + cl(s2 + pine)]; }
+    } else {
+      for (let lc = 0; lc <= LM; lc++) for (let r = 0; r < NAMES.length; r++) {
+        const pine = r === PINE ? 1 : 0, o = lc * N6 + r * 6;
+        for (let s2 = 0; s2 < 6; s2++) {
+          let c0, c3;
+          if (evening) { c0 = WARM32[r * 6 + cl(s2 - 1 + Math.min(2, lc) + pine)]; c3 = WARM32[r * 6 + cl(s2 - 1 + pine)]; }
+          else {
+            c3 = lc < 1 ? COLD32[r * 6 + cl(s2 - 2)] : COL32[r * 6 + cl(s2 - 1)];
+            c0 = lc < 1 ? COLD32[r * 6 + cl(s2 - 4 + (end && !won && dim < 2 ? 2 - dim : 0))] : COL32[r * 6 + cl(s2 - 3 + lc)];
+          }
+          T.lit0[o + s2] = c0; T.lit3[o + s2] = c3;
+        }
+      }
+    }
+    // one table for every case: index = ((emission x (light levels + 1) + light) x ramps + ramp) x 6 + shade
+    const LV = LM + 1, AL = T.all || (T.all = new Uint32Array(4 * LV * N6));
+    for (let lc = 0; lc < LV; lc++) {
+      const src0 = litMode ? T.lit0.subarray(lc * N6, (lc + 1) * N6) : T.flat, src3 = litMode ? T.lit3.subarray(lc * N6, (lc + 1) * N6) : T.flat;
+      AL.set(src0, (0 * LV + lc) * N6); AL.set(COL32, (1 * LV + lc) * N6); AL.set(src3, (3 * LV + lc) * N6);
+      for (let r = 0; r < NAMES.length; r++) AL.fill(COL32[r * 6], (2 * LV + lc) * N6 + r * 6, (2 * LV + lc) * N6 + r * 6 + 6);
+    }
+    const n = W * H;
+    if (!litMode) {
+      for (let i = 0; i < n; i++) { const r = R8[i]; o32[i] = r < 0 ? 0xff000000 : AL[EM[i] * LV * N6 + r * 6 + S8[i]]; }
+    } else {
+      for (let i = 0; i < n; i++) {
+        const r = R8[i]; if (r < 0) { o32[i] = 0xff000000; continue; }
+        let lc = (L[i] + 0.3) | 0; if (lc > LM) lc = LM;
+        o32[i] = AL[(EM[i] * LV + lc) * N6 + r * 6 + S8[i]];
+      }
     }
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     const sq = (t - ev.shakeT) / 0.28, amp = sq < 1 ? ev.shakeA * (1 - sq) : 0;
@@ -472,7 +519,7 @@
     const GOLD = '#ffd23a', RED = '#ff7a6a', PALE = '#eadcc4', DIMC = '#8a92b4', GREEN = '#aee6a0', ORANGE = '#ffb347', SNOW = '#cfdcee';
     const letters = () => sc.v.forEach((p) => { if (!p.alive) return; text(ctx, p.letter, p.x, p.y + 12, 1, p.state === 'home' ? PALE : '#ffffff', '#04030a'); });
     if (sc.state === 'ready') {
-      band(ctx, 66); text(ctx, 'HEARSAY', 14, 10, 6, SNOW, '#0a0e1a', 'left'); text(ctx, 'CHAPTER ONE', 346, 34, 2, DIMC, '#04030a', 'right'); text(ctx, 'VERSION 4', 346, 52, 1, DIMC, '#04030a', 'right');
+      band(ctx, 66); text(ctx, 'HEARSAY', 14, 10, 6, SNOW, '#0a0e1a', 'left'); text(ctx, 'CHAPTER ONE', 346, 34, 2, DIMC, '#04030a', 'right'); text(ctx, 'VERSION 5', 346, 52, 1, DIMC, '#04030a', 'right');
       const y = H - 212; panel(ctx, 8, y, 344, 134);
       text(ctx, 'IT TAKES WHO SLEEPS ALONE', 180, y + 10, 2, '#ec5550', null);
       ['TAP A VILLAGER, TAP A HOUSE.', 'TWO TO A HOUSE. SOME REFUSE.', 'ALL PAIRED? IT KNOCKS AT THE', 'FOREST EDGE. OLD PAIRS HOLD.', 'SEVEN NIGHTS. KEEP 6 OF 12.'].forEach((s, k) => text(ctx, s, 180, y + 34 + k * 19, 2, PALE, null));
@@ -480,8 +527,8 @@
       return;
     }
     letters();
-    band(ctx, 58);
-    // the strip: the day, the living, the clock, a line of help
+    band(ctx, 74);
+    // the strip: the day, the living, the clock, the state of things, and a line of help (both at full size: 27 letters fit)
     const when = !playing ? (sc.state === 'won' ? 'THE SEVENTH DAWN' : `AFTER NIGHT ${sc.night}`) : sc.phase === 'night' ? `NIGHT ${sc.night} OF ${R.NIGHTS}` : sc.phase === 'morning' ? `DAWN ${sc.night}` : `DAY ${Math.min(R.NIGHTS, sc.night + 1)} OF ${R.NIGHTS}`;
     text(ctx, when, 14, 8, 2, PALE, '#04030a', 'left');
     if (playing) text(ctx, `ALIVE ${sc.alive().length} NEED ${R.NEED}`, 346, 8, 2, sc.alive().length < R.NEED + 2 ? RED : PALE, '#04030a', 'right');
@@ -495,13 +542,13 @@
       const s = sc.sel !== null ? sc.v[sc.sel] : null;
       const sLoose = s && (s.state === 'out' || (s.state === 'home' && sc.houses[s.house] && sc.houses[s.house].occ.length < 2));
       const nobody = sLoose && !sc.alive().some((q) => q !== s && q.state !== 'walk' && (q.state === 'out' || (q.state === 'home' && sc.houses[q.house].occ.length === 1)) && !sc.hasFeud(s.id, q.id));
-      let line = null, col = RED, hint = 'TAP A VILLAGER, THEN A HOUSE', hcol = DIMC;
-      if (nobody) { line = `NOBODY WILL TAKE ${s.name}`; col = ORANGE; hint = 'SPLIT A PAIR: SEND ONE OUT TO MAKE ROOM'; hcol = ORANGE; }
+      let line = null, col = RED, hint = 'TAP SOMEONE, THEN A HOUSE', hcol = DIMC;
+      if (nobody) { line = `NOBODY WILL TAKE ${s.name}`; col = ORANGE; hint = 'SPLIT A PAIR TO MAKE ROOM'; hcol = ORANGE; }
       else if (outside + alone) line = frac < 0.2 ? `DUSK SOON. ${alone + outside} WITHOUT A ROOF` : `${alone} ALONE, ${outside} OUT`;
-      else if (edgeOld) { line = frac < 0.2 ? 'DUSK SOON. THE EDGE HOLDS' : 'ALL PAIRED. THE EDGE HOLDS'; col = GREEN; hint = 'AN OLD PAIR (CANDLE) IS NEAREST THE FOREST'; }
-      else { line = 'NEW PAIR AT THE FOREST EDGE'; col = ORANGE; hint = 'NEW PAIRS OPEN TO IT. PUT A CANDLE PAIR THERE'; hcol = ORANGE; }
+      else if (edgeOld) { line = frac < 0.2 ? 'DUSK SOON. THE EDGE HOLDS' : 'ALL PAIRED. THE EDGE HOLDS'; col = GREEN; hint = 'A CANDLE MEANS AN OLD PAIR'; }
+      else { line = 'NEW PAIR AT THE FOREST EDGE'; col = ORANGE; hint = 'PUT A CANDLE PAIR THERE'; hcol = ORANGE; }
       text(ctx, line, 14, 36, 2, col, '#04030a', 'left');
-      text(ctx, hint, 14, 53, 1, hcol, '#04030a', 'left');
+      text(ctx, hint, 14, 55, 2, hcol, '#04030a', 'left');
     } else if (sc.phase === 'night') { text(ctx, 'NIGHT. THE DOORS ARE SHUT.', 14, 36, 2, DIMC, '#04030a', 'left'); if (sc.knock && sc.knock.heard && sc.knock.at - sc.left < 1.3) { const h = sc.houses[sc.knock.house]; text(ctx, 'KNOCK KNOCK', h.x, h.y + 33, 2, '#ffffff', '#04030a'); } }
     else if (sc.phase === 'morning') text(ctx, 'MORNING. THE HEARSAY.', 14, 36, 2, DIMC, '#04030a', 'left');
     // a word at the bottom when a door is shut in someone's face

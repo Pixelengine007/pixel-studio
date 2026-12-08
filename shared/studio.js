@@ -194,7 +194,7 @@
     if (fixed) return; // bot and clip modes are driven by the tools only
     scene.input.on('pointerdown', (p) => { input.down = true; input._tap = true; input.touch = !!p.wasTouch; input.x = p.x; input.y = p.y; unlockAudio(); });
     scene.input.on('pointermove', (p) => { input.x = p.x; input.y = p.y; });
-    scene.input.on('pointerup', () => { input.down = false; });
+    scene.input.on('pointerup', () => { input.down = false; unlockAudio(); });            // some phones only allow sound once the finger lifts
     const k = scene.input.keyboard;
     if (!k) return;
     const set = (code, field, val) => k.on(`key${val ? 'down' : 'up'}-${code}`, (ev) => {
@@ -220,7 +220,9 @@
   };
   let liveCtx = null;
   function unlockAudio() {
-    if (fixed || liveCtx) return;
+    if (fixed) return;
+    // a phone stops the sound when you switch apps or take a call ('suspended', 'interrupted'); the next touch wakes it
+    if (liveCtx) { if (liveCtx.state !== 'running' && liveCtx.resume) { try { const p = liveCtx.resume(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* ignore */ } } return; }
     try { liveCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { liveCtx = null; }
   }
   function schedule(ctx, name, when, pitch) {
