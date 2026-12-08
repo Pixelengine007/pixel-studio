@@ -23,6 +23,13 @@ with socketserver.TCPServer(('127.0.0.1', 0), functools.partial(Q, directory=d))
             tap(cx, cy); page.wait_for_timeout(600)
             s1, y0 = sc("sc.state"), sc("sc.p.y")
             checks = []
+            checks.append(('tap starts', s0 == 'ready' and s1 == 'playing'))
+            checks.append(('start tap spent no call', sc("sc.calls") == 3))
+            # a tap on a dark row lights it and spends one call (before the first walk: in chapter one the view is still the whole cabin)
+            dark = sc("sc.lights.findIndex((L, r) => !sc.lit(r) && r < 12)")
+            scale = box[2] / 360
+            tap(box[0] + 110 * scale, box[1] + (76 + dark * 30 + 15) * scale); page.wait_for_timeout(250)
+            checks.append(('a tap on a dark row (whole cabin, before walking) lights it', dark >= 0 and sc(f"sc.lit({dark})") and sc(f"sc.lights[{dark}].call") > 1.5 and sc("sc.calls") == 2))
             if w < 600:      # a real touch drag through Chrome's input layer: up, then straight on down without lifting, then lift
                 cdp = page.context.new_cdp_session(page)
                 cdp.send('Input.dispatchTouchEvent', {'type': 'touchStart', 'touchPoints': [{'x': cx, 'y': cy}]})
@@ -35,17 +42,20 @@ with socketserver.TCPServer(('127.0.0.1', 0), functools.partial(Q, directory=d))
                 page.mouse.move(cx, cy); page.mouse.down(); page.mouse.move(cx, cy - 60, steps=6); page.wait_for_timeout(800); y1 = sc("sc.p.y"); lever = sc("[sc.stick ? 1 : 0, sc.knob ? Math.round(sc.knob.y - sc.stick.y) : null]")
                 page.mouse.move(cx + 20, cy + 48, steps=14); page.wait_for_timeout(500); y2 = sc("sc.p.y")
                 page.mouse.up(); page.wait_for_timeout(300); y3 = sc("sc.p.y"); page.wait_for_timeout(400); y4 = sc("sc.p.y")
-            checks.append(('tap starts', s0 == 'ready' and s1 == 'playing'))
-            checks.append(('start tap spent no call', sc("sc.calls") == 3))
-            # a tap on a dark row lights it and spends one call
-            dark = sc("sc.lights.findIndex((L, r) => !sc.lit(r) && r < 12)")
-            scale = box[2] / 360
-            tap(box[0] + 110 * scale, box[1] + (76 + dark * 30 + 15) * scale); page.wait_for_timeout(250)
-            checks.append(('tap lights a dark row', dark >= 0 and sc(f"sc.lit({dark})") and sc(f"sc.lights[{dark}].call") > 1.5 and sc("sc.calls") == 2))
             checks.append(('drag up walks forward', y0 - y1 > 40))
             checks.append(('lever shown, knob up', lever[0] == 1 and lever[1] is not None and lever[1] < -30))
             checks.append(('turning round walks back', y2 - y1 > 20))
             checks.append(('lift stops you', abs(y4 - y3) < 1))
+            if os.environ.get('BB_GAME') == 'black-box':      # the close-up: zoomed after the first walk; taps go through the camera
+                page.wait_for_timeout(700); checks.append(('view zoomed in to 2.5x', sc("window.BBPixel.cache().view.K") == 2.5))
+                c0 = sc("sc.calls"); dark = sc("(() => { for (let r = 0; r < 16; r++) { const q = window.BBPixel.rowPoint(r); if (!sc.lit(r) && q && q[0] < 330 && q[1] > 60 && q[1] < sc.H - 60) return r; } return -1; })()")
+                if dark >= 0 and c0 > 0:
+                    q = sc(f"window.BBPixel.rowPoint({dark})"); tap(box[0] + q[0] * scale, box[1] + q[1] * scale); page.wait_for_timeout(250)
+                    checks.append(('tap on a row seen close lights it', sc(f"sc.lights[{dark}].call") > 1.5 and sc("sc.calls") == c0 - 1))
+                c1 = sc("sc.calls"); far = sc("(() => { for (let r = 0; r < 16; r++) { const q = window.BBPixel.rowPoint(r); if (!sc.lit(r) && q && q[0] > 330) return r; } return -1; })()")
+                if far >= 0 and c1 > 0:
+                    q = sc(f"window.BBPixel.rowPoint({far})"); tap(box[0] + q[0] * scale, box[1] + q[1] * scale); page.wait_for_timeout(250)
+                    checks.append(('tap on a lamp in the column lights a far row', sc(f"sc.lights[{far}].call") > 1.5 and sc("sc.calls") == c1 - 1))
             # the end card, then a tap plays again with a new cabin
             seed0 = page.evaluate("window.__studio.seed")
             page.evaluate("(() => { const sc = window.__studio.game.scene.scenes[0]; sc.finish(false, 'TEST'); sc.endT = 2; })()"); page.wait_for_timeout(200)

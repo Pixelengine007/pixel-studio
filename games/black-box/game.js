@@ -67,6 +67,9 @@
       this.keys = !S.fixed && this.input.keyboard ? this.input.keyboard.addKeys('W,S,UP,DOWN,ENTER,SPACE') : null;
     }
 
+    // which row a tap on the screen calls: the picture knows its camera; with no picture (the bot test) the screen is the cabin
+    tapRow(x, y) { const f = window.BBPixel && window.BBPixel.rowAt; if (f && window.BBPixel.cache()) return f(x, y); return y >= Y0 && y < YB && x > CX0 - 12 && x < CX1 + 12 ? rowOf(y) : -1; }
+
     say(str, col) { this.msg = { str, col: col || '#ffffff', t: 2.4 }; }
     remain(r) { const L = this.lights[r]; return Math.max(L.on ? L.left : 0, L.call); }      // seconds of light left in a row, its own sign or a call
     lit(r) { return this.remain(r) > 0; }
@@ -86,12 +89,12 @@
       this.t += dt; this.shake = Math.max(0, this.shake - dt * 14);
       if (this.msg && (this.msg.t -= dt) <= 0) this.msg = null;
       if (this.state === 'ready') { if (S.input.pressed || (this.keys && this.keys.ENTER.isDown)) { this.state = 'playing'; started = true; this.swallow = true; } return; }
-      if (this.state !== 'playing') { this.endT += dt; if (this.endT > 1.2 && (S.input.pressed || (this.keys && this.keys.ENTER.isDown))) this.scene.restart(); return; }
+      if (this.state !== 'playing') { this.endT += dt; if (this.endT > (this.state === 'won' ? 2.2 : 1.5) && (S.input.pressed || (this.keys && this.keys.ENTER.isDown))) this.scene.restart(); return; }
       // ---------- input: a vertical drag walks; up is forward ----------
       let th = 0;
       const touching = S.fixed ? S.input.down : this.input.activePointer.isDown, px = S.input.x / RES, py = S.input.y / RES;
-      if (touching && !this.press) { this.press = { x: px, y: py, ox: px, oy: py, t0: this.t, moved: 0 }; if (this.swallow) this.press.moved = 99; }      // the touch that started the run is not a call
-      else if (S.input.pressed && !touching && !this.press && !this.swallow && py >= Y0 && py < YB && px > CX0 - 12 && px < CX1 + 12) this.call(rowOf(py));      // a tap that began and ended between two frames
+      if (touching && !this.press) { this.press = { x: px, y: py, ox: px, oy: py, t0: this.t, moved: 0, row: this.tapRow(px, py) }; if (this.swallow) this.press.moved = 99; }      // the touch that started the run is not a call
+      else if (S.input.pressed && !touching && !this.press && !this.swallow && this.tapRow(px, py) >= 0) this.call(this.tapRow(px, py));      // a tap that began and ended between two frames
       if (!touching) this.swallow = false;
       if (this.press) {
         this.press.moved = Math.max(this.press.moved, Math.abs(px - this.press.ox), Math.abs(py - this.press.oy));
@@ -102,7 +105,7 @@
         this.stick = { x: this.press.x, y: this.press.y }; this.knob = { x: this.press.x, y: this.press.y + clamp(dy, -PUSH - DRAG, PUSH + DRAG) };
         if (!touching) {      // a short press that did not move is a tap: it calls the row under the finger
           const pr = this.press; this.press = null; this.stick = null; this.knob = null; th = 0;
-          if (this.t - pr.t0 < C.TAP && pr.moved < 8 && pr.oy >= Y0 && pr.oy < YB && pr.ox > CX0 - 12 && pr.ox < CX1 + 12) this.call(rowOf(pr.oy));
+          if (this.t - pr.t0 < C.TAP && pr.moved < 8 && pr.row >= 0) this.call(pr.row);      // the row under the finger when it touched, even if the view moved since
         }
       }
       const K = this.keys;
@@ -161,7 +164,8 @@
         let phase = 'rest', belief = null, lastT = 0;
         const rest = () => { phase = 'rest'; return { down: false, x: AX * RES, y: 400 * RES }; };
         let tapping = -1, tapNext = -1;
-        const down = (r) => { tapping = r; return { down: true, x: (AX + 70) * RES, y: (rowY(r) + ROWH / 2) * RES }; };
+        const at = (r) => { const q = window.BBPixel && window.BBPixel.rowPoint && window.BBPixel.rowPoint(r); return q || [(AX + 70) * RES, (rowY(r) + ROWH / 2) * RES]; };      // where row r is on the screen (the picture's camera decides)
+        const down = (r) => { tapping = r; const [x, y] = at(r); return { down: true, x, y }; };
         const tap = (r) => { if (phase === 'rest') return down(r); phase = 'rest'; tapNext = r; return { down: false, x: AX * RES, y: 400 * RES }; };      // the call button: lift the thumb, touch row r, lift again
         const go = (dir) => {      // dir: +1 forward (up the screen), -1 back, 0 stand
           if (dir === 0) return rest();
@@ -172,7 +176,7 @@
         return () => {
           const P = self.p, it = self.it, my = self.myRow(), dt = self.t - lastT; lastT = self.t;
           const smokeNear = self.smokeY - P.y < 48, atDoor = P.y < Y0 + 14;
-          if (tapping >= 0) { const r = tapping; tapping = -1; return { down: false, x: (AX + 70) * RES, y: (rowY(r) + ROWH / 2) * RES }; }      // lift where it touched
+          if (tapping >= 0) { const r = tapping; tapping = -1; const [x, y] = at(r); return { down: false, x, y }; }      // lift where it touched
           if (tapNext >= 0) { const r = tapNext; tapNext = -1; return down(r); }
           const calls = self.calls;
           if (atDoor) { if (calls > 0 && !self.lit(0) && !self.itVisible() && self.passed) return tap(0); return go(0); }
