@@ -39,3 +39,13 @@ Mood: an old grand hotel at three in the morning. The lift is the one warm thing
 - **Phone**: every dark tone is lifted toward night blue, so nothing sinks into black. Play area against look 4: near-black 34% to 7%, median luma 33 to 46, colourfulness 44 to 57 (`look.py`).
 - **People**: one step brighter than the wall behind them; shaped torsos and bent arms; their shadows on the plaster swing with the bulb.
 - **Kept from look 3 and 4**: the swinging bulb and its bar shadows, halo, moonbeams, storm, moths, bells, the scare, faces close up, the red danger state.
+
+## Look 6 (8 Dec 2026): the lift in a moonlit atrium
+- **Why**: look 5 changed light and colour but kept look 4's picture (his "again, be more strict the improvement needs to be bigger"). The busy zig-zag stairs behind the cage were the main noise; research says quiet backgrounds and the strongest colour on what the player acts on.
+- **Depth**: the shaft is open. Behind it lies the far side of the atrium in its own layer, drawn 0.62 the size and moving 0.62 as fast as the view rides (parallax), in a light blue haze (its own colour twin, COLH32): galleries with panelled parapets and carpet edges, room doors, tall arched windows two storeys high with the city and the moon, velvet drapes, moonlight slanting down from the windows, rain on the glass. The stairs, cracks and ivy are gone.
+- **Light**: the cage's gold reaches the far side only through its ironwork: a sunburst over the cage, the wave pattern under it. Everything else on the far side stays cool and hazy, and keeps its haze away from the cage (no bands).
+- **The cage**: art-nouveau brass: interlaced waves over the floor, a lace of festoons under the top rail, twisted iron posts, rosettes at the joints, volutes at the dome, glints that wink; the light through it carries the same pattern (one lookup table for both).
+- **People**: heads drawn 1.3 times larger (HS), bottoms where they were; bigger eyes with a catch-light, a little colour in the cheeks. It keeps its larger, paler head and never takes the light.
+- **Landings**: silk wallpaper in each floor's colour (rose, green, blue, violet) with a damask, light enough to read in the dark; mahogany door and panels; brass number plates with dark numerals.
+- **Life**: dust drifting down through the light; glints; rain on the far windows.
+- **Numbers** (look.py) against look 5 on three play scenes: near-black 7–8% to 6–7%, median luma 43–46 to 52–56, colourfulness 51–57 to 54–59. Draw time on a 4x slowed processor: median 68 ms against 72–75 (the ironwork's pixels and the rain's columns worked out once).
