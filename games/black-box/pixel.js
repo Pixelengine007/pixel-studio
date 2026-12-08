@@ -135,11 +135,12 @@
   // keeps every row readable in the close-up. The last pass lights every pixel by the row it lies in: a lit row is warm, brightest at
   // its two signs on the aisle; a dark row is what your eyes make of the dark, drained and blue.
   Object.assign(RAMP, {
-    seat: ['#0a1220', '#122036', '#1c3250', '#2a486c', '#3c6288', '#5884a8'],       // the seat fabric, a tired airline blue
+    seat: ['#0a1428', '#102446', '#183868', '#22508e', '#3070b4', '#4c94d4'],       // the seat fabric, a deep airline blue
     hull: ['#141418', '#222228', '#34343c', '#4a4a54', '#66666e', '#8a8a92'],       // the fuselage skin, armrests, brackets
     carpet: ['#180c10', '#2a141a', '#3e1e26', '#542a34', '#6a3a44', '#845058'],     // the aisle carpet
     ash: ['#0a0a0c', '#141416', '#202024', '#2e2e34', '#404048', '#56565e'],        // the cabin floor under the seats, char, burnt ground
     field: ['#060a06', '#0c140a', '#121e10', '#1a2a16', '#243820', '#30482a'],      // the field outside at night
+    smoke: ['#18120f', '#261d18', '#382b23', '#4c3c30', '#66523f', '#846c52'],      // the smoke: warm grey-brown, a burning plane's (the cold 'fog' read as water)
   });
   NAMES.length = 0; Object.keys(RAMP).forEach((k, i) => { NAMES.push(k); RI[k] = i; });
   const COL32B = new Uint32Array(NAMES.length * 6), COLD32 = new Uint32Array(NAMES.length * 6), WARM32 = new Uint32Array(NAMES.length * 6);      // warm: the same colours under the amber of the signs
@@ -147,7 +148,7 @@
     const r = parseInt(h.slice(1, 3), 16), g = parseInt(h.slice(3, 5), 16), bl = parseInt(h.slice(5, 7), 16);
     COL32B[i * 6 + s] = ((255 << 24) | (bl << 16) | (g << 8) | r) >>> 0;
     const l = 0.3 * r + 0.59 * g + 0.11 * bl, m = 0.74;      // what your eyes make of the dark: every colour again, drained and blue
-    const R = Math.round(r * (1 - m) + l * 0.46 * m), G = Math.round(g * (1 - m) + l * 0.62 * m), B = Math.round(bl * (1 - m) + Math.min(255, l * 0.98 + 8) * m);
+    const R = Math.round(r * (1 - m) + l * 0.46 * m) + 7, G = Math.round(g * (1 - m) + l * 0.62 * m) + 10, B = Math.min(255, Math.round(bl * (1 - m) + Math.min(255, l * 0.98 + 8) * m) + 22);      // + a floor of deep navy: no pure black in the night
     COLD32[i * 6 + s] = ((255 << 24) | (B << 16) | (G << 8) | R) >>> 0;
     const wr = Math.round(r + (255 - r) * 0.16), wg = Math.round(g + (196 - g) * 0.1), wb2 = Math.round(bl * 0.84);
     WARM32[i * 6 + s] = ((255 << 24) | (wb2 << 16) | (wg << 8) | wr) >>> 0;
@@ -157,6 +158,7 @@
   // the lighting pass then colours a pixel with a single read
   const SHT = [COL32B, WARM32, COLD32].map((lut) => { const out = []; for (let off = -6; off <= 6; off++) { const T = new Uint32Array(NAMES.length * 6); for (let r = 0; r < NAMES.length; r++) for (let q = 0; q < 6; q++) { const v = q + off; T[r * 6 + q] = lut[r * 6 + (v < 0 ? 0 : v > 5 ? 5 : v)]; } out.push(T); } return out; });
   const sht = (cast, off) => SHT[cast][(off < -6 ? -6 : off > 6 ? 6 : off) + 6];
+  const DARK = -1;      // how many shade steps a dark row sits below its colours (was -2: on a phone half the screen read as black)
   const ROWS = 16, ROWH = 30, Y0 = 76, YB = Y0 + ROWS * ROWH, AX = 180, CX0 = 70, CX1 = 290, AX0 = 164, AX1 = 196;      // the same cabin as game.js
   const HX0 = 52, HX1 = 308, WY = 8;      // the hull's outer skin, and the thickness of the wall band with the windows
   const SEATX = [[76, 104, 132], [204, 232, 260]], SEATW = 24, SIGNX = [160, 200];      // two blocks of three, 8 units from the aisle each side; a sign at each end of a row, on the aisle
@@ -249,6 +251,7 @@
         for (let i = 0; i <= 3; i++) R(bx0 + 24 * i - 1.5, y + 7, 3, 14, 'hull', (px, py) => (g.top(py, y + 7) ? 4 : g.right(px, bx0 + 24 * i - 1.5, 3) ? 2 : 3));      // armrests
       });
       SIGNX.forEach((x) => R(x - 4, y + 9, 8, 12, 'hull', (px, py) => (g.top(py, y + 9) ? 3 : 1)));      // the mount a sign sits on
+      if (!burnt) for (let j = 0; j < 3; j++) [AX0 + 1.2, AX1 - 2.4].forEach((x) => R(x, y + 4 + j * 10, 1.2, 1.2, 'sp3', 3, 0, 1));      // the floor path lights, on their batteries: a pale green line up the aisle to the door
       if (hash(r, 95) > 0.6) { const px0 = AX0 + 4 + fl(hash(r, 96) * 20), py0 = y + 6 + fl(hash(r, 97) * 16); R(px0, py0, 4, 3, 'white', (px, py) => (g.top(py, py0) ? 5 : 4)); }      // papers in the aisle
     }
     yield;
@@ -329,7 +332,7 @@
     const w = (wr + 0.5) / K;
     if (w >= Y0 && w < YB) { const r = rowOf(w), pt = signPatch(K, Wd.ox, r, cache.lastState[r]); const ly = wr - pt.top; if (ly >= 0 && ly < pt.h) for (let j = 0; j < pt.idx.length; j++) { const pi = pt.idx[j]; if (((pi / W) | 0) !== ly) continue; const x = pi % W; R[x] = pt.R[j]; S[x] = pt.S[j]; E[x] = pt.EM[j]; } }
     const cast = zone ? (st === 1 ? 1 : st === 2 ? 0 : 2) : 2;
-    const Tfar = zone ? (st > 0 ? sht(cast, 1 + (st === 2 ? 1 : 0)) : sht(2, -2)) : null, Tnear = zone ? (st > 0 ? sht(cast, 2 + (st === 2 ? 1 : 0)) : Tfar) : null, Tline = zone ? sht(cast, -6) : null;
+    const Tfar = zone ? (st > 0 ? sht(cast, 1 + (st === 2 ? 1 : 0)) : sht(2, DARK)) : null, Tnear = zone ? (st > 0 ? sht(cast, 2 + (st === 2 ? 1 : 0)) : Tfar) : null, Tline = zone ? sht(cast, -6) : null;
     for (let x = 0; x < W; x++) {
       const r = R[x]; if (r < 0) { row[x] = 0xff000000; continue; }
       const em = E[x]; if (em === 1) { row[x] = COL32B[r * 6 + S[x]]; continue; }
@@ -420,7 +423,14 @@
     else if (!it.frozen && Math.abs(it.y - P.y) < 46 && playing) { const ph = (t * 0.7 + it.moves * 0.37) % 1, shut = ph < 0.06, half = ph < 0.1;      // its eyes in the dark, blinking now and then: a blink is what tells you they are eyes
       [-3.4, 1.6].forEach((dx) => { if (shut) g.rect(AX + dx, it.y - 1.4, 1.8, 0.4, 'red', 3, 0, 1); else { g.rect(AX + dx, it.y - 2.2, 1.8, half ? 0.6 : 1.2, 'red', 4, 0, 1); if (!half) g.rect(AX + dx + 0.4, it.y - 2.2, 0.6, 0.5, 'red', 5, 0, 1); } }); }
     // the smoke from the tail: a grey tide with a ragged top, always seen
-    { const syW = sc.smokeY * K - by0; if (syW < H + 10 * K) { for (let x = 0; x < W; x++) { const wxp = (x + bx0) / K, top = syW + (Math.sin(wxp * 0.07 + t * 2.2) * 5 + Math.sin(wxp * 0.19 - t * 1.4) * 2) * K; for (let y = Math.max(0, Math.floor(top)); y < H; y++) { const d = (y - top) / K, i = y * W + x; if (fb.ID[i] === 2 && d < 14) continue; fb.R[i] = RI.fog; fb.S[i] = d < 2 ? 3 : d < 8 ? 2 : d < 24 ? 1 : 0; fb.EM[i] = 1; fb.ID[i] = 0; } } } }
+    { const syW = sc.smokeY * K - by0; if (syW < H + 10 * K) {
+      for (let x = 0; x < W; x++) { const wxp = (x + bx0) / K, top = syW + (Math.sin(wxp * 0.07 + t * 2.2) * 5 + Math.sin(wxp * 0.19 - t * 1.4) * 2) * K; for (let y = Math.max(0, Math.floor(top)); y < H; y++) { const d = (y - top) / K, i = y * W + x; if (fb.ID[i] === 2 && d < 14) continue; fb.R[i] = RI.smoke; fb.S[i] = d < 2 ? 4 : d < 8 ? 3 : d < 24 ? 2 : 1; fb.EM[i] = 1; fb.ID[i] = 0; } }
+      // deep in the smoke the fire shows through: a few embers' glows, scattered (no lattice), drifting and breathing, each a dark red disc with a hot core
+      for (let j = 0; j < 70; j++) { const wx0 = HX0 + 6 + hash(j, 141) * (HX1 - HX0 - 12), wy0 = Y0 + hash(j, 142) * (WH - Y0); if (wy0 < sc.smokeY + 30) continue;
+        const gx = wx0 + Math.sin(t * 0.5 + j * 1.7) * 3, gy = wy0 + Math.cos(t * 0.4 + j * 2.3) * 2, rr = (2.4 + 1.6 * (0.5 + 0.5 * Math.sin(t * 1.3 + j * 2.9))) * K;
+        const cx = gx * K - bx0, cy = gy * K - by0; if (cy + rr < 0 || cy - rr > H || cx + rr < 0 || cx - rr > W) continue;
+        for (let y = Math.max(0, Math.floor(cy - rr)); y <= Math.min(H - 1, Math.ceil(cy + rr)); y++) for (let x = Math.max(0, Math.floor(cx - rr)); x <= Math.min(W - 1, Math.ceil(cx + rr)); x++) {
+          const dd = ((x + 0.5 - cx) ** 2 + (y + 0.5 - cy) ** 2) / (rr * rr), i = y * W + x; if (dd > 1 || fb.R[i] !== RI.smoke) continue; fb.R[i] = RI.fire; fb.S[i] = dd < 0.2 ? 1 : 0; } } } }
     // light in clean steps: the row a pixel lies in decides what the dark does to it
     const R8 = fb.R, S8 = fb.S, EM = fb.EM, ID = fb.ID, L = fb.L, o32 = C.out32, rowS = C.rowS, rowC = C.rowC, colIn = C.colIn, colNear = C.colNear;
     for (let x = 0; x < W; x++) { const w = (x + bx0 + 0.5) / K; colIn[x] = w >= CX0 - 8 && w < CX1 + 8 ? 1 : 0; colNear[x] = Math.abs(w - AX) < 48 ? 1 : 0; }
@@ -435,8 +445,8 @@
       if (!dirty[sy]) { o32.set(keptRow(kept, Wd, K, by0 + sy, st, zone, colIn, colNear), sy * W); continue; }
       // this row's tables: a lit row warm (white when called), brightest at its signs on the aisle; a dark row cold, you a step less dark
       const cast = zone ? (st === 1 ? 1 : st === 2 ? 0 : 2) : 2;
-      const Tfar = zone ? (st > 0 ? sht(cast, 1 + (st === 2 ? 1 : 0) - dim) : sht(2, -2 - dim)) : null, Tnear = zone ? (st > 0 ? sht(cast, 2 + (st === 2 ? 1 : 0) - dim) : Tfar) : null;
-      const Tyou = zone && st === 0 ? sht(2, -1 - dim) : Tfar, Tline = zone ? sht(cast, -6) : null;
+      const Tfar = zone ? (st > 0 ? sht(cast, 1 + (st === 2 ? 1 : 0) - dim) : sht(2, DARK - dim)) : null, Tnear = zone ? (st > 0 ? sht(cast, 2 + (st === 2 ? 1 : 0) - dim) : Tfar) : null;
+      const Tyou = zone && st === 0 ? sht(2, DARK + 2 - dim) : Tfar, Tline = zone ? sht(cast, -6) : null;      // you: two steps above a dark row, so you always find yourself
       for (let x = 0, i = sy * W; x < W; x++, i++) {
         const r = R8[i]; if (r < 0) { o32[i] = 0xff000000; continue; }
         const em = EM[i]; if (em === 1) { o32[i] = COL32B[r * 6 + S8[i]]; continue; }
@@ -447,10 +457,47 @@
         o32[i] = lut[r * 6 + (sh < 0 ? 0 : sh > 5 ? 5 : sh)];
       }
     }
+    masks(o32, W, H, K, bx0, by0, t, state, dim, sc, seatedIt, ir, side, dl0, dl1, DOOR);
+    // the smoke's haze, rolling ahead of its front: grey veils that drift and thicken towards the edge (smooth, no pattern); a wave per column and per row
+    { const top = sc.smokeY * K - by0, h0 = Math.floor(top - 48 * K), h1 = Math.floor(top + 4 * K);
+      if (h1 > HUD && h0 < H) { const cw = C.hzC || (C.hzC = new Float32Array(W)); for (let x = 0; x < W; x++) { const wxp = (x + bx0) / K; cw[x] = 0.62 + 0.38 * Math.sin(wxp * 0.071 - t * 0.9) * Math.sin(wxp * 0.023 + t * 0.4); }
+        for (let y = Math.max(HUD, h0); y < Math.min(H, h1); y++) { const f = (y - h0) / (h1 - h0), wyp = (y + by0) / K, ra = f * f * 0.6 * (0.72 + 0.28 * Math.sin(wyp * 0.19 + t * 1.5)); if (ra < 0.015) continue;
+          for (let x = 0, i = y * W; x < W; x++, i++) { const al = ra * cw[x], c = o32[i], r = c & 255, g = (c >> 8) & 255, bb = (c >> 16) & 255; o32[i] = (0xff000000 | (Math.round(bb + (64 - bb) * al) << 16) | (Math.round(g + (76 - g) * al) << 8) | Math.round(r + (96 - r) * al)) >>> 0; } } } }
     if (sc.shake > 0.3) { const dx = Math.round(Math.sin(t * 70) * sc.shake * 0.6), dy = Math.round(Math.cos(t * 53) * sc.shake * 0.6); if (dx || dy) { const tmp = C.tmp || (C.tmp = new Uint32Array(o32.length)); tmp.set(o32); for (let y = 0; y < H; y++) { const syy = clamp(y - dy, 0, H - 1) * W; for (let x = 0; x < W; x++) o32[y * W + x] = tmp[syy + clamp(x - dx, 0, W - 1)]; } } }
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.putImageData(C.img, 0, 0);
     ui(sc, ctx, state);
+  }
+
+  // ---------- the oxygen masks ----------
+  // One over every seat that still has it (on some it already fell onto the cushion; the burnt rows at the tail have none), a yellow cup
+  // on a clear tube, each swaying on its own; drawn after the lighting, every pixel taking the light of its row, hidden in the smoke and
+  // over the seat where it sits.
+  function masks(o32, W, H, K, bx0, by0, t, state, dim, sc, seatedIt, ir, side, dl0, dl1, DOOR) {      // dl0/dl1: the cockpit's light down the aisle when you win, per screen row
+    const G = RI.gold, WT = RI.white;
+    for (let r = 0; r < 12; r++) {
+      const y = rowY(r) + 15; if ((y + 4) * K - by0 < HUD || (y - 6) * K - by0 > H || y > sc.smokeY - 8) continue;
+      const st = state[r], cast = st === 1 ? 1 : st === 2 ? 0 : 2;
+      const Tn = st > 0 ? sht(cast, 2 + (st === 2 ? 1 : 0) - dim) : sht(2, DARK - dim), Tf = st > 0 ? sht(cast, 1 + (st === 2 ? 1 : 0) - dim) : Tn;
+      for (let sd = 0; sd < 2; sd++) for (let k = 0; k < 3; k++) {
+        if (hash(r * 3 + k + sd * 11, 91) > 0.72) continue;                                   // it fell onto the seat
+        if (seatedIt && ir === r && sd === side && k === (sd === 0 ? 2 : 0)) continue;        // it sits there
+        const ax = SEATX[sd][k] + 12, ph = hash(r * 7 + k + sd * 3, 97) * TAU, T = Math.abs(ax - AX) < 48 ? Tn : Tf;
+        // the aisle seats' masks swing when you brush past them (you only: it never moves them, so they tell nothing about where it is)
+        const brush = (k === (sd === 0 ? 2 : 0)) ? Math.max(0, 1 - Math.abs(sc.p.y - y) / 14) * Math.min(1, Math.abs(sc.p.th || 0) * 2) : 0;
+        const cx = ax + 2 * Math.sin(t * 1.7 + ph) + 2.5 * brush * Math.sin(t * 4.3 + ph), cy = y + 1.1 * Math.sin(t * 1.15 + ph * 1.3);      // fixed speeds: only the size of a swing follows the brush, so nothing jumps
+        const put = (x, yy, ramp, sh) => { const px = Math.round(x * K - bx0), py = Math.round(yy * K - by0); if (px < 0 || px >= W || py < HUD || py >= H) return; o32[py * W + px] = (px >= dl0[py] && px < dl1[py] ? DOOR : T)[ramp * 6 + sh]; };
+        // the tube, from above the seat back down to the cup
+        const n = Math.max(2, Math.round(5 * K)); for (let j = 0; j <= n; j++) { const f = j / n; put(ax + (cx - ax) * f, y - 5 + (cy - 2 - (y - 5)) * f, WT, 2); }
+        // the cup, lit from the upper right
+        const rx = 2.7 * K, ry = 2.2 * K, X0 = cx * K - bx0, Y0s = cy * K - by0;
+        for (let py = Math.floor(Y0s - ry); py <= Math.ceil(Y0s + ry); py++) for (let px = Math.floor(X0 - rx); px <= Math.ceil(X0 + rx); px++) {
+          const nx = (px + 0.5 - X0) / rx, ny = (py + 0.5 - Y0s) / ry, d = nx * nx + ny * ny; if (d > 1 || px < 0 || px >= W || py < HUD || py >= H) continue;
+          const sh = d > 0.62 ? (nx + ny > 0.3 ? 1 : 2) : nx - ny > 0.35 ? 4 : d < 0.18 ? 2 : 3;
+          o32[py * W + px] = (px >= dl0[py] && px < dl1[py] ? DOOR : T)[G * 6 + sh];      // in the cockpit's light when you win, else the light of the row
+        }
+      }
+    }
   }
 
   // ---------- where rows are on the screen, for taps ----------

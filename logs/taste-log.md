@@ -113,3 +113,6 @@
 
 ## 8 Dec 2026, 17:16 — Floor Thirteen
 "again, be more strict the improvement needs to be bigger" (on look 5: colour per floor, warm gold light, darks lifted, guests stepping out of lit rooms). Read as: look 5 changed light and colour but kept look 4's picture (same layout, same busy stairwell); he sees the same game. A round must change the picture itself, judged strictly, still by broad taste.
+
+## 8 Dec 2026, 17:53 — Black Box
+"review and improve" (fifth time) with the **grey toy's page** open beside the chat, while the four rounds before had gone to chapter one, a separate page. Asked by card which one; he chose **"Chapter one (Recommended)"**. Read as: he may not have played chapter one yet; every report now names the page and its link. Same habit as in the Hearsay chat (the toy open while chapter one changed).
