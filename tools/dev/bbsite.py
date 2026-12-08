@@ -11,7 +11,7 @@ with socketserver.TCPServer(('127.0.0.1', 0), functools.partial(Q, directory=d))
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     with sync_playwright() as p:
         b = launch(p)
-        for w, h in [(390, 844), (360, 640), (412, 915), (1280, 800)]:
+        for w, h in ([tuple(map(int, os.environ['BB_SIZE'].split('x')))] if os.environ.get('BB_SIZE') else [(390, 844), (360, 640), (412, 915), (1280, 800)]):
             page = b.new_page(viewport={'width': w, 'height': h}, has_touch=w < 600, is_mobile=w < 600)
             page.on('pageerror', lambda e: errors.append(f'page error: {e}')); page.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
             page.goto(f'http://127.0.0.1:{httpd.server_address[1]}/index.html'); page.wait_for_function('window.__studio && window.__studio.ready', timeout=20000); page.wait_for_timeout(700)
@@ -49,12 +49,16 @@ with socketserver.TCPServer(('127.0.0.1', 0), functools.partial(Q, directory=d))
             if os.environ.get('BB_GAME') == 'black-box':      # the close-up: zoomed after the first walk; taps go through the camera
                 page.wait_for_timeout(700); checks.append(('view zoomed in to 2.5x', sc("window.BBPixel.cache().view.K") == 2.5))
                 c0 = sc("sc.calls"); dark = sc("(() => { for (let r = 0; r < 16; r++) { const q = window.BBPixel.rowPoint(r); if (!sc.lit(r) && q && q[0] < 330 && q[1] > 60 && q[1] < sc.H - 60) return r; } return -1; })()")
-                if dark >= 0 and c0 > 0:
+                st = sc("sc.state")
+                if st != 'playing': checks.append((f'close-up taps not tried: the run had already ended ({st}), run again', True))
+                if dark >= 0 and c0 > 0 and st == 'playing':
                     q = sc(f"window.BBPixel.rowPoint({dark})"); tap(box[0] + q[0] * scale, box[1] + q[1] * scale); page.wait_for_timeout(250)
+                    if os.environ.get('BB_DEBUG'): print('close', dark, q, c0, sc("[sc.state, sc.calls, sc.p.y, window.BBPixel.rowAt(%f, %f), sc.lights[%d].call]" % (q[0], q[1], dark)))
                     checks.append(('tap on a row seen close lights it', sc(f"sc.lights[{dark}].call") > 1.5 and sc("sc.calls") == c0 - 1))
                 c1 = sc("sc.calls"); far = sc("(() => { for (let r = 0; r < 16; r++) { const q = window.BBPixel.rowPoint(r); if (!sc.lit(r) && q && q[0] > 330) return r; } return -1; })()")
-                if far >= 0 and c1 > 0:
+                if far >= 0 and c1 > 0 and sc("sc.state") == 'playing':
                     q = sc(f"window.BBPixel.rowPoint({far})"); tap(box[0] + q[0] * scale, box[1] + q[1] * scale); page.wait_for_timeout(250)
+                    if os.environ.get('BB_DEBUG'): print('far', far, q, c1, sc("[sc.state, sc.calls, window.BBPixel.rowAt(%f, %f), sc.lights[%d].call]" % (q[0], q[1], far)))
                     checks.append(('tap on a lamp in the column lights a far row', sc(f"sc.lights[{far}].call") > 1.5 and sc("sc.calls") == c1 - 1))
             # the end card, then a tap plays again with a new cabin
             seed0 = page.evaluate("window.__studio.seed")

@@ -65,21 +65,21 @@
       const i = y * W + x; b.R[i] = typeof ramp === 'number' ? ramp : RI[ramp]; b.S[i] = clamp(sh, 0, 5); b.EM[i] = em; b.ID[i] = id;
       if (id) { const bx = b.box[id] || (b.box[id] = [x, y, x, y]); if (x < bx[0]) bx[0] = x; if (y < bx[1]) bx[1] = y; if (x > bx[2]) bx[2] = x; if (y > bx[3]) bx[3] = y; }
     };
-    b.rect = (x, y, w, h, ramp, sh, id, em) => { for (let py = Math.round(y); py < Math.round(y + h); py++) for (let px = Math.round(x); px < Math.round(x + w); px++) b.put(px, py, ramp, typeof sh === 'function' ? sh(px, py) : sh, id, em); };
+    b.rect = (x, y, w, h, ramp, sh, id, em) => { for (let py = Math.max(0, Math.round(y)); py < Math.min(H, Math.round(y + h)); py++) for (let px = Math.max(0, Math.round(x)); px < Math.min(W, Math.round(x + w)); px++) b.put(px, py, ramp, typeof sh === 'function' ? sh(px, py) : sh, id, em); };
     // ellipse; sh(px, py, nx, ny) gets the normalised position inside the shape
     b.ell = (cx, cy, rx, ry, ramp, sh, id, em) => {
-      for (let py = Math.floor(cy - ry); py <= Math.ceil(cy + ry); py++) for (let px = Math.floor(cx - rx); px <= Math.ceil(cx + rx); px++) {
+      for (let py = Math.max(0, Math.floor(cy - ry)); py <= Math.min(H - 1, Math.ceil(cy + ry)); py++) for (let px = Math.max(0, Math.floor(cx - rx)); px <= Math.min(W - 1, Math.ceil(cx + rx)); px++) {
         const nx = (px + 0.5 - cx) / rx, ny = (py + 0.5 - cy) / ry; if (nx * nx + ny * ny > 1) continue;
         b.put(px, py, ramp, sh === undefined ? lit3(nx, ny) : typeof sh === 'function' ? sh(px, py, nx, ny) : sh, id, em);
       }
     };
     b.poly = (pts, ramp, sh, id, em) => {
       const ys = pts.map((p) => p[1]);
-      for (let py = Math.floor(Math.min(...ys)); py <= Math.ceil(Math.max(...ys)); py++) {
+      for (let py = Math.max(0, Math.floor(Math.min(...ys))); py <= Math.min(H - 1, Math.ceil(Math.max(...ys))); py++) {
         const Y = py + 0.5, hits = [];
         for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) { const [xi, yi] = pts[i], [xj, yj] = pts[j]; if ((yi > Y) !== (yj > Y)) hits.push(((xj - xi) * (Y - yi)) / (yj - yi) + xi); }
         hits.sort((a, c) => a - c);
-        for (let k = 0; k + 1 < hits.length; k += 2) for (let px = Math.ceil(hits[k] - 0.5); px <= Math.floor(hits[k + 1] - 0.5); px++) b.put(px, py, ramp, typeof sh === 'function' ? sh(px, py) : sh, id, em);
+        for (let k = 0; k + 1 < hits.length; k += 2) for (let px = Math.max(0, Math.ceil(hits[k] - 0.5)); px <= Math.min(W - 1, Math.floor(hits[k + 1] - 0.5)); px++) b.put(px, py, ramp, typeof sh === 'function' ? sh(px, py) : sh, id, em);
       }
     };
     b.line = (x0, y0, x1, y1, ramp, sh, t = 1, id, em) => { const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0))); for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n, y = y0 + (y1 - y0) * i / n; for (let a = 0; a < t; a++) for (let c = 0; c < t; c++) b.put(x + a - (t >> 1), y + c - (t >> 1), ramp, typeof sh === 'function' ? sh(i / n) : sh, id, em); } };
@@ -153,16 +153,22 @@
     WARM32[i * 6 + s] = ((255 << 24) | (wb2 << 16) | (wg << 8) | wr) >>> 0;
   }));
   const TAU = Math.PI * 2, W = 360, WH = 820;
+  // shade tables made once: for each cast (0 plain, 1 warm, 2 cold) and each shift of -6..+6 steps, the colour of every ramp and shade;
+  // the lighting pass then colours a pixel with a single read
+  const SHT = [COL32B, WARM32, COLD32].map((lut) => { const out = []; for (let off = -6; off <= 6; off++) { const T = new Uint32Array(NAMES.length * 6); for (let r = 0; r < NAMES.length; r++) for (let q = 0; q < 6; q++) { const v = q + off; T[r * 6 + q] = lut[r * 6 + (v < 0 ? 0 : v > 5 ? 5 : v)]; } out.push(T); } return out; });
+  const sht = (cast, off) => SHT[cast][(off < -6 ? -6 : off > 6 ? 6 : off) + 6];
   const ROWS = 16, ROWH = 30, Y0 = 76, YB = Y0 + ROWS * ROWH, AX = 180, CX0 = 70, CX1 = 290, AX0 = 164, AX1 = 196;      // the same cabin as game.js
   const HX0 = 52, HX1 = 308, WY = 8;      // the hull's outer skin, and the thickness of the wall band with the windows
   const SEATX = [[76, 104, 132], [204, 232, 260]], SEATW = 24, SIGNX = [160, 200];      // two blocks of three, 8 units from the aisle each side; a sign at each end of a row, on the aisle
   const ITX = [SEATX[0][2] + 12, SEATX[1][0] + 12];                                     // where it sits: the aisle seat of its side
   const SCALES = [1, 1.375, 1.75, 2.125, 2.5], STEP = 0.11, LOOK = 0.66, HUD = 50;     // the zoom's steps and pace; where you stand on the screen in the close-up
   const rowY = (r) => Y0 + r * ROWH, rowOf = (y) => clamp(Math.floor((y - Y0) / ROWH), 0, ROWS - 1);
+  const table = (seed, lo, hi) => { const n = Math.ceil((hi - lo) * 1000) + 2, T = new Float32Array(n); for (let i = 0; i < n; i++) T[i] = fbm(lo + i / 1000, seed); return (v) => T[clamp(Math.round((v - lo) * 1000), 0, n - 1)]; };
+  const FBM3 = table(3, -1, 12), FBM5 = table(5, -9, 6), FBM7 = table(7, -1, 12);      // the field's two noises and the burnt ground's edge
   let cache = null;
   function tube(b, x0, y0, x1, y1, w0, w1, ramp, base, id, em) {
     const dx = x1 - x0, dy = y1 - y0, l2 = dx * dx + dy * dy || 1, m = Math.max(w0, w1);
-    for (let py = Math.floor(Math.min(y0, y1) - m); py <= Math.ceil(Math.max(y0, y1) + m); py++) for (let px = Math.floor(Math.min(x0, x1) - m); px <= Math.ceil(Math.max(x0, x1) + m); px++) {
+    for (let py = Math.max(0, Math.floor(Math.min(y0, y1) - m)); py <= Math.min(b.H - 1, Math.ceil(Math.max(y0, y1) + m)); py++) for (let px = Math.max(0, Math.floor(Math.min(x0, x1) - m)); px <= Math.min(b.W - 1, Math.ceil(Math.max(x0, x1) + m)); px++) {
       const q = clamp(((px + 0.5 - x0) * dx + (py + 0.5 - y0) * dy) / l2, 0, 1), ex = px + 0.5 - x0 - dx * q, ey = py + 0.5 - y0 - dy * q, h = w0 + (w1 - w0) * q;
       if (ex * ex + ey * ey > h * h) continue; const s = (ex * 0.8 - ey * 0.6) / h;
       b.put(px, py, ramp, base + (s > 0.35 ? 2 : s > -0.4 ? 1 : 0), id, em);
@@ -193,10 +199,11 @@
 
   // ---------- the world, drawn once at scale K ----------
   function buildWorld(K) {
-    const BW = Math.ceil(W * K), BH = Math.ceil(WH * K), b = Buf(BW, BH), g = kit(b, 0, 0, K), fl = Math.floor, big = K >= 1.75;
+    // one screen wide, centred on the aisle: the camera never moves sideways, so nothing outside this band is ever seen at this scale
+    const ox = Math.round(AX * K - W / 2), BW = W, BH = Math.ceil(WH * K), b = Buf(BW, BH), g = kit(b, -ox, 0, K), fl = Math.floor, big = K >= 1.75;
     const { rect: R, wx, wy } = g;
     // the field: dark grass, burnt black where the wreck ploughed in, the wings lying across it
-    R(0, 0, W, WH, 'field', (px, py) => { const x = wx(px), y = wy(py); return fbm(x * 0.021 + y * 0.004, 3) > 0.62 ? 2 : fbm(x * 0.013 - y * 0.009, 5) > 0.58 ? 0 : 1; });
+    R(0, 0, W, WH, 'field', (px, py) => { const x = wx(px), y = wy(py); return FBM3(x * 0.021 + y * 0.004) > 0.62 ? 2 : FBM5(x * 0.013 - y * 0.009) > 0.58 ? 0 : 1; });
     for (let k = 0; k < 140; k++) { const x = hash(k, 71) * W, y = hash(k, 72) * WH; if (x > HX0 - 20 && x < HX1 + 20) continue; g.line(x, y, x + 1 + hash(k, 73) * 2, y - 2 - hash(k, 74) * 2, 'field', 3, 1 / K); }      // blades catching what light there is
     { const y = 300, x = 120 + 0; g.poly([[HX0, y + 30], [HX0, y + 6], [x - 60, y + 2], [x - 40, y + 40]], 'ash', 1); g.poly([[HX1, y + 30], [HX1, y + 6], [W - x + 60, y + 2], [W - x + 40, y + 40]], 'ash', 1); }      // the burnt ground where the wings broke off
     [[0, 330, HX0 + 6, 70, 1], [HX1 - 6, 330, W - HX1 + 6, 70, -1]].forEach(([x0, y, w, h, d]) => {      // the wings, broken, their tips dug into the ground
@@ -237,10 +244,10 @@
     R(CX0 - 6, YB + 4, CX1 - CX0 + 12, 14, 'hull', (px, py) => (g.top(py, YB + 4) ? 4 : wy(py) >= YB + 16 ? 1 : g.seamX(px, 12) ? 1 : fl(wx(px) / 12) % 2 ? 2 : 3));
     R(AX0 - 2, YB + 5, AX1 - AX0 + 4, 12, 'ash', 1);
     { const pts = []; for (let x = HX0 - 6; x <= HX1 + 6; x += 6) pts.push([x, YB + 30 + hash(x, 98) * 22]); g.poly([[HX0 - 6, YB + 22], ...pts, [HX1 + 6, YB + 22]], 'hull', (px, py) => (g.seamX(px, 6) ? 0 : 1)); }      // the torn edge
-    R(HX0 - 30, YB + 44, HX1 - HX0 + 60, WH - YB - 44, 'ash', (px, py) => (fbm(wx(px) * 0.03, 7) * 60 + YB + 90 > wy(py) ? 1 : 0));
+    R(HX0 - 30, YB + 44, HX1 - HX0 + 60, WH - YB - 44, 'ash', (px, py) => (FBM7(wx(px) * 0.03) * 60 + YB + 90 > wy(py) ? 1 : 0));
     for (let k = 0; k < 40; k++) { const x = HX0 - 10 + hash(k, 101) * (HX1 - HX0 + 20), y = YB + 40 + hash(k, 102) * 120, w = 2 + fl(hash(k, 103) * 6); R(x, y, w, 1 + fl(hash(k, 104) * 2), 'ash', hash(k, 105) > 0.5 ? 3 : 2); }
     b.L = null; b.ID = null;      // the world keeps only colour, shade and glow; light and ids live in the frame
-    return { wb: b, BW, BH };
+    return { wb: b, BW, BH, ox };
   }
 
   // ---------- figures, seen from above (world units; g carries the scale) ----------
@@ -294,10 +301,37 @@
     R(x - 0.5, y - 2.8, 1, 1, on ? ramp : 'ash', on ? 5 : 3, 0, on ? 1 : 0); R(x - 0.5, y + 1.6, 1, 1, on ? ramp : 'ash', on ? 5 : 3, 0, on ? 1 : 0);
   }
 
+  // the two signs of row r in state s at scale K, as the list of pixels they put down (drawn at their true place, so every pixel matches)
+  function signPatch(K, ox, r, s) {
+    const key = K + ':' + r + ':' + s; let p = cache.patches[key]; if (p) return p;
+    const top = Math.floor((rowY(r) + 15 - 6) * K), h = Math.ceil(12 * K) + 2, b = Buf(W, h); b.R.fill(-2);
+    const g = kit(b, -ox, -top, K); SIGNX.forEach((x) => sign(g, x, rowY(r) + 15, s));
+    const idx = [], R = [], S = [], E = []; for (let i = 0; i < W * h; i++) if (b.R[i] !== -2) { idx.push(i); R.push(b.R[i]); S.push(b.S[i]); E.push(b.EM[i]); }
+    p = { top, h, idx: Int32Array.from(idx), R: Int8Array.from(R), S: Int8Array.from(S), EM: Uint8Array.from(E) }; cache.patches[key] = p; return p;
+  }
+  // one row of the world (pixel row wr at scale K) with its signs, coloured for the light state st and nothing moving through it; kept once made
+  function keptRow(kept, Wd, K, wr, st, zone, colIn, colNear) {
+    const key = wr * 4 + st + 1; let row = kept.get(key); if (row) return row;
+    row = new Uint32Array(W); const R = new Int8Array(W), S = new Int8Array(W), E = new Uint8Array(W);
+    if (wr < Wd.BH) { const o = wr * Wd.BW; R.set(Wd.wb.R.subarray(o, o + W)); S.set(Wd.wb.S.subarray(o, o + W)); E.set(Wd.wb.EM.subarray(o, o + W)); } else { R.fill(RI.ash); }
+    const w = (wr + 0.5) / K;
+    if (w >= Y0 && w < YB) { const r = rowOf(w), pt = signPatch(K, Wd.ox, r, cache.lastState[r]); const ly = wr - pt.top; if (ly >= 0 && ly < pt.h) for (let j = 0; j < pt.idx.length; j++) { const pi = pt.idx[j]; if (((pi / W) | 0) !== ly) continue; const x = pi % W; R[x] = pt.R[j]; S[x] = pt.S[j]; E[x] = pt.EM[j]; } }
+    const cast = zone ? (st === 1 ? 1 : st === 2 ? 0 : 2) : 2;
+    const Tfar = zone ? (st > 0 ? sht(cast, 1 + (st === 2 ? 1 : 0)) : sht(2, -2)) : null, Tnear = zone ? (st > 0 ? sht(cast, 2 + (st === 2 ? 1 : 0)) : Tfar) : null, Tline = zone ? sht(cast, -6) : null;
+    for (let x = 0; x < W; x++) {
+      const r = R[x]; if (r < 0) { row[x] = 0xff000000; continue; }
+      const em = E[x]; if (em === 1) { row[x] = COL32B[r * 6 + S[x]]; continue; }
+      const k = r * 6 + S[x];
+      if (zone && colIn[x]) { row[x] = em === 2 ? Tline[k] : colNear[x] ? Tnear[k] : Tfar[k]; continue; }
+      const sh = em === 2 ? 0 : S[x] - 2; row[x] = COLD32[r * 6 + (sh < 0 ? 0 : sh)];
+    }
+    kept.set(key, row); return row;
+  }
+
   // ---------- one frame ----------
   function frame(sc, ctx) {
     const H = sc.H;
-    if (!cache || cache.H !== H) { const img = ctx.createImageData(W, H); cache = { H, worlds: {}, built: 0, fb: Buf(W, H), img, out32: new Uint32Array(img.data.buffer), rowS: new Int8Array(H), rowC: new Uint8Array(H), colIn: new Uint8Array(W), colNear: new Uint8Array(W), walk: 0, lastT: 0, level: 0, zoom: null, zoomed: false, prevState: '', cam: null }; }
+    if (!cache || cache.H !== H) { const img = ctx.createImageData(W, H); cache = { H, worlds: {}, built: 0, fb: Buf(W, H), img, dirty: new Uint8Array(H), rowCache: {}, patches: {}, out32: new Uint32Array(img.data.buffer), rowS: new Int8Array(H), rowC: new Uint8Array(H), colIn: new Uint8Array(W), colNear: new Uint8Array(W), walk: 0, lastT: 0, level: 0, zoom: null, zoomed: false, prevState: '', cam: null }; }
     const C = cache, fb = C.fb, t = sc.t, P = sc.p, it = sc.it, end = sc.state === 'won' || sc.state === 'lost', won = sc.state === 'won', playing = sc.state === 'playing';
     const caught = sc.state === 'lost' && sc.why && sc.why.startsWith('IT');
     if (t < C.lastT) { C.level = 0; C.zoom = null; C.zoomed = false; C.prevState = ''; C.cam = null; }
@@ -314,22 +348,38 @@
     // the camera: the whole cabin at 1x; in the close-up you stand two thirds down the screen, the aisle in the middle
     const yOn = P.y + (LOOK * H - P.y) * u, ty = clamp(P.y * K - yOn, 0, Math.max(0, Wd.BH - H));      // where you stand on the screen slides from your place in the whole cabin to two thirds down, so you never leave the screen
     if (!C.cam || C.zoom || K === 1) C.cam = { y: ty }; else C.cam.y += (ty - C.cam.y) * Math.min(1, 9 * dt);
-    const by0 = clamp(Math.round(C.cam.y), 0, Math.max(0, Wd.BH - H)), bx0 = clamp(Math.round(AX * K - W / 2), 0, Wd.BW - W);
+    const by0 = clamp(Math.round(C.cam.y), 0, Math.max(0, Wd.BH - H)), bx0 = Wd.ox;
     C.view = { K, bx0, by0 };
     const g = kit(fb, -bx0, -by0, K);
-    // the window on the world
-    for (let sy = 0; sy < H; sy++) { const wyp = by0 + sy, d = sy * W; if (wyp < Wd.BH) { const o = wyp * Wd.BW + bx0; fb.R.set(wb.R.subarray(o, o + W), d); fb.S.set(wb.S.subarray(o, o + W), d); fb.EM.set(wb.EM.subarray(o, o + W), d); } else { fb.R.fill(RI.ash, d, d + W); fb.S.fill(0, d, d + W); fb.EM.fill(0, d, d + W); } }
-    fb.ID.fill(0); fb.L.fill(0); fb.box = {};
-    // the signs, in the state of this instant: a flickering sign blinks, a called sign burns white
-    const blink = playing && Math.floor(t * 14) % 2 === 0, state = [];      // when the run is over the clock stops: a sign that was going out stays as it was
-    for (let r = 0; r < ROWS; r++) { const lit = sc.lit(r), fl = sc.flicker(r), called = sc.lights[r].call > 0; state[r] = lit && !(fl && blink) ? (called ? 2 : 1) : 0; SIGNX.forEach((x) => sign(g, x, rowY(r) + 15, state[r])); }
-    // the fire in the tail, breathing, and embers that rise from it
-    const fireK = 0.8 + 0.25 * Math.sin(t * 7.3) + 0.15 * Math.sin(t * 11.1); g.light(AX, YB + 100, 230, 2.2 * fireK); g.light(AX - 70, YB + 90, 120, 1.2 * fireK); g.light(AX + 60, YB + 95, 120, 1.2 * fireK);
-    for (let k = 0; k < 90; k++) { const x = HX0 - 4 + hash(k, 111) * (HX1 - HX0 + 8), y = YB + 58 + hash(k, 112) * 70, f = 0.75 + 0.25 * Math.sin(t * (3 + hash(k, 116) * 4) + k); g.ell(x, y, (3 + hash(k, 113) * 7) * f, (2 + hash(k, 114) * 5) * f, 'fire', hash(k, 115) > 0.6 ? 4 : hash(k, 115) > 0.3 ? 3 : 2, 0, 1); }
-    for (let k = 0; k < 24; k++) { const life = (t * (0.35 + hash(k, 121) * 0.3) + hash(k, 122)) % 1, x = HX0 + hash(k, 123) * (HX1 - HX0) + Math.sin(t * 2 + k) * 4, y = YB + 80 - life * 70; g.rect(x, y, 1 / K + 0.5, 1 / K + 0.5, 'fire', life < 0.5 ? 5 : 4, 0, 1); }
-    // it: seated in a lit row, in plain view; in the dark only its eyes, only when it is loose and almost on you; risen over you when it has you
+    // the signs' state this instant: a flickering sign blinks, a called sign burns white; when the run is over the clock stops and a sign stays as it was
+    const blink = playing && Math.floor(t * 14) % 2 === 0, state = [];
+    for (let r = 0; r < ROWS; r++) { const lit = sc.lit(r), fl = sc.flicker(r), called = sc.lights[r].call > 0; state[r] = lit && !(fl && blink) ? (called ? 2 : 1) : 0; }
     const ir = rowOf(it.y), itLit = sc.lit(ir), near = Math.abs(ir - rowOf(P.y)) <= 1, side = it.seat ? 1 : 0;
     const atDoorOut = won && sc.endT > 0.25, shut = won && sc.endT > 1.3, py = atDoorOut ? Math.max(Y0 - 14, P.y - (sc.endT - 0.25) * 30) : P.y;      // having won, you step through the door, and it shuts behind you
+    const dim = end && !(won && sc.endT < 0.6) ? Math.min(2, Math.floor(Math.max(0, sc.endT - 0.9) * 4)) : 0;      // the end darkens the cabin under the panel, after the moment has been seen
+    const tailOn = (YB + 18) * K - by0 < H;      // the tail and its fire are drawn, and light the night, only when they are on the screen
+    const seatedIt = !caught && ((end || itLit) && !won || itLit), eyes = !caught && !seatedIt && !it.frozen && Math.abs(it.y - P.y) < 46 && playing;
+    // the rows something moves through this frame are drawn and lit afresh; every other row is the cabin and its signs, kept coloured from before
+    const dirty = C.dirty; dirty.fill(dim ? 1 : 0);
+    const mark = (a, b) => { const y0 = Math.max(0, Math.floor(a * K - by0)), y1 = Math.min(H - 1, Math.ceil(b * K - by0)); for (let y = y0; y <= y1; y++) dirty[y] = 1; };
+    mark(Y0 - 19, Y0 - 3);                                                   // the door
+    if (sc.open > 0 && !won) mark(Y0 - 9, Y0 + 25);                          // the ring at the door
+    if (won && !shut) mark(Y0 - 18, Y0 + 92);                                // the cockpit's light
+    if (!shut) mark(py - 12, py + 13);                                       // you and your shadow
+    if (caught) mark(P.y - 26, P.y + 24);                                    // it, risen over you, and the ring
+    if (seatedIt) mark(rowY(ir) - 1, rowY(ir) + 27);                         // it, in its seat
+    if (eyes) mark(it.y - 4, it.y + 2);                                      // its eyes in the dark
+    if (sc.smokeY * K - by0 < H + 10 * K) mark(sc.smokeY - 9, WH + 99);      // the smoke
+    if (tailOn) mark(YB - 132, WH + 99);                                     // the fire and the reach of its light
+    // the window on the world, for those rows; then the signs, put down as the pixels they were drawn as for this row and state
+    for (let sy = 0; sy < H; sy++) { if (!dirty[sy]) continue; const wyp = by0 + sy, d = sy * W; if (wyp < Wd.BH) { const o = wyp * Wd.BW; fb.R.set(wb.R.subarray(o, o + W), d); fb.S.set(wb.S.subarray(o, o + W), d); fb.EM.set(wb.EM.subarray(o, o + W), d); } else { fb.R.fill(RI.ash, d, d + W); fb.S.fill(0, d, d + W); fb.EM.fill(0, d, d + W); } fb.ID.fill(0, d, d + W); }
+    if (C.lit) { fb.L.fill(0); C.lit = false; } fb.box = {};
+    for (let r = 0; r < ROWS; r++) { const pt = signPatch(K, bx0, r, state[r]); for (let j = 0; j < pt.idx.length; j++) { const sy = pt.top + ((pt.idx[j] / W) | 0) - by0; if (sy < 0 || sy >= H || !dirty[sy]) continue; const i = sy * W + pt.idx[j] % W; fb.R[i] = pt.R[j]; fb.S[i] = pt.S[j]; fb.EM[i] = pt.EM[j]; fb.ID[i] = 0; } }
+    // the fire in the tail, breathing, and embers that rise from it
+    const fireK = 0.8 + 0.25 * Math.sin(t * 7.3) + 0.15 * Math.sin(t * 11.1); if (tailOn) { C.lit = true; g.light(AX, YB + 100, 230, 2.2 * fireK); g.light(AX - 70, YB + 90, 120, 1.2 * fireK); g.light(AX + 60, YB + 95, 120, 1.2 * fireK); }
+    if (tailOn) for (let k = 0; k < 90; k++) { const x = HX0 - 4 + hash(k, 111) * (HX1 - HX0 + 8), y = YB + 58 + hash(k, 112) * 70, f = 0.75 + 0.25 * Math.sin(t * (3 + hash(k, 116) * 4) + k); g.ell(x, y, (3 + hash(k, 113) * 7) * f, (2 + hash(k, 114) * 5) * f, 'fire', hash(k, 115) > 0.6 ? 4 : hash(k, 115) > 0.3 ? 3 : 2, 0, 1); }
+    if (tailOn) for (let k = 0; k < 24; k++) { const life = (t * (0.35 + hash(k, 121) * 0.3) + hash(k, 122)) % 1, x = HX0 + hash(k, 123) * (HX1 - HX0) + Math.sin(t * 2 + k) * 4, y = YB + 80 - life * 70; g.rect(x, y, 1 / K + 0.5, 1 / K + 0.5, 'fire', life < 0.5 ? 5 : 4, 0, 1); }
+    // it: seated in a lit row, in plain view; in the dark only its eyes, only when it is loose and almost on you; risen over you when it has you
     // the door: a ring of light grows as you hold still at it; when you win it swings open and the cockpit's instruments light the aisle
     if (sc.open > 0 && !won) { const n = Math.max(3, Math.round(sc.open / 2 * 28)); for (let i = 0; i < n; i++) { const a = -TAU / 4 + i / 28 * TAU; g.rect(AX + Math.cos(a) * 15 - 0.5, Y0 + 8 + Math.sin(a) * 15 - 0.5, 1, 1, 'sp3', 4, 0, 1); } }
     if (won && !shut) {
@@ -352,22 +402,27 @@
     { const syW = sc.smokeY * K - by0; if (syW < H + 10 * K) { for (let x = 0; x < W; x++) { const wxp = (x + bx0) / K, top = syW + (Math.sin(wxp * 0.07 + t * 2.2) * 5 + Math.sin(wxp * 0.19 - t * 1.4) * 2) * K; for (let y = Math.max(0, Math.floor(top)); y < H; y++) { const d = (y - top) / K, i = y * W + x; if (fb.ID[i] === 2 && d < 14) continue; fb.R[i] = RI.fog; fb.S[i] = d < 2 ? 3 : d < 8 ? 2 : d < 24 ? 1 : 0; fb.EM[i] = 1; fb.ID[i] = 0; } } } }
     // light in clean steps: the row a pixel lies in decides what the dark does to it
     const R8 = fb.R, S8 = fb.S, EM = fb.EM, ID = fb.ID, L = fb.L, o32 = C.out32, rowS = C.rowS, rowC = C.rowC, colIn = C.colIn, colNear = C.colNear;
-    const dim = end && !(won && sc.endT < 0.6) ? Math.min(2, Math.floor(Math.max(0, sc.endT - 0.9) * 4)) : 0;      // the end darkens the cabin under the panel, after the moment has been seen
     for (let x = 0; x < W; x++) { const w = (x + bx0 + 0.5) / K; colIn[x] = w >= CX0 - 8 && w < CX1 + 8 ? 1 : 0; colNear[x] = Math.abs(w - AX) < 48 ? 1 : 0; }
     for (let sy = 0; sy < H; sy++) { const w = (sy + by0 + 0.5) / K, inCab = w >= Y0 - 18 && w < YB + 18; rowS[sy] = inCab ? state[rowOf(w)] : -1; rowC[sy] = inCab ? (w >= Y0 && w < YB ? 1 : 2) : 0; }
-    const doorLight = won && !shut ? (sy, x) => { const w = (sy + by0 + 0.5) / K, v = (x + bx0 + 0.5) / K; return w > Y0 - 17 && w < Y0 + 90 && Math.abs(v - AX) < 8 + (w - Y0 + 17) * 0.5; } : null;
+    // the cockpit's light down the aisle when you win: on each screen row, the columns of the widening wedge
+    const dl0 = C.dl0 || (C.dl0 = new Int16Array(H)), dl1 = C.dl1 || (C.dl1 = new Int16Array(H));
+    for (let sy = 0; sy < H; sy++) { dl0[sy] = 0; dl1[sy] = 0; if (!(won && !shut)) continue; const w = (sy + by0 + 0.5) / K; if (w > Y0 - 17 && w < Y0 + 90) { const half = 8 + (w - Y0 + 17) * 0.5; let x0 = -1, x1 = -1; for (let x = 0; x < W; x++) if (Math.abs((x + bx0 + 0.5) / K - AX) < half) { if (x0 < 0) x0 = x; x1 = x + 1; } if (x0 >= 0) { dl0[sy] = x0; dl1[sy] = x1; } } }
+    const DOOR = sht(1, 1), DOOR0 = sht(1, -6);
+    C.lastState = state; const kept = C.rowCache[K] || (C.rowCache[K] = new Map());
     for (let sy = 0; sy < H; sy++) {
-      const st = rowS[sy], zone = rowC[sy];
+      const st = rowS[sy], zone = rowC[sy], a = dl0[sy], z = dl1[sy];
+      if (!dirty[sy]) { o32.set(keptRow(kept, Wd, K, by0 + sy, st, zone, colIn, colNear), sy * W); continue; }
+      // this row's tables: a lit row warm (white when called), brightest at its signs on the aisle; a dark row cold, you a step less dark
+      const cast = zone ? (st === 1 ? 1 : st === 2 ? 0 : 2) : 2;
+      const Tfar = zone ? (st > 0 ? sht(cast, 1 + (st === 2 ? 1 : 0) - dim) : sht(2, -2 - dim)) : null, Tnear = zone ? (st > 0 ? sht(cast, 2 + (st === 2 ? 1 : 0) - dim) : Tfar) : null;
+      const Tyou = zone && st === 0 ? sht(2, -1 - dim) : Tfar, Tline = zone ? sht(cast, -6) : null;
       for (let x = 0, i = sy * W; x < W; x++, i++) {
         const r = R8[i]; if (r < 0) { o32[i] = 0xff000000; continue; }
         const em = EM[i]; if (em === 1) { o32[i] = COL32B[r * 6 + S8[i]]; continue; }
-        const s0 = em === 2 ? 0 : S8[i], inside = colIn[x]; let sh, lut = COL32B;
-        if (doorLight && doorLight(sy, x)) { sh = s0 + 1; lut = WARM32; }      // the cockpit's light down the aisle
-        else if (zone && inside && st > 0) { sh = s0 + (colNear[x] ? 2 : 1) + (st === 2 ? 1 : 0) - dim; if (st === 1) lut = WARM32; }      // a lit row: warm, brightest at its signs on the aisle; a called row white
-        else if (zone && inside && ID[i] === 2) { sh = s0 - 1 - dim; lut = COLD32; }      // you in the dark: still there, but drained
-        else if (zone && inside) { sh = s0 - 2 - dim; lut = COLD32; }      // a dark row
-        else { const lc = (L[i] + 0.3) | 0; sh = s0 - 2 + lc - dim; if (lc < 1) lut = COLD32; }      // the night outside, and the fire's reach
-        if (em === 2) sh = 0;
+        const k = r * 6 + S8[i];
+        if (x >= a && x < z) { o32[i] = em === 2 ? DOOR0[k] : DOOR[k]; continue; }      // the cockpit's light down the aisle
+        if (zone && colIn[x]) { o32[i] = em === 2 ? Tline[k] : st === 0 && ID[i] === 2 ? Tyou[k] : colNear[x] ? Tnear[k] : Tfar[k]; continue; }
+        const lc = (L[i] + 0.3) | 0, sh = em === 2 ? 0 : S8[i] - 2 + lc - dim, lut = lc < 1 ? COLD32 : COL32B;      // the night outside, and the fire's reach
         o32[i] = lut[r * 6 + (sh < 0 ? 0 : sh > 5 ? 5 : sh)];
       }
     }
@@ -378,11 +433,11 @@
   }
 
   // ---------- where rows are on the screen, for taps ----------
-  const STRIP = { x: 342, y: 60, w: 12, h: 13 };      // the column of signs on the right edge, one lamp per row, row 1 at the top
+  const STRIP = { x: 340, y: 58, w: 16, h: 20, tap: 326 };      // the column of signs on the right edge, one lamp per row, row 1 at the top; a lamp is 20 px tall and the column takes taps from x 326, so a thumb can hit it
   const stripShown = () => cache && cache.view && cache.view.K > 1;
   function rowAt(x, y) {
     const v = cache && cache.view; if (!v) return y >= Y0 && y < YB && x > CX0 - 12 && x < CX1 + 12 ? rowOf(y) : -1;
-    if (stripShown() && x >= STRIP.x - 6 && y >= STRIP.y && y < STRIP.y + ROWS * STRIP.h) return clamp(Math.floor((y - STRIP.y) / STRIP.h), 0, ROWS - 1);
+    if (stripShown() && x >= STRIP.tap && y >= STRIP.y && y < STRIP.y + ROWS * STRIP.h) return clamp(Math.floor((y - STRIP.y) / STRIP.h), 0, ROWS - 1);
     if (y < HUD) return -1;
     const wxp = (x + v.bx0) / v.K, wyp = (y + v.by0) / v.K;
     return wyp >= Y0 && wyp < YB && wxp > CX0 - 12 && wxp < CX1 + 12 ? rowOf(wyp) : -1;
@@ -390,8 +445,8 @@
   function rowPoint(r) {
     const v = cache && cache.view; if (!v) return null;
     const sy = (rowY(r) + ROWH / 2) * v.K - v.by0;
-    if (sy > HUD + 4 && sy < cache.H - 4) return [Math.round((AX + 40) * v.K - v.bx0), Math.round(sy)];
-    if (stripShown()) return [STRIP.x + 4, STRIP.y + r * STRIP.h + 6];
+    if (sy > HUD + 4 && sy < cache.H - 4 && !(stripShown() && sy < STRIP.y + ROWS * STRIP.h + 2 && (AX + 40) * v.K - v.bx0 >= STRIP.tap)) return [Math.round((AX + 40) * v.K - v.bx0), Math.round(sy)];
+    if (stripShown()) return [STRIP.x + 6, STRIP.y + r * STRIP.h + STRIP.h / 2];
     return null;
   }
 
@@ -410,10 +465,12 @@
     text(ctx, sc.itVisible() ? `IT SITS IN ROW ${ir + 1}` : `LAST SEEN IN ROW ${it.seenRow + 1}`, 10, 28, 2, sc.itVisible() ? RED : DIMC, null, 'left');
     // the column of signs on the right edge, while the view is close: every row at a glance, you in white, it in red where it was last seen sitting
     if (stripShown() && sc.state !== 'ready') {
-      const S = STRIP; ctx.globalAlpha = 0.86; fill(ctx, '#04030a', S.x - 3, S.y - 3, S.w + 4, ROWS * S.h + 4); ctx.globalAlpha = 1;
-      for (let r = 0; r < ROWS; r++) { const y = S.y + r * S.h, s = state[r]; fill(ctx, s === 2 ? '#ffffff' : s === 1 ? '#e29a1c' : '#1c1a2a', S.x, y + 1, S.w - 2, S.h - 3); if (s === 1) fill(ctx, '#ffd23a', S.x + 1, y + 2, S.w - 4, 2); }
-      fill(ctx, '#ffffff', S.x - 7, S.y + my * S.h + 3, 4, S.h - 7);
-      const seen = sc.itVisible() ? ir : it.seenRow; fill(ctx, sc.itVisible() ? '#ec5550' : '#6a2a3a', S.x + 2, S.y + seen * S.h + 3, S.w - 6, S.h - 7);
+      const S = STRIP; ctx.globalAlpha = 0.86; fill(ctx, '#04030a', S.x - 3, S.y - 3, S.w + 6, ROWS * S.h + 4); ctx.globalAlpha = 1;
+      for (let r = 0; r < ROWS; r++) { const y = S.y + r * S.h, s = state[r]; fill(ctx, s === 2 ? '#ffffff' : s === 1 ? '#e29a1c' : '#1c1a2a', S.x, y + 2, S.w - 2, S.h - 4); if (s === 1) fill(ctx, '#ffd23a', S.x + 1, y + 3, S.w - 4, 3); fill(ctx, s ? '#04030a' : '#2a2838', S.x + 3, y + S.h / 2 - 1, S.w - 8, 2); }      // each lamp with its belt
+      fill(ctx, '#ffffff', S.x - 8, S.y + my * S.h + 4, 5, S.h - 8);                                                                                         // you: a white bar beside your row
+      // it: a black square with two pale eyes on its row (a shape, not only a colour, so red-green colour-blind sight reads it too); hollow where it was only last seen
+      const seen = sc.itVisible() ? ir : it.seenRow, ty = S.y + seen * S.h + 4; fill(ctx, '#04030a', S.x + 2, ty, S.w - 6, S.h - 8);
+      if (sc.itVisible()) { fill(ctx, '#ffffff', S.x + 4, ty + 4, 2, 2); fill(ctx, '#ffffff', S.x + 8, ty + 4, 2, 2); } else { fill(ctx, '#6a6a80', S.x + 3, ty + 1, S.w - 8, S.h - 10); fill(ctx, '#04030a', S.x + 4, ty + 2, S.w - 10, S.h - 12); }
     }
     // the lever, a line with a knob that follows your thumb
     if (sc.stick && playing && !window.Studio.fixed) { const s = sc.stick, k = sc.knob || s; ctx.globalAlpha = 0.45; fill(ctx, '#ffffff', s.x - 1, s.y - 46, 2, 92); dots(ctx, s.x, s.y - 46, 3, 8, 2, '#ffffff'); dots(ctx, s.x, s.y + 46, 3, 8, 2, '#ffffff'); ctx.globalAlpha = Math.abs(P.th) > 0.05 ? 0.8 : 0.5; for (let j = -5; j <= 5; j++) { const w = Math.round(Math.sqrt(30 - j * j)); fill(ctx, P.th > 0.05 ? GREEN : P.th < -0.05 ? GOLD : '#ffffff', k.x - w, k.y + j, w * 2 + 1, 1); } ctx.globalAlpha = 1; }

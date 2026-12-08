@@ -25,9 +25,9 @@ RUN = """(pol) => {
     const c = P.cache(), fb = c.fb, Wd = fb.W, v = c.view, K = v.K, ir = rowOf(sc.it.y);
     const SX = (x) => Math.round(x * K - v.bx0), SY = (y) => Math.round(y * K - v.by0);      // world to screen, through the picture's camera
     const py = SY(sc.p.y), ax = SX(180);
-    let youN = 0, itN = 0; for (let y = Math.max(0, Math.round(py - 12 * K)); y < Math.min(fb.H, Math.round(py + 12 * K)); y++) for (let x = Math.max(0, Math.round(ax - 16 * K)); x < Math.min(Wd, Math.round(ax + 16 * K)); x++) if (fb.ID[y * Wd + x] === 2) youN++;
+    let youN = 0, itN = 0; for (let y = Math.max(0, Math.round(py - 12 * K)); y < Math.min(fb.H, Math.round(py + 12 * K)); y++) if (c.dirty[y]) for (let x = Math.max(0, Math.round(ax - 16 * K)); x < Math.min(Wd, Math.round(ax + 16 * K)); x++) if (fb.ID[y * Wd + x] === 2) youN++;
     const ry0 = SY(Y0 + ir * ROWH), ry1 = SY(Y0 + ir * ROWH + ROWH);
-    for (let y = Math.max(0, ry0); y < Math.min(fb.H, ry1); y++) for (let x = Math.max(0, SX(120)); x < Math.min(Wd, SX(240)); x++) if (fb.ID[y * Wd + x] === 3) itN++;
+    for (let y = Math.max(0, ry0); y < Math.min(fb.H, ry1); y++) { if (!c.dirty[y]) continue; for (let x = Math.max(0, SX(120)); x < Math.min(Wd, SX(240)); x++) if (fb.ID[y * Wd + x] === 3) itN++; }      // only rows drawn this frame: the others keep their colour from before and their ids are stale
     const itOnScreen = ry0 >= 50 && ry1 <= fb.H;
     if (youN < 20 * K * K && sc.state === 'playing') bad.push('you not drawn @' + f + ' (' + youN + ' px, K ' + K + ')');
     const lit = sc.lit(ir);
