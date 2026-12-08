@@ -24,7 +24,7 @@
     sweat: ['#16324a', '#2a5a7a', '#4a8cae', '#7cbcd8', '#b4e0f2', '#eafaff'],
     bruise: ['#1a0a14', '#2e1222', '#481c32', '#62283e', '#7e3a4c', '#9c5260'],      // a bruise, then a swollen eye
     amber: ['#2a1c12', '#443020', '#6a4a2c', '#94683a', '#be8c48', '#e4b45e'],       // the warm light after you win
-    room: ['#0d1017', '#181d28', '#262d3c', '#384153', '#4f5b70', '#6b788e'],          // the room under one bare bulb: dark where its light does not reach
+    beam: ['#231f1d', '#352e2a', '#4c423b', '#6a5b4e', '#8b7661', '#ad9575'],          // the bulb's warm light in the air and on the floor: as bright as slate, step for step
   };
   const NAMES = Object.keys(RAMP), RI = {};
   NAMES.forEach((k, i) => { RI[k] = i; });
@@ -180,7 +180,7 @@
       if (!pass) { const e = (FID && FIG[i] === FID ? (base > 2 ? base - 2 : 0) : 0) + LIFT; F32[i] = COL32[ri * 6 + (e > 5 ? 5 : e)]; continue; }      // see edge()
       const v = (ex * lx + ey * ly) / r; let sh = base + (hi && v > 0.8 ? 2 : v > 0.36 ? 1 : v > -0.34 ? 0 : v > -0.8 ? -1 : 0) + LIFT;
       if (lit) {
-        const ax = x + 0.5 - LX, dd = ax * ax + ay2; sh += (dd < LR1 ? 1 : dd < LR2 ? 0 : -1) + LDIM;
+        const ax = x + 0.5 - LX, dd = ax * ax + ay2; sh += (dd < LR1 ? 1 : 0) + LDIM;
         if (!LDIM && v > 0.5 && dd < LR2 && d2 > (r - 1.05) * (r - 1.05)) { F32[i] = RIM[ri]; if (FID) FIG[i] = FID; continue; }      // the edge that faces the bulb, where its light still reaches
       }
       F32[i] = COL32[ri * 6 + (sh < 0 ? 0 : sh > 5 ? 5 : sh)]; if (FID) FIG[i] = FID;      // see px()
@@ -204,7 +204,7 @@
       if (!pass) { const e = (FID && FIG[i] === FID ? (base > 2 ? base - 2 : 0) : 0) + LIFT; F32[i] = COL32[ri * 6 + (e > 5 ? 5 : e)]; continue; }
       const v = (u * c - w * s) * lx + (u * s + w * c) * ly; let sh = base + (hi && v > 0.78 ? 2 : v > 0.34 ? 1 : v > -0.36 ? 0 : v > -0.82 ? -1 : 0) + LIFT;
       if (lit) {
-        const ax = x + 0.5 - LX, dd = ax * ax + ay2; sh += (dd < LR1 ? 1 : dd < LR2 ? 0 : -1) + LDIM;
+        const ax = x + 0.5 - LX, dd = ax * ax + ay2; sh += (dd < LR1 ? 1 : 0) + LDIM;
         if (!LDIM && v > 0.5 && dd < LR2 && u * u + w * w > edge2) { F32[i] = RIM[ri]; if (FID) FIG[i] = FID; continue; }
       }
       F32[i] = COL32[ri * 6 + (sh < 0 ? 0 : sh > 5 ? 5 : sh)]; if (FID) FIG[i] = FID;
@@ -662,9 +662,10 @@
   // on the wall behind it and on the floor under it, the far corners dark. The rings close in as the fight nears its end and while he winds up;
   // after the knockout they turn warm (you won) or go down (you lost).
   function room(C, L, kt, ramp, dim, clock) {
-    const R = RI[ramp], col = (s) => COL32[R * 6 + clamp(s - dim, 0, 5)], fy = C.fy, cy = Math.round(L.y + (fy - L.y) * 0.62), cx = L.wx;
-    const ring = [[262, 250], [204, 196], [160, 154], [122, 116]].map(([a, b]) => [a * kt, b * kt]);      // levels 1 to 4 on the wall; outside them 0
+    const R = RI[ramp], col = (s) => COL32[R * 6 + clamp(s - dim, 0, 5)], fy = C.fy, cy = C.oy + FLOOR - 96, cx = L.wx;
+    const ring = [[300, 262], [230, 186], [184, 148], [140, 112]].map(([a, b]) => [a * kt, b * kt]);      // levels 1 to 4 on the wall; outside them 0
     const lv = [0, 1, 2, 3, 4, 5].map(col), y0 = L.y + 8, half0 = 11, half1 = 104 * kt;
+    const BR = ramp === 'slate' ? RI.beam : R, wv = [0, 1, 2, 3, 4, 5].map((s) => COL32[BR * 6 + clamp(s - dim, 0, 5)]);      // the bulb's own light is warm against the cool room
     for (let y = 0; y < fy; y++) {
       const row = y * W, dy = y + 0.5 - cy, up = y >= fy - 2 ? 1 : 0;      // the bottom two rows: the skirting catches the light
       const wd = ring.map(([a, b]) => (dy * dy < b * b ? a * Math.sqrt(1 - dy * dy / (b * b)) : -1));
@@ -673,20 +674,20 @@
       if (y >= y0) {      // the cone: the air under the lamp lit one step, up to the brightest ring's step
         const t = (y - y0) / Math.max(1, fy - y0), cc = L.x + (cx - L.x) * t, hw = half0 + (half1 - half0) * t, cl = Math.max(0, Math.round(cc - hw)), cr = Math.min(W, Math.round(cc + hw));
         const seg = (w, c) => { const a = Math.max(cl, w < 0 ? 0 : Math.round(cx - w)), b = Math.min(cr, w < 0 ? W : Math.round(cx + w)); if (b > a) F32.fill(c, row + a, row + b); };
-        seg(-1, lv[Math.min(4, 1 + up)]); for (let i = 0; i < 4; i++) if (wd[i] > 0) seg(wd[i], lv[Math.min(4, i + 2 + up)]);
+        seg(-1, wv[Math.min(4, 1 + up)]); for (let i = 0; i < 4; i++) if (wd[i] > 0) seg(wd[i], wv[Math.min(4, i + 2 + up)]);
       }
     }
     F32.fill(lv[1], fy * W, (fy + 1) * W);
     const fc = C.oy + FLOOR + 4, fl = [[205, 38], [158, 30], [92, 15]].map(([a, b]) => [a * kt, b]);      // the floor: levels 1 to 3 under the lamp, 0 outside
     for (let y = fy + 1; y < C.VH; y++) {
       const row = y * W, dy = y + 0.5 - fc; F32.fill(lv[0], row, row + W);
-      for (let i = 0; i < 3; i++) { const [a, b] = fl[i]; if (dy * dy < b * b) span(row, L.fx, a * Math.sqrt(1 - dy * dy / (b * b)), lv[i + 1]); }
+      for (let i = 0; i < 3; i++) { const [a, b] = fl[i]; if (dy * dy < b * b) span(row, L.fx, a * Math.sqrt(1 - dy * dy / (b * b)), wv[i + 1]); }
     }
     // dust hanging in the air: it shows in the cone of light only
     if (clock !== undefined) for (let i = 0; i < 22; i++) {
       const x = ((hash(i, 3) * 400 + clock * (3 + hash(i, 5) * 5) + Math.sin(clock * 0.7 + i) * 6) % 400 + 400) % 400 - 20, y = ((hash(i, 7) * 380 - clock * (2 + hash(i, 9) * 4)) % 380 + 380) % 380 + L.y + 10;
       if (y >= fy - 4 || x < 0 || x >= W - 1) continue; const t = (y - y0) / Math.max(1, fy - y0), cc = L.x + (cx - L.x) * t, hw = half0 + (half1 - half0) * t;
-      if (Math.abs(x - cc) < hw) { const k = Math.round(y) * W + Math.round(x); F32[k] = lv[5]; if (hash(i, 11) > 0.6) F32[k + 1] = lv[5]; }
+      if (Math.abs(x - cc) < hw) { const k = Math.round(y) * W + Math.round(x); F32[k] = wv[5]; if (hash(i, 11) > 0.6) F32[k + 1] = wv[5]; }
     }
   }
   // the lamp: it hangs over the middle of the floor (x0: the middle of the floor on screen), high above the men, and swings by sway after a hard blow.
@@ -732,7 +733,7 @@
         let s1 = sx; while (s1 < e && FIG[srow + s1 + 1] > FIG0) s1++;
         let xa = Math.ceil(lx + (sx - lx) * k - 0.5), xb = Math.ceil(lx + (s1 + 1 - lx) * k - 0.5) - 1;
         while (src(xa - 1) >= sx) xa--; while (src(xa) < sx) xa++; while (src(xb + 1) <= s1) xb++; while (src(xb) > s1) xb--;      // exactly the wall pixels that look back into the run
-        for (let x = Math.max(0, xa), xe = Math.min(W - 1, xb); x <= xe; x++) { const i = row + x; if (FIG[i] <= FIG0) F32[i] = darker2(F32[i]); }
+        for (let x = Math.max(0, xa), xe = Math.min(W - 1, xb); x <= xe; x++) { const i = row + x; if (FIG[i] <= FIG0) F32[i] = darker(F32[i]); }
         sx = s1;
       }
     }
@@ -774,7 +775,7 @@
   function frame(sc, ctx) {
     const VH = sc.H; if (!C || C.VH !== VH) C = build(VH, ctx);
     const man = () => ({ st: '', t: 0, from: null, pose: null, step: 0, half: 0, landed: true, drip: 0.5 });
-    if (!C.rs || C.rs.sc !== sc) C.rs = { sc, pb: 0, T: sc.t, man: [man(), man()], z: 1.3, kick: 0, flash: 0, imp: 0, rays: [], dust: [], drops: [], clock: 0, last: performance.now(), thud: 0, countWas: 0, countAt: -9, kt: 1, ramp: 'room', dim: 0, tape: [], rp: null, replayed: false, calls: [], cnt: { cuts: sc.cuts, broken: sc.broken }, eSt: sc.e.st, swayA: 0, swayP: 0, camD: 0, cx: (sc.p.pos + sc.e.pos) / 2 };
+    if (!C.rs || C.rs.sc !== sc) C.rs = { sc, pb: 0, T: sc.t, man: [man(), man()], z: 1.3, kick: 0, flash: 0, imp: 0, rays: [], dust: [], drops: [], clock: 0, last: performance.now(), thud: 0, countWas: 0, countAt: -9, kt: 1, ramp: 'slate', dim: 0, tape: [], rp: null, replayed: false, calls: [], cnt: { cuts: sc.cuts, broken: sc.broken }, eSt: sc.e.st, swayA: 0, swayP: 0, camD: 0, cx: (sc.p.pos + sc.e.pos) / 2 };
     const rs = C.rs, T = sc.t, oy = C.oy, P0 = sc.p, E0 = sc.e, dT = clamp(T - rs.T, 0, 0.05); rs.T = T;
     // the picture's own clock runs on while a hit holds the fight still
     const now = performance.now(), dR = window.Studio.fixed ? 1 / 60 : clamp((now - rs.last) / 1000, 0, 0.05); rs.last = now; rs.clock += dR;
@@ -814,7 +815,7 @@
     const end = over, won = sc.state === 'won';      // the light changes on the knockout itself, behind the impact frame
     const ktWant = end ? (won ? 1.1 : 0.72) : (0.74 + 0.26 * Math.min(P0.hp, E0.hp) / 100) * (1 - 0.2 * wind);
     rs.kt += (ktWant - rs.kt) * (snap ? 1 : Math.min(1, dR * 5));
-    rs.ramp = end && won ? 'amber' : 'room'; rs.dim = end && !won ? 1 : 0;
+    rs.ramp = end && won ? 'amber' : 'slate'; rs.dim = end && !won ? 1 : 0;
     const WC = (s) => COL32[RI[rs.ramp] * 6 + clamp(s - rs.dim, 0, 5)];
     // once the fallen man is down, the knockout plays again: slower, closer, between black bars
     if (over && !rs.replayed && sc.endT > 1.45) { rs.replayed = true; const k = rs.tape.findIndex((q) => q.ko); if (k >= 0) rs.rp = { seg: rs.tape.slice(Math.max(0, k - 40), k + 100), u: 0, ko: Math.min(40, k) }; }
