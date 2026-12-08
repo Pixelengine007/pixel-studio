@@ -237,3 +237,9 @@ About a dozen searches. What broad audiences respond to, and the strength of eac
 
 ## 2026-12-08 (16:50) — Black Box: how far a tap may slide
 - Android's ViewConfiguration source defines TOUCH_SLOP = 8 (dips): the distance a touch can wander before the system thinks the user is scrolling (chromium.googlesource.com mirror of android-25 `ViewConfiguration.java`; developer.android.com ViewConfiguration reference, `getScaledTouchSlop`). Black Box counts a press as a tap while it slides under 8 canvas pixels, about 8.7 CSS pixels (≈ dp) on a 390-wide phone: the same line. Kept unchanged.
+
+## 2026-12-08 (17:21) — Show the thing or keep it unseen? (Hearsay version 14)
+- Question: Hearsay's thing was never drawn (only its prints, eyes in the trees at dusk). Would showing it make the night better to watch for many people, or worse?
+- Horror craft says both. The classic rule in trailer advice is not to show the monster: the unknown frightens more (animost.com, "tips for making horror game trailers"). Writers on creatures say the same thing more precisely: a glimpse first, then a reveal (British Fantasy Society guest post on the monsters of Silentium). Silhouette advice: shape and motion rather than detail, with the light behind the subject so the shape is cut out against a brighter ground (several design pages; weak sources, the principle is old: Nosferatu's shadow on the stairs).
+- Our own data: Thomas picked Black Box for a visible threat ("one strong image beat cleverness", taste log 5 Dec 02:10) and asked for Floor Thirteen's monster to be a figure that is "a bit off" (7 Dec). The research of 8 Dec (stop rule): the eye goes to motion first; one clear subject; readable on a phone.
+- Conclusion: show it as a silhouette only (no face, no detail), only at night, for a few seconds a night, moving, with light around it so the dark shape reads. That keeps the unknown and gives the night a subject.

@@ -456,10 +456,18 @@
     const TL = treeLine(sc), target = day ? sc.knockTarget() : null, dusk = day && frac < 0.35;
     if (night && !ev.visits) {
       ev.visits = sc.takenNow.map((p) => { const home = p.state === 'home' && p.house !== null; const h = home ? sc.houses[p.house] : null;
-        return home ? { x: h.x, y: h.y + 31, ly: sc.laneY[h.row], at: p.at } : { x: p.x, y: p.y + 9, ly: sc.laneY.reduce((a, c) => (Math.abs(c - p.y) < Math.abs(a - p.y) ? c : a)), at: p.at }; });
-      if (sc.knock) { const h = sc.houses[sc.knock.house]; ev.visits.push({ x: h.x, y: h.y + 31, ly: sc.laneY[h.row], at: sc.knock.at }); }
+        return home ? { x: h.x, y: h.y + 31, ly: sc.laneY[h.row], at: p.at, who: p.id } : { x: p.x, y: p.y + 9, ly: sc.laneY.reduce((a, c) => (Math.abs(c - p.y) < Math.abs(a - p.y) ? c : a)), at: p.at, who: p.id, out: true }; });
+      if (sc.knock) { const h = sc.houses[sc.knock.house]; ev.visits.push({ x: h.x, y: h.y + 31, ly: sc.laneY[h.row], at: sc.knock.at, knock: true }); }
       sc.takenNow.forEach((p) => { ev.causes[p.why || 'OPENED']++; });
       ev.visits.forEach((v) => ev.all.push(v));
+      // it, seen: one walk out of the trees for each door (the knock and the one who opens it share one). It stops in the corridor at
+      // the corner of the house, never over the people in it: only its arm comes round to the door; a step short of one caught outside
+      ev.trips = [];
+      ev.visits.forEach((v) => {
+        const arr = R.NIGHT_LEN - v.at; let tr = ev.trips.find((q) => q.tx === v.x && q.ty === v.y);
+        if (!tr) { const P = trailPts(sc, v.x, v.y, v.ly); tr = { tx: v.x, ty: v.y, P, arr, who: [], knock: false, stop: v.out ? 13 : Math.min(P.len, Math.abs(P.pts[4][0] - P.pts[3][0]) + Math.abs(v.ly - 2 - v.y)), n: ev.trips.length }; ev.trips.push(tr); }
+        tr.arr = Math.min(tr.arr, arr); if (v.who !== undefined) tr.who.push(v.who); if (v.knock) tr.knock = true; v.trip = tr;
+      });
     }
     if (day && sc.night > 0 && frac < 0.7) ev.visits = null;
     if (day && sc.night === 0) ev.visits = null;
@@ -471,7 +479,7 @@
     if (end && !won) ev.all.forEach((v) => trailTo(fb, sc, v.x, v.y, v.ly, 1, 'night'));
     else if (ev.visits && !end) {
       const mode = night ? 'night' : morning || (day && frac > 0.82) ? 'old' : 'fade';
-      ev.visits.forEach((v) => { const k = night ? clamp((v.at + 1.9 - sc.left) / 1.9, 0, 1) : 1; if (k > 0) trailTo(fb, sc, v.x, v.y, v.ly, k, mode); });
+      ev.visits.forEach((v) => { const tr = v.trip, k = !night ? 1 : tr ? walkK(tr, R.NIGHT_LEN - sc.left) * (tr.P.len - tr.stop) / tr.P.len : clamp((v.at + 1.9 - sc.left) / 1.9, 0, 1); if (k > 0) trailTo(fb, sc, v.x, v.y, v.ly, Math.min(1, k), mode); });
     }
     if (night && sc.knock && sc.knock.heard) {
       // each beat lights the door; a new pair opens it wide, an old pair keeps it shut
@@ -493,7 +501,7 @@
       if (day && two && ev.two[h.id] === false) (ev.pairT || (ev.pairT = {}))[h.id] = t;      // a pair made just now: its window flares (below)
       ev.two[h.id] = two;
       const hush = night && sc.knock && sc.knock.settled && sc.knock.house === h.id && sc.left < sc.knock.at + 0.5 && sc.left > sc.knock.at - 1.6;
-      if (glow && two) roomLight(fb, h, hush ? 0.3 : old ? 1.25 : 1);
+      if (glow && two) roomLight(fb, h, (hush ? 0.3 : old ? 1.25 : 1) * (night && ev.near && ev.near[h.id] && hash(((t * 7) | 0) + h.id * 13, 51) < 0.3 ? 0.3 : 1));      // lamps stutter as it passes (slow and uneven: never a fast flash)
       else if (glow && ev.flick[h.id] !== undefined && t - ev.flick[h.id] < 0.6) roomLight(fb, h, (((t * 22) | 0) % 2 ? 0.9 : 0.15) * (1 - (t - ev.flick[h.id]) / 0.6));
     });
     // the day's reading: where the knock would go; where the chosen one may go; the feud lines
@@ -513,7 +521,7 @@
       const h = (p.house !== null && sc.houses[p.house]) || sc.houseAt(p.x, p.y), ly = h ? sc.laneY[h.row] : sc.laneY.reduce((a, c) => (Math.abs(c - p.y) < Math.abs(a - p.y) ? c : a));
       const x0 = p.x, f0 = p.y + 9, dx = h ? h.x : p.x, cx = RU().LANES_X.reduce((a, c) => (Math.abs(c - dx) < Math.abs(a - dx) ? c : a));
       const pts = [[x0, f0]].concat(h ? [[dx, h.y + 31]] : []).concat([[dx, ly + 4], [cx + 3, ly + 4], [cx + 3, TLg + 6], [180, TLg + 6], [180, TLg - 8]]);
-      gone[p.id] = { t, pts, why: p.why === 'ALONE' ? 'ALONE' : p.why === 'OUTSIDE' ? 'OUTSIDE' : 'OPENED', x: x0, y: f0 };
+      gone[p.id] = { t, pts, ci: h ? 3 : 0, why: p.why === 'ALONE' ? 'ALONE' : p.why === 'OUTSIDE' ? 'OUTSIDE' : 'OPENED', x: x0, y: f0 };
     });
     const dragAt = (g) => {
       const q = clamp((t - g.t - 0.35) / 1.55, 0, 1), e = q * q; let len = 0; const seg = [];
@@ -521,6 +529,47 @@
       let d = e * len; for (let i = 1; i < g.pts.length; i++) { if (d <= seg[i - 1]) { const k = seg[i - 1] ? d / seg[i - 1] : 0; return [g.pts[i - 1][0] + (g.pts[i][0] - g.pts[i - 1][0]) * k, g.pts[i - 1][1] + (g.pts[i][1] - g.pts[i - 1][1]) * k]; } d -= seg[i - 1]; }
       return g.pts[g.pts.length - 1];
     };
+    // it, seen (version 14): out of the trees to a door, waiting beside it, knocking, reaching in, dragging the taken away, or (an old
+    // pair kept still) going back the way it came. Night only, and every place and time comes from the rules (visits, the knock, gone)
+    const since = R.NIGHT_LEN - sc.left, figs = [], near = {};
+    if (night && ev.trips) ev.trips.forEach((tr) => {
+      const P = tr.P, endD = Math.max(0, P.len - tr.stop), fin = along(P, endD), g = tr.who.map((id) => gone[id]).find((q) => q);
+      const f = { x: fin[0], y: fin[1], face: 'U', lean: 0, step: 0, reach: null, elbow: null, tilt: ((t * 1.3 + tr.n * 0.5) | 0) % 2 ? 1 : -1, moving: false, n: tr.n };
+      const go = (a, back) => { f.x = a[0]; f.y = a[1]; const dx = back ? -a[2] : a[2], dy = back ? -a[3] : a[3]; f.lean = Math.abs(dx) > 0.5 ? Math.sign(dx) * 0.8 : 0; f.face = dy < -0.3 ? 'U' : 'D'; };
+      if (g) {
+        // it has them: an arm into the room (or to the one outside), then it walks ahead of them into the trees
+        const e = t - g.t; if (e >= 1.9) return;
+        const v = dragAt(g); f.reach = [v[0] + (v[0] > fin[0] ? -2 : 2), v[1] - 17];
+        if (e > 0.35) {
+          // from a house it waits at the corner and pulls them to it, then walks ahead of them
+          const q = clamp((e - 0.35) / 1.55, 0, 1), P2 = g.P || (g.P = mkPath(g.pts)), dc = g.ci ? (g.dc === undefined ? (g.dc = mkPath(g.pts.slice(0, g.ci + 1)).len) : g.dc) : 0;
+          const a = along(P2, Math.max(q * q * P2.len + 18, dc)), w = clamp((e - 0.35) / 0.3, 0, 1);
+          go(a); f.x = fin[0] + (a[0] - fin[0]) * w; f.y = fin[1] + (a[1] - fin[1]) * w; f.step = q * 5; f.moving = true;
+        }
+      } else if (tr.knock && sc.knock && sc.knock.settled && since > tr.arr + 1.45) {
+        // they kept still: back the way it came, in lunges, into the trees
+        const u = (since - tr.arr - 1.45) / 1.3; if (u >= 1) return;
+        const k = lunge(u); go(along(P, endD * (1 - k)), true); f.step = k * 1.5; f.moving = ((u * 3) % 1) < 0.7;
+      } else if (since < tr.arr) {
+        const s0 = Math.max(0, tr.arr - 1.9), u = (since - s0) / Math.max(0.05, tr.arr - s0), k = walkK(tr, since);
+        go(along(P, endD * k)); f.step = k * 1.5; f.moving = ((u * 3) % 1) < 0.7;
+      } else {
+        // at the door, its back to you, leaning in; on the knock its arm goes to the door three times with the sound. An old pair keeps
+        // still: it turns its head to you before it goes
+        const s2 = since - tr.arr, side = Math.sign(fin[0] - tr.tx) || -1;
+        f.lean = -side * 0.5;
+        if (tr.knock && sc.knock) {
+          // the arm comes down outside the corner of the house and along its front wall to the door
+          if (s2 < 0.66) { f.reach = (s2 % 0.22) < 0.09 ? [tr.tx + side * 6, tr.ty - 6] : [tr.tx + side * 12, tr.ty - 1]; f.elbow = [tr.tx + side * 41, tr.ty]; }
+          if (sc.knock.settled && s2 > 1.0) f.face = 'D';
+        }
+      }
+      figs.push(f);
+      if (f.moving) sc.houses.forEach((h) => { if (Math.abs(h.x - f.x) < 70 && Math.abs(h.y - 10 - (f.y - 24)) < 60) near[h.id] = 1; });
+    });
+    ev.near = near; figs.sort((a, c) => a.y - c.y);
+    let fi = 0;
+    const drawFig = (f) => thing(fb, f.x, f.y, { t, face: f.face, lean: f.lean, step: f.step, tilt: f.tilt, reach: f.reach, elbow: f.elbow, n: f.n, blink: ((t * 0.31 + f.n * 0.2) % 1) < 0.05, rim: f.y < TLg - 2 ? 1 : 2 });
     // at dawn: a jagged red crack between two who just fell out, the one outside the door and the one left in the house
     if (morning && playing) sc.v.forEach((p) => {
       if (!p.alive || p.state !== 'out' || p.door === null || !sc.houses[p.door]) return;
@@ -535,6 +584,7 @@
       let px0 = p.x, feet = p.y + 9; const c = CAST[p.id], id = 10 + p.id;
       if (!p.alive && gone[p.id]) { [px0, feet] = dragAt(gone[p.id]); if (t - gone[p.id].t < 0.35) px0 += [1, -1][((t * 30) | 0) % 2]; }
       if (end && won && p.alive && p.state === 'home' && p.house !== null) { const hh = sc.houses[p.house]; px0 = hh.x + (p.slot ? 12 : -12); feet = sc.laneY[hh.row] + 4; }
+      while (fi < figs.length && figs[fi].y <= feet) drawFig(figs[fi++]);
       const lonely = p.alive && (p.state === 'out' || (p.state === 'home' && sc.houses[p.house] && sc.houses[p.house].occ.length < 2));
       const cold = lonely && ((day && frac < 0.5) || night) ? (night ? 1 : (0.5 - frac) * 2) : 0;
       if (cold > 0 && ((t * (5 + cold * 9) + p.id * 0.37) | 0) % 2) px0 += 1;
@@ -552,9 +602,9 @@
       // breath in the cold: little puffs left behind a runner's head
       if (walking && run && p.alive) { const m2 = mv[p.id], hy0 = feet - 24; for (let i = 1; i <= 2; i++) { if ((Math.floor(m2.d / 9) + i) % 3 === 0) continue; const bx = Math.round(px0 - m2.hx * (4 + 6 * i)), by = Math.round(hy0 - i - m2.hy * (4 + 6 * i)); fb.rect(bx, by, i === 1 ? 2 : 1, i === 1 ? 2 : 1, 'snow', 5, 0, 1); } }      // beside the head, so it never sits in someone else's room
     });
-    if (!playing && !ready) {
-      // the end: the dead are a row of dark shapes at the tree line
-    }
+    while (fi < figs.length) drawFig(figs[fi++]);
+    // a lost week: it stands in the gap in the trees and looks at the village
+    if (end && !won) thing(fb, 180, TLg + 3, { t, face: 'D', tilt: ((t * 0.8) | 0) % 2 ? 1 : -1, n: 7, blink: ((t * 0.31 + 0.5) % 1) < 0.05 });
     // two under one roof talk: now and then a little bubble over one of them, then the other (by day)
     if (day && playing) sc.houses.forEach((h) => {
       if (h.occ.length !== 2 || h.occ.some((q) => q.state !== 'home')) return;
@@ -637,15 +687,86 @@
     ui(sc, ctx, C);
   }
 
+  // ---------- it, seen only at night (version 14): a tall shape of the dark, near twice a villager's height: hunched shoulders higher
+  // than its small drooping head, arms to the knees with long fingers, stilt legs under a ragged hem, two gold eyes (the eyes in the
+  // trees at dusk). No detail, ever: a silhouette with a cold moon edge on its right and on top, so it reads on dark snow and against a
+  // lit room. o: { t, face 'D' (eyes) | 'U' (its back), lean -1..1 (the top leans where it goes), step (legs), tilt -1 | 1, reach [x, y]
+  // (one arm stretched to there), blink, n, rim }
+  function thing(b, x, f, o) {
+    x = Math.round(x); f = Math.round(f);
+    const Z = 1.4, GW = 56, GH = 86, OX = 28, OG = 78, g = new Int8Array(GW * GH).fill(-1), id = 60 + ((o.n || 0) % 8), r = Math.round;
+    const set = (dx, dy, sh) => { const gx = r(dx) + OX, gy = r(dy) + OG; if (gx >= 0 && gy >= 0 && gx < GW && gy < GH) g[gy * GW + gx] = sh; };
+    const seg = (x0, y0, x1, y1, sh, w) => { const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0))); for (let i = 0; i <= n; i++) { const xx = x0 + (x1 - x0) * i / n, yy = y0 + (y1 - y0) * i / n; set(xx, yy, sh); if (w > 1) set(xx + 1, yy, sh); } };
+    const t = o.t, lean = o.lean || 0, sw = Math.sin((o.step || 0) * TAU), tilt = o.tilt || 1, lx = (dy) => r(lean * clamp(-dy / (46 * Z), 0, 1) * 6);
+    // the cold comes with it: a pale glow on the snow all round, so its shape stands black against it
+    if (o.glow !== 0) b.light(x, f - 24 * Z, o.glow || 40, o.glowS || 3.1);
+    shadow(b, x, f, 12, 2);
+    // the legs: two thin stilts under the hem; a stride swings them apart
+    const lt = r(-15 * Z);
+    [-3, 2].forEach((bx, k) => { const sv = k ? -sw : sw; for (let dy = lt; dy <= 0; dy++) { const u = (dy - lt) / -lt, xx = r(bx * Z + sv * 4 * u) + lx(dy); set(xx, dy, 2 + k); set(xx + 1, dy, 2 + k); } });
+    // the coat: narrow at the chest, wider and ragged at the knees; the hem flutters, and trails behind it when it moves
+    for (let dy = r(-37 * Z); dy <= r(-12 * Z); dy++) {
+      const u = dy / Z, w = (4 + (u + 37) / 25 * 2.6) * Z, tr = u > -22 ? r(-lean * 3 * (u + 22) / 10) : 0;
+      for (let dx = Math.floor(-w); dx < Math.ceil(w); dx++) {
+        if (u > -18) { const rag = (-18 + ((hash(dx + 40, 3) * 6) | 0) + ((((t * 6) | 0) + dx + 9) % 3 === 0 ? -1 : 0)) * Z; if (dy > rag) continue; }
+        set(dx + lx(dy) + tr, dy, dx >= 1 ? 3 : 2);
+      }
+    }
+    // hunched shoulders: two humps that stand higher than the neck
+    for (let dy = r(-43 * Z); dy <= r(-37 * Z); dy++) for (let dx = r(-6.5 * Z); dx <= r(5.5 * Z); dx++) {
+      const ux = dx / Z, uy = dy / Z; if (uy < -40.5 && (ux < -5.5 || ux > 4.5 || (ux > -3 && ux < 2))) continue; if (uy < -39.5 && (ux < -6.2 || ux > 5.2)) continue;
+      set(dx + lx(dy), dy, dx >= 1 ? 3 : 2);
+    }
+    // the small head, drooping to one side, low between them
+    const hx = tilt * 2 * Z + lx(-43 * Z), hy = -42.5 * Z, rx = 2.6 * Z, ry = 3.5 * Z;
+    for (let dy = r(hy - ry - 1); dy <= r(hy + ry + 1); dy++) for (let dx = -8; dx <= 8; dx++) { const nx = (dx + 0.5 - hx) / rx, ny = (dy + 0.5 - hy) / ry; if (nx * nx + ny * ny <= 1) set(dx, dy, nx > 0.15 ? 3 : 2); }
+    // the arms hang to the knees, elbows out, three long fingers; the arm on the side it reaches to is drawn in the world (below)
+    const sideR = o.reach ? (o.reach[0] >= x ? 1 : -1) : 0;
+    [-1, 1].forEach((sd) => {
+      if (sd === sideR) return;
+      const sv = sd * sw * 2, sx = sd * 6 * Z + lx(-39 * Z) - (sd > 0 ? 1 : 0), ex = sd * 9 * Z + lx(-27 * Z) + sv * 0.5 - (sd > 0 ? 1 : 0), wx = sd * 8.5 * Z + lx(-12 * Z) + sv - (sd > 0 ? 1 : 0), sh = sd > 0 ? 3 : 2;
+      seg(sx, -39 * Z, ex, -27 * Z, sh, 2); seg(ex, -27 * Z, wx, -12 * Z, sh, 2);
+      [-1, 0, 1].forEach((fi) => seg(wx + 0.5, -12 * Z, wx + 0.5 + fi * 1.6 + sd * 0.6, -5.5 * Z + (fi === 0 ? 1 : 0), 2, 1));
+    });
+    // into the world: a cold moon edge where the shape meets the night on its right and over its head and shoulders; the rest is the dark
+    const rim = o.rim === undefined ? 2 : o.rim, at = (gx, gy) => gx >= 0 && gy >= 0 && gx < GW && gy < GH && g[gy * GW + gx] >= 0;
+    for (let gy = 0; gy < GH; gy++) for (let gx = 0; gx < GW; gx++) {
+      const sh = g[gy * GW + gx]; if (sh < 0) continue;
+      const edge = rim > 0 && (!at(gx + 1, gy) || (gy - OG < -36 * Z && !at(gx, gy - 1)));
+      if (edge) b.put(x + gx - OX, f + gy - OG, 'ice', rim, id, 1); else b.put(x + gx - OX, f + gy - OG, 'ink', sh + 1, id, 3);      // lit by its own glow: ink 2 and 3, the darkest thing on the snow, its lit side lifted
+    }
+    // the reaching arm: one long line from the shoulder, moon-edged on top, fingers spread at the end
+    if (o.reach) {
+      const [qx, qy] = o.reach, sx = x + sideR * 6 * Z + lx(-39 * Z), sy = f - 39 * Z, [kx, ky] = o.elbow || [(sx + qx) / 2, (sy + qy) / 2];
+      const ang = Math.atan2(qy - ky, qx - kx);
+      [[sx, sy, kx, ky], [kx, ky, qx, qy]].forEach(([ax, ay, cx2, cy2]) => { const n = Math.max(1, Math.ceil(Math.hypot(cx2 - ax, cy2 - ay))); for (let i = 0; i <= n; i++) { const xx = ax + (cx2 - ax) * i / n, yy = ay + (cy2 - ay) * i / n; b.put(xx, yy + 1, 'ink', 4, id, 3); b.put(xx + 1, yy + 1, 'ink', 4, id, 3); b.put(xx, yy, 'ice', Math.max(1, rim), id, 1); } });
+      [-0.55, 0, 0.55].forEach((da) => { for (let j = 1; j <= 5; j++) b.put(qx + Math.cos(ang + da) * j, qy + Math.sin(ang + da) * j, 'ink', 4, id, 3); });
+    }
+    // the eyes: gold, one a pixel lower than the other
+    if (o.face !== 'U') { const ex = x + r(hx), ey = f + r(hy); if (!o.blink) { b.put(ex - 1, ey, 'gold', 5, id, 1); b.put(ex + 1, ey + (tilt > 0 ? 1 : 0), 'gold', 5, id, 1); } b.light(ex, ey, 6, 1.2); }
+  }
+  // its walk to a door: out of the gap in the trees at nightfall (or 1.9 s before it is due there), in three lunges with a stop
+  // after each; the prints come with it
+  const lunge = (u) => { if (u <= 0) return 0; if (u >= 1) return 1; const i = Math.floor(u * 3), s = Math.min(1, (u * 3 - i) / 0.7); return (i + s * s * (3 - 2 * s)) / 3; };
+  const walkK = (tr, since) => { const s0 = Math.max(0, tr.arr - 1.9); return lunge((since - s0) / Math.max(0.05, tr.arr - s0)); };
+  function mkPath(pts) { let len = 0; const segs = []; for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); if (d > 0.5) { segs.push([pts[i - 1], pts[i], d]); len += d; } } return { pts, segs, len }; }
+  // a point d along a path, with the way the path runs there (unit vector)
+  function along(P, d) {
+    for (const [a, c, sd] of P.segs) { if (d <= sd) { const q = Math.max(0, d) / sd; return [a[0] + (c[0] - a[0]) * q, a[1] + (c[1] - a[1]) * q, (c[0] - a[0]) / sd, (c[1] - a[1]) / sd]; } d -= sd; }
+    const s = P.segs[P.segs.length - 1]; return s ? [s[1][0], s[1][1], (s[1][0] - s[0][0]) / s[2], (s[1][1] - s[0][1]) / s[2]] : [P.pts[0][0], P.pts[0][1], 0, 1];
+  }
+  function trailPts(sc, tx, ty, ly) {
+    const R = RU(), TL = treeLine(sc), cx = R.LANES_X.reduce((a, c) => (Math.abs(c - tx) < Math.abs(a - tx) ? c : a));
+    return mkPath([[180, TL - 6], [180, TL + 4], [cx + 3, TL + 4], [cx + 3, ly - 2], [tx, ly - 2], [tx, ty]]);
+  }
+
   // its footprints: out of the gap in the trees, down the nearer corridor, along the lane to the door; k is how far along they have come
   function trail(fb, sc, h, k, mode) { trailTo(fb, sc, h.x, h.y + 27 + 4, sc.laneY[h.row], k, mode); }
   // its footprints: out of the gap in the trees, down the nearer corridor, along the lane, to (tx, ty); k is how far along they have come.
   // mode 'night': holes in the snow with a moonlit rim (they must read on dark snow: they are all you ever see of it);
   // 'old': the morning after, the same prints in the day's snow; 'fade': fainter, going.
   function trailTo(fb, sc, tx, ty, ly, k, mode) {
-    const R = RU(), TL = treeLine(sc), cx = R.LANES_X.reduce((a, c) => (Math.abs(c - tx) < Math.abs(a - tx) ? c : a));
-    const pts = [[180, TL - 6], [180, TL + 4], [cx + 3, TL + 4], [cx + 3, ly - 2], [tx, ly - 2], [tx, ty]];
-    let len = 0; const segs = []; for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); if (d > 0.5) { segs.push([pts[i - 1], pts[i], d]); len += d; } }
+    const { pts, segs, len } = trailPts(sc, tx, ty, ly);
     const n = Math.round(len / 8), upto = n * k;
     for (let i = 0; i <= n && i <= upto; i++) {
       let d = i * 8, px = pts[0][0], py = pts[0][1], vertical = true;
@@ -668,6 +789,8 @@
     trail(fb, sc, h, 1, 'night');
     fb.rect(h.x - 6, h.y + 23, 12, 4, 'ink', 0);
     sc.houses.forEach((hh) => { if (hh !== h) roomLight(fb, hh, 1); });
+    // it, at the corner of that house: its hand at the open door, its eyes on you
+    thing(fb, 128, sc.laneY[h.row] - 2, { t, face: 'D', lean: 0.3, tilt: ((t * 0.7) | 0) % 2 ? 1 : -1, n: 0, blink: ((t * 0.31 + 0.5) % 1) < 0.05, reach: [h.x - 5, h.y + 26], elbow: [h.x - 41, h.y + 32] });
   }
 
   // ---------- the interface: words in the pixel font over the picture ----------
@@ -682,7 +805,7 @@
       text(ctx, p.letter, lx, lyy, 1, p.state === 'home' ? PALE : '#ffffff', '#04030a');
     });
     if (sc.state === 'ready') {
-      band(ctx, 66); text(ctx, 'HEARSAY', 14, 10, 6, SNOW, '#0a0e1a', 'left'); text(ctx, 'CHAPTER ONE', 346, 34, 2, DIMC, '#04030a', 'right'); text(ctx, 'VERSION 13', 346, 52, 1, DIMC, '#04030a', 'right');
+      band(ctx, 66); text(ctx, 'HEARSAY', 14, 10, 6, SNOW, '#0a0e1a', 'left'); text(ctx, 'CHAPTER ONE', 346, 34, 2, DIMC, '#04030a', 'right'); text(ctx, 'VERSION 14', 346, 52, 1, DIMC, '#04030a', 'right');
       const y = H - 212; panel(ctx, 8, y, 344, 134);
       text(ctx, 'IT TAKES WHO SLEEPS ALONE', 180, y + 10, 2, '#ec5550', null);
       ['TAP SOMEONE, THEN A HOUSE.', 'TWO TO A HOUSE. SOME REFUSE.', 'ALL PAIRED? IT KNOCKS AT THE', 'FOREST EDGE. OLD PAIRS HOLD.', 'SEVEN NIGHTS. KEEP 6 OF 12.'].forEach((s, k) => text(ctx, s, 180, y + 34 + k * 19, 2, PALE, null));
@@ -713,10 +836,11 @@
       text(ctx, line, 14, 36, 2, col, '#04030a', 'left');
       text(ctx, hint, 14, 55, 2, hcol, '#04030a', 'left');
     } else if (sc.phase === 'night') { text(ctx, 'NIGHT. THE DOORS ARE SHUT.', 14, 36, 2, DIMC, '#04030a', 'left'); if (sc.knock && sc.knock.heard) {
-      // the knock, then what the pair does: an old pair keeps still (and it passes), a new pair opens (and is dragged out, below)
+      // the knock, then what the pair does: an old pair keeps still (and it passes), a new pair opens (and is dragged out, below);
+      // on the lane under the house, so its arm at the door stays in sight
       const h = sc.houses[sc.knock.house], since = sc.knock.at - sc.left;
-      if (since < 1.0) text(ctx, 'KNOCK KNOCK', clamp(h.x, 70, 290), h.y + 33, 2, '#ffffff', '#04030a');
-      else if (sc.knock.settled && since < 3.2) text(ctx, 'THEY KEEP STILL', clamp(h.x, 92, 268), h.y + 33, 2, GREEN, '#04030a');
+      if (since < 1.0) text(ctx, 'KNOCK KNOCK', clamp(h.x, 70, 290), h.y + 42, 2, '#ffffff', '#04030a');
+      else if (sc.knock.settled && since < 3.2) text(ctx, 'THEY KEEP STILL', clamp(h.x, 92, 268), h.y + 42, 2, GREEN, '#04030a');
     } }
     else if (sc.phase === 'morning') text(ctx, 'MORNING. THE HEARSAY.', 14, 36, 2, DIMC, '#04030a', 'left');
     // chapter cards at the turns of the week, big enough to read at a glance: at dusk the night's number (the seventh is THE LAST
