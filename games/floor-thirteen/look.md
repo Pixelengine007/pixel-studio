@@ -12,3 +12,12 @@ Mood: an old grand hotel at three in the morning. The lift is the one warm thing
 - **Figures**: about 50 px tall in the close-up; eyes on skin, never covered by hair; one accent colour each.
 - **Rules for any change**: the near layer never hides a corridor, a sconce (the tell) or the standing cage. Nothing of the world draws over the board.
 - **Check**: `tools/dev/look.py` plus the squint panel. Its "focal cell" line favours small point lights (a corridor sconce at the edge); judge the focal point by the blurred panel, where the lit cage must be the one bright mass.
+
+## Motion (look 3, 8 Dec 2026)
+- **The bulb hangs on a cord** and swings: a kick on every stop (harder stop, bigger swing), on the gate, a judder while the cage runs; damped over a few seconds. The light comes from where the bulb is, so the bars' shadows sweep across the stairwell as it swings.
+- **Weight**: the cage settles on its cables after a stop (a small damped bounce) and shakes dust off its canopy and skirt; the pulley turns with the cable; the counterweight slides the other way.
+- **The storm**: now and then lightning (a double flash that dies away; worked out from the clock): the windows burn white, the cold dark steps up, the stairs stand black against the glass; the bolt shows against the dark between the flashes. Rain runs down the tall glass; cloud bands drift past the moon.
+- **Life**: moths circle the bulb and every lit corridor lamp (which also draws the eye to the tell); waiting guests shift their weight; the thing's head tilts when the cage comes near; a brass bell over each landing gate shakes when its floor rings.
+- **The camera** leads the cage a little in the direction it travels.
+- **The scare** (both losses to the thing): the bulb flickers and dies, it stands in the cage with you (red eyes in the dark), the light snaps back on it reaching for you while you shrink back, dark again; the end panel waits until the view has stepped out.
+- **Cost**: frame time unchanged (measured in alternating order; medians equal). Keep per-pixel work column-wise where it depends only on the column.

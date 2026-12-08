@@ -489,7 +489,9 @@
   }
 
   // the near layer's beams: [world row, side (1 right, -1 left), length, chain links (0 none)]
-  const NEAR = [[fy(1) - 4, 352, 9], [fy(4) - 12, 346, 13], [fy(6) + 2, 354, 7], [fy(9) - 6, 349, 11], [fy(11) - 14, 353, 15]];      const TALLW = [[3, 2], [7, 6], [11, 10]].map(([ft, fb]) => ({ x0: 181, x1: 211, top: fy(ft) - 19, bot: fy(fb) + 6 }));      // the stairwell's tall windows
+  const NEAR = [[fy(1) - 4, 352, 9], [fy(4) - 12, 346, 13], [fy(6) + 2, 354, 7], [fy(9) - 6, 349, 11], [fy(11) - 14, 353, 15]];      // the storm: now and then lightning, a double flash that dies away; worked out from the clock, so every page sees the same night
+  function storm(t) { const k = Math.floor(t / 14), ts = k * 14 + 2.5 + hash(k, 72) * 8, d = t - ts; if (hash(k, 71) < 0.25 || d < 0 || d > 1.1) return { f: 0, k }; return { f: d < 0.07 ? 1 : d < 0.13 ? 0.12 : d < 0.24 ? 0.85 : Math.max(0, 0.85 * (1 - (d - 0.24) / 0.85)), k, d }; }
+  const TALLW = [[3, 2], [7, 6], [11, 10]].map(([ft, fb]) => ({ x0: 181, x1: 211, top: fy(ft) - 19, bot: fy(fb) + 6 }));      // the stairwell's tall windows
   // the near layer's chains: [world row of the hook, screen x, links]; at the right edge, over nothing but a plaque's rim
   // ---------- one frame ----------
   function frame(sc, ctx) {
@@ -497,17 +499,17 @@
     if (!cache || cache.H !== H) { const img = ctx.createImageData(W, H); cache = { H, worlds: {}, hb: buildBoard(), fb: Buf(W, H), img, out32: new Uint32Array(img.data.buffer), lastT: 0, walkers: [], prev: {}, level: 0, zoom: null, cam: { x: 180, y: CAMY1 }, built: 0, prevState: '' }; }
     const C = cache, fb = C.fb, t = sc.t, car = sc.car, it = sc.it, RU = window.FTRules, playing = sc.state === 'playing', end = sc.state === 'won' || sc.state === 'lost', won = sc.state === 'won';
     const dt = t >= C.lastT ? Math.min(0.05, t - C.lastT) : 0;
-    if (t < C.lastT) { C.walkers = []; C.prev = {}; C.level = 0; C.zoom = null; C.cam = { x: 180, y: CAMY1 }; C.prevState = ''; C.vshakeT = -9; } C.lastT = t;
+    if (t < C.lastT) { C.walkers = []; C.prev = {}; C.level = 0; C.zoom = null; C.cam = { x: 180, y: CAMY1 }; C.lead = 0; C.prevState = ''; C.vshakeT = -9; } C.lastT = t;
     if (sc.car.open > 0 && !C.wasOpen) C.vshakeT = t; C.wasOpen = sc.car.open > 0;
     // the worlds: the 1x one first; the others one per frame while the start screen stands, so the zoom never waits on a drawing
     const world = (K) => C.worlds[K] || (C.worlds[K] = buildWorld(K));
     world(1); if (C.built < SCALES.length) { world(SCALES[C.built]); C.built += 1; }
     // the zoom: in on the cage when the night starts, out to the whole hotel when it ends
-    if (C.prevState !== sc.state) { if (sc.state === 'playing') C.zoom = { dir: 1, t0: t }; else if (end) C.zoom = { dir: -1, t0: t + 0.9 }; C.prevState = sc.state; }      // the end is seen close up for a moment before the view steps back out
+    if (C.prevState !== sc.state) { if (sc.state === 'playing') C.zoom = { dir: 1, t0: t }; else if (end) C.zoom = { dir: -1, t0: t + (sc.state === 'lost' && /^IT /.test(sc.why || '') ? 2.2 : 0.9) }; C.prevState = sc.state; }      // the end is seen close up for a moment before the view steps back out
     if (C.zoom) { const z = C.zoom, n = Math.floor((t - z.t0) / STEP), top = SCALES.length - 1; C.level = clamp(z.dir > 0 ? n : top - n, 0, top); if (C.level === (z.dir > 0 ? top : 0) && t - z.t0 > STEP * SCALES.length) C.zoom = null; }
     const K = SCALES[C.level], Wd = world(K), wb = Wd.wb, h = H - BY, u = (K - 1) / (SCALES[SCALES.length - 1] - 1);      // u: how far into the close-up
     // the camera: the whole hotel at 1x, the cage in the close-up; in between it slides from one to the other
-    { const tx = 180 + (CAMX2 - 180) * u, ty0 = CAMY1 + (car.y - CAMY1) * u, ty = u > 0 ? Math.min(ty0, Math.max(CAMY1, fy(0) + 44 - h / 2 / K)) : ty0, a = C.zoom ? 1 : Math.min(1, 7 * dt); const oy = C.cam.y; C.cam.x += (tx - C.cam.x) * a; C.cam.y += (ty - C.cam.y) * a; C.camV = dt > 0 ? (C.cam.y - oy) / dt : 0; }
+    { C.lead = (C.lead || 0) + (clamp(car.v * 0.22, -30, 30) - (C.lead || 0)) * Math.min(1, 3 * dt); const tx = 180 + (CAMX2 - 180) * u, ty0 = CAMY1 + (car.y + C.lead * u - CAMY1) * u, ty = u > 0 ? Math.min(ty0, Math.max(CAMY1, fy(0) + 44 - h / 2 / K)) : ty0, a = C.zoom ? 1 : Math.min(1, 7 * dt); const oy = C.cam.y; C.cam.x += (tx - C.cam.x) * a; C.cam.y += (ty - C.cam.y) * a; C.camV = dt > 0 ? (C.cam.y - oy) / dt : 0; }
     const bx0 = clamp(Math.round(C.cam.x * K - 180), 0, Wd.BW - W), by0 = clamp(Math.round((C.cam.y - WY0) * K - h / 2), 0, Wd.BH - h);
     const g = kit(fb, -bx0, BY - by0 - WY0 * K, K), X = g.X, Y = g.Y; C.view = g;
     // the window on the world, under the fixed board
@@ -516,10 +518,27 @@
     fb.ID.fill(0); fb.L.fill(0); fb.box = {};
     { const fc = clamp((Y0 - car.y) / FH, 0, NF); if (fc >= 0.5) { const px = 30 + (fc - 1) * 27; for (let k = 0; k < 4; k++) fb.rect(Math.round(px - k), 62 + k, 2 * k + 1, 1, 'gold', k === 0 ? 5 : 3, 0, 1); } }
     fb.top = BY;
-    const cy = car.y, lv = car.floor;
+    // the cage's weight: a bulb on a cord that swings when the cage stops hard, judders while it runs, and when the gate bangs; the cage settles on its cables after a stop, dust shaken loose
+    const B = C.bulb || (C.bulb = { a: 0, av: 0, bt: -9, bA: 0, pv: 0, dust: [] });
+    if (t < (B.lt || 0)) { B.a = 0; B.av = 0; B.bt = -9; B.pv = 0; B.dust = []; } B.lt = t;
+    if (dt > 0) {
+      if (B.pv !== 0 && car.v === 0) { const k = Math.min(1, Math.abs(B.pv) / 40); B.av += (B.pv > 0 ? 1 : -1) * (1.3 + 2.6 * k); B.bt = t; B.bA = 0.35 + 0.9 * k; for (let j = 0; j < 6 + Math.round(10 * k); j++) B.dust.push({ x: CARX + 4 + hash(t * 13 + j, 41) * (CARW - 8), y: car.y + (j % 2 ? 21 : -26), vx: (hash(j, 42) - 0.5) * 3, t0: t }); }
+      if (sc.car.open > 0 && !B.wo) B.av += 0.8 * (hash(Math.floor(t * 7), 43) > 0.5 ? 1 : -1); B.wo = sc.car.open > 0;
+      if (car.v !== 0) B.av += (noise1(t * 2.6, 44) - 0.5) * 9 * dt * Math.min(1, Math.abs(car.v) / 25);
+      B.av += (-16 * Math.sin(B.a) - 0.75 * B.av) * dt; B.a = clamp(B.a + B.av * dt, -1.1, 1.1); B.pv = car.v;
+      B.dust = B.dust.filter((d) => t - d.t0 < 1.8);
+    }
+    const bounce = B.bt > -9 && t - B.bt < 0.8 ? B.bA * Math.sin((t - B.bt) * 26) * Math.exp(-(t - B.bt) * 7) : 0;
+    const CORD = 6.5, bdx = Math.sin(B.a) * CORD, bdy = Math.cos(B.a) * CORD;      // the bulb, from the fan's hub
+    // the scare: when it gets in, the bulb dies, it is in the cage with you, the light snaps back on, then dark again
+    const itWhy = sc.state === 'lost' && /^IT /.test(sc.why || '');
+    if (itWhy && C.scareT0 === undefined) C.scareT0 = t; if (!itWhy) C.scareT0 = undefined;
+    const st = itWhy ? t - C.scareT0 : -1, scare = st >= 0 && st < 2.1, scareLit = scare && (st < 0.3 ? hash(Math.floor(st * 30), 45) > 0.45 : st >= 0.95 && st < 1.15), scareDark = scare && !scareLit;
+    const cy = car.y + bounce, lv = car.floor, SF = (playing || sc.state === 'ready') ? storm(t) : { f: 0, k: 0 }, fl = SF.f;
     const lamps = []; for (let f = 1; f <= NF; f++) lamps[f] = sc.waiting().some((q) => q.floor === f) || C.walkers.some((w) => w.kind === 'board' && w.g.floor === f && t - w.t0 < 0.7);
     const atGate = playing && it.ringing && lv === it.floor;
     const openK = car.open > 0 ? 1 : atGate ? clamp(it.atT / RU.DOOR, 0, 1) : 0;
+    const flick = scare ? (scareLit ? (st < 0.3 ? 1 : 1.3) : 0) : atGate ? (hash(Math.floor(t * 14), 17) > 0.3 ? 1 : 0.4) : 1, LX = LAMPX + bdx, LY = cy - 16 + bdy + 2.6;
     // the sky over the roof turns towards dawn as the night runs out
     { const k = won ? 1 : clamp(1 - (sc.dawnLeft === undefined ? RU.DAWN : sc.dawnLeft) / RU.DAWN, 0, 1), R8 = fb.R, S8 = fb.S, top = Math.round(Y(WY0)), bot = Math.round(Y(72)); for (let sy = Math.max(BY, top); sy < Math.min(H, bot); sy++) { const v = (sy - top) / Math.max(1, bot - top); let r, sh; if (k < 0.7) { r = RI.skyA; sh = v < 0.4 ? 1 : v < 0.7 ? 2 : 3; } else if (k < 0.9) { r = RI.dawnA; sh = v < 0.3 ? 0 : v < 0.6 ? 1 : v < 0.85 ? 2 : 3; } else { r = v < 0.45 ? RI.dawnA : RI.dawnB; sh = v < 0.2 ? 2 : v < 0.45 ? 4 : v < 0.7 ? 0 : v < 0.9 ? 1 : 2; } if (k < 0.7 && r === RI.skyA) continue; for (let x = 0, i = sy * W; x < W; x++, i++) { if (R8[i] === RI.skyA || R8[i] === RI.dawnA || R8[i] === RI.dawnB || (k > 0.8 && R8[i] === RI.white)) { R8[i] = r; S8[i] = sh; } } } }
     // depth: the far city behind every window slides against the hotel as the view moves (parallax); mist drifts through the shaft; dust turns in the cage lamp
@@ -530,10 +549,18 @@
           if (local > roofs * 0.55 - 4) { const win = hash(((cx / 5) | 0) * 31 + ((local / 4) | 0) * 7, 21); if (win > 0.93 && Math.floor(cx) % 5 === 2 && Math.floor(local) % 4 === 1) { R8[i] = RI.fire; S8[i] = 2; } else { R8[i] = RI.hill; S8[i] = local > roofs * 0.55 + 4 ? 0 : 1; } }
           else if (local > roofs * 0.55 - 8) { R8[i] = RI.fog; S8[i] = 3; } } }
       TALLW.forEach((w) => { const y0 = Math.max(BY, Math.round(Y(w.top))), y1 = Math.min(H, Math.round(Y(w.bot))); if (y0 >= y1) return; const sink = (C.cam.y - w.bot) * 0.07;
-        for (let sy = y0; sy < y1; sy++) { const wy = (by0 + sy - BY + 0.5) / K + WY0, local = w.bot - wy + sink;
-          for (let x = Math.max(0, Math.round(X(w.x0))), x1 = Math.min(W, Math.round(X(w.x1))); x < x1; x++) { const i = sy * W + x; if (R8[i] !== RI.moonsky || EM8[i] !== 1) continue; const wx = (bx0 + x + 0.5) / K, cx = wx * 1.6 + 40, roof = 7 + fbm(cx * 0.03, 7) * 9 + ((((cx / 9) | 0) * 7) % 5) * 1.2;
+        for (let x = Math.max(0, Math.round(X(w.x0))), x1 = Math.min(W, Math.round(X(w.x1))); x < x1; x++) {      // column by column: the roof line, the rain and the cloud bands depend on the column, not on every pixel
+          const wx = (bx0 + x + 0.5) / K, cx = wx * 1.6 + 40, roof = 7 + fbm(cx * 0.03, 7) * 9 + ((((cx / 9) | 0) * 7) % 5) * 1.2, col = Math.floor(wx * 1.3), rain = hash(col, 81) > 0.45, rsp = 16 + hash(col, 82) * 12, roff = hash(col, 83) * 60 + t * rsp;
+          let band = -1, cl = 0;
+          for (let sy = y0; sy < y1; sy++) { const i = sy * W + x; if (R8[i] !== RI.moonsky || EM8[i] !== 1) continue; const wy = (by0 + sy - BY + 0.5) / K + WY0, local = w.bot - wy + sink;
             if (local < roof) { const lit = hash(((cx / 2.2) | 0) * 31 + ((local / 2.6) | 0) * 7, 23) > 0.9 && ((cx * 10) | 0) % 22 < 9 && ((local * 10) | 0) % 26 < 11; R8[i] = lit ? RI.fire : RI.hill; S8[i] = lit ? 2 : local > roof - 1 ? 2 : 1; }
-            else if (local < roof + 2.5) { R8[i] = RI.moonsky; S8[i] = 5; } } } });
+            else if (local < roof + 2.5) S8[i] = 5;
+            else { const bb = Math.floor(wy / 2.5); if (bb !== band) { band = bb; cl = noise1(wx * 0.07 + t * 0.06 + bb * 0.31, 93); } if (cl > 0.62) S8[i] = Math.max(2, S8[i] - (cl > 0.74 ? 2 : 1)); if (fl > 0.4) { R8[i] = RI.white; S8[i] = 5; } else if (fl > 0.1) S8[i] = Math.min(5, S8[i] + 1); }
+            if (rain) { const ph = (((wy - roff) % 15) + 15) % 15; if (ph < 1.4) { if (R8[i] === RI.hill || R8[i] === RI.fire) { R8[i] = RI.moonsky; S8[i] = 2; } else S8[i] = Math.min(5, S8[i] + 1); } } } }
+        if (fl > 0.05 && fl <= 0.4 && SF.d < 0.6) { let bxw = w.x0 + 5 + hash(SF.k, 74) * (w.x1 - w.x0 - 10), byw = w.top + 4;      // the bolt itself, white, down to the roofs
+          for (let seg = 0; seg < 14 && byw < w.bot - 10; seg++) { const nx = clamp(bxw + (hash(SF.k * 17 + seg, 75) - 0.5) * 5, w.x0 + 1, w.x1 - 1), ny = byw + 2.5 + hash(SF.k * 13 + seg, 76) * 2;
+            for (let q = 0; q <= 8; q++) { const px = Math.round(X(bxw + (nx - bxw) * q / 8)), py = Math.round(Y(byw + (ny - byw) * q / 8)); for (let d = -1; d <= Math.max(1, Math.round(K * 0.6)); d++) { const ii = py * W + px + d; if (py >= BY && py < H && px + d >= 0 && px + d < W && EM8[ii] === 1 && (R8[ii] === RI.white || R8[ii] === RI.moonsky)) { const core = d >= 0 && d < Math.max(1, Math.round(K * 0.6)); R8[ii] = core ? RI.white : RI.moonsky; S8[ii] = 5; } } }
+            bxw = nx; byw = ny; } } });
       for (let k = 0; k < 2; k++) { const wyb = WY0 + ((t * (3 + k * 1.3) + k * 380) % (WY1 - WY0)), hb = 5 + k * 3;      // mist drifting up the stairwell: ragged ends, and it takes the light like the wall does (the lamp's stripes pass through it)
         for (let r = 0; r < hb; r++) { const sy0 = Math.round(Y(wyb + r)), sy1 = Math.round(Y(wyb + r + 1)), e = Math.min(r, hb - 1 - r);
           const lx = SX0 + 2 + (e < 1 ? 14 : e < 2 ? 6 : 0) + fbm(r * 0.7 + t * 0.2 + k * 9, 51) * 16, rx = SX1 - 2 - (e < 1 ? 14 : e < 2 ? 6 : 0) - fbm(r * 0.7 + t * 0.2 + k * 5, 52) * 16;
@@ -560,9 +587,12 @@
       { const here = f === lv && Math.abs(cy - y) < 3, kk = here ? openK : 0, gw = 5.5 - 4 * kk, rm = here ? 'gold' : 'ink', s1 = here ? 1 : 3; g.rect(GX, y - 16, 6, 32, 'deep', 0, 0, 3);
         for (let yy = y - 15; yy < y + 14; yy += 6) { g.line(GX + 0.3, yy, GX + 0.3 + gw, yy + 6, rm, s1, 0.7, 0, 3); g.line(GX + 0.3 + gw, yy, GX + 0.3, yy + 6, rm, s1 + 1, 0.7, 0, 3); }
         g.rect(GX, y - 16, 6, 1, 'gold', here ? 3 : 1, 0, 3); g.rect(GX, y + 15, 6, 1, 'gold', here ? 2 : 1, 0, 3); g.rect(GX + gw, y - 16, 0.8, 32, rm, s1 + 1, 0, 3); }
+      if (f > 0 && u > 0.5) { const rg = !!sc.board[f], sw = rg ? Math.sin(t * 40) * 0.8 : 0, e = rg ? 1 : 0;      // the call bell over the landing gate: it shakes when this floor rings
+        g.rect(156.7, y - 17, 0.6, 1.4, 'ink', 2); g.ell(157 + sw * 0.6, y - 14.2, 1.9, 1.9, 'gold', (px, py, nx, ny) => (rg ? (nx - ny > 0.3 ? 5 : 3) : (nx - ny > 0.3 ? 2 : 1)), 0, e); g.rect(154.9 + sw, y - 13.2, 4.2, 0.7, 'gold', rg ? 4 : 1, 0, e);
+        if (rg) { g.rect(156.7 + sw * 1.6, y - 12.6, 0.7, 0.8, 'ink', 1, 0, 1); if (Math.floor(t * 6) % 2 === 0) { g.line(153.6, y - 16.2, 152.6, y - 14.6, 'gold', 4, 0.5, 0, 1); g.line(153.4, y - 13.4, 152.2, y - 12.6, 'gold', 4, 0.5, 0, 1); g.line(160.4, y - 16.2, 161.4, y - 14.6, 'gold', 4, 0.5, 0, 1); g.line(160.6, y - 13.4, 161.8, y - 12.6, 'gold', 4, 0.5, 0, 1); } } }
     }
     // the pulley over the shaft, the cable, the counterweight sliding the other way, and the cage
-    { const py = fy(NF) - 21; g.rect(LAMPX - 14, py - 6, 28, 7, 'ink', (px, qy) => (g.top(qy, py - 6) ? 3 : 2)); g.ell(LAMPX, py, 6, 6, 'gold', (px, qy, nx, ny) => (nx * nx + ny * ny < 0.2 ? 1 : nx * 0.5 - ny * 0.6 > 0.2 ? 4 : 3)); g.ell(LAMPX, py, 2, 2, 'ink', 2); }
+    { const py = fy(NF) - 21; g.rect(LAMPX - 14, py - 6, 28, 7, 'ink', (px, qy) => (g.top(qy, py - 6) ? 3 : 2)); g.ell(LAMPX, py, 6, 6, 'gold', (px, qy, nx, ny) => (nx * nx + ny * ny < 0.2 ? 1 : nx * 0.5 - ny * 0.6 > 0.2 ? 4 : 3)); g.ell(LAMPX, py, 2, 2, 'ink', 2); const ra = -car.y / 6; for (let k = 0; k < 3; k++) { const a = ra + k * Math.PI / 3; g.line(LAMPX - Math.cos(a) * 5, py - Math.sin(a) * 5, LAMPX + Math.cos(a) * 5, py + Math.sin(a) * 5, 'ink', 2, 0.8); } }
     const cwY = fy(NF) + fy(0) - cy;
     g.rect(SX1 - 9, fy(NF) - 17, 1, cwY - 14 - (fy(NF) - 17), 'rock', 3); g.rect(SX1 - 13, cwY - 14, 8, 28, 'rock', (px, py) => (g.left(px, SX1 - 13) ? 1 : g.right(px, SX1 - 13, 8) ? 3 : Math.floor(g.wy(py)) % 7 === 0 ? 1 : 2), 1);
     g.rect(LAMPX - 1, fy(NF) - 17, 2, cy - 28 - (fy(NF) - 17), 'rock', (px) => (g.wx(px) >= LAMPX ? 3 : 2));
@@ -588,7 +618,7 @@
       for (let px = Math.round(X(x + 1)); px < Math.round(X(x1 - 1)); px++) { const u = (g.wx(px + 0.5) - mx) / (CARW / 2 - 1), dep = 1.5 + 2.5 * Math.sqrt(Math.max(0, 1 - u * u)); for (let py = Math.round(Y(y0 + 34)); py < Math.round(Y(y0 + 34 + dep)); py++) fb.put(px, py, 'ink', py >= Math.round(Y(y0 + 34 + dep)) - 1 ? 3 : 1, 1); }
       g.ell(mx, y0 + 37.8, 1.4, 1.8, 'gold', (px, py, nx, ny) => (nx - ny > 0.3 ? 4 : 2), 1);
       // the bare bulb under the hub
-      g.rect(mx - 0.5, y0 + 1, 1, 2, 'ink', 2, 1); g.rect(mx - 1.4, y0 + 2.6, 2.8, 1.2, 'gold', 3, 1, 1); g.ell(mx, y0 + 5, 2, 2.4, 'fire', (px, py, nx, ny) => (nx * nx + ny * ny < 0.35 ? 5 : 4), 0, 1);
+      { const hx = mx + bdx, hy = y0 + 1 + bdy, on = !scareDark; g.line(mx, y0 + 1, hx, hy, 'ink', 2, 0.6, 1); g.rect(hx - 1.5, hy - 0.4, 3, 1.4, 'gold', 3, 1, 1); g.ell(hx, hy + 2.6, 2.4, 2.8, on ? 'fire' : 'rock', on ? (px, py, nx, ny) => (nx * nx + ny * ny < 0.35 ? 5 : 4) : 1, 0, on ? 1 : 0); }
       // the lever: a brass quadrant on the right, the handle leaning with the throttle
       { const qx = x + CARW - 9, qy = y0 + 20; fb.clip = Math.round(Y(qy + 0.6)); g.ell(qx, qy, 5, 5, 'gold', 2, 1); g.ell(qx, qy, 4, 4, 'ink', (px, py, nx, ny) => (nx - ny > 0.6 ? 3 : 1), 1); fb.clip = 0; g.rect(qx - 5, qy, 10, 1, 'gold', 3, 1); const a = -Math.PI / 2 + car.th * 0.9; const hx = qx + Math.cos(a) * 9, hy = qy + Math.sin(a) * 9; g.line(qx, qy, hx, hy, 'gold', 3, 2, 1); g.rect(hx - 1, hy - 1, 3, 3, 'ink', 2, 1); C.lever = [X(hx), Y(hy)]; }
       // the cage's gate: a brass scissor gate that folds to the left as it opens
@@ -612,14 +642,21 @@
     sc.guests.forEach((q) => {
       const c = CAST[q.id % CAST.length], w = C.walkers.find((v) => v.g === q);
       if (w) { const a = clamp((t - w.t0) / (w.kind === 'board' ? 0.7 : 2.4), 0, 1), dir = Math.sign(w.x1 - w.x0); let x, lean; if (w.kind === 'board') { const u = a < 0.2 ? 0 : (a - 0.2) / 0.8, e = u < 0.6 ? (u / 0.6) * (u / 0.6) * (3 - 2 * u / 0.6) * 1.06 : 1.06 - 0.06 * ((u - 0.6) / 0.4); x = w.x0 - dir * 1.5 * Math.sin(Math.min(1, a / 0.2) * Math.PI) + (w.x1 - w.x0) * e; lean = dir * (a < 0.2 ? -0.8 * Math.sin(a / 0.2 * Math.PI) : u < 0.8 ? 1.4 : 1.4 * (1 - u) / 0.2); } else { const e = a < 0.15 ? (a / 0.15) * (a / 0.15) * 0.15 : a; x = w.x0 + (w.x1 - w.x0) * e; lean = dir * (a < 0.15 ? 1.2 * a / 0.15 : a > 0.92 ? 1.2 * (1 - a) / 0.08 : 1.2); } if (!onScreen(w.y)) return; g.shadow(x, w.y - 1, 7, 2); mini(fb, X(x), Y(w.y), c, { K, id: 20 + q.id, walk: a > 0.1 && a < 0.97 ? (t - w.t0) * 3 : undefined, blink: blinkOf(q.id), lean }); return; }
-      if (q.state === 'wait') { const y = fy(q.floor) + 16; if (!onScreen(y)) return; const fret = q.wait > q.patience - 7; g.shadow(GUESTX, y - 1, 7, 2); mini(fb, X(GUESTX), Y(y), c, { K, id: 20 + q.id, blink: blinkOf(q.id), breath: breathOf(q.id), lean: fret ? Math.sin(t * 2.4 + q.id) * 1.1 : 0 }); }
+      if (q.state === 'wait') { const y = fy(q.floor) + 16; if (!onScreen(y)) return; const fret = q.wait > q.patience - 7; g.shadow(GUESTX, y - 1, 7, 2); mini(fb, X(GUESTX), Y(y), c, { K, id: 20 + q.id, blink: blinkOf(q.id), breath: breathOf(q.id), lean: fret ? Math.sin(t * 2.4 + q.id) * 1.1 : Math.sin(t * 0.8 + q.id * 1.7) * 0.35 }); }
       else if (q.state === 'ride' && q === sc.rider) { g.shadow(CABX + 12, cy + 14, 7, 2); mini(fb, X(CABX + 12), Y(cy + 15), c, { K, id: 20 + q.id, blink: blinkOf(q.id), breath: breathOf(q.id) }); }
     });
     let eyes = null;
-    if (it.ringing && onScreen(fy(it.floor))) { const y = fy(it.floor) + 16; { const rc = atGate ? clamp(it.atT / RU.DOOR, 0, 1) : 0; eyes = mini(fb, X(GUESTX + 2), Y(y), IT, { K, id: 19, off: true, reach: rc, lean: rc * 3.5 }); } }
+    if (scare && st >= 0.3) eyes = mini(fb, X(CABX + (sc.rider ? 3 : 14)), Y(cy + 15), IT, { K, id: 19, off: true, reach: st >= 0.95 ? 0.7 : 0.25, lean: st >= 0.95 ? 2.6 : 1.2 });
+    else if (it.ringing && onScreen(fy(it.floor))) { const y = fy(it.floor) + 16; { const rc = atGate ? clamp(it.atT / RU.DOOR, 0, 1) : 0; const near = Math.max(0, 1 - Math.abs(cy - fy(it.floor)) / (FH * 2)); eyes = mini(fb, X(GUESTX + 2), Y(y), IT, { K, id: 19, off: true, reach: rc, lean: rc * 3.5 + near * 0.9 * Math.min(1, Math.max(0, Math.sin(t * 0.45 + 1)) * 1.6) }); } }
     // you, at the lever
     g.shadow(CABX + 32, cy + 14, 7, 2);
-    porter(fb, X(CABX + 32), Y(cy + 15), { K, id: 2, lean: clamp(-car.v / 60, -1, 1) * 1.3 + (car.th ? 0.5 : 0), breath: Math.floor(t * 1.3) & 1, blink: ((t * 0.37) % 1) < 0.045, lever: C.lever, flash: sc.state === 'lost' && sc.endT < 1.2 && Math.floor(t * 12) % 2 === 0 });
+    porter(fb, X(CABX + 32), Y(cy + 15), { K, id: 2, lean: scare && st >= 0.95 ? 1.8 : clamp(-car.v / 60, -1, 1) * 1.3 + (car.th ? 0.5 : 0), breath: Math.floor(t * 1.3) & 1, blink: ((t * 0.37) % 1) < 0.045, lever: C.lever, flash: !itWhy && sc.state === 'lost' && sc.endT < 1.2 && Math.floor(t * 12) % 2 === 0 });
+    // moths round the bulb and round every lit corridor lamp; dust shaken off the cage by a hard stop
+    if (u > 0.5) { const moth = (cx, cy2, k, r) => { const a = t * (2.3 + k * 0.41) + k * 2.1 + Math.sin(t * 4.7 + k) * 0.9, rr = r * (0.7 + 0.35 * Math.sin(t * 1.3 + k * 1.9)), x = cx + Math.cos(a) * rr * 1.4, y = cy2 + Math.sin(a) * rr * 0.75 + Math.sin(t * 9 + k) * 0.5;
+        const px = Math.round(X(x)), py = Math.round(Y(y)), s = Math.max(1, Math.round(K * 0.45)), up = Math.floor(t * 22 + k * 5) % 2; fb.rect(px, py, s, s + 1, 'cream', 4, 0, 1); fb.rect(px - s, py - (up ? s : 0), s, s, 'cream', 3, 0, 1); fb.rect(px + s, py - (up ? s : 0), s, s, 'cream', 3, 0, 1); };
+      if (flick > 0) for (let k = 0; k < 3; k++) moth(LX, LY, k, 4.5);
+      for (let f = 1; f <= NF; f++) if (lamps[f] && onScreen(fy(f))) for (let k = 0; k < 2; k++) moth(116.5, fy(f) - 10, 7 + f * 3 + k, 3.5);
+      B.dust.forEach((d, j) => { const a = t - d.t0, x = d.x + d.vx * a + Math.sin(a * 3 + j) * 0.6, y = d.y + 5 * a + 3 * a * a; if (hash(j, 46) < a / 1.8) return; const near = Math.abs(y - LY) < 30; fb.rect(Math.round(X(x)), Math.round(Y(y)), Math.max(1, Math.round(K * 0.4)), Math.max(1, Math.round(K * 0.4)), near ? 'cream' : 'fog', near ? 3 : 2, 0, 1); }); }
     // the near layer: black iron beams and chains between the camera and the hotel; they slide past faster than the floors (parallax 1.35), only in the close-up
     if (C.level === SCALES.length - 1 && !C.zoom) {
       const P = 1.35, s1 = K * P / 2.5, mid = BY + h / 2, lampY = Y(cy - 12), put = (x, y, sh) => { if (x >= 0 && x < W && y >= BY && y < H) { const i = y * W + x, warm = sh >= 2 && Math.abs(y - lampY) < 130; fb.R[i] = warm ? RI.gold : sh >= 2 ? RI.fog : RI.ink; fb.S[i] = warm ? (Math.abs(y - lampY) < 60 ? 2 : 1) : sh >= 2 ? 1 : sh; fb.EM[i] = 1; fb.ID[i] = 0; } };
@@ -634,19 +671,18 @@
       });
     }
     // light: the cage's lamp, which flickers while it is at the gate; and its spill through the gate into whatever corridor you stand level with
-    const flick = atGate ? (hash(Math.floor(t * 14), 17) > 0.3 ? 1 : 0.4) : 1;
-    g.light(LAMPX, cy - 12, 86, 4.2 * flick); g.light(CARX + 2, cy, 56 + 20 * openK, 2.9 * flick);
+    if (flick > 0) { g.light(LX, LY, 86, 4.2 * flick); g.light(CARX + 2, cy, 56 + 20 * openK, 2.9 * flick); }
     // its eyes: pale when the cage is near, red when you are level; always at the end of a lost run
-    if (eyes) { const d = Math.abs(cy - fy(it.floor)), show = end ? !won : d < FH * 2.6; if (show) { const red = atGate || end; [[-2.5, 2], [1, 2]].forEach(([dx, w]) => fb.rect(Math.round(eyes.x + dx * K), Math.round(eyes.y - 0.5 * K), Math.max(1, Math.round(w * K)), Math.max(1, Math.round(1.5 * K)), red ? 'red' : 'white', red ? 4 : 5, 0, 1)); if (end) ring(fb, eyes.x, eyes.y + 14 * K, 24 * K, 'red', 4); } }
+    if (eyes) { const d = Math.abs(cy - fy(it.floor)), show = end ? !won : d < FH * 2.6; if (show) { const red = atGate || end; [[-2.5, 2], [1, 2]].forEach(([dx, w]) => fb.rect(Math.round(eyes.x + dx * K), Math.round(eyes.y - 0.5 * K), Math.max(1, Math.round(w * K)), Math.max(1, Math.round(1.5 * K)), red ? 'red' : 'white', red ? 4 : 5, 0, 1)); if (end && !scare) ring(fb, eyes.x, eyes.y + 14 * K, 24 * K, 'red', 4); } }
     // light in clean steps: where a pixel is in the hotel decides what the dark does to it
     const R8 = fb.R, S8 = fb.S, EM = fb.EM, L = fb.L, ID = fb.ID, o32 = C.out32;
-    const dim = end ? Math.min(2, 1 + Math.floor(sc.endT * 4)) : 0, dawn = won ? 1 : 0;
+    const dim = scare ? (scareDark ? 1 : 0) : end ? Math.min(2, 1 + Math.floor(sc.endT * 4)) : 0, dawn = won ? 1 : 0;
     const colZ = C.colZ || (C.colZ = new Uint8Array(W)), colD = C.colD || (C.colD = new Float32Array(W)), colDL = C.colDL || (C.colDL = new Float32Array(W));
     const colX = C.colX || (C.colX = new Float32Array(W)), colM = C.colM || (C.colM = new Uint8Array(W)), colDM = C.colDM || (C.colDM = new Float32Array(W)), colCH = C.colCH || (C.colCH = new Float32Array(W)), CHY = fy(9) + 18;
     for (let sx = 0; sx < W; sx++) { const wx = (bx0 + sx + 0.5) / K; colX[sx] = wx; colZ[sx] = wx >= CX0 && wx < GX ? 1 : wx >= SX0 && wx < SX1 ? 2 : wx >= IX0 ? 3 : 0; colD[sx] = (wx - 116) * (wx - 116); colDL[sx] = (wx - 118) * (wx - 118); colM[sx] = wx < 44 ? 3 : wx < 66 ? 2 : wx < 84 ? 1 : 0; colDM[sx] = (wx - 138) * (wx - 138) * 0.45; colCH[sx] = (wx - (SX0 + 34)) * (wx - (SX0 + 34)) * 0.6; }
     // which points of the wall the bulb reaches through the cage: a ray from the bulb to the wall crosses the cage's plane at 1/PM of the way; open there means lit
     const beam = (wx, wy) => { let b = 0; for (const w of TALLW) { const sp = w.top + 15; if (wy <= sp || wy - w.bot > 56) continue; if (wy < w.bot && wx >= w.x0 - 2.5 && wx <= w.x1 + 2.5) continue; const a = wx + 0.62 * Math.max(0, wy - w.bot), c = wx + 0.62 * (wy - sp); if (c >= w.x0 + 1 && a <= w.x1 - 1) b = Math.max(b, wy - w.bot < 26 ? 2 : 1); } return b; };
-    const cy0 = cy - 17, LYc = cy - 12, PM = 1 / 2.4, open2 = (wx, wy) => { const u = LAMPX + (wx - LAMPX) * PM, v = LYc + (wy - LYc) * PM;
+    const cy0 = cy - 17, LYc = LY, PM = 1 / 2.4, open2 = (wx, wy) => { const u = LX + (wx - LX) * PM, v = LYc + (wy - LYc) * PM;
       if (u < CARX + 2 || u > CARX + CARW - 2) return 0;
       if (v >= cy0 + 1 && v < cy0 + 31) { const bu = (((u - CARX - 6) % 5) + 5) % 5; if (bu < 1 && u < CARX + CARW - 3) return 0; if ((v >= cy0 + 10 && v < cy0 + 11) || (v >= cy0 + 21 && v < cy0 + 22)) return 0; return 1; }
       if (v < cy0 - 1 && v > cy0 - 11) { const dx = u - LAMPX, dy = cy0 - 1 - v, d = (dx / 30) * (dx / 30) + (dy / 10) * (dy / 10); if (d > 0.8) return 0; if ((dx / 7) * (dx / 7) + (dy / 6) * (dy / 6) < 1) return 0; const r = Math.hypot(dx, dy), a = Math.atan2(dy, dx), k = Math.round(a / (Math.PI / 10)); return r * Math.abs(Math.sin(a - k * Math.PI / 10)) < 0.6 ? 0 : 1; }
@@ -656,7 +692,7 @@
       const wy = (by0 + sy - BY + 0.5) / K + WY0, f = Math.round((Y0 - wy) / FH), inFloor = f >= 0 && f <= NF && Math.abs(wy - fy(f)) < 17, fdist = Math.abs(wy - cy) / FH, fog = Math.floor((fdist < 1.3 ? 0 : fdist < 2.3 ? 1 : fdist < 3.3 ? 2 : 3) * u + 0.001), ly = fy(f) - 10, dy2 = (wy - ly) * (wy - ly) * 1.6, dym = (wy - fy(f) + 2) * (wy - fy(f) + 2) * 0.7, lit = inFloor && f > 0 && lamps[f], lobby = inFloor && f === 0, nearCar = Math.abs(wy - cy) < 20, inWell = wy >= fy(NF) - 23 && wy < fy(0) + 17;      // the cage's lamp reaches into a corridor only through the gate on its own level
       for (let x = 0, i = sy * W; x < W; x++, i++) {
         const r = R8[i]; if (r < 0) { o32[i] = 0xff000000; continue; }
-        const em = EM[i]; if (em === 1) { o32[i] = COL32[r * 6 + S8[i]]; continue; }
+        const em = EM[i]; if (em === 1) { o32[i] = fl > 0.4 && r === RI.cloud ? COL32[RI.white * 6 + 5] : COL32[r * 6 + S8[i]]; continue; }
         const cz = colZ[x], z = cz === 2 ? (inWell ? 2 : 0) : inFloor ? cz : 0, s0 = em === 2 ? 0 : S8[i]; let sh, lut = COL32;      // the well is one space from the lobby to the skylight
         if (z === 0 || em === 3) sh = s0 - dim;
         else if (z === 1) { const dm = colDM[x] + dym, mn = Math.max(colM[x], dm < 260 ? 2 : dm < 900 ? 1 : 0);      // moonlight from the windows, in rings
@@ -665,11 +701,12 @@
         else { const lc = (L[i] + 0.3) | 0, on = lc >= 1 && (ID[i] || open2(colX[x], wy)); sh = s0 - 1 + (on ? Math.min(3, lc) : 0) - dim; if (!on) lut = COLD32; }
         if (em === 2) sh = 0;
         else if (fog && !(z === 1 && (lit || lobby) && sh > s0)) { sh -= fog; if (fog >= 2 || !ID[i]) lut = COLD32; }
+        if (fl > 0.1 && lut === COLD32 && em !== 2) sh += fl > 0.6 ? 2 : 1;
         o32[i] = lut[r * 6 + (sh < 0 ? 0 : sh > 5 ? 5 : sh)];
       }
     }
     // the cage shudders against the buffers, and while it works at the gate
-    const shk = Math.max(sc.shake || 0, 1.2 * Math.max(0, 1 - (t - (C.vshakeT === undefined ? -9 : C.vshakeT)) / 0.22));
+    const shk = Math.max(sc.shake || 0, scare && st >= 0.95 && st < 1.25 ? 2.6 : 0, 1.2 * Math.max(0, 1 - (t - (C.vshakeT === undefined ? -9 : C.vshakeT)) / 0.22));
     if (shk > 0.5) { const dx = Math.round(Math.sin(t * 61) * shk * 0.9 * K), dy = Math.round(Math.cos(t * 47) * shk * 0.9 * K); if (dx || dy) { const tmp = C.tmp || (C.tmp = new Uint32Array(o32.length)); tmp.set(o32); for (let y = BY; y < H; y++) { const sy = clamp(y - dy, BY, H - 1) * W; for (let x = 0; x < W; x++) o32[y * W + x] = tmp[sy + clamp(x - dx, 0, W - 1)]; } } }
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.putImageData(C.img, 0, 0);
@@ -714,14 +751,14 @@
       else if (sc.served >= RU.GUESTS) rows.push(['LOBBY. OPEN THE GATE THERE', GREEN]);
       else if (lv < 0 && Math.abs(car.v) < 3 && car.th === 0) rows.push(['NOT LEVEL. NUDGE UP OR DOWN', PALE]);
       if (rows.length) lines(ctx, rows, BY + 14);
-    } else if (sc.endT > 0.5) {
+    } else if (sc.endT > (sc.state === 'lost' && /^IT /.test(sc.why || '') ? 2.5 : 0.5)) {      // when it got in, the panel waits until the view has stepped out
       const won = sc.state === 'won', y = H - 150;
       panel(ctx, 14, y - 14, 332, 146);
       text(ctx, won ? 'THE LIFT IS DOWN' : 'THE NIGHT IS OVER', 180, y, 3, won ? GREEN : RED, null);
       text(ctx, won ? 'TOMORROW IT RINGS AGAIN' : sc.why, 180, y + 32, 2, '#ffffff', null);
       text(ctx, `GUESTS ${sc.served}/${RU.GUESTS}  LOST ${sc.walked}  TIME ${Math.round(sc.t)}S`, 180, y + 58, 2, PALE, null);
       if (!won && it.ringing) text(ctx, sc.why.indexOf('ITSELF') >= 0 ? 'TIP: NEVER WAIT AT ITS GATE' : 'TIP: NO LAMP, NO GUEST', 180, y + 80, 2, GOLD, null);
-      if (sc.endT > 1.2) text(ctx, touch ? 'TAP TO PLAY AGAIN' : 'CLICK OR PRESS ENTER', 180, y + 108, 2, Math.sin(t * 4) > -0.3 ? '#ffffff' : DIMC, null);
+      if (sc.endT > (sc.state === 'lost' && /^IT /.test(sc.why || '') ? 3 : 1.2)) text(ctx, touch ? 'TAP TO PLAY AGAIN' : 'CLICK OR PRESS ENTER', 180, y + 108, 2, Math.sin(t * 4) > -0.3 ? '#ffffff' : DIMC, null);
     }
   }
 

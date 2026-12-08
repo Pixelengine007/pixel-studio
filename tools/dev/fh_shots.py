@@ -18,7 +18,7 @@ with serve_repo() as base, sync_playwright() as p:
     page.goto(f'{base}/games/floor-thirteen/index.html'); page.wait_for_function('window.__studio && window.__studio.ready', timeout=20000); page.wait_for_timeout(500)
     box = page.evaluate("(() => { const r = document.querySelector('canvas').getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; })()")
     cx, cy = box[0] + box[2] / 2, box[1] + box[3] * 0.75
-    page.touchscreen.tap(cx, cy); page.wait_for_timeout(3000)
+    page.touchscreen.tap(cx, cy); page.wait_for_function("window.__studio.game.scene.scenes[0].waiting().length > 0", timeout=15000); page.wait_for_timeout(300)
     def shot(name, js, wait=400):
         page.evaluate(f"(() => {{ const s = {SC}; {js} }})()"); page.wait_for_timeout(wait); page.screenshot(path=f'{OUT}/stage_{name}.png')
     # a guest boards at floor 5: the gate open, the figure half way into the cage
