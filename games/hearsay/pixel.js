@@ -682,7 +682,7 @@
       text(ctx, p.letter, lx, lyy, 1, p.state === 'home' ? PALE : '#ffffff', '#04030a');
     });
     if (sc.state === 'ready') {
-      band(ctx, 66); text(ctx, 'HEARSAY', 14, 10, 6, SNOW, '#0a0e1a', 'left'); text(ctx, 'CHAPTER ONE', 346, 34, 2, DIMC, '#04030a', 'right'); text(ctx, 'VERSION 12', 346, 52, 1, DIMC, '#04030a', 'right');
+      band(ctx, 66); text(ctx, 'HEARSAY', 14, 10, 6, SNOW, '#0a0e1a', 'left'); text(ctx, 'CHAPTER ONE', 346, 34, 2, DIMC, '#04030a', 'right'); text(ctx, 'VERSION 13', 346, 52, 1, DIMC, '#04030a', 'right');
       const y = H - 212; panel(ctx, 8, y, 344, 134);
       text(ctx, 'IT TAKES WHO SLEEPS ALONE', 180, y + 10, 2, '#ec5550', null);
       ['TAP SOMEONE, THEN A HOUSE.', 'TWO TO A HOUSE. SOME REFUSE.', 'ALL PAIRED? IT KNOCKS AT THE', 'FOREST EDGE. OLD PAIRS HOLD.', 'SEVEN NIGHTS. KEEP 6 OF 12.'].forEach((s, k) => text(ctx, s, 180, y + 34 + k * 19, 2, PALE, null));
@@ -719,6 +719,20 @@
       else if (sc.knock.settled && since < 3.2) text(ctx, 'THEY KEEP STILL', clamp(h.x, 92, 268), h.y + 33, 2, GREEN, '#04030a');
     } }
     else if (sc.phase === 'morning') text(ctx, 'MORNING. THE HEARSAY.', 14, 36, 2, DIMC, '#04030a', 'left');
+    // chapter cards at the turns of the week, big enough to read at a glance: at dusk the night's number (the seventh is THE LAST
+    // NIGHT) and what is at stake tonight; at dawn the dawn's number
+    if (playing && (sc.phase === 'night' || sc.phase === 'morning')) {
+      const nightP = sc.phase === 'night', since = nightP ? R.NIGHT_LEN - sc.left : R.MORNING_LEN - sc.left, show = nightP ? 1.15 : 1.2;      // gone before the first one is taken (1.2 s into the night)
+      if (since >= 0 && since < show) {
+        const big = nightP ? (sc.night >= R.NIGHTS ? 'THE LAST NIGHT' : `NIGHT ${sc.night}`) : `DAWN ${sc.night}`, k = big.length > 9 ? 4 : 5;
+        const lone = nightP ? (sc.takenNow || []).filter((p) => p.why).length : 0;
+        const sub = nightP ? (lone ? `${lone} SLEEP${lone > 1 ? '' : 'S'} ALONE` : 'ALL PAIRED') : '', subc = lone ? RED : GREEN;
+        const cy = Math.round(H * 0.4) - (since < 0.15 ? Math.round((0.15 - since) / 0.15 * 10) : 0);
+        ctx.fillStyle = 'rgba(4,3,10,0.5)'; ctx.fillRect(0, cy - 12, 360, 7 * k + (sub ? 46 : 24)); ctx.fillStyle = 'rgba(234,220,196,0.25)'; ctx.fillRect(0, cy - 12, 360, 1); ctx.fillRect(0, cy - 12 + 7 * k + (sub ? 46 : 24) - 1, 360, 1);
+        text(ctx, big, 180, cy, k, nightP ? '#ffffff' : GOLD, '#04030a');
+        if (sub) text(ctx, sub, 180, cy + 7 * k + 12, 2, subc, '#04030a');
+      }
+    }
     // why each one was taken, over the place they were taken from, while they are dragged away
     const gone = (C.ev && C.ev.gone) || {};
     Object.keys(gone).forEach((k) => { const g = gone[k]; if (t - g.t < 1.9 && t >= g.t) text(ctx, g.why, clamp(g.x, 40, 320), g.y - 44, 2, RED); });
