@@ -334,12 +334,13 @@
     if (!cache || cache.H !== H) { const img = ctx.createImageData(W, H); cache = { H, worlds: {}, built: 0, fb: Buf(W, H), img, dirty: new Uint8Array(H), rowCache: {}, patches: {}, out32: new Uint32Array(img.data.buffer), rowS: new Int8Array(H), rowC: new Uint8Array(H), colIn: new Uint8Array(W), colNear: new Uint8Array(W), walk: 0, lastT: 0, level: 0, zoom: null, zoomed: false, prevState: '', cam: null }; }
     const C = cache, fb = C.fb, t = sc.t, P = sc.p, it = sc.it, end = sc.state === 'won' || sc.state === 'lost', won = sc.state === 'won', playing = sc.state === 'playing';
     const caught = sc.state === 'lost' && sc.why && sc.why.startsWith('IT');
-    if (t < C.lastT) { C.level = 0; C.zoom = null; C.zoomed = false; C.prevState = ''; C.cam = null; }
+    if (t < C.lastT) { C.level = 0; C.zoom = null; C.zoomed = false; C.prevState = ''; C.cam = null; C.goT = null; C.hintKey = null; }
     const dt = t >= C.lastT ? Math.min(0.05, t - C.lastT) : 0; C.lastT = t;
     // the worlds: the 1x one first; the others one per frame, so the zoom never waits on a drawing
     const world = (K) => C.worlds[K] || (C.worlds[K] = buildWorld(K));
     world(1); if (C.built < SCALES.length) { world(SCALES[C.built]); C.built += 1; }
     // the zoom: in on you when you first move, out to the whole cabin a moment after the run ends
+    if (playing && sc.firstMove && C.goT == null) C.goT = t;      // when you first walked: the teaching lines count from here
     if (playing && !C.zoomed && sc.firstMove && C.built >= SCALES.length) { C.zoom = { dir: 1, t0: t }; C.zoomed = true; }
     if (C.prevState === 'playing' && end) { C.zoom = C.zoomed ? { dir: -1, t0: t + (won ? 1.55 : 0.75) } : null; }      // a win is held until the door has shut
     C.prevState = sc.state;
@@ -347,7 +348,7 @@
     const K = SCALES[C.level], Wd = world(K), wb = Wd.wb, u = (K - 1) / (SCALES[SCALES.length - 1] - 1);
     // the camera: the whole cabin at 1x; in the close-up you stand two thirds down the screen, the aisle in the middle
     const yOn = P.y + (LOOK * H - P.y) * u, ty = clamp(P.y * K - yOn, 0, Math.max(0, Wd.BH - H));      // where you stand on the screen slides from your place in the whole cabin to two thirds down, so you never leave the screen
-    if (!C.cam || C.zoom || K === 1) C.cam = { y: ty }; else C.cam.y += (ty - C.cam.y) * Math.min(1, 9 * dt);
+    if (!C.cam || C.zoom || K === 1 || C.cam.K !== K) C.cam = { y: ty, K }; else C.cam.y += (ty - C.cam.y) * Math.min(1, 9 * dt);      // a new scale always sets the camera afresh (the last zoom step once eased from the previous scale's position: a 180 px jump)
     const by0 = clamp(Math.round(C.cam.y), 0, Math.max(0, Wd.BH - H)), bx0 = Wd.ox;
     C.view = { K, bx0, by0 };
     const g = kit(fb, -bx0, -by0, K);
@@ -368,7 +369,7 @@
     if (!shut) mark(py - 12, py + 13);                                       // you and your shadow
     if (caught) mark(P.y - 26, P.y + 24);                                    // it, risen over you, and the ring
     if (seatedIt) mark(rowY(ir) - 1, rowY(ir) + 27);                         // it, in its seat
-    if (eyes) mark(it.y - 4, it.y + 2);                                      // its eyes in the dark
+    if (eyes) mark(it.y - 5, it.y + 2);                                      // its eyes in the dark
     if (sc.smokeY * K - by0 < H + 10 * K) mark(sc.smokeY - 9, WH + 99);      // the smoke
     if (tailOn) mark(YB - 132, WH + 99);                                     // the fire and the reach of its light
     // the window on the world, for those rows; then the signs, put down as the pixels they were drawn as for this row and state
@@ -394,10 +395,11 @@
     if (Math.abs(P.th) > 0.05) C.walk += dt * 4.5 * Math.abs(P.th);
     if (!shut) g.shadow(AX, py + 4, 9, 4);
     if (!shut) you(g, AX, py, { id: 2, walk: Math.abs(P.th) > 0.05 || atDoorOut ? C.walk + (atDoorOut ? sc.endT * 4 : 0) : undefined, breath: Math.floor(t * 1.3) & 1, flash: caught && sc.endT < 1.2 && Math.floor(t * 12) % 2 === 0 });
-    if (caught) { thingRisen(g, AX, P.y, { id: 3 }); g.ring(AX, P.y - 2, 22, 'red', 4); }
+    if (caught) { const k = Math.min(1, sc.endT / 0.7), e = 1 - (1 - k) * (1 - k); thingRisen(g, AX, P.y + 1.6 * e, { id: 3 }); g.ring(AX, P.y - 2, 22 - 6 * e, 'red', 4); }      // it leans down onto you and the ring closes in, so the held moment still moves
     else if ((end || itLit) && !won) { const x = ITX[side], y = rowY(ir) + 14; g.shadow(x, y + 3, 11, 5); thingSeated(g, x, y, { id: 3, t, red: near && playing }); }
     else if (itLit) { const x = ITX[side], y = rowY(ir) + 14; g.shadow(x, y + 3, 11, 5); thingSeated(g, x, y, { id: 3, t, red: false }); }
-    else if (!it.frozen && Math.abs(it.y - P.y) < 46 && playing) { [-3, 2].forEach((dx) => g.rect(AX + dx, it.y - 2, 1.4, 1, 'red', 4, 0, 1)); }
+    else if (!it.frozen && Math.abs(it.y - P.y) < 46 && playing) { const ph = (t * 0.7 + it.moves * 0.37) % 1, shut = ph < 0.06, half = ph < 0.1;      // its eyes in the dark, blinking now and then: a blink is what tells you they are eyes
+      [-3.4, 1.6].forEach((dx) => { if (shut) g.rect(AX + dx, it.y - 1.4, 1.8, 0.4, 'red', 3, 0, 1); else { g.rect(AX + dx, it.y - 2.2, 1.8, half ? 0.6 : 1.2, 'red', 4, 0, 1); if (!half) g.rect(AX + dx + 0.4, it.y - 2.2, 0.6, 0.5, 'red', 5, 0, 1); } }); }
     // the smoke from the tail: a grey tide with a ragged top, always seen
     { const syW = sc.smokeY * K - by0; if (syW < H + 10 * K) { for (let x = 0; x < W; x++) { const wxp = (x + bx0) / K, top = syW + (Math.sin(wxp * 0.07 + t * 2.2) * 5 + Math.sin(wxp * 0.19 - t * 1.4) * 2) * K; for (let y = Math.max(0, Math.floor(top)); y < H; y++) { const d = (y - top) / K, i = y * W + x; if (fb.ID[i] === 2 && d < 14) continue; fb.R[i] = RI.fog; fb.S[i] = d < 2 ? 3 : d < 8 ? 2 : d < 24 ? 1 : 0; fb.EM[i] = 1; fb.ID[i] = 0; } } } }
     // light in clean steps: the row a pixel lies in decides what the dark does to it
@@ -484,7 +486,7 @@
       return;
     }
     if (playing) {
-      const rows = [], hy = Math.min(H, 640) - 44;
+      let rows = []; const hy = Math.min(H, 640) - 44;
       if (sc.msg && sc.msg.str) rows.push([sc.msg.str, sc.msg.col]);
       else if (t < 5.5 && sc.itVisible() && it.moves === 0 && !(cache && cache.zoomed)) rows.push([`THAT IS IT, IN ROW ${ir + 1}`, RED], ['IT ONLY MOVES IN THE DARK', PALE], [touch ? 'DRAG UP TO WALK FORWARD' : 'ARROW KEYS WALK. UP IS ON', PALE]);
       else if (!sc.firstMove) rows.push([touch ? 'DRAG UP TO WALK. SMOKE COMES' : 'PRESS UP TO WALK. SMOKE COMES', PALE]);
@@ -493,9 +495,13 @@
       else if (sc.smokeY - P.y < 70) rows.push(['THE SMOKE IS ON YOU. UP', RED]);
       else if (P.y < Y0 + 14 && sc.open < C.DOOR) rows.push(['HOLD STILL AT THE DOOR', GREEN]);
       else if (!sc.itVisible() && !sc.passed && it.moves > 0 && !sc.lit(my) && t < 40) rows.push(['IN THE DARK, AND IT IS LOOSE', RED], [sc.calls > 0 ? 'FIND LIGHT, OR TAP A ROW' : 'FIND LIGHT', PALE]);
-      else if (t < 12) rows.push(['IT CANNOT CROSS A LIT ROW', PALE], ['UNSEEN. A LIT ROW IS SAFE', PALE]);
+      else if (cache && cache.goT != null && t - cache.goT < 3.5) rows.push(['IT CANNOT CROSS A LIT ROW', PALE], ['UNSEEN. A LIT ROW IS SAFE', PALE]);      // the rule for your first steps
       else if (sc.called === 0 && t < 24) rows.push([touch ? 'TAP ANY ROW TO LIGHT IT 2 S' : 'CLICK A ROW TO LIGHT IT 2 S', PALE], [touch ? 'OR ITS LAMP ON THE RIGHT' : 'SPACE: THE ROW AHEAD. 3 CALLS', PALE]);
       else if (!sc.itVisible() && !sc.passed && it.moves > 0 && t < 30) rows.push(['IT IS LOOSE IN THE DARK', PALE], ['WAIT IN LIGHT', PALE]);
+      // a line stays at least 0.8 s, so none flashes by unread; an event (a message) or a red warning replacing a calm line comes at once
+      if (cache) { const key = rows.map((r) => r[0]).join(' / '), urgent = !!(sc.msg && sc.msg.str) || rows.some((r) => r[1] === RED);
+        if (key !== cache.hintKey) { if (cache.hintKey == null || t - cache.hintT >= 0.8 || t < cache.hintT || (urgent && !cache.hintUrgent)) { cache.hintKey = key; cache.hintRows = rows; cache.hintT = t; cache.hintUrgent = urgent; } else rows = cache.hintRows; }
+        cache.hint = rows.length ? rows.map((r) => r[0]).join(' / ') : ''; }      // the line on screen, for the test tools
       if (rows.length) lines(ctx, rows, hy - 18 * (rows.length - 1));
     } else if (sc.endT > (sc.state === 'won' ? 2.15 : 1.35)) {
       // the end panel, where it does not hide how the run ended: at the top if you lie in the lower half of the cabin
@@ -503,7 +509,7 @@
       panel(ctx, 14, y - 14, 332, 146);
       text(ctx, won ? 'INTO THE COCKPIT' : 'THE CABIN KEEPS YOU', 180, y, 3, won ? GREEN : RED, null);
       text(ctx, won ? 'THE DOOR SHUTS BEHIND YOU' : sc.why, 180, y + 32, 2, '#ffffff', null);
-      text(ctx, `ROWS ${ROWS - 1 - my}/${ROWS} MOVES ${it.moves} TIME ${Math.round(t)}S`, 180, y + 58, 2, PALE, null);
+      text(ctx, `ROWS ${ROWS - 1 - my}/${ROWS} MOVES ${it.moves} TIME ${Math.round(t - sc.endT)}S`, 180, y + 58, 2, PALE, null);
       if (!won) text(ctx, sc.why.startsWith('IT') ? `IT ROSE FROM ROW ${ir + 1}` : 'TIP: THE SMOKE NEVER WAITS', 180, y + 80, 2, GOLD, null);
       if (sc.endT > (won ? 2.2 : 1.5)) text(ctx, touch ? 'TAP TO PLAY AGAIN' : 'CLICK OR PRESS ENTER', 180, y + 108, 2, Math.sin(t * 4) > -0.3 ? '#ffffff' : DIMC, null);
     }

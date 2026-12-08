@@ -1,7 +1,7 @@
 # Hearsay: every sound made by the game's own synth (rendered offline in the browser), measured twice: as headphones play it
 # and as a small phone speaker does (nothing below about 400 Hz, little above 10 kHz). Levels are A-weighted, over the
 # loudest 125 ms, in dB below full scale, so the numbers follow how loud a sound feels at its loudest, roughly. Also a whole run's sound, checked for clipping.
-# usage: [HS_POLICY=naive] hs_sound.py [game] [run-seconds]   (game folder default hearsay; run-seconds 0 skips the whole run)
+# usage: [HS_POLICY=naive] [HS_NAMES=a,b,c] hs_sound.py [game] [run-seconds]   (game folder default hearsay; run-seconds 0 skips the whole run)
 import sys, base64, io, wave
 import numpy as np
 from scipy import signal
@@ -47,6 +47,7 @@ with serve_repo() as base, sync_playwright() as p:
     b = launch(p); errors = []
     page = open_game(b, base, GAME, 'clip', 3, errors, '')
     names = page.evaluate("() => { const S = window.__studio; const seen = []; const f = S.sfx; return ['tap','go','door','refuse','quarrel','bell','dusk','knock','taken','won','lost']; }")
+    if os.environ.get('HS_NAMES'): names = os.environ['HS_NAMES'].split(',')      # another game's sounds, e.g. HS_NAMES=ding,out,step
     for n in names:
         b64 = page.evaluate("async (n) => { const S = window.__studio; S.soundLog.length = 0; S.soundLog.push({ name: n, t: 0.05, pitch: 1 }); return await S.renderAudio(2.2, 0); }", n)
         print(describe(n, decode(b64)))

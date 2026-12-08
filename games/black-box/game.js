@@ -28,14 +28,16 @@
   const rowOf = (y) => clamp(Math.floor((y - Y0) / ROWH), 0, ROWS - 1);
   const rowY = (r) => Y0 + r * ROWH;
 
-  S.defineSfx('ding', [{ type: 'sine', f0: 1240, f1: 1230, at: 0, dur: 0.18, vol: 0.07 }]);
-  S.defineSfx('out', [{ type: 'square', f0: 90, f1: 60, at: 0, dur: 0.08, vol: 0.05 }]);
-  S.defineSfx('buzz', [{ type: 'square', f0: 110, f1: 110, at: 0, dur: 0.05, vol: 0.04 }, { type: 'square', f0: 110, f1: 110, at: 0.12, dur: 0.05, vol: 0.04 }]);
-  S.defineSfx('creak', [{ type: 'sawtooth', f0: 140, f1: 90, at: 0, dur: 0.14, vol: 0.09 }]);
-  S.defineSfx('sit', [{ type: 'noise', at: 0, dur: 0.08, vol: 0.08 }, { type: 'sine', f0: 100, f1: 70, at: 0, dur: 0.12, vol: 0.1 }]);
-  S.defineSfx('step', [{ type: 'sine', f0: 86, f1: 60, at: 0, dur: 0.06, vol: 0.07 }]);
+  // the sounds (8 Dec, third pass): the danger loudest during play (a sign going out near you, it moving, it caught by the light), the friendly ones softer;
+  // every sound has energy above 400 Hz so a phone speaker plays it (the toy's steps and light-out were pure low tones a phone cannot play)
+  S.defineSfx('ding', [{ type: 'sine', f0: 1240, f1: 1230, at: 0, dur: 0.16, vol: 0.035 }, { type: 'sine', f0: 1860, f1: 1850, at: 0, dur: 0.08, vol: 0.012 }]);
+  S.defineSfx('out', [{ type: 'noise', at: 0, dur: 0.018, vol: 0.2 }, { type: 'square', f0: 330, f1: 95, at: 0.01, dur: 0.22, vol: 0.063 }]);
+  S.defineSfx('buzz', [{ type: 'sawtooth', f0: 240, f1: 240, at: 0, dur: 0.05, vol: 0.075 }, { type: 'sawtooth', f0: 240, f1: 240, at: 0.12, dur: 0.05, vol: 0.075 }]);
+  S.defineSfx('creak', [{ type: 'sawtooth', f0: 430, f1: 290, at: 0, dur: 0.24, vol: 0.075 }, { type: 'square', f0: 215, f1: 150, at: 0.02, dur: 0.2, vol: 0.0375 }]);
+  S.defineSfx('sit', [{ type: 'noise', at: 0, dur: 0.06, vol: 0.11 }, { type: 'sine', f0: 110, f1: 70, at: 0, dur: 0.14, vol: 0.12 }, { type: 'sawtooth', f0: 520, f1: 370, at: 0.03, dur: 0.14, vol: 0.05 }]);
+  S.defineSfx('step', [{ type: 'sine', f0: 140, f1: 90, at: 0, dur: 0.06, vol: 0.09 }, { type: 'noise', at: 0, dur: 0.022, vol: 0.04 }]);
   S.defineSfx('caught', [{ type: 'sawtooth', f0: 420, f1: 70, at: 0, dur: 0.35, vol: 0.16 }, { type: 'noise', at: 0, dur: 0.2, vol: 0.12 }]);
-  S.defineSfx('door', [{ type: 'square', f0: 220, f1: 220, at: 0, dur: 0.04, vol: 0.05 }]);
+  S.defineSfx('door', [{ type: 'noise', at: 0, dur: 0.012, vol: 0.11 }, { type: 'square', f0: 300, f1: 280, at: 0, dur: 0.03, vol: 0.055 }]);
   S.defineSfx('won', [523, 659, 784, 1047].map((f, i) => ({ type: 'triangle', f0: f, f1: f, at: i * 0.1, dur: 0.22, vol: 0.12 })));
   S.defineSfx('lost', [{ type: 'sawtooth', f0: 200, f1: 50, at: 0, dur: 0.8, vol: 0.14 }]);
 
@@ -165,8 +167,9 @@
         const rest = () => { phase = 'rest'; return { down: false, x: AX * RES, y: 400 * RES }; };
         let tapping = -1, tapNext = -1;
         const at = (r) => { const q = window.BBPixel && window.BBPixel.rowPoint && window.BBPixel.rowPoint(r); return q || [(AX + 70) * RES, (rowY(r) + ROWH / 2) * RES]; };      // where row r is on the screen (the picture's camera decides)
-        const down = (r) => { tapping = r; const [x, y] = at(r); return { down: true, x, y }; };
-        const tap = (r) => { if (phase === 'rest') return down(r); phase = 'rest'; tapNext = r; return { down: false, x: AX * RES, y: 400 * RES }; };      // the call button: lift the thumb, touch row r, lift again
+        let lastR = -1, lastT2 = -9;      // a person remembers the row they have just called, and does not call it again straight away (with a slow thumb the same decision would otherwise repeat until the light shows)
+        const down = (r) => { tapping = r; lastR = r; lastT2 = self.t; const [x, y] = at(r); return { down: true, x, y }; };
+        const tap = (r) => { if (r === lastR && self.t - lastT2 < 1.2) return rest(); if (phase === 'rest') return down(r); phase = 'rest'; tapNext = r; return { down: false, x: AX * RES, y: 400 * RES }; };      // the call button: lift the thumb, touch row r, lift again
         const go = (dir) => {      // dir: +1 forward (up the screen), -1 back, 0 stand
           if (dir === 0) return rest();
           if (phase === 'rest') { phase = 'origin'; return { down: true, x: AX * RES, y: 400 * RES }; }

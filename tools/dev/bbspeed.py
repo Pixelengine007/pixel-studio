@@ -1,5 +1,5 @@
 # Black Box chapter one: frame times on a phone-sized screen with the processor slowed down (Chrome's CPU throttling), from the bundle.
-# usage: bbspeed.py [rates, e.g. 1,4,6] [seconds]  -> per rate: time to draw the five worlds, draw ms in the close-up (mean/p95),
+# usage: [BB_SEED=clock] [BB_GAME=folder] bbspeed.py [rates, e.g. 1,4,6] [seconds]  -> per rate: time to draw the five worlds, draw ms in the close-up (mean/p95),
 # frame interval (mean/p95), share of frames over 20 ms and 34 ms. A stand-in for a cheap phone, not a phone.
 import sys, os, functools, http.server, socketserver, threading
 sys.path.insert(0, '/home/claude/pixel-studio/tools')
@@ -20,6 +20,8 @@ with socketserver.TCPServer(('127.0.0.1', 0), functools.partial(Q, directory=d))
             cdp = page.context.new_cdp_session(page); cdp.send('Emulation.setCPUThrottlingRate', {'rate': rate})
             # time every frame from the very first, so the drawing of the five worlds on the start screen shows
             page.add_init_script("""(() => { window.__gaps = []; let last = 0; const tick = (now) => { if (last) window.__gaps.push(now - last); last = now; requestAnimationFrame(tick); }; requestAnimationFrame(tick); })();""")
+            # the same cabin every time (the game picks a cabin from the clock): a run that is caught spends its time on the end screen and draws slower
+            page.add_init_script("(() => { const c = %d; Date.now = () => c; })()" % int(os.environ.get('BB_SEED', '1700000000123')))
             page.goto(f'http://127.0.0.1:{httpd.server_address[1]}/index.html'); page.wait_for_function('window.__studio && window.__studio.ready', timeout=60000)
             page.wait_for_function('window.BBPixel && window.BBPixel.cache() && window.BBPixel.cache().built >= 5', timeout=60000)
             start = page.evaluate("() => { const g = window.__gaps; return { worst: Math.max(...g), sum: g.reduce((a, b) => a + b, 0), n: g.length }; }")
