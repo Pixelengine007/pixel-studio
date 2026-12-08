@@ -764,3 +764,19 @@ Same method as look 1: diagnosis first, then the picture itself, then old agains
 - Unlit sconces are dark bronze glass; only a lit one shines.
 - The guide rails now run through the landing rows (no gaps).
 Trade-off accepted: on the six floors where the cage stands in front of a window it is backlit by moonlight instead of lamplit against plaster; the light through its bars still falls on the plaster around. Frame time unchanged (16.6 ms). Bot test trivial 0/8, intended 8/8; touch check clean; a whole night drawn, won and lost, no page errors. Published to both pages.
+
+## 2026-12-08 (13:55) — Fist Fight version 7: a replay of the knockout, callouts, a taunt (picture only), and two camera faults fixed
+
+- **His words:** "Again do the same" (13:22, the same words as at 12:48). Only `pixel.js` changed; `game.js` is byte for byte the version 4 file (sha256 6dbbaf25…); the bot test gives the same numbers.
+- **What went in:**
+  - **The knockout plays again.** Once the fallen man is down, black bars come in with a red light and REPLAY, and the last 0.7 s before the knockout and 0.7 s after it play again at 60% speed, from closer (1.85 instead of 1.3), centred on the blow and a little toward the man going down, impact frame included. The bottom bar says how to go on; a tap goes on as before. The result panel comes after the replay. The picture keeps the last moments as poses and places (not as pictures), so the replay is drawn fresh from closer.
+  - **Callouts that say what happened:** COUNTER! when you hit him in his wind-up, GUARD BREAK! when his big punch breaks your guard, OPEN! when he staggers after his punches hit your guard (not while the "HE IS OPEN. PUNCH!" hint is up).
+  - **A taunt before the bell:** he pounds a fist into his hand, you wave him on; it is gone by GO!. It also plays behind the start screen.
+  - **The body gives:** for an instant after a blow the struck man is drawn 10% wider and 7% shorter.
+  - **A swinging lamp:** after a hard blow the unseen lamp above swings: the pool of light one way, the shadows on the wall the other, dying out over a few seconds.
+- **Tried and taken out:** an afterimage (a lighter print of a man a few frames back while he is thrown). The view follows a thrown man, so on screen he hardly moves and the print never showed.
+- **Two faults fixed, both in the view, both shown only by film from late in real fights:**
+  - A man knocked back toward the screen's left edge, head first, had his head cut by the edge (the view kept his feet 57 px in, not his head). The view now works out from his pose of this very frame how far his head sticks out behind him and keeps it about 30 px inside; it moves at once when more room is needed (on a hard blow that jump is part of the hit) and eases back afterwards. Measured on the frames after his big punch lands on a man standing at the wall: the head's centre was at 6 px, now 43 to 48 px.
+  - Also, my filming script started "-8" films at any knockout, not at his big punch (fixed; new start code -10 for his big punch landing on a man without a guard).
+- **Checked:** the bot test; 61 real touch, mouse and key checks on three screens; every frame of 42 fights drawn without error, each with its replay; film strips of the knockout and its replay, of his big punch landing without a guard, and of a man knocked out at the left edge, looked at frame by frame; staged pictures of the taunt, the callouts and both endings at 360 x 640 and 390 x 844; 4.3 ms a frame (the same as version 6); the bundled page at 60 frames a second on three screen sizes here; published hash equals the tested file. The start screen says VERSION 7.
+- **Not checked:** motion as motion, a real phone, sound. The replay was only seen in film strips.

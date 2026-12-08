@@ -10,6 +10,11 @@ out = Path('/home/claude/shots/fight'); out.mkdir(parents=True, exist_ok=True); 
 SC = "window.__ffSnap = true; const g = window.__studio.game, sc = g.scene.scenes[0], P = sc.p, E = sc.e; sc.wait = 0; const hold = () => { g.loop.sleep(); sc.draw(); };"
 STAGES = {
   'ready': None,
+  'taunt': "sc.wait = 0.9; sc.t = 3.10; hold();",
+  'taunt2': "sc.wait = 0.9; sc.t = 3.31; hold();",
+  'counter': "sc.set(E, 'stun', 0.95); E.t = 0; E.hurt = sc.t; sc.cuts += 1; sc.freeze = 0.09; sc.set(P, 'punch', 0.26, 'jab'); P.t = 0.12; sc.spark('hit', E, true); hold();",
+  'guardbreak': "sc.set(E, 'swing', 0.46); E.t = 0.14; sc.set(P, 'stun', 0.9); P.t = 0.02; P.hp = 60; sc.broken += 1; sc.spark('crack', P, true); hold();",
+  'opencall': "sc.msg = null; sc.set(E, 'recoil', 0.76); E.t = 0.05; hold();",
   'tired': "P.hp = 24; E.hp = 22; hold();",
   'tired2': "P.hp = 24; E.hp = 22; sc.t += 0.2; hold();",
   'bruised': "P.hp = 52; E.hp = 48; hold();",
@@ -46,7 +51,7 @@ STAGES = {
   'missbig': "P.pos = -78; E.pos = 30; sc.set(E, 'miss', 0.9, 'big'); E.t = 0.3; hold();",
   'far': "P.pos = -80; sc.note = { who: -1, t: sc.t - 0.05 }; sc.set(P, 'punch', 0.26, 'cross'); P.t = 0.1; sc.say('TOO FAR. STEP IN FIRST.', 1.4); hold();",
   'close': "P.pos = -30; E.pos = 40; sc.set(E, 'recoil', 0.76); E.t = 0.3; sc.set(P, 'punch', 0.26, 'cross'); P.t = 0.1; hold();",
-  **{'sheet%d%s' % (n, 'ab'[w]): "g.loop.sleep(); window.FFPixel.sheet(g.context, %d, %d);" % (n, w) for n in range(4) for w in range(2)},
+  **{'sheet%d%s' % (n, 'ab'[w]): "g.loop.sleep(); window.FFPixel.sheet(g.context, %d, %d);" % (n, w) for n in range(5) for w in range(2)},
 }
 with serve_repo() as base, sync_playwright() as p:
     b = launch(p)

@@ -102,3 +102,6 @@ Read before starting a new game. Newest game first; each lesson says what to do 
 - A function that hands back a stored pose and a caller that adjusts what it gets will bend the stored pose a little every frame. It looked fine in every short test and wrong after half a minute of play. Copy before adjusting, and lock shared data in test runs so a change fails at once.
 - Look at film strips from late in a long fight, not only from the start: drift shows there.
 - A light pool taller than wide reads as a doorway; wider than tall and centred low reads as light falling on the wall.
+- A replay costs little if the picture keeps poses and places rather than pictures: the same drawing code draws the stored moment again from another camera.
+- A camera that eases toward the room a man needs will be late on exactly the frame that matters (the blow). Ease when relaxing, jump when protecting.
+- A start code in a test script that triggers on more than it should films the wrong moment; check that a film shows what its name says before judging it.

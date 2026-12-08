@@ -82,3 +82,4 @@
 
 ## 8 Dec 2026, 13:23 — Floor Thirteen
 "better imrpovement for the first time, do it again" (on the birdcage look: open iron lift, light through its bars, open stairwell, a different corridor end per floor, indicator panel). Read as: changing the picture itself (composition, light, a hero object with a shape) is what he sees; tuning shades is not.
+| 8 Dec 2026 (13:22) | Fist Fight version 6, three minutes after it went up | A third round of the same | "Again do the same" | He keeps the request word for word: picture only, more fun to watch. He did not take up the offer to remove the light pool, so the lit room stays |
