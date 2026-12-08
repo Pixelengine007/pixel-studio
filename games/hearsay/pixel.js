@@ -521,6 +521,14 @@
       let d = e * len; for (let i = 1; i < g.pts.length; i++) { if (d <= seg[i - 1]) { const k = seg[i - 1] ? d / seg[i - 1] : 0; return [g.pts[i - 1][0] + (g.pts[i][0] - g.pts[i - 1][0]) * k, g.pts[i - 1][1] + (g.pts[i][1] - g.pts[i - 1][1]) * k]; } d -= seg[i - 1]; }
       return g.pts[g.pts.length - 1];
     };
+    // at dawn: a jagged red crack between two who just fell out, the one outside the door and the one left in the house
+    if (morning && playing) sc.v.forEach((p) => {
+      if (!p.alive || p.state !== 'out' || p.door === null || !sc.houses[p.door]) return;
+      const q = sc.houses[p.door].occ.find((o) => sc.hasFeud(p.id, o.id)); if (!q) return;
+      const x0 = p.x, y0 = p.y - 6, x1 = q.x, y1 = q.y - 6, n = Math.max(3, Math.round(Math.hypot(x1 - x0, y1 - y0) / 5)), nx = -(y1 - y0), ny = x1 - x0, nl = Math.hypot(nx, ny) || 1;
+      let ax = x0, ay = y0;
+      for (let i = 1; i <= n; i++) { const u = i / n, j = i === n ? 0 : (i % 2 ? 2 : -2), bx = x0 + (x1 - x0) * u + nx / nl * j, by = y0 + (y1 - y0) * u + ny / nl * j; fb.line(ax, ay, bx, by, 'red', 4, 1, 0, 1); ax = bx; ay = by; }
+    });
     // the people, back to front; the taken go dark and are dragged away
     const order = sc.v.filter((p) => p.alive || p.fade > 0 || (gone[p.id] && t - gone[p.id].t < 1.9)).sort((a, c) => a.y - c.y);
     order.forEach((p) => {
@@ -531,7 +539,7 @@
       const cold = lonely && ((day && frac < 0.5) || night) ? (night ? 1 : (0.5 - frac) * 2) : 0;
       if (cold > 0 && ((t * (5 + cold * 9) + p.id * 0.37) | 0) % 2) px0 += 1;
       if (p.alive) shadow(fb, px0, feet, 9, 2);
-      const walking = p.state === 'walk', hq = sc.sel === p.id ? (t - ev.selT) / 0.24 : 1, hop = hq < 1 ? Math.round(4 * Math.sin(Math.PI * hq)) : 0;
+      const walking = p.state === 'walk', hq = sc.sel === p.id ? (t - ev.selT) / 0.24 : 1, cheer = end && won && p.alive && sc.endT > 0.6 ? Math.sin(t * 7 - px0 * 0.05) : 0, hop = hq < 1 ? Math.round(4 * Math.sin(Math.PI * hq)) : cheer > 0.55 ? Math.round((cheer - 0.55) * 9) : 0;
       const mv = ev.mv || (ev.mv = {}), m = mv[p.id] || (mv[p.id] = { x: p.x, y: p.y, d: 0, hx: 0, hy: 1 }), mdx = p.x - m.x, mdy = p.y - m.y, md = Math.hypot(mdx, mdy);
       if (md > 0 && md < 40) { m.d += md; m.hx = m.hx * 0.4 + mdx / md * 0.6; m.hy = m.hy * 0.4 + mdy / md * 0.6; }
       m.x = p.x; m.y = p.y;
@@ -646,6 +654,12 @@
       if (mode === 'night') { fb.rect(bx, by, w, hh, 'ink', 0, 0, 1); fb.rect(bx + 1, by + 1, w - 2, hh - 2, 'ink', 1, 0, 1); fb.rect(bx + w - 1, by + 1, 1, hh - 1, 'ice', 3, 0, 1); fb.rect(bx + 1, by + hh - 1, w - 1, 1, 'ice', 2, 0, 1); }
       else if (mode === 'fade') { fb.rect(bx + 1, by + 1, w - 2, hh - 2, 'snow', 3); }
       else { fb.rect(bx, by, w, hh, 'ice', 2); fb.rect(bx + 1, by + 1, w - 2, hh - 2, 'ice', 1); }
+      // the newest print while it is still being made: nothing to be seen there but snow kicked up and a breath of cold mist
+      if (mode === 'night' && k < 1 && i === Math.floor(upto)) {
+        const f = (sc.t * 12) | 0;
+        for (let j = 0; j < 5; j++) { const a = hash(j + f, 41) * 6.28, r = 2 + hash(j + f, 43) * 5; fb.put(Math.round(px + Math.cos(a) * r), Math.round(py - 2 - Math.abs(Math.sin(a)) * r), 'snow', 5, 0, 1); }
+        for (let j = 0; j < 3; j++) fb.rect(Math.round(px - 4 + j * 3 + Math.sin(sc.t * 3 + j) * 2), Math.round(py - 12 - j * 3 - ((sc.t * 8) % 3)), 3, 1, 'fog', 4, 0, 1);
+      }
     }
   }
   // ---------- the start screen: the village at night, one door open, prints leading to it ----------
@@ -660,9 +674,15 @@
   function ui(sc, ctx, C) {
     const H = sc.H, t = sc.t, R = RU(), playing = sc.state === 'playing', touch = sc.touch, OY = sc.OY;
     const GOLD = '#ffd23a', RED = '#ff7a6a', PALE = '#eadcc4', DIMC = '#8a92b4', GREEN = '#aee6a0', ORANGE = '#ffb347', SNOW = '#cfdcee';
-    const letters = () => sc.v.forEach((p) => { if (!p.alive) return; text(ctx, p.letter, p.x, p.y + 12, 1, p.state === 'home' ? PALE : '#ffffff', '#04030a'); });
+    const letters = () => sc.v.forEach((p) => {
+      if (!p.alive) return;
+      // after a won week the survivors stand in the lanes (see frame()): their letters go with them
+      let lx = p.x, lyy = p.y + 12;
+      if (sc.state === 'won' && p.state === 'home' && p.house !== null && sc.houses[p.house]) { const hh = sc.houses[p.house]; lx = hh.x + (p.slot ? 12 : -12); lyy = sc.laneY[hh.row] + 7; }
+      text(ctx, p.letter, lx, lyy, 1, p.state === 'home' ? PALE : '#ffffff', '#04030a');
+    });
     if (sc.state === 'ready') {
-      band(ctx, 66); text(ctx, 'HEARSAY', 14, 10, 6, SNOW, '#0a0e1a', 'left'); text(ctx, 'CHAPTER ONE', 346, 34, 2, DIMC, '#04030a', 'right'); text(ctx, 'VERSION 11', 346, 52, 1, DIMC, '#04030a', 'right');
+      band(ctx, 66); text(ctx, 'HEARSAY', 14, 10, 6, SNOW, '#0a0e1a', 'left'); text(ctx, 'CHAPTER ONE', 346, 34, 2, DIMC, '#04030a', 'right'); text(ctx, 'VERSION 12', 346, 52, 1, DIMC, '#04030a', 'right');
       const y = H - 212; panel(ctx, 8, y, 344, 134);
       text(ctx, 'IT TAKES WHO SLEEPS ALONE', 180, y + 10, 2, '#ec5550', null);
       ['TAP SOMEONE, THEN A HOUSE.', 'TWO TO A HOUSE. SOME REFUSE.', 'ALL PAIRED? IT KNOCKS AT THE', 'FOREST EDGE. OLD PAIRS HOLD.', 'SEVEN NIGHTS. KEEP 6 OF 12.'].forEach((s, k) => text(ctx, s, 180, y + 34 + k * 19, 2, PALE, null));

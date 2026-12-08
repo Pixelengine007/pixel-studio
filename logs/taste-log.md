@@ -104,3 +104,4 @@
 
 ## 8 Dec 2026, 16:29 — Floor Thirteen (and every game's look)
 "Dont measur good looking by my taste, but by the taste of Many people by doing research" (sent while look 5 was being reviewed against his Night Ferry and River Run taste). Read as: his own taste is one opinion, not the yardstick; "looks better" is judged by what research says broad audiences respond to (readable on a phone, colour, one clear subject, faces, life, craft), with numbers where possible. The stop rule's test 4 is rewritten that way.
+| 8 Dec 2026 (17:08) | Hearsay v11, page open | "Again, Make the game more fun to watch and understand" | fourth time | Same direction. Added: the unseen walker kicking up snow on the prints, survivors cheering after a won week, a crack between new foes at dawn; fixed the win screen's letters |
