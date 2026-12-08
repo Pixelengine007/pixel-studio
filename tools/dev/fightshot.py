@@ -51,7 +51,7 @@ STAGES = {
   'missbig': "P.pos = -78; E.pos = 30; sc.set(E, 'miss', 0.9, 'big'); E.t = 0.3; hold();",
   'far': "P.pos = -80; sc.note = { who: -1, t: sc.t - 0.05 }; sc.set(P, 'punch', 0.26, 'cross'); P.t = 0.1; sc.say('TOO FAR. STEP IN FIRST.', 1.4); hold();",
   'close': "P.pos = -30; E.pos = 40; sc.set(E, 'recoil', 0.76); E.t = 0.3; sc.set(P, 'punch', 0.26, 'cross'); P.t = 0.1; hold();",
-  **{'sheet%d%s' % (n, 'ab'[w]): "g.loop.sleep(); window.FFPixel.sheet(g.context, %d, %d);" % (n, w) for n in range(5) for w in range(2)},
+  **{'sheet%d%s' % (n, 'ab'[w]): "g.loop.sleep(); window.FFPixel.sheet(g.context, %d, %d);" % (n, w) for n in range(6) for w in range(2)},
 }
 with serve_repo() as base, sync_playwright() as p:
     b = launch(p)

@@ -101,6 +101,10 @@ Read before starting a new game. Newest game first; each lesson says what to do 
 - A trail behind a fast limb fails twice in a jointed figure: along the approach the limb itself covers it, on the way back it floats ahead of the fist. Stretch the fist instead.
 - A function that hands back a stored pose and a caller that adjusts what it gets will bend the stored pose a little every frame. It looked fine in every short test and wrong after half a minute of play. Copy before adjusting, and lock shared data in test runs so a change fails at once.
 - Look at film strips from late in a long fight, not only from the start: drift shows there.
+- Judge motion from films of set moments played by the real rules (`tools/dev/fightfilm.py`), every frame, not from stills: a straight-line head snap, a fist that slows into the face and a plank-stiff fall all looked fine as single pictures.
+- A hit reads when the parts arrive one after another: the head at once (so the frozen hit frame shows the blow), the body a moment later, the arms last, each swinging back past rest before it settles. One shared curve for all parts reads as a puppet.
+- A two-bone arm or leg solver needs a floor as well as a ceiling: a hand closer to the shoulder than the difference of the two bone lengths has no elbow, and the formula throws it far away (a long pole of an arm for one frame). Keep the target out of that inner circle.
+- Shadows a figure throws on itself (head on neck, arm on chest) are cheap with a pixel-owner buffer: draw the part again, offset away from the lamp, darkening only pixels this figure owns. The same buffer lets inner edges be a dark tone of their own colour while the outline against the room stays black.
 - A light pool taller than wide reads as a doorway; wider than tall and centred low reads as light falling on the wall.
 - A replay costs little if the picture keeps poses and places rather than pictures: the same drawing code draws the stored moment again from another camera.
 - A camera that eases toward the room a man needs will be late on exactly the frame that matters (the blow). Ease when relaxing, jump when protecting.
