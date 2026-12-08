@@ -7,9 +7,18 @@ from browser import launch, serve_repo
 w, h, prefix = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
 want = sys.argv[4].split(',') if len(sys.argv) > 4 else None
 out = Path('/home/claude/shots/fight'); out.mkdir(parents=True, exist_ok=True); errors = []
-SC = "const g = window.__studio.game, sc = g.scene.scenes[0], P = sc.p, E = sc.e; sc.wait = 0; const hold = () => { g.loop.sleep(); sc.draw(); };"
+SC = "window.__ffSnap = true; const g = window.__studio.game, sc = g.scene.scenes[0], P = sc.p, E = sc.e; sc.wait = 0; const hold = () => { g.loop.sleep(); sc.draw(); };"
 STAGES = {
   'ready': None,
+  'tired': "P.hp = 24; E.hp = 22; hold();",
+  'tired2': "P.hp = 24; E.hp = 22; sc.t += 0.2; hold();",
+  'bruised': "P.hp = 52; E.hp = 48; hold();",
+  'fresh': "E.hp = 64; sc.set(E, 'hit', 0.44); E.hurt = sc.t; sc.freeze = 0.1; sc.set(P, 'punch', 0.26, 'cross'); P.t = 0.1; sc.spark('hit', E); hold();",
+  'effort': "sc.set(P, 'punch', 0.26, 'cross'); P.t = 0.07; sc.set(E, 'recoil', 0.76); E.t = 0.2; hold();",
+  'impact': "E.hp = 0; P.hp = 58; sc.set(E, 'ko', 99); E.t = 0; E.hurt = sc.t; sc.set(P, 'win', 99); P.t = 0; sc.state = 'won'; sc.endT = 0; sc.freeze = 0.3; sc.spark('ko', E, true); hold();",
+  'bigimpact': "P.hp = 40; sc.set(E, 'swing', 0.46); E.t = 0.121; sc.set(P, 'floored', 0.7); P.t = 0; P.hurt = sc.t; sc.freeze = 0.14; sc.spark('hit', P, true); hold();",
+  'afterko': "E.hp = 0; P.hp = 58; sc.set(E, 'ko', 99); E.t = 0.35; E.x = 0; sc.set(P, 'win', 99); P.t = 0.35; sc.state = 'won'; sc.endT = 0.35; hold();",
+  'pump': "E.hp = 0; P.hp = 58; sc.set(E, 'ko', 99); E.t = 1.3; sc.set(P, 'win', 99); P.t = 1.3; sc.state = 'won'; sc.endT = 1.3; hold();",
   'bell': "sc.wait = 0.9; hold();",
   'guard': "hold();",
   'block': "P.block = true; sc.ctl.guard = true; for (let i = 0; i < 12; i++) sc.draw(); sc.set(E, 'punch', sc.k.next, 'jab'); E.t = sc.k.tell; P.guardT = sc.t - 0.03; sc.spark('guard', P); sc.fx[0].a = 0.05; for (let i = 0; i < 12; i++) { sc.t += 0; sc.draw(); } hold();",

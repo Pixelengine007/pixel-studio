@@ -99,3 +99,6 @@ Read before starting a new game. Newest game first; each lesson says what to do 
 - Dark clothes on a dark wall vanish at phone size however good the outline is. Decide the wall's value from the two figures: one lighter than it, one darker.
 - A plain background can still carry a show: the figures' own shadows on the wall, a view that jumps in on hits, a wall that flashes with lines for a hard blow, dust and a moment off the floor. All of it reads the fight and writes nothing back, so the rules need no new measurement.
 - A trail behind a fast limb fails twice in a jointed figure: along the approach the limb itself covers it, on the way back it floats ahead of the fist. Stretch the fist instead.
+- A function that hands back a stored pose and a caller that adjusts what it gets will bend the stored pose a little every frame. It looked fine in every short test and wrong after half a minute of play. Copy before adjusting, and lock shared data in test runs so a change fails at once.
+- Look at film strips from late in a long fight, not only from the start: drift shows there.
+- A light pool taller than wide reads as a doorway; wider than tall and centred low reads as light falling on the wall.
