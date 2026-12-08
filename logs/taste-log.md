@@ -73,3 +73,6 @@
 | 8 Dec 2026 (00:00) | Fist Fight with walking | Keep going the same way | "Review and improve" | As before: errors out, smoother, nothing added. He has not said a word against walking, the two men or the plain place |
 | 8 Dec 2026 (00:19) | Fist Fight version 4 (lighter wall, red shirt, misses fixed) | Wants it to be a show | "witout adding mechanics upgrade the visuals so that it is more fun to watch" | He did not object to the lighter wall or the red shirt. "Fun to watch" was in his first brief and is still the measure; the rules are where he wants them for now |
 | 8 Dec 2026 (12:47) | Hearsay chapter one, three days after it went up, not yet judged | "review and imrprove" | one line, no verdict | Same reading: errors and polish, no rules. Done as a look pass by the good-looking-games plan, which Hearsay had never had |
+
+## 8 Dec 2026, 12:45 — Floor Thirteen
+"It has to look better, ony stop if you hav reviewed it and it looks better." (After passes 6–8: "you made a new look, but not a better look.") Read as: tuning the same picture is not enough; he judges the whole picture at a glance.
