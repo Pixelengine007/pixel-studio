@@ -24,6 +24,7 @@
     sweat: ['#16324a', '#2a5a7a', '#4a8cae', '#7cbcd8', '#b4e0f2', '#eafaff'],
     bruise: ['#1a0a14', '#2e1222', '#481c32', '#62283e', '#7e3a4c', '#9c5260'],      // a bruise, then a swollen eye
     amber: ['#2a1c12', '#443020', '#6a4a2c', '#94683a', '#be8c48', '#e4b45e'],       // the warm light after you win
+    room: ['#0d1017', '#181d28', '#262d3c', '#384153', '#4f5b70', '#6b788e'],          // the room under one bare bulb: dark where its light does not reach
   };
   const NAMES = Object.keys(RAMP), RI = {};
   NAMES.forEach((k, i) => { RI[k] = i; });
@@ -110,7 +111,7 @@
   // ---------- Fist Fight ----------
   const TAU = Math.PI * 2, W = 360, FLOOR = 462, DIST = 84;
   let Z = 1.3;      // Z: the men are drawn this much larger than the rules measure them (it changes with the view)
-  const ZC = 1.62;      // the view during the fight: this close, unless it has to pull back to keep both men in
+  const ZC = 2.0;      // the view during the fight: this close, unless it has to pull back to keep both men in
   const P_START = 0.10, E_SWING = 0.12;      // the same two numbers as in game.js: when a punch lands
   const sat = (u) => clamp(u, 0, 1), ease = (u) => { u = sat(u); return u * u * (3 - 2 * u); }, out = (u) => { u = sat(u); return 1 - (1 - u) * (1 - u); }, inn = (u) => { u = sat(u); return u * u; };
 
@@ -121,19 +122,30 @@
   // FIG remembers which man each pixel belongs to (FID: the man being drawn now). Where a part of him is drawn over another part of him,
   // its edge is a dark tone of its own colour instead of black, so only his outline against the room and the other man stays black.
   let F32 = null, FH = 640, LIFT = 0, SIL = 0, SILC = 0, SID = 0, STAMP = null, CLIP = 9999, FIG = null, FID = 0, FIDS = 0, FIG0 = 0;      // FIG0: the last man drawn before this frame
+  // LP: the bulb, where it hangs on screen, while the men are drawn (null: the old fixed light, for the pose sheets). Each part takes its light
+  // from the bulb's side, the men are brightest near it (LR1) and a step darker far from it (LR2: the shins and shoes), and the edge that faces
+  // the bulb catches a warm rim. LDIM: one step darker for the instant the bulb flickers.
+  let LP = null, LR1 = 0, LR2 = 0, LDIM = 0;
+  let BX0 = 9999, BY0 = 9999, BX1 = -9999, BY1 = -9999;      // a box round everything of the men drawn this frame (for their shadows on the wall)
+  const RMIN = new Int16Array(4096), RMAX = new Int16Array(4096);      // and on each row, the stretch the men can cover
+  const clearMen = () => { BX0 = BY0 = 9999; BX1 = BY1 = -9999; RMIN.fill(32767); RMAX.fill(-1); };
+  const RIM = new Uint32Array(NAMES.length);
+  NAMES.forEach((n, i) => { const warm = { white: ['cream', 5], jeans: ['cream', 3], char: ['cream', 3], shoe: ['cream', 3], red: ['red', 5], slate: ['cream', 4] }[n]; RIM[i] = warm ? COL32[RI[warm[0]] * 6 + warm[1]] : COL32[i * 6 + 5]; });
+  const lampLight = (mx, my, lx, ly) => { const ax = LP.x - mx, ay = LP.y - my, al = Math.hypot(ax, ay) || 1, bx = ax / al * 0.7 + lx * 0.3, by = ay / al * 0.7 + ly * 0.3, bl = Math.hypot(bx, by) || 1; return [bx / bl, by / bl]; };
   // DARK: every colour one step darker (all colours are different). Looked up per pixel, so as a table: a multiplier that gives each colour
   // its own slot of 1024 is searched once (a Map lookup per pixel was most of the cost of the shadows).
-  const DK = new Int32Array(1024), DV = new Int32Array(1024); let DMUL = 0;
+  const DK = new Int32Array(1024), DV = new Int32Array(1024), DV2 = new Int32Array(1024); let DMUL = 0;
   for (let k = 0; k < 4000 && !DMUL; k++) {
     const mul = (0x9e3779b1 + k * 0x6a09e667) | 0; DK.fill(0); let ok = true;
-    for (let i = 0; i < COL32.length && ok; i++) { const c = COL32[i] | 0, h = Math.imul(c, mul) >>> 22; if (DK[h] !== 0 && DK[h] !== c) ok = false; DK[h] = c; DV[h] = i % 6 ? COL32[i - 1] | 0 : c; }
+    for (let i = 0; i < COL32.length && ok; i++) { const c = COL32[i] | 0, h = Math.imul(c, mul) >>> 22; if (DK[h] !== 0 && DK[h] !== c) ok = false; DK[h] = c; DV[h] = i % 6 ? COL32[i - 1] | 0 : c; DV2[h] = COL32[i - Math.min(2, i % 6)] | 0; }
     if (ok) DMUL = mul;
   }
   const darker = (c) => { const h = Math.imul(c, DMUL) >>> 22; return DK[h] === (c | 0) ? DV[h] : c; };
+  const darker2 = (c) => { const h = Math.imul(c, DMUL) >>> 22; return DK[h] === (c | 0) ? DV2[h] : darker(c); };
   function px(x, y, ri, s) {
     if (x < 0 || y < 0 || x >= W || y >= FH || y >= CLIP) return;
     const i = y * W + x;
-    if (SIL) { if (SIL === 2) F32[i] = SILC; else if (STAMP[i] !== SID && (SIL === 1 || FIG[i] === FID)) { STAMP[i] = SID; F32[i] = darker(F32[i]); } return; }      // SIL 3: a shadow that falls on the man himself only
+    if (SIL) { if (SIL === 2) F32[i] = SILC; else if (STAMP[i] !== SID && (SIL === 1 || FIG[i] === FID)) { STAMP[i] = SID; F32[i] = SIL === 1 ? darker2(F32[i]) : darker(F32[i]); } return; }      // a shadow on the wall is two steps dark      // SIL 3: a shadow that falls on the man himself only
     s += LIFT; F32[i] = COL32[ri * 6 + (s < 0 ? 0 : s > 5 ? 5 : s)]; if (FID) FIG[i] = FID;
   }
   function edge(x, y, ri, base) {
@@ -150,37 +162,51 @@
   // core shadow, and along the shadow side one pixel of light thrown back from the floor. bu swells it (a muscle) around bp along its length.
   function cap(pass, x0, y0, r0, x1, y1, r1, ri, base, lx, ly, hi, bu, bp) {
     const dx = x1 - x0, dy = y1 - y0, l2 = dx * dx + dy * dy || 1, il2 = 1 / l2, g = pass ? 0 : 1, B = bu || 0, m = Math.max(r0, r1) + 1.5 + B, m2 = m * m, P = bp || 0, dr = r1 - r0;
+    const lit = LP && !SIL && pass, LX = lit ? LP.x : 0, LY = lit ? LP.y : 0; if (lit) [lx, ly] = lampLight((x0 + x1) / 2, (y0 + y1) / 2, lx, ly);
+    const track = FID && !pass && !SIL; if (track) { const a = Math.min(x0, x1) - m, b = Math.max(x0, x1) + m, c = Math.min(y0, y1) - m, e = Math.max(y0, y1) + m; if (a < BX0) BX0 = a; if (b > BX1) BX1 = b; if (c < BY0) BY0 = c; if (e > BY1) BY1 = e; }
     for (let y = Math.max(0, Math.floor(Math.min(y0, y1) - m)), ye = Math.min(FH - 1, CLIP - 1, Math.ceil(Math.max(y0, y1) + m)); y <= ye; y++) {
       // only the stretch of this row the limb can reach: the part of the bone within m of the row, widened by m
       let ta = 0, tb = 1; if (dy !== 0) { ta = (y + 0.5 - m - y0) / dy; tb = (y + 0.5 + m - y0) / dy; if (ta > tb) { const t = ta; ta = tb; tb = t; } ta = ta < 0 ? 0 : ta > 1 ? 1 : ta; tb = tb < 0 ? 0 : tb > 1 ? 1 : tb; }
       const xa = x0 + dx * ta, xb = x0 + dx * tb, xl = Math.max(0, Math.floor(Math.min(xa, xb) - m)), xr = Math.min(W - 1, Math.ceil(Math.max(xa, xb) + m));
-      const ry = y + 0.5 - y0, qy = ry * dy * il2, row = y * W;
+      const ry = y + 0.5 - y0, qy = ry * dy * il2, row = y * W, ay2 = (y + 0.5 - LY) * (y + 0.5 - LY), dxl = dx * il2;
+      if (track) { if (xl < RMIN[y]) RMIN[y] = xl; if (xr > RMAX[y]) RMAX[y] = xr; }
       for (let x = xl; x <= xr; x++) {
-      const rx = x + 0.5 - x0; let q = rx * dx * il2 + qy; q = q < 0 ? 0 : q > 1 ? 1 : q;
+      const rx = x + 0.5 - x0; let q = rx * dxl + qy; q = q < 0 ? 0 : q > 1 ? 1 : q;
       const ex = rx - dx * q, ey = ry - dy * q, d2 = ex * ex + ey * ey; if (d2 > m2) continue;
       const dq = q - P, r = r0 + dr * q + (B && dq * dq < 0.2 ? B * (1 - dq * dq * 5) : 0) + g;
       if (d2 > r * r) continue;
-      if (SIL) { px(x, y, ri, 0); continue; }      // a shadow: the shape only
       const i = row + x;
+      if (SIL) { if (SIL === 2) F32[i] = SILC; else if (STAMP[i] !== SID && (SIL === 1 || FIG[i] === FID)) { STAMP[i] = SID; F32[i] = SIL === 1 ? darker2(F32[i]) : darker(F32[i]); } continue; }      // a shadow: the shape only (as px())
       if (!pass) { const e = (FID && FIG[i] === FID ? (base > 2 ? base - 2 : 0) : 0) + LIFT; F32[i] = COL32[ri * 6 + (e > 5 ? 5 : e)]; continue; }      // see edge()
       const v = (ex * lx + ey * ly) / r; let sh = base + (hi && v > 0.8 ? 2 : v > 0.36 ? 1 : v > -0.34 ? 0 : v > -0.8 ? -1 : 0) + LIFT;
+      if (lit) {
+        const ax = x + 0.5 - LX, dd = ax * ax + ay2; sh += (dd < LR1 ? 1 : dd < LR2 ? 0 : -1) + LDIM;
+        if (!LDIM && v > 0.5 && dd < LR2 && d2 > (r - 1.05) * (r - 1.05)) { F32[i] = RIM[ri]; if (FID) FIG[i] = FID; continue; }      // the edge that faces the bulb, where its light still reaches
+      }
       F32[i] = COL32[ri * 6 + (sh < 0 ? 0 : sh > 5 ? 5 : sh)]; if (FID) FIG[i] = FID;      // see px()
       }
     }
   }
   function oval(pass, cx, cy, rx, ry, ang, ri, base, lx, ly, hi) {
     const c = Math.cos(ang), s = Math.sin(ang), g = pass ? 0 : 1, m = Math.max(rx, ry) + 1.5; rx += g; ry += g;
+    const lit = LP && !SIL && pass, LX = lit ? LP.x : 0, LY = lit ? LP.y : 0, e1 = 1 - 1.05 / Math.max(1, Math.min(rx, ry)), edge2 = e1 * e1; if (lit) [lx, ly] = lampLight(cx, cy, lx, ly);
+    const track = FID && !pass && !SIL; if (track) { if (cx - m < BX0) BX0 = cx - m; if (cx + m > BX1) BX1 = cx + m; if (cy - m < BY0) BY0 = cy - m; if (cy + m > BY1) BY1 = cy + m; }
     const A = c * c / (rx * rx) + s * s / (ry * ry), Bq = 2 * c * s * (1 / (rx * rx) - 1 / (ry * ry)), Cq = s * s / (rx * rx) + c * c / (ry * ry);
     for (let y = Math.max(0, Math.floor(cy - m)), ye = Math.min(FH - 1, CLIP - 1, Math.ceil(cy + m)); y <= ye; y++) {
       const e2 = y + 0.5 - cy, D = Bq * e2 * Bq * e2 - 4 * A * (Cq * e2 * e2 - 1); if (D < 0) continue;
-      const sq = Math.sqrt(D), xl = Math.max(0, Math.floor(cx + (-Bq * e2 - sq) / (2 * A) - 1)), xr = Math.min(W - 1, Math.ceil(cx + (-Bq * e2 + sq) / (2 * A) + 1)), row = y * W;
+      const sq = Math.sqrt(D), xl = Math.max(0, Math.floor(cx + (-Bq * e2 - sq) / (2 * A) - 1)), xr = Math.min(W - 1, Math.ceil(cx + (-Bq * e2 + sq) / (2 * A) + 1)), row = y * W, ay2 = (y + 0.5 - LY) * (y + 0.5 - LY);
+      if (track) { if (xl < RMIN[y]) RMIN[y] = xl; if (xr > RMAX[y]) RMAX[y] = xr; }
       for (let x = xl; x <= xr; x++) {
       const ex = x + 0.5 - cx, ey = e2, u = (ex * c + ey * s) / rx, w = (-ex * s + ey * c) / ry;
       if (u * u + w * w > 1) continue;
-      if (SIL) { px(x, y, ri, 0); continue; }
       const i = row + x;
+      if (SIL) { if (SIL === 2) F32[i] = SILC; else if (STAMP[i] !== SID && (SIL === 1 || FIG[i] === FID)) { STAMP[i] = SID; F32[i] = SIL === 1 ? darker2(F32[i]) : darker(F32[i]); } continue; }
       if (!pass) { const e = (FID && FIG[i] === FID ? (base > 2 ? base - 2 : 0) : 0) + LIFT; F32[i] = COL32[ri * 6 + (e > 5 ? 5 : e)]; continue; }
       const v = (u * c - w * s) * lx + (u * s + w * c) * ly; let sh = base + (hi && v > 0.78 ? 2 : v > 0.34 ? 1 : v > -0.36 ? 0 : v > -0.82 ? -1 : 0) + LIFT;
+      if (lit) {
+        const ax = x + 0.5 - LX, dd = ax * ax + ay2; sh += (dd < LR1 ? 1 : dd < LR2 ? 0 : -1) + LDIM;
+        if (!LDIM && v > 0.5 && dd < LR2 && u * u + w * w > edge2) { F32[i] = RIM[ri]; if (FID) FIG[i] = FID; continue; }
+      }
       F32[i] = COL32[ri * 6 + (sh < 0 ? 0 : sh > 5 ? 5 : sh)]; if (FID) FIG[i] = FID;
       }
     }
@@ -192,7 +218,7 @@
   // hx/hy hip, lean of the trunk, tw which shoulder leads (+1 the near one), head nod, ff/nf far and near fist,
   // fa/na far and near foot, fl/nl how far a foot is off the floor, hf/hn how far a heel is up while the toes stay down,
   // rot the whole body tipping over backward, hair how far his hair is thrown forward.
-  const G = { hx: 0, hy: 64, lean: 0.16, tw: 0, head: 0.08, ff: [28, 110], nf: [15, 100], fa: 18, na: -17, fl: 0, nl: 0, hf: 0, hn: 0, rot: 0, eye: 0, mouth: 0, fe: -1, ne: -1, air: 0, smN: 0, smF: 0, hair: 0 };
+  const G = { hx: 0, hy: 70, lean: 0.1, tw: 0, head: 0.16, ff: [33, 121], nf: [17, 117], fa: 17, na: -15, fl: 0, nl: 0, hf: 0, hn: 0, rot: 0, eye: 0, mouth: 0, fe: -1, ne: -1, air: 0, smN: 0, smF: 0, hair: 0 };
   const P = (o) => Object.assign({}, G, o);
   function mix(a, b, u) { const r = {}; for (const k in a) { const x = a[k], y = b[k]; r[k] = y === undefined || y === null ? x : x === undefined || x === null ? y : typeof x === 'string' || Array.isArray(x[0]) ? (u < 0.5 ? x : y) : Array.isArray(x) ? [x[0] + (y[0] - x[0]) * u, x[1] + (y[1] - x[1]) * u] : x + (y - x) * u; } return r; }
   // Motion curves. spring: struck at t = 0, it is at its peak at once (so a hit freezes on the blow), then swings back past the middle and settles.
@@ -202,38 +228,38 @@
   const over = (u) => { u = sat(u); const c = 1.25, v = u - 1; return 1 + (c + 1) * v * v * v + c * v * v; };
   const bez = (a, c, b, u) => [(1 - u) * (1 - u) * a[0] + 2 * u * (1 - u) * c[0] + u * u * b[0], (1 - u) * (1 - u) * a[1] + 2 * u * (1 - u) * c[1] + u * u * b[1]];
   const POSE = {
-    guard: G,
-    block: P({ hx: -2, hy: 61, lean: 0.05, head: 0.3, ff: [24, 123], nf: [18, 116] }),
-    blockHit: P({ hx: -6, hy: 60, lean: -0.06, head: 0.34, ff: [21, 124], nf: [14, 117], eye: 1 }),
-    jabCock: P({ hx: -2, lean: 0.07, tw: 0.5, ff: [13, 107], nf: [16, 101] }),
-    jab: P({ hx: 6, hy: 62, lean: 0.27, tw: -0.6, head: 0.12, ff: [66, 114], nf: [17, 104], na: -15, hn: 2 }),
-    crossCock: P({ hx: -3, hy: 63, lean: 0.03, tw: -0.7, nf: [-3, 102], ff: [27, 108] }),
-    cross: P({ hx: 10, hy: 61, lean: 0.38, tw: 1, head: 0.14, nf: [68, 113], ff: [31, 101], na: -14, hn: 6 }),      // the rear heel turns up: the punch comes from the floor
-    hookCock: P({ hx: -2, hy: 60, lean: 0.08, tw: -0.8, nf: [-2, 94], ff: [25, 107] }),
-    hook: P({ hx: 11, hy: 60, lean: 0.3, tw: 1, nf: [62, 117], ff: [28, 100], na: -12, hn: 6, head: 0.18 }),
-    hookThru: P({ hx: 12, hy: 59, lean: 0.4, tw: 1, nf: [44, 126], ff: [28, 97], na: -11, hn: 7, head: 0.22 }),
-    wind: P({ hx: -8, hy: 58, lean: -0.15, tw: -1, nf: [-37, 90], ff: [31, 106], head: 0.1, fa: 15, na: -21, hf: 2 }),
-    swing: P({ hx: 8, hy: 60, lean: 0.36, tw: 1, nf: [65, 112], ff: [26, 96], fa: 23, na: -13, hn: 7, head: 0.16, mouth: 1 }),
-    swingThru: P({ hx: 10, hy: 56, lean: 0.5, tw: 1, nf: [46, 78], ff: [24, 92], fa: 23, na: -11, hn: 8, head: 0.12 }),
-    recoil: P({ hx: -9, hy: 66, lean: -0.24, head: -0.26, ff: [30, 137], nf: [-9, 97], fa: 10, fl: 6, na: -18, eye: 1, mouth: 1 }),
-    hit: P({ hx: -3, hy: 61, lean: 0.0, head: -0.16, ff: [21, 101], nf: [9, 96], fa: 16, na: -18, eye: 1, mouth: 1 }),      // a dropped guard; the springs in poseOf add the whip
-    stunA: P({ hx: -4, hy: 60, lean: 0.0, head: 0.42, ff: [15, 83], nf: [3, 80], eye: 1 }),
-    stunB: P({ hx: 1, hy: 60, lean: 0.2, head: 0.38, ff: [21, 81], nf: [9, 79], eye: 1 }),
-    reel: P({ hx: -14, hy: 62, lean: -0.3, head: -0.3, ff: [22, 130], nf: [-22, 108], fa: 6, fl: 10, na: -22, eye: 1, mouth: 1 }),
-    floored: P({ hx: -16, hy: 55, lean: -0.38, head: -0.36, ff: [20, 122], nf: [-26, 96], fa: 8, fl: 13, na: -24, eye: 1, mouth: 1 }),
-    miss: P({ hx: 1, hy: 58, lean: 0.32, tw: 1, head: 0.3, nf: [40, 70], ff: [22, 88], fa: 20, na: -12, nl: 2, mouth: 1 }),
-    missBig: P({ hx: 2, hy: 54, lean: 0.38, tw: 1, head: 0.34, nf: [38, 54], ff: [20, 80], fa: 21, na: -10, nl: 3, mouth: 1 }),
-    palmA: P({ hx: 0, hy: 64, lean: 0.12, head: 0.14, ff: [22, 100], nf: [2, 104] }),      // before the bell he pounds a fist into his hand
-    palmB: P({ hx: 2, hy: 63, lean: 0.17, head: 0.2, ff: [22, 100], nf: [17, 102] }),
-    waveA: P({ hx: -2, hy: 65, lean: 0.06, head: -0.04, ff: [26, 106], nf: [38, 112] }),      // and you wave him on
-    waveB: P({ hx: -1, hy: 65, lean: 0.04, head: 0.0, ff: [26, 106], nf: [26, 117] }),
-    pumpA: P({ hx: 0, hy: 70, lean: 0.0, head: -0.22, ff: [24, 154], nf: [14, 110], fa: 12, na: -12, mouth: 1 }),
-    pumpB: P({ hx: 1, hy: 69, lean: 0.03, head: -0.16, ff: [30, 112], nf: [2, 154], fa: 12, na: -12, mouth: 1 }),
-    win: P({ hx: 0, hy: 70, lean: 0.0, head: -0.22, ff: [21, 152], nf: [-5, 150], fa: 12, na: -12, mouth: 1 }),
-    // knocked out: flung back (the knees give, the arms fly up), over in the air, and down
-    koFly: P({ hx: 4, hy: 58, lean: -0.34, head: -0.75, ff: [10, 132], nf: [-6, 128], fa: 22, na: -8, nl: 2, eye: 1, mouth: 1 }),
-    koAir: P({ hx: 2, hy: 60, lean: -0.12, head: -0.2, ff: [18, 138], nf: [10, 140], fa: 30, fl: 16, na: 20, nl: 22, eye: 1, mouth: 1 }),
-    down: P({ hx: 0, hy: 69, lean: -0.04, head: 0.04, ff: [-3, 124], nf: [-5, 86], fa: 5, fl: -2, na: -1, nl: -1, eye: 1, mouth: 1 }),
+    guard: G,      // a boxer's stance: upright, knees a little bent, lead foot forward, rear fist at the chin, lead fist at eye level
+    block: P({ hx: -1, hy: 68, lean: 0.05, head: 0.3, ff: [24, 129], nf: [19, 126] }),      // both fists up at the temples, chin down, elbows in
+    blockHit: P({ hx: -5, hy: 67, lean: -0.05, head: 0.34, ff: [21, 129], nf: [15, 125], eye: 1 }),
+    jabCock: P({ hx: -1, lean: 0.08, tw: 0.4, ff: [27, 120], nf: [17, 118] }),
+    jab: P({ hx: 6, hy: 69, lean: 0.2, tw: -0.6, head: 0.22, ff: [70, 124], nf: [17, 120], na: -14, hn: 2 }),      // straight out from the face and straight back; the other hand stays home
+    crossCock: P({ hx: -2, hy: 69, lean: 0.06, tw: -0.5, nf: [10, 117], ff: [30, 121] }),
+    cross: P({ hx: 10, hy: 68, lean: 0.34, tw: 1, head: 0.22, nf: [72, 123], ff: [22, 120], na: -13, hn: 7 }),      // the hips turn, the rear heel comes up, the lead hand covers the chin
+    hookCock: P({ hx: -1, hy: 68, lean: 0.1, tw: -0.6, nf: [8, 117], ff: [28, 121] }),
+    hook: P({ hx: 10, hy: 67, lean: 0.26, tw: 1, nf: [62, 126], ff: [22, 120], na: -12, hn: 7, head: 0.22 }),      // the shoulder turns over, the fist comes round at head height
+    hookThru: P({ hx: 11, hy: 66, lean: 0.34, tw: 1, nf: [46, 127], ff: [22, 119], na: -11, hn: 8, head: 0.26 }),
+    wind: P({ hx: -6, hy: 66, lean: -0.08, tw: -1, nf: [-26, 122], ff: [36, 118], head: 0.12, fa: 16, na: -18, hf: 2 }),
+    swing: P({ hx: 9, hy: 66, lean: 0.34, tw: 1, nf: [68, 125], ff: [22, 114], fa: 21, na: -13, hn: 8, head: 0.18, mouth: 1 }),
+    swingThru: P({ hx: 11, hy: 63, lean: 0.46, tw: 1, nf: [48, 98], ff: [20, 108], fa: 21, na: -11, hn: 8, head: 0.14 }),
+    recoil: P({ hx: -8, hy: 69, lean: -0.16, head: -0.18, ff: [30, 126], nf: [-2, 112], fa: 12, fl: 3, na: -18, eye: 1, mouth: 1 }),      // thrown off balance by a guard: weight back, arms out
+    hit: P({ hx: -3, hy: 68, lean: 0.02, head: -0.12, ff: [27, 113], nf: [13, 111], fa: 16, na: -16, eye: 1, mouth: 1 }),      // the guard drops; the snap is added in poseOf
+    stunA: P({ hx: -4, hy: 63, lean: 0.02, head: 0.34, ff: [21, 100], nf: [9, 98], fa: 15, na: -15, eye: 1 }),      // rubber legs: the knees go
+    stunB: P({ hx: 1, hy: 59, lean: 0.16, head: 0.3, ff: [25, 97], nf: [13, 95], fa: 18, na: -13, eye: 1 }),
+    reel: P({ hx: -12, hy: 65, lean: -0.24, head: -0.28, ff: [26, 118], nf: [-10, 110], fa: 10, fl: 3, na: -20, eye: 1, mouth: 1 }),      // staggered by the hook; his feet step back under him
+    floored: P({ hx: -14, hy: 58, lean: -0.3, head: -0.34, ff: [26, 122], nf: [-16, 106], fa: 12, fl: 4, na: -22, eye: 1, mouth: 1 }),      // rocked back hard: the knees dip, the arms go out for balance
+    miss: P({ hx: 3, hy: 64, lean: 0.3, tw: 1, head: 0.3, nf: [46, 98], ff: [24, 106], fa: 21, na: -12, nl: 2, mouth: 1 }),
+    missBig: P({ hx: 4, hy: 60, lean: 0.38, tw: 1, head: 0.34, nf: [44, 82], ff: [22, 98], fa: 22, na: -10, nl: 3, mouth: 1 }),
+    palmA: P({ hx: 0, hy: 70, lean: 0.1, head: 0.14, ff: [24, 108], nf: [4, 112] }),      // before the bell he pounds a fist into his hand
+    palmB: P({ hx: 2, hy: 69, lean: 0.14, head: 0.2, ff: [24, 108], nf: [19, 110] }),
+    waveA: P({ hx: -2, hy: 70, lean: 0.04, head: -0.04, ff: [28, 116], nf: [40, 120] }),      // and you wave him on
+    waveB: P({ hx: -1, hy: 70, lean: 0.03, head: 0.0, ff: [28, 116], nf: [28, 126] }),
+    pumpA: P({ hx: 0, hy: 71, lean: 0.0, head: -0.22, ff: [24, 156], nf: [14, 114], fa: 12, na: -12, mouth: 1 }),
+    pumpB: P({ hx: 1, hy: 70, lean: 0.03, head: -0.16, ff: [30, 116], nf: [2, 156], fa: 12, na: -12, mouth: 1 }),
+    win: P({ hx: 0, hy: 71, lean: 0.0, head: -0.22, ff: [21, 154], nf: [-5, 152], fa: 12, na: -12, mouth: 1 }),
+    // out cold: the head goes back, the arms go slack, the knees give and he folds down onto his back where he stood
+    koSlump: P({ hx: 2, hy: 62, lean: -0.08, head: -0.5, ff: [12, 80], nf: [2, 78], fa: 18, na: -12, eye: 1, mouth: 1 }),
+    koFall: P({ hx: -2, hy: 46, lean: -0.24, head: -0.3, ff: [6, 76], nf: [-6, 72], fa: 22, na: 6, nl: 2, eye: 1, mouth: 1 }),
+    down: P({ hx: 0, hy: 56, lean: -0.04, head: 0.04, ff: [-3, 108], nf: [-5, 76], fa: 10, fl: -1, na: 2, nl: 1, eye: 1, mouth: 1 }),
   };
   // In test runs the stored poses are locked, so anything that tries to change one fails loudly instead of slowly bending the men.
   if (window.Studio && window.Studio.fixed) Object.values(POSE).forEach((q) => { Object.values(q).forEach((v) => { if (Array.isArray(v)) Object.freeze(v); }); Object.freeze(q); });
@@ -249,11 +275,13 @@
   function poseOf(f, sc, rs) {
     const t = f.t, T = sc.t, d = f.dur || 1, his = f === sc.e, tell = his ? sc.k.tell : P_START;
     const tired = f.hp <= 30 && f.st !== 'ko' && f.st !== 'win', pa = Math.sin(T * 8 + (his ? 1 : 0));
-    // on his toes, hands never still: you are light and quick; he is heavier, bounces less and rolls his shoulders
-    const ph = T * (his ? 1.3 : 1.7) * Math.PI + (his ? 1.3 : 0), hop = Math.abs(Math.sin(ph)) * (tired ? 0.45 : 1) * (his ? 0.75 : 1);
-    const sway = Math.sin(T * (his ? 1.9 : 2.5) + (his ? 0.9 : 0)), roll = Math.sin(T * (his ? 2.6 : 3.4) + (his ? 2 : 0));
-    const g = P({ hx: sway * 1.6, hy: G.hy - 1.5 + hop * 2.4, lean: G.lean + sway * 0.025, head: G.head - sway * 0.035,
-      ff: [G.ff[0] + sway * 0.8 + roll * (his ? 1.6 : 1), G.ff[1] - hop * 1.3 + roll * 0.7], nf: [G.nf[0] + sway * 0.5 - roll * (his ? 1.2 : 0.7), G.nf[1] - hop * 0.9 - roll * 0.4], hf: hop * 2.4, hn: hop * 2.4 });
+    // In his stance between punches: a light bounce on the balls of the feet, the weight rocking between them, the head never still,
+    // and the lead hand pawing out now and then to measure the distance. You are lighter and quicker; he bounces less.
+    const ph = T * (his ? 1.25 : 1.6) * Math.PI + (his ? 1.3 : 0), hop = Math.abs(Math.sin(ph)) * (tired ? 0.4 : 1) * (his ? 0.7 : 1);
+    const sway = Math.sin(T * (his ? 1.7 : 2.2) + (his ? 0.9 : 0)), roll = Math.sin(T * (his ? 2.6 : 3.4) + (his ? 2 : 0));
+    const paw = Math.pow(Math.max(0, Math.sin(T * (his ? 2.1 : 2.7) + (his ? 0.5 : 2.2))), 8);
+    const g = P({ hx: sway * 2, hy: G.hy - 1 + hop * 1.4, lean: G.lean + sway * 0.03, head: G.head - sway * 0.04,
+      ff: [G.ff[0] + sway * 0.8 + roll * 0.8 + paw * 9, G.ff[1] - hop * 0.8 + roll * 0.5 - paw * 2], nf: [G.nf[0] + sway * 0.5 - roll * 0.5, G.nf[1] - hop * 0.6 - roll * 0.3], hf: hop * 1.6, hn: hop * 1.6 });
     if (tired) { g.hy -= 2 + pa * 1.3; g.head += 0.1; g.lean += 0.04; }      // worn out: lower, head down, chest heaving (the fists stay where they were)
     // a fist stops at the other man's face: closer in, the arm stays bent
     const D = sc.e.pos - sc.p.pos, lim = (q, far) => { const k = far ? 'ff' : 'nf', mx = D - (D > sc.num.reach ? 46 : 15);      // out of reach it stops well short, so a miss looks like a miss
@@ -286,8 +314,8 @@
       }
       case 'hit': p = mix(g, POSE.hit, Math.exp(-t * 3.2 / d)); break;      // the guard drops and comes back; the snap itself is added below
       case 'stun': { const s = mix(POSE.stunA, POSE.stunB, 0.5 + 0.5 * Math.sin(t * 5.5)); p = t < 0.34 ? mix(POSE.hit, s, ease(t / 0.34)) : t / d > 0.86 ? mix(s, g, ease((t / d - 0.86) / 0.14)) : s; break; }      // knocked back first, then swaying
-      case 'reel': p = mix(POSE.reel, g, ease((t / d - 0.5) / 0.5)); p.air = 5 * Math.sin(Math.PI * sat(t / 0.24)); break;      // knocked off his feet for a moment
-      case 'floored': p = t / d < 0.2 ? mix(POSE.hit, POSE.floored, out(t / d / 0.2)) : mix(POSE.floored, g, ease((t / d - 0.55) / 0.45)); p.air = 9 * Math.sin(Math.PI * sat(t / 0.3)); break;
+      case 'reel': p = mix(POSE.reel, g, ease((t / d - 0.5) / 0.5)); break;      // staggered (the rules shove him back; his walking feet step under him)
+      case 'floored': p = t / d < 0.2 ? mix(POSE.hit, POSE.floored, out(t / d / 0.2)) : mix(POSE.floored, g, ease((t / d - 0.55) / 0.45)); p.hy -= 4 * Math.sin(Math.PI * sat(t / 0.4)); break;      // rocked: the knees dip, he stays on the floor
       case 'windup': p = coiled(g, out(t / 0.24), sat(t / d), Math.sin(t * 46)); break;      // he coils tighter the longer he holds it
       case 'swing': {
         // the big punch goes over the top: up past his own head and down onto yours, his whole weight behind it
@@ -299,16 +327,16 @@
       }
       case 'miss': { const u = t / d, big = f.kind === 'big', m = big ? POSE.missBig : POSE.miss, w = Math.sin(t * 13) * 0.04; p = u < 0.16 ? mix(lim(big ? POSE.swing : POSE.cross, false), m, out(u / 0.16)) : u < 0.74 ? P(Object.assign({}, m, { lean: m.lean + w, hx: m.hx + w * 30 })) : mix(m, g, ease((u - 0.74) / 0.26)); break; }      // he has hit air and stumbles after his own fist
       case 'ko': {
-        // Out: the knees give and the arms fly up, he goes over backward through the air, his back lands first,
-        // then his legs and last his arms slap down; then he lies still.
-        p = t < 0.2 ? mix(POSE.hit, POSE.koFly, out(t / 0.2)) : mix(POSE.koFly, POSE.koAir, ease((t - 0.2) / 0.3));
-        if (t > 0.5) {
-          const L = out((t - 0.5) / 0.09), A = out((t - 0.55) / 0.1), D0 = POSE.down, b2 = Math.max(0, t - 0.65);
+        // Out cold: the head goes back, the arms go slack, the knees give and he folds down backward where he stood;
+        // his back meets the floor, his head knocks on it once, and his arms drop last.
+        p = t < 0.14 ? mix(POSE.hit, POSE.koSlump, out(t / 0.14)) : mix(POSE.koSlump, POSE.koFall, ease((t - 0.14) / 0.3));
+        if (t > 0.44) {
+          const L = ease((t - 0.44) / 0.14), A = out((t - 0.5) / 0.12), D0 = POSE.down, b2 = Math.max(0, t - 0.62);
           const q = mix(p, D0, L); q.ff = mix({ v: p.ff }, { v: D0.ff }, A).v; q.nf = mix({ v: p.nf }, { v: D0.nf }, A).v; p = q;
-          const flop = 2.6 * Math.abs(Math.sin(b2 * 16)) * Math.exp(-b2 * 9);      // the arms bounce once on the floor
-          p.ff = [p.ff[0] + flop, p.ff[1]]; p.nf = [p.nf[0] + flop * 0.8, p.nf[1]];
+          const flop = 1.6 * Math.abs(Math.sin(b2 * 16)) * Math.exp(-b2 * 10); p.ff = [p.ff[0] + flop, p.ff[1]]; p.nf = [p.nf[0] + flop * 0.8, p.nf[1]];
         }
-        p.rot = (Math.PI / 2) * inn(t / 0.5); const b = t - 0.5; p.bounce = b > 0 ? 5 * Math.abs(Math.sin(b * 10)) * Math.exp(-b * 5) : 0; p.air = 7 * Math.sin(Math.PI * sat(t / 0.5));
+        p.rot = (Math.PI / 2) * inn(sat((t - 0.06) / 0.44)); const b = t - 0.5; p.bounce = b > 0 ? 2.5 * Math.abs(Math.sin(b * 12)) * Math.exp(-b * 7) : 0; p.air = 0;
+        if (t > 0.5) p.head += 0.12 * Math.sin(sat((t - 0.5) / 0.12) * Math.PI);
         break;
       }
       case 'win': {      // both arms up, then fist pumps; he laughs with his head back
@@ -362,7 +390,7 @@
     else if (tired) face = 'tired';
     p.face = face; p.pant = tired && pa > 0 ? 1 : 0;
     // a soft belly shakes after a blow, and a little with every step
-    const hs = T - f.hurt; p.sq = f.st !== 'ko' && hs < 0.14 ? 0.1 * (1 - hs / 0.14) : 0;      // squashed by the blow, for a moment
+    const hs = T - f.hurt; p.sq = f.st !== 'ko' && hs < 0.12 ? 0.03 * (1 - hs / 0.12) : 0;      // the blow goes through him (a trace of a squash, no more)
     p.jig = (hs < 0.6 ? Math.sin(hs * 40) * Math.exp(-hs * 6) * 0.14 : 0) + (rs.step || 0) * Math.sin(-f.pos * f.side / 21 * TAU * 2) * 0.03 + (f.st === 'guard' ? hop * 0.025 : 0);
     return p;
   }
@@ -415,11 +443,11 @@
       // D: across the fist, the side where the fingers curl in and the thumb lies (down when he punches, toward his own face when his fists are up)
       let D = [-U[1], U[0]]; if (D[0] * -f * 0.6 + D[1] < 0) D = [-D[0], -D[1]];
       const wr = [fi[0] - U[0] * 5 * Z, fi[1] - U[1] * 5 * Z], sl = [s[0] + (el[0] - s[0]) * 0.56, s[1] + (el[1] - s[1]) * 0.56], fc = [fi[0] + U[0] * 1.2, fi[1] + U[1] * 1.2];
-      const F = (A, B) => [fc[0] + U[0] * A * k + D[0] * B * k, fc[1] + U[1] * A * k + D[1] * B * k];      // a point on the fist, in fist units
+      const fk = k * 0.84, F = (A, B) => [fc[0] + U[0] * A * fk + D[0] * B * fk, fc[1] + U[1] * A * fk + D[1] * B * fk];      // a point on the fist, in fist units (a fist the size of a fist)
       grp([
         [cap, s[0], s[1], 6.2 * k, el[0], el[1], 5.0 * k, sk, b, lx, ly, !far, 0.9 * k, 0.52],      // the upper arm, a muscle in it
         [cap, el[0], el[1], 5.3 * k, wr[0], wr[1], 3.9 * k, sk, b, lx, ly, false, 1.15 * k, 0.24],      // the forearm: full below the elbow, narrow at the wrist
-        [oval, fc[0] - U[0] * 2.6 * k * sm, fc[1] - U[1] * 2.6 * k * sm, 6.5 * k * (1 + 0.55 * sm), 6 * k * (1 - 0.12 * sm), a, sk, b, lx, ly, !far],      // the fist (stretched while it flies)
+        [oval, fc[0] - U[0] * 2.6 * fk * sm, fc[1] - U[1] * 2.6 * fk * sm, 6.5 * fk * (1 + 0.55 * sm), 6 * fk * (1 - 0.12 * sm), a, sk, b, lx, ly, !far],      // the fist (stretched while it flies)
         [oval, s[0], s[1], (far ? 6.4 : 7.4) * k, (far ? 6.4 : 7.4) * k, 0, tp, sb, lx, ly, false],      // the sleeve over the shoulder
         [cap, s[0], s[1], 7 * k, sl[0], sl[1], 6.6 * k, tp, sb, lx, ly, false],
       ]);
@@ -429,7 +457,7 @@
         fl2(0.3, -5.2, 0.3, 3.4, b - 1);      // where the back of the hand ends and the fingers begin
         fl2(1.6, -2.6, 5.4, -2.6, b - 1); fl2(1.6, -0.2, 5.6, -0.2, b - 1); fl2(1.6, 2.2, 5.4, 2.2, b - 1);
         [-3.9, -1.4, 1].forEach((B) => { const q = F(4.2, B); px(Math.round(q[0] - 0.5), Math.round(q[1] - 0.5), sk, b + 2); });
-        const th = F(1.4, 4.2); oval(0, th[0], th[1], 3.5 * k, 1.8 * k, a, sk, b, lx, ly, false); oval(1, th[0], th[1], 3.5 * k, 1.8 * k, a, sk, b + 1, lx, ly, false);
+        const th = F(1.4, 4.2); oval(0, th[0], th[1], 3.5 * fk, 1.8 * fk, a, sk, b, lx, ly, false); oval(1, th[0], th[1], 3.5 * fk, 1.8 * fk, a, sk, b + 1, lx, ly, false);
         const nl2 = F(3.8, 4.4); px(Math.round(nl2[0] - 0.5), Math.round(nl2[1] - 0.5), sk, b + 2);      // the thumbnail
       }
       // the sleeve: its hem, and a fold where it gathers under the arm
@@ -541,7 +569,7 @@
       if (hpv <= 75) { if (lk.bald) { dot(1.5, 9.6, RI.sweat, 5); dot(5.5, 7.8, RI.sweat, 5); } else dot(7.4, 5.2, RI.sweat, 5); dot(4.4, -3.6, RI.sweat, hpv <= 45 ? 5 : 4); }
       // eye and brow: the face says what is happening to him; the brow throws a little shadow over the eye
       if (!swollen && fc !== 'out') bar(4.4, 2.5, 7.8, 2.4, sk, 2, 1);
-      if (fc === 'out') { bar(4.8, 2.6, 7.6, -0.4, ink, 0, 1); bar(4.8, -0.4, 7.6, 2.6, ink, 0, 1); }      // out cold
+      if (fc === 'out') { bar(4.6, 0.6, 7.6, 1.1, ink, 0, 1); bar(4.8, 1.8, 7.2, 2.2, sk, 1, 1); }      // out cold: eyes shut, the lids heavy
       else if (fc === 'hurt') { bar(4.8, 2.6, 7.4, 1.2, ink, 0, 1); bar(7.4, 1.2, 4.8, -0.2, ink, 0, 1); }      // squeezed shut
       else if (fc === 'happy') { bar(4.6, 0.6, 6.0, 2.2, ink, 0, 1); bar(6.0, 2.2, 7.4, 0.6, ink, 0, 1); }
       else if (p.eye > 0.5 || fc === 'daze' || fc === 'tired' || swollen) bar(4.6, swollen ? 0.6 : 0.8, 7.8, swollen ? 0.6 : 0.4, ink, 1, 1);
@@ -590,20 +618,19 @@
   function burst(q, T) {
     const [x, y] = q.pos, a = q.a, u = a / q.life, s = q.seed, big = q.big, d = q.side;
     if (q.type === 'hit' || q.type === 'ko') {
-      const n = big ? 10 : 7, R0 = (big ? 9 : 6) + u * (big ? 40 : 24), len = (big ? 15 : 9) * (1 - u);
+      const n = big ? 6 : 0, R0 = (big ? 8 : 5) + u * (big ? 30 : 18), len = (big ? 10 : 6) * (1 - u);
       // the blow itself: a four-pointed star for an instant, and for a hard one a ring that runs outward
       if (a < 0.09) {
-        const L = (big ? 24 : 14) * (0.6 + a / 0.09 * 0.4), r = big ? 6 : 4;
+        const L = (big ? 14 : 8) * (0.6 + a / 0.09 * 0.4), r = big ? 4 : 3;
         for (let i = -L; i <= L; i++) { const w = Math.round((1 - Math.abs(i) / L) * (big ? 4 : 3)); for (let q = -w; q <= w; q++) { px(Math.round(x + i), Math.round(y + q), RI.white, 5); px(Math.round(x + q), Math.round(y + i * 0.8), RI.white, 5); } }
         for (let yy = -r; yy <= r; yy++) for (let xx = -r; xx <= r; xx++) if (xx * xx + yy * yy <= r * r) px(Math.round(x + xx), Math.round(y + yy), RI.white, 5);
       }
-      if (big) { const rr = 10 + u * 52, m = 40; for (let i = 0; i < m; i++) { const an = i / m * TAU; if (hash(i, s + 21) < 1 - u * 0.8) px(Math.round(x + Math.cos(an) * rr), Math.round(y + Math.sin(an) * rr * 0.92), u < 0.45 ? RI.white : RI.gold, u < 0.45 ? 5 : 4); } }
       for (let i = 0; i < n; i++) {
         const an = (i + hash(i, s) * 0.7) / n * TAU, c = Math.cos(an), sn = Math.sin(an), r1 = R0 * (0.7 + hash(i, s + 3) * 0.5);
         ln(x + c * r1, y + sn * r1, x + c * (r1 + len), y + sn * (r1 + len), u < 0.35 ? RI.white : RI.gold, u < 0.35 ? 5 : u < 0.7 ? 4 : 3, big && u < 0.5 ? 2 : 1);
       }
       // sweat flies off the head, away from the fist
-      for (let i = 0; i < (big ? 14 : 6); i++) {
+      for (let i = 0; i < (big ? 20 : 9); i++) {
         const vx = d * (50 + hash(i, s + 9) * 150), vy = -(30 + hash(i, s + 11) * 150), sx = x + d * 6 + vx * a, sy = y - 4 + vy * a + 420 * a * a;
         px(Math.round(sx), Math.round(sy), RI.sweat, 5); px(Math.round(sx - d), Math.round(sy - 1), RI.sweat, 4); if (big && i % 2) { px(Math.round(sx + 1), Math.round(sy), RI.sweat, 5); px(Math.round(sx), Math.round(sy + 1), RI.sweat, 4); }
       }
@@ -635,8 +662,8 @@
   // on the wall behind it and on the floor under it, the far corners dark. The rings close in as the fight nears its end and while he winds up;
   // after the knockout they turn warm (you won) or go down (you lost).
   function room(C, L, kt, ramp, dim, clock) {
-    const R = RI[ramp], col = (s) => COL32[R * 6 + clamp(s - dim, 0, 5)], fy = C.fy, cy = C.oy + FLOOR - 96, cx = L.wx;
-    const ring = [[300, 262], [230, 186], [184, 148], [140, 112]].map(([a, b]) => [a * kt, b * kt]);      // levels 1 to 4 on the wall; outside them 0
+    const R = RI[ramp], col = (s) => COL32[R * 6 + clamp(s - dim, 0, 5)], fy = C.fy, cy = Math.round(L.y + (fy - L.y) * 0.62), cx = L.wx;
+    const ring = [[262, 250], [204, 196], [160, 154], [122, 116]].map(([a, b]) => [a * kt, b * kt]);      // levels 1 to 4 on the wall; outside them 0
     const lv = [0, 1, 2, 3, 4, 5].map(col), y0 = L.y + 8, half0 = 11, half1 = 104 * kt;
     for (let y = 0; y < fy; y++) {
       const row = y * W, dy = y + 0.5 - cy, up = y >= fy - 2 ? 1 : 0;      // the bottom two rows: the skirting catches the light
@@ -664,7 +691,7 @@
   }
   // the lamp: it hangs over the middle of the floor (x0: the middle of the floor on screen), high above the men, and swings by sway after a hard blow.
   // wx, fx: where its light lands on the wall and on the floor.
-  function lamp(x0, Y, sway) { const y = Math.round(Y - 232 * Z); return { px: x0, x: x0 + sway * 0.35, y, wx: x0 + sway, fx: x0 + sway * 0.5, tilt: -Math.atan2(sway * 0.35, Math.max(40, y)) }; }
+  function lamp(x0, Y, sway, off) { const y = Math.round(Math.max(60, Y - 204 * Z)); return { px: x0, x: x0 + sway * 0.55, y, wx: x0 + sway, fx: x0 + sway * 0.6, tilt: -Math.atan2(sway * 0.55, Math.max(40, y)), off: !!off }; }
   function lampDraw(L) {
     const c = Math.cos(L.tilt), s = Math.sin(L.tilt), Q = (dx, dy) => [L.x + dx * c - dy * s, L.y + dx * s + dy * c];
     { const q = Q(0, -12); ln(L.px, -1, q[0], q[1], RI.ink, 1, 1); }      // the cord
@@ -677,7 +704,7 @@
     }
     { const a = Q(-14, 4), b = Q(14, 4); ln(a[0], a[1], b[0], b[1], RI.gold, 4, 1); }      // the rim, lit from inside
     { const q = Q(0, -13); for (let yy = -1; yy <= 1; yy++) for (let xx = -1; xx <= 1; xx++) px(Math.round(q[0]) + xx, Math.round(q[1]) + yy, RI.char, 1); }      // the socket
-    const b0 = Q(0, 7); for (let y = -4; y <= 4; y++) for (let x = -5; x <= 5; x++) { const d = (x * x) / 23 + (y * y) / 13; if (d <= 1) px(Math.round(b0[0]) + x, Math.round(b0[1]) + y, d > 0.55 ? RI.gold : RI.cream, 5); }
+    const b0 = Q(0, 7); for (let y = -4; y <= 4; y++) for (let x = -5; x <= 5; x++) { const d = (x * x) / 23 + (y * y) / 13; if (d <= 1) px(Math.round(b0[0]) + x, Math.round(b0[1]) + y, d > 0.55 ? RI.gold : RI.cream, L.off ? 2 : 5); }
   }
   // where a spark sits: on the guard, between face and fist, or on the face
   function place(q, mr, hr) { if (q.pos) return; const v = q.side < 0 ? mr : hr, w = q.side < 0 ? hr : mr; q.pos = q.type === 'guard' ? [(v.fistF[0] + w.face[0]) / 2 + q.side * -6, v.fistF[1] + 2] : q.type === 'crack' ? [(v.face[0] + w.fistN[0]) / 2, (v.face[1] + w.fistN[1]) / 2 + 4] : [v.face[0], v.face[1]]; }
@@ -685,10 +712,30 @@
   function record(rs, s) { if (rs.tape.length > 600) return; rs.tape.push(s); if (!s.ko && rs.tape.length > 90) rs.tape.shift(); }
   function fxCopy(sc) { return sc.fx.map((q) => ({ type: q.type, side: q.side, a: q.a, life: q.life, big: q.big, seed: q.seed, pos: q.pos ? q.pos.slice() : null })); }
   function inkRays(pos, seed) { for (let i = 0; i < 24; i++) { const an = (i + hash(i, seed) * 0.8) / 24 * TAU, c = Math.cos(an), s = Math.sin(an), r0 = 30 + hash(i, seed + 4) * 40, len = 90 + hash(i, seed + 8) * 120; ln(pos[0] + c * r0, pos[1] + s * r0, pos[0] + c * (r0 + len), pos[1] + s * (r0 + len), RI.ink, 0, i % 3 ? 1 : 2); } }
-  // The lamp throws the men's shadows on the wall behind them: each a little larger, lower and further out than the man, away from the lamp.
-  function wallShadows(me, him, L) {
-    const k = 1.22, z0 = Z, pr = (o) => Object.assign({}, o, { X: L.x + (o.X - L.x) * k, Y: L.y + (o.Y - L.y) * k });
-    SIL = 1; SID++; Z = z0 * k; fighter(pr(me)); fighter(pr(him)); Z = z0; SIL = 0;
+  // the bulb lights the men: brightest within 105 units of it (heads, shoulders, raised fists), a step darker beyond 160 (shins, shoes)
+  function lightMen(L, off) { LP = { x: L.x, y: L.y + 7 }; LR1 = (105 * Z) * (105 * Z); LR2 = (160 * Z) * (160 * Z); LDIM = off ? -1 : 0; }
+  // The lamp throws the men's shadows on the wall behind them: each 1.3 times larger, lower and further out than the man, away from the lamp,
+  // two steps dark. Worked out backward once the men are drawn: a pixel of the wall (not of a man) is in shadow when the line from the bulb
+  // through it, brought back to the men (1/1.3 of the way), lands on a pixel of a man drawn this frame. The same shape as drawing both men
+  // again 1.3 times larger, at a fraction of the cost. yEnd: the wall ends here (the floor has its own shadows).
+  function wallShadows(L, yEnd) {
+    if (BX1 < BX0) return;
+    const k = 1.3, ik = 1 / k, lx = L.x, ly = L.y, pad = 6;
+    const y0 = Math.max(0, Math.floor(ly + (BY0 - pad - ly) * k)), y1 = Math.min(FH - 1, yEnd - 1, Math.ceil(ly + (BY1 + pad - ly) * k));
+    const src = (x) => Math.floor(lx + (x + 0.5 - lx) * ik);      // the pixel of the men's row that a pixel of the wall's row looks back to
+    for (let y = y0; y <= y1; y++) {
+      const sy = Math.floor(ly + (y + 0.5 - ly) * ik); if (sy < 0 || sy >= FH || RMAX[sy] < RMIN[sy]) continue;      // nothing of the men on that row
+      const srow = sy * W, row = y * W, e = Math.min(W - 1, RMAX[sy] + pad);
+      // each run of the men's pixels on that row throws one run of shadow on the wall's row
+      for (let sx = Math.max(0, RMIN[sy] - pad); sx <= e; sx++) {
+        if (FIG[srow + sx] <= FIG0) continue;
+        let s1 = sx; while (s1 < e && FIG[srow + s1 + 1] > FIG0) s1++;
+        let xa = Math.ceil(lx + (sx - lx) * k - 0.5), xb = Math.ceil(lx + (s1 + 1 - lx) * k - 0.5) - 1;
+        while (src(xa - 1) >= sx) xa--; while (src(xa) < sx) xa++; while (src(xb + 1) <= s1) xb++; while (src(xb) > s1) xb--;      // exactly the wall pixels that look back into the run
+        for (let x = Math.max(0, xa), xe = Math.min(W - 1, xb); x <= xe; x++) { const i = row + x; if (FIG[i] <= FIG0) F32[i] = darker2(F32[i]); }
+        sx = s1;
+      }
+    }
   }
   // and on the floor: a pool of shadow under each man, pushed a little away from the lamp; long when he lies down
   function floorShadows(pX, eX, Y, pp, ep, L) {
@@ -700,10 +747,10 @@
     const rp = rs.rp, seg = rp.seg, s = seg[Math.min(seg.length - 1, Math.floor(rp.u))], Y = s.Y, VH = C.VH;
     const k0 = seg.find((q) => q.ko) || s, wc = (k0.P.pos + k0.E.pos) / 2 + (sc.state === 'won' ? 10 : -10);      // a little toward the man going down: he falls away
     // as he goes over, the replay's camera eases back out to where the live one was, so the man lying on the floor fits in the picture
-    const Lo = sc.state === 'won' ? s.ep : s.pp, w = ease((Math.abs(Lo.rot || 0) - 0.12) / 0.75), R0 = 2.05, RZ = R0 + (s.Z - R0) * w, r = RZ / s.Z;
+    const Lo = sc.state === 'won' ? s.ep : s.pp, w = ease((Math.abs(Lo.rot || 0) - 0.12) / 0.75), R0 = 2.4, RZ = R0 + (s.Z - R0) * w, r = RZ / s.Z;
     Z = RZ;
     const pX = (180 + (s.P.pos - wc) * R0 + s.qP * r) * (1 - w) + s.pXl * w, eX = (180 + (s.E.pos - wc) * R0 + s.qE * r) * (1 - w) + s.eXl * w;
-    const L = lamp((180 - wc * R0) * (1 - w) + s.lx0 * w, Y, s.sway);
+    const L = lamp((180 - wc * R0) * (1 - w) + s.lx0 * w, Y, s.sway, s.off);
     const me = { X: pX, Y, f: 1, pose: s.pp, look: LOOK[0], T: 0, hp: s.P.hp }, him = { X: eX, Y, f: -1, pose: s.ep, look: LOOK[1], T: 0, hp: s.E.hp };
     const at = (q) => { if (!q.pos) return null; const was = q.side < 0 ? s.pXl : s.eXl, now = q.side < 0 ? pX : eX; return Object.assign({}, q, { pos: [now + (q.pos[0] - was) * r, Y - (Y - q.pos[1]) * r] }); };
     if (s.imp) {
@@ -712,12 +759,14 @@
       const q = s.fx.find((e) => e.type === 'ko') || s.fx.find((e) => e.big && e.type === 'hit'), m = q && at(q);
       if (m) inkRays(m.pos, m.seed);
     } else {
-      if (s.flash) F32.set(C.flash32); else room(C, L, s.kt, s.ramp, s.dim, s.clock);
-      CLIP = Y - 28; wallShadows(me, him, L); CLIP = 9999;
+      room(C, L, s.kt, s.ramp, s.dim + (s.off ? 1 : 0), s.clock);
       floorShadows(pX, eX, Y, s.pp, s.ep, L);
       lampDraw(L);
       const dr = (o, l) => { LIFT = l ? 1 : 0; fighter(o); LIFT = 0; };
+      lightMen(L, s.off); clearMen();
       if (s.himFirst) { dr(him, s.lE); dr(me, s.lP); } else { dr(me, s.lP); dr(him, s.lE); }
+      LP = null; LDIM = 0;
+      wallShadows(L, Y - 28);
       s.fx.forEach((q) => { const m = at(q); if (m) burst(m, 0); });
     }
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.putImageData(C.img, 0, 0); ui(sc, ctx, C);
@@ -725,7 +774,7 @@
   function frame(sc, ctx) {
     const VH = sc.H; if (!C || C.VH !== VH) C = build(VH, ctx);
     const man = () => ({ st: '', t: 0, from: null, pose: null, step: 0, half: 0, landed: true, drip: 0.5 });
-    if (!C.rs || C.rs.sc !== sc) C.rs = { sc, pb: 0, T: sc.t, man: [man(), man()], z: 1.3, kick: 0, flash: 0, imp: 0, rays: [], dust: [], drops: [], clock: 0, last: performance.now(), thud: 0, countWas: 0, countAt: -9, kt: 1, ramp: 'slate', dim: 0, tape: [], rp: null, replayed: false, calls: [], cnt: { cuts: sc.cuts, broken: sc.broken }, eSt: sc.e.st, swayA: 0, swayP: 0, camD: 0, cx: (sc.p.pos + sc.e.pos) / 2 };
+    if (!C.rs || C.rs.sc !== sc) C.rs = { sc, pb: 0, T: sc.t, man: [man(), man()], z: 1.3, kick: 0, flash: 0, imp: 0, rays: [], dust: [], drops: [], clock: 0, last: performance.now(), thud: 0, countWas: 0, countAt: -9, kt: 1, ramp: 'room', dim: 0, tape: [], rp: null, replayed: false, calls: [], cnt: { cuts: sc.cuts, broken: sc.broken }, eSt: sc.e.st, swayA: 0, swayP: 0, camD: 0, cx: (sc.p.pos + sc.e.pos) / 2 };
     const rs = C.rs, T = sc.t, oy = C.oy, P0 = sc.p, E0 = sc.e, dT = clamp(T - rs.T, 0, 0.05); rs.T = T;
     // the picture's own clock runs on while a hit holds the fight still
     const now = performance.now(), dR = window.Studio.fixed ? 1 / 60 : clamp((now - rs.last) / 1000, 0, 0.05); rs.last = now; rs.clock += dR;
@@ -739,23 +788,33 @@
     sc.fx.forEach((q) => {
       if (q.met) return; q.met = true;
       if (q.big) {
-        rs.kick = Math.max(rs.kick, q.type === 'ko' ? 0.2 : 0.11); rs.flash = q.type === 'ko' ? 0.1 : 0.05; rs.swayA = Math.min(16, rs.swayA + (q.type === 'ko' ? 12 : 7)); rs.rays.push({ q, a: 0, life: q.type === 'ko' ? 0.5 : 0.26 });
+        rs.kick = Math.max(rs.kick, q.type === 'ko' ? 0.2 : 0.11); rs.flick = q.type === 'ko' ? 0.42 : 0.26; rs.swayA = Math.min(26, rs.swayA + (q.type === 'ko' ? 14 : 9));
         if (q.type === 'ko' || (q.type === 'hit' && q.side < 0 && E0.st === 'swing')) rs.imp = q.type === 'ko' ? 0.07 : 0.05;
-      } else if (q.type === 'hit') rs.kick = Math.max(rs.kick, 0.035);
+      } else if (q.type === 'hit') { rs.kick = Math.max(rs.kick, 0.035); rs.swayA = Math.min(26, rs.swayA + 3.5); }
+      else if (q.type === 'guard') rs.swayA = Math.min(26, rs.swayA + 1.5);
     });
-    rs.kick -= rs.kick * Math.min(1, dR * 8); rs.flash -= dR;
-    rs.swayA *= Math.exp(-dR * 0.7); rs.swayP += dR * 3.4; const sway = rs.swayA * Math.sin(rs.swayP);      // the lamp above swings after a hard blow: its light one way, the shadows the other
+    rs.kick -= rs.kick * Math.min(1, dR * 8); rs.flick = Math.max(0, (rs.flick || 0) - dR);
+    // The lamp swings with every blow, a hard one most: its light swings one way, the men's shadows the other, and their lit sides with it.
+    // A hard blow also makes the bulb flicker: for two or three short moments the room and the men go a step darker.
+    rs.swayA *= Math.exp(-dR * 0.6); rs.swayP += dR * 3.4; const sway = rs.swayA * Math.sin(rs.swayP), off = rs.flick > 0 && Math.floor(rs.flick * 28) % 3 === 0;
     // The view: close on the two men (ZC), pulling back only as far as it must to keep both in with room behind their backs;
     // it creeps closer while he winds up, and after a knockout it steps back so the man on the floor fits.
     const over = sc.state === 'won' || sc.state === 'lost', wind = E0.st === 'windup' ? sat(E0.t / E0.dur) : 0;
-    const fit = 336 / (E0.pos - P0.pos + 92), want = over ? 1.3 + (sc.endT < 1.5 ? 0.1 : 0.03) : Math.min(ZC, fit) + 0.08 * wind;
+    // how far each man's head sticks out behind his feet in this frame's pose, plus room for the head itself: 12 units of head and 24 of air
+    // (poseOf only reads, so asking it here as well as below is safe)
+    const back = (f, n, blk) => { const p = poseOf(f, sc, { block: blk, step: rs.man[n].step }); return Math.max(0, -(p.hx + Math.sin(p.lean) * 46 + Math.sin(p.lean + p.head) * 13)) + 36; };
+    const gap = E0.pos - P0.pos, bL = Math.max(44, back(P0, 0, rs.pb)), bR = Math.max(44, back(E0, 1, 0));
+    const fit = 336 / (gap + 88), want = over ? 1.3 + (sc.endT < 1.5 ? 0.1 : 0.03) : Math.min(ZC, fit) + 0.08 * wind;
     rs.z += (want - rs.z) * (snap ? 1 : Math.min(1, dR * (over ? 3 : 6)));
+    // never so close that a man thrown back is cut off: at most the view that holds both men and the room behind their backs.
+    // That limit holds at once (on a blow that throws him back the view jumps out, part of the hit); after it the view eases in again.
+    if (!over) { const cap = (W - 8) / (gap + bL + bR); if (rs.z + rs.kick > cap) rs.z = cap - rs.kick; }
     Z = rs.z + rs.kick;
     // the light closes in as the fight nears its end and while he winds up; after the knockout it turns warm, or goes down
     const end = over, won = sc.state === 'won';      // the light changes on the knockout itself, behind the impact frame
     const ktWant = end ? (won ? 1.1 : 0.72) : (0.74 + 0.26 * Math.min(P0.hp, E0.hp) / 100) * (1 - 0.2 * wind);
     rs.kt += (ktWant - rs.kt) * (snap ? 1 : Math.min(1, dR * 5));
-    rs.ramp = end && won ? 'amber' : 'slate'; rs.dim = end && !won ? 1 : 0;
+    rs.ramp = end && won ? 'amber' : 'room'; rs.dim = end && !won ? 1 : 0;
     const WC = (s) => COL32[RI[rs.ramp] * 6 + clamp(s - rs.dim, 0, 5)];
     // once the fallen man is down, the knockout plays again: slower, closer, between black bars
     if (over && !rs.replayed && sc.endT > 1.45) { rs.replayed = true; const k = rs.tape.findIndex((q) => q.ko); if (k >= 0) rs.rp = { seg: rs.tape.slice(Math.max(0, k - 40), k + 100), u: 0, ko: Math.min(40, k) }; }
@@ -765,23 +824,20 @@
     // where the two stand: the view follows the point between them
     const mid = (P0.pos + E0.pos) / 2; rs.cx += (mid - rs.cx) * (snap ? 1 : Math.min(1, dR * 5));
     let px0 = 180 + (P0.pos - rs.cx) * Z, ex0 = 180 + (E0.pos - rs.cx) * Z;
-    {      // the view never pushes a man out of the picture; a man thrown back, head first, needs more room
-      // how far his head sticks out behind his feet in his last pose, plus room for the head itself: 12 units of head and 24 of air
-      // (worked out from this frame's pose: poseOf only reads, so asking it twice is safe)
-      const back = (f, n, blk) => { const p = poseOf(f, sc, { block: blk, step: rs.man[n].step }); return Math.max(0, -(p.hx + Math.sin(p.lean) * 46 + Math.sin(p.lean + p.head) * 13)) + 36; };
-      const mL = Math.max(44, back(P0, 0, rs.pb)) * Z, mR = Math.max(44, back(E0, 1, 0)) * Z;
-      const d = ex0 > W - mR ? W - mR - ex0 : px0 < mL ? mL - px0 : 0;
-      if (snap || (d !== 0 && Math.sign(d) !== -Math.sign(rs.camD) && Math.abs(d) > Math.abs(rs.camD))) rs.camD = d;      // more room needed: at once (on a hard blow the jump is part of the hit)
-      else rs.camD += (d - rs.camD) * Math.min(1, dR * 6);      // less: ease back
+    {      // the view never pushes a man out of the picture: of the shifts that keep both in with room behind their backs (lo to hi),
+      // the one nearest the middle; outside them it moves in at once (on a hard blow the jump is part of the hit), inside them it eases
+      const lo = bL * Z - px0, hi = W - bR * Z - ex0, dw = lo > hi ? (lo + hi) / 2 : clamp(0, lo, hi);
+      rs.camD = snap ? dw : rs.camD + (dw - rs.camD) * Math.min(1, dR * 6);
+      rs.camD = lo > hi ? dw : clamp(rs.camD, lo, hi);
       px0 += rs.camD; ex0 += rs.camD;
     }
     // a man going down has to land inside the picture: both are moved together, like a camera, so he does not slide across the floor
-    if (E0.st === 'ko') { const d = (Math.min(ex0, 354 - 150 * Z) - ex0) * inn(E0.t / 0.5); ex0 += d; px0 = clamp(px0 + d, 42, ex0 - 46 * Z); }
-    if (P0.st === 'ko') { const d = (Math.max(px0, 6 + 150 * Z) - px0) * inn(P0.t / 0.5); px0 += d; ex0 = clamp(ex0 + d, px0 + 46 * Z, 318); }
+    if (E0.st === 'ko') { const d = (Math.min(ex0, 354 - 132 * Z) - ex0) * inn(E0.t / 0.5); ex0 += d; px0 = clamp(px0 + d, 42, ex0 - 46 * Z); }
+    if (P0.st === 'ko') { const d = (Math.max(px0, 6 + 132 * Z) - px0) * inn(P0.t / 0.5); px0 += d; ex0 = clamp(ex0 + d, px0 + 46 * Z, 318); }
     // the man who has just been hit shakes while the picture holds still
     const x0 = (px0 - P0.pos * Z + ex0 - E0.pos * Z) / 2;      // the middle of the floor on screen
     const quiver = (f) => (sc.freeze > 0 && f.hurt === T ? (Math.floor(rs.clock * 40) % 2 ? 1 : -1) * (sc.freeze > 0.07 ? 3 : 2) : 0);
-    const SOFT = { punch: 0.06, guard: 0.09, windup: 0.08, swing: 0, win: 0.12 }, AIR = { reel: 0.24, floored: 0.3, ko: 0.5 };
+    const SOFT = { punch: 0.06, guard: 0.09, windup: 0.08, swing: 0, win: 0.12 }, AIR = { ko: 0.5 };      // only a man knocked out goes down to the floor
     const posed = (f, n, block, x) => {
       const m = rs.man[n];
       m.step += ((Math.abs(f.walk) > 1 || Math.abs(f.vel) > 14 ? 1 : 0) - m.step) * Math.min(1, dT * 12);
@@ -805,7 +861,7 @@
     // the one who is hitting stands in front
     const himFirst = P0.st === 'punch' || P0.st === 'win' || E0.st === 'ko' || E0.st === 'hit' || E0.st === 'stun' || E0.st === 'reel' || E0.st === 'recoil' || E0.st === 'miss';
     const lP = T - P0.hurt < 0.05 && P0.st !== 'ko', lE = T - E0.hurt < 0.05 && E0.st !== 'ko';
-    const shot = (imp) => ({ pp, ep, pXl: me.X, eXl: him.X, qP, qE, Z, Y, P: { pos: P0.pos, hp: P0.hp }, E: { pos: E0.pos, hp: E0.hp }, fx: fxCopy(sc), imp, flash: rs.flash > 0, kt: rs.kt, ramp: rs.ramp, dim: rs.dim, sway, clock: rs.clock, lx0: x0, himFirst, lP, lE, ko: over });
+    const shot = (imp) => ({ pp, ep, pXl: me.X, eXl: him.X, qP, qE, Z, Y, P: { pos: P0.pos, hp: P0.hp }, E: { pos: E0.pos, hp: E0.hp }, fx: fxCopy(sc), imp, flash: false, off, kt: rs.kt, ramp: rs.ramp, dim: rs.dim, sway, clock: rs.clock, lx0: x0, himFirst, lP, lE, ko: over });
 
     // the impact frame: for the knockout and his big punch landing, a few frames in two tones only, black figures on a white wall
     if (rs.imp > 0) {
@@ -820,33 +876,20 @@
       return;
     }
 
-    const L = lamp(x0, Y, sway);
-    if (rs.flash > 0) F32.set(C.flash32); else room(C, L, rs.kt, rs.ramp, rs.dim, rs.clock);
+    const L = lamp(x0, Y, sway, off);
+    room(C, L, rs.kt, rs.ramp, rs.dim + (off ? 1 : 0), rs.clock);
 
-    // behind the men: lines flying out from a hard blow, speed lines behind a man thrown back or lunging, and their two shadows on the wall
-    CLIP = wallEnd;
-    rs.rays.forEach((r) => {
-      r.a += dR; if (!r.q.pos) return; const u = r.a / r.life, [x, y] = r.q.pos, n = 18;
-      for (let i = 0; i < n; i++) { const an = (i + hash(i, r.q.seed) * 0.8) / n * TAU, c = Math.cos(an), s = Math.sin(an), r0 = 46 + u * 130 + hash(i, r.q.seed + 4) * 30, len = (60 + hash(i, r.q.seed + 8) * 70) * (1 - u); ln(x + c * r0, y + s * r0, x + c * (r0 + len), y + s * (r0 + len), RI[rs.ramp], rs.flash > 0 ? 3 : u < 0.4 ? 5 : 4, u < 0.5 ? 2 : 1); }
-    });
-    rs.rays = rs.rays.filter((r) => r.a < r.life);
-    const streak = (f, x, dir, k) => { for (let i = 0; i < 7; i++) { const yy = Y - (24 + hash(i, f.side + 7) * 118) * Z / 1.3, len = (26 + hash(i, f.side + 9) * 48) * k, x0 = x - dir * (34 * Z + hash(i, f.side + 3) * 24); ln(x0, yy, x0 - dir * len, yy, RI[rs.ramp], 5, 1); } };
-    if (E0.st === 'swing' && E0.t < E_SWING + 0.08) streak(E0, ex0, -1, 1);
-    [[P0, px0], [E0, ex0]].forEach(([f, x]) => { const air = AIR[f.st]; if (air && f.t < air + 0.1) streak(f, x, f.side, 1 - f.t / (air + 0.1)); });
-    wallShadows(me, him, L);
-    CLIP = 9999;
+    // under the men their shadows on the floor; their shadows on the wall come once they are drawn
     floorShadows(me.X, him.X, Y, pp, ep, L);
     lampDraw(L);
     let mr, hr;
     const draw = (o, f) => { LIFT = T - f.hurt < 0.05 && f.st !== 'ko' ? 1 : 0; const r = fighter(o); LIFT = 0; return r; };
+    lightMen(L, off); clearMen();
     if (himFirst) { hr = draw(him, E0); mr = draw(me, P0); } else { mr = draw(me, P0); hr = draw(him, E0); }
+    LP = null; LDIM = 0;
+    wallShadows(L, wallEnd);
     rs.me = mr; rs.him = hr;
 
-    // stars round the head of a man who is open, and of a man who is out
-    [[P0, mr], [E0, hr]].forEach(([f, r]) => {
-      if (f.st === 'stun' || (f === E0 && (f.st === 'recoil' || f.st === 'miss') && f.t > 0.08)) for (let i = 0; i < 3; i++) { const an = rs.clock * 7 + i * TAU / 3; star(r.top[0] + Math.cos(an) * 13, r.top[1] - 7 + Math.sin(an) * 4, RI.gold, Math.sin(an) > 0 ? 5 : 4); }
-      if (f.st === 'ko' && f.t > 0.7) for (let i = 0; i < 3; i++) { const an = rs.clock * 5 + i * TAU / 3; star(r.head[0] + Math.cos(an) * 17, r.head[1] - 13 + Math.sin(an) * 5, RI.gold, Math.sin(an) > 0 ? 5 : 4); }
-    });
     // sweat drips from a man who is tiring
     [[P0, mr, 0], [E0, hr, 1]].forEach(([f, r, n]) => {
       const m = rs.man[n]; if (f.hp > 60 || f.st === 'ko' || f.st === 'win') return;
@@ -923,13 +966,19 @@
     if (sc.state === 'playing' && sc.wait <= 0) {
       // the big punch is on its way
       if (E0.st === 'windup' && rs.him) { const on = Math.floor(T * 12) % 2; text(ctx, '!', rs.him.top[0], rs.him.top[1] - 44, 5, on ? '#ffd23a' : '#ec5550'); }
-      if (sc.count >= 2 && T - sc.countT < 0.7) { const pop = rs.clock - rs.countAt < 0.09; text(ctx, sc.count + ' HITS', 180, C.oy + (pop ? 166 : 170), pop ? 4 : 3, pop ? '#fff4a8' : '#ffd23a'); }
+      // he is open: a gold arrow over his head (a sign of the game, not stars in the room)
+      if (rs.him && (E0.st === 'stun' || ((E0.st === 'recoil' || E0.st === 'miss') && E0.t > 0.08))) {
+        const x = Math.round(rs.him.top[0]), y = Math.round(rs.him.top[1] - 26 - Math.abs(Math.sin(rs.clock * 7)) * 5);
+        ctx.fillStyle = '#04030a'; for (let r = 0; r < 7; r++) ctx.fillRect(x - 8 + r, y + r - 1, 17 - r * 2, 3);
+        ctx.fillStyle = Math.floor(rs.clock * 8) % 2 ? '#ffd23a' : '#fff4a8'; for (let r = 0; r < 6; r++) ctx.fillRect(x - 6 + r, y + r, 13 - r * 2, 1);
+      }
+      if (sc.count >= 2 && T - sc.countT < 0.7) { const pop = rs.clock - rs.countAt < 0.09; text(ctx, sc.count + ' HITS', 180, C.oy + (pop ? 104 : 108), pop ? 4 : 3, pop ? '#fff4a8' : '#ffd23a'); }
       if (sc.note && T - sc.note.t < 0.5 && rs.me && rs.him) { const a = (T - sc.note.t) / 0.5; text(ctx, 'MISS', clamp((rs.me.top[0] + rs.him.top[0]) / 2, 30, 330), Math.min(rs.me.top[1], rs.him.top[1]) - 18 - a * 8, 2, '#e6e6f0'); }
-      if (sc.msg) sc.msg.text.split('|').forEach((l, i) => text(ctx, l, 180, C.oy + 148 + i * 18, 2, '#fff8ea'));
+      if (sc.msg) { const ls = sc.msg.text.split('|'), w = Math.max(...ls.map((l) => l.length)) * 12 + 14; ctx.globalAlpha = 0.55; ctx.fillStyle = '#04030a'; ctx.fillRect(Math.round(180 - w / 2), C.oy + 130, w, ls.length * 18 + 8); ctx.globalAlpha = 1; ls.forEach((l, i) => text(ctx, l, 180, C.oy + 136 + i * 18, 2, '#fff8ea')); }      // on a quiet dark band, so the lamp behind does not get in the way
       rs.calls = rs.calls.filter((c) => rs.clock - c.at < 0.8);
       rs.calls.forEach((c) => { const r = c.who ? rs.him : rs.me; if (!r) return; const age = rs.clock - c.at, pop = age < 0.08, k = pop && c.text.length <= 8 ? 4 : 3, half = c.text.length * 3 * k; text(ctx, c.text, clamp(r.top[0], half + 4, W - half - 4), r.top[1] - 50 - k * 4 - age * 16, k, pop ? '#ffffff' : c.col); });      // above his head, never off the screen
     }
-    if (sc.state === 'playing' && sc.wait > 0) text(ctx, sc.wait > 0.45 ? 'FIGHT ' + sc.level : 'GO!', 180, C.oy + 146, 4, '#ffd23a');
+    if (sc.state === 'playing' && sc.wait > 0) text(ctx, sc.wait > 0.45 ? 'FIGHT ' + sc.level : 'GO!', 180, C.oy + 124, 4, '#ffd23a');
     if (sc.state === 'ready') {
       ctx.globalAlpha = 0.62; ctx.fillStyle = '#04030a'; ctx.fillRect(0, 0, W, VH); ctx.globalAlpha = 1;
       const y = C.oy + 96;
@@ -939,7 +988,7 @@
       text(ctx, 'HIS GUARD IS UP TOO.', 180, y + 142, 2, '#e6e6f0'); text(ctx, 'HIT HIM WHEN HE STAGGERS,', 180, y + 160, 2, '#e6e6f0');
       text(ctx, 'MISSES, OR WINDS UP.', 180, y + 178, 2, '#e6e6f0'); text(ctx, 'KEYS: ARROWS, DOWN, SPACE', 180, y + 208, 2, '#9494a8');
       if (Math.floor(T * 2.2) % 2 === 0) text(ctx, 'TAP TO FIGHT', 180, y + 276, 3, '#fff8ea');
-      text(ctx, 'VERSION 8', 180, VH - 96, 1, '#9494a8', null);
+      text(ctx, 'VERSION 9', 180, VH - 96, 1, '#9494a8', null);
     }
     if (sc.state === 'won' || sc.state === 'lost') {
       const a = sc.endT, won = sc.state === 'won';
