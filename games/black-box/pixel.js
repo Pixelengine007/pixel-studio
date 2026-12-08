@@ -65,7 +65,7 @@
       const i = y * W + x; b.R[i] = typeof ramp === 'number' ? ramp : RI[ramp]; b.S[i] = clamp(sh, 0, 5); b.EM[i] = em; b.ID[i] = id;
       if (id) { const bx = b.box[id] || (b.box[id] = [x, y, x, y]); if (x < bx[0]) bx[0] = x; if (y < bx[1]) bx[1] = y; if (x > bx[2]) bx[2] = x; if (y > bx[3]) bx[3] = y; }
     };
-    b.rect = (x, y, w, h, ramp, sh, id, em) => { for (let py = Math.max(0, Math.round(y)); py < Math.min(H, Math.round(y + h)); py++) for (let px = Math.max(0, Math.round(x)); px < Math.min(W, Math.round(x + w)); px++) b.put(px, py, ramp, typeof sh === 'function' ? sh(px, py) : sh, id, em); };
+    b.rect = (x, y, w, h, ramp, sh, id, em) => { for (let py = Math.max(b.band ? b.band[0] : 0, Math.round(y)); py < Math.min(b.band ? b.band[1] : H, Math.round(y + h)); py++) for (let px = Math.max(0, Math.round(x)); px < Math.min(W, Math.round(x + w)); px++) b.put(px, py, ramp, typeof sh === 'function' ? sh(px, py) : sh, id, em); };
     // ellipse; sh(px, py, nx, ny) gets the normalised position inside the shape
     b.ell = (cx, cy, rx, ry, ramp, sh, id, em) => {
       for (let py = Math.max(0, Math.floor(cy - ry)); py <= Math.min(H - 1, Math.ceil(cy + ry)); py++) for (let px = Math.max(0, Math.floor(cx - rx)); px <= Math.min(W - 1, Math.ceil(cx + rx)); px++) {
@@ -198,12 +198,15 @@
   }
 
   // ---------- the world, drawn once at scale K ----------
-  function buildWorld(K) {
+  function buildWorld(K) { const it = buildSteps(K); for (;;) { const r = it.next(); if (r.done) return r.value; } }
+  function* buildSteps(K) {      // the world at scale K, drawn in steps: the frame can draw a few steps at a time, so the start screen never freezes
     // one screen wide, centred on the aisle: the camera never moves sideways, so nothing outside this band is ever seen at this scale
     const ox = Math.round(AX * K - W / 2), BW = W, BH = Math.ceil(WH * K), b = Buf(BW, BH), g = kit(b, -ox, 0, K), fl = Math.floor, big = K >= 1.75;
     const { rect: R, wx, wy } = g;
     // the field: dark grass, burnt black where the wreck ploughed in, the wings lying across it
-    R(0, 0, W, WH, 'field', (px, py) => { const x = wx(px), y = wy(py); return FBM3(x * 0.021 + y * 0.004) > 0.62 ? 2 : FBM5(x * 0.013 - y * 0.009) > 0.58 ? 0 : 1; });
+    for (let y0 = 0; y0 < BH; y0 += 96) { b.band = [y0, y0 + 96];
+      R(0, 0, W, WH, 'field', (px, py) => { const x = wx(px), y = wy(py); return FBM3(x * 0.021 + y * 0.004) > 0.62 ? 2 : FBM5(x * 0.013 - y * 0.009) > 0.58 ? 0 : 1; });
+      yield; } b.band = null;
     for (let k = 0; k < 140; k++) { const x = hash(k, 71) * W, y = hash(k, 72) * WH; if (x > HX0 - 20 && x < HX1 + 20) continue; g.line(x, y, x + 1 + hash(k, 73) * 2, y - 2 - hash(k, 74) * 2, 'field', 3, 1 / K); }      // blades catching what light there is
     { const y = 300, x = 120 + 0; g.poly([[HX0, y + 30], [HX0, y + 6], [x - 60, y + 2], [x - 40, y + 40]], 'ash', 1); g.poly([[HX1, y + 30], [HX1, y + 6], [W - x + 60, y + 2], [W - x + 40, y + 40]], 'ash', 1); }      // the burnt ground where the wings broke off
     [[0, 330, HX0 + 6, 70, 1], [HX1 - 6, 330, W - HX1 + 6, 70, -1]].forEach(([x0, y, w, h, d]) => {      // the wings, broken, their tips dug into the ground
@@ -211,16 +214,24 @@
       const ex = d > 0 ? 18 : W - 18; R(ex - 8, y + 12, 16, 38, 'ash', 1); R(ex - 4, y + 6, 8, 48, 'hull', (px, py) => (g.left(px, ex - 4) ? 3 : g.seamY(py, 6) ? 0 : 1));      // the engine, torn open
     });
     for (let k = 0; k < 26; k++) { const x = hash(k, 81) * W, y = 300 + hash(k, 82) * 500, w = 3 + fl(hash(k, 83) * 9); if (x > HX0 - 12 && x < HX1 + 12) continue; R(x, y, w, 2 + fl(hash(k, 84) * 3), 'hull', (px, py) => (g.top(py, y) ? 3 : hash(k, 85) > 0.5 ? 2 : 1)); }      // debris
+    yield;
     // the fuselage: skin with a seam every row, a wall band with a window every row, and the cabin floor
-    R(HX0, 20, HX1 - HX0, YB + 44 - 20, 'hull', (px, py) => { const x = wx(px); return x < HX0 + 2 || x >= HX1 - 2 ? 1 : x < HX0 + 5 ? 3 : x >= HX1 - 5 ? 2 : g.seamY(py, 30) ? 1 : 2; });
-    R(HX0 + WY, 24, HX1 - HX0 - 2 * WY, YB + 36 - 24, 'ash', (px, py) => (wy(py) < Y0 - 20 ? 1 : big && (g.seamX(px, 12) || g.seamY(py, 15)) ? 1 : 2));      // floor panels
+    for (let y0 = 0; y0 < BH; y0 += 96) { b.band = [y0, y0 + 96];
+      R(HX0, 20, HX1 - HX0, YB + 44 - 20, 'hull', (px, py) => { const x = wx(px); return x < HX0 + 2 || x >= HX1 - 2 ? 1 : x < HX0 + 5 ? 3 : x >= HX1 - 5 ? 2 : g.seamY(py, 30) ? 1 : 2; });
+      yield; } b.band = null;
+    for (let y0 = 0; y0 < BH; y0 += 96) { b.band = [y0, y0 + 96];
+      R(HX0 + WY, 24, HX1 - HX0 - 2 * WY, YB + 36 - 24, 'ash', (px, py) => (wy(py) < Y0 - 20 ? 1 : big && (g.seamX(px, 12) || g.seamY(py, 15)) ? 1 : 2));      // floor panels
+      yield; } b.band = null;
     for (let r = 0; r < ROWS; r++) { const y = rowY(r) + 15; [HX0 + 2, HX1 - 9].forEach((x) => { g.ell(x + 3.5, y, 2.8, 4.2, 'skyA', (px, py, nx, ny) => (ny < -0.4 ? 2 : 1)); R(x + 1, y - 5, 5, 1, 'hull', 4); R(x + 1, y + 5, 5, 1, 'hull', 1); }); }
+    yield;
     // the cockpit end: a bulkhead, the door into the dark nose
     R(HX0 + WY, 20, HX1 - HX0 - 2 * WY, Y0 - 38, 'deep', 1);
     R(CX0 - 6, Y0 - 18, CX1 - CX0 + 12, 14, 'hull', (px, py) => (g.top(py, Y0 - 18) ? 4 : wy(py) >= Y0 - 6 ? 1 : g.seamX(px, 12) ? 1 : fl(wx(px) / 12) % 2 ? 2 : 3));
+    yield;
     // the rows: the aisle carpet, three seats a side facing the cockpit, armrests between them, the sign mounts on the aisle
     R(AX0, Y0 - 4, AX1 - AX0, YB - Y0 + 8, 'carpet', (px, py) => { const x = wx(px); return x < AX0 + 2 || x >= AX1 - 2 ? 1 : Math.abs(x - AX) < 2 ? 3 : 2; });
     for (let r = 0; r < ROWS; r++) {
+      if (r % 3 === 2) yield;
       const y = rowY(r), burnt = r >= 12;
       SEATX.forEach((side, sd) => {
         side.forEach((sx, k) => {
@@ -240,6 +251,7 @@
       SIGNX.forEach((x) => R(x - 4, y + 9, 8, 12, 'hull', (px, py) => (g.top(py, y + 9) ? 3 : 1)));      // the mount a sign sits on
       if (hash(r, 95) > 0.6) { const px0 = AX0 + 4 + fl(hash(r, 96) * 20), py0 = y + 6 + fl(hash(r, 97) * 16); R(px0, py0, 4, 3, 'white', (px, py) => (g.top(py, py0) ? 5 : 4)); }      // papers in the aisle
     }
+    yield;
     // the tail: the galley bulkhead, then the hull torn open, burning
     R(CX0 - 6, YB + 4, CX1 - CX0 + 12, 14, 'hull', (px, py) => (g.top(py, YB + 4) ? 4 : wy(py) >= YB + 16 ? 1 : g.seamX(px, 12) ? 1 : fl(wx(px) / 12) % 2 ? 2 : 3));
     R(AX0 - 2, YB + 5, AX1 - AX0 + 4, 12, 'ash', 1);
@@ -332,13 +344,20 @@
   function frame(sc, ctx) {
     const H = sc.H;
     if (!cache || cache.H !== H) { const img = ctx.createImageData(W, H); cache = { H, worlds: {}, built: 0, fb: Buf(W, H), img, dirty: new Uint8Array(H), rowCache: {}, patches: {}, out32: new Uint32Array(img.data.buffer), rowS: new Int8Array(H), rowC: new Uint8Array(H), colIn: new Uint8Array(W), colNear: new Uint8Array(W), walk: 0, lastT: 0, level: 0, zoom: null, zoomed: false, prevState: '', cam: null }; }
+    STRIP.h = clamp(Math.floor((H - 170) / ROWS), 20, 30);      // the column's lamps: as tall as this screen allows
     const C = cache, fb = C.fb, t = sc.t, P = sc.p, it = sc.it, end = sc.state === 'won' || sc.state === 'lost', won = sc.state === 'won', playing = sc.state === 'playing';
     const caught = sc.state === 'lost' && sc.why && sc.why.startsWith('IT');
     if (t < C.lastT) { C.level = 0; C.zoom = null; C.zoomed = false; C.prevState = ''; C.cam = null; C.goT = null; C.hintKey = null; }
     const dt = t >= C.lastT ? Math.min(0.05, t - C.lastT) : 0; C.lastT = t;
     // the worlds: the 1x one first; the others one per frame, so the zoom never waits on a drawing
     const world = (K) => C.worlds[K] || (C.worlds[K] = buildWorld(K));
-    world(1); if (C.built < SCALES.length) { world(SCALES[C.built]); C.built += 1; }
+    world(1);
+    // the close-up scales: a slice at a time (40 ms a frame on the start screen, 8 ms once you play, a fixed number of steps in the test tools), so the screen never stands still;
+    // the zoom waits until all are drawn (once a whole world was drawn in one frame: 0.7 to 1.2 s frozen on a slow phone, four times)
+    while (C.built < SCALES.length && C.worlds[SCALES[C.built]]) C.built += 1;
+    if (C.built < SCALES.length) { const K2 = SCALES[C.built]; if (!C.gen || C.genK !== K2) { C.gen = buildSteps(K2); C.genK = K2; }
+      const t0 = performance.now(), fixed = window.Studio && window.Studio.fixed; let r, n = 0; do { r = C.gen.next(); n++; } while (!r.done && (fixed ? n < 6 : performance.now() - t0 < (sc.state === 'ready' ? 40 : 8)));      // more while the start screen stands (nothing moves there but a pulse), little once you play
+      if (r.done) { C.worlds[K2] = r.value; C.gen = null; C.built += 1; } }
     // the zoom: in on you when you first move, out to the whole cabin a moment after the run ends
     if (playing && sc.firstMove && C.goT == null) C.goT = t;      // when you first walked: the teaching lines count from here
     if (playing && !C.zoomed && sc.firstMove && C.built >= SCALES.length) { C.zoom = { dir: 1, t0: t }; C.zoomed = true; }
@@ -435,11 +454,12 @@
   }
 
   // ---------- where rows are on the screen, for taps ----------
-  const STRIP = { x: 340, y: 58, w: 16, h: 20, tap: 326 };      // the column of signs on the right edge, one lamp per row, row 1 at the top; a lamp is 20 px tall and the column takes taps from x 326, so a thumb can hit it
+  const STRIP = { x: 338, y: 58, w: 18, h: 20, tap: 335, dead: 329 };      // the column of signs on the right edge, one lamp per row, row 1 at the top; lamps as tall as the screen allows (20 to 30 px, set each frame);
+  // taps from x 335 call its lamps; between 329 and 335, beside the column, a tap calls nothing: a thumb aimed at a lamp that lands there costs no call (measured with tools/dev/bbfinger.py: wider bands only cost taps aimed at the seats beside it)
   const stripShown = () => cache && cache.view && cache.view.K > 1;
   function rowAt(x, y) {
     const v = cache && cache.view; if (!v) return y >= Y0 && y < YB && x > CX0 - 12 && x < CX1 + 12 ? rowOf(y) : -1;
-    if (stripShown() && x >= STRIP.tap && y >= STRIP.y && y < STRIP.y + ROWS * STRIP.h) return clamp(Math.floor((y - STRIP.y) / STRIP.h), 0, ROWS - 1);
+    if (stripShown() && y >= STRIP.y - 2 && y < STRIP.y + ROWS * STRIP.h + 2) { if (x >= STRIP.tap) return clamp(Math.floor((y - STRIP.y) / STRIP.h), 0, ROWS - 1); if (x >= STRIP.dead) return -1; }
     if (y < HUD) return -1;
     const wxp = (x + v.bx0) / v.K, wyp = (y + v.by0) / v.K;
     return wyp >= Y0 && wyp < YB && wxp > CX0 - 12 && wxp < CX1 + 12 ? rowOf(wyp) : -1;
@@ -447,8 +467,8 @@
   function rowPoint(r) {
     const v = cache && cache.view; if (!v) return null;
     const sy = (rowY(r) + ROWH / 2) * v.K - v.by0;
-    if (sy > HUD + 4 && sy < cache.H - 4 && !(stripShown() && sy < STRIP.y + ROWS * STRIP.h + 2 && (AX + 40) * v.K - v.bx0 >= STRIP.tap)) return [Math.round((AX + 40) * v.K - v.bx0), Math.round(sy)];
-    if (stripShown()) return [STRIP.x + 6, STRIP.y + r * STRIP.h + STRIP.h / 2];
+    if (sy > HUD + 4 && sy < cache.H - 4 && !(stripShown() && sy < STRIP.y + ROWS * STRIP.h + 2 && (AX + 40) * v.K - v.bx0 >= STRIP.dead)) return [Math.round((AX + 40) * v.K - v.bx0), Math.round(sy)];
+    if (stripShown()) return [STRIP.x + STRIP.w / 2, STRIP.y + r * STRIP.h + STRIP.h / 2];
     return null;
   }
 
@@ -472,7 +492,7 @@
       fill(ctx, '#ffffff', S.x - 8, S.y + my * S.h + 4, 5, S.h - 8);                                                                                         // you: a white bar beside your row
       // it: a black square with two pale eyes on its row (a shape, not only a colour, so red-green colour-blind sight reads it too); hollow where it was only last seen
       const seen = sc.itVisible() ? ir : it.seenRow, ty = S.y + seen * S.h + 4; fill(ctx, '#04030a', S.x + 2, ty, S.w - 6, S.h - 8);
-      if (sc.itVisible()) { fill(ctx, '#ffffff', S.x + 4, ty + 4, 2, 2); fill(ctx, '#ffffff', S.x + 8, ty + 4, 2, 2); } else { fill(ctx, '#6a6a80', S.x + 3, ty + 1, S.w - 8, S.h - 10); fill(ctx, '#04030a', S.x + 4, ty + 2, S.w - 10, S.h - 12); }
+      if (sc.itVisible()) { const ey = ty + Math.round((S.h - 8) / 2) - 2; fill(ctx, '#ffffff', S.x + 5, ey, 2, 2); fill(ctx, '#ffffff', S.x + 10, ey, 2, 2); } else { fill(ctx, '#6a6a80', S.x + 3, ty + 1, S.w - 8, S.h - 10); fill(ctx, '#04030a', S.x + 4, ty + 2, S.w - 10, S.h - 12); }
     }
     // the lever, a line with a knob that follows your thumb
     if (sc.stick && playing && !window.Studio.fixed) { const s = sc.stick, k = sc.knob || s; ctx.globalAlpha = 0.45; fill(ctx, '#ffffff', s.x - 1, s.y - 46, 2, 92); dots(ctx, s.x, s.y - 46, 3, 8, 2, '#ffffff'); dots(ctx, s.x, s.y + 46, 3, 8, 2, '#ffffff'); ctx.globalAlpha = Math.abs(P.th) > 0.05 ? 0.8 : 0.5; for (let j = -5; j <= 5; j++) { const w = Math.round(Math.sqrt(30 - j * j)); fill(ctx, P.th > 0.05 ? GREEN : P.th < -0.05 ? GOLD : '#ffffff', k.x - w, k.y + j, w * 2 + 1, 1); } ctx.globalAlpha = 1; }
@@ -515,5 +535,5 @@
     }
   }
 
-  window.BBPixel = { frame, cache: () => cache, rowAt, rowPoint };
+  window.BBPixel = { frame, cache: () => cache, rowAt, rowPoint, strip: STRIP, steps: buildSteps };
 })();
