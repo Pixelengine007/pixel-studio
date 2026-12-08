@@ -28,3 +28,14 @@ Mood: an old grand hotel at three in the morning. The lift is the one warm thing
 - **The frame**: a rounded vignette, two clean steps darker at the edges.
 - **Danger**: when it stands at your gate the cold dark turns blood-red (a third colour twin, COLR32) and the frame closes in on a heartbeat; it comes nearer the gate in sudden lurches.
 - **Cost**: the fan is a lookup table (drawing and its light); the lamp falloff uses squared distance; moonbeams per row; window roofs per column. Draw time about 1.5 ms over look 2 on the test machine.
+
+## Look 5 (8 Dec 2026): one stairwell, a colour for every floor, warm light in a cool night, judged by broad taste
+- **Measure**: not Thomas's taste but what research says many people respond to (stop rule test 4 in `docs/good-looking-games-plan.md`): readable on a phone, colour, one clear subject, faces, life, craft.
+- **Space**: the landings open onto one stairwell with zig-zag flights; each floor's landing has a moulded door beside the place where the guest waits, and a brass number plate on the wall over that place.
+- **Camera**: 3.4x (figures nearly look 4's size), centred at world x 173.5: from the landing door to the cage's far upright, so the whole cage is in frame.
+- **The tell as a scene**: a real guest's door swings open on a lit corridor and the guest steps out to the gate (0.7 s); where it rings, the door opens on the dark and it is simply there.
+- **Colour**: each floor has its own colour on its door and its panels (claret, green, blue, violet); red carpet on every landing and a red runner on every flight; brass trim.
+- **Light**: every colour has four twins: as it is, cold (moonlit dark; drains less than before so colours stay), warm gold (the bulb, a lit door, the chandelier) and red (danger). It never takes the light: pale in the gold and in the red.
+- **Phone**: every dark tone is lifted toward night blue, so nothing sinks into black. Play area against look 4: near-black 34% to 7%, median luma 33 to 46, colourfulness 44 to 57 (`look.py`).
+- **People**: one step brighter than the wall behind them; shaped torsos and bent arms; their shadows on the plaster swing with the bulb.
+- **Kept from look 3 and 4**: the swinging bulb and its bar shadows, halo, moonbeams, storm, moths, bells, the scare, faces close up, the red danger state.

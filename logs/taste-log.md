@@ -98,3 +98,9 @@
 | 8 Dec 2026 (16:25, 16:27) | Hearsay v8 | "review and improve again", then two minutes later "Make the game more fun to watch and understand" | first steer in eight passes | The same wish he gave Fist Fight ("more fun to watch"), plus "understand". Picture only: running villagers, the taken dragged into the trees with the reason over them, THEY KEEP STILL after a knock, a mark on who stormed out |
 | 8 Dec 2026 (16:41) | Hearsay v9, with the chapter-one page open beside the chat | "Again, Make the game more fun to watch and understand" | same wish, second round | He keeps the direction; he is looking at the right page now. Added: frost marks on who would be taken tonight, a flare when a pair is made, eyes in the trees at dusk, scarves left at the tree line |
 | 8 Dec 2026 (16:56) | Hearsay v10, page open | "Again, Make the game more fun to watch and understand" | third time | Keeps the direction. Added: pairs chatting, breath of runners, NO! / FULL! from the one inside when someone is turned away, frost marks blinking at dusk |
+
+## 8 Dec 2026, 16:05 — Floor Thirteen
+"imrpovement is not big enough, Also add in the review that it does needs to look better than the old one. Do it again" (on look 4: 3.6x close view on the gate, faces, red danger state). Read as: look 4 was different but not better; a round must be both a big step and plainly better, with nothing made worse.
+
+## 8 Dec 2026, 16:29 — Floor Thirteen (and every game's look)
+"Dont measur good looking by my taste, but by the taste of Many people by doing research" (sent while look 5 was being reviewed against his Night Ferry and River Run taste). Read as: his own taste is one opinion, not the yardstick; "looks better" is judged by what research says broad audiences respond to (readable on a phone, colour, one clear subject, faces, life, craft), with numbers where possible. The stop rule's test 4 is rewritten that way.
