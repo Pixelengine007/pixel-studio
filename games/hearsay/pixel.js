@@ -325,7 +325,7 @@
   function frame(sc, ctx) {
     const H = sc.H; if (!cache || cache.H !== H || cache.OY !== sc.OY) cache = build(sc, ctx);
     const C = cache, b = C.wb, t = sc.t, R = RU(), playing = sc.state === 'playing', end = sc.state === 'won' || sc.state === 'lost', won = sc.state === 'won';
-    if (t < C.lastT || !C.ev) C.ev = { sel: null, selT: -9, msg: null, shakeT: -9, shakeA: 0, beat: -1, two: {}, flick: {}, puff: null, visits: null };
+    if (t < C.lastT || !C.ev || (sc.state === 'playing' && sc.night === 0 && C.ev.all.length)) C.ev = { sel: null, selT: -9, msg: null, shakeT: -9, shakeA: 0, beat: -1, two: {}, flick: {}, puff: null, visits: null, all: [], causes: { ALONE: 0, OUTSIDE: 0, OPENED: 0 } };
     C.lastT = t; const ev = C.ev;
     if (sc.sel !== ev.sel) { if (sc.sel !== null) ev.selT = t; ev.sel = sc.sel; }
     if (sc.msg && sc.msg !== ev.msg) {
@@ -344,6 +344,8 @@
       ev.visits = sc.takenNow.map((p) => { const home = p.state === 'home' && p.house !== null; const h = home ? sc.houses[p.house] : null;
         return home ? { x: h.x, y: h.y + 31, ly: sc.laneY[h.row], at: p.at } : { x: p.x, y: p.y + 9, ly: sc.laneY.reduce((a, c) => (Math.abs(c - p.y) < Math.abs(a - p.y) ? c : a)), at: p.at }; });
       if (sc.knock) { const h = sc.houses[sc.knock.house]; ev.visits.push({ x: h.x, y: h.y + 31, ly: sc.laneY[h.row], at: sc.knock.at }); }
+      sc.takenNow.forEach((p) => { ev.causes[p.why || 'OPENED']++; });
+      ev.visits.forEach((v) => ev.all.push(v));
     }
     if (day && sc.night > 0 && frac < 0.7) ev.visits = null;
     if (day && sc.night === 0) ev.visits = null;
@@ -352,7 +354,8 @@
     if (!night) ev.beat = -1;
     const nobodyAlone = day && !ready && !sc.alive().some((p) => p.state !== 'home' || !sc.houses[p.house] || sc.houses[p.house].occ.length < 2);
     // the knock's footprints come out of the trees, straight over the snow, in the second before it is heard; they stay until morning
-    if (ev.visits) {
+    if (end && !won) ev.all.forEach((v) => trailTo(fb, sc, v.x, v.y, v.ly, 1, 'night'));
+    else if (ev.visits && !end) {
       const mode = night ? 'night' : morning || (day && frac > 0.82) ? 'old' : 'fade';
       ev.visits.forEach((v) => { const k = night ? clamp((v.at + 1.9 - sc.left) / 1.9, 0, 1) : 1; if (k > 0) trailTo(fb, sc, v.x, v.y, v.ly, k, mode); });
     }
@@ -389,12 +392,16 @@
     // the people, back to front; those being taken sink into the dark
     const order = sc.v.filter((p) => p.alive || p.fade > 0).sort((a, c) => a.y - c.y);
     order.forEach((p) => {
-      const feet = p.y + 9, c = CAST[p.id], id = 10 + p.id;
-      if (p.alive) shadow(fb, p.x, feet, 9, 2);
+      let px0 = p.x, feet = p.y + 9; const c = CAST[p.id], id = 10 + p.id;
+      if (end && won && p.alive && p.state === 'home' && p.house !== null) { const hh = sc.houses[p.house]; px0 = hh.x + (p.slot ? 12 : -12); feet = sc.laneY[hh.row] + 4; }
+      const lonely = p.alive && (p.state === 'out' || (p.state === 'home' && sc.houses[p.house] && sc.houses[p.house].occ.length < 2));
+      const cold = lonely && ((day && frac < 0.5) || night) ? (night ? 1 : (0.5 - frac) * 2) : 0;
+      if (cold > 0 && ((t * (5 + cold * 9) + p.id * 0.37) | 0) % 2) px0 += 1;
+      if (p.alive) shadow(fb, px0, feet, 9, 2);
       const walking = p.state === 'walk', hq = sc.sel === p.id ? (t - ev.selT) / 0.24 : 1, hop = hq < 1 ? Math.round(4 * Math.sin(Math.PI * hq)) : 0;
       const sq2 = ev.puff && ev.puff.who === p.id ? (t - ev.puff.t) / 0.6 : 1;
-      person(fb, p.x, feet, c, { id, shake: sq2 < 1 ? [1, 0, -1, 0][((t * 18) | 0) % 4] : 0, walk: walking ? t * 7 : undefined, breath: !walking && (Math.floor(t * 1.2 + p.id) & 1), blink: ((t * 0.37 + p.id * 0.13) % 1) < 0.045, hop, wind: (Math.floor(t * 2.5 + p.id * 0.7) & 1), dark: !p.alive });
-      if (sc.sel === p.id && day) { const e = clamp((t - ev.selT) / 0.15, 0, 1); ring(fb, p.x, feet - 13, 6 + 11 * (1 - (1 - e) * (1 - e)) + Math.round(Math.sin(t * 8)), 'gold', 4, 0); }
+      person(fb, px0, feet, c, { id, shake: sq2 < 1 ? [1, 0, -1, 0][((t * 18) | 0) % 4] : 0, walk: walking ? t * 7 : undefined, breath: !walking && (Math.floor(t * 1.2 + p.id) & 1), blink: ((t * 0.37 + p.id * 0.13) % 1) < 0.045, hop, wind: (Math.floor(t * 2.5 + p.id * 0.7) & 1), dark: !p.alive });
+      if (sc.sel === p.id && day) { const e = clamp((t - ev.selT) / 0.15, 0, 1); ring(fb, px0, feet - 13, 6 + 11 * (1 - (1 - e) * (1 - e)) + Math.round(Math.sin(t * 8)), 'gold', 4, 0); }
     });
     if (!playing && !ready) {
       // the end: the dead are a row of dark shapes at the tree line
@@ -420,7 +427,8 @@
       if (night || ready) { const lc = (L[i] + 0.3) | 0; if (em === 3) { sh = s0 - 1; if (lc < 1) { sh = s0 - 2; lut = COLD32; } } else if (lc < 1) { sh = s0 - 4; lut = COLD32; } else sh = s0 - 3 + lc; }
       else if (evening) { const lc = Math.min(2, (L[i] + 0.3) | 0); sh = s0 - 1 + (em === 3 ? 0 : lc) + (r === PINE ? 1 : 0); lut = WARM32; }
       else if (morning) { sh = s0 + (r === PINE ? 1 : 0); lut = DAWN32; }
-      else if (end) { const lc = (L[i] + 0.3) | 0; sh = s0 - dim + (won ? 0 : (em === 3 ? 0 : lc)); if (!won && dim > 1 && lc < 1 && em !== 3) lut = COLD32; }
+      else if (end && won) { sh = s0 + (r === PINE ? 1 : 0); lut = DAWN32; }
+      else if (end) { const lc = (L[i] + 0.3) | 0; if (em === 3) { sh = s0 - 1; if (lc < 1) { sh = s0 - 2; lut = COLD32; } } else if (lc < 1) { sh = s0 - 4 + (dim < 2 ? 2 - dim : 0); lut = COLD32; } else sh = s0 - 3 + lc; }
       else { sh = s0 + (r === PINE ? 1 : 0); lut = DAYLUT; }
       o32[i] = lut[r * 6 + (sh < 0 ? 0 : sh > 5 ? 5 : sh)];
     }
@@ -464,7 +472,7 @@
     const GOLD = '#ffd23a', RED = '#ff7a6a', PALE = '#eadcc4', DIMC = '#8a92b4', GREEN = '#aee6a0', ORANGE = '#ffb347', SNOW = '#cfdcee';
     const letters = () => sc.v.forEach((p) => { if (!p.alive) return; text(ctx, p.letter, p.x, p.y + 12, 1, p.state === 'home' ? PALE : '#ffffff', '#04030a'); });
     if (sc.state === 'ready') {
-      band(ctx, 66); text(ctx, 'HEARSAY', 14, 10, 6, SNOW, '#0a0e1a', 'left'); text(ctx, 'CHAPTER ONE', 346, 34, 2, DIMC, '#04030a', 'right'); text(ctx, 'VERSION 3', 346, 52, 1, DIMC, '#04030a', 'right');
+      band(ctx, 66); text(ctx, 'HEARSAY', 14, 10, 6, SNOW, '#0a0e1a', 'left'); text(ctx, 'CHAPTER ONE', 346, 34, 2, DIMC, '#04030a', 'right'); text(ctx, 'VERSION 4', 346, 52, 1, DIMC, '#04030a', 'right');
       const y = H - 212; panel(ctx, 8, y, 344, 134);
       text(ctx, 'IT TAKES WHO SLEEPS ALONE', 180, y + 10, 2, '#ec5550', null);
       ['TAP A VILLAGER, TAP A HOUSE.', 'TWO TO A HOUSE. SOME REFUSE.', 'ALL PAIRED? IT KNOCKS AT THE', 'FOREST EDGE. OLD PAIRS HOLD.', 'SEVEN NIGHTS. KEEP 6 OF 12.'].forEach((s, k) => text(ctx, s, 180, y + 34 + k * 19, 2, PALE, null));
@@ -474,18 +482,26 @@
     letters();
     band(ctx, 58);
     // the strip: the day, the living, the clock, a line of help
-    const when = sc.phase === 'night' ? `NIGHT ${sc.night} OF ${R.NIGHTS}` : sc.phase === 'morning' ? `DAWN ${sc.night}` : `DAY ${Math.min(R.NIGHTS, sc.night + 1)} OF ${R.NIGHTS}`;
+    const when = !playing ? (sc.state === 'won' ? 'THE SEVENTH DAWN' : `AFTER NIGHT ${sc.night}`) : sc.phase === 'night' ? `NIGHT ${sc.night} OF ${R.NIGHTS}` : sc.phase === 'morning' ? `DAWN ${sc.night}` : `DAY ${Math.min(R.NIGHTS, sc.night + 1)} OF ${R.NIGHTS}`;
     text(ctx, when, 14, 8, 2, PALE, '#04030a', 'left');
-    text(ctx, `ALIVE ${sc.alive().length} NEED ${R.NEED}`, 346, 8, 2, sc.alive().length < R.NEED + 2 ? RED : PALE, '#04030a', 'right');
+    if (playing) text(ctx, `ALIVE ${sc.alive().length} NEED ${R.NEED}`, 346, 8, 2, sc.alive().length < R.NEED + 2 ? RED : PALE, '#04030a', 'right');
     const total = sc.phase === 'day' ? R.DAY_LEN(sc.night + 1) : sc.phase === 'night' ? R.NIGHT_LEN : R.MORNING_LEN, frac = clamp(sc.left / total, 0, 1);
     fill(ctx, '#04030a', 13, 25, 334, 8); fill(ctx, '#262038', 14, 26, 332, 6);
     fill(ctx, sc.phase === 'day' ? (frac < 0.2 ? '#ec5550' : '#cfdcee') : sc.phase === 'night' ? '#3e3478' : '#aee6a0', 14, 26, 332 * frac, 6);
     const outside = sc.alive().filter((p) => p.state !== 'home').length, alone = sc.alive().filter((p) => p.state === 'home' && sc.houses[p.house].occ.length < 2).length;
     if (sc.phase === 'day' && playing) {
       const target = sc.knockTarget(), edgeOld = target && sc.settled(target);
-      if (outside + alone) text(ctx, frac < 0.2 ? 'DUSK SOON' : `${alone} ALONE, ${outside} OUT`, 14, 36, 2, RED, '#04030a', 'left');
-      else { text(ctx, frac < 0.2 ? 'DUSK SOON' : 'ALL PAIRED', 14, 36, 2, frac < 0.2 ? RED : GREEN, '#04030a', 'left'); text(ctx, edgeOld ? 'EDGE: OLD PAIR' : 'EDGE: NEW PAIR!', 346, 36, 2, edgeOld ? GREEN : ORANGE, '#04030a', 'right'); }
-      text(ctx, 'TAP A VILLAGER, THEN A HOUSE', 14, 53, 1, DIMC, '#04030a', 'left');
+      // the one picked, if nobody without a roof will share with them: say so, and how out of it
+      const s = sc.sel !== null ? sc.v[sc.sel] : null;
+      const sLoose = s && (s.state === 'out' || (s.state === 'home' && sc.houses[s.house] && sc.houses[s.house].occ.length < 2));
+      const nobody = sLoose && !sc.alive().some((q) => q !== s && q.state !== 'walk' && (q.state === 'out' || (q.state === 'home' && sc.houses[q.house].occ.length === 1)) && !sc.hasFeud(s.id, q.id));
+      let line = null, col = RED, hint = 'TAP A VILLAGER, THEN A HOUSE', hcol = DIMC;
+      if (nobody) { line = `NOBODY WILL TAKE ${s.name}`; col = ORANGE; hint = 'SPLIT A PAIR: SEND ONE OUT TO MAKE ROOM'; hcol = ORANGE; }
+      else if (outside + alone) line = frac < 0.2 ? `DUSK SOON. ${alone + outside} WITHOUT A ROOF` : `${alone} ALONE, ${outside} OUT`;
+      else if (edgeOld) { line = frac < 0.2 ? 'DUSK SOON. THE EDGE HOLDS' : 'ALL PAIRED. THE EDGE HOLDS'; col = GREEN; hint = 'AN OLD PAIR (CANDLE) IS NEAREST THE FOREST'; }
+      else { line = 'NEW PAIR AT THE FOREST EDGE'; col = ORANGE; hint = 'NEW PAIRS OPEN TO IT. PUT A CANDLE PAIR THERE'; hcol = ORANGE; }
+      text(ctx, line, 14, 36, 2, col, '#04030a', 'left');
+      text(ctx, hint, 14, 53, 1, hcol, '#04030a', 'left');
     } else if (sc.phase === 'night') { text(ctx, 'NIGHT. THE DOORS ARE SHUT.', 14, 36, 2, DIMC, '#04030a', 'left'); if (sc.knock && sc.knock.heard && sc.knock.at - sc.left < 1.3) { const h = sc.houses[sc.knock.house]; text(ctx, 'KNOCK KNOCK', h.x, h.y + 33, 2, '#ffffff', '#04030a'); } }
     else if (sc.phase === 'morning') text(ctx, 'MORNING. THE HEARSAY.', 14, 36, 2, DIMC, '#04030a', 'left');
     // a word at the bottom when a door is shut in someone's face
@@ -501,14 +517,17 @@
       rows.forEach(([s, col], k) => text(ctx, s, 180, py + 10 + k * 18, 2, col, null));
     }
     if (!playing) {
-      const won = sc.state === 'won', y = Math.round(Math.min(H, 640) * 0.3) + OY;
-      panel(ctx, 8, y - 14, 344, 150);
-      text(ctx, won ? 'THE SEVENTH DAWN' : 'TOO FEW TO BURY THE REST', 180, y, 2, won ? GREEN : RED, null);
-      text(ctx, won ? `${sc.alive().length} OF ${R.N} SAW THE THAW` : `${sc.alive().length} LEFT AFTER NIGHT ${sc.night}`, 180, y + 24, 2, '#ffffff', null);
+      const won = sc.state === 'won', ev = C.ev || { causes: {} }, cz = ev.causes || {};
       const taken = sc.dead.length ? wrap(`TAKEN: ${sc.dead.join(', ')}`, 27) : ['NOBODY WAS TAKEN. NOT ONE.'];
-      taken.forEach((s, k) => text(ctx, s, 180, y + 50 + k * 18, 2, PALE, null));
-      text(ctx, `FEUDS AT THE END: ${Object.keys(sc.feuds).length}`, 180, y + 50 + taken.length * 18 + 6, 2, DIMC, null);
-      if (sc.endT > 1.2) { panel(ctx, 56, y + 150, 248, 37); text(ctx, touch ? 'TAP TO PLAY AGAIN' : 'CLICK TO PLAY AGAIN', 180, y + 158, 2, Math.sin(t * 4) > -0.3 ? '#ffffff' : DIMC, null); }
+      const top = Object.keys(cz).sort((a, b) => (cz[b] || 0) - (cz[a] || 0))[0];
+      const tip = won ? [] : wrap(top === 'OPENED' ? 'TIP: KEEP A CANDLE PAIR NEAREST THE FOREST' : top === 'OUTSIDE' ? 'TIP: WALKS TAKE TIME. SEND PEOPLE EARLY' : 'TIP: TWO WHO FEUD NEED A PAIR SPLIT FOR THEM', 27);
+      const rows = 2 + taken.length + (tip.length ? tip.length + 0.5 : 0), ph = Math.round(rows * 19 + 22), py = H - ph - (sc.endT > 1.2 ? 52 : 12);
+      panel(ctx, 8, py, 344, ph);
+      text(ctx, won ? 'THE SEVENTH DAWN' : 'TOO FEW TO BURY THE REST', 180, py + 10, 2, won ? GREEN : RED, null);
+      text(ctx, won ? `${sc.alive().length} OF ${R.N} SAW THE THAW` : `${sc.alive().length} LEFT AFTER NIGHT ${sc.night}`, 180, py + 29, 2, '#ffffff', null);
+      taken.forEach((s2, k) => text(ctx, s2, 180, py + 48 + k * 19, 2, PALE, null));
+      tip.forEach((s2, k) => text(ctx, s2, 180, py + 58 + (taken.length + k) * 19, 2, GOLD, null));
+      if (sc.endT > 1.2) { panel(ctx, 56, H - 46, 248, 37); text(ctx, touch ? 'TAP TO PLAY AGAIN' : 'CLICK TO PLAY AGAIN', 180, H - 38, 2, Math.sin(t * 4) > -0.3 ? '#ffffff' : DIMC, null); }
     }
   }
 
