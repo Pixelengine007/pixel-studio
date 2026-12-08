@@ -310,6 +310,99 @@
   }
 
   // ---------- the village, built once ----------
+  // ---------- the twelve as faces (version 15): head and shoulders, about 30 px tall, big enough to read a face on a phone ----------
+  // o: { eyes 'open' | 'wide' | 'shut', look -1 (up) | 0, brows 'flat' | 'up' | 'down', mouth 'smile' | 'flat' | 'o' | 'scream',
+  // dark (taken: a silhouette, only the scarf keeps its colour), dx (a shake), id }. Drawn emissive: the band is not lit by the night.
+  function bust(b, cx, y0, c, o) {
+    cx = Math.round(cx + (o.dx || 0)); y0 = Math.round(y0);
+    const id = o.id, em = 1, dark = o.dark, Rm = (r) => (dark ? 'ink' : r), Sh = (s) => (dark ? 3 : s), hx = cx + 0.5, hy = y0 + 10;
+    const E = (ex, ey2, rx, ry, ramp, fn) => { for (let py = Math.floor(ey2 - ry); py <= Math.ceil(ey2 + ry); py++) for (let px = Math.floor(ex - rx); px <= Math.ceil(ex + rx); px++) { const nx = (px + 0.5 - ex) / rx, ny = (py + 0.5 - ey2) / ry; if (nx * nx + ny * ny > 1) continue; const v = typeof fn === 'function' ? fn(px, py, nx, ny) : fn; if (v >= 0) b.put(px, py, ramp, v, id, em); } };      // an ellipse; a shade below 0 leaves that pixel out
+    const lit = (base) => (px, py, nx, ny) => Sh(base + (nx > 0.35 ? 1 : nx < -0.5 ? -1 : 0) + (ny < -0.6 ? 1 : 0));
+    // shoulders and coat, then the scarf with its knot
+    for (let py = y0 + 18; py <= y0 + 31; py++) { const w = 8.5 + (py - y0 - 18) * 0.3; for (let px = Math.round(cx - w); px <= Math.round(cx + w); px++) { const u = (px - cx) / w; b.put(px, py, Rm(c.coat[0]), Sh(c.coat[1] + (u > 0.45 ? 1 : u < -0.55 ? -1 : 0)), id, em); } }
+    for (let py = y0 + 16; py <= y0 + 19; py++) for (let px = cx - 6; px <= cx + 6; px++) b.put(px, py, c.scarf[0], Math.max(0, c.scarf[1] - (dark ? 2 : 0) + (px > cx + 1 ? 1 : 0) - (py === y0 + 19 ? 1 : 0)), id, em);
+    for (let py = y0 + 19; py <= y0 + 26; py++) b.rect(cx - 5 + (py > y0 + 23 ? -1 : 0), py, 3, 1, c.scarf[0], Math.max(0, c.scarf[1] - (dark ? 2 : 0) - (py > y0 + 23 ? 1 : 0)), id, em);
+    // the head: a hood behind it, the face, a beard, then a cap or hair over the top
+    if (c.hat === 'hood') E(hx, hy - 0.5, 8.6, 9, Rm(c.coat[0]), lit(c.coat[1]), id, em);
+    E(hx, hy, 6.4, 7.4, Rm(c.skin), (px, py, nx, ny) => Sh(nx * 0.5 - ny * 0.4 > 0.3 ? 4 : nx * 0.5 - ny * 0.4 > -0.35 ? 3 : 2), id, em);
+    if (c.beard && !dark) E(hx, hy + 3.5, 6, 4.4, c.hair[0], (px, py, nx, ny) => (py < hy + 1.5 ? -1 : c.hair[1] + (nx > 0.3 ? 1 : 0)), id, em);
+    if (c.hat === 'cap') { E(hx, hy - 4.6, 7.2, 5, Rm(c.hc[0]), (px, py, nx, ny) => (py > hy - 2.5 ? -1 : Sh(c.hc[1] + (nx > 0.3 ? 1 : 0) + ((px % 2) && py < hy - 5 ? 0 : 0))), id, em); b.rect(cx - 6, Math.round(hy - 3), 14, 1, Rm(c.hc[0]), Sh(Math.max(0, c.hc[1] - 1)), id, em); E(hx + 1, hy - 10.5, 1.8, 1.8, c.scarf[0], Math.max(0, c.scarf[1] - (dark ? 2 : 0)), id, em); }
+    else if (c.hat !== 'hood') { E(hx, hy - 3, 7, 5.6, Rm(c.hair[0]), (px, py, nx, ny) => (py > hy - 3 + (Math.abs(px - hx) > 4 ? 3 : 0) ? -1 : Sh(c.hair[1] + (nx > 0.3 ? 1 : 0))), id, em); if (c.long) { b.rect(cx - 7, Math.round(hy - 3), 2, 10, Rm(c.hair[0]), Sh(c.hair[1]), id, em); b.rect(cx + 6, Math.round(hy - 3), 2, 10, Rm(c.hair[0]), Sh(c.hair[1] + 1), id, em); } }
+    else E(hx, hy - 6.5, 7, 3.2, Rm(c.coat[0]), (px, py, nx, ny) => (py > hy - 5 ? -1 : Sh(c.coat[1] + (nx > 0.3 ? 1 : 0))), id, em);
+    b.outline(id, false);
+    if (dark) return;
+    // the face: eyes, brows, mouth
+    const ey = Math.round(hy) + 1, L = cx - 3, Rx = cx + 2, ink = (x, y) => b.put(x, y, 'ink', 0, id, em);
+    if (o.eyes === 'shut') { ink(L, ey); ink(L + 1, ey); ink(Rx, ey); ink(Rx + 1, ey); }
+    else if (o.eyes === 'wide') [L, Rx].forEach((ex) => { b.rect(ex, ey - 1, 2, 2, 'white', 5, id, em); ink(ex + (ex === L ? 1 : 0), ey - 1 + (o.look < 0 ? 0 : 1)); });
+    else [L, Rx].forEach((ex) => { ink(ex + (ex === L ? 1 : 0), ey - 1); ink(ex + (ex === L ? 1 : 0), ey); });
+    const by = ey - 3;
+    if (o.brows === 'up') { ink(L, by); ink(L + 1, by - 1); ink(Rx, by - 1); ink(Rx + 1, by); }
+    else if (o.brows === 'down') { ink(L, by - 1); ink(L + 1, by); ink(Rx, by); ink(Rx + 1, by - 1); }
+    else if (o.brows === 'flat') { ink(L, by); ink(L + 1, by); ink(Rx, by); ink(Rx + 1, by); }
+    const my = ey + 4;
+    if (o.mouth === 'smile') { b.rect(cx - 1, my, 3, 1, 'wine', 2, id, em); b.put(cx - 2, my - 1, 'wine', 2, id, em); b.put(cx + 2, my - 1, 'wine', 2, id, em); }
+    else if (o.mouth === 'o') b.rect(cx, my - 1, 2, 2, 'ink', 0, id, em);
+    else if (o.mouth === 'scream') { b.rect(cx - 1, my - 2, 4, 4, 'ink', 0, id, em); b.rect(cx, my + 1, 2, 1, 'red', 3, id, em); }
+    else b.rect(cx - 1, my, 3, 1, 'wine', 1, id, em);
+  }
+  // the band: two rows of six cells along the bottom. Each face sits in a window that says how its night will go: warm (safe under a
+  // roof with someone), cold with frost (alone or outside: it would be taken), dark (taken). The one picked has a gold frame, their
+  // foes a red frame and a cross. Returns where it is, so ui() can write the names under the faces.
+  const CELL = 58, CELLH = 46;
+  function bandTop(sc) { return sc.H - 2 * CELLH - 4; }
+  function band12(fb, sc, C, t, ev, gone, frac, night) {
+    const top = bandTop(sc), W0 = (360 - 6 * CELL) / 2, R = RU(), sel = sc.sel !== null ? sc.v[sc.sel] : null, day = sc.phase === 'day';
+    // by day pale portraits on the snow (the band keeps the day bright); at night lit windows on a cold band (never near-black)
+    { const r0 = RI[night ? 'fog' : 'snow'], sBg = night ? 1 : 4; for (let y = Math.max(0, top - 4); y < sc.H; y++) { const a = y * 360, sh = y === top - 4 ? 3 : sBg; fb.R.fill(r0, a, a + 360); fb.S.fill(sh, a, a + 360); fb.EM.fill(1, a, a + 360); fb.ID.fill(0, a, a + 360); } }
+    // a cell is drawn once for each look it takes and copied after that (a face changes only with its state, a blink or a shiver)
+    const cache = C.cells || (C.cells = new Map()); if (cache.size > 600) cache.clear();
+    const kn = sc.knock, knH = kn && kn.heard ? sc.houses[kn.house] : null, hush = knH && kn.settled && sc.left < kn.at + 0.5 && sc.left > kn.at - 1.6;
+    sc.v.forEach((p, i) => {
+      const x0 = Math.round(W0 + (i % 6) * CELL), y0 = top + Math.floor(i / 6) * CELLH, wx = x0 + 3, wy = y0, ww = CELL - 6, wh = 34;
+      const g = gone[p.id], dying = !p.alive && g && t - g.t < 0.8 && t >= g.t, h = p.house !== null ? sc.houses[p.house] : null;
+      const safe = p.alive && p.state === 'home' && h && h.occ.length === 2, walking = p.alive && p.state === 'walk', lonely = p.alive && !safe && !walking;
+      const stormed = p.alive && p.state === 'out' && p.door !== null && day && frac > 0.8;
+      // the window
+      // the window (night) or the paper (day): warm for safe, cold for alone or outside, dark for taken, red while being taken
+      let ramp, s0, s1, fr, fs;
+      if (!p.alive && !dying) { ramp = night ? 'fog' : 'stone'; s0 = night ? 0 : 2; s1 = s0; fr = 'ink'; fs = 3; }
+      else if (dying) { ramp = 'red'; s0 = 2; s1 = ((t * 12) | 0) % 2 ? 4 : 3; fr = 'red'; fs = 1; }
+      else if (night) {
+        if (safe) { ramp = 'straw'; s0 = hush && knH === h ? 0 : 1; s1 = s0 + 1; fr = 'wood'; fs = 2; }      // a step under the village's own lit rooms
+        else if (lonely) { ramp = 'ice'; s0 = 0; s1 = 1; fr = 'fog'; fs = 0; }
+        else { ramp = 'slate'; s0 = 2; s1 = 3; fr = 'fog'; fs = 0; }
+      } else if (lonely) { ramp = 'snow'; s0 = 4; s1 = 5; fr = 'ice'; fs = 2; }
+      else { ramp = 'cream'; s0 = 4; s1 = 5; fr = safe ? 'wood' : 'stone'; fs = safe ? 3 : 4; }
+      // the face, and what it shows
+      const o = { id: 30 + i, eyes: 'open', brows: '', mouth: 'flat', look: 0, dx: 0 };
+      if (!p.alive && !dying) o.dark = true;
+      else if (dying) { o.eyes = 'wide'; o.brows = 'up'; o.mouth = 'scream'; o.dx = [1, -1][((t * 30) | 0) % 2]; }
+      else if (night) {
+        if (lonely) { o.eyes = 'wide'; o.look = -1; o.brows = 'up'; o.mouth = 'o'; o.dx = ((t * 9 + i) | 0) % 2; }
+        else if (hush && knH === h) { o.eyes = 'shut'; o.brows = 'down'; o.mouth = 'flat'; }
+        else { o.eyes = ((t * 0.4 + i * 0.17) % 1) < 0.06 ? 'shut' : 'open'; o.brows = 'up'; }
+      } else if (stormed) { o.brows = 'down'; o.mouth = 'flat'; }
+      else if (lonely) { o.brows = 'up'; o.mouth = 'o'; if (day && frac < 0.25) { o.eyes = 'wide'; o.dx = ((t * 9 + i) | 0) % 2; } }
+      else if (safe) { o.mouth = 'smile'; o.eyes = ((t * 0.37 + i * 0.13) % 1) < 0.045 ? 'shut' : 'open'; }
+      const lift = sel === p && day ? 2 : 0, foe = !!(sel && day && sel !== p && p.alive && sc.hasFeud(sel.id, p.id)), gk = sel === p && day ? (((t * 6) | 0) % 2 ? 5 : 4) : 0;
+      const key = [i, night ? 1 : 0, ramp, s0, s1, fr, fs, o.eyes, o.brows, o.mouth, o.look, o.dx, o.dark ? 1 : 0, lift, lonely && !night && !stormed ? 1 : 0, stormed ? 1 : 0, gk, foe ? 1 : 0].join(',');
+      const cy0 = y0 - 2, cw = CELL, chh = CELLH, hit = cache.get(key);
+      if (hit) { for (let r = 0; r < chh; r++) { const a = (cy0 + r) * 360 + x0, o2 = r * cw; fb.R.set(hit.R.subarray(o2, o2 + cw), a); fb.S.set(hit.S.subarray(o2, o2 + cw), a); fb.EM.set(hit.EM.subarray(o2, o2 + cw), a); } return; }
+      fb.rect(wx - 1, wy - 1, ww + 2, wh + 2, fr, fs, 0, 1);
+      fb.rect(wx, wy, ww, wh, ramp, (px, py) => { const dx = (wx + ww - 1 - px) / ww, dy = (py - wy) / wh; return dx * dx + dy * dy * 1.6 < 0.3 ? s1 : s0; }, 0, 1);      // its light comes from a lamp in the top right corner
+      bust(fb, x0 + CELL / 2, wy + 3 - lift, CAST[p.id], o);
+      // the frame round the window clips the bust's shoulders: redraw the sill
+      fb.rect(wx - 1, wy + wh, ww + 2, 1, fr, fs, 0, 1); fb.rect(wx - 1, wy + wh + 1, ww + 2, CELLH - wh - 1, night ? 'fog' : 'snow', night ? 1 : 4, 0, 1);
+      if (lonely && !night && !stormed) frost(fb, wx + 2, wy + 2);
+      if (stormed) anger(fb, wx + ww - 5, wy + 3);
+      if (gk) { const k = gk; fb.rect(wx - 2, wy - 2, ww + 4, 1, 'gold', k, 0, 1); fb.rect(wx - 2, wy + wh + 1, ww + 4, 1, 'gold', k, 0, 1); fb.rect(wx - 2, wy - 2, 1, wh + 4, 'gold', k, 0, 1); fb.rect(wx + ww + 1, wy - 2, 1, wh + 4, 'gold', k, 0, 1); }
+      else if (foe) { fb.rect(wx - 2, wy - 2, ww + 4, 1, 'red', 4, 0, 1); fb.rect(wx - 2, wy + wh + 1, ww + 4, 1, 'red', 4, 0, 1); fb.rect(wx - 2, wy - 2, 1, wh + 4, 'red', 4, 0, 1); fb.rect(wx + ww + 1, wy - 2, 1, wh + 4, 'red', 4, 0, 1); cross(fb, wx + ww - 9, wy + 2); }
+      const keep = { R: new Int8Array(cw * chh), S: new Int8Array(cw * chh), EM: new Uint8Array(cw * chh) };
+      for (let r = 0; r < chh; r++) { const a = (cy0 + r) * 360 + x0; keep.R.set(fb.R.subarray(a, a + cw), r * cw); keep.S.set(fb.S.subarray(a, a + cw), r * cw); keep.EM.set(fb.EM.subarray(a, a + cw), r * cw); }
+      cache.set(key, keep);
+    });
+  }
   function treeLine(sc) { return RU().TOP + sc.OY + RU().FOREST - 10; }
   function pineTree(b, x, base, h, sh, snowy) {
     const trunk = Math.max(2, Math.round(h * 0.18));
@@ -636,6 +729,9 @@
     }
     if (ev.puff && t - ev.puff.t < 0.9) { const h = sc.houses[ev.puff.h], d = Math.round(h.y - 27 + 50); fb.rect(h.x - 6, d - 1, 12, 5, 'plank', (px, py) => (py === d - 1 ? 4 : px === h.x - 1 ? 1 : 3)); fb.put(h.x + 3, d + 1, 'gold', 4); }
     if (ev.puff && t - ev.puff.t < 0.7) { const h = sc.houses[ev.puff.h], q = (t - ev.puff.t) / 0.7; for (let i = 0; i < 14; i++) { const px = h.x - 36 + hash(i, 7) * 72, py = h.y - 19 + q * (10 + hash(i, 8) * 14) + q * q * 10; fb.rect(px, py, 2, 2, 'snow', 5); } }
+    // the twelve as faces along the bottom (not under the morning's hearsay or the first day's warning, which sit there)
+    C.bandOn = playing && !morning && !(day && sc.night === 0 && sc.intro && sc.t < 14);
+    if (C.bandOn) band12(fb, sc, C, t, ev, gone, frac, night);
     if (ready) titleArt(fb, sc, C, t);
     // light in clean steps
     const R8 = fb.R, S8 = fb.S, EM = fb.EM, L = fb.L, o32 = C.out32;
@@ -805,7 +901,7 @@
       text(ctx, p.letter, lx, lyy, 1, p.state === 'home' ? PALE : '#ffffff', '#04030a');
     });
     if (sc.state === 'ready') {
-      band(ctx, 66); text(ctx, 'HEARSAY', 14, 10, 6, SNOW, '#0a0e1a', 'left'); text(ctx, 'CHAPTER ONE', 346, 34, 2, DIMC, '#04030a', 'right'); text(ctx, 'VERSION 14', 346, 52, 1, DIMC, '#04030a', 'right');
+      band(ctx, 66); text(ctx, 'HEARSAY', 14, 10, 6, SNOW, '#0a0e1a', 'left'); text(ctx, 'CHAPTER ONE', 346, 34, 2, DIMC, '#04030a', 'right'); text(ctx, 'VERSION 15', 346, 52, 1, DIMC, '#04030a', 'right');
       const y = H - 212; panel(ctx, 8, y, 344, 134);
       text(ctx, 'IT TAKES WHO SLEEPS ALONE', 180, y + 10, 2, '#ec5550', null);
       ['TAP SOMEONE, THEN A HOUSE.', 'TWO TO A HOUSE. SOME REFUSE.', 'ALL PAIRED? IT KNOCKS AT THE', 'FOREST EDGE. OLD PAIRS HOLD.', 'SEVEN NIGHTS. KEEP 6 OF 12.'].forEach((s, k) => text(ctx, s, 180, y + 34 + k * 19, 2, PALE, null));
@@ -870,6 +966,16 @@
         ctx.fillStyle = '#04030a'; ctx.fillRect(Math.round(sp.x) - 3, by + 21, 6, 2); ctx.fillRect(Math.round(sp.x) - 1, by + 23, 3, 2); ctx.fillStyle = '#eadcc4'; ctx.fillRect(Math.round(sp.x) - 2, by + 20, 4, 2);
         text(ctx, word, bx + bw / 2, by + 3, 2, '#c8283a', null);
       }
+    }
+    // the names under the faces in the band
+    if (C.bandOn && playing) {
+      const top = bandTop(sc), W0 = (360 - 6 * CELL) / 2;
+      sc.v.forEach((p, i) => {
+        const g = gone[p.id], dying = !p.alive && g && t - g.t < 0.8 && t >= g.t, h = p.house !== null ? sc.houses[p.house] : null, safe = p.alive && p.state === 'home' && h && h.occ.length === 2;
+        // by day dark letters on the pale band, at night pale letters rimmed in the band's own dark blue (neither adds near-black)
+        const nt = sc.phase === 'night', col = nt ? (dying ? RED : !p.alive ? '#56697e' : safe || p.state === 'walk' ? PALE : '#a8bedc') : (dying ? '#c42636' : !p.alive ? '#767a90' : safe || p.state === 'walk' ? '#363c4a' : '#2c3c5c');
+        text(ctx, p.name, W0 + (i % 6) * CELL + CELL / 2, top + Math.floor(i / 6) * CELLH + 37, 1, col, nt ? '#18223a' : null);
+      });
     }
     // a word at the bottom when a door is shut in someone's face
     const BY = sc.laneY[3] + 24;
