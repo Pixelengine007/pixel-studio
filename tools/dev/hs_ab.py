@@ -8,7 +8,7 @@ from browser import launch, open_game, serve_repo
 oldsrc = open(sys.argv[1]).read(); errors = []
 with serve_repo() as base, sync_playwright() as p:
     b = launch(p); total = same = 0
-    for pol, seed, every, extra in [('intended', 3, 37, 'ready'), ('naive', 4, 23, 'sel'), ('slower', 8, 41, ''), ('intended', 11, 19, 'end')]:
+    for pol, seed, every, extra in [('intended', 3, 37, 'ready'), ('naive', 5, 23, 'sel'), ('naive', 4, 23, 'again'), ('slower', 8, 41, ''), ('intended', 11, 19, 'end')]:
         page = open_game(b, base, 'hearsay', 'clip', seed, errors, ''); page.set_viewport_size({'width': 360, 'height': 640})
         page.add_script_tag(content=oldsrc)
         r = page.evaluate("""([pol, every, extra]) => {
@@ -23,6 +23,12 @@ with serve_repo() as base, sync_playwright() as p:
           while (S.api.status().state === 'playing' && i < 60 * 240) { S.setInput(fn(S.api.observe(), i)); S.step(1); i++; if (i % every === 0) cmp(); }
           for (let k = 0; k < 8; k++) { S.setInput({ down: false }); S.step(15); cmp(); }
           if (extra === 'end') { S.setInput({ down: true, x: 180, y: 600 }); S.step(1); S.setInput({ down: false }); for (let k = 0; k < 6; k++) { S.step(10); cmp(); } }
+          // a second week after PLAY AGAIN, played for a minute: the new game's houses, smoke, stoves, prints and the knock
+          if (extra === 'end' || extra === 'again') {
+            if (extra === 'again') { S.setInput({ down: true, x: 180, y: 600 }); S.step(1); S.setInput({ down: false }); S.step(2); cmp(); }
+            const sc2 = S.game.scene.scenes[0], fn2 = S.api.policies[pol]; let j = 0;
+            while (S.api.status().state === 'playing' && j < 60 * 60) { S.setInput(fn2(S.api.observe(), j)); S.step(1); j++; if (j % every === 0) cmp(); }
+          }
           return { n, eq, firstBad, state: S.api.status().state }; }""", [pol, every, extra])
         page.close(); total += r['n']; same += r['eq']
         print(f"{pol:9s} seed {seed:2d}: {r['n']} frames compared, identical {r['eq']}" + ('' if r['eq'] == r['n'] else f", first difference at sample {r['firstBad']}"))

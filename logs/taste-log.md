@@ -93,3 +93,4 @@
 
 ## 8 Dec 2026, 15:41 — Floor Thirteen
 "the improvement is to little, Youre review has to become more strict, only stop if the difrence is big enough, when that is not the case do it agaian. Do it again" (on look 3: swinging bulb, storm, moths, bells, the scare). Read as: details you notice only when told do not count; a round must change the picture visibly at a glance, and I keep going until it does.
+| 8 Dec 2026 (16:03) | Hearsay v7 (forgiving taps) | "review and improve again" | one line, seventh time | Same standing meaning. Layer: time (load, restart, many games in a row); the passes now find smaller things, said so plainly |

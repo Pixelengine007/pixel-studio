@@ -342,7 +342,14 @@
 
   // ---------- one frame ----------
   function frame(sc, ctx) {
-    const H = sc.H; if (!cache || cache.H !== H || cache.OY !== sc.OY || cache.houses !== sc.houses) cache = build(sc, ctx);      // a new game (PLAY AGAIN) has new houses: draw its village afresh
+    const H = sc.H;
+    // a new game (PLAY AGAIN) has new house objects in the same places: keep the drawn village (drawing it again took half a
+    // second on a slow phone), give the new houses their chimney and stove, and forget the last game's events
+    if (cache && cache.H === H && cache.OY === sc.OY && cache.houses !== sc.houses && cache.houses.length === sc.houses.length && sc.houses.every((h, i) => h.x === cache.houses[i].x && h.y === cache.houses[i].y)) {
+      sc.houses.forEach((h, i) => { h.chimney = cache.houses[i].chimney; h.stoveX = cache.houses[i].stoveX; });
+      cache.houses = sc.houses; cache.ev = null; cache.lastT = 0; cache.prints = []; cache.seen = {};
+    }
+    if (!cache || cache.H !== H || cache.OY !== sc.OY || cache.houses !== sc.houses) cache = build(sc, ctx);
     const C = cache, b = C.wb, t = sc.t, R = RU(), playing = sc.state === 'playing', end = sc.state === 'won' || sc.state === 'lost', won = sc.state === 'won';
     if (t < C.lastT || !C.ev || (sc.state === 'playing' && sc.night === 0 && C.ev.all.length)) C.ev = { sel: null, selT: -9, msg: null, shakeT: -9, shakeA: 0, beat: -1, two: {}, flick: {}, puff: null, visits: null, all: [], causes: { ALONE: 0, OUTSIDE: 0, OPENED: 0 } };
     C.lastT = t; const ev = C.ev;
@@ -519,7 +526,7 @@
     const GOLD = '#ffd23a', RED = '#ff7a6a', PALE = '#eadcc4', DIMC = '#8a92b4', GREEN = '#aee6a0', ORANGE = '#ffb347', SNOW = '#cfdcee';
     const letters = () => sc.v.forEach((p) => { if (!p.alive) return; text(ctx, p.letter, p.x, p.y + 12, 1, p.state === 'home' ? PALE : '#ffffff', '#04030a'); });
     if (sc.state === 'ready') {
-      band(ctx, 66); text(ctx, 'HEARSAY', 14, 10, 6, SNOW, '#0a0e1a', 'left'); text(ctx, 'CHAPTER ONE', 346, 34, 2, DIMC, '#04030a', 'right'); text(ctx, 'VERSION 7', 346, 52, 1, DIMC, '#04030a', 'right');
+      band(ctx, 66); text(ctx, 'HEARSAY', 14, 10, 6, SNOW, '#0a0e1a', 'left'); text(ctx, 'CHAPTER ONE', 346, 34, 2, DIMC, '#04030a', 'right'); text(ctx, 'VERSION 8', 346, 52, 1, DIMC, '#04030a', 'right');
       const y = H - 212; panel(ctx, 8, y, 344, 134);
       text(ctx, 'IT TAKES WHO SLEEPS ALONE', 180, y + 10, 2, '#ec5550', null);
       ['TAP SOMEONE, THEN A HOUSE.', 'TWO TO A HOUSE. SOME REFUSE.', 'ALL PAIRED? IT KNOCKS AT THE', 'FOREST EDGE. OLD PAIRS HOLD.', 'SEVEN NIGHTS. KEEP 6 OF 12.'].forEach((s, k) => text(ctx, s, 180, y + 34 + k * 19, 2, PALE, null));
