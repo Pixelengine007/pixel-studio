@@ -109,7 +109,8 @@
 
   // ---------- Fist Fight ----------
   const TAU = Math.PI * 2, W = 360, FLOOR = 462, DIST = 84;
-  let Z = 1.3;      // Z: the men are drawn this much larger than the rules measure them
+  let Z = 1.3;      // Z: the men are drawn this much larger than the rules measure them (it changes with the view)
+  const ZC = 1.62;      // the view during the fight: this close, unless it has to pull back to keep both men in
   const P_START = 0.10, E_SWING = 0.12;      // the same two numbers as in game.js: when a punch lands
   const sat = (u) => clamp(u, 0, 1), ease = (u) => { u = sat(u); return u * u * (3 - 2 * u); }, out = (u) => { u = sat(u); return 1 - (1 - u) * (1 - u); }, inn = (u) => { u = sat(u); return u * u; };
 
@@ -120,12 +121,19 @@
   // FIG remembers which man each pixel belongs to (FID: the man being drawn now). Where a part of him is drawn over another part of him,
   // its edge is a dark tone of its own colour instead of black, so only his outline against the room and the other man stays black.
   let F32 = null, FH = 640, LIFT = 0, SIL = 0, SILC = 0, SID = 0, STAMP = null, CLIP = 9999, FIG = null, FID = 0, FIDS = 0, FIG0 = 0;      // FIG0: the last man drawn before this frame
-  const DARK = new Map();
-  NAMES.forEach((n) => { for (let s = 1; s < 6; s++) DARK.set(COL32[RI[n] * 6 + s], COL32[RI[n] * 6 + s - 1]); });      // every colour one step darker (all colours are different)
+  // DARK: every colour one step darker (all colours are different). Looked up per pixel, so as a table: a multiplier that gives each colour
+  // its own slot of 1024 is searched once (a Map lookup per pixel was most of the cost of the shadows).
+  const DK = new Int32Array(1024), DV = new Int32Array(1024); let DMUL = 0;
+  for (let k = 0; k < 4000 && !DMUL; k++) {
+    const mul = (0x9e3779b1 + k * 0x6a09e667) | 0; DK.fill(0); let ok = true;
+    for (let i = 0; i < COL32.length && ok; i++) { const c = COL32[i] | 0, h = Math.imul(c, mul) >>> 22; if (DK[h] !== 0 && DK[h] !== c) ok = false; DK[h] = c; DV[h] = i % 6 ? COL32[i - 1] | 0 : c; }
+    if (ok) DMUL = mul;
+  }
+  const darker = (c) => { const h = Math.imul(c, DMUL) >>> 22; return DK[h] === (c | 0) ? DV[h] : c; };
   function px(x, y, ri, s) {
     if (x < 0 || y < 0 || x >= W || y >= FH || y >= CLIP) return;
     const i = y * W + x;
-    if (SIL) { if (SIL === 2) F32[i] = SILC; else if (STAMP[i] !== SID && (SIL === 1 || FIG[i] === FID)) { STAMP[i] = SID; const d = DARK.get(F32[i]); if (d !== undefined) F32[i] = d; } return; }      // SIL 3: a shadow that falls on the man himself only
+    if (SIL) { if (SIL === 2) F32[i] = SILC; else if (STAMP[i] !== SID && (SIL === 1 || FIG[i] === FID)) { STAMP[i] = SID; F32[i] = darker(F32[i]); } return; }      // SIL 3: a shadow that falls on the man himself only
     s += LIFT; F32[i] = COL32[ri * 6 + (s < 0 ? 0 : s > 5 ? 5 : s)]; if (FID) FIG[i] = FID;
   }
   function edge(x, y, ri, base) {
@@ -141,24 +149,40 @@
   // A tapered limb. Pass 0 draws its edge one pixel wider (see edge), pass 1 the lit form in clean steps: highlight, light, middle,
   // core shadow, and along the shadow side one pixel of light thrown back from the floor. bu swells it (a muscle) around bp along its length.
   function cap(pass, x0, y0, r0, x1, y1, r1, ri, base, lx, ly, hi, bu, bp) {
-    const dx = x1 - x0, dy = y1 - y0, l2 = dx * dx + dy * dy || 1, g = pass ? 0 : 1, B = bu || 0, m = Math.max(r0, r1) + 1.5 + B;
-    for (let y = Math.floor(Math.min(y0, y1) - m); y <= Math.ceil(Math.max(y0, y1) + m); y++) for (let x = Math.floor(Math.min(x0, x1) - m); x <= Math.ceil(Math.max(x0, x1) + m); x++) {
-      const q = clamp(((x + 0.5 - x0) * dx + (y + 0.5 - y0) * dy) / l2, 0, 1), ex = x + 0.5 - x0 - dx * q, ey = y + 0.5 - y0 - dy * q, dq = q - (bp || 0);
-      const r = r0 + (r1 - r0) * q + (B && dq * dq < 0.2 ? B * (1 - dq * dq * 5) : 0) + g;
-      if (ex * ex + ey * ey > r * r) continue;
-      if (!pass) { edge(x, y, ri, base); continue; }
-      const v = (ex * lx + ey * ly) / r;
-      px(x, y, ri, base + (hi && v > 0.8 ? 2 : v > 0.36 ? 1 : v > -0.34 ? 0 : v > -0.8 ? -1 : 0));
+    const dx = x1 - x0, dy = y1 - y0, l2 = dx * dx + dy * dy || 1, il2 = 1 / l2, g = pass ? 0 : 1, B = bu || 0, m = Math.max(r0, r1) + 1.5 + B, m2 = m * m, P = bp || 0, dr = r1 - r0;
+    for (let y = Math.max(0, Math.floor(Math.min(y0, y1) - m)), ye = Math.min(FH - 1, CLIP - 1, Math.ceil(Math.max(y0, y1) + m)); y <= ye; y++) {
+      // only the stretch of this row the limb can reach: the part of the bone within m of the row, widened by m
+      let ta = 0, tb = 1; if (dy !== 0) { ta = (y + 0.5 - m - y0) / dy; tb = (y + 0.5 + m - y0) / dy; if (ta > tb) { const t = ta; ta = tb; tb = t; } ta = ta < 0 ? 0 : ta > 1 ? 1 : ta; tb = tb < 0 ? 0 : tb > 1 ? 1 : tb; }
+      const xa = x0 + dx * ta, xb = x0 + dx * tb, xl = Math.max(0, Math.floor(Math.min(xa, xb) - m)), xr = Math.min(W - 1, Math.ceil(Math.max(xa, xb) + m));
+      const ry = y + 0.5 - y0, qy = ry * dy * il2, row = y * W;
+      for (let x = xl; x <= xr; x++) {
+      const rx = x + 0.5 - x0; let q = rx * dx * il2 + qy; q = q < 0 ? 0 : q > 1 ? 1 : q;
+      const ex = rx - dx * q, ey = ry - dy * q, d2 = ex * ex + ey * ey; if (d2 > m2) continue;
+      const dq = q - P, r = r0 + dr * q + (B && dq * dq < 0.2 ? B * (1 - dq * dq * 5) : 0) + g;
+      if (d2 > r * r) continue;
+      if (SIL) { px(x, y, ri, 0); continue; }      // a shadow: the shape only
+      const i = row + x;
+      if (!pass) { const e = (FID && FIG[i] === FID ? (base > 2 ? base - 2 : 0) : 0) + LIFT; F32[i] = COL32[ri * 6 + (e > 5 ? 5 : e)]; continue; }      // see edge()
+      const v = (ex * lx + ey * ly) / r; let sh = base + (hi && v > 0.8 ? 2 : v > 0.36 ? 1 : v > -0.34 ? 0 : v > -0.8 ? -1 : 0) + LIFT;
+      F32[i] = COL32[ri * 6 + (sh < 0 ? 0 : sh > 5 ? 5 : sh)]; if (FID) FIG[i] = FID;      // see px()
+      }
     }
   }
   function oval(pass, cx, cy, rx, ry, ang, ri, base, lx, ly, hi) {
     const c = Math.cos(ang), s = Math.sin(ang), g = pass ? 0 : 1, m = Math.max(rx, ry) + 1.5; rx += g; ry += g;
-    for (let y = Math.floor(cy - m); y <= Math.ceil(cy + m); y++) for (let x = Math.floor(cx - m); x <= Math.ceil(cx + m); x++) {
-      const ex = x + 0.5 - cx, ey = y + 0.5 - cy, u = (ex * c + ey * s) / rx, w = (-ex * s + ey * c) / ry;
+    const A = c * c / (rx * rx) + s * s / (ry * ry), Bq = 2 * c * s * (1 / (rx * rx) - 1 / (ry * ry)), Cq = s * s / (rx * rx) + c * c / (ry * ry);
+    for (let y = Math.max(0, Math.floor(cy - m)), ye = Math.min(FH - 1, CLIP - 1, Math.ceil(cy + m)); y <= ye; y++) {
+      const e2 = y + 0.5 - cy, D = Bq * e2 * Bq * e2 - 4 * A * (Cq * e2 * e2 - 1); if (D < 0) continue;
+      const sq = Math.sqrt(D), xl = Math.max(0, Math.floor(cx + (-Bq * e2 - sq) / (2 * A) - 1)), xr = Math.min(W - 1, Math.ceil(cx + (-Bq * e2 + sq) / (2 * A) + 1)), row = y * W;
+      for (let x = xl; x <= xr; x++) {
+      const ex = x + 0.5 - cx, ey = e2, u = (ex * c + ey * s) / rx, w = (-ex * s + ey * c) / ry;
       if (u * u + w * w > 1) continue;
-      if (!pass) { edge(x, y, ri, base); continue; }
-      const v = (u * c - w * s) * lx + (u * s + w * c) * ly;
-      px(x, y, ri, base + (hi && v > 0.78 ? 2 : v > 0.34 ? 1 : v > -0.36 ? 0 : v > -0.82 ? -1 : 0));
+      if (SIL) { px(x, y, ri, 0); continue; }
+      const i = row + x;
+      if (!pass) { const e = (FID && FIG[i] === FID ? (base > 2 ? base - 2 : 0) : 0) + LIFT; F32[i] = COL32[ri * 6 + (e > 5 ? 5 : e)]; continue; }
+      const v = (u * c - w * s) * lx + (u * s + w * c) * ly; let sh = base + (hi && v > 0.78 ? 2 : v > 0.34 ? 1 : v > -0.36 ? 0 : v > -0.82 ? -1 : 0) + LIFT;
+      F32[i] = COL32[ri * 6 + (sh < 0 ? 0 : sh > 5 ? 5 : sh)]; if (FID) FIG[i] = FID;
+      }
     }
   }
   function grp(list) { for (let pass = 0; pass < (SIL ? 1 : 2); pass++) for (let i = 0; i < list.length; i++) { const a = list[i]; a[0](pass, a[1], a[2], a[3], a[4], a[5], a[6], a[7], a[8], a[9], a[10], a[11], a[12], a[13]); } }
@@ -597,7 +621,7 @@
   function shadow(x, y, rx, ry, floor) {
     for (let yy = Math.round(y - ry); yy <= Math.round(y + ry); yy++) for (let xx = Math.round(x - rx); xx <= Math.round(x + rx); xx++) {
       if (xx < 0 || xx >= W || yy < 0 || yy >= FH) continue; const ex = (xx + 0.5 - x) / rx, ey = (yy + 0.5 - y) / ry; if (ex * ex + ey * ey > 1) continue;
-      const i = yy * W + xx; if (STAMP[i] === SID || (floor && FIG[i] > FIG0)) continue; STAMP[i] = SID; const d = DARK.get(F32[i]); if (d !== undefined) F32[i] = d;
+      const i = yy * W + xx; if (STAMP[i] === SID || (floor && FIG[i] > FIG0)) continue; STAMP[i] = SID; F32[i] = darker(F32[i]);
     }
   }
 
@@ -607,31 +631,53 @@
   function puff(rs, x, y, n, dir, big) { for (let i = 0; i < n; i++) rs.dust.push({ x: x + (hash(i, rs.clock * 31) - 0.5) * 10, y, vx: dir * (10 + hash(i, rs.clock * 17) * 34) + (hash(i, rs.clock * 7) - 0.5) * 30, vy: -(6 + hash(i, rs.clock * 5) * 22), r: (big ? 3.4 : 2.2) + hash(i, rs.clock * 3) * 2, a: 0, life: 0.3 + hash(i, rs.clock) * 0.25 }); }
   function disc(x, y, r, col) { const r2 = r * r; for (let yy = Math.floor(y - r); yy <= Math.ceil(y + r); yy++) for (let xx = Math.floor(x - r); xx <= Math.ceil(x + r); xx++) { if (xx < 0 || yy < 0 || xx >= W || yy >= FH || yy >= CLIP) continue; const ex = xx + 0.5 - x, ey = yy + 0.5 - y; if (ex * ex + ey * ey <= r2) F32[yy * W + xx] = col; } }
   function span(row, cx, w, c) { const a = Math.max(0, Math.round(cx - w)), b = Math.min(W, Math.round(cx + w)); if (b > a) F32.fill(c, row + a, row + b); }
-  // The room stays plain, but it is lit: a pool of light on the wall and the floor round the two men, in clean steps.
-  // It closes in as the fight nears its end and while he winds up; after the knockout it turns warm (you won) or goes down (you lost).
-  function room(C, cx, kt, ramp, dim, clock) {
-    const R = RI[ramp], col = (s) => COL32[R * 6 + clamp(s - dim, 0, 5)], fy = C.fy, cy = C.oy + FLOOR - 96;
-    const a0 = 300 * kt, b0 = 262 * kt, a1 = 140 * kt, b1 = 112 * kt, a2 = 230 * kt, b2 = 186 * kt, cv = col(1), c0 = col(2), c1 = col(3), c2 = col(4);
-    for (let y = 0; y < fy - 2; y++) {
-      const row = y * W, dy = y + 0.5 - cy; F32.fill(cv, row, row + W);      // where the lamp hardly reaches, darkest
-      if (dy * dy < b0 * b0) span(row, cx, a0 * Math.sqrt(1 - dy * dy / (b0 * b0)), c0);
-      if (dy * dy < b2 * b2) span(row, cx, a2 * Math.sqrt(1 - dy * dy / (b2 * b2)), c1);
-      if (dy * dy < b1 * b1) span(row, cx, a1 * Math.sqrt(1 - dy * dy / (b1 * b1)), c2);
+  // The room stays plain, lit by one lamp hanging over the middle of the floor (L, see lamp()): a cone of light under the lamp, rings of light
+  // on the wall behind it and on the floor under it, the far corners dark. The rings close in as the fight nears its end and while he winds up;
+  // after the knockout they turn warm (you won) or go down (you lost).
+  function room(C, L, kt, ramp, dim, clock) {
+    const R = RI[ramp], col = (s) => COL32[R * 6 + clamp(s - dim, 0, 5)], fy = C.fy, cy = C.oy + FLOOR - 96, cx = L.wx;
+    const ring = [[300, 262], [230, 186], [184, 148], [140, 112]].map(([a, b]) => [a * kt, b * kt]);      // levels 1 to 4 on the wall; outside them 0
+    const lv = [0, 1, 2, 3, 4, 5].map(col), y0 = L.y + 8, half0 = 11, half1 = 104 * kt;
+    for (let y = 0; y < fy; y++) {
+      const row = y * W, dy = y + 0.5 - cy, up = y >= fy - 2 ? 1 : 0;      // the bottom two rows: the skirting catches the light
+      const wd = ring.map(([a, b]) => (dy * dy < b * b ? a * Math.sqrt(1 - dy * dy / (b * b)) : -1));
+      F32.fill(lv[up], row, row + W);
+      for (let i = 0; i < 4; i++) if (wd[i] > 0) span(row, cx, wd[i], lv[i + 1 + up]);
+      if (y >= y0) {      // the cone: the air under the lamp lit one step, up to the brightest ring's step
+        const t = (y - y0) / Math.max(1, fy - y0), cc = L.x + (cx - L.x) * t, hw = half0 + (half1 - half0) * t, cl = Math.max(0, Math.round(cc - hw)), cr = Math.min(W, Math.round(cc + hw));
+        const seg = (w, c) => { const a = Math.max(cl, w < 0 ? 0 : Math.round(cx - w)), b = Math.min(cr, w < 0 ? W : Math.round(cx + w)); if (b > a) F32.fill(c, row + a, row + b); };
+        seg(-1, lv[Math.min(4, 1 + up)]); for (let i = 0; i < 4; i++) if (wd[i] > 0) seg(wd[i], lv[Math.min(4, i + 2 + up)]);
+      }
     }
-    F32.fill(col(4), (fy - 2) * W, fy * W); F32.fill(col(2), fy * W, (fy + 1) * W);
-    const fc = C.oy + FLOOR + 4, fa = 158 * kt, fb = 30, ga = 92 * kt, gb = 15;
+    F32.fill(lv[1], fy * W, (fy + 1) * W);
+    const fc = C.oy + FLOOR + 4, fl = [[205, 38], [158, 30], [92, 15]].map(([a, b]) => [a * kt, b]);      // the floor: levels 1 to 3 under the lamp, 0 outside
     for (let y = fy + 1; y < C.VH; y++) {
-      const row = y * W, dy = y + 0.5 - fc; F32.fill(col(1), row, row + W);
-      if (dy * dy < fb * fb) span(row, cx, fa * Math.sqrt(1 - dy * dy / (fb * fb)), col(2));
-      if (dy * dy < gb * gb) span(row, cx, ga * Math.sqrt(1 - dy * dy / (gb * gb)), col(3));      // brightest right under the lamp, where they stand
+      const row = y * W, dy = y + 0.5 - fc; F32.fill(lv[0], row, row + W);
+      for (let i = 0; i < 3; i++) { const [a, b] = fl[i]; if (dy * dy < b * b) span(row, L.fx, a * Math.sqrt(1 - dy * dy / (b * b)), lv[i + 1]); }
     }
-    // dust hanging in the light: it only shows where the light is strong
-    if (clock !== undefined) for (let i = 0; i < 18; i++) {
-      const x = ((hash(i, 3) * 400 + clock * (3 + hash(i, 5) * 5) + Math.sin(clock * 0.7 + i) * 6) % 400 + 400) % 400 - 20, y = ((hash(i, 7) * 360 - clock * (2 + hash(i, 9) * 4)) % 360 + 360) % 360 + C.oy + 70;
-      if (y >= fy - 4) continue; const dx = (x - cx) / a1, dy = (y - cy) / b1, d2 = dx * dx + dy * dy, ex = (x - cx) / a2, ey = (y - cy) / b2;
-      if (d2 < 1) { F32[Math.round(y) * W + Math.round(x)] = col(5); if (hash(i, 11) > 0.6 && Math.round(x) + 1 < W) F32[Math.round(y) * W + Math.round(x) + 1] = col(5); }
-      else if (ex * ex + ey * ey < 1) F32[Math.round(y) * W + Math.round(x)] = col(4);
+    // dust hanging in the air: it shows in the cone of light only
+    if (clock !== undefined) for (let i = 0; i < 22; i++) {
+      const x = ((hash(i, 3) * 400 + clock * (3 + hash(i, 5) * 5) + Math.sin(clock * 0.7 + i) * 6) % 400 + 400) % 400 - 20, y = ((hash(i, 7) * 380 - clock * (2 + hash(i, 9) * 4)) % 380 + 380) % 380 + L.y + 10;
+      if (y >= fy - 4 || x < 0 || x >= W - 1) continue; const t = (y - y0) / Math.max(1, fy - y0), cc = L.x + (cx - L.x) * t, hw = half0 + (half1 - half0) * t;
+      if (Math.abs(x - cc) < hw) { const k = Math.round(y) * W + Math.round(x); F32[k] = lv[5]; if (hash(i, 11) > 0.6) F32[k + 1] = lv[5]; }
     }
+  }
+  // the lamp: it hangs over the middle of the floor (x0: the middle of the floor on screen), high above the men, and swings by sway after a hard blow.
+  // wx, fx: where its light lands on the wall and on the floor.
+  function lamp(x0, Y, sway) { const y = Math.round(Y - 232 * Z); return { px: x0, x: x0 + sway * 0.35, y, wx: x0 + sway, fx: x0 + sway * 0.5, tilt: -Math.atan2(sway * 0.35, Math.max(40, y)) }; }
+  function lampDraw(L) {
+    const c = Math.cos(L.tilt), s = Math.sin(L.tilt), Q = (dx, dy) => [L.x + dx * c - dy * s, L.y + dx * s + dy * c];
+    { const q = Q(0, -12); ln(L.px, -1, q[0], q[1], RI.ink, 1, 1); }      // the cord
+    // a metal shade: dark outside, its rim lit by the bulb; a bright bulb under it
+    const pts = [Q(-4, -11), Q(4, -11), Q(15, 4), Q(-15, 4)], inside = (x, y) => { for (let i = 0; i < 4; i++) { const a = pts[i], b = pts[(i + 1) % 4]; if ((b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]) < 0) return false; } return true; };
+    for (let y = Math.floor(L.y - 14); y <= Math.ceil(L.y + 6); y++) for (let x = Math.floor(L.x - 18); x <= Math.ceil(L.x + 18); x++) {
+      const X = x + 0.5, Yp = y + 0.5; if (!inside(X, Yp)) { if (inside(X + 1, Yp) || inside(X - 1, Yp) || inside(X, Yp + 1) || inside(X, Yp - 1)) px(x, y, RI.ink, 0); continue; }
+      const u = (X - L.x) * c + (Yp - L.y) * s, v = -(X - L.x) * s + (Yp - L.y) * c;      // in the shade's own frame
+      px(x, y, RI.char, v > 2.6 ? 1 : u < -3 - (v + 11) * 0.5 ? 4 : u < 2 ? 3 : 2);
+    }
+    { const a = Q(-14, 4), b = Q(14, 4); ln(a[0], a[1], b[0], b[1], RI.gold, 4, 1); }      // the rim, lit from inside
+    { const q = Q(0, -13); for (let yy = -1; yy <= 1; yy++) for (let xx = -1; xx <= 1; xx++) px(Math.round(q[0]) + xx, Math.round(q[1]) + yy, RI.char, 1); }      // the socket
+    const b0 = Q(0, 7); for (let y = -4; y <= 4; y++) for (let x = -5; x <= 5; x++) { const d = (x * x) / 23 + (y * y) / 13; if (d <= 1) px(Math.round(b0[0]) + x, Math.round(b0[1]) + y, d > 0.55 ? RI.gold : RI.cream, 5); }
   }
   // where a spark sits: on the guard, between face and fist, or on the face
   function place(q, mr, hr) { if (q.pos) return; const v = q.side < 0 ? mr : hr, w = q.side < 0 ? hr : mr; q.pos = q.type === 'guard' ? [(v.fistF[0] + w.face[0]) / 2 + q.side * -6, v.fistF[1] + 2] : q.type === 'crack' ? [(v.face[0] + w.fistN[0]) / 2, (v.face[1] + w.fistN[1]) / 2 + 4] : [v.face[0], v.face[1]]; }
@@ -639,14 +685,25 @@
   function record(rs, s) { if (rs.tape.length > 600) return; rs.tape.push(s); if (!s.ko && rs.tape.length > 90) rs.tape.shift(); }
   function fxCopy(sc) { return sc.fx.map((q) => ({ type: q.type, side: q.side, a: q.a, life: q.life, big: q.big, seed: q.seed, pos: q.pos ? q.pos.slice() : null })); }
   function inkRays(pos, seed) { for (let i = 0; i < 24; i++) { const an = (i + hash(i, seed) * 0.8) / 24 * TAU, c = Math.cos(an), s = Math.sin(an), r0 = 30 + hash(i, seed + 4) * 40, len = 90 + hash(i, seed + 8) * 120; ln(pos[0] + c * r0, pos[1] + s * r0, pos[0] + c * (r0 + len), pos[1] + s * (r0 + len), RI.ink, 0, i % 3 ? 1 : 2); } }
+  // The lamp throws the men's shadows on the wall behind them: each a little larger, lower and further out than the man, away from the lamp.
+  function wallShadows(me, him, L) {
+    const k = 1.22, z0 = Z, pr = (o) => Object.assign({}, o, { X: L.x + (o.X - L.x) * k, Y: L.y + (o.Y - L.y) * k });
+    SIL = 1; SID++; Z = z0 * k; fighter(pr(me)); fighter(pr(him)); Z = z0; SIL = 0;
+  }
+  // and on the floor: a pool of shadow under each man, pushed a little away from the lamp; long when he lies down
+  function floorShadows(pX, eX, Y, pp, ep, L) {
+    const lying = (p) => Math.abs(Math.sin(p.rot)), zz = Z / 1.3, up = (p) => 1 - sat((p.air || 0) / 14) * 0.4;
+    SID++; shadow(pX + (pX - L.fx) * 0.1 - lying(pp) * 80 * zz, Y + 6, (36 + lying(pp) * 60) * zz * up(pp), 6); shadow(eX + (eX - L.fx) * 0.1 + lying(ep) * 80 * zz, Y + 6, (40 + lying(ep) * 60) * zz * up(ep), 6);
+  }
   // the replay: the stored moments drawn again, slower, closer, centred where the knockout happened, through to his landing on the floor
   function replayFrame(sc, ctx, rs) {
     const rp = rs.rp, seg = rp.seg, s = seg[Math.min(seg.length - 1, Math.floor(rp.u))], Y = s.Y, VH = C.VH;
     const k0 = seg.find((q) => q.ko) || s, wc = (k0.P.pos + k0.E.pos) / 2 + (sc.state === 'won' ? 10 : -10);      // a little toward the man going down: he falls away
     // as he goes over, the replay's camera eases back out to where the live one was, so the man lying on the floor fits in the picture
-    const L = sc.state === 'won' ? s.ep : s.pp, w = ease((Math.abs(L.rot || 0) - 0.12) / 0.75), RZ = 1.85 + (s.Z - 1.85) * w, r = RZ / s.Z;
+    const Lo = sc.state === 'won' ? s.ep : s.pp, w = ease((Math.abs(Lo.rot || 0) - 0.12) / 0.75), R0 = 2.05, RZ = R0 + (s.Z - R0) * w, r = RZ / s.Z;
     Z = RZ;
-    const pX = (180 + (s.P.pos - wc) * 1.85 + s.qP * r) * (1 - w) + s.pXl * w, eX = (180 + (s.E.pos - wc) * 1.85 + s.qE * r) * (1 - w) + s.eXl * w;
+    const pX = (180 + (s.P.pos - wc) * R0 + s.qP * r) * (1 - w) + s.pXl * w, eX = (180 + (s.E.pos - wc) * R0 + s.qE * r) * (1 - w) + s.eXl * w;
+    const L = lamp((180 - wc * R0) * (1 - w) + s.lx0 * w, Y, s.sway);
     const me = { X: pX, Y, f: 1, pose: s.pp, look: LOOK[0], T: 0, hp: s.P.hp }, him = { X: eX, Y, f: -1, pose: s.ep, look: LOOK[1], T: 0, hp: s.E.hp };
     const at = (q) => { if (!q.pos) return null; const was = q.side < 0 ? s.pXl : s.eXl, now = q.side < 0 ? pX : eX; return Object.assign({}, q, { pos: [now + (q.pos[0] - was) * r, Y - (Y - q.pos[1]) * r] }); };
     if (s.imp) {
@@ -655,12 +712,10 @@
       const q = s.fx.find((e) => e.type === 'ko') || s.fx.find((e) => e.big && e.type === 'hit'), m = q && at(q);
       if (m) inkRays(m.pos, m.seed);
     } else {
-      if (s.flash) F32.set(C.flash32); else room(C, (pX + eX) / 2 + s.sway, s.kt, s.ramp, s.dim, s.clock);
-      CLIP = Y - 28; SIL = 1; SID++;
-      fighter(Object.assign({}, me, { X: pX + 13 * Z - s.sway * 0.6, Y: Y - 9 * Z })); fighter(Object.assign({}, him, { X: eX + 13 * Z - s.sway * 0.6, Y: Y - 9 * Z }));
-      SIL = 0; CLIP = 9999;
-      const lying = (p) => Math.abs(Math.sin(p.rot)), zz = Z / 1.3;
-      SID++; shadow(pX - lying(s.pp) * 80 * zz, Y + 6, (36 + lying(s.pp) * 60) * zz, 6); shadow(eX + lying(s.ep) * 80 * zz, Y + 6, (40 + lying(s.ep) * 60) * zz, 6);
+      if (s.flash) F32.set(C.flash32); else room(C, L, s.kt, s.ramp, s.dim, s.clock);
+      CLIP = Y - 28; wallShadows(me, him, L); CLIP = 9999;
+      floorShadows(pX, eX, Y, s.pp, s.ep, L);
+      lampDraw(L);
       const dr = (o, l) => { LIFT = l ? 1 : 0; fighter(o); LIFT = 0; };
       if (s.himFirst) { dr(him, s.lE); dr(me, s.lP); } else { dr(me, s.lP); dr(him, s.lE); }
       s.fx.forEach((q) => { const m = at(q); if (m) burst(m, 0); });
@@ -670,7 +725,7 @@
   function frame(sc, ctx) {
     const VH = sc.H; if (!C || C.VH !== VH) C = build(VH, ctx);
     const man = () => ({ st: '', t: 0, from: null, pose: null, step: 0, half: 0, landed: true, drip: 0.5 });
-    if (!C.rs || C.rs.sc !== sc) C.rs = { sc, pb: 0, T: sc.t, man: [man(), man()], z: 1.3, kick: 0, flash: 0, imp: 0, rays: [], dust: [], drops: [], clock: 0, last: performance.now(), thud: 0, countWas: 0, countAt: -9, kt: 1, ramp: 'slate', dim: 0, tape: [], rp: null, replayed: false, calls: [], cnt: { cuts: sc.cuts, broken: sc.broken }, eSt: sc.e.st, swayA: 0, swayP: 0, camD: 0 };
+    if (!C.rs || C.rs.sc !== sc) C.rs = { sc, pb: 0, T: sc.t, man: [man(), man()], z: 1.3, kick: 0, flash: 0, imp: 0, rays: [], dust: [], drops: [], clock: 0, last: performance.now(), thud: 0, countWas: 0, countAt: -9, kt: 1, ramp: 'slate', dim: 0, tape: [], rp: null, replayed: false, calls: [], cnt: { cuts: sc.cuts, broken: sc.broken }, eSt: sc.e.st, swayA: 0, swayP: 0, camD: 0, cx: (sc.p.pos + sc.e.pos) / 2 };
     const rs = C.rs, T = sc.t, oy = C.oy, P0 = sc.p, E0 = sc.e, dT = clamp(T - rs.T, 0, 0.05); rs.T = T;
     // the picture's own clock runs on while a hit holds the fight still
     const now = performance.now(), dR = window.Studio.fixed ? 1 / 60 : clamp((now - rs.last) / 1000, 0, 0.05); rs.last = now; rs.clock += dR;
@@ -690,9 +745,10 @@
     });
     rs.kick -= rs.kick * Math.min(1, dR * 8); rs.flash -= dR;
     rs.swayA *= Math.exp(-dR * 0.7); rs.swayP += dR * 3.4; const sway = rs.swayA * Math.sin(rs.swayP);      // the lamp above swings after a hard blow: its light one way, the shadows the other
-    // the view creeps closer while he winds up, and closes in on a knockout
+    // The view: close on the two men (ZC), pulling back only as far as it must to keep both in with room behind their backs;
+    // it creeps closer while he winds up, and after a knockout it steps back so the man on the floor fits.
     const over = sc.state === 'won' || sc.state === 'lost', wind = E0.st === 'windup' ? sat(E0.t / E0.dur) : 0;
-    const want = 1.3 + 0.08 * wind + (over ? (sc.endT < 1.5 ? 0.1 : 0.03) : 0);
+    const fit = 336 / (E0.pos - P0.pos + 92), want = over ? 1.3 + (sc.endT < 1.5 ? 0.1 : 0.03) : Math.min(ZC, fit) + 0.08 * wind;
     rs.z += (want - rs.z) * (snap ? 1 : Math.min(1, dR * (over ? 3 : 6)));
     Z = rs.z + rs.kick;
     // the light closes in as the fight nears its end and while he winds up; after the knockout it turns warm, or goes down
@@ -706,9 +762,9 @@
     // the blow slower than it happened; the fall (already slow) a little faster, down to the floor
     if (rs.rp) { rs.rp.u += dR * (rs.rp.u < rs.rp.ko + 12 ? 36 : 84); if (rs.rp.u < rs.rp.seg.length) { replayFrame(sc, ctx, rs); return; } rs.rp = null; }
 
-    // where the two stand: the view grows from the point between them
-    const mid = (P0.pos + E0.pos) / 2, ms = 180 + mid * 1.3;
-    let px0 = ms + (P0.pos - mid) * Z, ex0 = ms + (E0.pos - mid) * Z;
+    // where the two stand: the view follows the point between them
+    const mid = (P0.pos + E0.pos) / 2; rs.cx += (mid - rs.cx) * (snap ? 1 : Math.min(1, dR * 5));
+    let px0 = 180 + (P0.pos - rs.cx) * Z, ex0 = 180 + (E0.pos - rs.cx) * Z;
     {      // the view never pushes a man out of the picture; a man thrown back, head first, needs more room
       // how far his head sticks out behind his feet in his last pose, plus room for the head itself: 12 units of head and 24 of air
       // (worked out from this frame's pose: poseOf only reads, so asking it twice is safe)
@@ -723,6 +779,7 @@
     if (E0.st === 'ko') { const d = (Math.min(ex0, 354 - 150 * Z) - ex0) * inn(E0.t / 0.5); ex0 += d; px0 = clamp(px0 + d, 42, ex0 - 46 * Z); }
     if (P0.st === 'ko') { const d = (Math.max(px0, 6 + 150 * Z) - px0) * inn(P0.t / 0.5); px0 += d; ex0 = clamp(ex0 + d, px0 + 46 * Z, 318); }
     // the man who has just been hit shakes while the picture holds still
+    const x0 = (px0 - P0.pos * Z + ex0 - E0.pos * Z) / 2;      // the middle of the floor on screen
     const quiver = (f) => (sc.freeze > 0 && f.hurt === T ? (Math.floor(rs.clock * 40) % 2 ? 1 : -1) * (sc.freeze > 0.07 ? 3 : 2) : 0);
     const SOFT = { punch: 0.06, guard: 0.09, windup: 0.08, swing: 0, win: 0.12 }, AIR = { reel: 0.24, floored: 0.3, ko: 0.5 };
     const posed = (f, n, block, x) => {
@@ -748,7 +805,7 @@
     // the one who is hitting stands in front
     const himFirst = P0.st === 'punch' || P0.st === 'win' || E0.st === 'ko' || E0.st === 'hit' || E0.st === 'stun' || E0.st === 'reel' || E0.st === 'recoil' || E0.st === 'miss';
     const lP = T - P0.hurt < 0.05 && P0.st !== 'ko', lE = T - E0.hurt < 0.05 && E0.st !== 'ko';
-    const shot = (imp) => ({ pp, ep, pXl: me.X, eXl: him.X, qP, qE, Z, Y, P: { pos: P0.pos, hp: P0.hp }, E: { pos: E0.pos, hp: E0.hp }, fx: fxCopy(sc), imp, flash: rs.flash > 0, kt: rs.kt, ramp: rs.ramp, dim: rs.dim, sway, clock: rs.clock, himFirst, lP, lE, ko: over });
+    const shot = (imp) => ({ pp, ep, pXl: me.X, eXl: him.X, qP, qE, Z, Y, P: { pos: P0.pos, hp: P0.hp }, E: { pos: E0.pos, hp: E0.hp }, fx: fxCopy(sc), imp, flash: rs.flash > 0, kt: rs.kt, ramp: rs.ramp, dim: rs.dim, sway, clock: rs.clock, lx0: x0, himFirst, lP, lE, ko: over });
 
     // the impact frame: for the knockout and his big punch landing, a few frames in two tones only, black figures on a white wall
     if (rs.imp > 0) {
@@ -763,7 +820,8 @@
       return;
     }
 
-    if (rs.flash > 0) F32.set(C.flash32); else room(C, (px0 + ex0) / 2 + sway, rs.kt, rs.ramp, rs.dim, rs.clock);
+    const L = lamp(x0, Y, sway);
+    if (rs.flash > 0) F32.set(C.flash32); else room(C, L, rs.kt, rs.ramp, rs.dim, rs.clock);
 
     // behind the men: lines flying out from a hard blow, speed lines behind a man thrown back or lunging, and their two shadows on the wall
     CLIP = wallEnd;
@@ -775,13 +833,10 @@
     const streak = (f, x, dir, k) => { for (let i = 0; i < 7; i++) { const yy = Y - (24 + hash(i, f.side + 7) * 118) * Z / 1.3, len = (26 + hash(i, f.side + 9) * 48) * k, x0 = x - dir * (34 * Z + hash(i, f.side + 3) * 24); ln(x0, yy, x0 - dir * len, yy, RI[rs.ramp], 5, 1); } };
     if (E0.st === 'swing' && E0.t < E_SWING + 0.08) streak(E0, ex0, -1, 1);
     [[P0, px0], [E0, ex0]].forEach(([f, x]) => { const air = AIR[f.st]; if (air && f.t < air + 0.1) streak(f, x, f.side, 1 - f.t / (air + 0.1)); });
-    SIL = 1; SID++;
-    fighter(Object.assign({}, me, { X: me.X + 13 * Z - sway * 0.6, Y: Y - 9 * Z })); fighter(Object.assign({}, him, { X: him.X + 13 * Z - sway * 0.6, Y: Y - 9 * Z }));
-    SIL = 0;
+    wallShadows(me, him, L);
     CLIP = 9999;
-
-    const lying = (p) => Math.abs(Math.sin(p.rot)), up = (p) => 1 - sat((p.air || 0) / 14) * 0.4, zz = Z / 1.3;
-    SID++; shadow(px0 - lying(pp) * 80 * zz, Y + 6, (36 + lying(pp) * 60) * zz * up(pp), 6); shadow(ex0 + lying(ep) * 80 * zz, Y + 6, (40 + lying(ep) * 60) * zz * up(ep), 6);
+    floorShadows(me.X, him.X, Y, pp, ep, L);
+    lampDraw(L);
     let mr, hr;
     const draw = (o, f) => { LIFT = T - f.hurt < 0.05 && f.st !== 'ko' ? 1 : 0; const r = fighter(o); LIFT = 0; return r; };
     if (himFirst) { hr = draw(him, E0); mr = draw(me, P0); } else { mr = draw(me, P0); hr = draw(him, E0); }
@@ -868,13 +923,13 @@
     if (sc.state === 'playing' && sc.wait <= 0) {
       // the big punch is on its way
       if (E0.st === 'windup' && rs.him) { const on = Math.floor(T * 12) % 2; text(ctx, '!', rs.him.top[0], rs.him.top[1] - 44, 5, on ? '#ffd23a' : '#ec5550'); }
-      if (sc.count >= 2 && T - sc.countT < 0.7) { const pop = rs.clock - rs.countAt < 0.09; text(ctx, sc.count + ' HITS', 180, C.oy + (pop ? 222 : 226), pop ? 4 : 3, pop ? '#fff4a8' : '#ffd23a'); }
+      if (sc.count >= 2 && T - sc.countT < 0.7) { const pop = rs.clock - rs.countAt < 0.09; text(ctx, sc.count + ' HITS', 180, C.oy + (pop ? 166 : 170), pop ? 4 : 3, pop ? '#fff4a8' : '#ffd23a'); }
       if (sc.note && T - sc.note.t < 0.5 && rs.me && rs.him) { const a = (T - sc.note.t) / 0.5; text(ctx, 'MISS', clamp((rs.me.top[0] + rs.him.top[0]) / 2, 30, 330), Math.min(rs.me.top[1], rs.him.top[1]) - 18 - a * 8, 2, '#e6e6f0'); }
-      if (sc.msg) sc.msg.text.split('|').forEach((l, i) => text(ctx, l, 180, C.oy + 196 + i * 18, 2, '#fff8ea'));
+      if (sc.msg) sc.msg.text.split('|').forEach((l, i) => text(ctx, l, 180, C.oy + 148 + i * 18, 2, '#fff8ea'));
       rs.calls = rs.calls.filter((c) => rs.clock - c.at < 0.8);
       rs.calls.forEach((c) => { const r = c.who ? rs.him : rs.me; if (!r) return; const age = rs.clock - c.at, pop = age < 0.08, k = pop && c.text.length <= 8 ? 4 : 3, half = c.text.length * 3 * k; text(ctx, c.text, clamp(r.top[0], half + 4, W - half - 4), r.top[1] - 50 - k * 4 - age * 16, k, pop ? '#ffffff' : c.col); });      // above his head, never off the screen
     }
-    if (sc.state === 'playing' && sc.wait > 0) text(ctx, sc.wait > 0.45 ? 'FIGHT ' + sc.level : 'GO!', 180, C.oy + 210, 4, '#ffd23a');
+    if (sc.state === 'playing' && sc.wait > 0) text(ctx, sc.wait > 0.45 ? 'FIGHT ' + sc.level : 'GO!', 180, C.oy + 146, 4, '#ffd23a');
     if (sc.state === 'ready') {
       ctx.globalAlpha = 0.62; ctx.fillStyle = '#04030a'; ctx.fillRect(0, 0, W, VH); ctx.globalAlpha = 1;
       const y = C.oy + 96;
