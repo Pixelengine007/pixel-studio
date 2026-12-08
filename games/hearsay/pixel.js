@@ -38,7 +38,10 @@
     wine: ['#14040a', '#280812', '#44101c', '#641826', '#882232', '#ac3842'],
     rose: ['#1e0c12', '#36161f', '#52242e', '#70343c', '#8e4a4c', '#ac6660'],
     paper: ['#1a160a', '#2e2812', '#463c1c', '#60542a', '#7c6e3c', '#9a8c54'],
+    floor: ['#20160e', '#3e2c1e', '#64503a', '#8c765a', '#b09a7c', '#d2c0a0'],
+    birch: ['#1c1812', '#3a3326', '#5e5440', '#86795e', '#aca07e', '#cec4a2'],
   };
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const NAMES = Object.keys(RAMP), RI = {};
   NAMES.forEach((k, i) => { RI[k] = i; });
   const COL32 = new Uint32Array(NAMES.length * 6);
@@ -50,10 +53,13 @@
     const R = Math.round(r * (1 - m) + l * 0.46 * m), G = Math.round(g * (1 - m) + l * 0.62 * m), B = Math.round(bl * (1 - m) + Math.min(255, l * 0.98 + 8) * m);
     COLD32[i * 6 + s] = ((255 << 24) | (B << 16) | (G << 8) | R) >>> 0;
   }));
+  // the colour script: dusk turns every colour rose-gold and a little darker; dawn lays a pink-gold light over it
+  const tint = (m, fn) => { const T = new Uint32Array(NAMES.length * 6); NAMES.forEach((k, i) => RAMP[k].forEach((h, s) => { const r = parseInt(h.slice(1, 3), 16), g = parseInt(h.slice(3, 5), 16), bl = parseInt(h.slice(5, 7), 16); const [R, G, B] = fn(r, g, bl); T[i * 6 + s] = ((255 << 24) | (clamp(Math.round(B), 0, 255) << 16) | (clamp(Math.round(G), 0, 255) << 8) | clamp(Math.round(R), 0, 255)) >>> 0; })); return T; };
+  const WARM32 = tint(0, (r, g, b) => [r * 0.97 + 10, g * 0.88 + 2, b * 0.8 + 6]);
+  const DAWN32 = tint(0, (r, g, b) => [r * 0.86 + 40, g * 0.8 + 22, b * 0.8 + 26]);
   function hash(x, s) { const v = Math.sin(x * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); }
   function hash2(x, y, s) { const v = Math.sin(x * 127.1 + y * 269.5 + s * 311.7) * 43758.5453; return v - Math.floor(v); }
   function noise2(x, y, s) { const i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j, ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy); const a = hash2(i, j, s), b = hash2(i + 1, j, s), c = hash2(i, j + 1, s), d = hash2(i + 1, j + 1, s); return (a * (1 - ux) + b * ux) * (1 - uy) + (c * (1 - ux) + d * ux) * uy; }
-  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const FALL = new Float32Array(257); for (let i = 0; i < 257; i++) FALL[i] = Math.pow(Math.max(0, 1 - i / 256), 1.3);
 
   // ---------- pixel buffer ----------
@@ -116,7 +122,7 @@
   function ring(b, x, y, r, ramp, sh, gap, t0 = 0) { const n = Math.max(12, Math.round(r * 3.2)); for (let i = 0; i < n; i++) { if (gap && ((i + t0) % gap) >= gap / 2) continue; const a = i / n * Math.PI * 2; b.put(x + Math.cos(a) * r, y + Math.sin(a) * r, ramp, sh, 0, 1); } }
   function roomLight(b, h, k) {
     const x = h.x, y0 = h.y - 27, W = b.W;
-    for (let py = y0 + 8; py < y0 + 54; py++) for (let px = x - 36; px < x + 36; px++) b.L[py * W + px] += 1.6 * k;
+    for (let py = y0 + 8; py < y0 + 54; py++) for (let px = x - 36; px < x + 36; px++) b.L[py * W + px] += 3.4 * k;
     for (let py = y0 + 54; py < y0 + 54 + 34; py++) { const d = (py - y0 - 54) / 34, hw = 6 + d * 20; for (let px = Math.ceil(x - hw); px <= x + hw; px++) { if (px < 0 || px >= W || py >= b.H) continue; const u = Math.abs(px - x) / hw; b.L[py * W + px] += 2.3 * k * (1 - d) * (u < 0.7 ? 1 : (1 - u) / 0.3); } }
     b.light(x, y0 + 28, 50, 0.9 * k);
   }
@@ -136,11 +142,12 @@
     ctx.fillStyle = '#141a33'; ctx.fillRect(x + 2, y + 1, w - 4, h - 2); ctx.fillRect(x + 1, y + 2, w - 2, h - 4);
     ctx.fillStyle = '#26305a'; ctx.fillRect(x + 2, y + 2, w - 4, 1);
   }
+  function band(ctx, h) { ctx.fillStyle = 'rgba(6,8,20,0.66)'; ctx.fillRect(0, 0, 360, h); ctx.fillStyle = 'rgba(234,220,196,0.18)'; ctx.fillRect(0, h, 360, 1); }
   function fill(ctx, col, x, y, w, h) { if (w <= 0 || h <= 0) return; ctx.fillStyle = col; ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); }
   const wrap = (str, max) => { const out = []; let line = ''; String(str).split(' ').forEach((w) => { if (line && (line + ' ' + w).length > max) { out.push(line); line = w; } else line = line ? line + ' ' + w : w; }); if (line) out.push(line); return out; };
 
   // ---------- Hearsay ----------
-  const TAU = Math.PI * 2, W = 360, STRIP = 64;
+  const TAU = Math.PI * 2, W = 360, STRIP = 64, PINE = RI.pine;
   let cache = null;
   const RU = () => window.HSRules;
 
@@ -159,31 +166,34 @@
     { coat: ['rose', 3], scarf: ['sp3', 4], hat: 'hood', skin: 'cream', hair: ['straw', 2], long: 1 },                 // Lotte
     { coat: ['tent', 2], scarf: ['gold', 4], hat: 'cap', hc: ['tent', 1], skin: 'rope', hair: ['ink', 1], long: 1 },   // Marta
   ];
-  // a villager in winter clothes, feet at (x, y), about 20 pixels tall; o: id, walk (phase), breath, blink, dark (a silhouette while being taken)
+  // a villager in winter clothes, feet at (x, y), about 27 pixels tall (drawn at that size, never stretched);
+  // o: id, walk (phase), breath, blink, hop (pixels off the ground), wind (scarf tail stirs), dark (a silhouette while being taken)
   function person(b, x, y, c, o) {
-    x = Math.round(x); y = Math.round(y);
-    const id = o.id, em = 3, f = o.walk !== undefined ? Math.floor(o.walk * 2) & 3 : -1, sw = f < 0 ? 0 : [2, 0, -2, 0][f], lift = f === 1 || f === 3 ? 1 : 0, br = o.breath ? 1 : 0;
+    const K = 1.35, q = (v) => Math.round(v * K);
+    x = Math.round(x); y = Math.round(y) - (o.hop || 0);
+    const id = o.id, em = 3, f = o.walk !== undefined ? Math.floor(o.walk * 2) & 3 : -1, sw = f < 0 ? 0 : [3, 0, -3, 0][f], lift = f === 1 || f === 3 ? 1 : 0, br = o.breath ? 1 : 0;
     const dark = o.dark, Rm = (r) => (dark ? 'ink' : r), Sh = (s) => (dark ? 0 : s);
-    const cr = c.coat[0], cl = c.coat[1], top = y - 17 - lift - br, hem = y - 7 - lift, hy = top - 4.5;
+    const cr = c.coat[0], cl = c.coat[1], top = y - q(17) - lift - br, hem = y - q(7) - lift, hy = top - 4.5 * K, cw = q(5);
     const R = (x0, y0, w, h, ramp, sh) => b.rect(x0, y0, w, h, Rm(ramp), typeof sh === 'function' ? (px, py) => Sh(sh(px, py)) : Sh(sh), id, em);
     const T = (x0, y0, x1, y1, w0, w1, ramp, base) => tube(b, x0, y0, x1, y1, w0, w1, Rm(ramp), Sh(base), id, em);
-    // legs and boots, or a long coat
-    if (c.long) { for (let r = 0; r < y - hem; r++) { const w = 4 + Math.floor(r * 0.4), py = hem + r; for (let px = x - w; px < x + w; px++) { const u = (px - x + 0.5) / w; b.put(px, py, Rm(cr), Sh(cl + (u > 0.45 ? 1 : u < -0.6 ? -1 : 0)), id, em); } } R(x - 4, y - 1, 3, 1, 'ink', 1); R(x + 1, y - 1, 3, 1, 'ink', 1); }
-    else for (let s = 0; s < 2; s++) { const lx = s ? x + 2 : x - 2, fx = lx + (s ? sw : -sw); T(lx, hem, fx, y - 2, 1.6, 1.4, 'ink', s ? 2 : 1); R(fx - 1, y - 2, 4, 2, 'ink', (px, py) => (py === y - 2 ? 2 : 0)); }
+    const face = (px, py, nx, ny) => { const l = nx * 0.5 - ny * 0.6; return Sh(l > 0.3 ? 4 : l > -0.45 ? 3 : 2); };
+    // legs and boots, or a long coat to the ankles
+    if (c.long) { for (let r = 0; r < y - hem; r++) { const w = q(4) + Math.floor(r * 0.45), py = hem + r; for (let px = x - w; px < x + w; px++) { const u = (px - x + 0.5) / w; b.put(px, py, Rm(cr), Sh(cl + (u > 0.45 ? 1 : u < -0.6 ? -1 : 0)), id, em); } } R(x - q(4) - 1, y - 1, q(3) + 1, 1, 'ink', 1); R(x + 1, y - 1, q(3) + 1, 1, 'ink', 1); }
+    else for (let s2 = 0; s2 < 2; s2++) { const lx = s2 ? x + q(2) : x - q(2), fx = lx + (s2 ? sw : -sw); T(lx, hem, fx, y - 2, 1.6 * K, 1.4 * K, 'ink', s2 ? 2 : 1); R(fx - 2, y - 2, q(4) + 1, 2, 'ink', (px, py) => (py === y - 2 ? 2 : 0)); }
     // the coat: narrow at the shoulders, a belt, the right side lit
-    for (let r = 0; r < hem - top; r++) { const w = r < 1 ? 3 : r < 2 ? 4 : 5, py = top + r; for (let px = x - w; px < x + w; px++) { const u = (px - x + 0.5) / 5; b.put(px, py, Rm(cr), Sh(cl + (u > 0.45 ? 1 : u < -0.55 ? -1 : 0) - (r === 6 ? 1 : 0)), id, em); } }
-    if (!c.long) R(x - 5, hem - 1, 10, 1, cr, Math.max(0, cl - 1));
-    // arms with mittens
-    [[-1, 0], [1, 1]].forEach(([sd, li]) => { const ax = x + sd * 6; T(ax, top + 2, ax + sd * 0.5, top + 9, 1.5, 1.3, cr, Math.max(0, cl - 1 + li)); R(ax - 1, top + 9, 2, 2, c.scarf[0], c.scarf[1]); });
-    // the scarf
-    R(x - 4, top, 8, 2, c.scarf[0], (px) => (px > x ? c.scarf[1] + 1 : c.scarf[1])); R(x - 5, top + 2, 2, 3, c.scarf[0], c.scarf[1]);
+    for (let r = 0; r < hem - top; r++) { const w = r < 1 ? q(3) : r < 2 ? q(4) : cw, py = top + r; for (let px = x - w; px < x + w; px++) { const u = (px - x + 0.5) / cw; b.put(px, py, Rm(cr), Sh(cl + (u > 0.45 ? 1 : u < -0.55 ? -1 : 0) - (r === q(6) ? 1 : 0)), id, em); } }
+    if (!c.long) R(x - cw, hem - 1, 2 * cw, 1, cr, Math.max(0, cl - 1));
+    // arms with mittens in the scarf's colour
+    [[-1, 0], [1, 1]].forEach(([sd, li]) => { const ax = x + sd * q(6); T(ax, top + q(2), ax + sd * 0.6, top + q(9), 1.5 * K, 1.3 * K, cr, Math.max(0, cl - 1 + li)); R(ax - 1, top + q(9), 3, 2, c.scarf[0], c.scarf[1]); });
+    // the scarf, its tail stirring
+    R(x - q(4), top, 2 * q(4), 2, c.scarf[0], (px) => (px > x ? c.scarf[1] + 1 : c.scarf[1])); R(x - q(5) - (o.wind ? 1 : 0), top + 2, 2, q(3) + (o.wind ? 0 : 1), c.scarf[0], c.scarf[1]);
     // the head
-    b.ell(x + 0.5, hy, 3.6, 3.9, Rm(c.skin), (px, py, nx, ny) => { const l = nx * 0.5 - ny * 0.6; return Sh(l > 0.3 ? 4 : l > -0.45 ? 3 : 2); }, id, em);
-    if (c.beard) R(x - 3, hy + 1, 7, 3, c.hair[0], (px, py) => (py === hy + 3 ? c.hair[1] - 1 : c.hair[1]));
-    if (c.hat === 'cap') { b.ell(x + 0.5, hy - 2, 4, 2.8, Rm(c.hc[0]), (px) => Sh(px > x + 1 ? c.hc[1] + 1 : c.hc[1]), id, em); R(x - 4, hy - 1, 9, 1, c.hc[0], Math.max(0, c.hc[1] - 1)); b.put(x + 1, hy - 5, Rm(c.scarf[0]), Sh(c.scarf[1] + 1), id, em); }
-    else if (c.hat === 'hood') { b.ell(x + 0.5, hy - 1, 4.8, 4.6, Rm(cr), (px, py, nx, ny) => Sh(nx * nx + ny * ny < 0.55 && ny > -0.5 ? -1 : px > x + 1 ? cl + 1 : cl), id, em); b.ell(x + 0.5, hy + 0.2, 3.2, 3.4, Rm(c.skin), (px, py, nx, ny) => { const l = nx * 0.5 - ny * 0.6; return Sh(l > 0.3 ? 4 : l > -0.45 ? 3 : 2); }, id, em); if (c.beard) R(x - 2, hy + 2, 5, 2, c.hair[0], c.hair[1]); }
-    else { b.ell(x + 0.5, hy - 1.5, 3.9, 2.7, Rm(c.hair[0]), (px) => Sh(px > x + 1 ? c.hair[1] + 1 : c.hair[1]), id, em); if (c.long) { R(x - 4, hy - 1, 1, 4, c.hair[0], c.hair[1]); R(x + 4, hy - 1, 1, 4, c.hair[0], c.hair[1] + 1); } }
-    if (!dark) { if (o.blink) R(x - 2, hy, 5, 1, 'ink', 1); else { b.put(x - 2, hy, 'ink', 0, id, em); b.put(x + 2, hy, 'ink', 0, id, em); } b.put(x, hy + 2, 'red', 2, id, em); }
+    b.ell(x + 0.5, hy, 3.6 * K, 3.9 * K, Rm(c.skin), face, id, em);
+    if (c.beard) R(x - q(3), hy + 1, 2 * q(3) + 1, q(3), c.hair[0], (px, py) => (py === Math.round(hy) + q(3) ? c.hair[1] - 1 : c.hair[1]));
+    if (c.hat === 'cap') { b.ell(x + 0.5, hy - 2 * K, 4 * K, 2.8 * K, Rm(c.hc[0]), (px) => Sh(px > x + 1 ? c.hc[1] + 1 : c.hc[1]), id, em); R(x - q(4), hy - q(1), 2 * q(4) + 1, 1, c.hc[0], Math.max(0, c.hc[1] - 1)); b.ell(x + 1.5, hy - 5.4 * K, 1.4, 1.4, Rm(c.scarf[0]), Sh(c.scarf[1] + 1), id, em); }
+    else if (c.hat === 'hood') { b.ell(x + 0.5, hy - K, 4.8 * K, 4.6 * K, Rm(cr), (px, py, nx, ny) => Sh(nx * nx + ny * ny < 0.55 && ny > -0.5 ? -1 : px > x + 1 ? cl + 1 : cl), id, em); b.ell(x + 0.5, hy + 0.3 * K, 3.2 * K, 3.4 * K, Rm(c.skin), face, id, em); if (c.beard) R(x - q(2), hy + q(2), 2 * q(2) + 1, 2, c.hair[0], c.hair[1]); }
+    else { b.ell(x + 0.5, hy - 1.5 * K, 3.9 * K, 2.7 * K, Rm(c.hair[0]), (px) => Sh(px > x + 1 ? c.hair[1] + 1 : c.hair[1]), id, em); if (c.long) { R(x - q(4), hy - 1, 2, q(5), c.hair[0], c.hair[1]); R(x + q(4) - 1, hy - 1, 2, q(5), c.hair[0], c.hair[1] + 1); } }
+    if (!dark) { const ey = Math.round(hy); if (o.blink) R(x - q(2), ey, 2 * q(2) + 1, 1, 'ink', 1); else { b.put(x - q(2) + 1, ey, 'ink', 0, id, em); b.put(x + q(2), ey, 'ink', 0, id, em); } b.rect(x, ey + q(2), 2, 1, 'red', 2, id, em); }
     b.outline(id, !dark);
   }
 
@@ -198,17 +208,17 @@
   function build(sc, ctx) {
     const H = sc.H, OY = sc.OY, R = RU(), wb = Buf(W, H), TL = treeLine(sc), LY = sc.laneY;
     // snow everywhere, in soft patches of two shades, bluer in the hollows
-    for (let y = STRIP - 8; y < H; y++) for (let x = 0; x < W; x++) { const v = noise2(x * 0.045, y * 0.045, 3) * 0.7 + noise2(x * 0.11, y * 0.11, 9) * 0.3; wb.put(x, y, 'snow', v > 0.56 ? 5 : v > 0.3 ? 4 : 3); }
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const v = noise2(x * 0.045, y * 0.045, 3) * 0.7 + noise2(x * 0.11, y * 0.11, 9) * 0.3; wb.put(x, y, 'snow', v > 0.5 ? 5 : v > 0.16 ? 4 : 3); }
     // the forest along the top: rows of pines, the back rows darker, a gap in the middle where the path comes out
-    const rows = []; for (let base = TL + 2, k = 0; base - 22 > STRIP - 14; base -= 9 + (k % 3), k++) rows.push({ base, k });
+    const rows = []; for (let base = TL + 2, k = 0; base - 22 > -18; base -= 9 + (k % 3), k++) rows.push({ base, k });
     rows.reverse().forEach(({ base, k }) => {
       const front = k === 0, sh = front ? 2 : k === 1 ? 2 : k < 4 ? 1 : 1;
-      if (k >= 2 && k % 2 === 0) for (let x = 0; x < W; x++) { const h = 2 + Math.round(noise2(x * 0.06, k, 21) * 3); for (let y = base - 10; y < base - 10 + h; y++) { const i = y * W + x; if (y >= STRIP && wb.R[i] === RI.pine) wb.put(x, y, 'fog', 2); } }
+      if (k >= 2 && k % 2 === 0) for (let x = 0; x < W; x++) { const h = 2 + Math.round(noise2(x * 0.06, k, 21) * 3); for (let y = base - 10; y < base - 10 + h; y++) { const i = y * W + x; if (y >= 0 && wb.R[i] === RI.pine) wb.put(x, y, 'fog', 2); } }
       for (let x = -6 + ((k * 7) % 11); x < W + 8; x += 11 + Math.floor(hash(x + k * 97, 5) * 8)) { if (front && x > 158 && x < 202) continue; if (!front && x > 166 && x < 194) continue; pineTree(wb, x, base + Math.floor(hash(x, k) * 3), 18 + Math.floor(hash(x, 6 + k) * 16), sh, k < 2); }
     });
     // the floor of the forest, and the path: trodden snow with old prints leading into the dark
-    for (let y = STRIP - 8; y < TL; y++) for (let x = 162; x < 198; x++) { const v = noise2(x * 0.2, y * 0.2, 4); const i = y * W + x; if (wb.R[i] === RI.snow) wb.S[i] = v > 0.5 ? 4 : 3; }
-    for (let y = TL - 4; y > STRIP + 2; y -= 7) { const x = 177 + Math.round(Math.sin(y * 0.3) * 4); wb.rect(x, y, 2, 3, 'ice', 2); wb.rect(x + 5, y - 3, 2, 3, 'ice', 2); }
+    for (let y = 0; y < TL; y++) for (let x = 162; x < 198; x++) { const v = noise2(x * 0.2, y * 0.2, 4); const i = y * W + x; if (wb.R[i] === RI.snow) wb.S[i] = v > 0.5 ? 4 : 3; }
+    for (let y = TL - 4; y > 2; y -= 7) { const x = 177 + Math.round(Math.sin(y * 0.3) * 4); wb.rect(x, y, 2, 3, 'ice', 2); wb.rect(x + 5, y - 3, 2, 3, 'ice', 2); }
     // a band of mist where the trees meet the snow
     for (let x = 0; x < W; x++) { const h = 3 + Math.round(noise2(x * 0.05, 0, 11) * 4); for (let y = TL - h; y < TL + 2; y++) { const i = y * W + x; if (y >= 0 && (wb.R[i] === RI.pine || wb.R[i] === RI.bark || wb.R[i] === RI.snow)) wb.put(x, y, 'fog', y < TL - h + 1 ? 4 : 3); } }
     // the lanes: trodden snow, a little lower, with footprints
@@ -235,46 +245,95 @@
     }
     const wp = [R.LANES_X[1] + 54, LY[3] - 26]; for (let row = 0; row < 3; row++) for (let i = 0; i < 5 - row; i++) { const cx = wp[0] + i * 6 + row * 3, cy = wp[1] + 14 - row * 5; wb.ell(cx, cy, 3, 2.6, 'wood', (px, py, nx, ny) => (nx * nx + ny * ny < 0.45 ? 4 : nx > 0.3 ? 3 : 2)); } wb.rect(wp[0] - 2, wp[1] - 2, 28, 2, 'snow', 5);
     // the strip along the top: a dark plate in a wooden frame, where the day, the clock and the living are written
-    wb.rect(0, 0, W, STRIP, 'ink', 1, 0, 1); wb.rect(0, STRIP - 3, W, 3, 'ink', 0, 0, 1);
-    wb.rect(4, 3, W - 8, STRIP - 9, 'wood', (px, py) => (py < 5 || px < 6 ? 3 : py > STRIP - 8 || px > W - 7 ? 1 : 2), 0, 1);
-    wb.rect(8, 7, W - 16, STRIP - 17, 'ink', 1, 0, 1);
     const img = ctx.createImageData(W, H);
     return { H, OY, wb, img, out32: new Uint32Array(img.data.buffer), lastT: 0, prints: [], seen: {} };
   }
+  // no two houses alike: walls, floorboards, the stove's side, the furniture, the rug, the roof's drift, the thing in the yard
+  const HOUSES = [
+    { wall: 'wood', floor: 'floor', stove: 'L', items: ['bed', 'shelf'], rug: ['wine', 'oval'], drift: 1, yard: 'barrel' },
+    { wall: 'plank', floor: 'birch', stove: 'R', items: ['table', 'chest'], rug: ['velvet', 'rect'], drift: -1, yard: 'sled' },
+    { wall: 'bark', floor: 'floor', stove: 'L', items: ['bench', 'loom'], rug: ['rope', 'rect'], drift: 0, yard: 'logs' },
+    { wall: 'plank', floor: 'floor', stove: 'R', items: ['bed', 'table'], rug: ['sp4', 'oval'], drift: 1, yard: 'lamp' },
+    { wall: 'wood', floor: 'birch', stove: 'L', items: ['chest', 'shelf'], rug: ['wine', 'rect'], drift: -1, yard: 'bucket' },
+    { wall: 'bark', floor: 'birch', stove: 'R', items: ['bench', 'bed'], rug: ['velvet', 'oval'], drift: 0, yard: 'broom' },
+    { wall: 'wood', floor: 'floor', stove: 'R', items: ['loom', 'table'], rug: ['rose', 'rect'], drift: 1, yard: 'sled' },
+    { wall: 'plank', floor: 'birch', stove: 'L', items: ['shelf', 'bench'], rug: ['rope', 'oval'], drift: -1, yard: 'barrel' },
+    { wall: 'bark', floor: 'floor', stove: 'L', items: ['table', 'bed'], rug: ['sp4', 'rect'], drift: 0, yard: 'lamp' },
+    { wall: 'wood', floor: 'birch', stove: 'R', items: ['chest', 'loom'], rug: ['wine', 'oval'], drift: 1, yard: 'logs' },
+  ];
+  // furniture along the back wall and in the back corners, out of the way of the two who stand in the middle; side: -1 left, 1 right
+  function item(b, kind, x0, y0, side) {
+    const lx = side < 0 ? x0 + 6 : x0 + 56, ty = y0 + 17;
+    if (kind === 'bed') { b.rect(lx, ty, 14, 18, 'wood', (px, py) => (py === ty ? 4 : 2)); b.rect(lx + 1, ty + 1, 12, 6, 'cream', (px, py) => (py === ty + 1 ? 5 : 4)); b.rect(lx + 1, ty + 7, 12, 10, side < 0 ? 'wine' : 'sp4', (px, py) => (((py - ty) % 3) === 0 ? 2 : px > lx + 8 ? 4 : 3)); }
+    else if (kind === 'table') { b.rect(lx, ty + 2, 13, 9, 'wood', (px, py) => (py === ty + 2 ? 5 : px > lx + 9 ? 4 : 3)); b.rect(lx + 1, ty + 11, 1, 3, 'wood', 1); b.rect(lx + 11, ty + 11, 1, 3, 'wood', 1); b.ell(lx + 5, ty + 5, 2, 1.5, 'cream', 5); b.rect(lx + 9, ty + 3, 2, 3, 'gold', 4); }
+    else if (kind === 'bench') { b.rect(lx, ty + 1, 13, 4, 'wood', (px, py) => (py === ty + 1 ? 4 : 3)); b.rect(lx + 1, ty + 5, 1, 3, 'wood', 2); b.rect(lx + 11, ty + 5, 1, 3, 'wood', 2); b.rect(lx + 2, ty - 1, 3, 2, 'rope', 4); }
+    else if (kind === 'chest') { b.rect(lx + 1, ty + 1, 12, 8, 'plank', (px, py) => (py < ty + 3 ? 4 : px > lx + 9 ? 3 : 2)); b.rect(lx + 1, ty + 4, 12, 1, 'stone', 3); b.rect(lx + 6, ty + 4, 2, 2, 'gold', 4); }
+    else if (kind === 'shelf') { b.rect(lx, y0 + 10, 13, 2, 'wood', 4); [['cream', 4], ['red', 3], ['sp1', 3], ['gold', 4]].forEach(([r, sh], k) => b.rect(lx + 1 + k * 3, y0 + 7, 2, 3, r, sh)); b.rect(lx + 2, ty + 2, 8, 6, 'rope', (px, py) => (py === ty + 2 ? 4 : 3)); }
+    else if (kind === 'loom') { b.rect(lx, ty, 2, 14, 'wood', 3); b.rect(lx + 11, ty, 2, 14, 'wood', 3); b.rect(lx, ty, 13, 2, 'wood', 4); for (let k = 0; k < 4; k++) b.rect(lx + 3 + k * 2, ty + 2, 1, 9, 'cream', 4); b.rect(lx + 2, ty + 8, 9, 3, 'sp2', 3); }
+  }
+  function yard(b, kind, x, y) {
+    if (kind === 'barrel') { b.ell(x, y, 4, 5, 'wood', (px, py, nx, ny) => (Math.abs(ny) > 0.55 ? 1 : nx > 0.3 ? 4 : 3)); b.ell(x, y - 4, 3.5, 1.6, 'snow', 5); }
+    else if (kind === 'sled') { b.rect(x - 7, y - 2, 14, 4, 'plank', (px, py) => (py === y - 2 ? 5 : 3)); b.rect(x - 8, y + 2, 16, 1, 'ink', 2); b.put(x + 8, y + 1, 'ink', 2); b.rect(x - 6, y - 3, 12, 1, 'snow', 5); }
+    else if (kind === 'logs') { for (let r = 0; r < 2; r++) for (let i = 0; i < 3 - r; i++) b.ell(x - 4 + i * 4 + r * 2, y - r * 3, 2.2, 1.8, 'wood', (px, py, nx, ny) => (nx * nx + ny * ny < 0.35 ? 4 : 2)); b.rect(x - 5, y - 5, 10, 1, 'snow', 5); }
+    else if (kind === 'lamp') { b.rect(x, y - 14, 1, 15, 'ink', 2); b.rect(x - 2, y - 17, 5, 4, 'ink', 1); b.rect(x - 1, y - 16, 3, 2, 'gold', 3, 0, 0); b.rect(x - 2, y - 18, 5, 1, 'snow', 5); }
+    else if (kind === 'bucket') { b.rect(x - 3, y - 4, 6, 5, 'stone', (px) => (px > x ? 4 : 3)); b.rect(x - 3, y - 5, 6, 1, 'ice', 4); b.rect(x - 4, y - 7, 1, 3, 'stone', 2); }
+    else if (kind === 'broom') { b.line(x - 4, y - 14, x + 1, y - 2, 'bark', 3); b.poly([[x - 1, y - 3], [x + 4, y - 3], [x + 6, y + 2], [x - 2, y + 2]], 'straw', 4); }
+  }
   // one house: a snowy roof, two side walls, and the room seen from above, open at the front where the door is
   function house(b, h, k) {
-    const x = h.x, y = h.y, x0 = x - 38, y0 = y - 27, wall = k % 2 ? 'plank' : 'wood';
+    const x = h.x, y = h.y, x0 = x - 38, y0 = y - 27, v = HOUSES[k % HOUSES.length], wall = v.wall;
     shadow(b, x0 + 2, y0 + 46, 44, 12);
-    // the room: a plank floor, a rag rug, the back wall with its window, a stove, a bench
-    b.rect(x0 + 4, y0 + 8, 68, 46, wall, (px, py) => (((py - y0) % 6) === 0 ? 1 : px > x + 20 ? 3 : 2));
-    b.rect(x0 + 4, y0 + 8, 68, 8, wall, (px, py) => (py === y0 + 15 ? 0 : px > x + 24 ? 2 : 1));      // the back wall
+    // the room: pale scrubbed boards with their seams, the back wall with its window
+    b.rect(x0 + 4, y0 + 8, 68, 46, v.floor, (px, py) => (((py - y0) % 6) === 0 ? 2 : ((px - x0) % 23) === 0 && ((py - y0) % 12) < 6 ? 2 : px > x + 20 ? 4 : 3));
+    b.rect(x0 + 4, y0 + 8, 68, 8, wall, (px, py) => (py === y0 + 15 ? 0 : px > x + 24 ? 2 : 1));
     b.rect(x - 7, y0 + 9, 14, 7, 'ink', 1); b.rect(x - 7, y0 + 9, 14, 1, 'snow', 3); b.rect(x - 7, y0 + 9, 1, 7, 'snow', 2); b.rect(x + 6, y0 + 9, 1, 7, 'snow', 3);      // the window frame; the glass is lit each frame
-    b.rect(x0 + 8, y0 + 9, 7, 7, 'ink', (px, py) => (py === y0 + 9 ? 3 : px === x0 + 8 ? 1 : 2)); b.rect(x0 + 10, y0 + 5, 3, 4, 'ink', 2); b.rect(x0 + 9, y0 + 12, 5, 2, 'ink', 0);      // the stove and its pipe; the fire is lit each frame
-    b.rect(x - 14, y + 14, 28, 7, k % 3 === 0 ? 'wine' : k % 3 === 1 ? 'velvet' : 'rope', (px, py) => (((px - x + 14) >> 2) % 2 ? 3 : 2));      // the rug
-    b.rect(x0 + 58, y0 + 18, 10, 4, 'wood', (px, py) => (py === y0 + 18 ? 4 : 3)); b.rect(x0 + 59, y0 + 22, 1, 3, 'wood', 2); b.rect(x0 + 66, y0 + 22, 1, 3, 'wood', 2);      // a bench
+    // the stove and its pipe; the fire is lit each frame
+    const sx = v.stove === 'L' ? x0 + 8 : x0 + 61; h.stoveX = sx;
+    b.rect(sx, y0 + 9, 7, 8, 'stone', (px, py) => (py === y0 + 9 ? 4 : px === sx ? 2 : 3)); b.rect(sx + 2, y0 + 4, 3, 5, 'stone', 2); b.rect(sx + 1, y0 + 12, 5, 3, 'ink', 0);
+    // the rug in the middle, where the two stand
+    if (v.rug[1] === 'oval') b.ell(x, y + 16, 16, 5, v.rug[0], (px, py, nx, ny) => (nx * nx + ny * ny > 0.62 ? 2 : nx * nx + ny * ny > 0.3 ? 4 : 3));
+    else b.rect(x - 15, y + 12, 30, 8, v.rug[0], (px, py) => (py === y + 12 || py === y + 19 ? 2 : (((px - x + 15) >> 2) % 2 ? 4 : 3)));
+    // the furniture: one piece on the side away from the stove, one beside it
+    item(b, v.items[0], x0, y0, v.stove === 'L' ? 1 : -1);
+    if (v.items[1] === 'shelf') item(b, 'shelf', x0, y0, v.stove === 'L' ? -1 : 1);
     // the side walls and the low front wall with the doorway
     b.rect(x0, y0 + 8, 4, 46, wall, (px, py) => (px === x0 ? 1 : px === x0 + 3 ? 3 : 2)); b.rect(x0 + 72, y0 + 8, 4, 46, wall, (px, py) => (px === x0 + 75 ? 1 : px === x0 + 72 ? 4 : 3));
     b.rect(x0, y0 + 50, 76, 4, wall, (px, py) => (py === y0 + 50 ? 4 : py === y0 + 53 ? 1 : 3));
-    b.rect(x - 6, y0 + 50, 12, 4, 'ink', 1); b.rect(x - 6, y0 + 53, 12, 1, 'wood', 2); b.rect(x - 7, y0 + 49, 1, 5, 'wood', 1); b.rect(x + 6, y0 + 49, 1, 5, 'wood', 4);      // the doorway and its posts
-    // the roof: a slab of snow with the eaves' shadow, icicles, and a chimney
-    b.rect(x0 - 2, y0 - 14, 80, 22, 'snow', (px, py) => (py < y0 - 12 ? 5 : py > y0 + 5 ? 3 : px > x + 10 ? 5 : 4));
-    b.rect(x0 - 2, y0 + 8, 80, 1, 'slate', 1); b.rect(x0 - 2, y0 - 14, 80, 1, 'snow', 5);
-    for (let px = x0 + 2 + (k % 5); px < x0 + 76; px += 9) { b.rect(px, y0 + 9, 1, 2 + (px % 3), 'ice', 4); }
-    const cx = k % 2 ? x + 18 : x - 20; b.rect(cx - 3, y0 - 20, 6, 8, 'wood', (px, py) => (py === y0 - 20 ? 1 : px > cx ? 3 : 2)); b.rect(cx - 4, y0 - 21, 8, 1, 'stone', 2); b.rect(cx - 3, y0 - 22, 6, 1, 'snow', 5);
+    b.rect(x - 6, y0 + 50, 12, 4, 'ink', 1); b.rect(x - 6, y0 + 53, 12, 1, 'wood', 2); b.rect(x - 7, y0 + 49, 1, 5, 'wood', 1); b.rect(x + 6, y0 + 49, 1, 5, 'wood', 4);
+    // the roof: a slab of snow whose lower edge sags, a drift piled at one end, icicles, and a chimney
+    for (let px = x0 - 2; px < x0 + 78; px++) {
+      const sag = Math.round(noise2(px * 0.18, k, 31) * 2), pile = v.drift ? Math.max(0, Math.round(5 - Math.abs(px - (v.drift > 0 ? x0 + 70 : x0 + 6)) * 0.35)) : 0;
+      for (let py = y0 - 14 - pile; py < y0 + 8 + sag; py++) b.put(px, py, 'snow', py < y0 - 12 - pile ? 5 : py > y0 + 5 ? 3 : px > x + 10 ? 5 : 4);
+      b.put(px, y0 + 8 + sag, 'slate', 1);
+    }
+    for (let px = x0 + 2 + (k % 5); px < x0 + 76; px += 7 + (k % 3)) b.rect(px, y0 + 10, 1, 2 + ((px + k) % 3), 'ice', 4);
+    const cx = v.stove === 'L' ? x0 + 11 : x0 + 64; b.rect(cx - 3, y0 - 20, 6, 8, 'stone', (px, py) => (py === y0 - 20 ? 1 : px > cx ? 4 : 3)); b.rect(cx - 4, y0 - 21, 8, 1, 'stone', 2); b.rect(cx - 3, y0 - 22, 6, 1, 'snow', 5);
     h.chimney = [cx, y0 - 23];
+    // the yard, beside the door
+    yard(b, v.yard, x + (k % 2 ? 24 : -24), y0 + 62);
   }
 
   // ---------- one frame ----------
   function frame(sc, ctx) {
     const H = sc.H; if (!cache || cache.H !== H || cache.OY !== sc.OY) cache = build(sc, ctx);
     const C = cache, b = C.wb, t = sc.t, R = RU(), playing = sc.state === 'playing', end = sc.state === 'won' || sc.state === 'lost', won = sc.state === 'won';
-    if (t < C.lastT) { C.prints = []; C.seen = {}; } C.lastT = t;
+    if (t < C.lastT || !C.ev) C.ev = { sel: null, selT: -9, msg: null, shakeT: -9, shakeA: 0, knocked: false, two: {}, flick: {}, puff: null };
+    C.lastT = t; const ev = C.ev;
+    if (sc.sel !== ev.sel) { if (sc.sel !== null) ev.selT = t; ev.sel = sc.sel; }
+    if (sc.msg && sc.msg !== ev.msg) {
+      // a door shut in someone's face: the picture jolts and snow slides off that roof
+      ev.msg = sc.msg; ev.shakeT = t; ev.shakeA = 2;
+      const last = sc.log.slice().reverse().find((l) => l[0] === 'full' || l[0] === 'refused');
+      if (last) ev.puff = { h: last[0] === 'full' ? last[2] : last[3], t };
+    }
     const fb = C.fb || (C.fb = Buf(W, H));
     fb.R.set(b.R); fb.S.set(b.S); fb.EM.set(b.EM); fb.ID.fill(0); fb.L.fill(0); fb.box = {};
     const ready = sc.state === 'ready';
     const night = sc.phase === 'night' && !end, morning = sc.phase === 'morning', day = sc.phase === 'day' && !end;
     const frac = day ? clamp(sc.left / R.DAY_LEN(sc.night + 1), 0, 1) : 1, evening = day && frac < 0.2, glow = night || evening || ready || end;
-    const TL = treeLine(sc), target = day ? sc.knockTarget() : null;
+    const TL = treeLine(sc), target = day ? sc.knockTarget() : null, dusk = day && frac < 0.35;
+    if (night && sc.knock && sc.knock.heard && !ev.knocked) { ev.knocked = true; ev.shakeT = t; ev.shakeA = 3; }
+    if (!night) ev.knocked = false;
     const nobodyAlone = day && !ready && !sc.alive().some((p) => p.state !== 'home' || !sc.houses[p.house] || sc.houses[p.house].occ.length < 2);
     // the knock's footprints come out of the trees, straight over the snow, in the second before it is heard; they stay until morning
     if (night && sc.knock) {
@@ -288,9 +347,11 @@
       fb.rect(x - 6, y0 + 10, 12, 6, two ? 'fire' : 'ice', two ? (px, py) => (old ? (py < y0 + 12 ? 5 : 4) : px > x ? 4 : 3) : (px, py) => (px > x + 2 && py < y0 + 12 ? 2 : 1), 0, two ? 1 : 0);
       fb.rect(x - 1, y0 + 10, 1, 6, 'ink', 1); fb.rect(x - 6, y0 + 13, 12, 1, 'ink', 1);
       if (old) { fb.rect(x + 2, y0 + 11, 1, 3, 'fire', 2, 0, 1); fb.put(x + 2, y0 + 10 + ((t * 6) | 0) % 2, 'fire', 5, 0, 1); fb.put(x + 2, y0 + 9, 'fire', 4, 0, 1); }      // the candle on the sill
-      if (two) { fb.rect(x - 34 + 1, y0 + 12, 3, 2, 'fire', (px) => (px === x - 32 ? 5 : 3), 0, 1); }
+      if (two) { const sx = h.stoveX; fb.rect(sx + 1, y0 + 12, 5, 3, 'fire', (px, py) => (py === y0 + 12 ? 3 : ((px + ((t * 8) | 0)) % 3) ? 5 : 4), 0, 1); }
       if (two) { const [cx, cy] = h.chimney; for (let k = 0; k < 4; k++) { const q = ((t * 0.6 + k * 0.25 + h.id * 0.1) % 1); fb.put(cx + Math.round(Math.sin(q * 6 + h.id) * 2.5) + (q > 0.5 ? 1 : 0), cy - 2 - q * 14, 'fog', q < 0.5 ? 4 : 3); } }
+      if (night && ev.two[h.id] && !two) ev.flick[h.id] = t; ev.two[h.id] = two;
       if (glow && two) roomLight(fb, h, old ? 1.25 : 1);
+      else if (glow && ev.flick[h.id] !== undefined && t - ev.flick[h.id] < 0.6) roomLight(fb, h, (((t * 22) | 0) % 2 ? 0.9 : 0.15) * (1 - (t - ev.flick[h.id]) / 0.6));
     });
     // the day's reading: where the knock would go; where the chosen one may go; the feud lines
     if (nobodyAlone && target) { const old = sc.settled(target); dashBox(fb, target.x - 42, target.y - 44, 84, 74, old ? 'white' : 'red', old ? 3 : 4, t * 10); }
@@ -305,14 +366,20 @@
     const order = sc.v.filter((p) => p.alive || p.fade > 0).sort((a, c) => a.y - c.y);
     order.forEach((p) => {
       const feet = p.y + 9, c = CAST[p.id], id = 10 + p.id;
-      if (p.alive) shadow(fb, p.x, feet, 7, 2);
-      const walking = p.state === 'walk';
-      person(fb, p.x, feet, c, { id, walk: walking ? t * 7 : undefined, breath: !walking && (Math.floor(t * 1.2 + p.id) & 1), blink: ((t * 0.37 + p.id * 0.13) % 1) < 0.045, dark: !p.alive });
-      if (sc.sel === p.id && day) ring(fb, p.x, feet - 9, 13 + Math.round(Math.sin(t * 8)), 'gold', 4, 0);
+      if (p.alive) shadow(fb, p.x, feet, 9, 2);
+      const walking = p.state === 'walk', hq = sc.sel === p.id ? (t - ev.selT) / 0.24 : 1, hop = hq < 1 ? Math.round(4 * Math.sin(Math.PI * hq)) : 0;
+      person(fb, p.x, feet, c, { id, walk: walking ? t * 7 : undefined, breath: !walking && (Math.floor(t * 1.2 + p.id) & 1), blink: ((t * 0.37 + p.id * 0.13) % 1) < 0.045, hop, wind: (Math.floor(t * 2.5 + p.id * 0.7) & 1), dark: !p.alive });
+      if (sc.sel === p.id && day) { const e = clamp((t - ev.selT) / 0.15, 0, 1); ring(fb, p.x, feet - 13, 6 + 11 * (1 - (1 - e) * (1 - e)) + Math.round(Math.sin(t * 8)), 'gold', 4, 0); }
     });
     if (!playing && !ready) {
       // the end: the dead are a row of dark shapes at the tree line
     }
+    // snow falling slowly in two depths; it catches the light by the doors at night
+    for (let i = 0; i < 70; i++) {
+      const near = i < 22, sp = near ? 16 : 7, fx = (hash(i, 1) * (W + 20) + Math.sin(t * (near ? 0.9 : 0.5) + i) * (near ? 5 : 3) + t * (near ? 4 : 2)) % (W + 20) - 10, fy = (hash(i, 2) * H + t * sp) % H;
+      if (near) fb.rect(fx, fy, 2, 2, 'snow', 5); else fb.put(fx, fy, 'snow', 4);
+    }
+    if (ev.puff && t - ev.puff.t < 0.7) { const h = sc.houses[ev.puff.h], q = (t - ev.puff.t) / 0.7; for (let i = 0; i < 14; i++) { const px = h.x - 36 + hash(i, 7) * 72, py = h.y - 19 + q * (10 + hash(i, 8) * 14) + q * q * 10; fb.rect(px, py, 2, 2, 'snow', 5); } }
     if (ready) titleArt(fb, sc, C, t);
     // light in clean steps
     const R8 = fb.R, S8 = fb.S, EM = fb.EM, L = fb.L, o32 = C.out32;
@@ -322,14 +389,18 @@
       const em = EM[i]; if (em === 1) { o32[i] = COL32[r * 6 + S8[i]]; continue; }
       if (em === 2) { o32[i] = COL32[r * 6]; continue; }
       const s0 = S8[i]; let sh, lut = COL32;
-      if (night || ready) { const lc = (L[i] + 0.3) | 0; if (em === 3) sh = s0 - (lc < 1 ? 1 : 0); else { sh = s0 - 2 + lc; if (lc < 1) lut = COLD32; } }
-      else if (evening) { const lc = Math.min(1, (L[i] + 0.3) | 0); sh = s0 - 1 + lc; }
+      if (night || ready) { const lc = (L[i] + 0.3) | 0; if (em === 3) { sh = s0 - 1; if (lc < 1) { sh = s0 - 2; lut = COLD32; } } else if (lc < 1) { sh = s0 - 4; lut = COLD32; } else sh = s0 - 3 + lc; }
+      else if (evening) { const lc = Math.min(2, (L[i] + 0.3) | 0); sh = s0 - 1 + (em === 3 ? 0 : lc) + (r === PINE ? 1 : 0); lut = WARM32; }
+      else if (dusk) { sh = s0 + (r === PINE ? 1 : 0); lut = WARM32; }
+      else if (morning) { sh = s0 + (r === PINE ? 1 : 0); lut = DAWN32; }
       else if (end) { const lc = (L[i] + 0.3) | 0; sh = s0 - dim + (won ? 0 : (em === 3 ? 0 : lc)); if (!won && dim > 1 && lc < 1 && em !== 3) lut = COLD32; }
-      else sh = s0;
+      else sh = s0 + (r === PINE ? 1 : 0);
       o32[i] = lut[r * 6 + (sh < 0 ? 0 : sh > 5 ? 5 : sh)];
     }
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.putImageData(C.img, 0, 0);
+    const sq = (t - ev.shakeT) / 0.28, amp = sq < 1 ? ev.shakeA * (1 - sq) : 0;
+    if (amp > 0.4) { ctx.fillStyle = '#04030a'; ctx.fillRect(0, 0, W, H); ctx.putImageData(C.img, Math.round(Math.sin(t * 90) * amp), Math.round(Math.cos(t * 70) * amp * 0.6)); }
+    else ctx.putImageData(C.img, 0, 0);
     ui(sc, ctx, C);
   }
 
@@ -361,7 +432,7 @@
     const GOLD = '#ffd23a', RED = '#ff7a6a', PALE = '#eadcc4', DIMC = '#8a92b4', GREEN = '#aee6a0', ORANGE = '#ffb347', SNOW = '#cfdcee';
     const letters = () => sc.v.forEach((p) => { if (!p.alive) return; text(ctx, p.letter, p.x, p.y + 12, 1, p.state === 'home' ? PALE : '#ffffff', '#04030a'); });
     if (sc.state === 'ready') {
-      text(ctx, 'HEARSAY', 14, 8, 6, SNOW, '#0a0e1a', 'left'); text(ctx, 'CHAPTER ONE', 346, 46, 2, DIMC, '#04030a', 'right');
+      band(ctx, 66); text(ctx, 'HEARSAY', 14, 10, 6, SNOW, '#0a0e1a', 'left'); text(ctx, 'CHAPTER ONE', 346, 34, 2, DIMC, '#04030a', 'right'); text(ctx, 'VERSION 2', 346, 52, 1, DIMC, '#04030a', 'right');
       const y = H - 212; panel(ctx, 8, y, 344, 134);
       text(ctx, 'IT TAKES WHO SLEEPS ALONE', 180, y + 10, 2, '#ec5550', null);
       ['TAP A VILLAGER, TAP A HOUSE.', 'TWO TO A HOUSE. SOME REFUSE.', 'ALL PAIRED? IT KNOCKS AT THE', 'FOREST EDGE. OLD PAIRS HOLD.', 'SEVEN NIGHTS. KEEP 6 OF 12.'].forEach((s, k) => text(ctx, s, 180, y + 34 + k * 19, 2, PALE, null));
@@ -369,6 +440,7 @@
       return;
     }
     letters();
+    band(ctx, 58);
     // the strip: the day, the living, the clock, a line of help
     const when = sc.phase === 'night' ? `NIGHT ${sc.night} OF ${R.NIGHTS}` : sc.phase === 'morning' ? `DAWN ${sc.night}` : `DAY ${Math.min(R.NIGHTS, sc.night + 1)} OF ${R.NIGHTS}`;
     text(ctx, when, 14, 8, 2, PALE, '#04030a', 'left');
