@@ -89,3 +89,4 @@
 
 ## 8 Dec 2026, 15:12 — Floor Thirteen
 "great, next time i want more improvement, improvemen can also be in animation. do it again" (on look 2: tall moonlit windows, moonbeams, solid stairs). Read as: the method works; the step must be bigger, and motion counts as much as stills.
+| 8 Dec 2026 (15:41) | Hearsay v6 (sound and words) with a before/after listening file | "review and imrprove" | one line, sixth time; nothing said about the sounds | Silence about the sound file: either fine or not listened to; the old sounds stay one line away. Took the next unchecked layer: real fingers (taps scattered like a thumb), not exact taps |

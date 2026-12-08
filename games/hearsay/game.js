@@ -105,7 +105,31 @@
     }
     // a house answers a tap anywhere on it, the snow roof included (the drawn roof stands 20 px above the room)
     houseAt(x, y) { return this.houses.find((h) => Math.abs(x - h.x) <= HW / 2 + 6 && y >= h.y - HH / 2 - 20 && y <= h.y + HH / 2 + 6) || null; }
-    villagerAt(x, y) { let best = null, bd = 22; this.v.forEach((p) => { if (!p.alive) return; const d = Math.hypot(p.x - x, p.y - y); if (d < bd) { bd = d; best = p; } }); return best; }
+    // the nearest living villager within 22 px of a tap; a walker also answers along the stretch they walked in the last 0.15 s,
+    // because a finger lands where it saw them a moment ago
+    villagerAt(x, y) {
+      let best = null, bd = 22;
+      this.v.forEach((p) => {
+        if (!p.alive) return;
+        let d = Math.hypot(p.x - x, p.y - y);
+        if (p.state === 'walk' && p.path.length) {
+          const w = p.path[0], L = Math.hypot(w.x - p.x, w.y - p.y) || 1, bx = p.x - (w.x - p.x) / L * WALK * 0.15, by = p.y - (w.y - p.y) / L * WALK * 0.15;
+          const vx = bx - p.x, vy = by - p.y, u = clamp(((x - p.x) * vx + (y - p.y) * vy) / (vx * vx + vy * vy || 1), 0, 1);
+          d = Math.min(d, Math.hypot(p.x + vx * u - x, p.y + vy * u - y));
+        }
+        if (d < bd) { bd = d; best = p; }
+      });
+      return best;
+    }
+    // someone standing outside a door: a house's tap area reaches over their head and shoulders, so a tap nearer the middle of
+    // their figure than the middle of the house's room is a tap on them
+    outsideAt(x, y, h) {
+      let best = null, bd = 30;
+      this.v.forEach((p) => { if (!p.alive || p.state !== 'out') return; const d = Math.hypot(x - p.x, y - (p.y - 4)); if (d < bd && (!h || d < Math.hypot(x - h.x, y - (h.y - 5)))) { bd = d; best = p; } });
+      return best;
+    }
+    // of the people in a house, the one nearest the tap
+    nearestIn(h, x) { return h.occ.reduce((a, q) => (a && Math.abs(a.x - x) <= Math.abs(q.x - x) ? a : q), null); }
 
     // the way from where a villager stands to a house's door, along the lanes under the houses and the two corridors between the columns
     route(p, h) {
@@ -175,17 +199,29 @@
       }
     }
 
-    tap(x, y) {
-      const p = this.villagerAt(x, y), h = this.houseAt(x, y);
+    // what a tap does, without doing it (the finger check in tools/dev/hs_finger.py asks this too)
+    tapAction(x, y) {
+      const p = this.villagerAt(x, y), h = this.houseAt(x, y), o = this.outsideAt(x, y, h);
       if (this.sel !== null) {
         const s = this.v[this.sel];
+        // a tap on someone standing outside a door chooses them, though the house's tap area reaches over them; on the chosen one, it lets go
+        if (o) return o === s ? ['drop'] : ['pick', o];
+        // a tap on the chosen one's own house: the other one in it is chosen instead (a finger that hit the wrong one of a pair), or it lets go
+        if (h && s.state === 'home' && s.house === h.id) { const q = this.nearestIn(h, x); return q && q !== s ? ['pick', q] : ['drop']; }
         // a tap on a house sends the chosen villager there, even when somebody is home; a tap on a villager outside chooses them instead
-        if (h) { this.send(s, h); return; }
-        if (p && p !== s) { this.sel = p.id; S.sfx('tap'); return; }
-        this.sel = null; return;
+        if (h) return ['send', s, h];
+        if (p && p !== s) return ['pick', p];
+        return ['drop'];
       }
-      if (p) { this.sel = p.id; S.sfx('tap'); return; }
-      if (h && h.occ.length) { this.sel = h.occ[0].id; S.sfx('tap'); }      // tapping a house picks the first person in it
+      if (p) return ['pick', p];
+      if (h && h.occ.length) return ['pick', this.nearestIn(h, x)];      // a tap on a house picks the person in it nearest the tap
+      return ['none'];
+    }
+    tap(x, y) {
+      const a = this.tapAction(x, y);
+      if (a[0] === 'send') this.send(a[1], a[2]);
+      else if (a[0] === 'pick') { this.sel = a[1].id; S.sfx('tap'); }
+      else if (a[0] === 'drop') this.sel = null;
     }
 
     dusk() {
