@@ -142,6 +142,13 @@
     CROSS.forEach((cols, r) => cols.forEach((c) => b.put(x0 + c, y0 + r, 'red', 4, 0, 1)));
   }
 
+  // over someone who stormed out (or had a door shut on them), for the morning: a red mark that says "this one", rimmed dark
+  const ANG = ['XX', 'XX', 'XX', 'XX', 'XX', '..', 'XX', 'XX'];
+  function anger(b, x0, y0) {
+    ANG.forEach((row, r) => [...row].forEach((ch, c) => { if (ch === 'X') for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) b.put(x0 + c + dx, y0 + r + dy, 'ink', 0, 0, 1); }));
+    ANG.forEach((row, r) => [...row].forEach((ch, c) => { if (ch === 'X') b.put(x0 + c, y0 + r, 'red', r === 0 ? 5 : 4, 0, 1); }));
+  }
+
   // ---------- the 5x7 font, with an outline and a drop shadow ----------
   const F5 = { '+': '00000001000010011111001000010000000', A: '01110100011000111111100011000110001', B: '11110100011000111110100011000111110', C: '01110100011000010000100001000101110', D: '11110100011000110001100011000111110', E: '11111100001000011110100001000011111', F: '11111100001000011110100001000010000', G: '01110100011000010111100011000101111', H: '10001100011000111111100011000110001', I: '01110001000010000100001000010001110', J: '00111000100001000010000101001001100', K: '10001100101010011000101001001010001', L: '10000100001000010000100001000011111', M: '10001110111010110101100011000110001', N: '10001100011100110101100111000110001', O: '01110100011000110001100011000101110', P: '11110100011000111110100001000010000', Q: '01110100011000110001101011001001101', R: '11110100011000111110101001001010001', S: '01111100001000001110000010000111110', T: '11111001000010000100001000010000100', U: '10001100011000110001100011000101110', V: '10001100011000110001100010101000100', W: '10001100011000110101101011010101010', X: '10001100010101000100010101000110001', Y: '10001100010101000100001000010000100', Z: '11111000010001000100010001000011111', '0': '01110100011001110101110011000101110', '1': '00100011000010000100001000010001110', '2': '01110100010000100010001000100011111', '3': '11111000100010000010000011000101110', '4': '00010001100101010010111110001000010', '5': '11111100001111000001000011000101110', '6': '00110010001000011110100011000101110', '7': '11111000010001000100010000100001000', '8': '01110100011000101110100011000101110', '9': '01110100011000101111000010001001100', '!': '00100001000010000100001000000000100', '.': '00000000000000000000000000110001100', ',': '00000000000000000000011000010001000', "'": '00100001000100000000000000000000000', '-': '00000000000000011111000000000000000', '/': '00001000010001000100010001000010000', ':': '00000011000110000000011000110000000', '?': '01110100010000100010001000000000100', '(': '00010001000100001000010000010000010', ')': '01000001000001000010000100010001000', ' ': '00000000000000000000000000000000000' };
   const TXT = new Map();
@@ -194,8 +201,11 @@
   // o: id, walk (phase), breath, blink, hop (pixels off the ground), wind (scarf tail stirs), dark (a silhouette while being taken)
   function person(b, x, y, c, o) {
     const K = 1.35, q = (v) => Math.round(v * K);
+    if (o.run && (o.run.dir === 'L' || o.run.dir === 'R')) { runner(b, x, y, c, o); return; }
     x = Math.round(x); y = Math.round(y) - (o.hop || 0);
-    const id = o.id, em = 3, f = o.walk !== undefined ? Math.floor(o.walk * 2) & 3 : -1, sw = f < 0 ? 0 : [3, 0, -3, 0][f], lift = f === 1 || f === 3 ? 1 : 0, br = o.breath ? 1 : 0;
+    // walking towards or away from you: a step every 6 px of the way walked, so the feet keep pace with the ground
+    const back = !!(o.run && o.run.dir === 'U');
+    const id = o.id, em = 3, f = o.run ? Math.floor(o.run.d / 6) & 3 : o.walk !== undefined ? Math.floor(o.walk * 2) & 3 : -1, sw = f < 0 ? 0 : [3, 0, -3, 0][f], lift = f === 1 || f === 3 ? 1 : 0, br = o.breath ? 1 : 0;
     const dark = o.dark, Rm = (r) => (dark ? 'ink' : r), Sh = (s) => (dark ? 0 : s);
     const cr = c.coat[0], cl = c.coat[1], top = y - q(17) - lift - br, hem = y - q(7) - lift, hy = top - 4.5 * K, cw = q(5);
     const R = (x0, y0, w, h, ramp, sh) => b.rect(x0, y0, w, h, Rm(ramp), typeof sh === 'function' ? (px, py) => Sh(sh(px, py)) : Sh(sh), id, em);
@@ -204,16 +214,28 @@
     const face = (px, py, nx, ny) => { const l = nx * 0.5 - ny * 0.6; return Sh(l > 0.3 ? 4 : l > -0.45 ? 3 : 2); };
     // legs and boots, or a long coat to the ankles
     if (c.long) { for (let r = 0; r < y - hem; r++) { const w = q(4) + Math.floor(r * 0.45), py = hem + r; for (let px = x - w; px < x + w; px++) { const u = (px - x + 0.5) / w; b.put(px, py, Rm(cr), Sh(cl + (u > 0.45 ? 1 : u < -0.6 ? -1 : 0)), id, em); } } R(x - q(4) - 1, y - 1, q(3) + 1, 1, 'ink', 1); R(x + 1, y - 1, q(3) + 1, 1, 'ink', 1); }
-    else for (let s2 = 0; s2 < 2; s2++) { const lx = s2 ? x + q(2) : x - q(2), fx = lx + (s2 ? sw : -sw); T(lx, hem, fx, y - 2, 1.6 * K, 1.4 * K, 'ink', s2 ? 2 : 1); R(fx - 2, y - 2, q(4) + 1, 2, 'ink', (px, py) => (py === y - 2 ? 2 : 0)); }
+    else for (let s2 = 0; s2 < 2; s2++) {
+      // running toward or away from you: one foot comes up off the snow, then the other (legs never cross)
+      const lx = s2 ? x + q(2) : x - q(2), up = o.run && ((f === 1 && s2 === 0) || (f === 3 && s2 === 1)) ? 3 : 0, fx = o.run ? lx : lx + (s2 ? sw : -sw), fy = y - 2 - up;
+      T(lx, hem, fx, fy, 1.6 * K, 1.4 * K, 'ink', s2 ? 2 : 1); R(fx - 2, fy, q(4) + 1, 2, 'ink', (px, py) => (py === fy ? 2 : 0));
+    }
     // the coat: narrow at the shoulders, a belt, the right side lit
     for (let r = 0; r < hem - top; r++) { const w = r < 1 ? q(3) : r < 2 ? q(4) : cw, py = top + r; for (let px = x - w; px < x + w; px++) { const u = (px - x + 0.5) / cw; b.put(px, py, Rm(cr), Sh(cl + (u > 0.45 ? 1 : u < -0.55 ? -1 : 0) - (r === q(6) ? 1 : 0)), id, em); } }
     if (!c.long) R(x - cw, hem - 1, 2 * cw, 1, cr, Math.max(0, cl - 1));
     // arms with mittens in the scarf's colour
     [[-1, 0], [1, 1]].forEach(([sd, li]) => { const ax = x + sd * q(6); T(ax, top + q(2), ax + sd * 0.6, top + q(9), 1.5 * K, 1.3 * K, cr, Math.max(0, cl - 1 + li)); R(ax - 1, top + q(9), 3, 2, c.scarf[0], c.scarf[1]); });
     // the scarf, its tail stirring
-    R(x - q(4), top, 2 * q(4), 2, c.scarf[0], (px) => (px > x ? c.scarf[1] + 1 : c.scarf[1])); R(x - q(5) - (o.wind ? 1 : 0), top + 2, 2, q(3) + (o.wind ? 0 : 1), c.scarf[0], c.scarf[1]);
+    R(x - q(4), top, 2 * q(4), 2, c.scarf[0], (px) => (px > x ? c.scarf[1] + 1 : c.scarf[1]));
+    if (back) R(x - 1 + (o.wind ? 1 : 0), top + 2, 2, q(4), c.scarf[0], c.scarf[1]); else R(x - q(5) - (o.wind ? 1 : 0), top + 2, 2, q(3) + (o.wind ? 0 : 1), c.scarf[0], c.scarf[1]);
     // the head (it can shake: o.shake moves it a pixel either way)
     { const x = x0h + (o.shake || 0);
+    if (back) {
+      const hc = c.hat === 'hood' ? [cr, cl] : c.hair, hs = (px) => Sh(px > x + 1 ? hc[1] + 1 : hc[1]);
+      b.ell(x + 0.5, hy, 3.6 * K, 3.9 * K, Rm(hc[0]), hs, id, em);
+      if (c.hat === 'hood') b.ell(x + 0.5, hy - K, 4.8 * K, 4.6 * K, Rm(cr), (px) => Sh(px > x + 1 ? cl + 1 : cl), id, em);
+      if (c.hat === 'cap') { b.ell(x + 0.5, hy - 2 * K, 4 * K, 2.8 * K, Rm(c.hc[0]), (px) => Sh(px > x + 1 ? c.hc[1] + 1 : c.hc[1]), id, em); b.ell(x + 0.5, hy - 5.4 * K, 1.4, 1.4, Rm(c.scarf[0]), Sh(c.scarf[1] + 1), id, em); }
+      if (c.long && c.hat !== 'hood' && c.hat !== 'cap') R(x - q(3), hy, 2 * q(3) + 1, q(5), c.hair[0], c.hair[1]);
+    } else {
     b.ell(x + 0.5, hy, 3.6 * K, 3.9 * K, Rm(c.skin), face, id, em);
     if (c.beard) R(x - q(3), hy + 1, 2 * q(3) + 1, q(3), c.hair[0], (px, py) => (py === Math.round(hy) + q(3) ? c.hair[1] - 1 : c.hair[1]));
     if (c.hat === 'cap') { b.ell(x + 0.5, hy - 2 * K, 4 * K, 2.8 * K, Rm(c.hc[0]), (px) => Sh(px > x + 1 ? c.hc[1] + 1 : c.hc[1]), id, em); R(x - q(4), hy - q(1), 2 * q(4) + 1, 1, c.hc[0], Math.max(0, c.hc[1] - 1)); b.ell(x + 1.5, hy - 5.4 * K, 1.4, 1.4, Rm(c.scarf[0]), Sh(c.scarf[1] + 1), id, em); }
@@ -221,6 +243,57 @@
     else { b.ell(x + 0.5, hy - 1.5 * K, 3.9 * K, 2.7 * K, Rm(c.hair[0]), (px) => Sh(px > x + 1 ? c.hair[1] + 1 : c.hair[1]), id, em); if (c.long) { R(x - q(4), hy - 1, 2, q(5), c.hair[0], c.hair[1]); R(x + q(4) - 1, hy - 1, 2, q(5), c.hair[0], c.hair[1] + 1); } }
     if (!dark) { const ey = Math.round(hy); if (o.blink) R(x - q(2), ey, 2 * q(2) + 1, 1, 'ink', 1); else { b.put(x - q(2) + 1, ey, 'ink', 0, id, em); b.put(x + q(2), ey, 'ink', 0, id, em); } b.rect(x, ey + q(2), 2, 1, 'red', 2, id, em); }
     }
+    }
+    b.outline(id, !dark);
+  }
+
+  // a villager hurrying left or right, seen from the side. They cover 110 px a second, four times their height: a run. A step is
+  // 12 px of the way: the planted foot slides back under the body exactly as fast as the body moves on, so it stays put on the
+  // snow, while the other swings through, lifted; the arms swing against the legs, the body leans in and bobs at mid-step.
+  function runner(b, x, y, c, o) {
+    const K = 1.35, q = (v) => Math.round(v * K), d = o.run.dir === 'R' ? 1 : -1;
+    x = Math.round(x); y = Math.round(y) - (o.hop || 0);
+    const id = o.id, em = 3, dark = o.dark, Rm = (r) => (dark ? 'ink' : r), Sh = (s) => (dark ? 0 : s);
+    const R = (x0, y0, w, h, ramp, sh) => b.rect(x0, y0, w, h, Rm(ramp), typeof sh === 'function' ? (px, py) => Sh(sh(px, py)) : Sh(sh), id, em);
+    const T = (x0, y0, x1, y1, w0, w1, ramp, base) => tube(b, x0, y0, x1, y1, w0, w1, Rm(ramp), Sh(base), id, em);
+    const S = 12, A = S / 2, steps = o.run.d / S, u = steps - Math.floor(steps), odd = Math.floor(steps) & 1;
+    const bob = u > 0.25 && u < 0.75 ? 1 : 0, cr = c.coat[0], cl = c.coat[1];
+    const top = y - q(17) - bob, hem = y - q(7) - bob, hw = q(3.5), hy = top - 4.5 * K;
+    const plant = d * (A - u * S), swing = d * (-A + u * S), lift = Math.round(Math.sin(u * Math.PI) * 2.5);
+    const feet = odd ? [[plant, 0], [swing, lift]] : [[swing, lift], [plant, 0]];      // [far leg, near leg]
+    const leg = (k) => {
+      const [fx, fl] = feet[k], fy = y - 2 - fl, kx = x + Math.round(fx), sh = k ? 2 : 1;
+      if (c.long) { const bx = x + Math.max(-6, Math.min(6, Math.round(fx))); R(bx - (d > 0 ? 1 : 2), fy, 4, 2, 'ink', (px, py) => (py === fy ? sh : 0)); return; }
+      T(x + d * (k ? 1 : -1) * 0.5, hem, kx, fy, 1.6 * K, 1.4 * K, 'ink', sh);
+      R(kx - (d > 0 ? 1 : 2), fy, 4, 2, 'ink', (px, py) => (py === fy ? sh : 0));
+    };
+    const arm = (k) => { const a = -feet[k][0] * 0.55, sx = x + d * 0.5; T(sx, top + q(2), sx + a, top + q(8), 1.5 * K, 1.3 * K, cr, Math.max(0, cl - (k ? 0 : 1))); R(Math.round(sx + a) - 1, top + q(8), 3, 2, c.scarf[0], c.scarf[1] - (k ? 0 : 1)); };
+    if (!c.long) leg(0);
+    arm(0);
+    // the coat, side on: narrower than from the front, the shoulders a pixel ahead of the hips; a long coat flares with the stride
+    const bottom = c.long ? y - 1 : hem;
+    for (let py = top; py < bottom; py++) {
+      // a long coat's skirt swings toward the foot that is stepping out
+      const sway = c.long && py > hem + 3 ? Math.sign(Math.round(feet[odd ? 1 : 0][0])) : 0;
+      const r = py - top, lean = (r < q(5) ? d : 0) + sway, flare = c.long && py > hem ? Math.floor((py - hem) * 0.5) : 0;
+      const w = r < 1 ? q(2.5) : hw + flare;
+      for (let px = x - w + lean; px < x + w + lean; px++) { const uu = (px - x - lean + 0.5) / (hw + flare); b.put(px, py, Rm(cr), Sh(cl + (uu > 0.4 ? 1 : uu < -0.55 ? -1 : 0) - (r === q(6) ? 1 : 0)), id, em); }
+    }
+    if (!c.long) R(x - hw + d, hem - 1, 2 * hw, 1, cr, Math.max(0, cl - 1));
+    // under a long coat only the boots show, stepping out in front and behind
+    if (c.long) leg(0);
+    leg(1);
+    // the scarf: a band at the neck, its tail streaming out behind
+    R(x - q(3) + d, top, 2 * q(3), 2, c.scarf[0], c.scarf[1] + 1);
+    for (let k = 0; k < 4; k++) R(x - d * (q(3) + k) + (d > 0 ? -1 : 0), top + 1 + (k >> 1) + ((k + (o.wind ? 1 : 0)) & 1), 1, 2, c.scarf[0], c.scarf[1]);
+    // the head in profile: the face toward where they run, an eye and a nose; hair, hood or cap behind and over it
+    const hx = x + d, ey = Math.round(hy), face = (px, py, nx, ny) => { const l = nx * 0.5 - ny * 0.6; return Sh(l > 0.3 ? 4 : l > -0.45 ? 3 : 2); };
+    b.ell(hx + 0.5, hy, 3.4 * K, 3.8 * K, Rm(c.skin), face, id, em);
+    if (c.hat === 'hood') { b.ell(hx + 0.5 - d * 1.2, hy - K, 4.6 * K, 4.5 * K, Rm(cr), (px) => Sh(px > hx + 1 ? cl + 1 : cl), id, em); b.ell(hx + 0.5 + d * 1.6, hy + 0.3 * K, 2.4 * K, 3.1 * K, Rm(c.skin), face, id, em); }
+    else if (c.hat === 'cap') { b.ell(hx + 0.5 - d * 0.6, hy - 2 * K, 4 * K, 2.8 * K, Rm(c.hc[0]), (px) => Sh(px > hx + 1 ? c.hc[1] + 1 : c.hc[1]), id, em); R(hx - q(3), hy - q(1), 2 * q(3) + 1, 1, c.hc[0], Math.max(0, c.hc[1] - 1)); b.ell(hx + 0.5 - d * 4, hy - 4.4 * K, 1.4, 1.4, Rm(c.scarf[0]), Sh(c.scarf[1] + 1), id, em); R(hx - d * q(3) - (d > 0 ? 1 : 0), hy, 2, q(2), c.hair[0], c.hair[1]); }
+    else { b.ell(hx + 0.5 - d * 1.2, hy - 1.2 * K, 3.8 * K, 2.8 * K, Rm(c.hair[0]), (px) => Sh(px > hx + 1 ? c.hair[1] + 1 : c.hair[1]), id, em); R(hx - d * q(3) - (d > 0 ? 1 : 1), hy - 1, 3, c.long ? q(6) : q(3), c.hair[0], c.hair[1]); }
+    if (c.beard && c.hat !== 'hood') R(hx - (d > 0 ? 0 : q(3)), hy + 1, q(3) + 1, q(3), c.hair[0], c.hair[1]);
+    if (!dark) { if (!o.blink) b.put(hx + d * q(2), ey, 'ink', 0, id, em); else R(hx + d * q(2) - (d > 0 ? 1 : 0), ey, 2, 1, 'ink', 1); b.put(hx + d * (q(3.4) + 1), ey + 1, c.skin, 2, id, em); }
     b.outline(id, !dark);
   }
 
@@ -418,19 +491,41 @@
     const loose = sc.alive().filter((p) => p.state !== 'home' || !sc.houses[p.house] || sc.houses[p.house].occ.length < 2);
     if (day && !ready && sc.sel === null) loose.forEach((s) => s.state !== 'walk' && sc.v.forEach((q) => { if (q.alive && q !== s && sc.hasFeud(s.id, q.id)) fb.line(s.x, s.y - 8, q.x, q.y - 8, 'red', 1, 1, 0, 1); }));
     if (day && sc.sel !== null) { const s = sc.v[sc.sel]; sc.v.forEach((q) => { if (q.alive && q !== s && sc.hasFeud(s.id, q.id)) fb.line(s.x, s.y - 8, q.x, q.y - 8, 'red', 4, 1, 0, 1); }); }
-    // the people, back to front; those being taken sink into the dark
-    const order = sc.v.filter((p) => p.alive || p.fade > 0).sort((a, c) => a.y - c.y);
+    // the taken: held a moment where they are, then dragged out of the door and along the prints into the trees (1.9 s; the
+    // rules took them already, this only shows where they went). ev.gone keeps who, when, why and the way they are dragged.
+    const gone = ev.gone || (ev.gone = {}), TLg = treeLine(sc);
+    sc.v.forEach((p) => {
+      if (p.alive || gone[p.id] || !(night || end)) return;
+      const h = (p.house !== null && sc.houses[p.house]) || sc.houseAt(p.x, p.y), ly = h ? sc.laneY[h.row] : sc.laneY.reduce((a, c) => (Math.abs(c - p.y) < Math.abs(a - p.y) ? c : a));
+      const x0 = p.x, f0 = p.y + 9, dx = h ? h.x : p.x, cx = RU().LANES_X.reduce((a, c) => (Math.abs(c - dx) < Math.abs(a - dx) ? c : a));
+      const pts = [[x0, f0]].concat(h ? [[dx, h.y + 31]] : []).concat([[dx, ly + 4], [cx + 3, ly + 4], [cx + 3, TLg + 6], [180, TLg + 6], [180, TLg - 8]]);
+      gone[p.id] = { t, pts, why: p.why === 'ALONE' ? 'ALONE' : p.why === 'OUTSIDE' ? 'OUTSIDE' : 'OPENED', x: x0, y: f0 };
+    });
+    const dragAt = (g) => {
+      const q = clamp((t - g.t - 0.35) / 1.55, 0, 1), e = q * q; let len = 0; const seg = [];
+      for (let i = 1; i < g.pts.length; i++) { const d = Math.hypot(g.pts[i][0] - g.pts[i - 1][0], g.pts[i][1] - g.pts[i - 1][1]); seg.push(d); len += d; }
+      let d = e * len; for (let i = 1; i < g.pts.length; i++) { if (d <= seg[i - 1]) { const k = seg[i - 1] ? d / seg[i - 1] : 0; return [g.pts[i - 1][0] + (g.pts[i][0] - g.pts[i - 1][0]) * k, g.pts[i - 1][1] + (g.pts[i][1] - g.pts[i - 1][1]) * k]; } d -= seg[i - 1]; }
+      return g.pts[g.pts.length - 1];
+    };
+    // the people, back to front; the taken go dark and are dragged away
+    const order = sc.v.filter((p) => p.alive || p.fade > 0 || (gone[p.id] && t - gone[p.id].t < 1.9)).sort((a, c) => a.y - c.y);
     order.forEach((p) => {
       let px0 = p.x, feet = p.y + 9; const c = CAST[p.id], id = 10 + p.id;
+      if (!p.alive && gone[p.id]) { [px0, feet] = dragAt(gone[p.id]); if (t - gone[p.id].t < 0.35) px0 += [1, -1][((t * 30) | 0) % 2]; }
       if (end && won && p.alive && p.state === 'home' && p.house !== null) { const hh = sc.houses[p.house]; px0 = hh.x + (p.slot ? 12 : -12); feet = sc.laneY[hh.row] + 4; }
       const lonely = p.alive && (p.state === 'out' || (p.state === 'home' && sc.houses[p.house] && sc.houses[p.house].occ.length < 2));
       const cold = lonely && ((day && frac < 0.5) || night) ? (night ? 1 : (0.5 - frac) * 2) : 0;
       if (cold > 0 && ((t * (5 + cold * 9) + p.id * 0.37) | 0) % 2) px0 += 1;
       if (p.alive) shadow(fb, px0, feet, 9, 2);
       const walking = p.state === 'walk', hq = sc.sel === p.id ? (t - ev.selT) / 0.24 : 1, hop = hq < 1 ? Math.round(4 * Math.sin(Math.PI * hq)) : 0;
+      const mv = ev.mv || (ev.mv = {}), m = mv[p.id] || (mv[p.id] = { x: p.x, y: p.y, d: 0, hx: 0, hy: 1 }), mdx = p.x - m.x, mdy = p.y - m.y, md = Math.hypot(mdx, mdy);
+      if (md > 0 && md < 40) { m.d += md; m.hx = m.hx * 0.4 + mdx / md * 0.6; m.hy = m.hy * 0.4 + mdy / md * 0.6; }
+      m.x = p.x; m.y = p.y;
+      const run = walking ? { d: m.d, dir: Math.abs(m.hx) > Math.abs(m.hy) * 0.9 ? (m.hx > 0 ? 'R' : 'L') : m.hy < 0 ? 'U' : 'D' } : undefined;
       const sq2 = ev.puff && ev.puff.who === p.id ? (t - ev.puff.t) / 0.6 : 1;
-      person(fb, px0, feet, c, { id, shake: sq2 < 1 ? [1, 0, -1, 0][((t * 18) | 0) % 4] : 0, walk: walking ? t * 7 : undefined, breath: !walking && (Math.floor(t * 1.2 + p.id) & 1), blink: ((t * 0.37 + p.id * 0.13) % 1) < 0.045, hop, wind: (Math.floor(t * 2.5 + p.id * 0.7) & 1), dark: !p.alive });
+      person(fb, px0, feet, c, { id, shake: sq2 < 1 ? [1, 0, -1, 0][((t * 18) | 0) % 4] : 0, run, breath: !walking && (Math.floor(t * 1.2 + p.id) & 1), blink: ((t * 0.37 + p.id * 0.13) % 1) < 0.045, hop, wind: (Math.floor(t * 2.5 + p.id * 0.7) & 1), dark: !p.alive });
       if (sc.sel === p.id && day) { const e = clamp((t - ev.selT) / 0.15, 0, 1); ring(fb, px0, feet - 13, 6 + 11 * (1 - (1 - e) * (1 - e)) + Math.round(Math.sin(t * 8)), 'gold', 4, 0); }
+      if (p.alive && p.state === 'out' && (morning || (day && frac > 0.8)) && playing) anger(fb, px0 - 1, feet - 44 - (((t * 5) | 0) & 1));
     });
     if (!playing && !ready) {
       // the end: the dead are a row of dark shapes at the tree line
@@ -526,7 +621,7 @@
     const GOLD = '#ffd23a', RED = '#ff7a6a', PALE = '#eadcc4', DIMC = '#8a92b4', GREEN = '#aee6a0', ORANGE = '#ffb347', SNOW = '#cfdcee';
     const letters = () => sc.v.forEach((p) => { if (!p.alive) return; text(ctx, p.letter, p.x, p.y + 12, 1, p.state === 'home' ? PALE : '#ffffff', '#04030a'); });
     if (sc.state === 'ready') {
-      band(ctx, 66); text(ctx, 'HEARSAY', 14, 10, 6, SNOW, '#0a0e1a', 'left'); text(ctx, 'CHAPTER ONE', 346, 34, 2, DIMC, '#04030a', 'right'); text(ctx, 'VERSION 8', 346, 52, 1, DIMC, '#04030a', 'right');
+      band(ctx, 66); text(ctx, 'HEARSAY', 14, 10, 6, SNOW, '#0a0e1a', 'left'); text(ctx, 'CHAPTER ONE', 346, 34, 2, DIMC, '#04030a', 'right'); text(ctx, 'VERSION 9', 346, 52, 1, DIMC, '#04030a', 'right');
       const y = H - 212; panel(ctx, 8, y, 344, 134);
       text(ctx, 'IT TAKES WHO SLEEPS ALONE', 180, y + 10, 2, '#ec5550', null);
       ['TAP SOMEONE, THEN A HOUSE.', 'TWO TO A HOUSE. SOME REFUSE.', 'ALL PAIRED? IT KNOCKS AT THE', 'FOREST EDGE. OLD PAIRS HOLD.', 'SEVEN NIGHTS. KEEP 6 OF 12.'].forEach((s, k) => text(ctx, s, 180, y + 34 + k * 19, 2, PALE, null));
@@ -556,8 +651,16 @@
       else { line = 'NEW PAIR AT THE FOREST EDGE'; col = ORANGE; hint = 'PUT A CANDLE PAIR THERE'; hcol = ORANGE; }
       text(ctx, line, 14, 36, 2, col, '#04030a', 'left');
       text(ctx, hint, 14, 55, 2, hcol, '#04030a', 'left');
-    } else if (sc.phase === 'night') { text(ctx, 'NIGHT. THE DOORS ARE SHUT.', 14, 36, 2, DIMC, '#04030a', 'left'); if (sc.knock && sc.knock.heard && sc.knock.at - sc.left < 1.3) { const h = sc.houses[sc.knock.house]; text(ctx, 'KNOCK KNOCK', h.x, h.y + 33, 2, '#ffffff', '#04030a'); } }
+    } else if (sc.phase === 'night') { text(ctx, 'NIGHT. THE DOORS ARE SHUT.', 14, 36, 2, DIMC, '#04030a', 'left'); if (sc.knock && sc.knock.heard) {
+      // the knock, then what the pair does: an old pair keeps still (and it passes), a new pair opens (and is dragged out, below)
+      const h = sc.houses[sc.knock.house], since = sc.knock.at - sc.left;
+      if (since < 1.0) text(ctx, 'KNOCK KNOCK', clamp(h.x, 70, 290), h.y + 33, 2, '#ffffff', '#04030a');
+      else if (sc.knock.settled && since < 3.2) text(ctx, 'THEY KEEP STILL', clamp(h.x, 92, 268), h.y + 33, 2, GREEN, '#04030a');
+    } }
     else if (sc.phase === 'morning') text(ctx, 'MORNING. THE HEARSAY.', 14, 36, 2, DIMC, '#04030a', 'left');
+    // why each one was taken, over the place they were taken from, while they are dragged away
+    const gone = (C.ev && C.ev.gone) || {};
+    Object.keys(gone).forEach((k) => { const g = gone[k]; if (t - g.t < 1.9 && t >= g.t) text(ctx, g.why, clamp(g.x, 40, 320), g.y - 44, 2, RED); });
     // a word at the bottom when a door is shut in someone's face
     const BY = sc.laneY[3] + 24;
     if (sc.msg && playing) { const w = sc.msg.str.length * 12 + 16; panel(ctx, 180 - w / 2, BY - 6, w, 20); text(ctx, sc.msg.str, 180, BY, 2, sc.msg.col === '#ff7a6a' ? RED : PALE, null); }
