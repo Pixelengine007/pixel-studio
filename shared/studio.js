@@ -230,6 +230,7 @@
     (SFX[name] || []).forEach((n) => {
       const t0 = when + n.at;
       const g = ctx.createGain();
+      g.gain.setValueAtTime(0, 0);                 // silent until the note starts: without this a noise note could let one sample through at full gain (a click)
       g.gain.setValueAtTime(n.vol, t0);
       g.gain.exponentialRampToValueAtTime(0.0001, t0 + n.dur);
       g.connect(ctx.destination);

@@ -23,17 +23,23 @@
   const NAMES = ['ANNA', 'BRAM', 'COR', 'DIRK', 'ELS', 'FENNA', 'GERRIT', 'HENDRIK', 'JAN', 'KLAAS', 'LOTTE', 'MARTA'];
   window.HSRules = { N, NIGHTS, NEED, NIGHT_LEN, MORNING_LEN, DAY_LEN, HW, HH, TOP, FOREST, ROW, DOOR, COLS, LANES_X, NAMES };
 
-  S.defineSfx('tap', [{ type: 'sine', f0: 520, f1: 480, at: 0, dur: 0.05, vol: 0.08 }]);
-  S.defineSfx('go', [{ type: 'triangle', f0: 330, f1: 440, at: 0, dur: 0.08, vol: 0.09 }]);
-  S.defineSfx('door', [{ type: 'noise', at: 0, dur: 0.04, vol: 0.08 }, { type: 'sine', f0: 200, f1: 160, at: 0.02, dur: 0.08, vol: 0.08 }]);
-  S.defineSfx('refuse', [{ type: 'square', f0: 180, f1: 120, at: 0, dur: 0.12, vol: 0.07 }, { type: 'square', f0: 150, f1: 100, at: 0.14, dur: 0.14, vol: 0.07 }]);
-  S.defineSfx('dusk', [{ type: 'sine', f0: 140, f1: 60, at: 0, dur: 1.4, vol: 0.14 }, { type: 'noise', at: 0, dur: 1.2, vol: 0.05 }]);
-  S.defineSfx('taken', [{ type: 'sawtooth', f0: 90, f1: 40, at: 0, dur: 0.5, vol: 0.14 }, { type: 'noise', at: 0.05, dur: 0.25, vol: 0.1 }]);
-  S.defineSfx('bell', [{ type: 'triangle', f0: 660, f1: 655, at: 0, dur: 0.6, vol: 0.1 }, { type: 'triangle', f0: 990, f1: 985, at: 0.02, dur: 0.4, vol: 0.05 }]);
-  S.defineSfx('knock', [0, 0.22, 0.44].map((at) => ({ type: 'noise', at, dur: 0.05, vol: 0.16 })).concat([0, 0.22, 0.44].map((at) => ({ type: 'sine', f0: 110, f1: 70, at, dur: 0.12, vol: 0.12 }))));
-  S.defineSfx('quarrel', [{ type: 'square', f0: 300, f1: 260, at: 0, dur: 0.06, vol: 0.06 }, { type: 'square', f0: 340, f1: 280, at: 0.09, dur: 0.06, vol: 0.06 }]);
-  S.defineSfx('won', [523, 659, 784, 1047].map((f, i) => ({ type: 'triangle', f0: f, f1: f, at: i * 0.1, dur: 0.22, vol: 0.12 })));
-  S.defineSfx('lost', [{ type: 'sawtooth', f0: 200, f1: 50, at: 0, dur: 0.8, vol: 0.14 }]);
+  // the sounds, measured as a small phone speaker plays them (tools/dev/hs_sound.py): the knock is the loudest thing in the game,
+  // then a villager taken, nightfall and a lost week; a door slammed in a face, the morning bell and the bells of a won week
+  // below those; walking and tapping the quietest. Nothing peaks above -3 dB. Low notes alone vanish on a phone, so every
+  // low sound carries a tone in the middle too.
+  S.defineSfx('tap', [{ type: 'sine', f0: 520, f1: 480, at: 0, dur: 0.05, vol: 0.054 }]);
+  S.defineSfx('go', [{ type: 'triangle', f0: 392, f1: 523, at: 0, dur: 0.09, vol: 0.094 }]);
+  S.defineSfx('door', [{ type: 'noise', at: 0, dur: 0.02, vol: 0.103 }, { type: 'triangle', f0: 240, f1: 180, at: 0.005, dur: 0.1, vol: 0.206 }]);
+  S.defineSfx('refuse', [{ type: 'noise', at: 0, dur: 0.05, vol: 0.133 }, { type: 'triangle', f0: 220, f1: 110, at: 0, dur: 0.22, vol: 0.25 }, { type: 'square', f0: 110, f1: 70, at: 0.01, dur: 0.1, vol: 0.033 }]);   // a door slammed
+  S.defineSfx('dusk', [{ type: 'triangle', f0: 330, f1: 165, at: 0, dur: 1.6, vol: 0.129 }, { type: 'triangle', f0: 495, f1: 248, at: 0.05, dur: 1.4, vol: 0.034 }, { type: 'sine', f0: 165, f1: 82, at: 0, dur: 1.6, vol: 0.022 }, { type: 'noise', at: 0, dur: 0.8, vol: 0.009 }]);
+  S.defineSfx('taken', [{ type: 'sawtooth', f0: 110, f1: 45, at: 0, dur: 0.55, vol: 0.17 }, { type: 'triangle', f0: 220, f1: 90, at: 0, dur: 0.5, vol: 0.17 }, { type: 'noise', at: 0.05, dur: 0.2, vol: 0.046 }]);
+  S.defineSfx('bell', [{ type: 'triangle', f0: 660, f1: 655, at: 0, dur: 0.6, vol: 0.025 }, { type: 'triangle', f0: 990, f1: 985, at: 0.02, dur: 0.4, vol: 0.013 }]);
+  // three knocks 0.22 s apart (the picture's three beats keep this time): a click, a knock in the middle a phone can play, a thud for headphones
+  S.defineSfx('knock', [0, 0.22, 0.44].flatMap((at) => [{ type: 'noise', at, dur: 0.05, vol: 0.302 }, { type: 'triangle', f0: 300, f1: 200, at, dur: 0.07, vol: 0.283 }, { type: 'sine', f0: 110, f1: 70, at, dur: 0.12, vol: 0.227 }]));
+  S.defineSfx('quarrel', [{ type: 'square', f0: 320, f1: 270, at: 0, dur: 0.07, vol: 0.068 }, { type: 'square', f0: 380, f1: 300, at: 0.1, dur: 0.07, vol: 0.068 }, { type: 'square', f0: 300, f1: 240, at: 0.2, dur: 0.09, vol: 0.062 }]);
+  // a won week: the village bell tolls three times at the seventh dawn (it was a bright four-note jingle)
+  S.defineSfx('won', [0, 0.6, 1.2].flatMap((at) => [{ type: 'triangle', f0: 523, f1: 521, at, dur: 1.1, vol: 0.033 }, { type: 'triangle', f0: 784, f1: 781, at: at + 0.01, dur: 0.7, vol: 0.014 }]));
+  S.defineSfx('lost', [{ type: 'sawtooth', f0: 200, f1: 50, at: 0, dur: 0.9, vol: 0.097 }, { type: 'triangle', f0: 150, f1: 50, at: 0, dur: 1.2, vol: 0.065 }]);
 
   // split a line of text on spaces so that no piece is longer than max characters
   const wrap = (str, max) => { const out = []; let line = ''; str.split(' ').forEach((w) => { if (line && (line + ' ' + w).length > max) { out.push(line); line = w; } else line = line ? line + ' ' + w : w; }); if (line) out.push(line); return out; };
