@@ -149,6 +149,11 @@
     ANG.forEach((row, r) => [...row].forEach((ch, c) => { if (ch === 'X') b.put(x0 + c, y0 + r, 'red', r === 0 ? 5 : 4, 0, 1); }));
   }
 
+  // a speech bubble with one, two, then three dots: someone talking
+  function chat(b, x0, y0, dots) {
+    b.rect(x0, y0, 11, 7, 'ink', 0, 0, 1); b.rect(x0 + 1, y0 + 1, 9, 5, 'snow', 5, 0, 1); b.put(x0 + 2, y0 + 7, 'ink', 0, 0, 1); b.put(x0 + 3, y0 + 7, 'ink', 0, 0, 1); b.put(x0 + 2, y0 + 6, 'snow', 5, 0, 1);
+    for (let k = 0; k < dots; k++) b.put(x0 + 3 + k * 2, y0 + 3, 'ink', 1, 0, 1);
+  }
   // over someone who would be taken if night fell now: a frost flake on a dark badge
   const FLAKE = ['...X...', '.X.X.X.', '..XXX..', 'XXX.XXX', '..XXX..', '.X.X.X.', '...X...'];
   function frost(b, x0, y0) {
@@ -438,7 +443,7 @@
       // a door shut in someone's face: the picture jolts and snow slides off that roof
       ev.msg = sc.msg; ev.shakeT = t; ev.shakeA = 2;
       const last = sc.log.slice().reverse().find((l) => l[0] === 'full' || l[0] === 'refused');
-      if (last) { const who = sc.v.find((q) => q.letter === last[1]); ev.puff = { h: last[0] === 'full' ? last[2] : last[3], t, who: who ? who.id : -1 }; }
+      if (last) { const who = sc.v.find((q) => q.letter === last[1]), foe = last[0] === 'refused' ? sc.v.find((q) => q.letter === last[2]) : null; ev.puff = { h: last[0] === 'full' ? last[2] : last[3], t, who: who ? who.id : -1, kind: last[0], foe: foe ? foe.id : -1 }; }
     }
     const fb = C.fb || (C.fb = Buf(W, H));
     fb.R.set(b.R); fb.S.set(b.S); fb.EM.set(b.EM);
@@ -535,11 +540,20 @@
       person(fb, px0, feet, c, { id, shake: sq2 < 1 ? [1, 0, -1, 0][((t * 18) | 0) % 4] : 0, run, breath: !walking && (Math.floor(t * 1.2 + p.id) & 1), blink: ((t * 0.37 + p.id * 0.13) % 1) < 0.045, hop, wind: (Math.floor(t * 2.5 + p.id * 0.7) & 1), dark: !p.alive });
       if (sc.sel === p.id && day) { const e = clamp((t - ev.selT) / 0.15, 0, 1); ring(fb, px0, feet - 13, 6 + 11 * (1 - (1 - e) * (1 - e)) + Math.round(Math.sin(t * 8)), 'gold', 4, 0); }
       if (p.alive && p.state === 'out' && (morning || (day && frac > 0.8)) && playing) anger(fb, px0 - 1, feet - 44 - (((t * 5) | 0) & 1));
-      else if (lonely && day && playing && !walking && sc.sel !== p.id) frost(fb, px0 + 9, feet - 36 - (((t * 2 + p.id * 0.3) | 0) & 1));      // beside the head, so it never sits in someone else's room
+      else if (lonely && day && playing && !walking && sc.sel !== p.id && !(frac < 0.25 && ((t * 4) | 0) % 2)) frost(fb, px0 + 9, feet - 36 - (((t * 2 + p.id * 0.3) | 0) & 1));      // it blinks as dusk comes
+      // breath in the cold: little puffs left behind a runner's head
+      if (walking && run && p.alive) { const m2 = mv[p.id], hy0 = feet - 24; for (let i = 1; i <= 2; i++) { if ((Math.floor(m2.d / 9) + i) % 3 === 0) continue; const bx = Math.round(px0 - m2.hx * (4 + 6 * i)), by = Math.round(hy0 - i - m2.hy * (4 + 6 * i)); fb.rect(bx, by, i === 1 ? 2 : 1, i === 1 ? 2 : 1, 'snow', 5, 0, 1); } }      // beside the head, so it never sits in someone else's room
     });
     if (!playing && !ready) {
       // the end: the dead are a row of dark shapes at the tree line
     }
+    // two under one roof talk: now and then a little bubble over one of them, then the other (by day)
+    if (day && playing) sc.houses.forEach((h) => {
+      if (h.occ.length !== 2 || h.occ.some((q) => q.state !== 'home')) return;
+      const cyc = 5 + (h.id % 3), ph = (t + h.id * 1.7) % cyc; if (ph > 1.1) return;
+      const sp = h.occ[Math.floor((t + h.id * 1.7) / cyc) % 2]; if (sc.sel === sp.id) return;
+      chat(fb, sp.x + 3, sp.y + 9 - 44, ph < 0.35 ? 1 : ph < 0.7 ? 2 : 3);
+    });
     // a pair made: two warm rings swell from the window and sparks go up the chimney (0.7 s)
     Object.keys(ev.pairT || {}).forEach((k) => {
       const q = (t - ev.pairT[k]) / 0.7, h = sc.houses[k]; if (q < 0 || q > 1 || !h) return;
@@ -648,7 +662,7 @@
     const GOLD = '#ffd23a', RED = '#ff7a6a', PALE = '#eadcc4', DIMC = '#8a92b4', GREEN = '#aee6a0', ORANGE = '#ffb347', SNOW = '#cfdcee';
     const letters = () => sc.v.forEach((p) => { if (!p.alive) return; text(ctx, p.letter, p.x, p.y + 12, 1, p.state === 'home' ? PALE : '#ffffff', '#04030a'); });
     if (sc.state === 'ready') {
-      band(ctx, 66); text(ctx, 'HEARSAY', 14, 10, 6, SNOW, '#0a0e1a', 'left'); text(ctx, 'CHAPTER ONE', 346, 34, 2, DIMC, '#04030a', 'right'); text(ctx, 'VERSION 10', 346, 52, 1, DIMC, '#04030a', 'right');
+      band(ctx, 66); text(ctx, 'HEARSAY', 14, 10, 6, SNOW, '#0a0e1a', 'left'); text(ctx, 'CHAPTER ONE', 346, 34, 2, DIMC, '#04030a', 'right'); text(ctx, 'VERSION 11', 346, 52, 1, DIMC, '#04030a', 'right');
       const y = H - 212; panel(ctx, 8, y, 344, 134);
       text(ctx, 'IT TAKES WHO SLEEPS ALONE', 180, y + 10, 2, '#ec5550', null);
       ['TAP SOMEONE, THEN A HOUSE.', 'TWO TO A HOUSE. SOME REFUSE.', 'ALL PAIRED? IT KNOCKS AT THE', 'FOREST EDGE. OLD PAIRS HOLD.', 'SEVEN NIGHTS. KEEP 6 OF 12.'].forEach((s, k) => text(ctx, s, 180, y + 34 + k * 19, 2, PALE, null));
@@ -688,6 +702,17 @@
     // why each one was taken, over the place they were taken from, while they are dragged away
     const gone = (C.ev && C.ev.gone) || {};
     Object.keys(gone).forEach((k) => { const g = gone[k]; if (t - g.t < 1.9 && t >= g.t) text(ctx, g.why, clamp(g.x, 40, 320), g.y - 44, 2, RED); });
+    // the answer at the door, over whoever gives it: the foe inside says NO!, a full house says FULL!
+    const pf = C.ev && C.ev.puff;
+    if (pf && t - pf.t < 1.4 && t >= pf.t && sc.houses[pf.h]) {
+      const hh = sc.houses[pf.h], sp = pf.kind === 'refused' && pf.foe >= 0 ? sc.v[pf.foe] : hh.occ[0];
+      if (sp && sp.alive) {
+        const word = pf.kind === 'refused' ? 'NO!' : 'FULL!', bw = word.length * 12 + 8, bx = Math.round(clamp(sp.x - bw / 2, 4, 356 - bw)), by = Math.round(sp.y + 9 - 54 - (t - pf.t < 0.12 ? 2 : 0));
+        ctx.fillStyle = '#04030a'; ctx.fillRect(bx - 1, by - 1, bw + 2, 22); ctx.fillStyle = '#eadcc4'; ctx.fillRect(bx, by, bw, 20);
+        ctx.fillStyle = '#04030a'; ctx.fillRect(Math.round(sp.x) - 3, by + 21, 6, 2); ctx.fillRect(Math.round(sp.x) - 1, by + 23, 3, 2); ctx.fillStyle = '#eadcc4'; ctx.fillRect(Math.round(sp.x) - 2, by + 20, 4, 2);
+        text(ctx, word, bx + bw / 2, by + 3, 2, '#c8283a', null);
+      }
+    }
     // a word at the bottom when a door is shut in someone's face
     const BY = sc.laneY[3] + 24;
     if (sc.msg && playing) { const w = sc.msg.str.length * 12 + 16; panel(ctx, 180 - w / 2, BY - 6, w, 20); text(ctx, sc.msg.str, 180, BY, 2, sc.msg.col === '#ff7a6a' ? RED : PALE, null); }
