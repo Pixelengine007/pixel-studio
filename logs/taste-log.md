@@ -79,3 +79,6 @@
 | 8 Dec 2026 (13:07) | Hearsay v2 published; his open page was the grey toy | "review and improve again" | one line | He may have been looking at the old toy page; told him which page is which before working. "Again" right after a pass: go deeper, not wider; this time the motion, frame by frame |
 | 8 Dec 2026 (12:48) | Fist Fight version 5 (shadows on the wall, the view jumps in, wall flash, dust) | Liked it enough to ask for another round of the same | "Again do the same" | A second "more fun to watch" pass without mechanics. Still no word on the plain room, the two men, or the open question whether "bot" meant a robot |
 | 8 Dec 2026 (13:22) | Hearsay v3 (moonlit prints, knock beats) | "review and improve again" | one line, third time | He keeps the loop going with no verdict; each pass has to find a new layer (errors → picture → motion → the newcomer's experience), not repeat the last |
+
+## 8 Dec 2026, 13:23 — Floor Thirteen
+"better imrpovement for the first time, do it again" (on the birdcage look: open iron lift, light through its bars, open stairwell, a different corridor end per floor, indicator panel). Read as: changing the picture itself (composition, light, a hero object with a shape) is what he sees; tuning shades is not.

@@ -49,6 +49,7 @@
     wine: ['#14040a', '#280812', '#44101c', '#641826', '#882232', '#ac3842'],
     rose: ['#1e0c12', '#36161f', '#52242e', '#70343c', '#8e4a4c', '#ac6660'],
     paper: ['#1a160a', '#2e2812', '#463c1c', '#60542a', '#7c6e3c', '#9a8c54'],
+    moonsky: ['#1a2350', '#243066', '#30407a', '#45588e', '#647aa6', '#97a7c6'],
   };
   const NAMES = Object.keys(RAMP), RI = {};
   NAMES.forEach((k, i) => { RI[k] = i; });
@@ -439,13 +440,7 @@
       R(SX0, y - 23, SX1 - SX0, 40, 'cream', (px, py) => (fl(wy(py)) % 40 === 20 ? 1 : 2));      // the well's far wall: pale plaster, one tall space, a dado line at each landing
       if (hash(f, 31) > 0.4) { let cx = SX0 + 8 + hash(f, 32) * 50, cy = y - 17 + hash(f, 33) * 10; for (let k = 0; k < 7; k++) { const nx = cx + (hash(f * 5 + k, 34) - 0.4) * 6, ny = cy + 1 + hash(f * 9 + k, 35) * 4; g.line(cx, cy, nx, ny, 'cream', 0, 0.6); if (k === 3) g.line(cx, cy, cx + 4, cy - 3, 'cream', 0, 0.5); cx = nx; cy = ny; } }      // a crack, with a branch
       g.ell(SX0 + 20 + hash(f, 36) * 30, y + 6, 5, 2, 'cream', 1);      // a damp stain
-      { const up = f % 2 === 0, x0 = SX0 + 6, x1 = SX1 - 6, w = x1 - x0, n = 9;      // a flight of stairs from this landing to the one above, zig-zagging floor by floor
-        for (let k = 0; k < n; k++) { const sx = up ? x0 + k * w / n : x1 - (k + 1) * w / n, sy = y + 11 - (k + 1) * 34 / n; R(sx, sy, w / n + 0.5, 34 / n - 1.2, 'cream', (px, py) => (g.top(py, sy) ? 3 : 1)); }
-        for (let k = 0; k <= n; k++) { const sx = up ? x0 + k * w / n : x1 - k * w / n, sy = y + 11 - k * 34 / n; R(sx - 0.5, sy - 9, 1, 9, 'wood', 1); }      // balusters
-        g.line(up ? x0 : x1, y + 2, up ? x1 : x0, y - 32, 'wood', 2, 1.2);      // the handrail
-        if (f < NF) { const lx = up ? x1 - 2 : SX0, lw = up ? SX1 - x1 + 2 : x0 - SX0 + 2; R(lx, y - 23, lw, 3, 'stone', (px, py) => (g.top(py, y - 23) ? 4 : 1)); R(up ? SX1 - 12 : SX0, y - 23, 12, 3, 'stone', (px, py) => (g.top(py, y - 23) ? 4 : g.bot(py, y - 23, 3) ? 0 : 2)); }      // the landing the flight arrives at
-      }
-      R(SX0, y - 17, 3, 34, 'ink', 0); R(SX1 - 3, y - 17, 3, 34, 'ink', 0); R(SX1 - 10, y - 17, 1, 34, 'ink', 1);      // the guide rails and the counterweight's rail, black, in front of the well
+      R(SX0, y - 23, 3, 40, 'ink', 0); R(SX1 - 3, y - 23, 3, 40, 'ink', 0); R(SX1 - 10, y - 23, 1, 40, 'ink', 1);      // the guide rails and the counterweight's rail, black, in front of the well
       R(SX1, y - 17, IX0 - SX1, 34, 'stone', (px) => (g.left(px, SX1) ? 0 : g.right(px, SX1, IX0 - SX1) ? 3 : 2));
       // the indicator wall: wallpaper, a brass plate with the floor's number, the bell, and beyond it a window on the night
       R(IX0, y - 17, WX1 + 8 - IX0, 34, 'rose', (px, py) => { const r = wy(py) - (y - 17), c = fl(wx(px) - IX0) % 7; return g.top(py, y - 17) ? 3 : r < 2 ? 1 : r > 28 ? 1 : r > 27 ? 3 : c === 0 ? 1 : c === 3 ? 3 : 2; });
@@ -459,6 +454,24 @@
       [WX0 - 1, WX1 - 5].forEach((cx) => R(cx, y - 15, 6, 25, 'wine', (px, py) => (fl(wx(px) - cx) % 3 === 0 ? 1 : g.top(py, y - 15) ? 3 : 2)));
       R(WX0 - 2, y + 10, WX1 - WX0 + 4, 2, 'cream', (px, py) => (g.top(py, y + 10) ? 4 : 2));
       if (f === 9) g.ell(WX0 + 26, y - 6, 4, 4, 'cream', (px, py, nx, ny) => (nx * 0.5 - ny * 0.6 > -0.25 ? 5 : 4), 0, 1);
+    }
+    // the stairwell's tall windows, two floors high, on the moonlit night; the city in them is drawn each frame (it slides as you ride)
+    TALLW.forEach((w, k) => { const cx = (w.x0 + w.x1) / 2, rr = (w.x1 - w.x0) / 2, sp = w.top + rr;
+      g.ell(cx, sp, rr + 2.5, rr + 2.5, 'stone', (px, py, nx, ny) => (nx - ny > 0.4 ? 3 : 1)); R(w.x0 - 2.5, sp, w.x1 - w.x0 + 5, w.bot - sp, 'stone', (px) => (g.left(px, w.x0 - 2.5) ? 1 : g.right(px, w.x0 - 2.5, w.x1 - w.x0 + 5) ? 3 : 2));
+      const sky = (px, py) => { const v = (wy(py) - w.top) / (w.bot - w.top); return hash(fl(wx(px)) * 7 + fl(wy(py)) * 13, 9 + k) > 0.988 && v < 0.3 ? 5 : v < 0.12 ? 3 : v < 0.55 ? 4 : 5; };
+      g.ell(cx, sp, rr, rr, 'moonsky', sky, 0, 1); R(w.x0, sp, w.x1 - w.x0, w.bot - sp, 'moonsky', sky, 1);
+      if (k === TALLW.length - 1) { g.ell(cx + 6, sp - 3, 4.5, 4.5, 'cream', (px, py, nx, ny) => (nx * 0.6 - ny * 0.6 > -0.2 ? 5 : 4), 0, 1); g.ell(cx + 4.5, sp - 4, 1.2, 1, 'cream', 3, 0, 1); }      // the moon in the top one
+      R(cx - 0.5, w.top, 1, w.bot - w.top, 'ink', 1); R(w.x0, sp, w.x1 - w.x0, 0.8, 'ink', 1); for (let ty = sp + 13; ty < w.bot - 3; ty += 13) R(w.x0, ty, w.x1 - w.x0, 0.8, 'ink', 1);
+      [0.52, 1.05, 2.09, 2.62].forEach((a) => g.line(cx, sp, cx + Math.cos(a) * rr, sp - Math.sin(a) * rr, 'ink', 1, 0.7));
+      R(w.x0 - 4, w.bot, w.x1 - w.x0 + 8, 2.5, 'stone', (px, py) => (g.top(py, w.bot) ? 4 : 1)); });
+    for (let f = 0; f <= NF; f++) { const y = fy(f);
+      { const up = f % 2 === 0, x0 = SX0 + 6, x1 = SX1 - 6, w = x1 - x0, n = 9;      // a flight of stairs from this landing to the one above, zig-zagging floor by floor
+        g.poly(up ? [[x0, y + 11], [x1, y - 23], [x1, y - 19], [x0 + 3, y + 13], [x0, y + 13]] : [[x1, y + 11], [x0, y - 23], [x0, y - 19], [x1 - 3, y + 13], [x1, y + 13]], 'wood', 1);      // the stringer: the flight as one solid mass
+        for (let k = 0; k < n; k++) { const sx = up ? x0 + k * w / n : x1 - (k + 1) * w / n, sy = y + 11 - (k + 1) * 34 / n; R(sx, sy, w / n + 0.5, 34 / n - 1.2, 'cream', (px, py) => (g.top(py, sy) ? 3 : 1)); }
+        for (let k = 0; k <= n; k++) { const sx = up ? x0 + k * w / n : x1 - k * w / n, sy = y + 11 - k * 34 / n; R(sx - 0.5, sy - 9, 1, 9, 'wood', 1); }      // balusters
+        g.line(up ? x0 : x1, y + 2, up ? x1 : x0, y - 32, 'wood', 2, 1.2);      // the handrail
+        if (f < NF) { const lx = up ? x1 - 2 : SX0, lw = up ? SX1 - x1 + 2 : x0 - SX0 + 2; R(lx, y - 23, lw, 3, 'stone', (px, py) => (g.top(py, y - 23) ? 4 : 1)); R(up ? SX1 - 12 : SX0, y - 23, 12, 3, 'stone', (px, py) => (g.top(py, y - 23) ? 4 : g.bot(py, y - 23, 3) ? 0 : 2)); }      // the landing the flight arrives at
+      }
     }
     for (let v = 0; v < 6; v++) { const vx = SX0 + 6 + v * 12 + hash(v, 37) * 6, len = 18 + hash(v, 38) * 40; for (let k = 0; k < len / 2.6; k++) { const px = vx + Math.sin(k * 0.7 + v) * 2.5, py = fy(NF) - 17 + k * 2.6; g.ell(px, py, 1.9, 1.3, k % 3 === 0 ? 'leaf' : 'lily', k % 2 ? 3 : 2); } }      // ivy hanging into the well from the broken skylight
     { const cx = SX0 + 34, cy = fy(9) + 18, top = fy(NF) - 21;      // the chandelier: chain, brass arms, candles; its glow on the plaster is static, so it is drawn here
@@ -476,7 +489,8 @@
   }
 
   // the near layer's beams: [world row, side (1 right, -1 left), length, chain links (0 none)]
-  const NEAR = [[fy(1) - 4, 352, 9], [fy(4) - 12, 346, 13], [fy(6) + 2, 354, 7], [fy(9) - 6, 349, 11], [fy(11) - 14, 353, 15]];      // the near layer's chains: [world row of the hook, screen x, links]; at the right edge, over nothing but a plaque's rim
+  const NEAR = [[fy(1) - 4, 352, 9], [fy(4) - 12, 346, 13], [fy(6) + 2, 354, 7], [fy(9) - 6, 349, 11], [fy(11) - 14, 353, 15]];      const TALLW = [[3, 2], [7, 6], [11, 10]].map(([ft, fb]) => ({ x0: 181, x1: 211, top: fy(ft) - 19, bot: fy(fb) + 6 }));      // the stairwell's tall windows
+  // the near layer's chains: [world row of the hook, screen x, links]; at the right edge, over nothing but a plaque's rim
   // ---------- one frame ----------
   function frame(sc, ctx) {
     const H = sc.H;
@@ -515,6 +529,11 @@
           const cx = wx + px0, roofs = 16 + fbm(cx * 0.012, 3) * 14 + (((cx / 23) | 0) % 3) * 4, f = Math.round((Y0 - wy) / FH), local = (wy - fy(f)) + 4 + py0 * 0.2;      // roof line in window rows, below which the city stands
           if (local > roofs * 0.55 - 4) { const win = hash(((cx / 5) | 0) * 31 + ((local / 4) | 0) * 7, 21); if (win > 0.93 && Math.floor(cx) % 5 === 2 && Math.floor(local) % 4 === 1) { R8[i] = RI.fire; S8[i] = 2; } else { R8[i] = RI.hill; S8[i] = local > roofs * 0.55 + 4 ? 0 : 1; } }
           else if (local > roofs * 0.55 - 8) { R8[i] = RI.fog; S8[i] = 3; } } }
+      TALLW.forEach((w) => { const y0 = Math.max(BY, Math.round(Y(w.top))), y1 = Math.min(H, Math.round(Y(w.bot))); if (y0 >= y1) return; const sink = (C.cam.y - w.bot) * 0.07;
+        for (let sy = y0; sy < y1; sy++) { const wy = (by0 + sy - BY + 0.5) / K + WY0, local = w.bot - wy + sink;
+          for (let x = Math.max(0, Math.round(X(w.x0))), x1 = Math.min(W, Math.round(X(w.x1))); x < x1; x++) { const i = sy * W + x; if (R8[i] !== RI.moonsky || EM8[i] !== 1) continue; const wx = (bx0 + x + 0.5) / K, cx = wx * 1.6 + 40, roof = 7 + fbm(cx * 0.03, 7) * 9 + ((((cx / 9) | 0) * 7) % 5) * 1.2;
+            if (local < roof) { const lit = hash(((cx / 2.2) | 0) * 31 + ((local / 2.6) | 0) * 7, 23) > 0.9 && ((cx * 10) | 0) % 22 < 9 && ((local * 10) | 0) % 26 < 11; R8[i] = lit ? RI.fire : RI.hill; S8[i] = lit ? 2 : local > roof - 1 ? 2 : 1; }
+            else if (local < roof + 2.5) { R8[i] = RI.moonsky; S8[i] = 5; } } } });
       for (let k = 0; k < 2; k++) { const wyb = WY0 + ((t * (3 + k * 1.3) + k * 380) % (WY1 - WY0)), hb = 5 + k * 3;      // mist drifting up the stairwell: ragged ends, and it takes the light like the wall does (the lamp's stripes pass through it)
         for (let r = 0; r < hb; r++) { const sy0 = Math.round(Y(wyb + r)), sy1 = Math.round(Y(wyb + r + 1)), e = Math.min(r, hb - 1 - r);
           const lx = SX0 + 2 + (e < 1 ? 14 : e < 2 ? 6 : 0) + fbm(r * 0.7 + t * 0.2 + k * 9, 51) * 16, rx = SX1 - 2 - (e < 1 ? 14 : e < 2 ? 6 : 0) - fbm(r * 0.7 + t * 0.2 + k * 5, 52) * 16;
@@ -531,7 +550,7 @@
       const y = fy(f), on = f === 0 || lamps[f];
       if (Y(y + 17) < BY || Y(y - 17) > H) { if (f > 0 && sc.board[f]) bulb(fb, f, Math.floor(t * 3) % 2 === 0); continue; }
       if (f === 0) { for (let k = -1; k <= 1; k++) g.ell(118.5 + k * 4, y - 9, 2, 2.6, 'fire', (px, py, nx, ny) => (ny < 0 ? 5 : 4), 0, 1); g.ring(118, y - 9, 9, 'fire', 3); }
-      else g.ell(116.5, y - 10, 4.5, 3, on ? 'fire' : 'cream', on ? (px, py, nx, ny) => (nx * nx + ny * ny < 0.3 ? 5 : 4) : (px, py, nx, ny) => (ny < -0.3 ? 2 : 1), 0, on ? 1 : 0);
+      else g.ell(116.5, y - 10, 4.5, 3, on ? 'fire' : 'wood', on ? (px, py, nx, ny) => (nx * nx + ny * ny < 0.3 ? 5 : 4) : (px, py, nx, ny) => (ny < -0.4 ? 2 : 1), 0, on ? 1 : 0);
       if (f > 0 && on) [[0, -6], [-6, 0], [6, 0]].forEach(([a, c]) => g.rect(116 + a, y - 10 + c, 1, 1, 'fire', 3, 0, 1));
       const bell = f > 0 && sc.board[f], blink = Math.floor(t * 3) % 2 === 0;
       g.ell(292, y - 3, 2.5, 2.5, 'red', bell ? (blink ? 5 : 4) : 1, 0, bell ? 1 : 0);
@@ -626,6 +645,7 @@
     const colX = C.colX || (C.colX = new Float32Array(W)), colM = C.colM || (C.colM = new Uint8Array(W)), colDM = C.colDM || (C.colDM = new Float32Array(W)), colCH = C.colCH || (C.colCH = new Float32Array(W)), CHY = fy(9) + 18;
     for (let sx = 0; sx < W; sx++) { const wx = (bx0 + sx + 0.5) / K; colX[sx] = wx; colZ[sx] = wx >= CX0 && wx < GX ? 1 : wx >= SX0 && wx < SX1 ? 2 : wx >= IX0 ? 3 : 0; colD[sx] = (wx - 116) * (wx - 116); colDL[sx] = (wx - 118) * (wx - 118); colM[sx] = wx < 44 ? 3 : wx < 66 ? 2 : wx < 84 ? 1 : 0; colDM[sx] = (wx - 138) * (wx - 138) * 0.45; colCH[sx] = (wx - (SX0 + 34)) * (wx - (SX0 + 34)) * 0.6; }
     // which points of the wall the bulb reaches through the cage: a ray from the bulb to the wall crosses the cage's plane at 1/PM of the way; open there means lit
+    const beam = (wx, wy) => { let b = 0; for (const w of TALLW) { const sp = w.top + 15; if (wy <= sp || wy - w.bot > 56) continue; if (wy < w.bot && wx >= w.x0 - 2.5 && wx <= w.x1 + 2.5) continue; const a = wx + 0.62 * Math.max(0, wy - w.bot), c = wx + 0.62 * (wy - sp); if (c >= w.x0 + 1 && a <= w.x1 - 1) b = Math.max(b, wy - w.bot < 26 ? 2 : 1); } return b; };
     const cy0 = cy - 17, LYc = cy - 12, PM = 1 / 2.4, open2 = (wx, wy) => { const u = LAMPX + (wx - LAMPX) * PM, v = LYc + (wy - LYc) * PM;
       if (u < CARX + 2 || u > CARX + CARW - 2) return 0;
       if (v >= cy0 + 1 && v < cy0 + 31) { const bu = (((u - CARX - 6) % 5) + 5) % 5; if (bu < 1 && u < CARX + CARW - 3) return 0; if ((v >= cy0 + 10 && v < cy0 + 11) || (v >= cy0 + 21 && v < cy0 + 22)) return 0; return 1; }
@@ -641,7 +661,7 @@
         if (z === 0 || em === 3) sh = s0 - dim;
         else if (z === 1) { const dm = colDM[x] + dym, mn = Math.max(colM[x], dm < 260 ? 2 : dm < 900 ? 1 : 0);      // moonlight from the windows, in rings
           if (lobby) { const d2 = colDL[x] + dy2; sh = s0 + (d2 < 500 ? 3 : d2 < 2400 ? 2 : d2 < 7200 ? 1 : 0) - 1 - dim + dawn; } else if (lit) { const d2 = colD[x] + dy2, warm = d2 < 500 ? 3 : d2 < 2400 ? 2 : d2 < 7200 ? 1 : 0; sh = s0 + warm - 1 - dim; if (warm === 0 && mn) { sh = s0 - 2 + (ID[i] ? 0 : mn) - dim; lut = COLD32; } } else { const lc = nearCar ? (L[i] + 0.4) | 0 : 0, moon = ID[i] ? 0 : mn; sh = s0 - (ID[i] ? 2 : 0) + Math.max(lc, moon) - 1 + (moon ? 1 : 0) - dim; if (lc < 1) lut = COLD32; } }
-        else if (z === 2) { const lc = (L[i] + 0.3) | 0, chd = colCH[x] + (wy - CHY) * (wy - CHY); if (ID[i] || em === 3) { sh = s0 - 2 + Math.min(3, lc) - dim; if (lc < 1) lut = COLD32; } else if (lc >= 1 && open2(colX[x], wy)) { sh = s0 - 1 + Math.min(3, lc) - dim; } else if (chd < 320) { sh = s0 + (chd < 110 ? 1 : 0) - dim; } else { sh = s0 - 1 + (wy < fy(8) ? 1 : 0) + (lc >= 3 ? 1 : 0) - dim; lut = COLD32; } }      // the chandelier's warm light on the plaster      // the cage and its people by the cage's own lamp; the well's wall pale under the skylight, warm only close to the lamp
+        else if (z === 2) { const lc = (L[i] + 0.3) | 0, chd = colCH[x] + (wy - CHY) * (wy - CHY); if (ID[i] || em === 3) { sh = s0 - 2 + Math.min(3, lc) - dim; if (lc < 1) lut = COLD32; } else if (lc >= 1 && open2(colX[x], wy)) { sh = s0 - 1 + Math.min(3, lc) - dim; } else if (chd < 320) { sh = s0 + (chd < 110 ? 1 : 0) - dim; } else { sh = s0 - 1 + (wy < fy(8) ? 1 : 0) + (lc >= 3 ? 1 : 0) + beam(colX[x], wy) - dim; lut = COLD32; } }      // the chandelier's warm light on the plaster      // the cage and its people by the cage's own lamp; the well's wall pale under the skylight, warm only close to the lamp
         else { const lc = (L[i] + 0.3) | 0, on = lc >= 1 && (ID[i] || open2(colX[x], wy)); sh = s0 - 1 + (on ? Math.min(3, lc) : 0) - dim; if (!on) lut = COLD32; }
         if (em === 2) sh = 0;
         else if (fog && !(z === 1 && (lit || lobby) && sh > s0)) { sh -= fog; if (fog >= 2 || !ID[i]) lut = COLD32; }

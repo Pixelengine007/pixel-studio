@@ -756,3 +756,11 @@ Review: side by side at phone size on every screen, enlarged fault checks, the s
 - **Checks:** bot test trivial 0/8, planner 8/8 with 12; random taps no faults; every state drawn through four whole runs, no page errors, 2.0–2.4 ms a frame; real taps on four screens; roof taps still send. Republished to the chapter-one slug (version 1796732980-72fb), sha256 checked.
 - **Not measured:** whether the teaching lines change how a person plays (a test player cannot read); his play will tell. **Not checked:** sound, a real phone.
 - **For his yes if wanted (rule changes, not built):** if he finds it too hard on a first run, the gentlest dial is day 1–2 without quarrels (the first storm-outs on night 3), so the first two nights teach pairing before feuds pile up.
+## 8 Dec 2026, 13:40 — Floor Thirteen look 2 (his "better imrpovement for the first time, do it again")
+Same method as look 1: diagnosis first, then the picture itself, then old against new at phone size on all twelve floors. Diagnosis: outside the cage's light about 80% of the screen was one dark navy value (no far layer, no second light); the stairs read as thin hatching; every unlit corridor sconce was a grey-blue blob, which weakened the lit one (the tell). Changes, rules untouched:
+- Three tall arched windows at the back of the stairwell (floors 2–3, 6–7, 10–11): pale moonlit glass (a new 'moonsky' ramp), a city along the sill drawn each frame (it sinks a little as you ride up), lit windows, stars, the moon in the top one.
+- Solid flights (a dark stringer under the treads), drawn after the windows so stairs, balusters, mullions and the chandelier chain stand in front of them as black silhouettes.
+- Moonbeams: clean pale bands (two steps, cold) falling down-left from each window across the well.
+- Unlit sconces are dark bronze glass; only a lit one shines.
+- The guide rails now run through the landing rows (no gaps).
+Trade-off accepted: on the six floors where the cage stands in front of a window it is backlit by moonlight instead of lamplit against plaster; the light through its bars still falls on the plaster around. Frame time unchanged (16.6 ms). Bot test trivial 0/8, intended 8/8; touch check clean; a whole night drawn, won and lost, no page errors. Published to both pages.
