@@ -76,3 +76,4 @@
 
 ## 8 Dec 2026, 12:45 — Floor Thirteen
 "It has to look better, ony stop if you hav reviewed it and it looks better." (After passes 6–8: "you made a new look, but not a better look.") Read as: tuning the same picture is not enough; he judges the whole picture at a glance.
+| 8 Dec 2026 (13:07) | Hearsay v2 published; his open page was the grey toy | "review and improve again" | one line | He may have been looking at the old toy page; told him which page is which before working. "Again" right after a pass: go deeper, not wider; this time the motion, frame by frame |

@@ -97,7 +97,8 @@
       const k = this.v.filter((q) => q.alive && q !== p && q.state === 'out' && q.door === h.id).length;
       p.state = 'out'; p.door = h.id; p.target = null; p.path = []; p.x = h.x + ([0, 26, -26, 52, -52][k] || 0); p.y = h.y + DOOR;
     }
-    houseAt(x, y) { return this.houses.find((h) => Math.abs(x - h.x) <= HW / 2 + 6 && Math.abs(y - h.y) <= HH / 2 + 6) || null; }
+    // a house answers a tap anywhere on it, the snow roof included (the drawn roof stands 20 px above the room)
+    houseAt(x, y) { return this.houses.find((h) => Math.abs(x - h.x) <= HW / 2 + 6 && y >= h.y - HH / 2 - 20 && y <= h.y + HH / 2 + 6) || null; }
     villagerAt(x, y) { let best = null, bd = 22; this.v.forEach((p) => { if (!p.alive) return; const d = Math.hypot(p.x - x, p.y - y); if (d < bd) { bd = d; best = p; } }); return best; }
 
     // the way from where a villager stands to a house's door, along the lanes under the houses and the two corridors between the columns

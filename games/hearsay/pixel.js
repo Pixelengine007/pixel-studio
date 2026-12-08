@@ -57,6 +57,11 @@
   const tint = (m, fn) => { const T = new Uint32Array(NAMES.length * 6); NAMES.forEach((k, i) => RAMP[k].forEach((h, s) => { const r = parseInt(h.slice(1, 3), 16), g = parseInt(h.slice(3, 5), 16), bl = parseInt(h.slice(5, 7), 16); const [R, G, B] = fn(r, g, bl); T[i * 6 + s] = ((255 << 24) | (clamp(Math.round(B), 0, 255) << 16) | (clamp(Math.round(G), 0, 255) << 8) | clamp(Math.round(R), 0, 255)) >>> 0; })); return T; };
   const WARM32 = tint(0, (r, g, b) => [r * 0.97 + 10, g * 0.88 + 2, b * 0.8 + 6]);
   const DAWN32 = tint(0, (r, g, b) => [r * 0.86 + 40, g * 0.8 + 22, b * 0.8 + 26]);
+  const MIX = new Uint32Array(NAMES.length * 6);
+  function mixLut(A, B, a) {
+    for (let i = 0; i < MIX.length; i++) { const p = A[i], q = B[i]; const r = (p & 255) + (((q & 255) - (p & 255)) * a), g = ((p >> 8) & 255) + ((((q >> 8) & 255) - ((p >> 8) & 255)) * a), bl = ((p >> 16) & 255) + ((((q >> 16) & 255) - ((p >> 16) & 255)) * a); MIX[i] = ((255 << 24) | (Math.round(bl) << 16) | (Math.round(g) << 8) | Math.round(r)) >>> 0; }
+    return MIX;
+  }
   function hash(x, s) { const v = Math.sin(x * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); }
   function hash2(x, y, s) { const v = Math.sin(x * 127.1 + y * 269.5 + s * 311.7) * 43758.5453; return v - Math.floor(v); }
   function noise2(x, y, s) { const i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j, ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy); const a = hash2(i, j, s), b = hash2(i + 1, j, s), c = hash2(i, j + 1, s), d = hash2(i + 1, j + 1, s); return (a * (1 - ux) + b * ux) * (1 - uy) + (c * (1 - ux) + d * ux) * uy; }
@@ -176,6 +181,7 @@
     const cr = c.coat[0], cl = c.coat[1], top = y - q(17) - lift - br, hem = y - q(7) - lift, hy = top - 4.5 * K, cw = q(5);
     const R = (x0, y0, w, h, ramp, sh) => b.rect(x0, y0, w, h, Rm(ramp), typeof sh === 'function' ? (px, py) => Sh(sh(px, py)) : Sh(sh), id, em);
     const T = (x0, y0, x1, y1, w0, w1, ramp, base) => tube(b, x0, y0, x1, y1, w0, w1, Rm(ramp), Sh(base), id, em);
+    const x0h = x;
     const face = (px, py, nx, ny) => { const l = nx * 0.5 - ny * 0.6; return Sh(l > 0.3 ? 4 : l > -0.45 ? 3 : 2); };
     // legs and boots, or a long coat to the ankles
     if (c.long) { for (let r = 0; r < y - hem; r++) { const w = q(4) + Math.floor(r * 0.45), py = hem + r; for (let px = x - w; px < x + w; px++) { const u = (px - x + 0.5) / w; b.put(px, py, Rm(cr), Sh(cl + (u > 0.45 ? 1 : u < -0.6 ? -1 : 0)), id, em); } } R(x - q(4) - 1, y - 1, q(3) + 1, 1, 'ink', 1); R(x + 1, y - 1, q(3) + 1, 1, 'ink', 1); }
@@ -187,13 +193,15 @@
     [[-1, 0], [1, 1]].forEach(([sd, li]) => { const ax = x + sd * q(6); T(ax, top + q(2), ax + sd * 0.6, top + q(9), 1.5 * K, 1.3 * K, cr, Math.max(0, cl - 1 + li)); R(ax - 1, top + q(9), 3, 2, c.scarf[0], c.scarf[1]); });
     // the scarf, its tail stirring
     R(x - q(4), top, 2 * q(4), 2, c.scarf[0], (px) => (px > x ? c.scarf[1] + 1 : c.scarf[1])); R(x - q(5) - (o.wind ? 1 : 0), top + 2, 2, q(3) + (o.wind ? 0 : 1), c.scarf[0], c.scarf[1]);
-    // the head
+    // the head (it can shake: o.shake moves it a pixel either way)
+    { const x = x0h + (o.shake || 0);
     b.ell(x + 0.5, hy, 3.6 * K, 3.9 * K, Rm(c.skin), face, id, em);
     if (c.beard) R(x - q(3), hy + 1, 2 * q(3) + 1, q(3), c.hair[0], (px, py) => (py === Math.round(hy) + q(3) ? c.hair[1] - 1 : c.hair[1]));
     if (c.hat === 'cap') { b.ell(x + 0.5, hy - 2 * K, 4 * K, 2.8 * K, Rm(c.hc[0]), (px) => Sh(px > x + 1 ? c.hc[1] + 1 : c.hc[1]), id, em); R(x - q(4), hy - q(1), 2 * q(4) + 1, 1, c.hc[0], Math.max(0, c.hc[1] - 1)); b.ell(x + 1.5, hy - 5.4 * K, 1.4, 1.4, Rm(c.scarf[0]), Sh(c.scarf[1] + 1), id, em); }
     else if (c.hat === 'hood') { b.ell(x + 0.5, hy - K, 4.8 * K, 4.6 * K, Rm(cr), (px, py, nx, ny) => Sh(nx * nx + ny * ny < 0.55 && ny > -0.5 ? -1 : px > x + 1 ? cl + 1 : cl), id, em); b.ell(x + 0.5, hy + 0.3 * K, 3.2 * K, 3.4 * K, Rm(c.skin), face, id, em); if (c.beard) R(x - q(2), hy + q(2), 2 * q(2) + 1, 2, c.hair[0], c.hair[1]); }
     else { b.ell(x + 0.5, hy - 1.5 * K, 3.9 * K, 2.7 * K, Rm(c.hair[0]), (px) => Sh(px > x + 1 ? c.hair[1] + 1 : c.hair[1]), id, em); if (c.long) { R(x - q(4), hy - 1, 2, q(5), c.hair[0], c.hair[1]); R(x + q(4) - 1, hy - 1, 2, q(5), c.hair[0], c.hair[1] + 1); } }
     if (!dark) { const ey = Math.round(hy); if (o.blink) R(x - q(2), ey, 2 * q(2) + 1, 1, 'ink', 1); else { b.put(x - q(2) + 1, ey, 'ink', 0, id, em); b.put(x + q(2), ey, 'ink', 0, id, em); } b.rect(x, ey + q(2), 2, 1, 'red', 2, id, em); }
+    }
     b.outline(id, !dark);
   }
 
@@ -317,14 +325,14 @@
   function frame(sc, ctx) {
     const H = sc.H; if (!cache || cache.H !== H || cache.OY !== sc.OY) cache = build(sc, ctx);
     const C = cache, b = C.wb, t = sc.t, R = RU(), playing = sc.state === 'playing', end = sc.state === 'won' || sc.state === 'lost', won = sc.state === 'won';
-    if (t < C.lastT || !C.ev) C.ev = { sel: null, selT: -9, msg: null, shakeT: -9, shakeA: 0, knocked: false, two: {}, flick: {}, puff: null };
+    if (t < C.lastT || !C.ev) C.ev = { sel: null, selT: -9, msg: null, shakeT: -9, shakeA: 0, beat: -1, two: {}, flick: {}, puff: null, visits: null };
     C.lastT = t; const ev = C.ev;
     if (sc.sel !== ev.sel) { if (sc.sel !== null) ev.selT = t; ev.sel = sc.sel; }
     if (sc.msg && sc.msg !== ev.msg) {
       // a door shut in someone's face: the picture jolts and snow slides off that roof
       ev.msg = sc.msg; ev.shakeT = t; ev.shakeA = 2;
       const last = sc.log.slice().reverse().find((l) => l[0] === 'full' || l[0] === 'refused');
-      if (last) ev.puff = { h: last[0] === 'full' ? last[2] : last[3], t };
+      if (last) { const who = sc.v.find((q) => q.letter === last[1]); ev.puff = { h: last[0] === 'full' ? last[2] : last[3], t, who: who ? who.id : -1 }; }
     }
     const fb = C.fb || (C.fb = Buf(W, H));
     fb.R.set(b.R); fb.S.set(b.S); fb.EM.set(b.EM); fb.ID.fill(0); fb.L.fill(0); fb.box = {};
@@ -332,25 +340,41 @@
     const night = sc.phase === 'night' && !end, morning = sc.phase === 'morning', day = sc.phase === 'day' && !end;
     const frac = day ? clamp(sc.left / R.DAY_LEN(sc.night + 1), 0, 1) : 1, evening = day && frac < 0.2, glow = night || evening || ready || end;
     const TL = treeLine(sc), target = day ? sc.knockTarget() : null, dusk = day && frac < 0.35;
-    if (night && sc.knock && sc.knock.heard && !ev.knocked) { ev.knocked = true; ev.shakeT = t; ev.shakeA = 3; }
-    if (!night) ev.knocked = false;
+    if (night && !ev.visits) {
+      ev.visits = sc.takenNow.map((p) => { const home = p.state === 'home' && p.house !== null; const h = home ? sc.houses[p.house] : null;
+        return home ? { x: h.x, y: h.y + 31, ly: sc.laneY[h.row], at: p.at } : { x: p.x, y: p.y + 9, ly: sc.laneY.reduce((a, c) => (Math.abs(c - p.y) < Math.abs(a - p.y) ? c : a)), at: p.at }; });
+      if (sc.knock) { const h = sc.houses[sc.knock.house]; ev.visits.push({ x: h.x, y: h.y + 31, ly: sc.laneY[h.row], at: sc.knock.at }); }
+    }
+    if (day && sc.night > 0 && frac < 0.7) ev.visits = null;
+    if (day && sc.night === 0) ev.visits = null;
+    // the knock: three beats, in time with its sound (three thumps 0.22 s apart); each one jolts the picture a little
+    if (night && sc.knock && sc.knock.heard) { const beat = Math.floor((sc.knock.at - sc.left) / 0.22); if (beat < 3 && beat > ev.beat) { ev.beat = beat; ev.shakeT = t; ev.shakeA = 2; } }
+    if (!night) ev.beat = -1;
     const nobodyAlone = day && !ready && !sc.alive().some((p) => p.state !== 'home' || !sc.houses[p.house] || sc.houses[p.house].occ.length < 2);
     // the knock's footprints come out of the trees, straight over the snow, in the second before it is heard; they stay until morning
-    if (night && sc.knock) {
-      const h = sc.houses[sc.knock.house], k = clamp((sc.knock.at + 1.4 - sc.left) / 1.4, 0, 1);
-      trail(fb, sc, h, k);
-      if (sc.knock.heard) { const d = Math.round(h.y - 27 + 50); const k2 = clamp((sc.knock.at - sc.left) / 0.9, 0, 1); fb.rect(h.x - 6, d, 12, 4, 'fire', k2 < 0.5 ? 4 : 3, 0, 1); fb.light(h.x, d, 34, 2.4 * (1 - k2 * 0.5)); if (sc.knock.victim && !sc.knock.victim.alive) fb.rect(h.x - 6, d, 12, 4, 'ink', 0); }
+    if (ev.visits) {
+      const mode = night ? 'night' : morning || (day && frac > 0.82) ? 'old' : 'fade';
+      ev.visits.forEach((v) => { const k = night ? clamp((v.at + 1.9 - sc.left) / 1.9, 0, 1) : 1; if (k > 0) trailTo(fb, sc, v.x, v.y, v.ly, k, mode); });
+    }
+    if (night && sc.knock && sc.knock.heard) {
+      // each beat lights the door; a new pair opens it wide, an old pair keeps it shut
+      const h = sc.houses[sc.knock.house], d = Math.round(h.y - 27 + 50), since = sc.knock.at - sc.left, onBeat = since < 0.66 && (since % 0.22) < 0.09;
+      const open = !sc.knock.settled && since > 0.6;
+      if (onBeat) { fb.rect(h.x - 6, d, 12, 4, 'white', 4, 0, 1); fb.light(h.x, d + 4, 26, 2.2); }
+      if (open) { fb.rect(h.x - 6, d, 12, 4, sc.knock.victim && !sc.knock.victim.alive ? 'ink' : 'fire', sc.knock.victim && !sc.knock.victim.alive ? 0 : 4, 0, 1); if (!(sc.knock.victim && !sc.knock.victim.alive)) fb.light(h.x, d + 6, 40, 2.6); }
     }
     // every house: the window glass, the stove, smoke from the chimney where two sleep; and its light at night
     sc.houses.forEach((h) => {
       const x = h.x, y0 = h.y - 27, two = h.occ.length === 2, old = two && sc.settled(h);
-      fb.rect(x - 6, y0 + 10, 12, 6, two ? 'fire' : 'ice', two ? (px, py) => (old ? (py < y0 + 12 ? 5 : 4) : px > x ? 4 : 3) : (px, py) => (px > x + 2 && py < y0 + 12 ? 2 : 1), 0, two ? 1 : 0);
+      const hushW = night && sc.knock && sc.knock.settled && sc.knock.house === h.id && sc.left < sc.knock.at + 0.5 && sc.left > sc.knock.at - 1.6;
+      fb.rect(x - 6, y0 + 10, 12, 6, two ? 'fire' : 'ice', two ? (px, py) => (hushW ? 1 : old ? (py < y0 + 12 ? 5 : 4) : px > x ? 4 : 3) : (px, py) => (px > x + 2 && py < y0 + 12 ? 2 : 1), 0, two ? 1 : 0);
       fb.rect(x - 1, y0 + 10, 1, 6, 'ink', 1); fb.rect(x - 6, y0 + 13, 12, 1, 'ink', 1);
       if (old) { fb.rect(x + 2, y0 + 11, 1, 3, 'fire', 2, 0, 1); fb.put(x + 2, y0 + 10 + ((t * 6) | 0) % 2, 'fire', 5, 0, 1); fb.put(x + 2, y0 + 9, 'fire', 4, 0, 1); }      // the candle on the sill
       if (two) { const sx = h.stoveX; fb.rect(sx + 1, y0 + 12, 5, 3, 'fire', (px, py) => (py === y0 + 12 ? 3 : ((px + ((t * 8) | 0)) % 3) ? 5 : 4), 0, 1); }
       if (two) { const [cx, cy] = h.chimney; for (let k = 0; k < 4; k++) { const q = ((t * 0.6 + k * 0.25 + h.id * 0.1) % 1); fb.put(cx + Math.round(Math.sin(q * 6 + h.id) * 2.5) + (q > 0.5 ? 1 : 0), cy - 2 - q * 14, 'fog', q < 0.5 ? 4 : 3); } }
       if (night && ev.two[h.id] && !two) ev.flick[h.id] = t; ev.two[h.id] = two;
-      if (glow && two) roomLight(fb, h, old ? 1.25 : 1);
+      const hush = night && sc.knock && sc.knock.settled && sc.knock.house === h.id && sc.left < sc.knock.at + 0.5 && sc.left > sc.knock.at - 1.6;
+      if (glow && two) roomLight(fb, h, hush ? 0.3 : old ? 1.25 : 1);
       else if (glow && ev.flick[h.id] !== undefined && t - ev.flick[h.id] < 0.6) roomLight(fb, h, (((t * 22) | 0) % 2 ? 0.9 : 0.15) * (1 - (t - ev.flick[h.id]) / 0.6));
     });
     // the day's reading: where the knock would go; where the chosen one may go; the feud lines
@@ -360,7 +384,7 @@
       sc.houses.forEach((h) => { const foe = h.occ.find((q) => sc.hasFeud(s.id, q.id)); if (foe) dashBox(fb, h.x - 40, h.y - 42, 80, 70, 'red', 4, 0); else if (h.occ.length < 2 && s.house !== h.id) dashBox(fb, h.x - 40, h.y - 42, 80, 70, 'sp3', 3, 0); });
     }
     const loose = sc.alive().filter((p) => p.state !== 'home' || !sc.houses[p.house] || sc.houses[p.house].occ.length < 2);
-    if (day && !ready && sc.sel === null) loose.forEach((s) => sc.v.forEach((q) => { if (q.alive && q !== s && sc.hasFeud(s.id, q.id)) fb.line(s.x, s.y - 8, q.x, q.y - 8, 'red', 1, 1, 0, 1); }));
+    if (day && !ready && sc.sel === null) loose.forEach((s) => s.state !== 'walk' && sc.v.forEach((q) => { if (q.alive && q !== s && sc.hasFeud(s.id, q.id)) fb.line(s.x, s.y - 8, q.x, q.y - 8, 'red', 1, 1, 0, 1); }));
     if (day && sc.sel !== null) { const s = sc.v[sc.sel]; sc.v.forEach((q) => { if (q.alive && q !== s && sc.hasFeud(s.id, q.id)) fb.line(s.x, s.y - 8, q.x, q.y - 8, 'red', 4, 1, 0, 1); }); }
     // the people, back to front; those being taken sink into the dark
     const order = sc.v.filter((p) => p.alive || p.fade > 0).sort((a, c) => a.y - c.y);
@@ -368,7 +392,8 @@
       const feet = p.y + 9, c = CAST[p.id], id = 10 + p.id;
       if (p.alive) shadow(fb, p.x, feet, 9, 2);
       const walking = p.state === 'walk', hq = sc.sel === p.id ? (t - ev.selT) / 0.24 : 1, hop = hq < 1 ? Math.round(4 * Math.sin(Math.PI * hq)) : 0;
-      person(fb, p.x, feet, c, { id, walk: walking ? t * 7 : undefined, breath: !walking && (Math.floor(t * 1.2 + p.id) & 1), blink: ((t * 0.37 + p.id * 0.13) % 1) < 0.045, hop, wind: (Math.floor(t * 2.5 + p.id * 0.7) & 1), dark: !p.alive });
+      const sq2 = ev.puff && ev.puff.who === p.id ? (t - ev.puff.t) / 0.6 : 1;
+      person(fb, p.x, feet, c, { id, shake: sq2 < 1 ? [1, 0, -1, 0][((t * 18) | 0) % 4] : 0, walk: walking ? t * 7 : undefined, breath: !walking && (Math.floor(t * 1.2 + p.id) & 1), blink: ((t * 0.37 + p.id * 0.13) % 1) < 0.045, hop, wind: (Math.floor(t * 2.5 + p.id * 0.7) & 1), dark: !p.alive });
       if (sc.sel === p.id && day) { const e = clamp((t - ev.selT) / 0.15, 0, 1); ring(fb, p.x, feet - 13, 6 + 11 * (1 - (1 - e) * (1 - e)) + Math.round(Math.sin(t * 8)), 'gold', 4, 0); }
     });
     if (!playing && !ready) {
@@ -379,10 +404,13 @@
       const near = i < 22, sp = near ? 16 : 7, fx = (hash(i, 1) * (W + 20) + Math.sin(t * (near ? 0.9 : 0.5) + i) * (near ? 5 : 3) + t * (near ? 4 : 2)) % (W + 20) - 10, fy = (hash(i, 2) * H + t * sp) % H;
       if (near) fb.rect(fx, fy, 2, 2, 'snow', 5); else fb.put(fx, fy, 'snow', 4);
     }
+    if (ev.puff && t - ev.puff.t < 0.9) { const h = sc.houses[ev.puff.h], d = Math.round(h.y - 27 + 50); fb.rect(h.x - 6, d - 1, 12, 5, 'plank', (px, py) => (py === d - 1 ? 4 : px === h.x - 1 ? 1 : 3)); fb.put(h.x + 3, d + 1, 'gold', 4); }
     if (ev.puff && t - ev.puff.t < 0.7) { const h = sc.houses[ev.puff.h], q = (t - ev.puff.t) / 0.7; for (let i = 0; i < 14; i++) { const px = h.x - 36 + hash(i, 7) * 72, py = h.y - 19 + q * (10 + hash(i, 8) * 14) + q * q * 10; fb.rect(px, py, 2, 2, 'snow', 5); } }
     if (ready) titleArt(fb, sc, C, t);
     // light in clean steps
     const R8 = fb.R, S8 = fb.S, EM = fb.EM, L = fb.L, o32 = C.out32;
+    const warmA = day && !evening ? clamp((0.4 - frac) / 0.12, 0, 1) : 0, dawnA = day && sc.night > 0 ? clamp((frac - 0.84) / 0.12, 0, 1) : 0;
+    const DAYLUT = warmA > 0 ? (warmA >= 1 ? WARM32 : mixLut(COL32, WARM32, warmA)) : dawnA > 0 ? (dawnA >= 1 ? DAWN32 : mixLut(COL32, DAWN32, dawnA)) : COL32;
     const dim = end ? Math.min(2, Math.floor(sc.endT * 3)) : 0;
     for (let i = 0, n = W * H; i < n; i++) {
       const r = R8[i]; if (r < 0) { o32[i] = 0xff000000; continue; }
@@ -391,10 +419,9 @@
       const s0 = S8[i]; let sh, lut = COL32;
       if (night || ready) { const lc = (L[i] + 0.3) | 0; if (em === 3) { sh = s0 - 1; if (lc < 1) { sh = s0 - 2; lut = COLD32; } } else if (lc < 1) { sh = s0 - 4; lut = COLD32; } else sh = s0 - 3 + lc; }
       else if (evening) { const lc = Math.min(2, (L[i] + 0.3) | 0); sh = s0 - 1 + (em === 3 ? 0 : lc) + (r === PINE ? 1 : 0); lut = WARM32; }
-      else if (dusk) { sh = s0 + (r === PINE ? 1 : 0); lut = WARM32; }
       else if (morning) { sh = s0 + (r === PINE ? 1 : 0); lut = DAWN32; }
       else if (end) { const lc = (L[i] + 0.3) | 0; sh = s0 - dim + (won ? 0 : (em === 3 ? 0 : lc)); if (!won && dim > 1 && lc < 1 && em !== 3) lut = COLD32; }
-      else sh = s0 + (r === PINE ? 1 : 0);
+      else { sh = s0 + (r === PINE ? 1 : 0); lut = DAYLUT; }
       o32[i] = lut[r * 6 + (sh < 0 ? 0 : sh > 5 ? 5 : sh)];
     }
     ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -405,23 +432,28 @@
   }
 
   // its footprints: out of the gap in the trees, down the nearer corridor, along the lane to the door; k is how far along they have come
-  function trail(fb, sc, h, k) {
-    const R = RU(), TL = treeLine(sc), ly = sc.laneY[h.row], cx = R.LANES_X.reduce((a, c) => (Math.abs(c - h.x) < Math.abs(a - h.x) ? c : a));
-    const pts = [[180, TL - 6], [180, TL + 4], [cx + 3, TL + 4], [cx + 3, ly - 2], [h.x, ly - 2], [h.x, h.y + 27 + 4]];
-    let len = 0; const segs = []; for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); segs.push([pts[i - 1], pts[i], d]); len += d; }
-    const n = Math.round(len / 8), upto = n * k; let step = 0;
-    for (let i = 0; i <= n; i++) {
-      if (i > upto) break;
-      let d = i * 8, px = pts[0][0], py = pts[0][1];
-      for (const [a, c, sd] of segs) { if (d <= sd) { const q = d / sd; px = a[0] + (c[0] - a[0]) * q; py = a[1] + (c[1] - a[1]) * q; break; } d -= sd; }
-      const side = (step++ % 2) ? 3 : -3, vertical = Math.abs(py - (pts[0][1])) > 0 && Math.abs(px - 180) < 1 || Math.abs(px - cx - 3) < 1;
-      if (vertical) { fb.rect(px + side - 2, py, 4, 5, 'ice', 0); fb.rect(px + side - 1, py + 1, 2, 3, 'ink', 1); } else { fb.rect(px, py + side - 2, 5, 4, 'ice', 0); fb.rect(px + 1, py + side - 1, 3, 2, 'ink', 1); }
+  function trail(fb, sc, h, k, mode) { trailTo(fb, sc, h.x, h.y + 27 + 4, sc.laneY[h.row], k, mode); }
+  // its footprints: out of the gap in the trees, down the nearer corridor, along the lane, to (tx, ty); k is how far along they have come.
+  // mode 'night': holes in the snow with a moonlit rim (they must read on dark snow: they are all you ever see of it);
+  // 'old': the morning after, the same prints in the day's snow; 'fade': fainter, going.
+  function trailTo(fb, sc, tx, ty, ly, k, mode) {
+    const R = RU(), TL = treeLine(sc), cx = R.LANES_X.reduce((a, c) => (Math.abs(c - tx) < Math.abs(a - tx) ? c : a));
+    const pts = [[180, TL - 6], [180, TL + 4], [cx + 3, TL + 4], [cx + 3, ly - 2], [tx, ly - 2], [tx, ty]];
+    let len = 0; const segs = []; for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); if (d > 0.5) { segs.push([pts[i - 1], pts[i], d]); len += d; } }
+    const n = Math.round(len / 8), upto = n * k;
+    for (let i = 0; i <= n && i <= upto; i++) {
+      let d = i * 8, px = pts[0][0], py = pts[0][1], vertical = true;
+      for (const [a, c, sd] of segs) { if (d <= sd) { const q = d / sd; px = a[0] + (c[0] - a[0]) * q; py = a[1] + (c[1] - a[1]) * q; vertical = Math.abs(c[0] - a[0]) < Math.abs(c[1] - a[1]); break; } d -= sd; }
+      const side = i % 2 ? 3 : -3, bx = Math.round(vertical ? px + side - 2 : px), by = Math.round(vertical ? py : py + side - 2), w = vertical ? 4 : 5, hh = vertical ? 5 : 4;
+      if (mode === 'night') { fb.rect(bx, by, w, hh, 'ink', 0, 0, 1); fb.rect(bx + 1, by + 1, w - 2, hh - 2, 'ink', 1, 0, 1); fb.rect(bx + w - 1, by + 1, 1, hh - 1, 'ice', 3, 0, 1); fb.rect(bx + 1, by + hh - 1, w - 1, 1, 'ice', 2, 0, 1); }
+      else if (mode === 'fade') { fb.rect(bx + 1, by + 1, w - 2, hh - 2, 'snow', 3); }
+      else { fb.rect(bx, by, w, hh, 'ice', 2); fb.rect(bx + 1, by + 1, w - 2, hh - 2, 'ice', 1); }
     }
   }
   // ---------- the start screen: the village at night, one door open, prints leading to it ----------
   function titleArt(fb, sc, C, t) {
     const h = sc.houses[4];
-    trail(fb, sc, h, 1);
+    trail(fb, sc, h, 1, 'night');
     fb.rect(h.x - 6, h.y + 23, 12, 4, 'ink', 0);
     sc.houses.forEach((hh) => { if (hh !== h) roomLight(fb, hh, 1); });
   }
@@ -432,7 +464,7 @@
     const GOLD = '#ffd23a', RED = '#ff7a6a', PALE = '#eadcc4', DIMC = '#8a92b4', GREEN = '#aee6a0', ORANGE = '#ffb347', SNOW = '#cfdcee';
     const letters = () => sc.v.forEach((p) => { if (!p.alive) return; text(ctx, p.letter, p.x, p.y + 12, 1, p.state === 'home' ? PALE : '#ffffff', '#04030a'); });
     if (sc.state === 'ready') {
-      band(ctx, 66); text(ctx, 'HEARSAY', 14, 10, 6, SNOW, '#0a0e1a', 'left'); text(ctx, 'CHAPTER ONE', 346, 34, 2, DIMC, '#04030a', 'right'); text(ctx, 'VERSION 2', 346, 52, 1, DIMC, '#04030a', 'right');
+      band(ctx, 66); text(ctx, 'HEARSAY', 14, 10, 6, SNOW, '#0a0e1a', 'left'); text(ctx, 'CHAPTER ONE', 346, 34, 2, DIMC, '#04030a', 'right'); text(ctx, 'VERSION 3', 346, 52, 1, DIMC, '#04030a', 'right');
       const y = H - 212; panel(ctx, 8, y, 344, 134);
       text(ctx, 'IT TAKES WHO SLEEPS ALONE', 180, y + 10, 2, '#ec5550', null);
       ['TAP A VILLAGER, TAP A HOUSE.', 'TWO TO A HOUSE. SOME REFUSE.', 'ALL PAIRED? IT KNOCKS AT THE', 'FOREST EDGE. OLD PAIRS HOLD.', 'SEVEN NIGHTS. KEEP 6 OF 12.'].forEach((s, k) => text(ctx, s, 180, y + 34 + k * 19, 2, PALE, null));
@@ -454,7 +486,7 @@
       if (outside + alone) text(ctx, frac < 0.2 ? 'DUSK SOON' : `${alone} ALONE, ${outside} OUT`, 14, 36, 2, RED, '#04030a', 'left');
       else { text(ctx, frac < 0.2 ? 'DUSK SOON' : 'ALL PAIRED', 14, 36, 2, frac < 0.2 ? RED : GREEN, '#04030a', 'left'); text(ctx, edgeOld ? 'EDGE: OLD PAIR' : 'EDGE: NEW PAIR!', 346, 36, 2, edgeOld ? GREEN : ORANGE, '#04030a', 'right'); }
       text(ctx, 'TAP A VILLAGER, THEN A HOUSE', 14, 53, 1, DIMC, '#04030a', 'left');
-    } else if (sc.phase === 'night') { text(ctx, 'NIGHT. THE DOORS ARE SHUT.', 14, 36, 2, DIMC, '#04030a', 'left'); if (sc.knock && sc.knock.heard) { const h = sc.houses[sc.knock.house]; text(ctx, 'KNOCK KNOCK', h.x, h.y + 33, 2, '#ffffff', '#04030a'); } }
+    } else if (sc.phase === 'night') { text(ctx, 'NIGHT. THE DOORS ARE SHUT.', 14, 36, 2, DIMC, '#04030a', 'left'); if (sc.knock && sc.knock.heard && sc.knock.at - sc.left < 1.3) { const h = sc.houses[sc.knock.house]; text(ctx, 'KNOCK KNOCK', h.x, h.y + 33, 2, '#ffffff', '#04030a'); } }
     else if (sc.phase === 'morning') text(ctx, 'MORNING. THE HEARSAY.', 14, 36, 2, DIMC, '#04030a', 'left');
     // a word at the bottom when a door is shut in someone's face
     const BY = sc.laneY[3] + 24;
