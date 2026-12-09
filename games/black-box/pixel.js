@@ -400,7 +400,12 @@
     for (let r = 0; r < ROWS; r++) { const pt = signPatch(K, bx0, r, state[r]); for (let j = 0; j < pt.idx.length; j++) { const sy = pt.top + ((pt.idx[j] / W) | 0) - by0; if (sy < 0 || sy >= H || !dirty[sy]) continue; const i = sy * W + pt.idx[j] % W; fb.R[i] = pt.R[j]; fb.S[i] = pt.S[j]; fb.EM[i] = pt.EM[j]; fb.ID[i] = 0; } }
     // the fire in the tail, breathing, and embers that rise from it
     const fireK = 0.8 + 0.25 * Math.sin(t * 7.3) + 0.15 * Math.sin(t * 11.1); if (tailOn) { C.lit = true; g.light(AX, YB + 100, 230, 2.2 * fireK); g.light(AX - 70, YB + 90, 120, 1.2 * fireK); g.light(AX + 60, YB + 95, 120, 1.2 * fireK); }
-    if (tailOn) for (let k = 0; k < 90; k++) { const x = HX0 - 4 + hash(k, 111) * (HX1 - HX0 + 8), y = YB + 58 + hash(k, 112) * 70, f = 0.75 + 0.25 * Math.sin(t * (3 + hash(k, 116) * 4) + k); g.ell(x, y, (3 + hash(k, 113) * 7) * f, (2 + hash(k, 114) * 5) * f, 'fire', hash(k, 115) > 0.6 ? 4 : hash(k, 115) > 0.3 ? 3 : 2, 0, 1); }
+    // the fire in the torn tail: a bed of embers, then tongues of flame, each drawn in layers (a wide dark-red base, orange, a narrow yellow core), swaying and flickering
+    // (it was 90 loose discs, which read as confetti); the sparks rise from it below
+    if (tailOn) { for (let k = 0; k < 16; k++) g.ell(HX0 + 4 + k * 16 + hash(k, 117) * 6, YB + 104 + hash(k, 118) * 22, 14 + hash(k, 119) * 6, 7 + hash(k, 120) * 4, 'fire', 0, 0, 1);
+      for (let j = 0; j < 20; j++) { const bx = HX0 + 3 + j * 13 + hash(j, 131) * 7, by = YB + 78 + hash(j, 133) * 44, fl = 0.78 + 0.22 * Math.sin(t * (5 + hash(j, 132) * 4) + j * 1.7), h = (16 + 20 * hash(j, 134)) * fl;
+        for (let L = 0; L < 3; L++) { const w = 7 - 2 * L, hl = h * (1 - 0.25 * L), sh = [1, 2, 4][L];      // three layers, two shapes each (was 312 shapes a frame)
+          for (let q = 0; q < 2; q++) { const sway = Math.sin(t * 3.1 + j * 0.9 + q * 1.6) * 2 * q; g.ell(bx + sway, by - hl * (0.2 + 0.42 * q), w * (1 - 0.35 * q), hl * 0.3, 'fire', sh, 0, 1); } } } }
     if (tailOn) for (let k = 0; k < 24; k++) { const life = (t * (0.35 + hash(k, 121) * 0.3) + hash(k, 122)) % 1, x = HX0 + hash(k, 123) * (HX1 - HX0) + Math.sin(t * 2 + k) * 4, y = YB + 80 - life * 70; g.rect(x, y, 1 / K + 0.5, 1 / K + 0.5, 'fire', life < 0.5 ? 5 : 4, 0, 1); }
     // it: seated in a lit row, in plain view; in the dark only its eyes, only when it is loose and almost on you; risen over you when it has you
     // the door: a ring of light grows as you hold still at it; when you win it swings open and the cockpit's instruments light the aisle
@@ -463,10 +468,74 @@
       if (h1 > HUD && h0 < H) { const cw = C.hzC || (C.hzC = new Float32Array(W)); for (let x = 0; x < W; x++) { const wxp = (x + bx0) / K; cw[x] = 0.62 + 0.38 * Math.sin(wxp * 0.071 - t * 0.9) * Math.sin(wxp * 0.023 + t * 0.4); }
         for (let y = Math.max(HUD, h0); y < Math.min(H, h1); y++) { const f = (y - h0) / (h1 - h0), wyp = (y + by0) / K, ra = f * f * 0.6 * (0.72 + 0.28 * Math.sin(wyp * 0.19 + t * 1.5)); if (ra < 0.015) continue;
           for (let x = 0, i = y * W; x < W; x++, i++) { const al = ra * cw[x], c = o32[i], r = c & 255, g = (c >> 8) & 255, bb = (c >> 16) & 255; o32[i] = (0xff000000 | (Math.round(bb + (64 - bb) * al) << 16) | (Math.round(g + (76 - g) * al) << 8) | Math.round(r + (96 - r) * al)) >>> 0; } } } }
+    if (FOREGROUND && K >= 1.75) foreground(o32, W, H, K, by0, t, state);
     if (sc.shake > 0.3) { const dx = Math.round(Math.sin(t * 70) * sc.shake * 0.6), dy = Math.round(Math.cos(t * 53) * sc.shake * 0.6); if (dx || dy) { const tmp = C.tmp || (C.tmp = new Uint32Array(o32.length)); tmp.set(o32); for (let y = 0; y < H; y++) { const syy = clamp(y - dy, 0, H - 1) * W; for (let x = 0; x < W; x++) o32[y * W + x] = tmp[syy + clamp(x - dx, 0, W - 1)]; } } }
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.putImageData(C.img, 0, 0);
     ui(sc, ctx, state);
+  }
+
+  // ---------- the foreground: what is left of the overhead bins, nearer the camera ----------
+  // Along both side edges, only in the close view: the torn housings of the overhead bins (seams, rivets, a lit lip on the inner edge),
+  // some hanging open, some torn away to a jagged stub, fuselage ribs at the joints, cables swaying from them. Nearer than the floor, so
+  // it slides 1.3 times as fast around your line on the screen, and it darkens the seats beside its inner edge. It never reaches the
+  // aisle seats (where it sits) or the aisle. Its own colours: cool dark greys, never near-black.
+  const FGC = ['#171b29', '#1f2436', '#2a3147', '#38415c', '#4a5676', '#66749a', '#8a7a5a', '#c2a868', '#a8623a', '#e8a85a', '#d8dce8', '#7a5a46'].map((h) => (0xff000000 | (parseInt(h.slice(5, 7), 16) << 16) | (parseInt(h.slice(3, 5), 16) << 8) | parseInt(h.slice(1, 3), 16)) >>> 0);
+  // The still part is drawn once per scale into a strip per side (what each pixel is: housing colour, lip, open lid, shadow); each frame copies the
+  // rows in view, colours lips and lids by the row below, darkens the shadow, and draws the cables. (Drawn whole every frame it cost a slow phone 50%.)
+  // OFF (9 Dec): tried as look 3's frame and measured against look 2: colourfulness 1–3 points lower on nine of twelve moments, about 0.5 ms a frame,
+  // a narrower view, the depth only visible in motion; by the stop rule not worth it. Kept for a later camera that shows the cabin's sides.
+  const FOREGROUND = false, FG_P = 1.3, FG_SEG = 58;
+  function fgBuild(K, side) {
+    const kk = K / 2.5, IN = Math.round(42 * kk), SH = Math.round(7 * kk), LID = Math.round(11 * kk), FW = IN + LID + 2;
+    const u0 = Y0 - 30 - 3 * FG_SEG, u1 = WH + 3 * FG_SEG, ys0 = Math.floor(u0 * K * FG_P), HS = Math.ceil(u1 * K * FG_P) - ys0;
+    const kind = new Uint8Array(FW * HS), col = new Uint8Array(FW * HS), segs = [];
+    for (let sg = -3; Y0 - 30 + sg * FG_SEG < u1; sg++) {
+      const hs = hash(sg * 2 + side, 151), ya = Math.round((Y0 - 30 + sg * FG_SEG) * K * FG_P) - ys0, yb = Math.round((Y0 - 30 + (sg + 1) * FG_SEG) * K * FG_P) - ys0;
+      const torn = hs < 0.22, open = hs > 0.74; segs.push({ sg, ya });
+      for (let y = Math.max(0, ya); y < Math.min(HS, yb); y++) {
+        const f = (y - ya) / Math.max(1, yb - ya), st = Math.max(3, Math.round(5 * kk)), q = (y - ya) / st, i0 = Math.floor(q), fr = q - i0;
+        const nz = hash(sg * 97 + i0 + side * 31, 159) * (1 - fr) + hash(sg * 97 + i0 + 1 + side * 31, 159) * fr;
+        const jag = torn ? Math.min(IN, Math.round(IN * (0.28 + 0.34 * nz + 0.45 * Math.max(0, 1 - Math.min(f, 1 - f) * 5)))) : IN;      // an irregular torn edge, deeper near the joints
+        const row = y * FW, lipW = Math.max(2, Math.round(2.5 * kk));
+        for (let d = 0; d < jag; d++) { const u = d / IN, i = row + d;      // a rounded housing: dark outside, lighter towards the lip, one seam along it
+          if (d >= jag - lipW) { kind[i] = torn ? 6 : d === jag - 1 ? 2 : 3; col[i] = 3; }
+          else { kind[i] = 1; col[i] = (!torn && (y === ya || y === ya + 1 || d === Math.round(IN * 0.42))) ? 0 : u < 0.18 ? 1 : u < 0.62 ? 2 : 3; } }
+        for (let d = jag; d < jag + SH && d < FW; d++) { kind[row + d] = 5; col[row + d] = Math.round(255 * (0.62 + 0.38 * (d - jag) / SH)); }      // its shadow on the seats
+        if (open && f > 0.15 && f < 0.85) for (let d = jag; d < jag + LID && d < FW; d++) { const i = row + d; if (d === jag + LID - 1) { kind[i] = 3; } else if ((y - ya) % Math.max(4, Math.round(10 * kk)) === 0) { kind[i] = 1; col[i] = 2; } else kind[i] = 4; }
+      }
+      for (let y = Math.max(0, ya - Math.round(2 * kk)); y < Math.min(HS, ya + Math.round(2 * kk)); y++) for (let d = 0; d < IN + 2; d++) { kind[y * FW + d] = 1; col[y * FW + d] = d >= IN ? 4 : 1; }      // the rib at the joint
+      if (hash(sg, 157) > 0.6) for (let k = 0; k < 4; k++) { const y = ya + Math.round((k - 1.5) * kk * 2); if (y >= 0 && y < HS) { kind[y * FW + IN + 1 + k] = 1; col[y * FW + IN + 1 + k] = 6 + (k & 1); } }      // insulation torn out
+    }
+    // the plain housing colours ready to copy (mirrored for the right side, so a row is one block), and where each row's plain part ends
+    const px = new Uint32Array(FW * HS), n1 = new Uint16Array(HS);
+    for (let y = 0; y < HS; y++) { let n = 0; while (n < FW && kind[y * FW + n] === 1) n++; n1[y] = n; for (let d = 0; d < n; d++) px[y * FW + (side === 0 ? d : n - 1 - d)] = FGC[col[y * FW + d]]; }
+    return { kind, col, segs, FW, HS, ys0, IN, kk, px, n1 };
+  }
+  function foreground(o32, W, H, K, by0, t, state) {      // state: each row's light, which the lips and open lids catch from below
+    const C = cache; C.fg = C.fg || {}; const key = K + ''; const S2 = C.fg[key] || (C.fg[key] = [fgBuild(K, 0), fgBuild(K, 1)]);
+    const pivot = Math.round(LOOK * H), off = Math.round((by0 + pivot) * FG_P - pivot);      // screen y + off = the strip's y (+ ys0)
+    for (let side = 0; side < 2; side++) {
+      const B = S2[side], { kind, col, FW, HS, ys0, IN, kk, px, n1 } = B;
+      for (let y = HUD; y < H; y++) {
+        const sr = y + off - ys0; if (sr < 0 || sr >= HS) continue;
+        const rs = state[Math.max(0, Math.min(ROWS - 1, Math.floor(((y + by0) / K - Y0) / ROWH)))] || 0;
+        const lipA = FGC[rs === 1 ? 8 : rs === 2 ? 10 : 4], lipB = FGC[rs === 1 ? 9 : rs === 2 ? 10 : 5], lidC = FGC[rs === 1 ? 11 : 3], torn = rs ? lipA : FGC[3];
+        const row = sr * FW, o = y * W, n = n1[sr];
+        { const o0 = side === 0 ? o : o + W - n; for (let j = 0; j < n; j++) o32[o0 + j] = px[row + j]; }      // the plain part, a straight copy (no subarray: 1,280 new objects a frame)
+        for (let d = n; d < FW; d++) { const k = kind[row + d]; if (!k) continue; const x = side === 0 ? d : W - 1 - d, i = o + x;
+          if (k === 1) o32[i] = FGC[col[row + d]]; else if (k === 2) o32[i] = lipA; else if (k === 3) o32[i] = lipB; else if (k === 4) o32[i] = lidC; else if (k === 6) o32[i] = torn;
+          else { const c = o32[i], f = col[row + d]; o32[i] = (0xff000000 | ((((c >> 16) & 255) * f >> 8) << 16) | ((((c >> 8) & 255) * f >> 8) << 8) | ((c & 255) * f >> 8)) >>> 0; } }
+      }
+      // cables hanging from the joints, swaying (drawn each frame: a few pixels)
+      for (const sgi of B.segs) { const sg = sgi.sg; if (hash(sg * 2 + side, 153) <= 0.45) continue; const ya = sgi.ya + ys0 - off; if (ya < HUD - 80 || ya > H) continue;
+        const len = (14 + 16 * hash(sg, 154)) * kk, ph = hash(sg, 155) * TAU; let px0 = null, py0 = null;
+        for (let q = 0; q <= len * 2; q++) { const f = q / (len * 2), dx = Math.round(IN - 2 + f * len * 0.55 + Math.sin(t * 1.3 + ph + f * 2) * 3 * kk * f), dy = Math.round(ya + f * len * 0.8 + f * f * len * 0.5);
+          if (dx === px0 && dy === py0) continue; px0 = dx; py0 = dy;
+          const xa = side === 0 ? dx : W - 1 - dx, xb = side === 0 ? dx + 1 : W - 2 - dx, c0 = FGC[0];      // two dark pixels and a light one above (written straight: no arrays a step)
+          if (dy >= HUD && dy < H) { if (xa >= 0 && xa < W) o32[dy * W + xa] = c0; if (xb >= 0 && xb < W) o32[dy * W + xb] = c0; }
+          if (dy - 1 >= HUD && dy - 1 < H && xa >= 0 && xa < W) o32[(dy - 1) * W + xa] = FGC[3]; } }
+    }
   }
 
   // ---------- the oxygen masks ----------
@@ -555,15 +624,15 @@
     if (playing) {
       let rows = []; const hy = Math.min(H, 640) - 44;
       if (sc.msg && sc.msg.str) rows.push([sc.msg.str, sc.msg.col]);
-      else if (t < 5.5 && sc.itVisible() && it.moves === 0 && !(cache && cache.zoomed)) rows.push([`THAT IS IT, IN ROW ${ir + 1}`, RED], ['IT ONLY MOVES IN THE DARK', PALE], [touch ? 'DRAG UP TO WALK FORWARD' : 'ARROW KEYS WALK. UP IS ON', PALE]);
-      else if (!sc.firstMove) rows.push([touch ? 'DRAG UP TO WALK. SMOKE COMES' : 'PRESS UP TO WALK. SMOKE COMES', PALE]);
+      else if (t < 5.5 && sc.itVisible() && it.moves === 0 && !(cache && cache.zoomed)) rows.push([`THAT IS IT, IN ROW ${ir + 1}`, RED], ['IT ONLY MOVES IN THE DARK', PALE], [touch ? 'DRAG UP TO WALK FORWARD' : 'UP ARROW WALKS FORWARD', PALE]);
+      else if (!sc.firstMove) rows.push([touch ? 'DRAG UP TO WALK. SMOKE COMES' : 'PRESS UP. THE SMOKE COMES', PALE]);
       else if (sc.itVisible() && ir === my) rows.push(['IT IS IN YOUR ROW. GO', RED], ['THE LIGHT HOLDS IT', PALE]);
       else if (sc.flicker(my)) rows.push(['YOUR LIGHT IS GOING. MOVE', ORANGE]);
       else if (sc.smokeY - P.y < 70) rows.push(['THE SMOKE IS ON YOU. UP', RED]);
       else if (P.y < Y0 + 14 && sc.open < C.DOOR) rows.push(['HOLD STILL AT THE DOOR', GREEN]);
       else if (!sc.itVisible() && !sc.passed && it.moves > 0 && !sc.lit(my) && t < 40) rows.push(['IN THE DARK, AND IT IS LOOSE', RED], [sc.calls > 0 ? 'FIND LIGHT, OR TAP A ROW' : 'FIND LIGHT', PALE]);
       else if (cache && cache.goT != null && t - cache.goT < 3.5) rows.push(['IT CANNOT CROSS A LIT ROW', PALE], ['UNSEEN. A LIT ROW IS SAFE', PALE]);      // the rule for your first steps
-      else if (sc.called === 0 && t < 24) rows.push([touch ? 'TAP ANY ROW TO LIGHT IT 2 S' : 'CLICK A ROW TO LIGHT IT 2 S', PALE], [touch ? 'OR ITS LAMP ON THE RIGHT' : 'SPACE: THE ROW AHEAD. 3 CALLS', PALE]);
+      else if (sc.called === 0 && t < 24) rows.push([touch ? 'TAP ANY ROW TO LIGHT IT 2 S' : 'CLICK A ROW TO LIGHT IT 2 S', PALE], [touch ? 'OR ITS LAMP ON THE RIGHT' : 'SPACE LIGHTS THE ROW AHEAD', PALE]);
       else if (!sc.itVisible() && !sc.passed && it.moves > 0 && t < 30) rows.push(['IT IS LOOSE IN THE DARK', PALE], ['WAIT IN LIGHT', PALE]);
       // a line stays at least 0.8 s, so none flashes by unread; an event (a message) or a red warning replacing a calm line comes at once
       if (cache) { const key = rows.map((r) => r[0]).join(' / '), urgent = !!(sc.msg && sc.msg.str) || rows.some((r) => r[1] === RED);
