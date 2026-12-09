@@ -37,19 +37,19 @@
   const WALK = 60, E_WALK = 46, E_BACK = 36;                  // steps, in the same units per second
   const E_LUNGE = 110;                                        // he throws his weight in behind the big punch
   const DRAG = 8;                                             // how fast a shove dies out
-  const SLIDE = 18, FOLLOW = 26;                              // the left thumb: past SLIDE pixels sideways you walk; the centre follows a thumb that wanders
+  const SLIDE = 24, FOLLOW = 32;                              // the left thumb: past SLIDE pixels sideways you walk (about 4.5 mm on a phone; 18 let a resting thumb that wanders 2 mm step 6% of the time); the centre follows a thumb that wanders
 
   S.defineSfx('jab', [{ type: 'noise', at: 0, dur: 0.05, vol: 0.22 }, { type: 'sine', f0: 190, f1: 90, at: 0, dur: 0.08, vol: 0.26 }]);
   S.defineSfx('hook', [{ type: 'noise', at: 0, dur: 0.1, vol: 0.32 }, { type: 'sine', f0: 150, f1: 50, at: 0, dur: 0.16, vol: 0.36 }]);
   S.defineSfx('big', [{ type: 'noise', at: 0, dur: 0.18, vol: 0.4 }, { type: 'sine', f0: 120, f1: 36, at: 0, dur: 0.3, vol: 0.42 }]);
-  S.defineSfx('guard', [{ type: 'triangle', f0: 240, f1: 170, at: 0, dur: 0.05, vol: 0.2 }, { type: 'noise', at: 0, dur: 0.03, vol: 0.1 }]);
+  S.defineSfx('guard', [{ type: 'triangle', f0: 460, f1: 300, at: 0, dur: 0.06, vol: 0.22 }, { type: 'noise', at: 0, dur: 0.035, vol: 0.14 }]);      // a blocked blow: a firm knock, high enough for a phone speaker
   S.defineSfx('crack', [{ type: 'square', f0: 520, f1: 130, at: 0, dur: 0.12, vol: 0.16 }, { type: 'noise', at: 0, dur: 0.12, vol: 0.22 }]);
-  S.defineSfx('wind', [{ type: 'sawtooth', f0: 90, f1: 210, at: 0, dur: 0.5, vol: 0.07 }]);
+  S.defineSfx('wind', [{ type: 'sawtooth', f0: 150, f1: 340, at: 0, dur: 0.5, vol: 0.1 }, { type: 'triangle', f0: 300, f1: 680, at: 0, dur: 0.5, vol: 0.08 }]);      // the warning before his big punch: a rising growl a phone speaker can play
   S.defineSfx('swish', [{ type: 'noise', at: 0, dur: 0.06, vol: 0.07 }]);
   S.defineSfx('bell', [0, 0.16].map((at) => ({ type: 'triangle', f0: 1320, f1: 1300, at, dur: 0.3, vol: 0.16 })));
-  S.defineSfx('down', [{ type: 'sine', f0: 90, f1: 40, at: 0, dur: 0.3, vol: 0.4 }, { type: 'noise', at: 0, dur: 0.9, vol: 0.12 }]);
-  S.defineSfx('won', [523, 659, 784, 1047].map((f, i) => ({ type: 'triangle', f0: f, f1: f, at: i * 0.1, dur: 0.22, vol: 0.12 })));
-  S.defineSfx('lost', [{ type: 'sawtooth', f0: 200, f1: 60, at: 0, dur: 0.7, vol: 0.12 }]);
+  S.defineSfx('down', [{ type: 'sine', f0: 90, f1: 40, at: 0.08, dur: 0.3, vol: 0.34 }, { type: 'noise', at: 0.08, dur: 0.9, vol: 0.1 }]);      // a moment after the blow, so the two do not pile up
+  S.defineSfx('won', [523, 659, 784, 1047].map((f, i) => ({ type: 'triangle', f0: f, f1: f, at: 0.5 + i * 0.1, dur: 0.22, vol: 0.12 })));      // after the boom
+  S.defineSfx('lost', [{ type: 'sawtooth', f0: 200, f1: 60, at: 0.5, dur: 0.7, vol: 0.12 }]);      // after the boom
 
   let current = null, started = false, level = 1, fights = 0;
   const seen = { open: 0, big: false, bounce: 0, winds: 0, miss: 0, far: 0 };      // how often each thing has been explained

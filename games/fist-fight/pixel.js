@@ -309,7 +309,7 @@
       }
       case 'recoil': {
         const u = t / d, w = Math.sin(t * 17) * 0.05;
-        p = u < 0.12 ? mix(POSE.jab, POSE.recoil, out(u / 0.12)) : u < 0.72 ? P(Object.assign({}, POSE.recoil, { lean: POSE.recoil.lean + w, hx: POSE.recoil.hx - Math.abs(w) * 20 })) : mix(POSE.recoil, g, ease((u - 0.72) / 0.28));
+        p = u < 0.2 ? mix(POSE.jab, POSE.recoil, ease(u / 0.2)) : u < 0.72 ? P(Object.assign({}, POSE.recoil, { lean: POSE.recoil.lean + w, hx: POSE.recoil.hx - Math.abs(w) * 20 })) : mix(POSE.recoil, g, ease((u - 0.72) / 0.28));
         break;
       }
       case 'hit': p = mix(g, POSE.hit, Math.exp(-t * 3.2 / d)); break;      // the guard drops and comes back; the snap itself is added below
@@ -357,7 +357,8 @@
     if (trail) p[tk] = trail;
     // a punch on the guard jolts it, and the arms give a little and come back
     const j = sat(1 - (T - f.guardT) / 0.2);
-    if (j > 0 && (f.st === 'guard')) { p = mix(p, POSE.blockHit, j * (2 - j)); const s = spring(T - f.guardT, 14, 30); p.ff = [p.ff[0] - 3 * s, p.ff[1]]; p.nf = [p.nf[0] - 2.5 * s, p.nf[1]]; }
+    if (j > 0 && f.st === 'guard' && his) { const w = j * (2 - j); p.hx -= 4 * w; p.head += 0.05 * w; p.lean -= 0.05 * w; p.ff = [p.ff[0] - 5 * w, p.ff[1] + 2 * w]; p.nf = [p.nf[0] - 4 * w, p.nf[1] + 2 * w]; p.eye = Math.max(p.eye, w > 0.6 ? 1 : 0); }
+    else if (j > 0 && (f.st === 'guard')) { p = mix(p, POSE.blockHit, j * (2 - j)); const s = spring(T - f.guardT, 14, 30); p.ff = [p.ff[0] - 3 * s, p.ff[1]]; p.nf = [p.nf[0] - 2.5 * s, p.nf[1]]; }
     // A blow lands: the head snaps back at once (that is the picture held during the hit), the body follows a moment later,
     // the arms fly loose after it, and everything swings back past where it was before it settles.
     const th = T - f.hurt;
@@ -368,15 +369,8 @@
       p.hair = 3.2 * lag(th, 0.035, 7, 17);
       if (th < 0.14) p.eye = 1;
     }
-    // walking, or shoved across the floor: each foot stays where it stands while the body passes over it, then swings to catch up
-    if (rs.step > 0.01 && f.st !== 'ko') {
-      const cyc = -f.pos * f.side / 21, a = rs.step;
-      const foot = (sh) => { const u = ((cyc + sh) % 1 + 1) % 1; if (u < 0.68) return [7 * (1 - 2 * u / 0.68), 0]; const w = (u - 0.68) / 0.32; return [7 * (2 * w - 1), Math.sin(w * Math.PI) * 5]; };
-      const A = foot(0), B = foot(0.5);
-      p.fa += A[0] * a; p.fl += A[1] * a; p.na += B[0] * a; p.nl += B[1] * a; p.hy -= (A[1] + B[1]) * 0.12 * a;
-      p.hf *= 1 - a; p.hn *= 1 - a;      // walking, the heels come down
-      p.lean += clamp(-(f.walk + f.vel) * f.side / 60, -1, 1) * 0.05 * a;
-    }
+    // walking, or shoved across the floor: he leans into it and his heels come down (where his feet go is decided in frame(), see feet())
+    if (rs.step > 0.01 && f.st !== 'ko') { const a = rs.step; p.hf *= 1 - a; p.hn *= 1 - a; p.lean += clamp(-(f.walk + f.vel) * f.side / 60, -1, 1) * 0.05 * a; }
     if (p.eye < 0.5 && (T * 0.31 + (his ? 0.43 : 0)) % 1 < 0.03) p.eye = 1;      // a blink
     // what his face shows (set last: mix() is for numbers)
     let face = '';
@@ -596,7 +590,7 @@
     if (cast) { const X0 = o.X, Y0 = o.Y; o.X += cx2; o.Y += cy2; SIL = 3; SID++; arm(sN, eN, false); SIL = 0; o.X = X0; o.Y = Y0; }      // the near arm's shadow on his chest
     const fistN = arm(sN, eN, false);
     FID = 0;
-    return { head: S(headC[0], headC[1]), face: hp(9, -1), top: hp(0, 12), fistN, fistF };
+    return { head: S(headC[0], headC[1]), face: hp(9, -1), top: hp(0, 12), fistN, fistF, aN: S(ankN[0], ankN[1]), aF: S(ankF[0], ankF[1]), hip: S(hip[0], hip[1]), rot: p.rot };
   }
 
   // ---------- the place: plain. A wall, a floor, nothing else (Thomas, 7 Dec 2026: "no boxing ring or outfit, plain") ----------
@@ -774,8 +768,9 @@
   }
   function frame(sc, ctx) {
     const VH = sc.H; if (!C || C.VH !== VH) C = build(VH, ctx);
-    const man = () => ({ st: '', t: 0, from: null, pose: null, step: 0, half: 0, landed: true, drip: 0.5 });
-    if (!C.rs || C.rs.sc !== sc) C.rs = { sc, pb: 0, T: sc.t, man: [man(), man()], z: 1.3, kick: 0, flash: 0, imp: 0, rays: [], dust: [], drops: [], clock: 0, last: performance.now(), thud: 0, countWas: 0, countAt: -9, kt: 1, ramp: 'slate', dim: 0, tape: [], rp: null, replayed: false, calls: [], cnt: { cuts: sc.cuts, broken: sc.broken }, eSt: sc.e.st, swayA: 0, swayP: 0, camD: 0, cx: (sc.p.pos + sc.e.pos) / 2 };
+    const man = () => ({ st: '', t: 0, c0: 0, from: null, pose: null, step: 0, feet: null, still: 0, landed: true, drip: 0.5 });
+    // a new fight (PLAY AGAIN restarts the same scene, so its clock going back is the sign) gets a fresh memory: its own replay, view and feet
+    if (!C.rs || C.rs.sc !== sc || sc.t < C.rs.T - 0.25) C.rs = { sc, pb: 0, T: sc.t, man: [man(), man()], z: 1.3, kick: 0, flash: 0, imp: 0, rays: [], dust: [], drops: [], clock: 0, last: performance.now(), thud: 0, countWas: 0, countAt: -9, kt: 1, ramp: 'slate', dim: 0, tape: [], rp: null, replayed: false, calls: [], cnt: { cuts: sc.cuts, broken: sc.broken }, eSt: sc.e.st, swayA: 0, swayP: 0, camD: 0, cx: (sc.p.pos + sc.e.pos) / 2 };
     const rs = C.rs, T = sc.t, oy = C.oy, P0 = sc.p, E0 = sc.e, dT = clamp(T - rs.T, 0, 0.05); rs.T = T;
     // the picture's own clock runs on while a hit holds the fight still
     const now = performance.now(), dR = window.Studio.fixed ? 1 / 60 : clamp((now - rs.last) / 1000, 0, 0.05); rs.last = now; rs.clock += dR;
@@ -803,7 +798,7 @@
     const over = sc.state === 'won' || sc.state === 'lost', wind = E0.st === 'windup' ? sat(E0.t / E0.dur) : 0;
     // how far each man's head sticks out behind his feet in this frame's pose, plus room for the head itself: 12 units of head and 24 of air
     // (poseOf only reads, so asking it here as well as below is safe)
-    const back = (f, n, blk) => { const p = poseOf(f, sc, { block: blk, step: rs.man[n].step }); return Math.max(0, -(p.hx + Math.sin(p.lean) * 46 + Math.sin(p.lean + p.head) * 13)) + 36; };
+    const back = (f, n, blk) => { const p = rs.man[n].pose && !snap ? rs.man[n].pose : poseOf(f, sc, { block: blk, step: rs.man[n].step }); return Math.max(0, -(p.hx + Math.sin(p.lean) * 46 + Math.sin(p.lean + p.head) * 13)) + 36; };
     const gap = E0.pos - P0.pos, bL = Math.max(44, back(P0, 0, rs.pb)), bR = Math.max(44, back(E0, 1, 0));
     const fit = 336 / (gap + 88), want = over ? 1.3 + (sc.endT < 1.5 ? 0.1 : 0.03) : Math.min(ZC, fit) + 0.08 * wind;
     rs.z += (want - rs.z) * (snap ? 1 : Math.min(1, dR * (over ? 3 : 6)));
@@ -838,22 +833,51 @@
     // the man who has just been hit shakes while the picture holds still
     const x0 = (px0 - P0.pos * Z + ex0 - E0.pos * Z) / 2;      // the middle of the floor on screen
     const quiver = (f) => (sc.freeze > 0 && f.hurt === T ? (Math.floor(rs.clock * 40) % 2 ? 1 : -1) * (sc.freeze > 0.07 ? 3 : 2) : 0);
-    const SOFT = { punch: 0.06, guard: 0.09, windup: 0.08, swing: 0, win: 0.12 }, AIR = { ko: 0.5 };      // only a man knocked out goes down to the floor
+    const SOFT = { punch: 0.06, guard: 0.09, windup: 0.08, swing: 0, win: 0.12, hit: 0.05, stun: 0.07, reel: 0.1, recoil: 0.06, miss: 0.06, floored: 0.06, ko: 0.06 }, AIR = { ko: 0.5 };      // only a man knocked out goes down to the floor
     const posed = (f, n, block, x) => {
       const m = rs.man[n];
       m.step += ((Math.abs(f.walk) > 1 || Math.abs(f.vel) > 14 ? 1 : 0) - m.step) * Math.min(1, dT * 12);
       let p = poseOf(f, sc, { block, step: m.step });
       if (m.st !== f.st || f.t < m.t - 0.001) {
-        m.from = m.pose; m.st = f.st; m.landed = !AIR[f.st];
+        if ((m.st === 'ko' || m.st === 'win') && f.st !== m.st) m.feet = null;      // a new fight: the feet start where the stance puts them
+        m.from = m.pose; m.st = f.st; m.c0 = rs.clock; m.landed = !AIR[f.st];
         if (AIR[f.st] || f.st === 'swing') puff(rs, x - f.side * -8 * Z, Y + 3, 3, f.side, false);      // kicked off the floor
       }
       m.t = f.t;
       if (!m.landed && f.t >= AIR[f.st]) { m.landed = true; const lie = f.st === 'ko'; puff(rs, x + (lie ? f.side * 60 * Z : 0), Y + 3, lie ? 12 : 5, f.side, lie); if (lie) rs.thud = 5; }      // and comes down again
-      const half = Math.floor(-f.pos * f.side / 21 * 2);
-      if (half !== m.half) { m.half = half; if (m.step > 0.6) puff(rs, x + (half % 2 ? 1 : -1) * 12 * Z * -f.side, Y + 4, 1, Math.sign(f.walk + f.vel) || f.side, false); }      // a little dust under each step
-      const d = SOFT[f.st] || 0;
-      if (d && m.from && f.t < d) { const q = mix(m.from, p, ease(f.t / d)); q.eye = p.eye; q.mouth = p.mouth; q.bounce = 0; q.air = p.air; q.smN = p.smN; q.smF = p.smF; q.face = p.face; q.pant = p.pant; q.jig = p.jig; q.sq = p.sq; q.trN = p.trN; q.trF = p.trF; q.hair = p.hair; p = q; }
+      const d = SOFT[f.st] || 0, u = d ? (rs.clock - m.c0) / d : 1;
+      if (d && m.from && u < 1 && !snap) { const q = mix(m.from, p, ease(u)); q.eye = p.eye; q.mouth = p.mouth; q.bounce = 0; q.air = p.air; q.smN = p.smN; q.smF = p.smF; q.face = p.face; q.pant = p.pant; q.jig = p.jig; q.sq = p.sq; q.trN = p.trN; q.trF = p.trF; q.hair = p.hair; p = q; }
+      p = feet(f, m, p, x);
       m.pose = p;
+      return p;
+    };
+    // Feet stand where they are put. A foot moves only by stepping (it lifts, swings over and comes down) once the body has moved
+    // far enough off it, or the pose asks for another stance; one foot at a time, and a quick shuffle when he is shoved hard.
+    // A foot left too far behind by a hard shove is dragged across the floor. Kept in floor units (the rules' units), per man.
+    const feet = (f, m, p, x) => {
+      const sd = f.side, v = f.walk + f.vel, ks = ['fa', 'na'], ls = ['fl', 'nl'], want = (i) => f.pos - sd * p[ks[i]];
+      m.lead = (m.lead || 0) + (clamp(v * 0.12, -9, 9) - (m.lead || 0)) * Math.min(1, dT * 14); const lead = m.lead;
+      if (!m.feet || snap) m.feet = [0, 1].map((i) => ({ x: want(i), u: -1, sx: 0, dur: 0.13, lift: 0, rest: 1 }));
+      if (f.st === 'ko' || Math.abs(p.rot || 0) > 0.001) {      // out cold: the fold decides where the feet go, starting from where they stood
+        const w = ease(sat(f.t / 0.12));      // by the rules' time: still while the knockout holds the fight
+        m.feet.forEach((q, i) => { p[ks[i]] += (-(q.x - f.pos) * sd - p[ks[i]]) * (1 - w); });
+        return p;
+      }
+      const still = Math.abs(v) < 4 && f.st === 'guard'; m.still = still ? (m.still || 0) + dT : 0;
+      m.feet.forEach((q, i) => {      // a step under way: it aims where the foot should be, a little ahead in the way he is going
+        if (q.u < 0) { q.rest += dT; return; }
+        q.u = Math.min(1, q.u + dT / q.dur); const tx = want(i) + lead;
+        q.x = q.sx + (tx - q.sx) * ease(q.u); q.lift = Math.sqrt(Math.sin(Math.PI * q.u)) * Math.min(5, 1 + Math.abs(tx - q.sx) * 0.3);
+        if (q.u >= 1) { q.u = -1; q.lift = 0; q.rest = 0; if (Math.abs(tx - q.sx) > 7) puff(rs, x + (q.x - f.pos) * Z, Y + 4, 1, Math.sign(v) || -sd, false); }      // a little dust where it comes down
+      });
+      if (m.feet.every((q) => q.u < 0)) {      // a new step: the foot furthest off, if far enough, once both have stood a moment
+        let best = -1, be = 0; m.feet.forEach((q, i) => { const e = Math.abs(want(i) + lead - q.x); if (e > be) { be = e; best = i; } });
+        const th = m.still > 0.4 ? 2.5 : 7, q = best >= 0 ? m.feet[best] : null, hard = Math.abs(v) > 100;
+        if (q && be > th && (hard || m.feet.every((r) => r.rest > 0.05) || be > 14)) { q.u = 0; q.sx = q.x; q.dur = hard ? 0.09 : 0.14; }
+      }
+      m.feet.forEach((q, i) => { if (q.u < 0) { const e = want(i) - q.x; if (Math.abs(e) > 18) q.x += e - Math.sign(e) * 18; } });      // dragged
+      let lift = 0; m.feet.forEach((q, i) => { p[ks[i]] = -(q.x - f.pos) * sd; p[ls[i]] = (p[ls[i]] || 0) + q.lift; lift += q.lift; });
+      p.hy -= lift * 0.12;      // the body rises a little over a step
       return p;
     };
     const pp = posed(P0, 0, rs.pb, px0), ep = posed(E0, 1, 0, ex0);
@@ -890,6 +914,7 @@
     LP = null; LDIM = 0;
     wallShadows(L, wallEnd);
     rs.me = mr; rs.him = hr;
+    if (window.__ffTrack) window.__ffTrack.push({ T, clock: rs.clock, Z, x0, Y, kick: rs.kick, fz: sc.freeze, P: { st: P0.st, t: P0.t, pos: P0.pos, X: me.X, q: qP, walk: P0.walk, vel: P0.vel, step: rs.man[0].step, r: mr }, E: { st: E0.st, t: E0.t, pos: E0.pos, X: him.X, q: qE, walk: E0.walk, vel: E0.vel, step: rs.man[1].step, r: hr } });      // tests only (tools/dev/fightpop.py)
 
     // sweat drips from a man who is tiring
     [[P0, mr, 0], [E0, hr, 1]].forEach(([f, r, n]) => {
@@ -989,7 +1014,7 @@
       text(ctx, 'HIS GUARD IS UP TOO.', 180, y + 142, 2, '#e6e6f0'); text(ctx, 'HIT HIM WHEN HE STAGGERS,', 180, y + 160, 2, '#e6e6f0');
       text(ctx, 'MISSES, OR WINDS UP.', 180, y + 178, 2, '#e6e6f0'); text(ctx, 'KEYS: ARROWS, DOWN, SPACE', 180, y + 208, 2, '#9494a8');
       if (Math.floor(T * 2.2) % 2 === 0) text(ctx, 'TAP TO FIGHT', 180, y + 276, 3, '#fff8ea');
-      text(ctx, 'VERSION 9', 180, VH - 96, 1, '#9494a8', null);
+      text(ctx, 'VERSION 10', 180, VH - 96, 1, '#9494a8', null);
     }
     if (sc.state === 'won' || sc.state === 'lost') {
       const a = sc.endT, won = sc.state === 'won';
@@ -1017,5 +1042,5 @@
     list.forEach((n, i) => text(ctx, n, 90 + (i % 2) * 180, 198 + Math.floor(i / 2) * 208, 2, '#c6c6d6', null));
   }
 
-  window.FFPixel = { frame, sheet, poses: () => Object.keys(POSE).length };
+  window.FFPixel = { frame, sheet, poses: () => Object.keys(POSE).length, memory: () => C && C.rs };      // memory: for tests only
 })();
