@@ -338,7 +338,7 @@
       const em = E[x]; if (em === 1) { row[x] = COL32B[r * 6 + S[x]]; continue; }
       const k = r * 6 + S[x];
       if (zone && colIn[x]) { row[x] = em === 2 ? Tline[k] : colNear[x] ? Tnear[k] : Tfar[k]; continue; }
-      const sh = em === 2 ? 0 : S[x] - 2; row[x] = COLD32[r * 6 + (sh < 0 ? 0 : sh)];
+      const sh = em === 2 ? 0 : S[x] + DARK; row[x] = COLD32[r * 6 + (sh < 0 ? 0 : sh)];      // the night outside the hull: as far below its colours as a dark row (it was a step darker: a quarter of the start screen read as black)
     }
     kept.set(key, row); return row;
   }
@@ -458,7 +458,7 @@
         const k = r * 6 + S8[i];
         if (x >= a && x < z) { o32[i] = em === 2 ? DOOR0[k] : DOOR[k]; continue; }      // the cockpit's light down the aisle
         if (zone && colIn[x]) { o32[i] = em === 2 ? Tline[k] : st === 0 && ID[i] === 2 ? Tyou[k] : colNear[x] ? Tnear[k] : Tfar[k]; continue; }
-        const lc = (L[i] + 0.3) | 0, sh = em === 2 ? 0 : S8[i] - 2 + lc - dim, lut = lc < 1 ? COLD32 : COL32B;      // the night outside, and the fire's reach
+        const lc = (L[i] + 0.3) | 0, sh = em === 2 ? 0 : S8[i] + DARK + lc - dim, lut = lc < 1 ? COLD32 : COL32B;      // the night outside, and the fire's reach
         o32[i] = lut[r * 6 + (sh < 0 ? 0 : sh > 5 ? 5 : sh)];
       }
     }
@@ -596,11 +596,13 @@
     const H = sc.H, t = sc.t, playing = sc.state === 'playing', touch = sc.touch, it = sc.it, P = sc.p, my = rowOf(P.y), ir = rowOf(it.y), C = sc.C;
     const GOLD = '#ffd23a', RED = '#ff7a6a', PALE = '#eadcc4', DIMC = '#8a92b4', GREEN = '#aee6a0', ORANGE = '#ffb347';
     // the top strip: rows to go, the smoke, the calls, where it is or was
+    if (sc.state !== 'ready') {      // the top bar once you play (on the start screen it showed play numbers over the plane's nose)
     fill(ctx, '#04030a', 0, 0, W, HUD); fill(ctx, '#26305a', 0, HUD, W, 1);
     text(ctx, `ROWS TO GO ${my}`, 10, 8, 2, PALE, null, 'left');
     text(ctx, 'SMOKE', 206, 8, 2, PALE, null, 'left'); fill(ctx, '#262038', 268, 7, 82, 12); fill(ctx, sc.smokeY - P.y < 90 ? '#ec5550' : '#8a92b4', 268, 7, Math.round(82 * clamp(1 - (sc.smokeY - Y0) / (YB + C.SMOKE0 - Y0), 0, 1)), 12);
     text(ctx, 'CALLS', 250, 28, 2, PALE, null, 'left'); for (let k = 0; k < C.CALLS; k++) fill(ctx, k < sc.calls ? '#ffffff' : '#262038', 316 + k * 12, 27, 8, 10);
     text(ctx, sc.itVisible() ? `IT SITS IN ROW ${ir + 1}` : `LAST SEEN IN ROW ${it.seenRow + 1}`, 10, 28, 2, sc.itVisible() ? RED : DIMC, null, 'left');
+    }
     // the column of signs on the right edge, while the view is close: every row at a glance, you in white, it in red where it was last seen sitting
     if (stripShown() && sc.state !== 'ready') {
       const S = STRIP; ctx.globalAlpha = 0.86; fill(ctx, '#04030a', S.x - 3, S.y - 3, S.w + 6, ROWS * S.h + 4); ctx.globalAlpha = 1;
@@ -645,7 +647,8 @@
       panel(ctx, 14, y - 14, 332, 146);
       text(ctx, won ? 'INTO THE COCKPIT' : 'THE CABIN KEEPS YOU', 180, y, 3, won ? GREEN : RED, null);
       text(ctx, won ? 'THE DOOR SHUTS BEHIND YOU' : sc.why, 180, y + 32, 2, '#ffffff', null);
-      text(ctx, `ROWS ${ROWS - 1 - my}/${ROWS} MOVES ${it.moves} TIME ${Math.round(t - sc.endT)}S`, 180, y + 58, 2, PALE, null);
+      text(ctx, `ROWS ${won ? ROWS : ROWS - 1 - my}/${ROWS}   TIME ${Math.round(t - sc.endT)}S`, 180, y + 58, 2, PALE, null);      // a win has crossed all sixteen (it said 15/16); MOVES was its moves, which read as yours
+      if (won) text(ctx, it.moves ? `IT MOVED ${it.moves}X IN THE DARK` : 'IT NEVER MOVED', 180, y + 80, 2, GOLD, null);
       if (!won) text(ctx, sc.why.startsWith('IT') ? `IT ROSE FROM ROW ${ir + 1}` : 'TIP: THE SMOKE NEVER WAITS', 180, y + 80, 2, GOLD, null);
       if (sc.endT > (won ? 2.2 : 1.5)) text(ctx, touch ? 'TAP TO PLAY AGAIN' : 'CLICK OR PRESS ENTER', 180, y + 108, 2, Math.sin(t * 4) > -0.3 ? '#ffffff' : DIMC, null);
     }

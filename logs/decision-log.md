@@ -1012,3 +1012,15 @@ Review: thumbnails of the same scripted film on look 3 and look 4 (ride, storm, 
 - **Checked (final files):** bot test trivial 0 of 8 each, intended 8 of 8 (the same numbers as before: the rules did not change); every frame of 51 fights by 17 test players drawn, each with 300 frames after the end (97,550 frames, no error, every state reached); 61 of 61 real touch, mouse and key checks (the slide to step still steps); play again with real taps; leaving the app (one of five runs flagged the clock after 20 s away, the four repeats were clean, so most likely the test's own timing on a busy machine; the flagged run's numbers were not printed); the bundle on three screens at 60 frames a second; staged pictures of every moment. Republished to the same page (version 1796817478-478b; sha256 of index.html equals the tested file, e0ea7ece…); version 9 (1796749635-9b4c) stays in its history. Start screen: VERSION 10.
 - **Not checked:** a real phone, the sound by ear, the motion as played (it is measured and seen in films).
 - **Still his to decide:** the four rule proposals of 8 Dec; and the two known weak points they answer (the guard costs nothing, so fight 1 can be won by holding it; walking is never needed).
+
+## 9 Dec 2026 13:06 — Black Box chapter one: seventh review pass (start and end screens)
+- **Asked:** "review and improve" (12:48, with look 2's page open). Polish only; rules (`game.js`) untouched; the thing not changed (the passenger-a-bit-off idea still waits for his yes).
+- **Why these screens:** six rounds today were on the play view. The whole crashed plane is what a player sees first and last, and what a clip would open on, so this round reviewed the start screen and the three endings (won, caught, smoke) at 360 x 640 and 390 x 844.
+- **Found and fixed:**
+  1. The start screen showed the play bar (ROWS TO GO 15, IT SITS IN ROW 6, SMOKE, CALLS) over the plane's nose before anything had begun. The bar now appears once you play.
+  2. The night outside the hull (the field, the broken wings) was lit one step darker than a dark row: on the start screen 28% of the field was near-black and the wings' panels did not read. It is now lit the same as a dark row: 9% near-black, the wing seams visible. The whole frame's numbers barely move (the panels cover most of it), so this is readability, not a new look.
+  3. The end panel said ROWS 15/16 after a win (you crossed all sixteen): now 16/16.
+  4. The end panel said MOVES 5, which counted its moves but reads as yours. Now ROWS n/16 and TIME; after a win a gold line says IT MOVED 5X IN THE DARK (it filled an empty line there).
+- **Checked:** official bot test (idle, spam, hold, random win 0; intended 100%); rules check over four players unchanged; 20,774 frames drawn over four players, no fault; real touch on four screens, 13 checks each; play again; leaving the app and coming back. Speed not re-measured: no drawing work was added (one colour lookup changed, the bar skipped on the start screen).
+- **Republished** to look 2's page (`cbad7e59-…`, version 1796817965-a477), sha256 of index.html checked (fb8e0dcc…).
+- **Not checked:** a real phone, sound by ear, fun.
