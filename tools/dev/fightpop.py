@@ -13,7 +13,8 @@ JS = """(pol) => { const S = window.__studio; S.api.reset(S.seed); S.setInput({ 
   let f = 0; while (A.status().state === 'playing' && f < 9000) { S.setInput((basic[pol] || A.policies[pol])(null, f)); S.step(1); f++; draw(); }
   for (let k = 0; k < 120; k++) { S.setInput({ down: false }); S.step(1); f++; draw(); }
   const J = ['head', 'fistN', 'fistF', 'aN', 'aF', 'hip'];
-  return window.__ffTrack.map((q) => [q.T, q.Z, q.x0, q.Y, q.kick, q.clock].concat(...[q.P, q.E].map((m) => [m.st, m.t, m.pos, m.X, m.q, m.walk, m.vel, m.step, m.r.rot].concat(...J.map((j) => m.r[j])) ))); }"""
+  return window.__ffTrack.filter((q) => !q.replay).map((q) => [q.T, q.Z, q.x0, q.Y, q.kick, q.clock].concat(      // play frames only (fightframe.py looks at the replay)
+...[q.P, q.E].map((m) => [m.st, m.t, m.pos, m.X, m.q, m.walk, m.vel, m.step, m.r.rot].concat(...J.map((j) => m.r[j])) ))); }"""
 J = ['head', 'fistN', 'fistF', 'aN', 'aF', 'hip']; LIM = {'head': 7, 'hip': 7, 'aN': 7, 'aF': 7, 'fistN': 26, 'fistF': 26}
 pops, slides, cams = [], [], []; slide_total = collections.Counter(); frames = 0
 def man(row, k):

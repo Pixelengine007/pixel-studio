@@ -740,9 +740,9 @@
   // the replay: the stored moments drawn again, slower, closer, centred where the knockout happened, through to his landing on the floor
   function replayFrame(sc, ctx, rs) {
     const rp = rs.rp, seg = rp.seg, s = seg[Math.min(seg.length - 1, Math.floor(rp.u))], Y = s.Y, VH = C.VH;
-    const k0 = seg.find((q) => q.ko) || s, wc = (k0.P.pos + k0.E.pos) / 2 + (sc.state === 'won' ? 10 : -10);      // a little toward the man going down: he falls away
+    const ix = Math.min(seg.length - 1, Math.floor(rp.u)), wc = rp.Cc[ix];      // the replay's view for this frame (worked out when it starts)
     // as he goes over, the replay's camera eases back out to where the live one was, so the man lying on the floor fits in the picture
-    const Lo = sc.state === 'won' ? s.ep : s.pp, w = ease((Math.abs(Lo.rot || 0) - 0.12) / 0.75), R0 = 2.4, RZ = R0 + (s.Z - R0) * w, r = RZ / s.Z;
+    const Lo = sc.state === 'won' ? s.ep : s.pp, w = ease((Math.abs(Lo.rot || 0) - 0.12) / 0.75), R0 = rp.Rs[ix], RZ = R0 + (s.Z - R0) * w, r = RZ / s.Z;
     Z = RZ;
     const pX = (180 + (s.P.pos - wc) * R0 + s.qP * r) * (1 - w) + s.pXl * w, eX = (180 + (s.E.pos - wc) * R0 + s.qE * r) * (1 - w) + s.eXl * w;
     const L = lamp((180 - wc * R0) * (1 - w) + s.lx0 * w, Y, s.sway, s.off);
@@ -757,9 +757,10 @@
       room(C, L, s.kt, s.ramp, s.dim + (s.off ? 1 : 0), s.clock);
       floorShadows(pX, eX, Y, s.pp, s.ep, L);
       lampDraw(L);
-      const dr = (o, l) => { LIFT = l ? 1 : 0; fighter(o); LIFT = 0; };
-      lightMen(L, s.off); clearMen();
-      if (s.himFirst) { dr(him, s.lE); dr(me, s.lP); } else { dr(me, s.lP); dr(him, s.lE); }
+      const dr = (o, l) => { LIFT = l ? 1 : 0; const r = fighter(o); LIFT = 0; return r; };
+      lightMen(L, s.off); clearMen(); let mr, hr;
+      if (s.himFirst) { hr = dr(him, s.lE); mr = dr(me, s.lP); } else { mr = dr(me, s.lP); hr = dr(him, s.lE); }
+      if (window.__ffTrack) window.__ffTrack.push({ replay: true, clock: rs.clock, Z: RZ, me: mr, him: hr, u: rp.u, ko: rp.ko, w });      // tests only (tools/dev/fightframe.py)
       LP = null; LDIM = 0;
       wallShadows(L, Y - 28);
       s.fx.forEach((q) => { const m = at(q); if (m) burst(m, 0); });
@@ -813,7 +814,23 @@
     rs.ramp = end && won ? 'amber' : 'slate'; rs.dim = end && !won ? 1 : 0;
     const WC = (s) => COL32[RI[rs.ramp] * 6 + clamp(s - rs.dim, 0, 5)];
     // once the fallen man is down, the knockout plays again: slower, closer, between black bars
-    if (over && !rs.replayed && sc.endT > 1.45) { rs.replayed = true; const k = rs.tape.findIndex((q) => q.ko); if (k >= 0) rs.rp = { seg: rs.tape.slice(Math.max(0, k - 40), k + 100), u: 0, ko: Math.min(40, k) }; }
+    if (over && !rs.replayed && sc.endT > 1.45) {
+      rs.replayed = true; const k = rs.tape.findIndex((q) => q.ko);
+      if (k >= 0) {
+        const seg = rs.tape.slice(Math.max(0, k - 40), k + 100);
+        // the replay's view, worked out once for every frame of it: as close as 2.4 while both men, heads and all, stay in the picture.
+        // It pulls back ahead of time (looking 24 frames on) when a man reels or goes over (his head swings back with him, about
+        // 140 units out at a quarter turn), eased so it never jumps, and centred between them within the room the frame leaves.
+        const behind = (p) => Math.max(44, Math.max(0, -(p.hx + Math.sin(p.lean) * 46 + Math.sin(p.lean + p.head) * 13)) + 36 + Math.sin(Math.min(1.5, Math.abs(p.rot || 0))) * 140);
+        const ext = seg.map((q) => [q.P.pos - behind(q.pp), q.E.pos + behind(q.ep)]), n = seg.length, room = W - 12;
+        const Rf = ext.map(([a, b]) => Math.min(2.4, room / Math.max(1, b - a)));
+        const win = (arr, i0, i1, f) => { let v = f === 'min' ? 1e9 : 0, c = 0; for (let j = Math.max(0, i0); j <= Math.min(n - 1, i1); j++) { v = f === 'min' ? Math.min(v, arr[j]) : v + arr[j]; c++; } return f === 'min' ? v : v / c; };
+        const Rq = Rf.map((_, i) => win(Rf, i - 6, i + 24, 'min')), Rs = Rq.map((_, i) => win(Rq, i - 6, i + 6, 'avg'));
+        const Cm = ext.map(([a, b]) => (a + b) / 2), Cs = Cm.map((_, i) => win(Cm, i - 12, i + 12, 'avg'));
+        const Cc = Cs.map((c, i) => { const half = room / 2 / Rs[i]; return clamp(c, ext[i][1] - half, ext[i][0] + half); });      // never so far off-centre that a man leaves
+        rs.rp = { seg, u: 0, ko: Math.min(40, k), Rs, Cc };
+      }
+    }
     // the blow slower than it happened; the fall (already slow) a little faster, down to the floor
     if (rs.rp) { rs.rp.u += dR * (rs.rp.u < rs.rp.ko + 12 ? 36 : 84); if (rs.rp.u < rs.rp.seg.length) { replayFrame(sc, ctx, rs); return; } rs.rp = null; }
 
@@ -930,8 +947,8 @@
     sc.fx.forEach((q) => { place(q, mr, hr); burst(q, T); });
     // callouts that say what just happened
     const call = (text, col, who) => rs.calls.push({ text, col, who, at: rs.clock });
-    if (sc.cuts > rs.cnt.cuts) call('COUNTER!', '#ffd23a', 1);
-    if (sc.broken > rs.cnt.broken) call('GUARD BREAK!', '#ec5550', 0);
+    if (sc.cuts > rs.cnt.cuts && !sc.msg) call('COUNTER!', '#ffd23a', 1);      // not over a hint line: the line says it to a newcomer
+    if (sc.broken > rs.cnt.broken && !sc.msg) call('GUARD BREAK!', '#ec5550', 0);
     rs.cnt.cuts = sc.cuts; rs.cnt.broken = sc.broken;
     if (E0.st !== rs.eSt) { if (E0.st === 'recoil' && !sc.msg) call('OPEN!', '#ffd23a', 1); rs.eSt = E0.st; }
     record(rs, shot(false));
@@ -998,7 +1015,7 @@
         ctx.fillStyle = '#04030a'; for (let r = 0; r < 7; r++) ctx.fillRect(x - 8 + r, y + r - 1, 17 - r * 2, 3);
         ctx.fillStyle = Math.floor(rs.clock * 8) % 2 ? '#ffd23a' : '#fff4a8'; for (let r = 0; r < 6; r++) ctx.fillRect(x - 6 + r, y + r, 13 - r * 2, 1);
       }
-      if (sc.count >= 2 && T - sc.countT < 0.7) { const pop = rs.clock - rs.countAt < 0.09; text(ctx, sc.count + ' HITS', 180, C.oy + (pop ? 104 : 108), pop ? 4 : 3, pop ? '#fff4a8' : '#ffd23a'); }
+      if (sc.count >= 2 && T - sc.countT < 0.7) { const pop = rs.clock - rs.countAt < 0.09, k = pop ? 4 : 3, s = sc.count + ' HITS'; text(ctx, s, 8 + s.length * 3 * k, pop ? 50 : 52, k, pop ? '#fff4a8' : '#ffd23a'); }      // your hits in a row: under your bar, on your side, clear of the hint line and the callouts
       if (sc.note && T - sc.note.t < 0.5 && rs.me && rs.him) { const a = (T - sc.note.t) / 0.5; text(ctx, 'MISS', clamp((rs.me.top[0] + rs.him.top[0]) / 2, 30, 330), Math.min(rs.me.top[1], rs.him.top[1]) - 18 - a * 8, 2, '#e6e6f0'); }
       if (sc.msg) { const ls = sc.msg.text.split('|'), w = Math.max(...ls.map((l) => l.length)) * 12 + 14; ctx.globalAlpha = 0.55; ctx.fillStyle = '#04030a'; ctx.fillRect(Math.round(180 - w / 2), C.oy + 130, w, ls.length * 18 + 8); ctx.globalAlpha = 1; ls.forEach((l, i) => text(ctx, l, 180, C.oy + 136 + i * 18, 2, '#fff8ea')); }      // on a quiet dark band, so the lamp behind does not get in the way
       rs.calls = rs.calls.filter((c) => rs.clock - c.at < 0.8);
@@ -1014,7 +1031,7 @@
       text(ctx, 'HIS GUARD IS UP TOO.', 180, y + 142, 2, '#e6e6f0'); text(ctx, 'HIT HIM WHEN HE STAGGERS,', 180, y + 160, 2, '#e6e6f0');
       text(ctx, 'MISSES, OR WINDS UP.', 180, y + 178, 2, '#e6e6f0'); text(ctx, 'KEYS: ARROWS, DOWN, SPACE', 180, y + 208, 2, '#9494a8');
       if (Math.floor(T * 2.2) % 2 === 0) text(ctx, 'TAP TO FIGHT', 180, y + 276, 3, '#fff8ea');
-      text(ctx, 'VERSION 10', 180, VH - 96, 1, '#9494a8', null);
+      text(ctx, 'VERSION 11', 180, VH - 96, 1, '#9494a8', null);
     }
     if (sc.state === 'won' || sc.state === 'lost') {
       const a = sc.endT, won = sc.state === 'won';

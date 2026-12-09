@@ -53,6 +53,7 @@
 
   let current = null, started = false, level = 1, fights = 0;
   const seen = { open: 0, big: false, bounce: 0, winds: 0, miss: 0, far: 0 };      // how often each thing has been explained
+  const hints = () => !S.fixed || !!window.__ffHints;      // the lines are for people; a test can ask for them (tools/dev/fighthints.py)
 
   class Fight extends Phaser.Scene {
     constructor() { super('fight'); }
@@ -103,7 +104,7 @@
     }
 
     tapPunch() { if (this.state === 'playing' && this.wait <= 0) { this.buf = BUF; this.touchPunch = this.t; } }
-    say(text, secs) { this.msg = { text, t: secs || 2.2, life: secs || 2.2 }; }
+    say(text, secs, untilHit) { this.msg = { text, t: secs || 2.2, life: secs || 2.2, untilHit: !!untilHit }; }      // untilHit: a line that asks for a punch goes once the punch lands
     spark(type, who, big) { this.fx.push({ type, side: who.side, a: 0, life: type === 'ko' ? 1.2 : big ? 0.42 : 0.3, big: !!big, seed: Math.floor(this.rand() * 1000) }); }
     set(f, st, dur, kind) { f.st = st; f.t = 0; f.dur = dur || 0; f.kind = kind || ''; f.done = false; f.landed = false; }
     push(f, v) { f.vel += v * f.side; }      // a shove away from the other man
@@ -137,7 +138,7 @@
       if (E.st === 'ko') return;
       if (this.gap() > REACH) {      // too far away: it hits air
         P.combo = 0; this.air += 1; this.note = { who: -1, t: this.t };
-        if (!S.fixed && E.st !== 'reel' && (seen.far += 1) <= 2) this.say('TOO FAR. STEP IN FIRST.', 1.4);
+        if (hints() && E.st !== 'reel' && (seen.far += 1) <= 2) this.say('TOO FAR. STEP IN FIRST.', 1.4);
         return;
       }
       const open = E.st === 'recoil' || E.st === 'miss' || E.st === 'stun' || E.st === 'hit' || E.st === 'windup';
@@ -147,11 +148,12 @@
         E.guardT = this.t; this.push(E, 12); this.push(P, 32);
         if (E.st === 'guard') E.counter = E_COUNTER;
         this.spark('guard', E); S.sfx('guard');
-        if (!S.fixed && (seen.bounce += 1) <= 2) this.say('HIS GUARD IS UP. WAIT.', 1.6);
+        if (hints() && (seen.bounce += 1) <= 2) this.say('HIS GUARD IS UP. WAIT.', 1.6);
         return;
       }
       const cut = E.st === 'windup';
       P.landed = true; P.combo += 1; this.comboT = 0.7; this.blockedRow = 0;
+      if (this.msg && this.msg.untilHit) this.msg = null;      // done what it asked: the line makes way for what the punch did (COUNTER!)
       this.count = cut || this.t - this.countT > 0.8 ? 1 : this.count + 1; this.countT = this.t;
       const last = kind === 'hook';
       if (this.hurt(E, P_DMG[kind] + (cut ? 3 : 0))) { this.spark('hit', E, true); S.sfx('big'); return; }
@@ -172,7 +174,7 @@
         if (big) E.lastBig = true;
         if (last) {
           this.set(E, 'miss', big ? E_MISSBIG : E_MISS, big ? 'big' : ''); this.blockedRow = 0;
-          if (!S.fixed && (seen.miss += 1) <= 3) this.say('HE MISSED. STEP IN, HIT!', 1);
+          if (hints() && (seen.miss += 1) <= 3) this.say('HE MISSED. STEP IN, HIT!', 1, true);
         }
         return;
       }
@@ -185,7 +187,7 @@
           this.spark('crack', P, true); S.sfx('crack'); this.freeze = 0.12; this.shake = 7;
           if (this.hurt(P, D_BREAK + K.dmg)) return;
           this.set(P, 'stun', P_BROKEN); P.block = false; this.push(P, 110); E.follow = 2;
-          if (!seen.big && !S.fixed) { seen.big = true; this.say('THE BIG ONE BREAKS A GUARD.|HIT HIM FIRST, OR STEP BACK', 3); }
+          if (!seen.big && hints()) { seen.big = true; this.say('THE BIG ONE BREAKS A GUARD.|HIT HIM FIRST, OR STEP BACK', 3); }
         } else {
           this.spark('hit', P, true); S.sfx('big'); this.freeze = 0.14; this.shake = 9;
           if (this.hurt(P, D_BIG + K.dmg)) return;
@@ -197,7 +199,7 @@
         this.blocks += 1; P.guardT = this.t; this.spark('guard', P); S.sfx('guard');
         if (last) {
           this.blockedRow += 1;
-          if (E.stagger) { this.set(E, 'recoil', K.open); this.push(E, 30); if (!S.fixed && (seen.open += 1) <= 3) this.say('HE IS OPEN. PUNCH!', 0.8); }
+          if (E.stagger) { this.set(E, 'recoil', K.open); this.push(E, 30); if (hints() && (seen.open += 1) <= 3) this.say('HE IS OPEN. PUNCH!', 0.8, true); }
         }
         return;
       }
@@ -217,7 +219,7 @@
       if (E.hp < 50) big += 0.08;
       if (R() < Math.min(0.85, big)) {
         const fury = E.hp < 25 ? 0.14 : E.hp < 50 ? 0.07 : 0;
-        this.set(E, 'windup', K.wind - fury); S.sfx('wind'); if (!S.fixed && (seen.winds += 1) <= 3) this.say('HIT HIM NOW!', 0.9);
+        this.set(E, 'windup', K.wind - fury); S.sfx('wind'); if (hints() && (seen.winds += 1) <= 3) this.say('HIT HIM NOW!', 0.9, true);
       } else this.series(1 + Math.floor(R() * K.most));
     }
     series(n) {
