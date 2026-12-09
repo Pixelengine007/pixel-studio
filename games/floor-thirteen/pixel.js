@@ -470,7 +470,7 @@
   // ---------- the start: the hotel's front at night in the rain (the title picture); when the night starts it opens down the middle like a doll's house ----------
   function buildFacade(H) {      // drawn in screen space: the hotel's red-brick front between darker neighbours, the street above the words at the bottom
     const fbF = Buf(W, H, true), g = kit(fbF, 0, 0, 1), R = (x, y, w, hh, ramp, sh) => g.rect(x, y, w, hh, ramp, sh, 0, 1), fl = Math.floor;
-    const TOP = 200, ST = H - 156, GF = Math.round(Math.max(30, (ST - TOP) * 0.1)), SH = (ST - GF - TOP) / NF, X0 = 64, X1 = 296, BAY0 = 157, BAY1 = 203;      // roof line, street line, ground floor, storey height, the front's sides, the middle bay
+    const TOP = 200, ST = H - 168, GF = Math.round(Math.max(30, (ST - TOP) * 0.1)), SH = (ST - GF - TOP) / NF, X0 = 64, X1 = 296, BAY0 = 157, BAY1 = 203;      // roof line, street line, ground floor, storey height, the front's sides, the middle bay
     R(0, BY, W, ST + 4 - BY, 'skyA', (px, py) => (py < BY + 60 ? 1 : py < ST - 200 ? 2 : 3));      // the night behind (the title's sky above stays the hotel's own)
     for (let k = 0; k < 70; k++) R(hash(k, 171) * W, BY + 4 + hash(k, 172) * 150, 1, 1, 'white', hash(k, 173) > 0.6 ? 5 : 3);
     g.ell(326, BY + 104, 15, 15, 'skyB', 1, 0, 1); g.ell(326, BY + 104, 11, 11, 'cream', (px, py, nx, ny) => (nx * 0.5 - ny * 0.6 > -0.25 ? 5 : 4), 0, 1); g.ell(322, BY + 101, 2.4, 2, 'cream', 3, 0, 1);      // the moon over the neighbours
@@ -944,9 +944,9 @@
     { const k = clamp((sc.dawnLeft === undefined ? RU.DAWN : sc.dawnLeft) / RU.DAWN, 0, 1); text(ctx, 'DAWN', 256, 12, 2, PALE, '#04030a', 'left'); fill(ctx, '#04030a', 304, 11, 46, 14); fill(ctx, '#262038', 306, 13, 42, 10); fill(ctx, sc.dawnLeft < 30 ? '#ec5550' : '#e29a1c', 306, 13, Math.round(42 * k), 10); }
     if (sc.state === 'ready') {
       text(ctx, 'FLOOR', 180, 82, 3, PALE, '#04030a'); text(ctx, 'THIRTEEN', 180, 106, 6, GOLD, '#480c1c'); text(ctx, 'CHAPTER ONE', 180, 150, 2, '#c9bc9c', '#04030a');      // the title in the night sky over the roof, no box
-      const y = H - 150; ctx.globalAlpha = 0.82; fill(ctx, '#04030a', 0, y - 6, 360, 80); ctx.globalAlpha = 1; fill(ctx, '#6e360a', 0, y - 7, 360, 1); fill(ctx, '#6e360a', 0, y + 74, 360, 1);
+      const y = H - 162; ctx.globalAlpha = 0.82; fill(ctx, '#04030a', 0, y - 6, 360, 94); ctx.globalAlpha = 1; fill(ctx, '#6e360a', 0, y - 7, 360, 1); fill(ctx, '#6e360a', 0, y + 88, 360, 1);
       text(ctx, 'THERE IS NO FLOOR THIRTEEN', 180, y + 2, 2, '#ec5550', null);
-      ['YOU DRIVE THE LIFT TONIGHT.', 'A LIT DOOR: A REAL GUEST.', 'ONE RINGS FROM THE DARK.'].forEach((s, k) => text(ctx, s, 180, y + 22 + k * 17, 2, PALE, null));
+      ['YOU DRIVE THE LIFT TONIGHT.', 'A LIT DOOR: A REAL GUEST.', 'ONE RINGS FROM THE DARK.', 'SIX GUESTS, THEN THE LOBBY.'].forEach((s, k) => text(ctx, s, 180, y + 22 + k * 17, 2, PALE, null));
       panel(ctx, 56, H - 62, 248, 37); text(ctx, touch ? 'TAP TO START' : 'CLICK TO START', 180, H - 54, 3, Math.sin(t * 4) > -0.3 ? GOLD : '#aa6010', null);
       return;
     }
