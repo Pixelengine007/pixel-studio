@@ -238,10 +238,10 @@
     hookCock: P({ hx: -1, hy: 68, lean: 0.1, tw: -0.6, nf: [8, 117], ff: [28, 121] }),
     hook: P({ hx: 10, hy: 67, lean: 0.26, tw: 1, nf: [62, 126], ff: [22, 120], na: -12, hn: 7, head: 0.22 }),      // the shoulder turns over, the fist comes round at head height
     hookThru: P({ hx: 11, hy: 66, lean: 0.34, tw: 1, nf: [46, 127], ff: [22, 119], na: -11, hn: 8, head: 0.26 }),
-    wind: P({ hx: -6, hy: 66, lean: -0.08, tw: -1, nf: [-26, 122], ff: [36, 118], head: 0.12, fa: 16, na: -18, hf: 2 }),
+    wind: P({ hx: -4, hy: 66, lean: -0.02, tw: -1, nf: [-26, 122], ff: [34, 108], head: 0.12, fa: 16, na: -18, hf: 2 }),      // the lead hand low and out, measuring: his face is open while he winds up
     swing: P({ hx: 9, hy: 66, lean: 0.34, tw: 1, nf: [68, 125], ff: [22, 114], fa: 21, na: -13, hn: 8, head: 0.18, mouth: 1 }),
     swingThru: P({ hx: 11, hy: 63, lean: 0.46, tw: 1, nf: [48, 98], ff: [20, 108], fa: 21, na: -11, hn: 8, head: 0.14 }),
-    recoil: P({ hx: -8, hy: 69, lean: -0.16, head: -0.18, ff: [30, 126], nf: [-2, 112], fa: 12, fl: 3, na: -18, eye: 1, mouth: 1 }),      // thrown off balance by a guard: weight back, arms out
+    recoil: P({ hx: -3, hy: 69, lean: -0.01, head: -0.1, ff: [28, 104], nf: [-4, 108], fa: 13, fl: 3, na: -18, eye: 1, mouth: 1 }),      // thrown off balance by a guard: the weight on the back foot, both hands down and out, the face open (and within a step of a punch)
     hit: P({ hx: -3, hy: 68, lean: 0.02, head: -0.12, ff: [27, 113], nf: [13, 111], fa: 16, na: -16, eye: 1, mouth: 1 }),      // the guard drops; the snap is added in poseOf
     stunA: P({ hx: -4, hy: 63, lean: 0.02, head: 0.34, ff: [21, 100], nf: [9, 98], fa: 15, na: -15, eye: 1 }),      // rubber legs: the knees go
     stunB: P({ hx: 1, hy: 59, lean: 0.16, head: 0.3, ff: [25, 97], nf: [13, 95], fa: 18, na: -13, eye: 1 }),
@@ -261,14 +261,17 @@
     koFall: P({ hx: -2, hy: 46, lean: -0.24, head: -0.3, ff: [6, 76], nf: [-6, 72], fa: 22, na: 6, nl: 2, eye: 1, mouth: 1 }),
     down: P({ hx: 0, hy: 56, lean: -0.04, head: 0.04, ff: [-3, 108], nf: [-5, 76], fa: 10, fl: -1, na: 2, nl: 1, eye: 1, mouth: 1 }),
   };
+  // One full step in behind a punch (see strike() in poseOf and posed() in frame()): the front foot forward, the hips over it,
+  // the shoulders leaning into it, the rear heel up, the knees a little bent; the hand that is not punching goes along with the shoulders.
+  const STEP = { fa: 16, hx: 15, lean: 0.1, hn: 3, hy: -2, fist: [19, -3] };      // fist: how far the other hand moves with the shoulders (else the arm folds back)
   // In test runs the stored poses are locked, so anything that tries to change one fails loudly instead of slowly bending the men.
   if (window.Studio && window.Studio.fixed) Object.values(POSE).forEach((q) => { Object.values(q).forEach((v) => { if (Array.isArray(v)) Object.freeze(v); }); Object.freeze(q); });
   // the moment he lets the big punch go: coiled as far as he goes (q how far, sh the shaking of a man holding it in)
   function coiled(g, c, q, sh) {
     const w = mix(g, POSE.wind, c);
-    w.hx += -3 * q + sh * 0.7 * q; w.lean -= 0.06 * q; w.hy -= 2.5 * q; w.head += 0.06 * q; w.hn += 3 * q;
+    w.hx += -1.5 * q + sh * 0.7 * q; w.lean -= 0.03 * q; w.hy -= 2.5 * q; w.head += 0.06 * q; w.hn += 3 * q;
     w.nf = [w.nf[0] - 6 * q, w.nf[1] + 6 * q + sh * 0.8];      // the fist goes further back and up
-    w.ff = [w.ff[0] + 7 * q, w.ff[1] + 2 * q];      // the lead hand reaches out, measuring
+    w.ff = [w.ff[0] + 7 * q, w.ff[1] - 2 * q];      // the lead hand reaches out low, measuring
     return w;
   }
   // the pose of a fighter this instant. rs is what the picture remembers about him (how far his guard is up, how far he is walking).
@@ -284,10 +287,46 @@
       ff: [G.ff[0] + sway * 0.8 + roll * 0.8 + paw * 9, G.ff[1] - hop * 0.8 + roll * 0.5 - paw * 2], nf: [G.nf[0] + sway * 0.5 - roll * 0.5, G.nf[1] - hop * 0.6 - roll * 0.3], hf: hop * 1.6, hn: hop * 1.6 });
     if (tired) { g.hy -= 2 + pa * 1.3; g.head += 0.1; g.lean += 0.04; }      // worn out: lower, head down, chest heaving (the fists stay where they were)
     // a fist stops at the other man's face: closer in, the arm stays bent
-    const D = sc.e.pos - sc.p.pos, lim = (q, far) => { const k = far ? 'ff' : 'nf', mx = D - (D > sc.num.reach ? 46 : 15);      // out of reach it stops well short, so a miss looks like a miss
+    const D = sc.e.pos - sc.p.pos, lim = (q, far, short) => { const k = far ? 'ff' : 'nf', mx = D - (short || D > sc.num.reach ? 46 : 15);      // out of reach it stops well short, so a miss looks like a miss
       if (q[k][0] <= mx) return q; const r = Object.assign({}, q); r[k] = [mx, q[k][1]]; r.hx = q.hx - (q[k][0] - mx) * 0.4; return r; };
-    const ext = (kind) => lim(POSE[kind === 'jab' ? 'jab' : kind === 'cross' ? 'cross' : 'hook'], kind === 'jab');
-    let p, trail = null, tk = '';
+    // Where a punch in reach ends, worked out from the other man as he was last drawn (rs.foe): one that lands ends on his face where it
+    // is this moment (leaning back, bent, snapped back by the blow), one he blocks ends on the fist in front of that face. If the face is
+    // further than the arm reaches, the puncher steps in behind it: the front foot forward, hips and shoulders after it (as far as needed).
+    // The rules decide when the fist arrives; until then the picture reads the same signs the rules will (is he open? is your guard up?).
+    // Measured with tools/dev/fightcontact.py: before this, a jab that landed on a man thrown back by your guard stopped some 23 units
+    // short of his face (at his outstretched fist), while he reacted to a blow in the face.
+    const foe = rs.foe, tgt = his ? sc.p : sc.e, OPEN = { recoil: 1, miss: 1, stun: 1, hit: 1, windup: 1, ko: 1 };
+    // once the rules have settled the punch, what they decided (his: the blow or the block on you came last); before that, the signs they will read
+    const missed = f.done && (his ? f.missed : !f.landed);      // it hit air: it stays short even if the two come closer while it comes back
+    // and before it arrives: will he still be in reach then? (a man shoved away can be out of it by the time the fist gets there;
+    // the rules' shoves die out at 8 a second)
+    const due = f.st === 'swing' ? E_SWING : tell, left = Math.max(0, due - t), gapRate = (sc.e.vel - sc.p.vel) * (1 - Math.exp(-8 * left)) / 8 + (sc.e.walk - sc.p.walk) * left;
+    const outOfReach = !f.done && (f.st === 'punch' || f.st === 'swing') && D + gapRate > sc.num.reach;
+    const lands = f.st === 'swing' || (f.done ? (his ? tgt.hurt >= tgt.guardT : f.landed) : his ? !(tgt.st === 'guard' && tgt.block) : !!OPEN[tgt.st]);
+    const shoulder = (q, far) => { const s = Math.sin(q.lean), c = Math.cos(q.lean), b = far ? 3.5 - q.tw * 5 : -3 + q.tw * 6; return [q.hx + s * 39 + c * b, q.hy + c * 39 - s * b]; };      // as fighter() places it
+    const strike = (q, far, onGuard) => {
+      if (!foe || missed || outOfReach || D > sc.num.reach || (foe.rot || 0) > 0.05) return lim(q, far, missed || outOfReach);
+      const k = far ? 'ff' : 'nf', kS = LOOK[his ? 1 : 0].k, lt = LOOK[his ? 0 : 1], rS = 5.5 * kS, rT = 5.5 * lt.k;
+      const L = foe.lean, H = L + foe.head, hx = foe.hx + Math.sin(L) * 46 + Math.sin(H) * 13, hy = foe.hy + Math.cos(L) * 46 + Math.cos(H) * 13;
+      let ty = q[k][1] + clamp(hy - 3 - q[k][1], -12, 8), tx = D - (hx + Math.cos(H) * 9.5 * lt.hk) - rS + 5;      // the fist's front 5 units into the face
+      if (!(onGuard === undefined ? lands : !onGuard)) {      // on his guard: the first of his fists in the way, met at its front; none in the way: the nearer one
+        const rr = rS + rT - 2.5; let bx = null, by = ty;
+        [foe.ff, foe.nf].forEach((g) => { const dy = ty - g[1]; if (Math.abs(dy) < rr) { const x = D - g[0] - Math.sqrt(rr * rr - dy * dy); if (bx === null || x < bx) bx = x; } });
+        if (bx === null) { const g = Math.abs(ty - foe.ff[1]) < Math.abs(ty - foe.nf[1]) ? foe.ff : foe.nf; by = g[1] + Math.sign(ty - g[1]) * rr * 0.5; bx = D - g[0] - rr * 0.87; }
+        if (bx < tx) { tx = bx; ty = by; }
+      }
+      const r = Object.assign({}, q); r.lw = 0;
+      if (tx <= q[k][0]) r.hx = q.hx - (q[k][0] - tx) * 0.4;      // closer in: the arm stays bent, the body leans back a touch
+      else {      // r.lw: how far he steps in (see STEP: 1 is the front foot 16 units forward, the hips 15, the shoulders leaning 0.1 more)
+        const ok = (w) => { const sh = shoulder({ hx: q.hx + STEP.hx * w, hy: q.hy + STEP.hy * w, lean: q.lean + STEP.lean * w, tw: q.tw }, far); return Math.hypot(tx - sh[0], ty - sh[1]) <= 44.5; };
+        let lo = 0, hi = 1.15;      // at most a long step: further than that the fist arrives a little short (still on the face, see the 5 above)
+        if (ok(0)) hi = 0; else if (ok(hi)) for (let i = 0; i < 9; i++) { const m = (lo + hi) / 2; if (ok(m)) hi = m; else lo = m; }
+        r.lw = hi;
+      }
+      r[k] = [tx, ty]; return r;
+    };
+    const ext = (kind) => strike(POSE[kind === 'jab' ? 'jab' : kind === 'cross' ? 'cross' : 'hook'], kind === 'jab');
+    let p, trail = null, tk = '', lw = 0;
     switch (f.st) {
       case 'punch': {
         // A punch: a dip back (his is long, so you can see it coming; yours lasts two frames), then the fist speeds up all the way
@@ -302,27 +341,31 @@
           const u = (t - a) / (tell - a); p = mix(C, E, out(u)); p[arm] = path(t);      // the body leads, the fist follows
           p[arm === 'ff' ? 'smF' : 'smN'] = Math.sin(Math.PI * u);
           trail = [1, 2, 3].map((n) => path(t - n / 60)); tk = arm === 'ff' ? 'trF' : 'trN';
-        } else if (hook && t < tell + 0.09) p = mix(E, POSE.hookThru, out((t - tell) / 0.09));
-        else if (t < tell + hold) p = E;
-        else { const st = hook ? tell + 0.09 : tell + hold; p = mix(hook ? POSE.hookThru : E, g, over((t - st) / (d - st))); }
+        } else if (t < tell + hold) p = E;      // on the face (the rules settle it in this moment, and a hit holds it there)
+        else if (hook && t < tell + hold + 0.09) p = mix(E, POSE.hookThru, out((t - tell - hold) / 0.09));      // then the hook follows through (until version 11 it left the face before the blow was settled)
+        else { const st = hook ? tell + hold + 0.09 : tell + hold; p = mix(hook ? POSE.hookThru : E, g, over((t - st) / (d - st))); }
+        { const W = E.lw || 0, w0 = rs.lw0 || 0, st = hook ? tell + hold + 0.09 : tell + hold; lw = t < tell ? w0 + (W - w0) * ease(t / tell) : t < st ? W : W * (1 - ease((t - st) / Math.max(0.05, d - st))); }
         break;
       }
       case 'recoil': {
         const u = t / d, w = Math.sin(t * 17) * 0.05;
-        p = u < 0.2 ? mix(POSE.jab, POSE.recoil, ease(u / 0.2)) : u < 0.72 ? P(Object.assign({}, POSE.recoil, { lean: POSE.recoil.lean + w, hx: POSE.recoil.hx - Math.abs(w) * 20 })) : mix(POSE.recoil, g, ease((u - 0.72) / 0.28));
+        const met = rs.kind === 'jab' || !rs.kind ? strike(POSE.jab, true, true) : strike(POSE[rs.kind === 'cross' ? 'cross' : 'hook'], false, true);      // the punch as it met his guard
+        p = u < 0.2 ? mix(met, POSE.recoil, ease(u / 0.2)) : u < 0.72 ? P(Object.assign({}, POSE.recoil, { lean: POSE.recoil.lean + w, hx: POSE.recoil.hx - Math.abs(w) * 20 })) : mix(POSE.recoil, g, ease((u - 0.72) / 0.28));
         break;
       }
       case 'hit': p = mix(g, POSE.hit, Math.exp(-t * 3.2 / d)); break;      // the guard drops and comes back; the snap itself is added below
       case 'stun': { const s = mix(POSE.stunA, POSE.stunB, 0.5 + 0.5 * Math.sin(t * 5.5)); p = t < 0.34 ? mix(POSE.hit, s, ease(t / 0.34)) : t / d > 0.86 ? mix(s, g, ease((t / d - 0.86) / 0.14)) : s; break; }      // knocked back first, then swaying
-      case 'reel': p = mix(POSE.reel, g, ease((t / d - 0.5) / 0.5)); break;      // staggered (the rules shove him back; his walking feet step under him)
+      case 'reel': { const r = mix(POSE.reel, g, ease((t / d - 0.5) / 0.5)); p = t < 0.18 ? mix(POSE.hit, r, ease(t / 0.18)) : r; break; }      // the blow first (held while the hit holds the fight), then staggered back (the rules shove him; his feet step under him)
       case 'floored': p = t / d < 0.2 ? mix(POSE.hit, POSE.floored, out(t / d / 0.2)) : mix(POSE.floored, g, ease((t / d - 0.55) / 0.45)); p.hy -= 4 * Math.sin(Math.PI * sat(t / 0.4)); break;      // rocked: the knees dip, he stays on the floor
       case 'windup': p = coiled(g, out(t / 0.24), sat(t / d), Math.sin(t * 46)); break;      // he coils tighter the longer he holds it
       case 'swing': {
         // the big punch goes over the top: up past his own head and down onto yours, his whole weight behind it
-        const W0 = coiled(g, 1, 1, 0), sw = lim(POSE.swing, false), ctl = [W0.nf[0] + 26, sw.nf[1] + 56];
+        const W0 = coiled(g, 1, 1, 0), sw = strike(POSE.swing, false), ctl = [W0.nf[0] + 26, sw.nf[1] + 56];
         const path = (tt) => bez(W0.nf, ctl, sw.nf, Math.pow(sat(tt / E_SWING), 1.5));
         if (t < E_SWING) { const u = t / E_SWING; p = mix(W0, sw, out(u)); p.nf = path(t); p.smN = Math.sin(Math.PI * u); trail = [1, 2, 3, 4].map((n) => path(t - n / 60)); tk = 'trN'; }
-        else { const u = (t - E_SWING) / (d - E_SWING); p = u < 0.3 ? mix(sw, POSE.swingThru, out(u / 0.3)) : mix(POSE.swingThru, g, over((u - 0.3) / 0.7)); }
+        else if (t < E_SWING + 0.03) p = sw;      // on you a moment (the rules settle it now, and a hit holds it there), then through
+        else { const u = (t - E_SWING - 0.03) / (d - E_SWING - 0.03); p = u < 0.3 ? mix(sw, POSE.swingThru, out(u / 0.3)) : mix(POSE.swingThru, g, over((u - 0.3) / 0.7)); }
+        { const W = sw.lw || 0, w0 = rs.lw0 || 0, st = E_SWING + 0.03; lw = t < E_SWING ? w0 + (W - w0) * ease(t / E_SWING) : t < st ? W : W * (1 - ease((t - st) / Math.max(0.05, d - st))); }
         break;
       }
       case 'miss': { const u = t / d, big = f.kind === 'big', m = big ? POSE.missBig : POSE.miss, w = Math.sin(t * 13) * 0.04; p = u < 0.16 ? mix(lim(big ? POSE.swing : POSE.cross, false), m, out(u / 0.16)) : u < 0.74 ? P(Object.assign({}, m, { lean: m.lean + w, hx: m.hx + w * 30 })) : mix(m, g, ease((u - 0.74) / 0.26)); break; }      // he has hit air and stumbles after his own fist
@@ -355,6 +398,8 @@
     // (a straight punch held out for a moment). Changing that one bent every later jab and cross a little more (fixed 8 Dec 2026).
     p = Object.assign({}, p);
     if (trail) p[tk] = trail;
+    p.lw = lw;      // how far he steps in behind his punch this moment (frame() adds the step)
+    p.aimed = f.st === 'punch' ? (f.kind === 'jab' ? 'ff' : 'nf') : f.st === 'swing' ? 'nf' : '';      // that fist is placed where the punch ends; the step moves the other
     // a punch on the guard jolts it, and the arms give a little and come back
     const j = sat(1 - (T - f.guardT) / 0.2);
     if (j > 0 && f.st === 'guard' && his) { const w = j * (2 - j); p.hx -= 4 * w; p.head += 0.05 * w; p.lean -= 0.05 * w; p.ff = [p.ff[0] - 5 * w, p.ff[1] + 2 * w]; p.nf = [p.nf[0] - 4 * w, p.nf[1] + 2 * w]; p.eye = Math.max(p.eye, w > 0.6 ? 1 : 0); }
@@ -701,8 +746,14 @@
     { const q = Q(0, -13); for (let yy = -1; yy <= 1; yy++) for (let xx = -1; xx <= 1; xx++) px(Math.round(q[0]) + xx, Math.round(q[1]) + yy, RI.char, 1); }      // the socket
     const b0 = Q(0, 7); for (let y = -4; y <= 4; y++) for (let x = -5; x <= 5; x++) { const d = (x * x) / 23 + (y * y) / 13; if (d <= 1) px(Math.round(b0[0]) + x, Math.round(b0[1]) + y, d > 0.55 ? RI.gold : RI.cream, L.off ? 2 : 5); }
   }
-  // where a spark sits: on the guard, between face and fist, or on the face
-  function place(q, mr, hr) { if (q.pos) return; const v = q.side < 0 ? mr : hr, w = q.side < 0 ? hr : mr; q.pos = q.type === 'guard' ? [(v.fistF[0] + w.face[0]) / 2 + q.side * -6, v.fistF[1] + 2] : q.type === 'crack' ? [(v.face[0] + w.fistN[0]) / 2, (v.face[1] + w.fistN[1]) / 2 + 4] : [v.face[0], v.face[1]]; }
+  // where a spark sits: on the guard where the fist met it (the striking fist nearest the blocker's head, at its front),
+  // between face and fist for a broken guard, or on the face. (Until version 11 the guard's spark sat halfway between the
+  // blocker's fist and the striker's own face: once the view came close, in the air or on the striker's cheek.)
+  function place(q, mr, hr) {
+    if (q.pos) return; const v = q.side < 0 ? mr : hr, w = q.side < 0 ? hr : mr;      // v: the man struck, w: the man who struck
+    if (q.type === 'guard') { const d = (a) => Math.hypot(a[0] - v.head[0], a[1] - v.head[1]), fi = d(w.fistN) < d(w.fistF) ? w.fistN : w.fistF; q.pos = [fi[0] + q.side * 5 * Z, fi[1]]; }
+    else q.pos = q.type === 'crack' ? [(v.face[0] + w.fistN[0]) / 2, (v.face[1] + w.fistN[1]) / 2 + 4] : [v.face[0], v.face[1]];
+  }
   // The last moments are kept as poses and places, not as pictures, so the knockout can be drawn again from closer.
   function record(rs, s) { if (rs.tape.length > 600) return; rs.tape.push(s); if (!s.ko && rs.tape.length > 90) rs.tape.shift(); }
   function fxCopy(sc) { return sc.fx.map((q) => ({ type: q.type, side: q.side, a: q.a, life: q.life, big: q.big, seed: q.seed, pos: q.pos ? q.pos.slice() : null })); }
@@ -771,13 +822,14 @@
     const VH = sc.H; if (!C || C.VH !== VH) C = build(VH, ctx);
     const man = () => ({ st: '', t: 0, c0: 0, from: null, pose: null, step: 0, feet: null, still: 0, landed: true, drip: 0.5 });
     // a new fight (PLAY AGAIN restarts the same scene, so its clock going back is the sign) gets a fresh memory: its own replay, view and feet
-    if (!C.rs || C.rs.sc !== sc || sc.t < C.rs.T - 0.25) C.rs = { sc, pb: 0, T: sc.t, man: [man(), man()], z: 1.3, kick: 0, flash: 0, imp: 0, rays: [], dust: [], drops: [], clock: 0, last: performance.now(), thud: 0, countWas: 0, countAt: -9, kt: 1, ramp: 'slate', dim: 0, tape: [], rp: null, replayed: false, calls: [], cnt: { cuts: sc.cuts, broken: sc.broken }, eSt: sc.e.st, swayA: 0, swayP: 0, camD: 0, cx: (sc.p.pos + sc.e.pos) / 2 };
+    if (!C.rs || C.rs.sc !== sc || sc.t < C.rs.T - 0.25) C.rs = { sc, pb: 0, T: sc.t, man: [man(), man()], z: 1.3, kick: 0, flash: 0, imp: 0, rays: [], dust: [], drops: [], clock: 0, last: performance.now(), thud: 0, countWas: 0, countAt: -9, kt: 1, ramp: 'slate', dim: 0, tape: [], rp: null, replayed: false, calls: [], cnt: { cuts: sc.cuts, broken: sc.broken }, eSt: sc.e.st, swayA: 0, swayP: 0, camD: 0, cx: (sc.p.pos + sc.e.pos) / 2, eb: 0 };
     const rs = C.rs, T = sc.t, oy = C.oy, P0 = sc.p, E0 = sc.e, dT = clamp(T - rs.T, 0, 0.05); rs.T = T;
     // the picture's own clock runs on while a hit holds the fight still
     const now = performance.now(), dR = window.Studio.fixed ? 1 / 60 : clamp((now - rs.last) / 1000, 0, 0.05); rs.last = now; rs.clock += dR;
     const snap = !!window.__ffSnap;      // staged pictures only: settle the light and the view at once
     F32 = C.f32; FH = VH; STAMP = C.stamp; FIG = C.fig; FIG0 = FIDS;
     rs.pb += ((P0.st === 'guard' && P0.block ? 1 : 0) - rs.pb) * Math.min(1, dT * 22);
+    rs.eb += ((P0.st === 'punch' && E0.st === 'guard' && E0.pos - P0.pos <= sc.num.reach ? 1 : 0) - rs.eb) * Math.min(1, dT * 24);      // he covers up as your punch comes at his guard (the rules: it will bounce off)
     const Y = oy + FLOOR, wallEnd = Y - 28;
 
     // a hard hit: the picture jumps in, the wall flashes and lines fly out from the blow.
@@ -800,7 +852,7 @@
     // how far each man's head sticks out behind his feet in this frame's pose, plus room for the head itself: 12 units of head and 24 of air
     // (poseOf only reads, so asking it here as well as below is safe)
     const back = (f, n, blk) => { const p = rs.man[n].pose && !snap ? rs.man[n].pose : poseOf(f, sc, { block: blk, step: rs.man[n].step }); return Math.max(0, -(p.hx + Math.sin(p.lean) * 46 + Math.sin(p.lean + p.head) * 13)) + 36; };
-    const gap = E0.pos - P0.pos, bL = Math.max(44, back(P0, 0, rs.pb)), bR = Math.max(44, back(E0, 1, 0));
+    const gap = E0.pos - P0.pos, bL = Math.max(44, back(P0, 0, rs.pb)), bR = Math.max(44, back(E0, 1, rs.eb));
     const fit = 336 / (gap + 88), want = over ? 1.3 + (sc.endT < 1.5 ? 0.1 : 0.03) : Math.min(ZC, fit) + 0.08 * wind;
     rs.z += (want - rs.z) * (snap ? 1 : Math.min(1, dR * (over ? 3 : 6)));
     // never so close that a man thrown back is cut off: at most the view that holds both men and the room behind their backs.
@@ -854,7 +906,15 @@
     const posed = (f, n, block, x) => {
       const m = rs.man[n];
       m.step += ((Math.abs(f.walk) > 1 || Math.abs(f.vel) > 14 ? 1 : 0) - m.step) * Math.min(1, dT * 12);
-      let p = poseOf(f, sc, { block, step: m.step });
+      if (f.st === 'punch') m.kind = f.kind;      // the arm that threw the last punch (a punch thrown back off a guard starts from it)
+      if (m.st !== f.st || f.t < m.t - 0.001) m.lw0 = m.lw || 0;      // a new punch steps in from where the last one left him
+      let p = poseOf(f, sc, { block, step: m.step, foe: rs.man[1 - n].pose, kind: m.kind, lw0: m.lw0 });
+      // the step in behind a punch (how far: poseOf), never more than 0.3 of a full step in a frame
+      { const want = p.lw || 0, lim = 0.3 * Math.min(2, dR * 60); m.lw = snap ? want : (m.lw || 0) + clamp(want - (m.lw || 0), -lim, lim); }
+      if (m.lw > 0.002) {
+        const w = m.lw; p.hx += STEP.hx * w; p.hy += STEP.hy * w; p.lean += STEP.lean * w; p.fa += STEP.fa * w; p.hn = (p.hn || 0) + STEP.hn * w;
+        ['ff', 'nf'].forEach((k) => { if (k !== p.aimed) p[k] = [p[k][0] + STEP.fist[0] * w, p[k][1] + STEP.fist[1] * w]; });
+      }
       if (m.st !== f.st || f.t < m.t - 0.001) {
         if ((m.st === 'ko' || m.st === 'win') && f.st !== m.st) m.feet = null;      // a new fight: the feet start where the stance puts them
         m.from = m.pose; m.st = f.st; m.c0 = rs.clock; m.landed = !AIR[f.st];
@@ -862,6 +922,7 @@
       }
       m.t = f.t;
       if (!m.landed && f.t >= AIR[f.st]) { m.landed = true; const lie = f.st === 'ko'; puff(rs, x + (lie ? f.side * 60 * Z : 0), Y + 3, lie ? 12 : 5, f.side, lie); if (lie) rs.thud = 5; }      // and comes down again
+      if (sc.freeze > 0 && f.hurt !== T && !snap) m.c0 = Math.min(rs.clock, m.c0 + dR);      // the man who struck holds his blow while the hit holds the fight (on a knockout he turns to cheering at that very moment)
       const d = SOFT[f.st] || 0, u = d ? (rs.clock - m.c0) / d : 1;
       if (d && m.from && u < 1 && !snap) { const q = mix(m.from, p, ease(u)); q.eye = p.eye; q.mouth = p.mouth; q.bounce = 0; q.air = p.air; q.smN = p.smN; q.smF = p.smF; q.face = p.face; q.pant = p.pant; q.jig = p.jig; q.sq = p.sq; q.trN = p.trN; q.trF = p.trF; q.hair = p.hair; p = q; }
       p = feet(f, m, p, x);
@@ -897,7 +958,7 @@
       p.hy -= lift * 0.12;      // the body rises a little over a step
       return p;
     };
-    const pp = posed(P0, 0, rs.pb, px0), ep = posed(E0, 1, 0, ex0);
+    const pp = posed(P0, 0, rs.pb, px0), ep = posed(E0, 1, rs.eb, ex0);
     const qP = quiver(P0), qE = quiver(E0);
     const me = { X: px0 + qP, Y, f: 1, pose: pp, look: LOOK[0], T, hp: P0.hp }, him = { X: ex0 + qE, Y, f: -1, pose: ep, look: LOOK[1], T, hp: E0.hp };
     // the one who is hitting stands in front
@@ -1031,7 +1092,7 @@
       text(ctx, 'HIS GUARD IS UP TOO.', 180, y + 142, 2, '#e6e6f0'); text(ctx, 'HIT HIM WHEN HE STAGGERS,', 180, y + 160, 2, '#e6e6f0');
       text(ctx, 'MISSES, OR WINDS UP.', 180, y + 178, 2, '#e6e6f0'); text(ctx, 'KEYS: ARROWS, DOWN, SPACE', 180, y + 208, 2, '#9494a8');
       if (Math.floor(T * 2.2) % 2 === 0) text(ctx, 'TAP TO FIGHT', 180, y + 276, 3, '#fff8ea');
-      text(ctx, 'VERSION 11', 180, VH - 96, 1, '#9494a8', null);
+      text(ctx, 'VERSION 12', 180, VH - 96, 1, '#9494a8', null);
     }
     if (sc.state === 'won' || sc.state === 'lost') {
       const a = sc.endT, won = sc.state === 'won';
