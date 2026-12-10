@@ -14,9 +14,13 @@
   'use strict';
   const S = window.Studio, RES = 1, TAU = Math.PI * 2;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  const N = 12, NIGHTS = 7, NEED = 6, WALK = 110, NIGHT_LEN = 5.5, MORNING_LEN = 4.2, FEUDS0 = 3;
-  const DAY_LEN = (night) => 19 - night;                                  // seconds of daylight before night 1, 2, ... 7
-  const QUARRELS = [0, 1, 2, 2, 3, 3, 4, 4];                              // how many sharing pairs fall out in night 1..7
+  // version 21 (Thomas, 10 Dec 23:01: "Now it's to easy", after the badges made everyone's feuds plain): one feud more at the start
+  // (3 -> 4), one quarrel more on most nights, and the last three days a second shorter each. The first four days are as before, so
+  // the week is learnt as before and decided in its last nights. Measured in the decision log of 10 Dec 23:01.
+  const N = 12, NIGHTS = 7, NEED = 6, WALK = 110, NIGHT_LEN = 5.5, MORNING_LEN = 4.2, FEUDS0 = 4;
+  const DAYS = [0, 18, 17, 16, 15, 13, 12, 11];                         // seconds of daylight before night 1, 2, ... 7 (was 18 down to 12)
+  const DAY_LEN = (night) => DAYS[Math.max(1, Math.min(7, night))];
+  const QUARRELS = [0, 2, 3, 3, 4, 4, 5, 5];                              // how many sharing pairs fall out in night 1..7 (was 0, 1, 2, 2, 3, 3, 4, 4)
   const HW = 76, HH = 54, TOP = 92, FOREST = 30, ROW = 100, DOOR = HH / 2 + 12;        // FOREST: the band of trees above the village; DOOR: how far below a house's centre its door line (the lane) runs
   const COLS = [70, 180, 290], LANES_X = [125, 235];                      // house columns, and the two corridors between them
   // the twelve, by initial: the circles show the letter, the hearsay uses the name

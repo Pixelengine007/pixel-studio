@@ -1261,7 +1261,7 @@
       text(ctx, p.letter, lx, lyy, 1, p.state === 'home' ? PALE : '#ffffff', '#04030a');
     });
     // the title (CHAPTER ONE no longer lies over the end of HEARSAY) and the start button
-    const title = () => { band(ctx, 66); text(ctx, 'HEARSAY', 12, 10, 6, SNOW, '#0a0e1a', 'left'); text(ctx, 'CHAPTER', 348, 12, 2, DIMC, '#04030a', 'right'); text(ctx, 'ONE', 348, 30, 2, DIMC, '#04030a', 'right'); text(ctx, 'VERSION 20', 348, 52, 1, DIMC, '#04030a', 'right'); };
+    const title = () => { band(ctx, 66); text(ctx, 'HEARSAY', 12, 10, 6, SNOW, '#0a0e1a', 'left'); text(ctx, 'CHAPTER', 348, 12, 2, DIMC, '#04030a', 'right'); text(ctx, 'ONE', 348, 30, 2, DIMC, '#04030a', 'right'); text(ctx, 'VERSION 21', 348, 52, 1, DIMC, '#04030a', 'right'); };
     const start = (y) => { panel(ctx, 48, y, 264, 37); text(ctx, touch ? 'TAP TO START' : 'CLICK TO START', 180, y + 8, 3, Math.sin(t * 4) > -0.3 ? GOLD : '#aa6010', null); };
     if (sc.state === 'ready') {
       // only when the start screen cannot show the game (it always can): the old words
