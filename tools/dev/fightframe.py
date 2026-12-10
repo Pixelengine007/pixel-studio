@@ -1,6 +1,6 @@
 # Fist Fight: is anything of the men drawn off the screen or under the interface? Whole fights with the real rules, every frame
 # drawn, 300 frames after the end so the replay is in; each man's head, fists and feet from the test hook (window.__ffTrack).
-# usage: python3 tools/dev/fightframe.py <policy,policy> <runs>     (the page is 360 x 640: bars on top to y 46, buttons from y 566)
+# usage: python3 tools/dev/fightframe.py <policy,policy> <runs>     (the page is 360 x 640: bars on top to y 46, since version 14 the guard bars and the YOU and HIM labels to y 54; buttons from y 566)
 #   LEVEL=3 in front runs fight 3 (the test players start in fight 1 otherwise).
 import os, sys, collections
 sys.path.insert(0, '/home/claude/pixel-studio/tools')
@@ -26,11 +26,11 @@ with serve_repo() as base, sync_playwright() as p:
                     for j, rad in J.items():
                         x, y = r[j]; m = rad * Z
                         side = 'left edge' if x - m < 0 else 'right edge' if x + m > 360 else None
-                        top = 'the bars at the top' if (y - m < 46 and j == 'head') else None
+                        top = 'the bars at the top' if (y - m < 54 and j == 'head') else None
                         for where in (side, top):
                             if where:
                                 key = (kind, who, j, where); out[key] += 1
-                                over = max(0 - (x - m), (x + m) - 360) if where.endswith('edge') else 46 - (y - m)
+                                over = max(0 - (x - m), (x + m) - 360) if where.endswith('edge') else 54 - (y - m)
                                 if over > worst.get(key, (0, ''))[0]: worst[key] = (round(over, 1), st)
         print(f'{pol:10s} {runs} fights')
     b.close()

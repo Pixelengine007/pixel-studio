@@ -1,4 +1,5 @@
 # Test players on the fist fight: python3 fight.py <policy,policy> <runs> [level]   (env OFF = another family of seeds)
+# (version 14 on: the same rules for both men, so every rule check is made for both)
 # Every run starts again under our own stepping. Every frame is checked for bad numbers and impossible states.
 import sys, os
 sys.path.insert(0, '/home/claude/pixel-studio/tools')
@@ -13,28 +14,40 @@ RUN = """(pol) => {
     mashguard: (o, f) => ({ block: true, punch: f % 12 === 0 }), slowmash: (o, f) => ({ punch: f % 40 === 0, block: true }),
     wild: (o, f) => { const m = Math.floor(f / (80 + S.seed % 70)) % 4; const w = Math.floor(f / (23 + S.seed % 31)) % 5; return { block: m === 0 ? true : m === 1 ? false : m === 2 ? Math.floor(f / (9 + S.seed % 17)) % 2 === 0 : r() < 0.5, mx: w === 1 ? -1 : w === 3 ? 1 : 0, punch: r() < [0.008, 0.004, 0.03, 0.2][m] }; } };
   const ST = ['guard', 'punch', 'recoil', 'miss', 'hit', 'stun', 'reel', 'windup', 'swing', 'floored', 'ko', 'win'];
-  let was = null;
+  let was = null, holdUntil = 0; const wound = [-1, -1];
+  basic.holdmash = (o, f) => { if (f >= holdUntil) holdUntil = f + 1 + Math.floor(r() * 90); return { hold: (holdUntil - f) % 97 > 20 && r() < 0.98, block: r() < 0.6, mx: r() < 0.1 ? -1 : r() < 0.1 ? 1 : 0 }; };
+  // Since version 14 the same rules hold for both men, so every check is made for both (a: the man hurt, b: the other).
+  const cov = (f) => (f.st === 'guard' && f.block) || f.st === 'reel' || f.st === 'floored';
   while (A.status().state === 'playing' && f < 60 * 240) {
     const inp = (basic[pol] || A.policies[pol])(A.observe(), f); S.setInput(inp); S.step(1); f++;
-    const P = sc.p, E = sc.e;
+    const P = sc.p, E = sc.e, men = [P, E];
     if (was) {
-      if (P.hp > was.php || E.hp > was.ehp) bad.push('health went up');
-      // since 10 Dec a punch thrown while he was open lands as he covers up, and one thrown into his wind-up lands before his big punch does (P.saw)
-      if (E.hp < was.ehp && (was.est === 'guard' || was.est === 'punch' || was.est === 'reel' || was.est === 'swing') && !(P.saw && sc.k.lenient && ((was.est === 'guard' && was.et < 0.13) || (was.est === 'swing' && was.et < 0.12)))) bad.push('he was hurt while ' + was.est);
-      if (P.hp < was.php && was.pst === 'guard' && was.block && was.est === 'punch' && inp.block && !inp.mx && !inp.left && !inp.right && !inp.punch && !inp.down) bad.push('a quick punch went through your guard');
-      if ((P.hp < was.php || E.hp < was.ehp) && was.gap > 95.5) bad.push('a punch landed from ' + was.gap.toFixed(1) + ' away');
-      if (P.hp < was.php && E.st !== 'punch' && E.st !== 'swing' && E.st !== 'recoil' && E.st !== 'win' && E.st !== 'guard') bad.push('you were hurt while he was ' + E.st);
+      men.forEach((a, i) => {
+        const b = men[1 - i], wa = was.m[i], wb = was.m[1 - i], who = i ? 'he' : 'you';
+        if (a.hp > wa.hp) bad.push('health went up');
+        if (a.hp < wa.hp) {
+          // a blow comes only from a punch or a big punch of the other man that was on its way
+          if (wb.st !== 'punch' && wb.st !== 'swing') bad.push(who + ' hurt while the other was ' + wb.st);
+          // through a guard only the big punch (it breaks it), or a punch thrown while the man was still open (he covered up as it came)
+          if (wa.cov && wb.st === 'punch' && !wb.saw) bad.push('a quick punch went through ' + (i ? 'his' : 'your') + ' guard (' + wa.st + ')');
+          if (wa.gap > 95.5) bad.push('a blow landed from ' + wa.gap.toFixed(1) + ' away');
+        }
+        if (a.block && a.st !== 'guard') bad.push(who + ': guard up while ' + a.st);
+        if (a.spent && a.block) bad.push(who + ': a spent guard is up');
+        if (!(a.g >= 0 && a.g <= 1)) bad.push(who + ': guard ' + a.g);
+        if (a.st === 'windup' && wa.st !== 'windup') wound[i] = sc.t;
+        if (a.st === 'swing' && wa.st === 'windup' && sc.t - wound[i] < 0.4 - 0.02) bad.push(who + ': a big punch let go after only ' + (sc.t - wound[i]).toFixed(2) + ' s');
+      });
     }
-    was = { php: P.hp, ehp: E.hp, pst: P.st, est: E.st, et: E.t, block: P.block, gap: E.pos - P.pos };
-    if (!isFinite(P.pos + P.vel + E.pos + E.vel + P.hp + E.hp + sc.t + P.t + E.t)) bad.push('NaN');
+    was = { m: men.map((a) => ({ hp: a.hp, st: a.st, t: a.t, saw: a.saw, block: a.block, cov: cov(a), gap: E.pos - P.pos })) };
+    if (!isFinite(P.pos + P.vel + E.pos + E.vel + P.hp + E.hp + sc.t + P.t + E.t + P.g + E.g)) bad.push('NaN');
     if (ST.indexOf(P.st) < 0 || ST.indexOf(E.st) < 0) bad.push('state ' + P.st + '/' + E.st);
     if (Math.abs(P.pos) > 96.01 || Math.abs(E.pos) > 96.01) bad.push('off the screen ' + P.pos.toFixed(1) + ' ' + E.pos.toFixed(1));
     if (E.pos - P.pos < 69.9 && sc.state === 'playing') bad.push('inside each other ' + (E.pos - P.pos).toFixed(1));
     if (sc.fx.length > 30) bad.push('fx grow');
-    if (P.block && P.st !== 'guard') bad.push('guard up while ' + P.st);
     if (bad.length > 5) break;
   }
-  return { state: A.status().state, t: +sc.t.toFixed(1), hp: sc.p.hp, ehp: sc.e.hp, blocks: sc.blocks, bounced: sc.bounced, cuts: sc.cuts, broken: sc.broken, dodged: sc.dodged, air: sc.air, bad: bad.slice(0, 3) };
+  return { state: A.status().state, t: +sc.t.toFixed(1), hp: sc.p.hp, ehp: sc.e.hp, blocks: sc.blocks, bounced: sc.bounced, cuts: sc.cuts, broken: sc.broken, cutYou: sc.cutYou, breaks: sc.breaks, dodged: sc.dodged, air: sc.air, bad: bad.slice(0, 3) };
 }"""
 errors = []
 with serve_repo() as base, sync_playwright() as p:
@@ -45,6 +58,6 @@ with serve_repo() as base, sync_playwright() as p:
             page = open_game(b, base, 'fist-fight', 'bot', seed, errors, 'level=' + level); res.append(page.evaluate(RUN, pol)); page.close()
         won = [r for r in res if r['state'] == 'won']; ts = sorted(r['t'] for r in res); hp = sorted(r['hp'] for r in won) or [0]
         med = lambda k: sorted(r[k] for r in res)[len(res) // 2]
-        print(f"{pol:10s} won {len(won):3d}/{runs}  time {ts[0]}-{ts[len(ts)//2]}-{ts[-1]}s  health left {hp[0]}-{hp[len(hp)//2]}-{hp[-1]}  his (median) {med('ehp')}  blocks {med('blocks')} bounced {med('bounced')} cut off {med('cuts')} broken {med('broken')} he missed {med('dodged')} you missed {med('air')}  other: {set(r['state'] for r in res) - {'won'}}  bad: {[r['bad'] for r in res if r['bad']][:2]}")
+        print(f"{pol:10s} won {len(won):3d}/{runs}  time {ts[0]}-{ts[len(ts)//2]}-{ts[-1]}s  health left {hp[0]}-{hp[len(hp)//2]}-{hp[-1]}  his (median) {med('ehp')}  blocks {med('blocks')} bounced {med('bounced')} cut off {med('cuts')} broken {med('broken')} his cut {med('cutYou')} your breaks {med('breaks')} he missed {med('dodged')} you missed {med('air')}  other: {set(r['state'] for r in res) - {'won'}}  bad: {[r['bad'] for r in res if r['bad']][:2]}")
     b.close()
 print('errors', sorted(set(errors))[:5])

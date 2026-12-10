@@ -24,7 +24,9 @@ JS = """([pol, pics]) => { const S = window.__studio; S.api.reset(S.seed); S.set
     if (!pics) return; ring[f] = S.game.canvas.toDataURL('image/png'); delete ring[f - 8];
     for (const e of ev) { if (e.pic === undefined) { const key = e.type + (e.side > 0 ? 'Y' : 'H') + (e.side > 0 ? b4.es : b4.ps) + (e.type === 'miss' ? '' : (e.side > 0 ? e.pk : e.ek)); e.pic = (took[key] = (took[key] || 0) + 1) <= pics ? 1 : 0; e.key = key; }
       if (e.pic === 1 && f === e.f + 3) { const fs = []; for (let i = e.f - 2; i <= e.f + 3; i++) fs.push(ring[i] || null); shots.push({ key: e.key, f: e.f, fs }); e.pic = 2; } } };
-  const extra = { xdrop: () => ({ block: sc.e.st !== 'windup' && sc.e.st !== 'swing' }) };      // guards, but drops it while he winds up: his big punch lands
+  const r = S.rng(S.seed * 7919 + 13); let holdUntil = 0;
+  const extra = { xdrop: () => ({ block: sc.e.st !== 'windup' && sc.e.st !== 'swing' }),      // guards, but drops it while he winds up: his big punch lands
+    holdmash: (o, f) => { if (f >= holdUntil) holdUntil = f + 1 + Math.floor(r() * 90); return { hold: (holdUntil - f) % 97 > 20 && r() < 0.98, block: r() < 0.6, mx: r() < 0.1 ? -1 : r() < 0.1 ? 1 : 0 }; } };      // your big punches thrown at random
   while (A.status().state === 'playing' && f < 9000) { S.setInput((extra[pol] || A.policies[pol])(null, f)); b4 = { pk: sc.p.kind, ek: sc.e.kind, ps: sc.p.st, es: sc.e.st }; S.step(1);
     if (sc.note !== note) { note = sc.note; if (note) ev.push({ f, type: 'miss', side: -note.who, big: b4.es === 'swing', pk: b4.pk, ek: b4.ek, pst: b4.ps, est: b4.es }); }
     f++; draw(); }
@@ -34,12 +36,12 @@ def kind(e):
     you = e['side'] > 0      # the spark is on the man who was struck: side +1 is him, so you struck
     if e['type'] == 'miss': return ('you' if you else 'he') + ' missed', you
     if e['type'] == 'ko': return 'knockout', you
-    if e['type'] == 'crack': return 'he broke your guard', False
+    if e['type'] == 'crack': return ('you broke his guard' if you else 'he broke your guard'), you      # (version 14: both men have the big punch)
     if e['type'] == 'guard': return ('your punch on his guard' if you else 'his punch on your guard'), you
     return ('your punch landed' if you else 'his punch landed'), you
 def arm(e, you):
     k = e['pk'] if you else e['ek']
-    if not you and e['est'] == 'swing': return 'fistN', 'big'
+    if (e['pst'] if you else e['est']) == 'swing': return 'fistN', 'big'
     return ('fistF' if k == 'jab' else 'fistN'), k
 rows = collections.defaultdict(list)
 def save(shots, fr, pol):      # each moment as a strip: 2 frames before the rules decide to 3 after, a crop around the meeting point, 3x

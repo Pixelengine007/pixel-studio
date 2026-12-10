@@ -34,9 +34,10 @@ with serve_repo() as base, sync_playwright() as p:
                 band = None
                 if msg:
                     ls = msg.split('|'); w = max(len(l) for l in ls) * 12 + 14; band = (180 - w / 2, 130, 180 + w / 2, 130 + len(ls) * 18 + 8)
-                hits = (8, 50, 8 + len(f'{cnt} HITS') * 24, 78) if cnt else None      # under your bar, top left (version 11)
+                hits = (8, 58, 8 + len(f'{cnt} HITS') * 24, 86) if cnt else None      # under your bar, top left (version 11; lower since version 14)
                 crs = []
                 for text, age, who in cl:
+                    if msg: continue      # (since version 14 callouts step aside while a hint line is up)
                     calls[text] += 1; top = ht if who else mt
                     if not top: continue
                     kk = 4 if age < 0.08 and len(text) <= 8 else 3; half = len(text) * 3 * kk; cx = min(max(top[0], half + 4), 360 - half - 4)
@@ -51,7 +52,7 @@ with serve_repo() as base, sync_playwright() as p:
                 for text, r in crs:
                     if hits and hit(r, hits): over[text + ' and the hits count'] += 1
                     if any(hit(r, h) for h in heads): over[text + ' over a head'] += 1
-                    if r[1] < 46: over[text + ' under the bars at the top'] += 1
+                    if r[1] < 54: over[text + ' under the bars at the top'] += 1      # (the guard bars and YOU / HIM reach y 54 since version 14)
                 for a in range(len(crs)):
                     for c in range(a + 1, len(crs)):
                         if hit(crs[a][1], crs[c][1]): over[crs[a][0] + ' and ' + crs[c][0]] += 1

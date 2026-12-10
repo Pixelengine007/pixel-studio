@@ -1,3 +1,4 @@
+# (VERSION 13 ONLY: its people press version 13's buttons. From version 14 on use tools/dev/fighteq.py; run this one with GAME=<a folder under games/ holding version 13's files>.)
 # Fist Fight: how does the fighting play? Many fights by person-like test players (rules only, nothing drawn), and what happened in them:
 # who won, how the time was spent (waiting, defending, attacking), what he did and how often, every opening and what it paid, every punch of
 # yours that bounced or hit air and why, and every blow you took and whether you could have stopped it.
@@ -57,13 +58,21 @@ RUN = """([pol, seeds, tune]) => {
     human.st = { was: '', seenAt: 0, d: 0.3, pend: false, burst: 0, extra: false, nextAt: 0, first: false, since: 9, idle: 0, tap: 0.2, away: false };
     if (tune) Object.assign(sc.k, (new Function('L', 'K', 'return (' + tune + ')'))(sc.level - 1, sc.k));      // try other numbers: TUNE='{ wind: 0.7 }' (L: fight - 1, K: the fight's own numbers)
     const h = mk(pol), pf = h ? () => h(sc) : (o, f) => A.policies[pol](o, f);
-    const R = { share: {}, acts: [], opens: [], bounces: [], airs: [], taken: [], thrown: 0, landed: 0 };
+    const R = { share: {}, acts: [], opens: [], bounces: [], airs: [], taken: [], thrown: 0, landed: 0, taps: [] };
+    let tapNow = null, pend = [];      // the tap the buffer holds; punches thrown and not yet settled
     let f = 0, php = P.hp, ehp = E.hp, pst = P.st, est = E.st, prevEst = '', estT = 0, bounced = 0, air = 0, cur = null, lastAct = -1, ctl = 0, hisStart = -1, hisCtl = 0, pstAtHis = '';
     let comboBefore = 0, eLeft = 0;
     while (A.status().state === 'playing' && f < 60 * 240) {
       const inp = pf(A.observe(), f); comboBefore = P.combo; const eT = E.t, eS = E.st, gap0 = E.pos - P.pos, pS = P.st, pT = P.t;
+      if (inp.punch && sc.wait <= 0 && sc.state === 'playing') { if (tapNow && !tapNow.punch) tapNow.fate = 'overwritten'; tapNow = { t: sc.t, open: OPEN[E.st] ? 1 : 0, est: E.st, pst: P.st, fate: '' }; R.taps.push(tapNow); }
+      const bnc0 = sc.bounced, air0 = sc.air, eh0 = E.hp;
       S.setInput(inp); S.step(1); f++;
       if (sc.wait > 0) continue;
+      // a punch begins: it belongs to the tap the buffer held
+      if (P.st === 'punch' && (pS !== 'punch' || P.t < pT)) { const tp = tapNow && !tapNow.fate ? tapNow : null; if (tp) { tp.fate = 'thrown'; tp.delay = sc.t - tp.t; tp.estAtThrow = E.st; } pend.push({ tap: tp, saw: !!P.saw }); tapNow = null; }
+      // a punch is settled: landed, bounced or hit air (one of them happens in the frame P.done turns true)
+      if (P.done && pend.length && (sc.bounced > bnc0 || sc.air > air0 || E.hp < eh0 || P.st !== 'punch')) { const q = pend.shift(); if (q.tap) q.tap.out = sc.bounced > bnc0 ? 'bounced' : sc.air > air0 ? 'air' : E.hp < eh0 ? 'landed' : 'other'; }
+      if (tapNow && !tapNow.fate && (sc.buf <= 0 || sc.t - tapNow.t > 0.25)) { tapNow.fate = 'dropped'; tapNow.why = P.st; tapNow = null; }
       // how the time is spent
       const cat = P.st === 'hit' || P.st === 'stun' || P.st === 'floored' || P.st === 'recoil' ? 'you hurt or thrown back' : E.st === 'punch' || E.st === 'windup' || E.st === 'swing' ? 'he attacks' : OPEN[E.st] || P.st === 'punch' ? 'you attack' : E.st === 'reel' ? 'he reels away' : 'both wait';
       R.share[cat] = (R.share[cat] || 0) + 1;
@@ -133,5 +142,19 @@ with serve_repo() as base, sync_playwright() as p:
                 if first: print(f"       first punch lands {first[len(first) // 10]:.2f}-{first[len(first) // 2]:.2f}-{first[len(first) * 9 // 10]:.2f} s into an opening (10%-median-90%)")
                 bc = collections.Counter((x['est'], x['prev'], 'combo' if x['combo'] else 'first') for x in bn)
                 for k, v in bc.most_common(6): print(f'       bounce {v / n:.2f} a fight: he was {k[0]} (before that {k[1]}), your {k[2]} punch')
+                taps = [x for r in res for x in r['R']['taps']]
+                if taps:
+                    fate = collections.Counter(x['fate'] or 'pending' for x in taps)
+                    print(f"       taps {len(taps) / n:.1f} a fight: " + ', '.join(f'{k} {pct(v, len(taps))}' for k, v in fate.most_common()))
+                    dr = collections.Counter(x.get('why', '?') for x in taps if x['fate'] == 'dropped')
+                    if dr: print('         dropped while you were: ' + ', '.join(f'{k} {v / n:.2f}' for k, v in dr.most_common()))
+                    th = [x for x in taps if x['fate'] == 'thrown']; dl = sorted(x['delay'] for x in th)
+                    if dl: print(f"         tap to punch: {dl[len(dl) // 2]:.3f} s median, {pct(sum(1 for d in dl if d > 0.05), len(dl))} later than 0.05 s, {pct(sum(1 for d in dl if d > 0.12), len(dl))} later than 0.12 s")
+                    op = [x for x in th if x['open']]; oc = collections.Counter(x.get('out', '?') for x in op)
+                    if op: print(f"         taps made while he was open ({len(op) / n:.1f} a fight): " + ', '.join(f'{k} {pct(v, len(op))}' for k, v in oc.most_common()))
+                    late = [x for x in op if x.get('out') == 'bounced']
+                    if late: print(f"           of those that bounced: thrown {sorted(x['delay'] for x in late)[len(late) // 2]:.2f} s after the tap (median), he was {collections.Counter(x['estAtThrow'] for x in late).most_common(3)} when it was thrown")
+                    cl = [x for x in th if not x['open']]; cc = collections.Counter(x.get('out', '?') for x in cl)
+                    if cl: print(f"         taps made while he was not open ({len(cl) / n:.1f} a fight): " + ', '.join(f'{k} {pct(v, len(cl))}' for k, v in cc.most_common()) + '; he was ' + str(collections.Counter(x['est'] for x in cl).most_common(4)))
     b.close()
 print('\nerrors', sorted(set(errors))[:5])
