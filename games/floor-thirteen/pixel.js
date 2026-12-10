@@ -868,6 +868,7 @@
           fb.R[i] = r; fb.S[i] = sh; fb.EM[i] = fw.EM[j]; FARM[i] = 1; } }
       { const ccx = (196 - FX0) * Fd.Kb - fox, ccy = (fy(5) - 3 - FY0) * Fd.Kb - foy, rr = 15 * Fd.Kb; if (ccy > BY - rr && ccy < H + rr) { const hrs = 23.5 + clamp(C.kD || 0, 0, 1) * 6.5, th = Math.max(1, Math.round(Fd.Kb * 0.55));      // the great clock: half past eleven when the night starts, six when it is over
           [[(hrs % 12) / 12 * TAU - Math.PI / 2, 0.52, th + 1], [(hrs % 1) * TAU - Math.PI / 2, 0.82, th]].forEach(([a, len, tk]) => { const n = Math.ceil(rr * len); for (let q = 0; q <= n; q++) { const px = Math.round(ccx + Math.cos(a) * q), py = Math.round(ccy + Math.sin(a) * q); for (let oy = 0; oy < tk; oy++) for (let ox = 0; ox < tk; ox++) { const xx = px + ox - (tk >> 1), yy = py + oy - (tk >> 1); if (xx < 0 || xx >= W || yy < BY || yy >= H) continue; const i = yy * W + xx; if (FARM[i]) { fb.R[i] = RI.ink; fb.S[i] = 1; fb.EM[i] = 1; } } } }); } } }
+    { const fc = clamp((Y0 - car.y) / FH, 0, NF), fn = Math.round(fc); if (fn >= 1 && sc.state !== 'ready') { const cx = BTX(fn), lvl = Math.abs(fc - fn) < 0.12; for (let py = 37; py <= 64; py++) for (let px = cx - 14; px <= cx + 14; px++) { const d = Math.hypot(px + 0.5 - cx, py + 0.5 - BTY); if (d >= 10.6 && d < 12.9) { const i = py * W + px; fb.R[i] = RI.cream; fb.S[i] = lvl ? 5 : 3; fb.EM[i] = 1; } } } }      // the board: a bright ring round the floor the lift is at (brighter when it stands level)
     { const fc = clamp((Y0 - car.y) / FH, 0, NF); if (fc >= 0.5) { const px = 30 + (fc - 1) * 27; for (let k = 0; k < 4; k++) fb.rect(Math.round(px - k), 62 + k, 2 * k + 1, 1, 'gold', k === 0 ? 5 : 3, 0, 1); } }
     fb.top = BY;
     // the cage's weight: a bulb on a cord that swings when the cage stops hard, judders while it runs, and when the gate bangs; the cage settles on its cables after a stop, dust shaken loose
@@ -966,6 +967,10 @@
       { const here = f === lv && Math.abs(cy - y) < 3, kk = here ? openK : 0, lanG = f > 0 && LON[f] === 1, gw = 5.5 - 4 * kk, rm = here || lanG ? 'gold' : 'ink', s1 = here ? 1 : lanG ? 1 : 3; g.rect(GX, y - 16, 6, 32, lanG && !here ? 'wood' : 'rock', 1, 0, 3);
         for (let yy = y - 15; yy < y + 14; yy += 6) { g.line(GX + 0.3, yy, GX + 0.3 + gw, yy + 6, rm, s1, 0.7, 0, 3); g.line(GX + 0.3 + gw, yy, GX + 0.3, yy + 6, rm, s1 + 1, 0.7, 0, 3); }
         g.rect(GX, y - 16, 6, 1, 'gold', here ? 3 : 1, 0, 3); g.rect(GX, y + 15, 6, 1, 'gold', here ? 2 : 1, 0, 3); g.rect(GX + gw, y - 16, 0.8, 32, rm, s1 + 1, 0, 3); }
+      { const s2 = f === 0 ? 'L' : String(f), two = s2.length > 1, k2 = two ? 0.88 : 1.15, x0 = 152.4, x1 = 161.6, y0 = y - 7, y1 = y + 0.6, mine = sc.rider && sc.rider.dest === f;      // the floor's number on a lit enamel sign hung on the middle of the gate, beside the cage when it stands level (10 Dec: "On the phone I don't see wich floor is wich number")
+        g.rect(x0, y0, x1 - x0, y1 - y0, 'gold', (px, py) => (g.top(py, y0) ? 5 : g.bot(py, y0, y1 - y0) ? 2 : mine ? 4 : 3), 0, 1);
+        g.rect(x0 + 0.7, y0 + 0.7, x1 - x0 - 1.4, y1 - y0 - 1.4, mine ? 'fire' : 'cream', mine ? 5 : 4, 0, 1);
+        g.digits(s2, (x0 + x1) / 2, y0 + 0.7 + (y1 - y0 - 1.4 - 5 * k2) / 2, k2, 'ink', 0, 1); }      // the rider's floor glows gold
       if (f > 0 && u > 0.5) { const rg = !!sc.board[f], sw = rg ? Math.sin(t * 40) * 0.8 : 0, e = rg ? 1 : 0;      // the call bell over the landing gate: it shakes when this floor rings
         g.rect(156.7, y - 17, 0.6, 1.4, 'ink', 2); g.ell(157 + sw * 0.6, y - 14.2, 1.9, 1.9, 'gold', (px, py, nx, ny) => (rg ? (nx - ny > 0.3 ? 5 : 3) : (nx - ny > 0.3 ? 2 : 1)), 0, e); g.rect(154.9 + sw, y - 13.2, 4.2, 0.7, 'gold', rg ? 4 : 1, 0, e);
         if (rg) { g.rect(156.7 + sw * 1.6, y - 12.6, 0.7, 0.8, 'ink', 1, 0, 1); if (Math.floor(t * 6) % 2 === 0) { g.line(153.6, y - 16.2, 152.6, y - 14.6, 'gold', 4, 0.5, 0, 1); g.line(153.4, y - 13.4, 152.2, y - 12.6, 'gold', 4, 0.5, 0, 1); g.line(160.4, y - 16.2, 161.4, y - 14.6, 'gold', 4, 0.5, 0, 1); g.line(160.6, y - 13.4, 161.8, y - 12.6, 'gold', 4, 0.5, 0, 1); } } }
@@ -1178,7 +1183,7 @@
       return;
     }
     // the rider's floor, a gold arrow beside its plate when that plate is on screen
-    if (sc.rider && C.view) { const y = Math.round(C.view.Y(fy(sc.rider.dest))), x = Math.round(C.view.X(229)); if (y > BY + 6 && y < H - 6 && x > 0 && x < W - 12) { for (let k = 0; k < 5; k++) fill(ctx, '#04030a', x + k * 2 - 1, y - k - 1, 4, 2 * k + 4); for (let k = 0; k < 5; k++) fill(ctx, GOLD, x + 1 + k * 2, y - k, 2, 2 * k + 2); } }
+    if (sc.rider && C.view) { const y = Math.round(C.view.Y(fy(sc.rider.dest) - 3.2)), x = Math.round(C.view.X(161.8)) + 1; /* beside the floor's sign */ if (y > BY + 6 && y < H - 6 && x > 0 && x < W - 12) { for (let k = 0; k < 5; k++) fill(ctx, '#04030a', x + k * 2 - 1, y - k - 1, 4, 2 * k + 4); for (let k = 0; k < 5; k++) fill(ctx, GOLD, x + 1 + k * 2, y - k, 2, 2 * k + 2); } }
     // the lever: a line with a knob that follows your thumb
     if (sc.stick && playing && !window.Studio.fixed) { const s = sc.stick, k = sc.knob || s; ctx.globalAlpha = 0.45; fill(ctx, '#ffffff', s.x - 1, s.y - 66, 2, 132); dots(ctx, s.x, s.y - 66, 3, 8, 2, '#ffffff'); dots(ctx, s.x, s.y + 66, 3, 8, 2, '#ffffff'); ctx.globalAlpha = Math.abs(car.th) > 0.05 ? 0.8 : 0.5; for (let j = -5; j <= 5; j++) { const w = Math.round(Math.sqrt(30 - j * j)); fill(ctx, car.th > 0.05 ? GREEN : car.th < -0.05 ? GOLD : '#ffffff', k.x - w, k.y + j, w * 2 + 1, 1); } ctx.globalAlpha = 1; }
     if (playing) {

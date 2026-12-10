@@ -141,3 +141,6 @@
 
 ## 10 Dec 2026, 22:22 — Floor Thirteen
 "From now on I want that the monster looks like a existing normal person. Only that there is something weird/soemthing off that you don't see emidiatly so you have to really look and see who you trust on the elevator". Asked by card whether the dark lamp should still warn which caller it is (options: lamp first then look, recommended; only by looking; keep the lamp always), he chose **"Only by looking"**. Third time his horror is the uncanny, not the monstrous (7 Dec: "looks like a human, but just a bit off"; Night Train's still passengers); look 9 had pushed the thing the other way (bone face, red eyes) and that went into the reveal only. Taken as a standing direction for this game's monster, and a signal (not a rule) for the others.
+
+## 10 Dec 2026, 23:20 — Floor Thirteen
+"On the phone I don't see wich floor is wich number" (an hour after the thing became a guest; first sign that he is playing it on his phone). A plain fault, not a taste: the only numbers in the play view were small unlit plates above the gates, lost in the dark slab. Fixed at once (polish, no approval needed).
