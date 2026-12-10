@@ -59,11 +59,16 @@
   const tint = (m, fn) => { const T = new Uint32Array(NAMES.length * 6); NAMES.forEach((k, i) => RAMP[k].forEach((h, s) => { const r = parseInt(h.slice(1, 3), 16), g = parseInt(h.slice(3, 5), 16), bl = parseInt(h.slice(5, 7), 16); const [R, G, B] = fn(r, g, bl); T[i * 6 + s] = ((255 << 24) | (clamp(Math.round(B), 0, 255) << 16) | (clamp(Math.round(G), 0, 255) << 8) | clamp(Math.round(R), 0, 255)) >>> 0; })); return T; };
   const WARM32 = tint(0, (r, g, b) => [r * 0.97 + 10, g * 0.88 + 2, b * 0.8 + 6]);
   const DAWN32 = tint(0, (r, g, b) => [r * 0.86 + 40, g * 0.8 + 22, b * 0.8 + 26]);
+  // the blue hour that comes out of the forest at dusk (version 18): cold, and as bright as the rose-gold it replaces (step for step
+  // within a few points of luma), so the night's coming shows as colour, not as dark
+  const BLUE32 = tint(0, (r, g, b) => [r * 0.72 + 23, g * 0.8 + 23, b * 0.92 + 36]);
   const MIX = new Uint32Array(NAMES.length * 6);
   function mixLut(A, B, a) {
     for (let i = 0; i < MIX.length; i++) { const p = A[i], q = B[i]; const r = (p & 255) + (((q & 255) - (p & 255)) * a), g = ((p >> 8) & 255) + ((((q >> 8) & 255) - ((p >> 8) & 255)) * a), bl = ((p >> 16) & 255) + ((((q >> 16) & 255) - ((p >> 16) & 255)) * a); MIX[i] = ((255 << 24) | (Math.round(bl) << 16) | (Math.round(g) << 8) | Math.round(r)) >>> 0; }
     return MIX;
   }
+  const SINT = new Float32Array(1024); for (let i = 0; i < 1024; i++) SINT[i] = Math.sin(i * Math.PI * 2 / 1024);
+  const sn = (a) => SINT[((a * 162.97466) | 0) & 1023];      // sin(a), to 1/1024 of a turn
   function hash(x, s) { const v = Math.sin(x * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); }
   function hash2(x, y, s) { const v = Math.sin(x * 127.1 + y * 269.5 + s * 311.7) * 43758.5453; return v - Math.floor(v); }
   function noise2(x, y, s) { const i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j, ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy); const a = hash2(i, j, s), b = hash2(i + 1, j, s), c = hash2(i, j + 1, s), d = hash2(i + 1, j + 1, s); return (a * (1 - ux) + b * ux) * (1 - uy) + (c * (1 - ux) + d * ux) * uy; }
@@ -551,7 +556,11 @@
     const wp = [R.LANES_X[1] + 54, LY[3] - 26]; for (let row = 0; row < 3; row++) for (let i = 0; i < 5 - row; i++) { const cx = wp[0] + i * 6 + row * 3, cy = wp[1] + 14 - row * 5; wb.ell(cx, cy, 3, 2.6, 'wood', (px, py, nx, ny) => (nx * nx + ny * ny < 0.45 ? 4 : nx > 0.3 ? 3 : 2)); } wb.rect(wp[0] - 2, wp[1] - 2, 28, 2, 'snow', 5);
     // the strip along the top: a dark plate in a wooden frame, where the day, the clock and the living are written
     const img = ctx.createImageData(W, H);
-    return { H, OY, houses: sc.houses, wb, img, out32: new Uint32Array(img.data.buffer), lastT: 0, prints: [], seen: {} };
+    // where the evening fog may lie (version 18): snow, prints and mist outside the houses
+    const ground = new Uint8Array(W * H);
+    for (let i = 0; i < W * H; i++) { const r = wb.R[i]; ground[i] = r === RI.snow || r === RI.ice || r === RI.fog ? 1 : 0; }
+    sc.houses.forEach((h) => { for (let y = Math.max(0, h.y - 36); y < Math.min(H, h.y + 30); y++) ground.fill(0, y * W + Math.max(0, h.x - 40), y * W + Math.min(W, h.x + 41)); });
+    return { H, OY, houses: sc.houses, wb, img, out32: new Uint32Array(img.data.buffer), lastT: 0, prints: [], seen: {}, ground };
   }
   // no two houses alike: walls, floorboards, the stove's side, the furniture, the rug, the roof's drift, the thing in the yard
   const HOUSES = [
@@ -830,6 +839,25 @@
     if (ev.puff && t - ev.puff.t < 0.9) { const h = sc.houses[ev.puff.h], d = Math.round(h.y - 27 + 50); fb.rect(h.x - 6, d - 1, 12, 5, 'plank', (px, py) => (py === d - 1 ? 4 : px === h.x - 1 ? 1 : 3)); fb.put(h.x + 3, d + 1, 'gold', 4); }
     if (ev.puff && t - ev.puff.t < 0.7) { const h = sc.houses[ev.puff.h], q = (t - ev.puff.t) / 0.7; for (let i = 0; i < 14; i++) { const px = h.x - 36 + hash(i, 7) * 72, py = h.y - 19 + q * (10 + hash(i, 8) * 14) + q * q * 10; fb.rect(px, py, 2, 2, 'snow', 5); } }
     // the twelve as faces along the bottom (not under the morning's hearsay or the first day's warning, which sit there)
+    // the night comes out of the forest (version 18): over the evening a bank of cold fog rolls down from the trees over the snow;
+    // behind it the blue hour, the lamps warm in it; it reaches the last row as night falls, so the time left is in the picture and
+    // you race it. Only ground is fogged (snow outside the houses, no one standing on it), so people and houses stand in it.
+    const fogU = evening && playing ? clamp((0.2 - frac) / 0.2, 0, 1) : 0, FE = C.fogE || (C.fogE = new Int16Array(W));
+    let eMin = -1, eMax = -1;
+    if (fogU > 0) {
+      const G = C.ground, y0 = TL - 4, y1 = bandTop(sc) - 4, ly = y0 + (y1 - y0) * fogU;
+      eMin = H; eMax = 0;
+      for (let x = 0; x < W; x++) {
+        const e = Math.round(ly + 2.5 * sn(x * 0.045 + t * 0.9 + 64) + 1.5 * sn(x * 0.12 - t * 1.4 + 64)); FE[x] = e; if (e < eMin) eMin = e; if (e > eMax) eMax = e;
+        // three clean steps from the front back: a white wall, a pale band, a thin cold layer with a ragged top
+        const w1 = 3 + (sn(x * 0.31 + t * 2 + 64) > 0.6 ? 1 : 0), w2 = w1 + 4 + Math.round(1.5 + 1.5 * sn(x * 0.07 - t * 0.8 + 64));
+        const top = e - w2 - 4 - Math.round(2.5 + 2 * sn(x * 0.09 + t * 1.1 + 64) + 1.2 * sn(x * 0.23 - t * 0.7 + 64));
+        for (let y = Math.max(0, top); y <= Math.min(e, y1); y++) {
+          const i = y * W + x; if (!G[i] || fb.ID[i]) continue;
+          const d = e - y; fb.R[i] = d < w1 ? RI.snow : d < w2 ? RI.snow : RI.ice; fb.S[i] = d < w1 ? 5 : d < w2 ? 4 : 5; fb.EM[i] = 1;
+        }
+      }
+    }
     C.bandOn = playing && !morning && !(day && sc.night === 0 && sc.intro && sc.t < 14);
     C.endBand = !playing && !ready && end;
     C.hear = playing && (morning || !C.bandOn) && (morning || day) ? hearsay(fb, sc, C, t, !morning) : null;
@@ -843,7 +871,9 @@
     const dim = end ? Math.min(2, Math.floor(sc.endT * 3)) : 0;
     // which rule this frame: 'lit' (night, the title, a lost end, dusk's lamps) depends on the light at each pixel; 'flat' (day, dawn, a won end) does not
     const N6 = NAMES.length * 6, LM = 8, cl = (v) => (v < 0 ? 0 : v > 5 ? 5 : v);
-    const T = C.tab || (C.tab = { flat: new Uint32Array(N6), lit0: new Uint32Array(N6 * (LM + 1)), lit3: new Uint32Array(N6 * (LM + 1)) });
+    const T = C.tab || (C.tab = { flat: new Uint32Array(N6), lit0: new Uint32Array(N6 * (LM + 1)), lit3: new Uint32Array(N6 * (LM + 1)), bl0: new Uint32Array(N6 * (LM + 1)), bl3: new Uint32Array(N6 * (LM + 1)) });
+    // the first 0.6 s of night: the blue hour goes dark in three steps instead of at once
+    const nf = night ? Math.max(0, 3 - Math.floor((R.NIGHT_LEN - sc.left) / 0.2)) : 0;
     const litMode = night || ready || evening || (end && !won);
     if (!litMode) {
       const LUT = morning || (end && won) ? DAWN32 : DAYLUT;
@@ -855,10 +885,14 @@
           let c0, c3;
           if (evening) { c0 = WARM32[r * 6 + cl(s2 - 1 + Math.min(2, lc) + pine)]; c3 = WARM32[r * 6 + cl(s2 - 1 + pine)]; }
           else {
-            c3 = lc < 1 ? COLD32[r * 6 + cl(s2 - 2)] : COL32[r * 6 + cl(s2 - 1)];
-            c0 = lc < 1 ? COLD32[r * 6 + cl(s2 - 4 + (end && !won && dim < 2 ? 2 - dim : 0))] : COL32[r * 6 + cl(s2 - 3 + lc)];
+            c3 = lc < 1 ? COLD32[r * 6 + cl(s2 - 2 + Math.min(2, nf))] : COL32[r * 6 + cl(s2 - 1)];
+            c0 = lc < 1 ? COLD32[r * 6 + cl(s2 - 4 + nf + (end && !won && dim < 2 ? 2 - dim : 0))] : COL32[r * 6 + cl(s2 - 3 + lc)];
           }
           T.lit0[o + s2] = c0; T.lit3[o + s2] = c3;
+          if (fogU > 0) {      // the blue side: cold where no lamp reaches, the lamps' light warm
+            T.bl0[o + s2] = lc < 1 ? BLUE32[r * 6 + cl(s2 - 1 + pine)] : WARM32[r * 6 + cl(s2 - 1 + Math.min(2, lc) + pine)];
+            T.bl3[o + s2] = lc < 1 ? BLUE32[r * 6 + cl(s2 - 1 + pine)] : WARM32[r * 6 + cl(s2 - 1 + pine)];
+          }
         }
       }
     }
@@ -870,7 +904,25 @@
       for (let r = 0; r < NAMES.length; r++) AL.fill(COL32[r * 6], (2 * LV + lc) * N6 + r * 6, (2 * LV + lc) * N6 + r * 6 + 6);
     }
     const n = W * H;
-    if (!litMode) {
+    if (fogU > 0) {
+      // rows above the fog are the blue hour, rows below it the dusk; rows the fog's edge crosses are split pixel by pixel
+      const AB = T.allB || (T.allB = new Uint32Array(4 * LV * N6));
+      for (let lc = 0; lc < LV; lc++) {
+        AB.set(T.bl0.subarray(lc * N6, (lc + 1) * N6), (0 * LV + lc) * N6); AB.set(COL32, (1 * LV + lc) * N6); AB.set(T.bl3.subarray(lc * N6, (lc + 1) * N6), (3 * LV + lc) * N6);
+        for (let r = 0; r < NAMES.length; r++) AB.fill(COL32[r * 6], (2 * LV + lc) * N6 + r * 6, (2 * LV + lc) * N6 + r * 6 + 6);
+      }
+      for (let y = 0; y < H; y++) {
+        const a = y * W;
+        if (y < eMin || y >= eMax) {      // a whole row on one side: one table, no test per pixel
+          const TT = y < eMin ? AB : AL;
+          for (let i = a; i < a + W; i++) { const r = R8[i]; if (r < 0) { o32[i] = 0xff000000; continue; } let lc = (L[i] + 0.3) | 0; if (lc > LM) lc = LM; o32[i] = TT[(EM[i] * LV + lc) * N6 + r * 6 + S8[i]]; }
+        } else for (let x = 0; x < W; x++) {
+          const i = a + x, r = R8[i]; if (r < 0) { o32[i] = 0xff000000; continue; }
+          let lc = (L[i] + 0.3) | 0; if (lc > LM) lc = LM;
+          o32[i] = (y < FE[x] ? AB : AL)[(EM[i] * LV + lc) * N6 + r * 6 + S8[i]];
+        }
+      }
+    } else if (!litMode) {
       for (let i = 0; i < n; i++) { const r = R8[i]; o32[i] = r < 0 ? 0xff000000 : AL[EM[i] * LV * N6 + r * 6 + S8[i]]; }
     } else {
       for (let i = 0; i < n; i++) {
@@ -1005,7 +1057,7 @@
       text(ctx, p.letter, lx, lyy, 1, p.state === 'home' ? PALE : '#ffffff', '#04030a');
     });
     if (sc.state === 'ready') {
-      band(ctx, 66); text(ctx, 'HEARSAY', 14, 10, 6, SNOW, '#0a0e1a', 'left'); text(ctx, 'CHAPTER ONE', 346, 34, 2, DIMC, '#04030a', 'right'); text(ctx, 'VERSION 17', 346, 52, 1, DIMC, '#04030a', 'right');
+      band(ctx, 66); text(ctx, 'HEARSAY', 14, 10, 6, SNOW, '#0a0e1a', 'left'); text(ctx, 'CHAPTER ONE', 346, 34, 2, DIMC, '#04030a', 'right'); text(ctx, 'VERSION 18', 346, 52, 1, DIMC, '#04030a', 'right');
       const y = H - 212; panel(ctx, 8, y, 344, 134);
       text(ctx, 'IT TAKES WHO SLEEPS ALONE', 180, y + 10, 2, '#ec5550', null);
       ['TAP SOMEONE, THEN A HOUSE.', 'TWO TO A HOUSE. SOME REFUSE.', 'ALL PAIRED? IT KNOCKS AT THE', 'FOREST EDGE. OLD PAIRS HOLD.', 'SEVEN NIGHTS. KEEP 6 OF 12.'].forEach((s, k) => text(ctx, s, 180, y + 34 + k * 19, 2, PALE, null));

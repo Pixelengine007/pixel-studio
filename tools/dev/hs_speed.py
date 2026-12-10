@@ -1,5 +1,6 @@
 # Hearsay chapter one: frame times on a phone-sized screen with the processor slowed down (Chrome's CPU throttling), from the bundle.
-# HS_NIGHT=1 in front measures a night (dusk is forced at once) instead of a day.
+# HS_NIGHT=1 in front measures a night (dusk is forced at once) instead of a day; HS_DUSK=1 measures the evening (the last fifth of a
+# day, where the fog rolls down since version 18; give it about 3 seconds).
 # usage: hs_speed.py [rates, e.g. 1,4,6] [seconds]  -> per rate: draw ms (mean/p95), frame interval (mean/p95), share of frames over 20 ms and 34 ms
 import sys, os, functools, http.server, socketserver, threading
 sys.path.insert(0, '/home/claude/pixel-studio/tools')
@@ -20,6 +21,7 @@ with socketserver.TCPServer(('127.0.0.1', 0), functools.partial(Q, directory=d))
             cdp = page.context.new_cdp_session(page); cdp.send('Emulation.setCPUThrottlingRate', {'rate': rate})
             page.goto(f'http://127.0.0.1:{httpd.server_address[1]}/index.html'); page.wait_for_function('window.__studio && window.__studio.ready', timeout=60000); page.wait_for_timeout(800)
             page.touchscreen.tap(195, 700); page.wait_for_timeout(500)
+            if os.environ.get('HS_DUSK'): page.evaluate("() => { const sc = window.__studio.game.scene.scenes[0]; sc.left = window.HSRules.DAY_LEN(sc.night + 1) * 0.2 - 0.05; }")
             if os.environ.get('HS_NIGHT'): page.evaluate("() => { const sc = window.__studio.game.scene.scenes[0]; const f = window.__studio.api.policies.intended; sc.left = 0.02; }"); page.wait_for_timeout(200)
             # time the drawing itself, and the gaps between frames, while the game plays on its own (people pick and walk via a scripted tap now and then)
             page.evaluate("""() => { const P = window.HSPixel, f = P.frame; window.__draw = []; P.frame = function (sc, ctx) { const t0 = performance.now(); f(sc, ctx); window.__draw.push(performance.now() - t0); };
