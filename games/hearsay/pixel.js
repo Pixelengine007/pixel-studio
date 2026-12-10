@@ -149,6 +149,33 @@
     CROSS.forEach((cols, r) => cols.forEach((c) => b.put(x0 + c, y0 + r, 'red', 4, 0, 1)));
   }
 
+  // version 20: a tick, the same size and rim as the cross: on a face in the band, "this one would share a roof with the one chosen"
+  const TICK = [[6, 7], [5, 6], [0, 4, 5], [0, 1, 3, 4], [1, 2, 3], [2]];
+  function tick(b, x0, y0) {
+    TICK.forEach((cols, r) => cols.forEach((c) => { for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) b.put(x0 + c + dx, y0 + r + dy, 'ink', 0, 0, 1); }));
+    TICK.forEach((cols, r) => cols.forEach((c) => b.put(x0 + c, y0 + r, 'sp3', 3, 0, 1)));
+  }
+  // version 20 (Thomas, 10 Dec 22:28: "Make it more clear who can and who can't fit together in a house"): once someone is chosen, a
+  // badge over every other head answers it: a green tick over everyone alone or outside who would share a roof with them, a red cross
+  // over everyone who won't (a feud), wherever they are; nothing over the rest (in a pair: their house is full). 13 x 13, lit by
+  // nothing, light from the upper right like everything else; the rim a dark blue, not black (it must not add near-black on a phone)
+  const BADGE = {
+    ok: ['...ooooooo...', '..oHHHHHHHo..', '.oFFFFFFFHHo.', 'oFFFFFFFFFWHo', 'oFFFFFFFFWWHo', 'oFFFFFFFWWFHo', 'oFFWFFFWWFFHo', 'oSFWWFWWFFFFo', 'oSFFWWWFFFFFo', 'oSFFFWFFFFFFo', '.oSFFFFFFFFo.', '..oSSSSSSSo..', '...ooooooo...'],
+    no: ['...ooooooo...', '..oHHHHHHHo..', '.oFFFFFFFHHo.', 'oFFWWFFFWWFHo', 'oFFWWWFWWWFHo', 'oFFFWWWWWFFHo', 'oFFFFWWWFFFHo', 'oSFFWWWWWFFFo', 'oSFWWWFWWWFFo', 'oSFWWFFFWWFFo', '.oSFFFFFFFFo.', '..oSSSSSSSo..', '...ooooooo...'],
+  };
+  const BADGEP = {};
+  Object.keys(BADGE).forEach((k) => {
+    const r = k === 'ok' ? 'sp3' : 'red', CC = { o: ['fog', 0], H: [r, k === 'ok' ? 4 : 5], F: [r, 3], S: [r, 2], W: ['white', 5] };
+    BADGEP[k] = []; BADGE[k].forEach((row, y) => [...row].forEach((ch, x) => { if (CC[ch]) BADGEP[k].push([x - 6, y - 6, RI[CC[ch][0]], CC[ch][1]]); }));
+  });
+  function badge(b, cx, cy, kind) { const x0 = Math.round(cx), y0 = Math.round(cy); for (const [dx, dy, r, s] of BADGEP[kind]) b.put(x0 + dx, y0 + dy, r, s, 0, 1); }
+  // who gets which badge when s is chosen: 'no' for a foe, 'ok' for someone alone in a house or outside who is no foe; the rest none
+  function verdicts(sc, s) {
+    const m = new Map();
+    sc.v.forEach((p) => { if (!p.alive || p === s) return; if (sc.hasFeud(s.id, p.id)) m.set(p.id, 'no'); else if (p.state === 'out' || (p.state === 'home' && p.house !== null && sc.houses[p.house].occ.length < 2)) m.set(p.id, 'ok'); });
+    return m;
+  }
+
   // over someone who stormed out (or had a door shut on them), for the morning: a red mark that says "this one", rimmed dark
   const ANG = ['XX', 'XX', 'XX', 'XX', 'XX', '..', 'XX', 'XX'];
   function anger(b, x0, y0) {
@@ -408,8 +435,8 @@
         else if (E.won) { ramp = 'cream'; s0 = 4; s1 = 5; fr = 'wood'; fs = 3; o.mouth = 'smile'; o.eyes = ((t * 0.37 + i * 0.13) % 1) < 0.045 ? 'shut' : 'open'; }
         else { ramp = 'ice'; s0 = 1; s1 = 2; fr = 'fog'; fs = 1; o.brows = 'down'; }
       }
-      const lift = E ? (E.won && p.alive && E.endT > 1.3 ? Math.max(0, Math.round(2.4 * Math.sin(t * 7 - i * 0.6))) : 0) : sel === p && day ? 2 : 0, foe = !!(sel && day && sel !== p && p.alive && sc.hasFeud(sel.id, p.id)), gk = sel === p && day ? (((t * 6) | 0) % 2 ? 5 : 4) : 0;
-      const key = [i, night ? 1 : 0, E ? (E.won ? 'W' : 'L') : '', ramp, s0, s1, fr, fs, o.eyes, o.brows, o.mouth, o.look, o.dx, o.dark ? 1 : 0, lift, lonely && !night && !stormed ? 1 : 0, stormed ? 1 : 0, gk, foe ? 1 : 0].join(',');
+      const lift = E ? (E.won && p.alive && E.endT > 1.3 ? Math.max(0, Math.round(2.4 * Math.sin(t * 7 - i * 0.6))) : 0) : sel === p && day ? 2 : 0, foe = !!(sel && day && sel !== p && p.alive && sc.hasFeud(sel.id, p.id)), ok = !!(sel && day && sel !== p && lonely && !foe), gk = sel === p && day ? (((t * 6) | 0) % 2 ? 5 : 4) : 0;
+      const key = [i, night ? 1 : 0, E ? (E.won ? 'W' : 'L') : '', ramp, s0, s1, fr, fs, o.eyes, o.brows, o.mouth, o.look, o.dx, o.dark ? 1 : 0, lift, lonely && !night && !stormed ? 1 : 0, stormed ? 1 : 0, gk, foe ? 1 : 0, ok ? 1 : 0].join(',');
       const cy0 = y0 - 2, cw = CELL, chh = CELLH, hit = cache.get(key);
       if (hit) { for (let r = 0; r < chh; r++) { const a = (cy0 + r) * 360 + x0, o2 = r * cw; fb.R.set(hit.R.subarray(o2, o2 + cw), a); fb.S.set(hit.S.subarray(o2, o2 + cw), a); fb.EM.set(hit.EM.subarray(o2, o2 + cw), a); } return; }
       fb.rect(wx - 1, wy - 1, ww + 2, wh + 2, fr, fs, 0, 1);
@@ -421,6 +448,7 @@
       if (stormed) anger(fb, wx + ww - 5, wy + 3);
       if (gk) { const k = gk; fb.rect(wx - 2, wy - 2, ww + 4, 1, 'gold', k, 0, 1); fb.rect(wx - 2, wy + wh + 1, ww + 4, 1, 'gold', k, 0, 1); fb.rect(wx - 2, wy - 2, 1, wh + 4, 'gold', k, 0, 1); fb.rect(wx + ww + 1, wy - 2, 1, wh + 4, 'gold', k, 0, 1); }
       else if (foe) { fb.rect(wx - 2, wy - 2, ww + 4, 1, 'red', 4, 0, 1); fb.rect(wx - 2, wy + wh + 1, ww + 4, 1, 'red', 4, 0, 1); fb.rect(wx - 2, wy - 2, 1, wh + 4, 'red', 4, 0, 1); fb.rect(wx + ww + 1, wy - 2, 1, wh + 4, 'red', 4, 0, 1); cross(fb, wx + ww - 9, wy + 2); }
+      else if (ok) { fb.rect(wx - 2, wy - 2, ww + 4, 1, 'sp3', 3, 0, 1); fb.rect(wx - 2, wy + wh + 1, ww + 4, 1, 'sp3', 3, 0, 1); fb.rect(wx - 2, wy - 2, 1, wh + 4, 'sp3', 3, 0, 1); fb.rect(wx + ww + 1, wy - 2, 1, wh + 4, 'sp3', 3, 0, 1); tick(fb, wx + ww - 9, wy + 3); }
       const keep = { R: new Int8Array(cw * chh), S: new Int8Array(cw * chh), EM: new Uint8Array(cw * chh) };
       for (let r = 0; r < chh; r++) { const a = (cy0 + r) * 360 + x0; keep.R.set(fb.R.subarray(a, a + cw), r * cw); keep.S.set(fb.S.subarray(a, a + cw), r * cw); keep.EM.set(fb.EM.subarray(a, a + cw), r * cw); }
       cache.set(key, keep);
@@ -737,7 +765,10 @@
       const cmd = ev.hPlan.find(([pid, hid]) => { const p = sc.v[pid]; return p.alive && p.state !== 'walk' && !(p.state === 'home' && p.house === hid); });
       if (cmd) { const h = sc.houses[cmd[1]]; m = { s: sc.v[cmd[0]], tip: [h.x, h.y - 2] }; }
     }
-    if (m) gesture(fb, m.tip, c % 2.6, false, sc.H, m.s.x, m.s.y);
+    if (!m) return;
+    const c2 = c % 2.6;
+    if (c2 >= 0.49 && c2 < 2.0) verdicts(sc, m.s).forEach((k, id) => { const p = sc.v[id]; badge(fb, p.x, p.y + 9 - 42, k); });
+    gesture(fb, m.tip, c2, false, sc.H, m.s.x, m.s.y);
   }
   // ---------- the start screen shows the game (version 19). It was the village at night, one door open, and six lines of rules to
   // read. Now a copy of the first day plays itself, round after round, drawn by frame() like any day: a hand taps someone alone, then
@@ -871,15 +902,17 @@
       if (glow && two) roomLight(fb, h, (hush ? 0.3 : old ? 1.25 : 1) * (night && ev.near && ev.near[h.id] && hash(((t * 7) | 0) + h.id * 13, 51) < 0.3 ? 0.3 : 1));      // lamps stutter as it passes (slow and uneven: never a fast flash)
       else if (glow && ev.flick[h.id] !== undefined && t - ev.flick[h.id] < 0.6) roomLight(fb, h, (((t * 22) | 0) % 2 ? 0.9 : 0.15) * (1 - (t - ev.flick[h.id]) / 0.6));
     });
-    // the day's reading: where the knock would go; where the chosen one may go; the feud lines
+    // the day's reading: where the knock would go; where the chosen one may go
     if (nobodyAlone && target) { const old = sc.settled(target); dashBox(fb, target.x - 42, target.y - 44, 84, 74, old ? 'white' : 'red', old ? 3 : 4, t * 10); }
+    // where the chosen one may go: green round a house with room, red round a foe's house (version 20: no cross on the roof any more,
+    // the foe has a badge over their head)
     if (sc.sel !== null && day) {
       const s = sc.v[sc.sel];
-      sc.houses.forEach((h) => { const foe = h.occ.find((q) => sc.hasFeud(s.id, q.id)); if (foe) { dashBox(fb, h.x - 40, h.y - 42, 80, 70, 'red', 4, 0); cross(fb, h.x - 4, h.y - 41); } else if (h.occ.length < 2 && s.house !== h.id) dashBox(fb, h.x - 40, h.y - 42, 80, 70, 'sp3', 3, 0); });
+      sc.houses.forEach((h) => { const foe = h.occ.find((q) => sc.hasFeud(s.id, q.id)); if (foe) dashBox(fb, h.x - 40, h.y - 42, 80, 70, 'red', 4, 0); else if (h.occ.length < 2 && s.house !== h.id) dashBox(fb, h.x - 40, h.y - 42, 80, 70, 'sp3', 3, 0); });
     }
-    const loose = sc.alive().filter((p) => p.state !== 'home' || !sc.houses[p.house] || sc.houses[p.house].occ.length < 2);
-    if (day && !ready && !sc.demo && sc.sel === null) loose.forEach((s) => s.state !== 'walk' && sc.v.forEach((q) => { if (q.alive && q !== s && sc.hasFeud(s.id, q.id)) fb.line(s.x, s.y - 8, q.x, q.y - 8, 'red', 1, 1, 0, 1); }));
-    if (day && !sc.demo && sc.sel !== null) { const s = sc.v[sc.sel]; sc.v.forEach((q) => { if (q.alive && q !== s && sc.hasFeud(s.id, q.id)) fb.line(s.x, s.y - 8, q.x, q.y - 8, 'red', 4, 1, 0, 1); }); }
+    // version 20: no more red lines from everyone alone to each of their foes (about 25 of them, crossing the village, by the last
+    // day); once someone is chosen, a badge over every other head says yes or no instead (drawn after the people and the fog)
+    const vs = day && playing && sc.sel !== null && sc.v[sc.sel] ? verdicts(sc, sc.v[sc.sel]) : null, badgeAt = [];
     // the taken: held a moment where they are, then dragged out of the door and along the prints into the trees (1.9 s; the
     // rules took them already, this only shows where they went). ev.gone keeps who, when, why and the way they are dragged.
     const gone = ev.gone || (ev.gone = {}), TLg = treeLine(sc);
@@ -964,7 +997,8 @@
       const sq2 = ev.puff && ev.puff.who === p.id ? (t - ev.puff.t) / 0.6 : 1;
       person(fb, px0, feet, c, { id, shake: sq2 < 1 ? [1, 0, -1, 0][((t * 18) | 0) % 4] : 0, run, breath: !walking && (Math.floor(t * 1.2 + p.id) & 1), blink: ((t * 0.37 + p.id * 0.13) % 1) < 0.045, hop, wind: (Math.floor(t * 2.5 + p.id * 0.7) & 1), dark: !p.alive });
       if (sc.sel === p.id && day) { const e = clamp((t - ev.selT) / 0.15, 0, 1); ring(fb, px0, feet - 13, 6 + 11 * (1 - (1 - e) * (1 - e)) + Math.round(Math.sin(t * 8)), 'gold', 4, 0); }
-      if (p.alive && p.state === 'out' && (morning || (day && frac > 0.8)) && playing) anger(fb, px0 - 1, feet - 44 - (((t * 5) | 0) & 1));
+      if (vs && vs.has(p.id)) badgeAt.push([px0, feet, vs.get(p.id)]);
+      else if (p.alive && p.state === 'out' && (morning || (day && frac > 0.8)) && playing) anger(fb, px0 - 1, feet - 44 - (((t * 5) | 0) & 1));
       else if (lonely && day && playing && !walking && sc.sel !== p.id && !(frac < 0.25 && ((t * 4) | 0) % 2)) frost(fb, px0 + 9, feet - 36 - (((t * 2 + p.id * 0.3) | 0) & 1));      // it blinks as dusk comes
       // breath in the cold: little puffs left behind a runner's head
       if (walking && run && p.alive) { const m2 = mv[p.id], hy0 = feet - 24; for (let i = 1; i <= 2; i++) { if ((Math.floor(m2.d / 9) + i) % 3 === 0) continue; const bx = Math.round(px0 - m2.hx * (4 + 6 * i)), by = Math.round(hy0 - i - m2.hy * (4 + 6 * i)); fb.rect(bx, by, i === 1 ? 2 : 1, i === 1 ? 2 : 1, 'snow', 5, 0, 1); } }      // beside the head, so it never sits in someone else's room
@@ -973,7 +1007,7 @@
     // a lost week: it stands in the gap in the trees and looks at the village
     if (end && !won) thing(fb, 180, TLg + 3, { t, face: 'D', tilt: ((t * 0.8) | 0) % 2 ? 1 : -1, n: 7, blink: ((t * 0.31 + 0.5) % 1) < 0.05 });
     // two under one roof talk: now and then a little bubble over one of them, then the other (by day)
-    if (day && playing) sc.houses.forEach((h) => {
+    if (day && playing && !vs) sc.houses.forEach((h) => {
       if (h.occ.length !== 2 || h.occ.some((q) => q.state !== 'home')) return;
       const cyc = 5 + (h.id % 3), ph = (t + h.id * 1.7) % cyc; if (ph > 1.1) return;
       const sp = h.occ[Math.floor((t + h.id * 1.7) / cyc) % 2]; if (sc.sel === sp.id) return;
@@ -1023,6 +1057,7 @@
         }
       }
     }
+    badgeAt.forEach(([x, f, k]) => badge(fb, x, f - 42, k));
     // the faces from the first moment (version 19: the first day's written warning is gone; the hand shows what to do)
     C.bandOn = playing && (!morning || !!sc.demo);
     C.endBand = !playing && !ready && end;
@@ -1226,7 +1261,7 @@
       text(ctx, p.letter, lx, lyy, 1, p.state === 'home' ? PALE : '#ffffff', '#04030a');
     });
     // the title (CHAPTER ONE no longer lies over the end of HEARSAY) and the start button
-    const title = () => { band(ctx, 66); text(ctx, 'HEARSAY', 12, 10, 6, SNOW, '#0a0e1a', 'left'); text(ctx, 'CHAPTER', 348, 12, 2, DIMC, '#04030a', 'right'); text(ctx, 'ONE', 348, 30, 2, DIMC, '#04030a', 'right'); text(ctx, 'VERSION 19', 348, 52, 1, DIMC, '#04030a', 'right'); };
+    const title = () => { band(ctx, 66); text(ctx, 'HEARSAY', 12, 10, 6, SNOW, '#0a0e1a', 'left'); text(ctx, 'CHAPTER', 348, 12, 2, DIMC, '#04030a', 'right'); text(ctx, 'ONE', 348, 30, 2, DIMC, '#04030a', 'right'); text(ctx, 'VERSION 20', 348, 52, 1, DIMC, '#04030a', 'right'); };
     const start = (y) => { panel(ctx, 48, y, 264, 37); text(ctx, touch ? 'TAP TO START' : 'CLICK TO START', 180, y + 8, 3, Math.sin(t * 4) > -0.3 ? GOLD : '#aa6010', null); };
     if (sc.state === 'ready') {
       // only when the start screen cannot show the game (it always can): the old words
