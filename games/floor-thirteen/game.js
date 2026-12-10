@@ -1,8 +1,11 @@
-// FLOOR THIRTEEN, chapter one: one night in the hotel lift. The rules are those of the grey toy Thomas approved on 5 Dec 2026 ("build"), unchanged;
-// the picture is drawn by pixel.js (window.FTPixel) with the studio's HD pixel engine.
+// FLOOR THIRTEEN, chapter one: one night in the hotel lift. The rules are those of the grey toy Thomas approved on 5 Dec 2026 ("build"), with one change
+// he asked for on 10 Dec 2026 ("the monster looks like a existing normal person ... you have to really look and see who you trust"; by card: "Only by looking"):
+// the other caller no longer rings from a dark corridor; it looks like one of tonight's guests, and only one small thing about it is off.
+// The picture is drawn by pixel.js (window.FTPixel) with the studio's HD pixel engine.
 //   - Drag up or down to drive (a short drag is slow, a long one fast), let go to brake. It takes about a floor to stop.
-//   - The call board shows which floors rang; the corridor lamps show who is really there. A real guest rings AND stands in a lit corridor.
-//   - One caller is not a guest: it rings from a dark corridor. Open the gate only when board and lamp agree.
+//   - The call board shows which floors rang. Every caller rings the same bell and stands in a lit corridor.
+//   - One caller is not a guest: it wears the look of a guest who has not ridden yet, and one thing is off (the same thing all night):
+//     no shadow, it never breathes or blinks, its eyes never leave you, its feet do not touch the floor, or its fingers are too long.
 //   - Tap to open the gate when you stand level with a floor. Stand level with its floor too long and it opens the gate itself; it climbs between calls, towards you.
 //   - Guests do not wait for ever. Two walk off and the night porter is finished. Six guests before dawn, then bring the lift back to the lobby.
 (function () {
@@ -12,17 +15,16 @@
   const FLOORS = 12, FH = 40, Y0 = 580, SX0 = 150, SX1 = 210, CW = 54, CH = 34;      // floors 1..12 above the lobby (0); the shaft; the car
   const ACC = 240, VMAX = 150, BRAKE = 300, SNAP = 8, LEVEL = 5;                    // car motion: it takes about a floor to stop from full speed
   const GUESTS = 6, PATIENCE = 22, FIRST = 32, WALKOFFS = 2, DAWN = 170, SPAWN = 7, WAITING = 2;  // the night; the first guest waits longer while you learn the lever
-  const TAP = 0.22, DRAG = 6, REACH = 66, OPENT = 0.6, DOOR = 2.2, SETTLE = 0.5;    // input and the gate; taps are ignored for a moment after a start
+  const TAP = 0.22, DRAG = 6, REACH = 66, OPENT = 0.6, DOOR = 3.0, SETTLE = 0.5;    // input and the gate; taps are ignored for a moment after a start; DOOR: how long you may look at it before it opens the gate itself (2.2 s while the lamp told it)
+  const ODD = ['shadow', 'still', 'stare', 'float', 'hands'], EASY = ['float', 'hands', 'shadow'];      // what is off about it tonight; the first night of a visit draws from the plainest three
   const fy = (f) => Y0 - f * FH;
-  window.FTRules = { FLOORS, FH, Y0, GUESTS, WALKOFFS, DAWN, DOOR, OPENT, VMAX, REACH, fy };
+  window.FTRules = { FLOORS, FH, Y0, GUESTS, WALKOFFS, DAWN, DOOR, OPENT, VMAX, REACH, ODD, fy };
 
   S.defineSfx('hum', [{ type: 'sine', f0: 70, f1: 70, at: 0, dur: 0.3, vol: 0.05 }]);
   S.defineSfx('bell', [{ type: 'triangle', f0: 1320, f1: 1300, at: 0, dur: 0.35, vol: 0.12 }]);
-  S.defineSfx('wrongbell', [{ type: 'triangle', f0: 1320, f1: 980, at: 0, dur: 0.5, vol: 0.12 }]);
   S.defineSfx('gate', [{ type: 'noise', at: 0, dur: 0.12, vol: 0.1 }, { type: 'square', f0: 180, f1: 120, at: 0, dur: 0.12, vol: 0.05 }]);
   S.defineSfx('stop', [{ type: 'sine', f0: 120, f1: 60, at: 0, dur: 0.15, vol: 0.14 }]);
   S.defineSfx('step', [{ type: 'sine', f0: 86, f1: 60, at: 0, dur: 0.07, vol: 0.12 }]);
-  S.defineSfx('rattle', [{ type: 'noise', at: 0, dur: 0.05, vol: 0.08 }, { type: 'noise', at: 0.09, dur: 0.05, vol: 0.08 }]);
   S.defineSfx('leave', [{ type: 'sine', f0: 300, f1: 200, at: 0, dur: 0.25, vol: 0.08 }]);
   S.defineSfx('served', [880, 1175].map((f, i) => ({ type: 'triangle', f0: f, f1: f, at: i * 0.1, dur: 0.18, vol: 0.12 })));
   S.defineSfx('won', [523, 659, 784, 1047].map((f, i) => ({ type: 'triangle', f0: f, f1: f, at: i * 0.1, dur: 0.22, vol: 0.12 })));
@@ -42,10 +44,14 @@
       this.t = 0; this.state = S.fixed || started ? 'playing' : 'ready'; this.endT = 0;
       this.car = { y: fy(0), v: 0, th: 0, open: 0, floor: 0 };      // th: throttle -1..1 from the drag
       this.guests = []; this.spawned = 0; this.served = 0; this.walked = 0; this.spawnT = 2.5; this.rider = null; this.dawnLeft = DAWN;
-      this.it = { floor: -1, ringing: false, moveT: 0, rings: 0, atT: 0, active: false };
+      this.dis = S.rng(S.seed * 13 + 5);      // its disguise draws from a stream of its own, so the guests' floors and wishes are what they were before
+      const perm = [0, 1, 2, 3, 4, 5, 6, 7]; for (let i = perm.length - 1; i > 0; i--) { const j = Math.floor(this.dis() * (i + 1)); const v = perm[i]; perm[i] = perm[j]; perm[j] = v; }
+      this.looks = perm.slice(0, GUESTS);      // tonight's six guests: six of the eight looks, in an order of their own
+      const pool = !S.fixed && runs <= 1 ? EASY : ODD;
+      this.it = { floor: -1, ringing: false, moveT: 0, rings: 0, atT: 0, active: false, look: this.looks[0], odd: pool[Math.floor(this.dis() * pool.length)] };
       this.ignoreT = SETTLE;
       this.board = Array.from({ length: FLOORS + 1 }, () => false);
-      this.msg = null; this.shake = 0; this.stick = null; this.knob = null; this.press = null; this.humT = 0; this.lastDir = 0; this.rattleT = 0;
+      this.msg = null; this.shake = 0; this.stick = null; this.knob = null; this.press = null; this.humT = 0; this.lastDir = 0;
       this.log = [];
       this.touch = 'ontouchstart' in window || (navigator.maxTouchPoints || 0) > 0;
       this.registerTools();
@@ -107,23 +113,25 @@
       if (this.spawnT <= 0 && this.spawned < GUESTS && this.waiting().length < WAITING) {
         this.spawnT = SPAWN; const floor = this.freeFloor([this.rider ? this.rider.dest : -1]);
         let dest = 0; if (this.rand() < 0.45) { dest = this.freeFloor([floor]); }      // most go down to the lobby, some to another floor
-        this.guests.push({ id: this.spawned, name: 'ABCDEFGH'[this.spawned], floor, dest, state: 'wait', wait: 0, patience: this.spawned === 0 ? FIRST : PATIENCE, x: 118 }); this.spawned += 1; S.sfx('bell');
+        this.guests.push({ id: this.spawned, look: this.looks[this.spawned], name: 'ABCDEFGH'[this.spawned], floor, dest, state: 'wait', wait: 0, patience: this.spawned === 0 ? FIRST : PATIENCE, x: 118 }); this.spawned += 1; S.sfx('bell');
       }
       this.guests.forEach((g) => { if (g.state === 'wait') { g.wait += dt; if (g.wait >= g.patience) { g.state = 'gone'; this.walked += 1; S.sfx('leave'); this.say(this.walked >= WALKOFFS ? 'ANOTHER GUEST WALKED OFF' : 'A GUEST GAVE UP WAITING', '#ff7a6a'); if (this.walked >= WALKOFFS) this.finish(false, 'TWO GUESTS WALKED OFF'); } } });
       // ---------- the other caller ----------
       const it = this.it;
-      if (!it.active && this.served >= 1) { it.active = true; it.moveT = 1.5; }
+      if (!it.active && this.served >= 1) { it.active = true; it.moveT = 2 + this.dis() * 7; }      // not at a moment you could read it by
       if (it.active) {
         it.moveT -= dt;
-        if (it.moveT <= 0) {      // it climbs to a floor near the car and rings from the dark
+        if (it.moveT <= 0) {      // it climbs to a floor near the car and rings, dressed as a guest who has not ridden yet
           const here = this.nearFloor(); const cand = [];
           const taken = new Set(this.guests.filter((g) => g.state === 'wait' || g.state === 'ride').flatMap((g) => [g.floor, g.dest]));
           const first = it.rings === 0;      // its first bell is never at your own floor: you get to see the tell before it is at your gate
           for (let f = Math.max(1, here - 2); f <= Math.min(FLOORS, here + 2); f++) if (f !== it.floor && !taken.has(f) && !(first && f === here)) cand.push(f);
-          if (cand.length) { it.floor = cand[Math.floor(this.rand() * cand.length)]; it.ringing = true; it.rings += 1; it.atT = 0; S.sfx('wrongbell'); }
+          if (cand.length) { it.floor = cand[Math.floor(this.rand() * cand.length)]; it.ringing = true; it.rings += 1; it.atT = 0;
+            const yet = this.guests.filter((g) => g.state === 'wait').map((g) => g.look).concat(this.looks.slice(this.spawned)), pick = yet.length ? yet : this.looks;
+            it.look = pick[Math.floor(this.dis() * pick.length)]; S.sfx('bell'); }      // the same bell as a guest
           it.moveT = 11 + this.rand() * 6;
         }
-        if (it.ringing && lv === it.floor) { it.atT += dt; if ((this.rattleT -= dt) <= 0) { this.rattleT = 0.5; S.sfx('rattle'); this.shake = Math.max(this.shake, 1.5); } if (it.atT >= DOOR) { this.finish(false, 'IT OPENED THE GATE ITSELF'); return; } } else it.atT = 0;
+        if (it.ringing && lv === it.floor) { it.atT += dt; if (it.atT >= DOOR) { this.finish(false, 'IT OPENED THE GATE ITSELF'); return; } } else it.atT = 0;      // no rattle, no shake: at its gate it is as quiet as a guest
       }
       this.board = this.board.map((b, f) => this.waiting().some((g) => g.floor === f) || (it.ringing && it.floor === f));
       // ---------- the gate ----------
@@ -147,11 +155,11 @@
 
     finish(won, why) { if (this.state !== 'playing') return; this.state = won ? 'won' : 'lost'; this.why = why || ''; this.endT = 0; S.sfx(won ? 'won' : 'lost'); }
 
-    // ---------- test players (they know which caller is not a guest; a person has to read the lamps) ----------
+    // ---------- test players (they know which caller is not a guest; a person has to look); the looker stands at every gate LOOK seconds first ----------
     registerTools() {
       const self = this;
       const make = (kind) => {
-        let tapAt = -1, lastTapT = -9, phase = 'rest';      // rest -> origin (one frame at the lever's centre) -> drag
+        let tapAt = -1, lastTapT = -9, phase = 'rest', lookF = -1, lookT = 0;      // rest -> origin (one frame at the lever's centre) -> drag
         const rest = () => { phase = 'rest'; return { down: false, x: 180 * RES, y: 400 * RES }; };
         return () => {
           const C = self.car, it = self.it;
@@ -164,6 +172,7 @@
             if (target < 0 || Math.abs(fy(it.floor) - C.y) < Math.abs(fy(target) - C.y)) target = it.floor;
           }
           const lv = self.level();
+          if (kind === 'looker') { if (lv >= 0 && lv !== lookF) { lookF = lv; lookT = self.t; } if (lv < 0) lookF = -1; if (lv >= 0 && self.t - lookT < 1.4 && (self.waiting().some((g) => g.floor === lv) || (it.ringing && it.floor === lv))) return rest(); }      // a person stops and looks
           if (kind !== 'naive' && it.ringing && lv === it.floor) target = lv > 1 ? lv - 1 : lv + 1;      // it is at the gate: drive on
           if (target < 0) return rest();
           if (lv === target) { if (phase !== 'rest' || C.open > 0 || self.t - lastTapT <= 0.5) return rest(); tapAt = self.t; lastTapT = self.t; return { down: true, x: 180 * RES, y: 400 * RES }; }
@@ -177,10 +186,10 @@
         };
       };
       S.registerApi({
-        observe: () => ({ t: this.t, car: [Math.round(this.car.y), Math.round(this.car.v)], floor: this.car.floor, served: this.served, walked: this.walked, rider: this.rider ? [this.rider.name, this.rider.dest] : null, waiting: this.waiting().map((g) => [g.name, g.floor, Math.round(g.wait)]), it: [this.it.ringing ? this.it.floor : -1, +this.it.atT.toFixed(1)], board: this.board.map((b, f) => b ? f : -1).filter((f) => f >= 0), log: this.log }),
+        observe: () => ({ t: this.t, car: [Math.round(this.car.y), Math.round(this.car.v)], floor: this.car.floor, served: this.served, walked: this.walked, rider: this.rider ? [this.rider.name, this.rider.dest] : null, waiting: this.waiting().map((g) => [g.name, g.floor, Math.round(g.wait)]), it: [this.it.ringing ? this.it.floor : -1, +this.it.atT.toFixed(1), this.it.odd, this.it.look], board: this.board.map((b, f) => b ? f : -1).filter((f) => f >= 0), log: this.log }),
         status: () => ({ state: this.state, score: this.served * 20 + (this.state === 'won' ? 100 : 0), time: this.t }),
         reset: (seed) => { S.seed = seed; this.scene.restart(); },
-        policies: { intended: make(), showcase: make(), naive: make('naive'), rough: make('rough') },
+        policies: { intended: make(), showcase: make(), naive: make('naive'), rough: make('rough'), looker: make('looker') },
       });
     }
 

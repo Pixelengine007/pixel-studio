@@ -241,7 +241,7 @@
   function digits(b, str, x, y, k, ramp, sh, em) { const n = str.length, w = n * 4 * k - k; let px = x - w / 2; [...str].forEach((ch) => { const g = DIG[ch]; if (g) g.forEach((row, j) => { for (let i = 0; i < 3; i++) if (row[i] === '1') b.rect(Math.round(px + i * k), Math.round(y + j * k), Math.max(1, Math.round(px + (i + 1) * k) - Math.round(px + i * k)), Math.max(1, Math.round(y + (j + 1) * k) - Math.round(y + j * k)), ramp, sh, 0, em); }); px += 4 * k; }); }
   function ring(b, x, y, r, ramp, sh) { const n = Math.max(12, Math.round(r * 3.2)); for (let i = 0; i < n; i++) { const a = i / n * TAU; b.put(x + Math.cos(a) * r, y + Math.sin(a) * r, ramp, sh, 0, 1); } }
   // a soft shadow on the floor under whatever stands there: one shade darker, never on other things standing
-  function shadow(b, x, y, rx, ry) { for (let py = Math.ceil(y - ry); py <= y + ry; py++) { if (py < 0 || py >= b.H) continue; for (let px = Math.ceil(x - rx); px <= x + rx; px++) { if (px < 0 || px >= b.W) continue; const nx = (px - x) / rx, ny = (py - y) / ry, i = py * b.W + px; if (nx * nx + ny * ny <= 1 && b.ID[i] === 0 && b.EM[i] === 0 && b.S[i] > 0) b.S[i] -= 1; } } }
+  function shadow(b, x, y, rx, ry) { for (let py = Math.ceil(y - ry); py <= y + ry; py++) { if (py < 0 || py >= b.H) continue; for (let px = Math.ceil(x - rx); px <= x + rx; px++) { if (px < 0 || px >= b.W) continue; const nx = (px - x) / rx, ny = (py - y) / ry, i = py * b.W + px, d2 = nx * nx + ny * ny; if (d2 <= 1 && b.ID[i] === 0 && b.EM[i] === 0 && b.S[i] > 0) b.S[i] = Math.max(0, b.S[i] - (d2 < 0.45 ? 2 : 1)); } } }      // two steps darker under the feet, one at the rim: a shadow you can miss only if it is not there
   // a limb: a tapering tube, shaded across its width like a cylinder lit from the upper right
   function tube(b, x0, y0, x1, y1, w0, w1, ramp, base, id) {
     const dx = x1 - x0, dy = y1 - y0, l2 = dx * dx + dy * dy || 1, m = Math.max(w0, w1), W = b.W, H = b.H, ri = typeof ramp === 'number' ? ramp : RI[ramp], iv = id || 0, R = b.R, S = b.S, E = b.EM, D = b.ID, ya = b.top || 0, yb = b.clip ? Math.min(H, b.clip) : H;      // written straight into the arrays, the same pixels as a put for each
@@ -313,10 +313,10 @@
       for (let k = -8; k <= 8; k++) { const u = k / 8, xx = fx + u * 2.8, yy = hy + 2.3 - u * u * 0.7; hk.rect(xx - 0.2, yy, 0.42, 0.3, 'ink', 1, id); }
       hk.rect(fx - 1.7, hy + 2.75, 3.4, 0.26, sk, 1, id);
       return; }
-    const wide = expr === 'fear', happy = expr === 'smile' || expr === 'hope';
-    [-1, 1].forEach((sd) => { const ex = cx + sd * 1.32, ix = ex + lk * 0.3 + (wide ? 0 : 0.05 * L), sry = wide ? 0.9 : expr === 'smile' ? 0.52 : 0.74;
+    const wide = expr === 'fear', happy = expr === 'smile' || expr === 'hope', fc = cx + lk * 0.3;      // fc: the face turned a little towards where they look (the lift, the gate); a face that looks at you is turned to you
+    [-1, 1].forEach((sd) => { const ex = fc + sd * 1.32, ix = ex + lk * 0.3 + (wide ? 0 : 0.05 * L), sry = wide ? 0.9 : expr === 'smile' ? 0.52 : 0.74;
       const by = ey - 1.38 - (wide ? 0.3 : 0) - (expr === 'hope' ? 0.15 : 0), lift = expr === 'worry' || wide ? 0.5 : 0;
-      hk.line(cx + sd * 0.6, by - lift, cx + sd * 2.0, by + 0.12, hr, Math.max(0, hs - 1), 0.36, id);      // the brow: its inner end up when they fear or worry
+      hk.line(fc + sd * 0.6, by - lift, fc + sd * 2.0, by + 0.12, hr, Math.max(0, hs - 1), 0.36, id);      // the brow: its inner end up when they fear or worry
       if (E.blink) { hk.line(ex - 0.85, ey + 0.12, ex + 0.85, ey + 0.12, 'ink', 1, 0.34, id); return; }
       hk.ell(ex, ey, 0.88, sry, 'white', (px, py, nx, ny) => (ny < -0.35 ? 3 : 4), id);      // the white, shaded under the lid
       hk.ell(ix, ey + 0.06, wide ? 0.38 : 0.5, Math.min(sry, 0.62), E.iris || 'wood', (px, py, nx, ny) => (ny < -0.25 ? 2 : 3), id);      // the iris
@@ -324,14 +324,14 @@
       hk.rect(ix - 0.34, ey - 0.3, 0.26, 0.26, 'white', 5, id);      // the catchlight
       hk.line(ex - 0.92, ey - sry + 0.06, ex + 0.92, ey - sry + 0.02, 'ink', 1, 0.24, id); hk.line(ex + sd * 0.8, ey - sry * 0.55, ex + sd * 1.12, ey - sry - 0.08, 'ink', 1, 0.22, id);      // the upper lid and its lashes
       if (expr === 'smile') hk.line(ex - 0.8, ey + sry + 0.05, ex + 0.8, ey + sry + 0.05, sk, 4, 0.3, id); });      // smiling eyes: the cheek pushes up
-    hk.rect(cx - L * 0.45 - 0.22, hy + 0.55, 0.45, 1.0, sk, 1, id); hk.rect(cx + L * 0.12 - 0.2, hy + 1.28, 0.42, 0.3, sk, 5, id);      // the nose: its shadow away from the light, its tip in it
-    [-1, 1].forEach((sd) => hk.ell(cx + sd * 1.95, hy + 1.25, 0.62, 0.34, 'blush', sd === L ? 4 : 3, id));      // cheeks
-    if (E.tache) [-1, 1].forEach((sd) => { hk.ell(cx + sd * 0.6, hy + 1.55, 0.66, 0.3, hr, hs, id); hk.ell(cx + sd * 1.22, hy + 1.38, 0.26, 0.26, hr, Math.min(5, hs + 1), id); });      // a waxed moustache
+    hk.rect(fc - L * 0.45 - 0.22, hy + 0.55, 0.45, 1.0, sk, 1, id); hk.rect(fc + L * 0.12 - 0.2, hy + 1.28, 0.42, 0.3, sk, 5, id);      // the nose: its shadow away from the light, its tip in it
+    [-1, 1].forEach((sd) => hk.ell(fc + sd * 1.95, hy + 1.25, 0.62, 0.34, 'blush', sd === L ? 4 : 3, id));      // cheeks
+    if (E.tache) [-1, 1].forEach((sd) => { hk.ell(fc + sd * 0.6, hy + 1.55, 0.66, 0.3, hr, hs, id); hk.ell(fc + sd * 1.22, hy + 1.38, 0.26, 0.26, hr, Math.min(5, hs + 1), id); });      // a waxed moustache
     const my = hy + (E.tache ? 2.12 : 1.95);
-    if (wide) { hk.ell(cx, my + 0.15, 0.55, 0.62, 'ink', 1, id); hk.rect(cx - 0.42, my - 0.42, 0.84, 0.22, 'white', 4, id); }      // open in fear: a dark O, the top teeth
-    else if (happy) { const w = expr === 'smile' ? 1.15 : 0.85, cv = expr === 'smile' ? 0.4 : 0.22; for (let k = -4; k <= 4; k++) { const u = k / 4; hk.rect(cx + u * w - 0.15, my + 0.12 - u * u * cv, 0.3, 0.24, 'wine', 2, id); } hk.rect(cx - 0.35, my + 0.4, 0.7, 0.2, 'blush', 4, id); }
-    else if (expr === 'worry') { hk.line(cx - 0.62, my + 0.22, cx + 0.62, my - 0.02, 'wine', 2, 0.3, id); }
-    else { hk.rect(cx - 0.68, my, 1.36, 0.3, 'wine', 2, id); hk.rect(cx - 0.42, my + 0.3, 0.84, 0.24, 'blush', 4, id); }
+    if (wide) { hk.ell(fc, my + 0.15, 0.55, 0.62, 'ink', 1, id); hk.rect(fc - 0.42, my - 0.42, 0.84, 0.22, 'white', 4, id); }      // open in fear: a dark O, the top teeth
+    else if (happy) { const w = expr === 'smile' ? 1.15 : 0.85, cv = expr === 'smile' ? 0.4 : 0.22; for (let k = -4; k <= 4; k++) { const u = k / 4; hk.rect(fc + u * w - 0.15, my + 0.12 - u * u * cv, 0.3, 0.24, 'wine', 2, id); } hk.rect(fc - 0.35, my + 0.4, 0.7, 0.2, 'blush', 4, id); }
+    else if (expr === 'worry') { hk.line(fc - 0.62, my + 0.22, fc + 0.62, my - 0.02, 'wine', 2, 0.3, id); }
+    else { hk.rect(fc - 0.68, my, 1.36, 0.3, 'wine', 2, id); hk.rect(fc - 0.42, my + 0.3, 0.84, 0.24, 'blush', 4, id); }
   }
   function mini(b, x, y, c, o) {
     // a figure as a silhouette: a dark mass with one lit edge, a face turned half to shadow, one accent of colour. (x, y) is the middle of the feet.
@@ -379,9 +379,10 @@
         limb(ax, top + 1.5, elx, ely, 1.45, 1.25, cr, base); limb(elx, ely, hx, hyA - 0.5, 1.25, 1.05, cr, base); R(hx - 1.15, hyA - 1.15, 2.3, 0.65, cr, Math.min(5, base + 1)); if (!off) R(hx - 0.95, hyA - 0.55, 1.9, 0.35, 'white', 4);
         g.ell(hx, hyA + 0.55 + off * 0.6, 1.1, 1.15 + off * 0.8, sk, off ? (sd === side ? 4 : 3) : (sd === side ? 3 : 2), id);
         if (off) for (let k = -1; k <= 1; k++) g.line(hx + k * 0.55, hyA + 1.3, hx + k * 0.7, hyA + 3.3 - Math.abs(k) * 0.5, sk, 3, 0.36, id);
+        else if (o.claw) for (let k = -1; k <= 1; k++) g.line(hx + k * 0.5, hyA + 1.1, hx + k * 0.62, hyA + 3.0 - Math.abs(k) * 0.45, sk, sd === side ? 3 : 2, 0.32, id);      // the 'hands' oddity: fingers a little too long, an ordinary hand otherwise
         else { g.ell(hx - sd * 0.85, hyA + 0.3, 0.42, 0.55, sk, sd === side ? 4 : 2, id); g.line(hx - 0.2, hyA + 1.05, hx - 0.2, hyA + 1.65, sk, 1, 0.2, id); g.line(hx + 0.35, hyA + 1.0, hx + 0.35, hyA + 1.6, sk, 1, 0.2, id); } }
       else { const ex = ax + sd * (0.3 + reach * 5) + (det ? sd * 0.3 : 0), ey = top + 2 + len * (1 - reach * 1.6); if (det) { limb(ax, top + 1.6, ex, ey, 1.4, 1.15, cr, base); R(ex - 1.1, ey - 0.6, 2.2, 0.7, cr, Math.min(5, base + 1)); g.ell(ex, ey + 0.9 + off * 0.6, 1.15, 1.1 + off * 0.8, sk, off ? (sd === side ? 4 : 3) : (sd === side ? 3 : 2), id); if (off) for (let k = -1; k <= 1; k++) g.line(ex + k * 0.55, ey + 1.6, ex + k * 0.7, ey + 3.6 - Math.abs(k) * 0.5, sk, 3, 0.36, id); }
-        else { g.tube(ax, top + 2, ex, ey, 1.4, 1.2, cr, base, id); R(ex - 1, ey, 2, 1.8 + off, sk, off ? 5 : 2); } } });
+        else { g.tube(ax, top + 2, ex, ey, 1.4, 1.2, cr, base, id); R(ex - 1, ey, 2, 1.8 + off + (o.claw ? 1.1 : 0), sk, off ? 5 : 2); } } });
     // what they carry: the one accent of colour, or a case, held at the right hand (x 4.55, y about -8.8)
     if (c.bag === 'case') { R(1.2, -7.6, 7, 5.6, 'wood', (px, py) => (g.top(py, -7.6) ? 3 : px > x + 6.8 * KX ? 2 : 1)); R(3.3, -8.6, 2.6, 1, 'wood', 1); R(1.2, -5.2, 7, 0.6, 'gold', 2); R(2.1, -7.6, 0.5, 5.6, 'gold', 1); R(6.4, -7.6, 0.5, 5.6, 'gold', 1); }      // a case: its handle in the fist, brass straps
     else if (c.bag === 'purse') { g.line(4.55, -8.6, 4.6, -6.9, 'gold', 3, 0.25, id); R(2.9, -7.0, 3.6, 3.0, c.acc || 'wine', (px, py) => (g.top(py, -7.0) ? 4 : 3)); R(4.3, -6.4, 0.6, 0.6, 'gold', 4); }
@@ -405,7 +406,9 @@
     return { x: x + (0.4 + lean) * KX, y: y + hyN * KY, k: K * HS, look: o.look || 0 };
   }
   // the one that rings from the dark: dressed like a guest, and wrong in every measure: too tall, arms too long, head too big, face too pale, no pupils, a smile too wide, no shadow, and it never breathes or blinks
-  const IT = { coat: ['ink', 2], legs: ['ink', 1], skin: 'white', hair: ['ink', 0], hat: 'bowler', hc: ['ink', 0], bag: null, vee: 1, bw: 0.84, bh: 1.06 };      // look 9: narrower and taller than any guest
+  const IT = { coat: ['ink', 2], legs: ['ink', 1], skin: 'white', hair: ['ink', 0], hat: 'bowler', hc: ['ink', 0], bag: null, vee: 1, bw: 0.84, bh: 1.06 };      // look 9: narrower and taller than any guest (now only on the end picture's front)
+  const castOf = (q) => CAST[((q && q.look !== undefined) ? q.look : q.id) % CAST.length];      // tonight's look for a guest (the rules hand out six of the eight)
+  const TRUE = {}; const trueOf = (lk) => TRUE[lk] || (TRUE[lk] = Object.assign({}, CAST[lk % CAST.length], { skin: 'white', bw: (CAST[lk % CAST.length].bw || 1) * 0.9, bh: (CAST[lk % CAST.length].bh || 1) * 1.04 }));      // once it is in: the clothes of the guest it wore, its own face, a little too tall
   // you, the night porter: a red jacket with brass buttons, a pillbox cap, a hand on the lever (lever: pixel position of the handle)
   function porter(b, x, y, o) {
     const K = o.K, g = kit(b, x, y, K), id = o.id, big = K >= 1.75, det = K >= 2.7, side = o.side || -1, br = o.breath ? 0.6 : 0, top = -20 - br, hem = -8, hy = top - 4.2, lean = o.lean || 0, gh = kit(b, x + lean * K, y, K);
@@ -820,7 +823,7 @@
     { const kNow = playing ? clamp(1 - (sc.dawnLeft === undefined ? RU.DAWN : sc.dawnLeft) / RU.DAWN, 0, 1) : sc.state === 'ready' ? 0 : won || /^DAWN/.test(sc.why || '') ? 1 : (C.kD || 0);      // how far the night has turned: with the DAWN gauge; a won night ends in first light
       C.kD = t < C.lastT ? kNow : won ? Math.min(1, (C.kD || 0) + dt * 0.45) : kNow; }
     const PH = Math.round(clamp(C.kD || 0, 0, 1) * (NPH - 1)), COLD32 = COLDP[PH], COLH32 = COLHP[PH], EML = SKYP[PH];      // this step's colours (inside the frame these names mean the hour's own tables)
-    if (t < C.lastT) { C.saluteT = -9; C.fromFront = C.close !== undefined && C.lastT >= C.close; C.close = undefined; if (C.lanA) C.lanA.fill(1); C.walkers = []; C.prev = {}; C.level = 0; C.zoom = null; C.cam = { x: 180, y: CAMY1 }; C.lead = 0; C.prevState = ''; C.vshakeT = -9; } C.lastT = t;
+    if (t < C.lastT) { C.itKey = null; C.itQ = null; C.itLook = undefined; C.saluteT = -9; C.fromFront = C.close !== undefined && C.lastT >= C.close; C.close = undefined; if (C.lanA) C.lanA.fill(1); C.walkers = []; C.prev = {}; C.level = 0; C.zoom = null; C.cam = { x: 180, y: CAMY1 }; C.lead = 0; C.prevState = ''; C.vshakeT = -9; } C.lastT = t;
     if (sc.car.open > 0 && !C.wasOpen) C.vshakeT = t; C.wasOpen = sc.car.open > 0;
     // the worlds: the 1x one first; the others one per frame while the start screen stands, so the zoom never waits on a drawing
     const world = (K) => C.worlds[K] || (C.worlds[K] = buildWorld(K));
@@ -834,13 +837,13 @@
     // the punch-in (look 9): at the moments that matter the view cuts in close on the gate (a guest stepping in, a guest going home while the lift stands, it at your gate, the scare), and cuts back the moment the lift moves
     let pf = -1, pScare = false, pX = PXC;      // pX: where the close-up looks (it follows a guest stepping in)
     if (C.worlds.P && C.level === SCALES.length - 1 && (!C.zoom || (C.zoom.dir < 0 && t < C.zoom.t0)) && sc.state !== 'ready') {
-      const still = Math.abs(car.v) < 1.5 && !car.th, itG = playing && it.ringing && car.floor === it.floor && car.floor >= 0, stS = sc.state === 'lost' && /^IT /.test(sc.why || '') && C.scareT0 !== undefined ? t - C.scareT0 : -1;
+      const still = Math.abs(car.v) < 1.5 && !car.th, stS = sc.state === 'lost' && /^IT /.test(sc.why || '') && C.scareT0 !== undefined ? t - C.scareT0 : -1;
       if (stS >= 0.15 && stS < 2.1) { pf = car.floor >= 0 ? car.floor : clamp(Math.round((Y0 - car.y) / FH), 0, NF); pScare = true; }
       else if (playing && still) {
-        if (itG && it.atT > 0.3) { pf = it.floor; pX = 166; }      // it and the cage in one frame: it at the gate, the people inside
-        else { const w = C.walkers.find((v) => (v.kind === 'board' && t - v.t0 > 0.18) || (v.kind === 'leave' && v.f > 0 && v.walkT > 0 && t - v.t0 > 0.25 && t - v.t0 < 1.9));
+        { const w = C.walkers.find((v) => (v.kind === 'board' && t - v.t0 > 0.18) || (v.kind === 'leave' && v.f > 0 && v.walkT > 0 && t - v.t0 > 0.25 && t - v.t0 < 1.9));
           if (w) { pf = w.kind === 'board' ? w.g.floor : w.f; if (w.kind === 'board') { const e = clamp((t - w.t0 - 0.1) / 0.6, 0, 1); pX = PXC + (PXS - 5 - PXC) * e * e * (3 - 2 * e); } C.pHold = { f: pf, x: pX, until: t + (w.kind === 'board' ? 0.55 : 0.2) }; }
-          else if (C.pHold && t < C.pHold.until) { pf = C.pHold.f; pX = C.pHold.x; } }
+          else if (C.pHold && t < C.pHold.until) { pf = C.pHold.f; pX = C.pHold.x; }
+          else if (car.floor > 0 && (sc.waiting().some((q) => q.floor === car.floor && q.wait >= 1.15) || (it.ringing && it.floor === car.floor && C.itQ && C.itQ.floor === car.floor && t - C.itQ.t0 >= 1.15))) pf = car.floor; }      // since 10 Dec: whoever waits at the gate you stand at is seen close, guest or not, so you can look before you open
         if (pf >= 0 && Math.abs(car.y - fy(pf)) > 2.5) pf = -1;      // only on the floor the lift stands at
       }
       if (!playing && !(stS >= 0)) C.pHold = null;
@@ -886,19 +889,24 @@
     const cy = car.y + bounce, lv = car.floor, SF = (playing || sc.state === 'ready') ? storm(t) : { f: 0, k: 0 }, fl = SF.f;
     const DO = C.doorO || (C.doorO = new Float32Array(NF + 1)), DL = C.doorL || (C.doorL = new Float32Array(NF + 1)); if (dt === 0 && t < 0.05) { DO.fill(0); DL.fill(0); }      // how far each door stands open, and how much light is behind it
     const zOf = (w) => { if (!w.f && !w.hall) return -2; const tau = t - w.t0; if (tau < w.walkT) return -2; const u = clamp((tau - w.walkT) / (w.T - w.walkT), 0, 1); return u < 0.25 ? -1 + u / 0.25 : 0.85 * (u - 0.25) / 0.75; };      // a walk home: -2 crossing the landing, -1..0 from the landing to the threshold, 0..0.85 down the corridor
-    const lamps = []; for (let f = 1; f <= NF; f++) lamps[f] = sc.waiting().some((q) => q.floor === f) || C.walkers.some((w) => (w.kind === 'board' && w.g.floor === f && t - w.t0 < 0.7) || (w.kind === 'leave' && w.f === f && zOf(w) < 0.3));      // a room is lit while its guest waits, and while one goes home into it
+    // the other caller (rules: it.ringing, it.floor, it.look): a guest-shaped stand-in that arrives down its lit corridor and steps out like any guest; when it moves on, it goes back in
+    if (playing && it.ringing) { const key = it.rings + ':' + it.floor + ':' + it.look; if (key !== C.itKey) { if (C.itQ && C.itQ.floor > 0) C.walkers.push({ g: C.itQ, kind: 'leave', t0: t, x0: GUESTX, x1: GUESTX, y: fy(C.itQ.floor) + 16, f: C.itQ.floor, T: 1.4, walkT: 0 }); C.itKey = key; C.itQ = { id: 8, fake: 1, look: it.look, floor: it.floor, t0: t, wait: 0, patience: 17, state: 'wait' }; } }
+    if (C.itQ) { C.itQ.wait = t - C.itQ.t0; C.itLook = C.itQ.look; }
+    const FQ = playing && it.ringing ? C.itQ : null;
+    const ODDN = it.odd || '', isF = (q) => !!(q && q.fake), oddOf = (q, k) => isF(q) && ODDN === k;      // the other caller's one oddity tonight (rules: it.odd)
+    const lamps = []; for (let f = 1; f <= NF; f++) lamps[f] = sc.waiting().some((q) => q.floor === f) || (FQ && FQ.floor === f) || C.walkers.some((w) => (w.kind === 'board' && w.g.floor === f && t - w.t0 < 0.7) || (w.kind === 'leave' && w.f === f && zOf(w) < 0.3));      // a room is lit while its caller waits, and while one goes home into it (the other caller's too: no dark door any more)
     const inCorr = (f, y) => {      // people inside a corridor, seen through its open doors: smaller with every step away (drawn before the leaves, so the doors close over them)
-      const fig = (z, q, ph) => { const sz = 1 - 0.6 * z, fy2 = y + 12.5 - 9 * z; g.shadow(DX + 8, fy2 - 0.6, 6 * sz, 1.6 * sz); mini(fb, X(DX + 8), Y(fy2), CAST[q.id % CAST.length], { K: K * sz, id: 20 + q.id, side: -1, walk: ph }); };
+      const fig = (z, q, ph) => { const sz = 1 - 0.6 * z, fy2 = y + 12.5 - 9 * z; if (!(isF(q) && it.odd === 'shadow')) g.shadow(DX + 8, fy2 - 0.6, 6 * sz, 1.6 * sz); mini(fb, X(DX + 8), Y(fy2 - (isF(q) && it.odd === 'float' ? 1.2 * sz : 0)), castOf(q), { K: K * sz, id: isF(q) ? 28 : 20 + q.id, side: -1, walk: ph, claw: isF(q) && it.odd === 'hands' }); };
       C.walkers.forEach((w) => { if (w.kind === 'leave' && w.f === f) { const z = zOf(w); if (z >= 0) fig(z, w.g, (t - w.t0) * 3); } });
       sc.guests.forEach((q) => { if (q.state === 'wait' && q.floor === f && q.wait >= 0.15 && q.wait < 0.6) fig(0.75 * (1 - (q.wait - 0.15) / 0.45), q, q.wait * 3.2); });      // a new guest comes down the corridor as the doors open
+      if (FQ && FQ.floor === f && FQ.wait >= 0.15 && FQ.wait < 0.6) fig(0.75 * (1 - (FQ.wait - 0.15) / 0.45), FQ, FQ.wait * 3.2);      // and so does the other caller
     };
-    const itDoor = playing && it.ringing ? it.floor : -1;      // where it rings, that door opens too: on the dark
-    for (let f = 1; f <= NF; f++) { DO[f] = clamp(DO[f] + (lamps[f] || f === itDoor ? 1 : -1) * dt / 0.55, 0, 1); DL[f] = clamp(DL[f] + (lamps[f] ? 1 : -1) * dt / 0.55, 0, 1); }      // the door swings in about half a second
+    for (let f = 1; f <= NF; f++) { DO[f] = clamp(DO[f] + (lamps[f] ? 1 : -1) * dt / 0.55, 0, 1); DL[f] = clamp(DL[f] + (lamps[f] ? 1 : -1) * dt / 0.55, 0, 1); }      // the door swings in about half a second, on a lit corridor wherever someone rings
     const LA = C.lanA || (C.lanA = new Float32Array(NF + 1).fill(1)), LON = C.lanOn || (C.lanOn = new Uint8Array(NF + 1)); if (dt === 0 && t < 0.05) LA.fill(1);      // every landing's lantern: lit, except on the floor where it rings (the same moment its door opens on the dark: nothing new to read)
-    for (let f = 1; f <= NF; f++) { LA[f] = clamp(LA[f] + (f === itDoor ? -1 : 1) * dt / 0.5, 0, 1); const a = LA[f]; LON[f] = a > 0.9 ? 1 : a < 0.12 ? 0 : hash(Math.floor(t * 17) + f * 7, 61) > 0.55 ? 1 : 0; }
-    const atGate = playing && it.ringing && lv === it.floor;
-    const openK = car.open > 0 ? 1 : atGate ? clamp(it.atT / RU.DOOR, 0, 1) : 0;
-    const flick = scare ? (scareLit ? (st < 0.3 ? 1 : 1.3) : 0) : atGate ? (hash(Math.floor(t * 14), 17) > 0.3 ? 1 : 0.4) : 1, LX = LAMPX + bdx, LY = cy - 16 + bdy + 2.6;
+    for (let f = 1; f <= NF; f++) { LA[f] = clamp(LA[f] + dt / 0.5, 0, 1); const a = LA[f];      // every lantern stays lit (since 10 Dec: the lamp no longer tells)
+      LON[f] = a > 0.9 ? 1 : a < 0.12 ? 0 : hash(Math.floor(t * 17) + f * 7, 61) > 0.55 ? 1 : 0; }
+    const openK = car.open > 0 ? 1 : 0;      // its gate does not creep open: it is as still as a guest's until it is in
+    const flick = scare ? (scareLit ? (st < 0.3 ? 1 : 1.3) : 0) : 1, LX = LAMPX + bdx, LY = cy - 16 + bdy + 2.6;
     // the sky over the roof turns towards dawn as the night runs out
     { const k = won ? 1 : clamp(1 - (sc.dawnLeft === undefined ? RU.DAWN : sc.dawnLeft) / RU.DAWN, 0, 1), R8 = fb.R, S8 = fb.S, top = Math.round(Y(WY0)), bot = Math.round(Y(72)); for (let sy = Math.max(BY, top); sy < Math.min(H, bot); sy++) { const v = (sy - top) / Math.max(1, bot - top); let r, sh; if (k < 0.7) { r = RI.skyA; sh = v < 0.4 ? 1 : v < 0.7 ? 2 : 3; } else if (k < 0.9) { r = RI.dawnA; sh = v < 0.3 ? 0 : v < 0.6 ? 1 : v < 0.85 ? 2 : 3; } else { r = v < 0.45 ? RI.dawnA : RI.dawnB; sh = v < 0.2 ? 2 : v < 0.45 ? 4 : v < 0.7 ? 0 : v < 0.9 ? 1 : 2; } if (k < 0.7 && r === RI.skyA) continue; for (let x = 0, i = sy * W; x < W; x++, i++) { if (R8[i] === RI.skyA || R8[i] === RI.dawnA || R8[i] === RI.dawnB || (k > 0.8 && R8[i] === RI.white)) { R8[i] = r; S8[i] = sh; } } } }
     // depth: the far city behind every window slides against the hotel as the view moves (parallax); mist drifts through the shaft; dust turns in the cage lamp
@@ -933,7 +941,7 @@
       const y = fy(f), on = f === 0 || lamps[f];
       if (Y(y + 17) < BY || Y(y - 17) > H) { if (f > 0 && sc.board[f]) bulb(fb, f, Math.floor(t * 3) % 2 === 0); continue; }
       if (f === 0) { for (let k = -1; k <= 1; k++) g.ell(118.5 + k * 4, y - 9, 2, 2.6, 'fire', (px, py, nx, ny) => (ny < 0 ? 5 : 4), 0, 1); g.ring(118, y - 9, 9, 'fire', 3);
-        C.walkers.forEach((w) => { if (w.hall) { const z = zOf(w); if (z >= 0) { const sz = 1 - 0.55 * z, fy2 = y + 15 - 7 * z; g.shadow(142, fy2 - 0.6, 6 * sz, 1.6 * sz); mini(fb, X(142), Y(fy2), CAST[w.g.id % CAST.length], { K: K * sz, id: 20 + w.g.id, side: -1, walk: (t - w.t0) * 3 }); } } }); }      // a guest going out through the hall, smaller with every step
+        C.walkers.forEach((w) => { if (w.hall) { const z = zOf(w); if (z >= 0) { const sz = 1 - 0.55 * z, fy2 = y + 15 - 7 * z; g.shadow(142, fy2 - 0.6, 6 * sz, 1.6 * sz); mini(fb, X(142), Y(fy2), castOf(w.g), { K: K * sz, id: 20 + w.g.id, side: -1, walk: (t - w.t0) * 3 }); } } }); }      // a guest going out through the hall, smaller with every step
       else { const x0 = DX, x1 = DX + 16, yt = y - 19.5, yb = y + 12.5;      // the double doorway into this floor's corridor
         const o = DO[f], ease = o * o * (3 - 2 * o), W2 = x1 - x0, H2 = yb - yt, leaf = 8 - 6.4 * ease;      // how far they stand open; each leaf narrows as it swings in on its hinge
         const lt = DL[f] > 0.02 || o === 0;      // a lit doorway, or one open on nothing
@@ -1013,27 +1021,34 @@
     });
     C.walkers = C.walkers.filter((w) => t - w.t0 < (w.kind === 'board' ? 0.7 : w.T || 2.6));
     const blinkOf = (k) => ((t * 0.31 + k * 0.173) % 1) < 0.035, breathOf = (k) => ((t * 0.42 + k * 0.29) % 1) < 0.45;
+    const shadowQ = (q, x, y, rx, ry) => { if (!oddOf(q, 'shadow')) g.shadow(x, y, rx, ry); }, upQ = (q) => (oddOf(q, 'float') ? 1.2 : 0), idQ = (q) => (isF(q) ? 28 : 20 + q.id);
+    const wallShadow = (id, ox, oy) => { const bx = fb.box[id]; if (!bx) return; const dx = Math.round(ox * K), dy = Math.round(oy * K), S8 = fb.S, E8 = fb.EM, D8 = fb.ID, M = C.wsm || (C.wsm = new Uint8Array(W * H)), list = C.wsl || (C.wsl = []); list.length = 0;      // the caller's shadow thrown on the doorway behind it by the light from the shaft: everyone has one, or nearly everyone
+      for (let py = bx[1]; py <= bx[3]; py++) for (let px = bx[0], i = py * W + bx[0]; px <= bx[2]; px++, i++) { if (D8[i] !== id) continue; const tx = px - dx, ty = py + dy; if (tx < 0 || tx >= W || ty < BY || ty >= H) continue; const j = ty * W + tx; if (D8[j] !== 0 || M[j] || E8[j] === 2) continue; M[j] = 1; list.push(j); }
+      for (let k = 0; k < list.length; k++) { const j = list[k]; M[j] = 0; S8[j] = Math.max(0, S8[j] - 2); } };
+    const waitFig = (q, c) => { const y = fy(q.floor) + 16; if (!onScreen(y)) return; const fret = q.wait > q.patience - 7, still = oddOf(q, 'still'), look = oddOf(q, 'stare') ? 0 : Math.sin(t * 0.9 + q.id * 2.3) > 0.8 ? -0.6 : 1,      /* a guest watches the lift and now and then glances away; it never looks anywhere but at you */ claw = oddOf(q, 'hands'), up = upQ(q);      // the oddities: no shadow; never a breath, a blink or a sway; eyes on you, not on the lift; feet off the floor; fingers too long
+      if (q.wait < 1.15) { if (q.wait < 0.6) return; const out = (q.wait - 0.6) / 0.55, e = out * out * (3 - 2 * out), yy = y - 3.5 + 3.5 * e; shadowQ(q, GUESTX, yy - 1, 7, 2); mini(fb, X(GUESTX), Y(yy - up), c, { K, id: idQ(q), side: -1, walk: out < 0.92 ? q.wait * 3.2 : undefined, blink: still ? false : blinkOf(q.id), lean: Math.sin(out * Math.PI) * 0.5, look, claw }); if (!oddOf(q, 'shadow')) wallShadow(idQ(q), 2.6, 0.6); return; }      // the doors swing open and the caller steps out of the lit room, towards us
+      const dcar = Math.abs(cy - fy(q.floor)), hail = dcar > 6 && dcar < FH * 2.4 ? t * (fret ? 14 : 9) + q.id : undefined;      // the lift is near but not here: an arm goes up
+      shadowQ(q, GUESTX, y - 1, 7, 2); mini(fb, X(GUESTX), Y(y - up), c, { K, id: idQ(q), side: -1, worry: fret, expr: fret ? 'worry' : hail !== undefined ? 'hope' : dcar <= 6 ? 'smile' : 'calm', look, wave: hail, blink: still ? false : blinkOf(q.id), breath: still ? false : breathOf(q.id), lean: still ? 0 : fret ? Math.sin(t * 2.4 + q.id) * 1.1 : Math.sin(t * 0.8 + q.id * 1.7) * 0.35, claw }); if (!oddOf(q, 'shadow')) wallShadow(idQ(q), 2.6, 0.6); };
     const onScreen = (y) => Y(y) > BY - 40 * K && Y(y) < H + 10 * K;
     sc.guests.forEach((q) => {
-      const c = CAST[q.id % CAST.length], w0 = C.walkers.find((v) => v.g === q), away = !!w0 && Math.abs(cy + 15 - w0.y) > 2; let w = w0;      // away: the cage has already left the floor this walk began on
+      const c = castOf(q), w0 = C.walkers.find((v) => v.g === q), away = !!w0 && Math.abs(cy + 15 - w0.y) > 2; let w = w0;      // away: the cage has already left the floor this walk began on
       if (w && w.kind === 'board' && away) { C.walkers.splice(C.walkers.indexOf(w), 1); w = null; }      // driven off before they were in: they are in (never left walking on air)
       if (w && w.kind === 'leave' && (w.f > 0 || w.hall)) { const tau = t - w.t0; let x = w.x1, yy = w.y, lean = 0;
         if (tau < w.walkT) { const a = tau / w.walkT, e = a < 0.15 ? (a / 0.15) * (a / 0.15) * 0.15 : a; x = w.x0 + (w.x1 - w.x0) * e; lean = -1.2 * Math.min(1, a / 0.15); if (away && x > GX - 2) x = GX - 2; }
         else { const z = zOf(w); if (z >= 0) return; yy = w.y - 3.5 * (z + 1); }
-        if (!onScreen(yy)) return; g.shadow(x, yy - 1, 7, 2); mini(fb, X(x), Y(yy), c, { K, id: 20 + q.id, side: -1, walk: (t - w.t0) * 3, blink: blinkOf(q.id), lean, expr: 'smile' }); return; }
+        if (!onScreen(yy)) return; shadowQ(q, x, yy - 1, 7, 2); mini(fb, X(x), Y(yy - upQ(q)), c, { K, id: idQ(q), side: -1, walk: (t - w.t0) * 3, blink: oddOf(q, 'still') ? false : blinkOf(q.id), lean, expr: 'smile', look: oddOf(q, 'stare') ? 0 : undefined, claw: oddOf(q, 'hands') }); return; }
       if (w) { const a = clamp((t - w.t0) / (w.kind === 'board' ? 0.7 : 2.4), 0, 1), dir = Math.sign(w.x1 - w.x0); let x, lean; if (w.kind === 'board') { const u = a < 0.2 ? 0 : (a - 0.2) / 0.8, e = u < 0.6 ? (u / 0.6) * (u / 0.6) * (3 - 2 * u / 0.6) * 1.06 : 1.06 - 0.06 * ((u - 0.6) / 0.4); x = w.x0 - dir * 1.5 * Math.sin(Math.min(1, a / 0.2) * Math.PI) + (w.x1 - w.x0) * e; lean = dir * (a < 0.2 ? -0.8 * Math.sin(a / 0.2 * Math.PI) : u < 0.8 ? 1.4 : 1.4 * (1 - u) / 0.2); } else { const e = a < 0.15 ? (a / 0.15) * (a / 0.15) * 0.15 : a; x = w.x0 + (w.x1 - w.x0) * e; lean = dir * (a < 0.15 ? 1.2 * a / 0.15 : a > 0.92 ? 1.2 * (1 - a) / 0.08 : 1.2); } if (w.kind !== 'board' && away && x > GX - 2) x = GX - 2; /* stepped out as the cage left: already on the landing */ if (!onScreen(w.y)) return; g.shadow(x, w.y - 1, 7, 2); mini(fb, X(x), Y(w.y), c, { K, id: 20 + q.id, walk: a > 0.1 && a < 0.97 ? (t - w.t0) * 3 : undefined, blink: blinkOf(q.id), lean, expr: w.kind === 'board' ? 'smile' : 'calm' }); return; }
-      if (q.state === 'wait') { const y = fy(q.floor) + 16; if (!onScreen(y)) return; const fret = q.wait > q.patience - 7;
-        if (q.wait < 1.15) { if (q.wait < 0.6) return; const out = (q.wait - 0.6) / 0.55, e = out * out * (3 - 2 * out), yy = y - 3.5 + 3.5 * e; g.shadow(GUESTX, yy - 1, 7, 2); mini(fb, X(GUESTX), Y(yy), c, { K, id: 20 + q.id, side: -1, walk: out < 0.92 ? q.wait * 3.2 : undefined, blink: blinkOf(q.id), lean: Math.sin(out * Math.PI) * 0.5, look: 1 }); return; }      // the doors swing open and the guest steps out of the lit room, towards us
-        const dcar = Math.abs(cy - fy(q.floor)), hail = dcar > 6 && dcar < FH * 2.4 ? t * (fret ? 14 : 9) + q.id : undefined;      // the lift is near but not here: an arm goes up
-        g.shadow(GUESTX, y - 1, 7, 2); mini(fb, X(GUESTX), Y(y), c, { K, id: 20 + q.id, side: -1, worry: fret, expr: fret ? 'worry' : hail !== undefined ? 'hope' : dcar <= 6 ? 'smile' : 'calm', look: 1, wave: hail, blink: blinkOf(q.id), breath: breathOf(q.id), lean: fret ? Math.sin(t * 2.4 + q.id) * 1.1 : Math.sin(t * 0.8 + q.id * 1.7) * 0.35 }); }
-      else if (q.state === 'ride' && q === sc.rider) { g.shadow(CABX + 5, cy + 14, 7, 2); mini(fb, X(CABX + 5), Y(cy + 15), c, { K, id: 20 + q.id, side: LX >= CABX + 5 ? 1 : -1, blink: blinkOf(q.id), breath: breathOf(q.id), worry: atGate, expr: atGate || fl > 0.45 ? 'fear' : 'calm', look: atGate ? -1 : 0, lean: atGate ? 0.9 + Math.sin(t * 31) * 0.25 : clamp(B.a * 2.4, -1.3, 1.3) }); }
+      if (q.state === 'wait') waitFig(q, c);
+      else if (q.state === 'ride' && q === sc.rider) { g.shadow(CABX + 5, cy + 14, 7, 2); mini(fb, X(CABX + 5), Y(cy + 15), c, { K, id: 20 + q.id, side: LX >= CABX + 5 ? 1 : -1, blink: blinkOf(q.id), breath: breathOf(q.id), expr: fl > 0.45 ? 'fear' : 'calm', look: 0, lean: clamp(B.a * 2.4, -1.3, 1.3) }); }      // no fear at any gate: nothing in the cage knows before you do
     });
+    // the other caller, dressed as one of tonight's guests: drawn by the very code that draws them, with its one oddity; moving on, it goes back in through its door like a guest who gave up
+    if (FQ) { if (FQ.wait >= 0.6) waitFig(FQ, castOf(FQ)); }
+    C.walkers.forEach((w) => { if (isF(w.g) && w.kind === 'leave' && w.f > 0) { const z = zOf(w); if (z >= 0) return; const yy = w.y - 3.5 * (z + 1); if (!onScreen(yy)) return; shadowQ(w.g, GUESTX, yy - 1, 7, 2); mini(fb, X(GUESTX), Y(yy - upQ(w.g)), castOf(w.g), { K, id: 28, side: -1, walk: (t - w.t0) * 3, blink: false, expr: 'calm', look: oddOf(w.g, 'stare') ? 0 : undefined, claw: oddOf(w.g, 'hands') }); } });
     let eyes = null;
-    if (scare && st >= 0.3) eyes = mini(fb, X(CABX + (sc.rider ? -3 : 8)), Y(cy + 15), IT, { K, id: 19, off: true, reach: st >= 0.95 ? 0.7 : 0.25, lean: st >= 0.95 ? 2.6 : 1.2 });
-    else if (it.ringing && onScreen(fy(it.floor))) { const y = fy(it.floor) + 16; { const rc = atGate ? clamp(it.atT / RU.DOOR, 0, 1) : 0; const near = Math.max(0, 1 - Math.abs(cy - fy(it.floor)) / (FH * 2)); const q4 = rc * 4, k4 = Math.min(3, Math.floor(q4)), f4 = q4 - k4, step = rc >= 1 ? 1 : (k4 + (f4 > 0.72 ? (f4 - 0.72) / 0.28 : 0)) / 4; eyes = mini(fb, X(GUESTX + 2 + step * 7), Y(y), IT, { K, id: 19, off: true, side: -1, look: clamp((LX - GUESTX) / 30, -1, 1), reach: rc, lean: rc * 3.5 + near * 0.9 * Math.min(1, Math.max(0, Math.sin(t * 0.45 + 1)) * 1.6) }); } }
+    if (scare && st >= 0.3) eyes = mini(fb, X(CABX + (sc.rider ? -3 : 8)), Y(cy + 15), trueOf(C.itLook === undefined ? it.look : C.itLook), { K, id: 19, off: true, reach: st >= 0.95 ? 0.7 : 0.25, lean: st >= 0.95 ? 2.6 : 1.2 });      // once it is in, the guest it wore has its own face
     // you, at the lever
     g.shadow(CABX + 21, cy + 14, 7, 2);
-    porter(fb, X(CABX + 21), Y(cy + 15), { K, id: 2, side: LX >= CABX + 21 ? 1 : -1, worry: atGate || scare, expr: atGate || scare || fl > 0.45 ? 'fear' : !scare && (won || (playing && t - (C.saluteT === undefined ? -9 : C.saluteT) < 1.6)) ? 'smile' : 'calm', look: atGate || car.open > 0 || (lv > 0 && lamps[lv]) ? -1 : 0, salute: !scare && (won || (playing && t - (C.saluteT === undefined ? -9 : C.saluteT) < 0.95)), lean: scare && st >= 0.95 ? 1.8 : clamp(-car.v / 60, -1, 1) * 1.3 + (car.th ? 0.5 : 0), breath: Math.floor(t * 1.3) & 1, blink: ((t * 0.37) % 1) < 0.045, lever: C.lever, flash: !itWhy && sc.state === 'lost' && sc.endT < 1.2 && Math.floor(t * 12) % 2 === 0 });
+    porter(fb, X(CABX + 21), Y(cy + 15), { K, id: 2, side: LX >= CABX + 21 ? 1 : -1, worry: scare, expr: scare || fl > 0.45 ? 'fear' : !scare && (won || (playing && t - (C.saluteT === undefined ? -9 : C.saluteT) < 1.6)) ? 'smile' : 'calm', look: car.open > 0 || (lv > 0 && lamps[lv]) ? -1 : 0, salute: !scare && (won || (playing && t - (C.saluteT === undefined ? -9 : C.saluteT) < 0.95)), lean: scare && st >= 0.95 ? 1.8 : clamp(-car.v / 60, -1, 1) * 1.3 + (car.th ? 0.5 : 0), breath: Math.floor(t * 1.3) & 1, blink: ((t * 0.37) % 1) < 0.045, lever: C.lever, flash: !itWhy && sc.state === 'lost' && sc.endT < 1.2 && Math.floor(t * 12) % 2 === 0 });
     // moths round the bulb and round every lit corridor lamp; dust shaken off the cage by a hard stop
     if (u > 0.5) { const moth = (cx, cy2, k, r) => { const a = t * (2.3 + k * 0.41) + k * 2.1 + Math.sin(t * 4.7 + k) * 0.9, rr = r * (0.7 + 0.35 * Math.sin(t * 1.3 + k * 1.9)), x = cx + Math.cos(a) * rr * 1.4, y = cy2 + Math.sin(a) * rr * 0.75 + Math.sin(t * 9 + k) * 0.5;
         const px = Math.round(X(x)), py = Math.round(Y(y)), s = Math.max(1, Math.round(K * 0.45)), up = Math.floor(t * 22 + k * 5) % 2; fb.rect(px, py, s, s + 1, 'cream', 4, 0, 1); fb.rect(px - s, py - (up ? s : 0), s, s, 'cream', 3, 0, 1); fb.rect(px + s, py - (up ? s : 0), s, s, 'cream', 3, 0, 1); };
@@ -1056,10 +1071,10 @@
     // light: the cage's lamp, which flickers while it is at the gate; and its spill through the gate into whatever corridor you stand level with
     if (flick > 0) { g.light(LX, LY, 86, 4.2 * flick); g.light(CARX + 2, cy, 56 + 20 * openK, 2.9 * flick); }
     // its eyes: pale when the cage is near, red when you are level; always at the end of a lost run
-    if (eyes) { const d = Math.abs(cy - fy(it.floor)), show = end ? !won : d < FH * 2.6; if (show) { const red = atGate || end; const ek = eyes.k || K, fx = 0.4 + (eyes.look || 0) * 0.55 - 0.4, gs = 0.2; [-1, 1].forEach((sd) => { if (red) { const ex = eyes.x + (fx + sd * 1.45) * ek, ey = eyes.y + 0.1 * ek; fb.ell(ex, ey, Math.max(1.2, 0.44 * ek), Math.max(1, 0.38 * ek), 'red', 3, 0, 1); fb.ell(ex, ey, Math.max(0.7, 0.22 * ek), Math.max(0.6, 0.2 * ek), 'red', 5, 0, 1); } else fb.rect(Math.round(eyes.x + (fx + sd * 1.45 - gs / 2) * ek), Math.round(eyes.y + (0.1 - gs / 2) * ek), Math.max(1, Math.round(gs * ek)), Math.max(1, Math.round(gs * ek)), 'white', 5, 0, 1); }); /* a pale pinpoint in each black eye, following the lift; red and glowing when it is at your gate or in with you */ if (end && !scare) ring(fb, eyes.x, eyes.y + 14 * K, 24 * K, 'red', 4); } }
+    if (eyes) { const show = end && !won; if (show) { const red = true; const ek = eyes.k || K, fx = 0.4 + (eyes.look || 0) * 0.55 - 0.4, gs = 0.2; [-1, 1].forEach((sd) => { if (red) { const ex = eyes.x + (fx + sd * 1.45) * ek, ey = eyes.y + 0.1 * ek; fb.ell(ex, ey, Math.max(1.2, 0.44 * ek), Math.max(1, 0.38 * ek), 'red', 3, 0, 1); fb.ell(ex, ey, Math.max(0.7, 0.22 * ek), Math.max(0.6, 0.2 * ek), 'red', 5, 0, 1); } else fb.rect(Math.round(eyes.x + (fx + sd * 1.45 - gs / 2) * ek), Math.round(eyes.y + (0.1 - gs / 2) * ek), Math.max(1, Math.round(gs * ek)), Math.max(1, Math.round(gs * ek)), 'white', 5, 0, 1); }); /* a pale pinpoint in each black eye, following the lift; red and glowing when it is at your gate or in with you */ if (end && !scare) ring(fb, eyes.x, eyes.y + 14 * K, 24 * K, 'red', 4); } }
     // the frame: its edges two clean steps darker (a rounded frame round the gate); when it stands at your gate, the dark turns red and the frame closes in on a heartbeat
     if (!C.vig || C.vig.length !== W * H) { C.vig = new Float32Array(W * H); const cxv = W / 2 + 10, cyv = BY + (H - BY) * 0.5; for (let yy = BY; yy < H; yy++) for (let xx = 0; xx < W; xx++) { const uu = (xx - cxv) / (W * 0.56), vv = (yy - cyv) / ((H - BY) * 0.55); C.vig[yy * W + xx] = uu * uu * uu * uu + vv * vv * vv * vv; } }
-    const danger = playing && atGate, beat = danger ? ((t * 1.5) % 1 < 0.12 || ((t * 1.5) % 1 > 0.22 && (t * 1.5) % 1 < 0.32) ? 0.3 : 0.12) : 0, VIG = C.vig, vOn = false, v1 = 9, v2 = 9;
+    const danger = false, beat = danger ? ((t * 1.5) % 1 < 0.12 || ((t * 1.5) % 1 > 0.22 && (t * 1.5) % 1 < 0.32) ? 0.3 : 0.12) : 0, VIG = C.vig, vOn = false, v1 = 9, v2 = 9;
     const halo = flick > 0 && u > 0.5, hbx = X(LX), hby = Y(LY), hr1 = (7.5 * K) * (7.5 * K), hr2 = (4 * K) * (4 * K);      // the bulb's halo in the air: two clean rings
     // light in clean steps: where a pixel is in the hotel decides what the dark does to it
     const R8 = fb.R, S8 = fb.S, EM = fb.EM, L = fb.L, ID = fb.ID, o32 = C.out32;
@@ -1158,7 +1173,7 @@
       text(ctx, 'FLOOR', 180, 82, 3, PALE, '#04030a'); text(ctx, 'THIRTEEN', 180, 106, 6, GOLD, '#480c1c'); text(ctx, 'CHAPTER ONE', 180, 150, 2, '#c9bc9c', '#04030a');      // the title in the night sky over the roof, no box
       const y = H - 162; ctx.globalAlpha = 0.82; fill(ctx, '#04030a', 0, y - 6, 360, 94); ctx.globalAlpha = 1; fill(ctx, '#6e360a', 0, y - 7, 360, 1); fill(ctx, '#6e360a', 0, y + 88, 360, 1);
       text(ctx, 'THERE IS NO FLOOR THIRTEEN', 180, y + 2, 2, '#ec5550', null);
-      ['YOU DRIVE THE LIFT TONIGHT.', 'A LIT DOOR: A REAL GUEST.', 'ONE RINGS FROM THE DARK.', 'SIX GUESTS HOME BEFORE DAWN.'].forEach((s, k) => text(ctx, s, 180, y + 22 + k * 17, 2, PALE, null));
+      ['YOU DRIVE THE LIFT TONIGHT.', 'ONE OF THEM IS NOT A GUEST.', 'LOOK CLOSELY BEFORE YOU OPEN.', 'SIX GUESTS HOME BEFORE DAWN.'].forEach((s, k) => text(ctx, s, 180, y + 22 + k * 17, 2, PALE, null));
       panel(ctx, 56, H - 62, 248, 37); text(ctx, touch ? 'TAP TO START' : 'CLICK TO START', 180, H - 54, 3, Math.sin(t * 4) > -0.3 ? GOLD : '#aa6010', null);
       return;
     }
@@ -1168,11 +1183,10 @@
     if (sc.stick && playing && !window.Studio.fixed) { const s = sc.stick, k = sc.knob || s; ctx.globalAlpha = 0.45; fill(ctx, '#ffffff', s.x - 1, s.y - 66, 2, 132); dots(ctx, s.x, s.y - 66, 3, 8, 2, '#ffffff'); dots(ctx, s.x, s.y + 66, 3, 8, 2, '#ffffff'); ctx.globalAlpha = Math.abs(car.th) > 0.05 ? 0.8 : 0.5; for (let j = -5; j <= 5; j++) { const w = Math.round(Math.sqrt(30 - j * j)); fill(ctx, car.th > 0.05 ? GREEN : car.th < -0.05 ? GOLD : '#ffffff', k.x - w, k.y + j, w * 2 + 1, 1); } ctx.globalAlpha = 1; }
     if (playing) {
       const w = sc.waiting(), rows = [];
-      if (lv >= 0 && it.ringing && it.floor === lv) rows.push(['IT IS AT THE GATE. DRIVE ON', RED]);
-      else if (sc.msg && sc.msg.str) rows.push([sc.msg.str, sc.msg.col]);
+      if (sc.msg && sc.msg.str) rows.push([sc.msg.str, sc.msg.col]);
       else if (sc.served === 0 && !sc.rider && !w.length) rows.push(['WAIT FOR A BELL', PALE]);
-      else if (sc.served === 0 && !sc.rider) rows.push([`FLOOR ${w[0].floor} RANG. STOP LEVEL`, GOLD], ['THEN TAP TO OPEN THE GATE', PALE], [touch ? 'DRAG DRIVES. LET GO BRAKES' : 'ARROWS DRIVE. SPACE OPENS', PALE]);
-      else if (it.ringing && sc.served === 1 && !sc.rider) rows.push(['A BELL FROM A DARK DOOR', RED], ['NO LIGHT, NO GUEST: DRIVE ON', PALE]);
+      else if (sc.served === 0 && !sc.rider) rows.push([`FLOOR ${w[0].floor} RANG. STOP LEVEL`, GOLD], ['LOOK AT THEM, THEN TAP TO OPEN', PALE], [touch ? 'DRAG DRIVES. LET GO BRAKES' : 'ARROWS DRIVE. SPACE OPENS', PALE]);
+      else if (sc.served === 1 && !sc.rider) rows.push(['ONE OF THEM IS NOT A GUEST', RED], ['LOOK CLOSELY BEFORE YOU OPEN', PALE]);      // after the first guest, whether it rings yet or not (nothing to read from the timing)
       else if (sc.rider) rows.push([`TAKE ${sc.rider.name} TO ${sc.rider.dest === 0 ? 'THE LOBBY' : 'FLOOR ' + sc.rider.dest}`, PALE]);
       else if (sc.served >= RU.GUESTS) rows.push(['LOBBY. OPEN THE GATE THERE', GREEN]);
       else if (lv < 0 && Math.abs(car.v) < 3 && car.th === 0) rows.push(['NOT LEVEL. NUDGE UP OR DOWN', PALE]);
@@ -1182,8 +1196,9 @@
       panel(ctx, 14, y - 14, 332, 146);
       text(ctx, won ? 'THE LIFT IS DOWN' : 'THE NIGHT IS OVER', 180, y, 3, won ? GREEN : RED, null);
       text(ctx, won ? 'TOMORROW IT RINGS AGAIN' : sc.why, 180, y + 32, 2, '#ffffff', null);
+      const ODDL = { shadow: 'IT HAD NO SHADOW', still: 'IT NEVER BREATHED OR BLINKED', stare: 'ITS EYES NEVER LEFT YOU', float: 'ITS FEET NEVER TOUCHED DOWN', hands: 'ITS FINGERS WERE TOO LONG' }[it.odd] || '';
       text(ctx, `GUESTS ${sc.served}/${RU.GUESTS}  LOST ${sc.walked}  TIME ${Math.round(sc.t)}S`, 180, y + 58, 2, PALE, null);
-      if (!won && it.ringing) text(ctx, sc.why.indexOf('ITSELF') >= 0 ? 'TIP: NEVER WAIT AT ITS GATE' : 'TIP: NO LIGHT, NO GUEST', 180, y + 80, 2, GOLD, null);
+      if (it.rings > 0 && ODDL) text(ctx, /^IT /.test(sc.why || '') ? ODDL : 'TONIGHT ' + ODDL, 180, y + 80, 2, GOLD, null);      // what was off about it
       if (sc.endT > (sc.state === 'lost' && /^IT /.test(sc.why || '') ? 3 : 1.2)) text(ctx, touch ? 'TAP TO PLAY AGAIN' : 'CLICK OR PRESS ENTER', 180, y + 108, 2, Math.sin(t * 4) > -0.3 ? '#ffffff' : DIMC, null);
     }
   }
