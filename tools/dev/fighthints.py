@@ -2,7 +2,8 @@
 # Which hint lines and callouts show, for how long, which are cut short, and what they cover: each other, the men's heads,
 # the hits count. Test mode with the hint lines switched on (window.__ffHints), picture drawn every frame.
 # usage: python3 tools/dev/fighthints.py <policy,policy> <runs>
-import sys, collections
+#   LEVEL=3 in front runs fight 3 (the test players start in fight 1 otherwise).
+import os, sys, collections
 sys.path.insert(0, '/home/claude/pixel-studio/tools')
 from playwright.sync_api import sync_playwright
 from browser import launch, open_game, serve_repo
@@ -23,7 +24,7 @@ with serve_repo() as base, sync_playwright() as p:
     b = launch(p)
     for pol in pols:
         for k in range(1, runs + 1):
-            page = open_game(b, base, 'fist-fight', 'bot', (k * 7919 + 104729) % 1000003, errors)
+            page = open_game(b, base, 'fist-fight', 'bot', (k * 7919 + 104729) % 1000003, errors, 'level=' + os.environ.get('LEVEL', '1'))
             page.evaluate("() => { window.__ffHints = true; }"); tr = page.evaluate(JS, pol); page.close(); frames += len(tr)
             cur, since = '', 0
             for i, (t, msg, cnt, cl, mt, ht, mh, hh, miss) in enumerate(tr):

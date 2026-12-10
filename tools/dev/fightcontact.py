@@ -7,6 +7,7 @@
 #   SHOWKEY='your punch landed/jab' [SHOWBELOW=0] [SHOWN=6]: print the frames of the first few of that kind (below that many units off the face).
 #   Columns: head (< 0: the fist is over his head by that much), guard (< 0: it touches one of his fists), between (one of his fists
 #   lies between the fist and his face), step-in (how far the puncher stepped in behind it: 1 is a full step, see STEP in pixel.js).
+#   LEVEL=3 in front runs fight 3 (the test players start in fight 1 otherwise).
 import sys, os, math, collections, base64
 sys.path.insert(0, '/home/claude/pixel-studio/tools')
 from pathlib import Path
@@ -61,7 +62,7 @@ with serve_repo() as base, sync_playwright() as p:
     for pol in pols:
         for k in range(1, runs + 1):
             seed = (k * 7919 + 104729 + int(os.environ.get('OFF', '0'))) % 1000003
-            page = open_game(b, base, 'fist-fight', 'bot', seed, errors); r = page.evaluate(JS, [pol, PICS if k == 1 else 0]); page.close()
+            page = open_game(b, base, 'fist-fight', 'bot', seed, errors, 'level=' + os.environ.get('LEVEL', '1')); r = page.evaluate(JS, [pol, PICS if k == 1 else 0]); page.close()
             if r.get('shots'): save(r['shots'], r['fr'], pol)
             ev, fr = r['ev'], r['fr']
             for e in ev:

@@ -1,7 +1,8 @@
 # Fist Fight: is anything of the men drawn off the screen or under the interface? Whole fights with the real rules, every frame
 # drawn, 300 frames after the end so the replay is in; each man's head, fists and feet from the test hook (window.__ffTrack).
 # usage: python3 tools/dev/fightframe.py <policy,policy> <runs>     (the page is 360 x 640: bars on top to y 46, buttons from y 566)
-import sys, collections
+#   LEVEL=3 in front runs fight 3 (the test players start in fight 1 otherwise).
+import os, sys, collections
 sys.path.insert(0, '/home/claude/pixel-studio/tools')
 from playwright.sync_api import sync_playwright
 from browser import launch, open_game, serve_repo
@@ -17,7 +18,7 @@ with serve_repo() as base, sync_playwright() as p:
     b = launch(p)
     for pol in pols:
         for k in range(1, runs + 1):
-            page = open_game(b, base, 'fist-fight', 'bot', (k * 7919 + 104729) % 1000003, errors); tr = page.evaluate(JS, pol); page.close()
+            page = open_game(b, base, 'fist-fight', 'bot', (k * 7919 + 104729) % 1000003, errors, 'level=' + os.environ.get('LEVEL', '1')); tr = page.evaluate(JS, pol); page.close()
             for st, Z, me, him in tr:
                 kind = 'replay' if st.startswith('replay') else 'play'; frames[kind] += 1
                 for who, r in (('you', me), ('him', him)):

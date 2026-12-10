@@ -2,6 +2,7 @@
 #   pops (a joint that jumps further in one frame than any real move would), feet that slide while they stand on the floor,
 #   and jumps of the view. Needs the test hook in pixel.js (window.__ffTrack).
 # usage: python3 tools/dev/fightpop.py <policy,policy> <runs> [show]   (show: how many of the worst cases to print, default 8)
+#   LEVEL=3 in front runs fight 3 (the test players start in fight 1 otherwise).
 import sys, os, math, collections
 sys.path.insert(0, '/home/claude/pixel-studio/tools')
 from playwright.sync_api import sync_playwright
@@ -25,7 +26,7 @@ with serve_repo() as base, sync_playwright() as p:
     for pol in pols:
         for k in range(1, runs + 1):
             seed = (k * 7919 + 104729 + int(os.environ.get('OFF', '0'))) % 1000003
-            page = open_game(b, base, 'fist-fight', 'bot', seed, errors); tr = page.evaluate(JS, pol); page.close(); frames += len(tr)
+            page = open_game(b, base, 'fist-fight', 'bot', seed, errors, 'level=' + os.environ.get('LEVEL', '1')); tr = page.evaluate(JS, pol); page.close(); frames += len(tr)
             for i in range(1, len(tr)):
                 a, c = tr[i - 1], tr[i]; Za, Zc = a[1], c[1]
                 if c[0] == a[0]: continue      # the rules did not move (a hit's freeze): only the shake moves

@@ -19,12 +19,13 @@ RUN = """(pol) => {
     const P = sc.p, E = sc.e;
     if (was) {
       if (P.hp > was.php || E.hp > was.ehp) bad.push('health went up');
-      if (E.hp < was.ehp && (was.est === 'guard' || was.est === 'punch' || was.est === 'reel' || was.est === 'swing')) bad.push('he was hurt while ' + was.est);
+      // since 10 Dec a punch thrown while he was open lands as he covers up, and one thrown into his wind-up lands before his big punch does (P.saw)
+      if (E.hp < was.ehp && (was.est === 'guard' || was.est === 'punch' || was.est === 'reel' || was.est === 'swing') && !(P.saw && sc.k.lenient && ((was.est === 'guard' && was.et < 0.13) || (was.est === 'swing' && was.et < 0.12)))) bad.push('he was hurt while ' + was.est);
       if (P.hp < was.php && was.pst === 'guard' && was.block && was.est === 'punch' && inp.block && !inp.mx && !inp.left && !inp.right && !inp.punch && !inp.down) bad.push('a quick punch went through your guard');
       if ((P.hp < was.php || E.hp < was.ehp) && was.gap > 95.5) bad.push('a punch landed from ' + was.gap.toFixed(1) + ' away');
       if (P.hp < was.php && E.st !== 'punch' && E.st !== 'swing' && E.st !== 'recoil' && E.st !== 'win' && E.st !== 'guard') bad.push('you were hurt while he was ' + E.st);
     }
-    was = { php: P.hp, ehp: E.hp, pst: P.st, est: E.st, block: P.block, gap: E.pos - P.pos };
+    was = { php: P.hp, ehp: E.hp, pst: P.st, est: E.st, et: E.t, block: P.block, gap: E.pos - P.pos };
     if (!isFinite(P.pos + P.vel + E.pos + E.vel + P.hp + E.hp + sc.t + P.t + E.t)) bad.push('NaN');
     if (ST.indexOf(P.st) < 0 || ST.indexOf(E.st) < 0) bad.push('state ' + P.st + '/' + E.st);
     if (Math.abs(P.pos) > 96.01 || Math.abs(E.pos) > 96.01) bad.push('off the screen ' + P.pos.toFixed(1) + ' ' + E.pos.toFixed(1));

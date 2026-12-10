@@ -1,5 +1,6 @@
 # Draws every frame of whole fights (the test players normally run without the picture) to find mistakes in the drawing code,
 # times the frames, and can save a film strip:  python3 fightdraw.py <policy,policy> <runs> [strip-from-frame strip-step]
+#   LEVEL=3 in front runs fight 3 (the test players start in fight 1 otherwise).
 import sys, os, collections, base64
 sys.path.insert(0, '/home/claude/pixel-studio/tools')
 from pathlib import Path
@@ -26,7 +27,7 @@ with serve_repo() as base, sync_playwright() as p:
     for pol in pols:
         n = 0
         for k in range(1, runs + 1):
-            page = open_game(b, base, 'fist-fight', 'bot', (k * 7919 + 104729 + int(os.environ.get('OFF', '0'))) % 1000003, errors); r = page.evaluate(JS, [pol, s0 if k == 1 else -1, step]); page.close(); times.append((r['ms'], r['worst'])); print('   worst %.1f ms at %s' % (r['worst'], r['worstAt'])) if r['worst'] > 12 else None
+            page = open_game(b, base, 'fist-fight', 'bot', (k * 7919 + 104729 + int(os.environ.get('OFF', '0'))) % 1000003, errors, 'level=' + os.environ.get('LEVEL', '1')); r = page.evaluate(JS, [pol, s0 if k == 1 else -1, step]); page.close(); times.append((r['ms'], r['worst'])); print('   worst %.1f ms at %s' % (r['worst'], r['worstAt'])) if r['worst'] > 12 else None
             n += r['drawn']
             for t in r['tags']: seen[t] += 1
             if r['err']: print('  ERROR', pol, k, r['err'])

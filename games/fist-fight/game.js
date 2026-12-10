@@ -35,7 +35,7 @@
   const NEAR = 70;                                            // nobody gets closer than this
   const EDGE = 96;                                            // the edge of the screen, for both
   const WALK = 60, E_WALK = 46, E_BACK = 36;                  // steps, in the same units per second
-  const E_LUNGE = 110;                                        // he throws his weight in behind the big punch
+  const E_LUNGE = 50;                                         // he throws his weight in behind the big punch (110 until 10 Dec: with it, stepping back from the big punch, as the game teaches, failed 4 times in 10 in the first fight and nearly always from the third)
   const DRAG = 8;                                             // how fast a shove dies out
   const SLIDE = 24, FOLLOW = 32;                              // the left thumb: past SLIDE pixels sideways you walk (about 4.5 mm on a phone; 18 let a resting thumb that wanders 2 mm step 6% of the time); the centre follows a thumb that wanders
 
@@ -66,18 +66,31 @@
       if (!window.__ffHooked) { window.__ffHooked = true; this.game.events.on('postrender', () => current && current.draw()); }
       this.rand = S.rng(S.seed);
       this.level = level;
-      // each fight he is a little quicker and hits a little harder
-      const L = level - 1;
+      // Each fight he is a little quicker and hits a little harder. The two times that decide a fight are how long he stays open
+      // after your guard has stopped his last punch (open) and how long he winds up the big punch (wind). Since 10 Dec 2026 each
+      // fight takes a quarter off what is left above a floor, so the steps get smaller (before: 0.05 and 0.06 s a fight, down to
+      // a floor reached in fight 5 or 6, and 0.07 / 0.14 s off the wind-up when he is hurt, whatever its length).
+      // Measured with players who react late at random (tools/dev/fightfeel.py, 100 fights each): one who answers after about
+      // 0.6 s won 12 of 100 second fights before and wins 91 now; one of 0.4 s meets his first hard fight in fight 5 or 6 (was 4 or 5).
+      const L = level - 1, sh = Math.pow(0.75, L);
       this.k = {
-        tell: Math.max(0.26, E_TELL - 0.02 * L), next: Math.max(0.36, E_NEXT - 0.025 * L), wind: Math.max(0.5, E_WIND - 0.06 * L),
-        gap0: Math.max(0.3, 0.6 - 0.07 * L), gap1: Math.max(0.6, 1.25 - 0.14 * L), most: Math.min(4, 3 + (L > 1 ? 1 : 0)), dmg: Math.min(4, L),
+        tell: Math.max(0.26, E_TELL - 0.02 * L), next: Math.max(0.36, E_NEXT - 0.025 * L),
+        wind: 0.36 + (E_WIND - 0.36) * sh,      // 0.80, 0.69, 0.61, 0.55, 0.50, 0.46, 0.44, 0.42 ... 0.36
+        open: 0.34 + (E_RECOIL - 0.34) * sh,      // 0.76, 0.66, 0.58, 0.52, 0.47, 0.44, 0.41, 0.40 ... 0.34
+        furyK: [0.92, 0.84], fury: [0, 0],      // hurt, he winds up sooner: a share of the time
+        gap0: Math.max(0.3, 0.5 - 0.05 * L), gap1: Math.max(0.6, 1.05 - 0.1 * L),      // how long he waits between two things (before: 0.6-1.25 s in the first fight)
+        rest: [0.3, 0.6],      // and after he has been hit or has staggered (before: 0.35-0.75 s)
+        most: Math.min(4, 3 + (L > 1 ? 1 : 0)), dmg: Math.min(4, L),
         plain: Math.min(0.5, 0.12 * L),      // how often a string of punches ends without a stagger (never in the first fight)
-        open: Math.max(0.56, E_RECOIL - 0.05 * L), walk: Math.min(58, E_WALK + 3 * L),
+        walk: Math.min(58, E_WALK + 3 * L),
+        miss: E_MISS, missBig: E_MISSBIG,
+        first: L ? 0 : 2,      // the first fight opens with two quick punches (it teaches the guard); later ones with whatever he likes
+        lenient: true,      // what you threw it at counts (see yourPunch); false is the rule before 10 Dec, for tests
       };
       this.num = { reach: REACH, dist: DIST, edge: EDGE };
       this.t = 0; this.state = S.fixed || started ? 'playing' : 'ready'; this.endT = 0; this.why = '';
       this.wait = S.fixed ? 0 : 1.15;      // the bell, then it starts
-      const man = (side) => ({ side, hp: HP, lag: HP, st: 'guard', t: 0, dur: 0, kind: '', block: false, done: false, landed: false, pos: side * DIST / 2, vel: 0, walk: 0, combo: 0, hurt: -9, guardT: -9 });
+      const man = (side) => ({ side, hp: HP, lag: HP, st: 'guard', t: 0, dur: 0, kind: '', block: false, done: false, landed: false, saw: false, pos: side * DIST / 2, vel: 0, walk: 0, combo: 0, hurt: -9, guardT: -9 });
       this.p = man(-1); this.e = man(1);
       this.e.gap = 0.9; this.e.left = 0; this.e.counter = 0; this.e.stagger = true; this.e.first = true; this.e.lastBig = false; this.e.follow = 0; this.e.missed = false; this.e.chase = false;
       this.buf = 0; this.comboT = 0; this.blockedRow = 0; this.heldT = 0;
@@ -134,15 +147,21 @@
 
     // ---------- your punch arrives ----------
     yourPunch() {
-      const P = this.p, E = this.e, kind = P.kind;
+      const P = this.p, E = this.e, K = this.k, kind = P.kind;
       if (E.st === 'ko') return;
       if (this.gap() > REACH) {      // too far away: it hits air
         P.combo = 0; this.air += 1; this.note = { who: -1, t: this.t };
         if (hints() && E.st !== 'reel' && (seen.far += 1) <= 2) this.say('TOO FAR. STEP IN FIRST.', 1.4);
         return;
       }
-      const open = E.st === 'recoil' || E.st === 'miss' || E.st === 'stun' || E.st === 'hit' || E.st === 'windup';
-      if (!open) {
+      // What you threw it at counts (10 Dec 2026): a punch thrown while he was open still lands if he covers up in the tenth of a
+      // second it takes to arrive, and one thrown into his wind-up gets there before the big punch does. Before, both bounced off
+      // (and he hit back, or the big punch landed on you): people who react late were hit only for that tenth of a second.
+      const caught = K.lenient && P.saw && (E.st === 'guard' || (E.st === 'swing' && !E.done));
+      if (!this.isOpen() && !caught) {
+        // thrown after his big swing began: it is too late to stop it and it does nothing (his punch lands on you a moment later).
+        // Until 10 Dec this counted as a punch on his guard: the knock of a block, and the line HIS GUARD IS UP, with no guard up.
+        if (E.st === 'swing') { P.combo = 0; return; }
         // it bounces off his guard and he answers
         this.set(P, 'recoil', P_RECOIL); P.combo = 0; this.buf = 0; this.bounced += 1;
         E.guardT = this.t; this.push(E, 12); this.push(P, 32);
@@ -151,7 +170,7 @@
         if (hints() && (seen.bounce += 1) <= 2) this.say('HIS GUARD IS UP. WAIT.', 1.6);
         return;
       }
-      const cut = E.st === 'windup';
+      const cut = E.st === 'windup' || E.st === 'swing';
       P.landed = true; P.combo += 1; this.comboT = 0.7; this.blockedRow = 0;
       if (this.msg && this.msg.untilHit) this.msg = null;      // done what it asked: the line makes way for what the punch did (COUNTER!)
       this.count = cut || this.t - this.countT > 0.8 ? 1 : this.count + 1; this.countT = this.t;
@@ -173,7 +192,7 @@
         this.dodged += 1; E.missed = true; this.note = { who: 1, t: this.t };
         if (big) E.lastBig = true;
         if (last) {
-          this.set(E, 'miss', big ? E_MISSBIG : E_MISS, big ? 'big' : ''); this.blockedRow = 0;
+          this.set(E, 'miss', big ? K.missBig : K.miss, big ? 'big' : ''); this.blockedRow = 0;
           if (hints() && (seen.miss += 1) <= 3) this.say('HE MISSED. STEP IN, HIT!', 1, true);
         }
         return;
@@ -213,13 +232,13 @@
     choose() {
       const E = this.e, K = this.k, R = this.rand;
       if (E.follow > 0) { this.series(E.follow); E.follow = 0; return; }
-      if (E.first) { E.first = false; this.series(2); return; }      // the fight always opens with two quick punches
+      if (E.first) { E.first = false; if (K.first) { this.series(K.first); return; } }      // the first fight always opens with two quick punches
       let big = this.blockedRow >= 1 ? 0.3 + 0.2 * this.blockedRow : this.heldT > 0.5 ? 0.22 : 0.05;
       if (E.lastBig) big *= 0.5;
       if (E.hp < 50) big += 0.08;
       if (R() < Math.min(0.85, big)) {
-        const fury = E.hp < 25 ? 0.14 : E.hp < 50 ? 0.07 : 0;
-        this.set(E, 'windup', K.wind - fury); S.sfx('wind'); if (hints() && (seen.winds += 1) <= 3) this.say('HIT HIM NOW!', 0.9, true);
+        const h = E.hp < 25 ? 1 : E.hp < 50 ? 0 : -1;      // hurt, he swings sooner
+        this.set(E, 'windup', h < 0 ? K.wind : K.wind * K.furyK[h] - K.fury[h]); S.sfx('wind'); if (hints() && (seen.winds += 1) <= 3) this.say('HIT HIM NOW!', 0.9, true);
       } else this.series(1 + Math.floor(R() * K.most));
     }
     series(n) {
@@ -328,40 +347,58 @@
         if (!E.done && E.t >= E_SWING) { E.done = true; this.hisPunch(true); }
         if (E.st === 'swing' && E.t >= E.dur) { this.set(E, 'guard'); E.gap = E.follow ? 0 : this.restGap(); }
       } else if (E.st !== 'ko' && E.st !== 'win') {
-        if (E.t >= E.dur) { this.set(E, 'guard'); E.gap = 0.35 + this.rand() * 0.4; }
+        if (E.t >= E.dur) { this.set(E, 'guard'); E.gap = K.rest[0] + this.rand() * (K.rest[1] - K.rest[0]); }
       }
     }
 
+    isOpen() { const st = this.e.st; return st === 'recoil' || st === 'miss' || st === 'stun' || st === 'hit' || st === 'windup'; }
     throwPunch() {
       const P = this.p, kind = P_ORDER[Math.min(2, P.combo)];
       this.buf = 0;
       this.set(P, 'punch', P_START + (kind === 'hook' ? P_REST + 0.12 : P_REST), kind); P.block = false;
+      P.saw = this.isOpen();      // what you threw it at counts (see yourPunch)
       S.sfx('swish');
     }
 
     // ---------- test players ----------
     registerTools() {
       const P = this.p, E = this.e;
-      const open = () => E.st === 'recoil' || E.st === 'miss' || E.st === 'stun' || E.st === 'hit';
-      // a player who sees what happens `d` seconds late and taps about four times a second.
+      // A player who answers what he does `d` seconds after it happens and taps about four times a second.
+      // He makes up his mind a moment before the thumb comes down (MOTOR), and then the tap comes whatever has happened since: so
+      // an opening that closes in that moment gets a late punch, as with a person. A combo is one burst of taps; he stops when
+      // thrown back or hit, or when the man in front of him is no longer open.
       // o.dodge: steps back from the big punch instead of hitting him first; o.slip: also steps back from quick punches.
+      const MOTOR = 0.12;
       const person = (d, o) => {
-        o = o || {}; let since = 9, n = 0, was = '', seenAt = 0;
+        o = o || {}; let since = 9, was = '', seenAt = 0, pend = false, burst = 0, nextAt = 0, first = false, away = false;
         return () => {
           since += 1 / 60;
-          if (E.st !== was) { was = E.st; seenAt = this.t; if (E.st === 'recoil' || E.st === 'miss' || E.st === 'stun' || E.st === 'windup') n = 0; }
-          const noticed = this.t - seenAt >= d || (E.st === 'hit'), D = this.gap();
-          let punch = false, mx = 0, block = !o.open;
-          const most = o.greedy ? 4 : 3;
-          if (noticed && n < most) {
-            const hit = (open() && (E.st !== 'hit' || n > 0)) || (E.st === 'windup' && !o.sleepy && !o.dodge);
-            if (hit) { if (D > REACH - 1) { mx = 1; block = false; } else if (since >= (o.tap || 0.22)) punch = true; }
+          const t = this.t, D = this.gap();
+          if (E.st !== was) {
+            if (!(was === 'windup' && E.st === 'swing')) away = false;
+            was = E.st; seenAt = t;
+            pend = E.st === 'recoil' || E.st === 'miss' || E.st === 'windup' || (E.st === 'stun' && burst === 0);
           }
-          if (noticed && o.dodge && (E.st === 'windup' || (E.st === 'swing' && !E.done))) { mx = -1; block = false; punch = false; }
+          const noticed = t - seenAt >= d;
+          let punch = false, mx = 0, block = !o.open;
+          if (pend && t - seenAt >= Math.max(0, d - MOTOR)) {
+            pend = false;
+            if (!(E.st === 'windup' && (o.sleepy || o.dodge))) { burst = o.greedy ? 4 : 3; nextAt = seenAt + d; first = true; }
+          }
+          if (burst > 0 && t >= nextAt) {
+            if (P.st !== 'guard' && P.st !== 'punch') burst = 0;      // thrown back, or hit
+            else if (since >= (o.tap || 0.22)) {      // time for the next tap: by now he has seen what the last one did
+              if (!first && !this.isOpen() && !(o.greedy && burst === 1)) burst = 0;      // he has covered up
+              else if (D > REACH - 1 && this.isOpen()) { mx = 1; block = false; }      // a step in first
+              else { punch = true; burst -= 1; first = false; }
+            }
+          }
+          // once he has started stepping away from the big punch he keeps going until it has come
+          if (o.dodge && ((noticed && E.st === 'windup') || (away && E.st === 'swing' && !E.done))) { away = true; mx = -1; block = false; punch = false; }
           if (noticed && o.slip && E.st === 'punch' && !E.done && !E.chase && P.pos > -EDGE + 10) { mx = -1; block = false; punch = false; }
           // swings back after every blocked punch, staggered or not
           if (o.early && E.st === 'punch' && E.done && since >= 0.4 && D <= REACH) punch = true;
-          if (punch) { since = 0; n += 1; }
+          if (punch) since = 0;
           return { block, punch, mx };
         };
       };

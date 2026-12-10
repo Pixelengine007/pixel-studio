@@ -2,7 +2,8 @@
 #   python3 fightfilm.py <moment,moment> [every-nth-frame] [frames]   -> /home/claude/shots/fight/film/<moment>_NN.png and <moment>.png (a sheet)
 # Moments: ko (your punch knocks him out), lost (his cross knocks you out), swing (his big punch breaks your guard),
 # floored (his big punch lands, no guard), combo (jab, cross, hook into an open man), hit (his cross lands), idle, walk.
-import sys, base64
+#   LEVEL=3 in front runs fight 3 (the test players start in fight 1 otherwise).
+import os, sys, base64
 sys.path.insert(0, '/home/claude/pixel-studio/tools')
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -38,7 +39,7 @@ out = Path('/home/claude/shots/fight/film'); out.mkdir(parents=True, exist_ok=Tr
 with serve_repo() as base, sync_playwright() as p:
     b = launch(p)
     for mo in moments:
-        page = open_game(b, base, 'fist-fight', 'bot', 104729, errors)
+        page = open_game(b, base, 'fist-fight', 'bot', 104729, errors, 'level=' + os.environ.get('LEVEL', '1'))
         shots = page.evaluate(JS, [SETUP[mo], INPUT[mo], every, frames]); page.close()
         ims = []
         for i, d in enumerate(shots):
