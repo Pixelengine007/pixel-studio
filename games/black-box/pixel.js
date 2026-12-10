@@ -269,14 +269,18 @@
   // ---------- figures, seen from above (world units; g carries the scale) ----------
   // you: a white shirt, dark hair, arms that swing as you walk, facing up the aisle; feet at (x, y)
   function you(g, x, y, o) {
-    const id = o.id, big = g.K >= 1.75, f = o.walk !== undefined ? Math.floor(o.walk * 2) & 3 : -1, sw = f < 0 ? 0 : [3, 0, -3, 0][f], br = o.breath ? 0.3 : 0;
-    [[-1, -sw], [1, sw]].forEach(([sd, st]) => g.ell(x + sd * 3, y + 5 + st, 1.6, 2.2, 'ink', 1, id));                                                      // shoes, stepping
-    [[-1, sw], [1, -sw]].forEach(([sd, st]) => { g.tube(x + sd * 7, y + 1, x + sd * 8.6, y + 6 + st, 2, 1.6, 'white', 3, id); g.ell(x + sd * 8.8, y + 6.6 + st, 1.4, 1.4, 'cream', 4, id); });      // arms, swinging against the step
-    g.ell(x, y, 8, 6 + br, 'white', (px, py, nx, ny) => { const l = nx * 0.5 - ny * 0.6; return l > 0.35 ? 5 : l > -0.45 ? 4 : 3; }, id);           // shoulders and back
-    if (big) { g.line(x, y + 1, x, y + 5.5, 'white', 2, 0.5, id); g.line(x - 3, y - 4.5, x, y - 3, 'white', 2, 0.5, id); g.line(x + 3, y - 4.5, x, y - 3, 'white', 2, 0.5, id); }      // the back seam and the collar
-    g.ell(x, y - 2, 4.4, 4.2, 'wood', (px, py, nx, ny) => { const l = nx * 0.5 - ny * 0.6; return l > 0.3 ? 3 : l > -0.4 ? 2 : 1; }, id);             // the top of the head
-    if (big) { g.line(x - 1.5, y - 5, x - 2.5, y + 0.5, 'wood', 3, 0.4, id); g.line(x + 1, y - 5.5, x + 2, y, 'wood', 1, 0.4, id); }                  // hair, combed back
-    g.rect(x - 1, y - 6.4, 2, 1, 'cream', 4, id);                                                                                                   // the brow, facing up the aisle
+    // a person, not a token: the stride is a smooth cycle (feet and arms against each other, the shoulders swaying with each step), the back rises with each breath
+    // (faster and deeper when afraid or in smoke), a cough doubles you forward, in smoke one arm holds a sleeve over the mouth, the head turns to look at it, the hull's lurch moves you
+    const id = o.id, big = g.K >= 1.75, walking = o.walk !== undefined, ph = walking ? o.walk * Math.PI : 0, sw = walking ? 3 * Math.sin(ph) : 0, br = o.br || 0, cg = o.cough || 0;
+    const fx = x; x += (o.lurch || 0) + (walking ? 0.35 * Math.sin(ph) : 0); const yb = y - 0.9 * cg;
+    [[-1, -sw], [1, sw]].forEach(([sd, st]) => g.ell(fx + sd * 3, y + 5 + st, 1.6, 2.2, 'ink', 1, id));                                                     // shoes, stepping
+    [[-1, sw], [1, -sw]].forEach(([sd, st]) => { if (sd > 0 && o.mouth) return; g.tube(x + sd * 7, yb + 1, x + sd * 8.6, yb + 6 + st, 2, 1.6, 'white', 3, id); g.ell(x + sd * 8.8, yb + 6.6 + st, 1.4, 1.4, 'cream', 4, id); });      // arms, swinging against the step
+    g.ell(x, yb, 8, 6 + br, 'white', (px, py, nx, ny) => { const l = nx * 0.5 - ny * 0.6; return l > 0.35 ? 5 : l > -0.45 ? 4 : 3; }, id);          // shoulders and back
+    if (big) { g.line(x, yb + 1, x, yb + 5.5, 'white', 2, 0.5, id); g.line(x - 3, yb - 4.5, x, yb - 3, 'white', 2, 0.5, id); g.line(x + 3, yb - 4.5, x, yb - 3, 'white', 2, 0.5, id); }      // the back seam and the collar
+    g.ell(x, yb - 2, 4.4, 4.2, 'wood', (px, py, nx, ny) => { const l = nx * 0.5 - ny * 0.6; return l > 0.3 ? 3 : l > -0.4 ? 2 : 1; }, id);            // the top of the head
+    if (big) { g.line(x - 1.5, yb - 5, x - 2.5, yb + 0.5, 'wood', 3, 0.4, id); g.line(x + 1, yb - 5.5, x + 2, yb, 'wood', 1, 0.4, id); }             // hair, combed back
+    const la = o.look || 0; g.rect(x + Math.sin(la) * 3.9 - 1, yb - 2 - Math.cos(la) * 3.9 - 0.5, 2, 1, 'cream', 4, id);                          // the brow: up the aisle, or turned to where it is
+    if (o.mouth) { g.tube(x + 7, yb + 0.5, x + 2.4, yb - 5.6, 2, 1.6, 'white', 3, id); g.ell(x + 1.8, yb - 6.2, 1.5, 1.4, 'cream', 4, id); }     // a sleeve held over the mouth against the smoke
     g.b.outline(id, true);
     if (o.flash) { const b = g.b, bx = b.box[id]; if (bx) for (let py = bx[1]; py <= bx[3]; py++) for (let px = bx[0]; px <= bx[2]; px++) { const i = py * b.W + px; if (b.ID[i] === id && b.EM[i] !== 2) { b.R[i] = RI.red; b.S[i] = Math.max(2, b.S[i]); b.EM[i] = 1; } } }
   }
@@ -347,11 +351,11 @@
   // ---------- one frame ----------
   function frame(sc, ctx) {
     const H = sc.H;
-    if (!cache || cache.H !== H) { const img = ctx.createImageData(W, H); cache = { H, worlds: {}, built: 0, fb: Buf(W, H), img, dirty: new Uint8Array(H), rowCache: {}, patches: {}, out32: new Uint32Array(img.data.buffer), rowS: new Int8Array(H), rowC: new Uint8Array(H), colIn: new Uint8Array(W), colNear: new Uint8Array(W), walk: 0, lastT: 0, level: 0, zoom: null, zoomed: false, prevState: '', cam: null }; }
+    if (!cache || cache.H !== H) { const img = ctx.createImageData(W, H); cache = { H, fear: 0, hb: 0.85, brP: 0, coughNext: null, coughT: -9, hbT: -9, lookA: 0, gT: 99, gS: 0, worlds: {}, built: 0, fb: Buf(W, H), img, dirty: new Uint8Array(H), rowCache: {}, patches: {}, out32: new Uint32Array(img.data.buffer), rowS: new Int8Array(H), rowC: new Uint8Array(H), colIn: new Uint8Array(W), colNear: new Uint8Array(W), walk: 0, lastT: 0, level: 0, zoom: null, zoomed: false, prevState: '', cam: null }; }
     STRIP.h = clamp(Math.floor((H - 170) / ROWS), 20, 30);      // the column's lamps: as tall as this screen allows
     const C = cache, fb = C.fb, t = sc.t, P = sc.p, it = sc.it, end = sc.state === 'won' || sc.state === 'lost', won = sc.state === 'won', playing = sc.state === 'playing';
     const caught = sc.state === 'lost' && sc.why && sc.why.startsWith('IT');
-    if (t < C.lastT) { C.level = 0; C.zoom = null; C.zoomed = false; C.prevState = ''; C.cam = null; C.goT = null; C.hintKey = null; }
+    if (t < C.lastT) { C.level = 0; C.zoom = null; C.zoomed = false; C.prevState = ''; C.cam = null; C.goT = null; C.hintKey = null; C.fear = 0; C.hb = 0.85; C.brP = 0; C.coughNext = null; C.coughT = -9; C.hbT = -9; C.lookA = 0; C.gT = 99; C.gS = 0; }
     const dt = t >= C.lastT ? Math.min(0.05, t - C.lastT) : 0; C.lastT = t;
     // the worlds: the 1x one first; the others one per frame, so the zoom never waits on a drawing
     const world = (K) => C.worlds[K] || (C.worlds[K] = buildWorld(K));
@@ -420,15 +424,32 @@
       g.rect(AX0 - 6, Y0 - 17, AX1 - AX0 + 12, 12, 'plank', (px, py) => (g.left(px, AX0 - 6) || g.top(py, Y0 - 17) ? 4 : g.right(px, AX0 - 6, AX1 - AX0 + 12) || g.bot(py, Y0 - 17, 12) ? 1 : 2));
       g.ell(AX, Y0 - 12, 5, 2.5, 'skyA', 1); g.rect(AX + 9, Y0 - 12, 3, 2, 'gold', 4);      // its window and handle
     }
+    // ---- the body and the wreck: what you would feel, from what you can see and hear (picture and sound only; the rules never read any of this) ----
+    const SEED = (window.__studio && window.__studio.seed) || 1, ST = window.Studio, buzz = (ms) => { if (ST && !ST.fixed && navigator.vibrate) try { navigator.vibrate(ms); } catch (e) { /* not on this phone */ } };
+    // the hull groans now and then, on a clock of its own from the cabin's seed (5-11 s in, then every 11 s or so): the view jolts, dust sifts through the light, the masks swing
+    let gT = 99; if (playing) { const k = Math.floor((t - 5) / 11); for (let j = k; j >= Math.max(0, k - 1); j--) { const T = 5 + 11 * j + hash(SEED % 9973 + j, 777) * 6; if (t >= T) { gT = t - T; if (C.gKey !== SEED + ':' + j && gT < 0.4) { C.gKey = SEED + ':' + j; if (ST) ST.sfx('groan'); buzz(70); } break; } } }
+    C.gT = gT; C.gS = gT < 1.2 ? Math.exp(-gT * 3.2) : 0;
+    // fear, from what you know: its eyes in the dark near you, it loose near where you last saw it, it lit right beside you, or the smoke at your back
+    const eyesOn = playing && !itLit && !it.frozen && Math.abs(it.y - P.y) < 46, ds = sc.smokeY - P.y;
+    let fearT = 0; if (playing) { if (eyesOn) fearT = 1; else if (it.moves > 0 && !sc.itVisible() && Math.abs(it.seenRow - rowOf(P.y)) <= 3) fearT = 0.6; else if (itLit && Math.abs(ir - rowOf(P.y)) <= 1) fearT = 0.5; if (ds < 40) fearT = Math.max(fearT, 0.5); }
+    C.fear = (C.fear || 0) + (fearT - (C.fear || 0)) * Math.min(1, dt * (fearT > (C.fear || 0) ? 3 : 0.8));      // it rises fast and calms slowly
+    if (playing && C.fear > 0.25) { const n0 = Math.floor(C.hb); C.hb += dt * (0.9 + 1.4 * C.fear); if (Math.floor(C.hb) !== n0) { C.hbT = t; if (ST) ST.sfx('heart'); if (C.fear > 0.6) buzz(18); } } else C.hb = 0.85;      // the heart: 0.9 to 2.3 beats a second
+    C.brP += dt * (2.1 + 5 * Math.max(C.fear, ds < 70 ? 0.6 : 0)); const br = (0.22 + 0.4 * C.fear) * (0.5 + 0.5 * Math.sin(C.brP));
+    if (playing && ds < 45) { if (C.coughNext == null) C.coughNext = t + 0.4; if (t >= C.coughNext) { C.coughT = t; if (ST) ST.sfx('cough'); C.coughNext = t + 1.5 + hash(Math.floor(t * 10), 31) * 1.5; } } else C.coughNext = null;
+    const cg = t - C.coughT < 0.45 ? Math.sin((t - C.coughT) / 0.45 * Math.PI) : 0;
+    let la = 0; if (playing) { let tx = null, tyy = 0; if (eyesOn) { tx = AX; tyy = it.y; } else if (itLit && Math.abs(ir - rowOf(P.y)) <= 2) { tx = ITX[side]; tyy = rowY(ir) + 14; } if (tx !== null && Math.abs(tx - AX) + Math.abs(tyy - P.y) > 4) la = clamp(Math.atan2(tx - AX, -(tyy - P.y)), -2.4, 2.4); }
+    C.lookA += (la - C.lookA) * Math.min(1, dt * 6);
     // you, walking the aisle
     if (Math.abs(P.th) > 0.05) C.walk += dt * 4.5 * Math.abs(P.th);
     if (!shut) g.shadow(AX, py + 4, 9, 4);
-    if (!shut) you(g, AX, py, { id: 2, walk: Math.abs(P.th) > 0.05 || atDoorOut ? C.walk + (atDoorOut ? sc.endT * 4 : 0) : undefined, breath: Math.floor(t * 1.3) & 1, flash: caught && sc.endT < 1.2 && Math.floor(t * 12) % 2 === 0 });
+    if (!caught && !((end || itLit) && !won) && !itLit && !it.frozen && Math.abs(it.y - P.y) < 46 && playing) { const ph = (t * 0.7 + it.moves * 0.37) % 1, shut = ph < 0.06, half = ph < 0.1;      // its eyes in the dark, blinking now and then: a blink is what tells you they are eyes
+      // drawn before you, so when it is right behind you they peek past your shoulders instead of sitting on your back like marks on the jacket
+      [-3.4, 1.6].forEach((dx) => { if (shut) g.rect(AX + dx, it.y - 1.4, 1.8, 0.4, 'red', 3, 0, 1); else { g.rect(AX + dx, it.y - 2.2, 1.8, half ? 0.6 : 1.2, 'red', 4, 0, 1); if (!half) g.rect(AX + dx + 0.4, it.y - 2.2, 0.6, 0.5, 'red', 5, 0, 1); } }); }
+    if (!shut) you(g, AX, py, { id: 2, walk: Math.abs(P.th) > 0.05 || atDoorOut ? C.walk + (atDoorOut ? sc.endT * 4 : 0) : undefined, br: playing ? br : 0.15, cough: playing ? cg : 0, mouth: playing && ds < 70, look: playing ? C.lookA : 0, lurch: C.gS * Math.sin(C.gT * 16) * 0.9, flash: caught && sc.endT < 1.2 && Math.floor(t * 12) % 2 === 0 });
     if (caught) { const k = Math.min(1, sc.endT / 0.7), e = 1 - (1 - k) * (1 - k); thingRisen(g, AX, P.y + 1.6 * e, { id: 3 }); g.ring(AX, P.y - 2, 22 - 6 * e, 'red', 4); g.ring(AX, P.y - 2, 22 - 6 * e - 0.45, 'red', 2); }      // it leans down onto you and the ring closes in, so the held moment still moves
     else if ((end || itLit) && !won) { const x = ITX[side], y = rowY(ir) + 14; g.shadow(x, y + 3, 11, 5); thingSeated(g, x, y, { id: 3, t, red: near && playing }); }
     else if (itLit) { const x = ITX[side], y = rowY(ir) + 14; g.shadow(x, y + 3, 11, 5); thingSeated(g, x, y, { id: 3, t, red: false }); }
-    else if (!it.frozen && Math.abs(it.y - P.y) < 46 && playing) { const ph = (t * 0.7 + it.moves * 0.37) % 1, shut = ph < 0.06, half = ph < 0.1;      // its eyes in the dark, blinking now and then: a blink is what tells you they are eyes
-      [-3.4, 1.6].forEach((dx) => { if (shut) g.rect(AX + dx, it.y - 1.4, 1.8, 0.4, 'red', 3, 0, 1); else { g.rect(AX + dx, it.y - 2.2, 1.8, half ? 0.6 : 1.2, 'red', 4, 0, 1); if (!half) g.rect(AX + dx + 0.4, it.y - 2.2, 0.6, 0.5, 'red', 5, 0, 1); } }); }
+
     // the smoke from the tail: a grey tide with a ragged top, always seen
     { const syW = sc.smokeY * K - by0; if (syW < H + 10 * K) {
       for (let x = 0; x < W; x++) { const wxp = (x + bx0) / K, top = syW + (Math.sin(wxp * 0.07 + t * 2.2) * 5 + Math.sin(wxp * 0.19 - t * 1.4) * 2) * K; for (let y = Math.max(0, Math.floor(top)); y < H; y++) { const d = (y - top) / K, i = y * W + x; if (fb.ID[i] === 2 && d < 14) continue; fb.R[i] = RI.smoke; fb.S[i] = d < 2 ? 4 : d < 8 ? 3 : d < 24 ? 2 : 1; fb.EM[i] = 1; fb.ID[i] = 0; } }
@@ -465,16 +486,34 @@
       }
     }
     masks(o32, W, H, K, bx0, by0, t, state, dim, sc, seatedIt, ir, side, dl0, dl1, DOOR);
+    if (C.gT < 1.8) dust(o32, W, H, K, bx0, by0, state, C.gT, P.y);
     // the smoke's haze, rolling ahead of its front: grey veils that drift and thicken towards the edge (smooth, no pattern); a wave per column and per row
     { const top = sc.smokeY * K - by0, h0 = Math.floor(top - 48 * K), h1 = Math.floor(top + 4 * K);
       if (h1 > HUD && h0 < H) { const cw = C.hzC || (C.hzC = new Float32Array(W)); for (let x = 0; x < W; x++) { const wxp = (x + bx0) / K; cw[x] = 0.62 + 0.38 * Math.sin(wxp * 0.071 - t * 0.9) * Math.sin(wxp * 0.023 + t * 0.4); }
         for (let y = Math.max(HUD, h0); y < Math.min(H, h1); y++) { const f = (y - h0) / (h1 - h0), wyp = (y + by0) / K, ra = f * f * 0.6 * (0.72 + 0.28 * Math.sin(wyp * 0.19 + t * 1.5)); if (ra < 0.015) continue;
           for (let x = 0, i = y * W; x < W; x++, i++) { const al = ra * cw[x], c = o32[i], r = c & 255, g = (c >> 8) & 255, bb = (c >> 16) & 255; o32[i] = (0xff000000 | (Math.round(bb + (64 - bb) * al) << 16) | (Math.round(g + (76 - g) * al) << 8) | Math.round(r + (96 - r) * al)) >>> 0; } } } }
     if (FOREGROUND && K >= 1.75) foreground(o32, W, H, K, by0, t, state);
-    if (sc.shake > 0.3) { const dx = Math.round(Math.sin(t * 70) * sc.shake * 0.6), dy = Math.round(Math.cos(t * 53) * sc.shake * 0.6); if (dx || dy) { const tmp = C.tmp || (C.tmp = new Uint32Array(o32.length)); tmp.set(o32); for (let y = 0; y < H; y++) { const syy = clamp(y - dy, 0, H - 1) * W; for (let x = 0; x < W; x++) o32[y * W + x] = tmp[syy + clamp(x - dx, 0, W - 1)]; } } }
+    { const g0 = C.gS || 0, gdx = Math.round(Math.sin(C.gT * 19) * 1.2 * g0 * K / 2.5), gdy = Math.round(Math.sin(C.gT * 27 + 1) * 1.8 * g0 * K / 2.5);      // the hull's jolt, added to the rules' shake
+      const dx = (sc.shake > 0.3 ? Math.round(Math.sin(t * 70) * sc.shake * 0.6) : 0) + gdx, dy = (sc.shake > 0.3 ? Math.round(Math.cos(t * 53) * sc.shake * 0.6) : 0) + gdy; if (dx || dy) { const tmp = C.tmp || (C.tmp = new Uint32Array(o32.length)); tmp.set(o32); for (let y = 0; y < H; y++) { const syy = clamp(y - dy, 0, H - 1) * W; for (let x = 0; x < W; x++) o32[y * W + x] = tmp[syy + clamp(x - dx, 0, W - 1)]; } } }
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.putImageData(C.img, 0, 0);
+    if (playing && C.fear > 0.25) { const a = 0.26 * C.fear * Math.exp(-(t - C.hbT) * 8); if (a > 0.015) {      // each heartbeat darkens the edges a moment (plain alpha; the vignette is drawn once and only blitted)
+      if (!C.vig) { const cv = document.createElement('canvas'); cv.width = W; cv.height = H - HUD; const x2 = cv.getContext('2d'), gr = x2.createRadialGradient(W / 2, H * 0.62 - HUD, H * 0.26, W / 2, H * 0.62 - HUD, H * 0.78); gr.addColorStop(0, 'rgba(24,0,8,0)'); gr.addColorStop(1, 'rgba(24,0,8,1)'); x2.fillStyle = gr; x2.fillRect(0, 0, W, H - HUD); C.vig = cv; }
+      ctx.globalAlpha = a; ctx.drawImage(C.vig, 0, HUD); ctx.globalAlpha = 1; } }
     ui(sc, ctx, state);
+  }
+
+  // the hull has shifted: dust sifts down through the lit rows and hangs a moment (never in the dark ones: it would show light where there is none)
+  function dust(o32, W, H, K, bx0, by0, state, s, py) {
+    const fade = Math.min(1, s * 5) * Math.max(0, 1 - s / 1.8), big = K >= 1.75;
+    for (let j = 0; j < 30; j++) {
+      const s0 = hash(j, 303) * 0.45; if (s < s0) continue;
+      const wx = CX0 + 4 + hash(j, 301) * (CX1 - CX0 - 8) + Math.sin(s * 1.7 + j) * 1.2, wy = py - 80 + hash(j, 302) * 130 + (s - s0) * (2 + hash(j, 304) * 3);
+      const r = rowOf(wy); if (r < 0 || r >= ROWS || !(state[r] > 0)) continue;
+      const px = Math.round(wx * K - bx0), pyy = Math.round(wy * K - by0); if (px < 1 || px >= W - 1 || pyy < HUD + 1 || pyy >= H - 1) continue;
+      const a = 0.6 * fade * Math.min(1, (s - s0) * 6), dot = (i, aa) => { const c = o32[i], R = c & 255, G = (c >> 8) & 255, B = (c >> 16) & 255; o32[i] = 0xff000000 | (Math.round(B + (180 - B) * aa) << 16) | (Math.round(G + (216 - G) * aa) << 8) | Math.round(R + (238 - R) * aa); };
+      const i = pyy * W + px; dot(i, a); if (big) { dot(i + 1, a * 0.4); dot(i - 1, a * 0.4); dot(i + W, a * 0.4); dot(i - W, a * 0.4); }
+    }
   }
 
   // ---------- the foreground: what is left of the overhead bins, nearer the camera ----------
@@ -556,7 +595,7 @@
         const ax = SEATX[sd][k] + 12, ph = hash(r * 7 + k + sd * 3, 97) * TAU, T = Math.abs(ax - AX) < 48 ? Tn : Tf;
         // the aisle seats' masks swing when you brush past them (you only: it never moves them, so they tell nothing about where it is)
         const brush = (k === (sd === 0 ? 2 : 0)) ? Math.max(0, 1 - Math.abs(sc.p.y - y) / 14) * Math.min(1, Math.abs(sc.p.th || 0) * 2) : 0;
-        const cx = ax + 2 * Math.sin(t * 1.7 + ph) + 2.5 * brush * Math.sin(t * 4.3 + ph), cy = y + 1.1 * Math.sin(t * 1.15 + ph * 1.3);      // fixed speeds: only the size of a swing follows the brush, so nothing jumps
+        const gS = cache.gS || 0, cx = ax + 2 * Math.sin(t * 1.7 + ph) + 2.5 * brush * Math.sin(t * 4.3 + ph) + 3.5 * gS * Math.sin(t * 5.1 + ph), cy = y + 1.1 * Math.sin(t * 1.15 + ph * 1.3) + 1.4 * gS * Math.sin(t * 4.4 + ph);      // fixed speeds: only the size of a swing follows the brush, so nothing jumps
         const put = (x, yy, ramp, sh) => { const px = Math.round(x * K - bx0), py = Math.round(yy * K - by0); if (px < 0 || px >= W || py < HUD || py >= H) return; o32[py * W + px] = (px >= dl0[py] && px < dl1[py] ? DOOR : T)[ramp * 6 + sh]; };
         // the tube, from above the seat back down to the cup
         const n = Math.max(2, Math.round(5 * K)); for (let j = 0; j <= n; j++) { const f = j / n; put(ax + (cx - ax) * f, y - 5 + (cy - 2 - (y - 5)) * f, WT, 2); }

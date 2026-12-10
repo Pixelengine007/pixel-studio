@@ -231,7 +231,7 @@
       const t0 = when + n.at;
       const g = ctx.createGain();
       g.gain.setValueAtTime(0, 0);                 // silent until the note starts: without this a noise note could let one sample through at full gain (a click)
-      g.gain.setValueAtTime(n.vol, t0);
+      if (n.att) { g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(n.vol, t0 + n.att); } else g.gain.setValueAtTime(n.vol, t0);      // att (optional): a soft start in seconds, for a breath or a groan
       g.gain.exponentialRampToValueAtTime(0.0001, t0 + n.dur);
       g.connect(ctx.destination);
       let src;
@@ -249,7 +249,8 @@
         src.frequency.setValueAtTime(n.f0 * k, t0);
         src.frequency.exponentialRampToValueAtTime(Math.max(1, n.f1 * k), t0 + n.dur);
       }
-      src.connect(g);
+      if (n.bp) { const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = n.bp * k; f.Q.value = n.q || 1; src.connect(f); f.connect(g); }      // bp (optional): a band-pass centre in Hz, q its sharpness: noise that sounds like a cough or a rumble instead of a hiss
+      else src.connect(g);
       src.start(t0);
       src.stop(t0 + n.dur + 0.02);
     });

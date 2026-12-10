@@ -40,6 +40,12 @@
   S.defineSfx('door', [{ type: 'noise', at: 0, dur: 0.012, vol: 0.11 }, { type: 'square', f0: 300, f1: 280, at: 0, dur: 0.03, vol: 0.055 }]);
   S.defineSfx('won', [523, 659, 784, 1047].map((f, i) => ({ type: 'triangle', f0: f, f1: f, at: i * 0.1, dur: 0.22, vol: 0.12 })));
   S.defineSfx('lost', [{ type: 'sawtooth', f0: 200, f1: 50, at: 0, dur: 0.8, vol: 0.14 }]);
+  // the body and the wreck (played by the picture, never by the rules): a heartbeat, a cough, the hull groaning
+  S.defineSfx('heart', [{ type: 'sine', f0: 68, f1: 48, at: 0, dur: 0.13, vol: 0.2 }, { type: 'triangle', f0: 150, f1: 105, at: 0, dur: 0.08, vol: 0.06 }, { type: 'noise', bp: 220, q: 2.5, at: 0, dur: 0.06, vol: 0.3 },
+    { type: 'sine', f0: 62, f1: 45, at: 0.2, dur: 0.12, vol: 0.14 }, { type: 'triangle', f0: 135, f1: 95, at: 0.2, dur: 0.07, vol: 0.04 }, { type: 'noise', bp: 200, q: 2.5, at: 0.2, dur: 0.05, vol: 0.2 }]);
+  S.defineSfx('cough', [{ type: 'noise', bp: 950, q: 1.3, at: 0, dur: 0.1, vol: 0.32, att: 0.006 }, { type: 'sawtooth', f0: 240, f1: 170, at: 0, dur: 0.07, vol: 0.018 }, { type: 'noise', bp: 700, q: 1.3, at: 0.15, dur: 0.12, vol: 0.24, att: 0.006 }, { type: 'sawtooth', f0: 210, f1: 150, at: 0.15, dur: 0.08, vol: 0.013 }]);
+  S.defineSfx('groan', [{ type: 'sawtooth', f0: 96, f1: 72, at: 0, dur: 1.5, vol: 0.05, att: 0.3 }, { type: 'sawtooth', f0: 143, f1: 109, at: 0.05, dur: 1.3, vol: 0.03, att: 0.35 }, { type: 'noise', bp: 320, q: 3, at: 0, dur: 1.1, vol: 0.16, att: 0.25 },
+    { type: 'square', f0: 640, f1: 590, at: 0.45, dur: 0.4, vol: 0.01, att: 0.1 }, { type: 'noise', bp: 1800, q: 4, at: 0.55, dur: 0.35, vol: 0.05, att: 0.05 }]);
 
   let current = null, started = false, runs = 0;      // the first run waits for a tap; later runs start at once, each with new lights and seating
 
