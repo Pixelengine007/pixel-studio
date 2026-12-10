@@ -1254,3 +1254,36 @@ Review: thumbnails of the same scripted film on look 3 and look 4 (ride, storm, 
 - **Checked:** official bot test (idle, spam, hold, random lose; intended 100%); every-frame rules check over eight players, 80 runs, no fault; 23,295 frames drawn over four players, no fault; teaching lines (no line flashes under 1/3 s, 0 in 12 runs, before 4); real touch on four screens, all 13 checks; two thumbs; keys; play again; leaving the app.
 - **Republished** to look 2's page (`cbad7e59-…`, version 1796941792-9c79), sha256 checked (804b8345…).
 - **Not checked:** fun, which only his play can say; a real phone; the sound by ear.
+
+## 2026-12-10 (22:54–23:35) — First Sight: grey toy 1, built on his "Okay build"
+
+- **What he said yes to** (pitch, 22:48, after "Find better idea" on the drone-show idea): a farmyard from above; eggs crack on visible clocks; a newborn duckling follows the first moving thing it sees, for good (its mother, the cat, the robot mower); you never move a duckling, you set up what each one sees; at sunset the mother leads her line to the pond. His answer: "Okay build".
+- **How the toy works that out** (my choices; each one is his to veto after playing):
+  1. Two acts, one tap each. Bread: the mother walks to it round the hedges (one bread at a time; a new tap sends her somewhere else). A gate: shut, it hides what is behind it, turns the cat and the mower round, and stops the mother too.
+  2. "The first thing it sees" is the nearest creature or machine within 84 px with nothing in the way. Standing still counts as well (the pitch said "moving"; a mother parked beside the nest who did not count would look like a fault).
+  3. A duckling that already follows somebody can be seen too, and the newcomer joins that same line. So a line grows, the mother's and the cat's alike.
+  4. A newborn that sees nobody sits and waits. That makes a shut gate a way to buy time.
+  5. The clock starts with the first tap, so a yard can be read first. A yard ends when every duckling has chosen, at sunset, or 2.4 s after the choice that loses it; RETRY is always one tap.
+  6. A dashed line from every waiting nest shows who it would follow now (green: the mother's line; red: anyone else), and a pale fan shows what the nest can see. The pitch's risk ("needs a preview") is answered by these two.
+  7. Yard 1 opens with a duckling that already follows the cat, with the words THIS ONE SAW THE CAT FIRST: the joke is on screen before the first tap, also for a player who never fails.
+  8. Left out of the toy, though named in the pitch: the rolling ball, the farmer's boots, luring the cat, turning the mother. Two acts are enough to test the doing.
+- **Five yards** (`LEVELS` in `games/toy-first-sight/game.js`): 1 FIRST SIGHT (one egg, the cat on its way; bread), 2 THE GATE (a gate hides a nest from the cat; a newborn waits), 3 THE MOWER (two nests either side of the mower's lane; the nearest wins, so where she stands counts), 4 TURN THE CAT (a pen with one gate: shut it in the cat's face, open it for the mother), 5 THE WHOLE YARD (five eggs, cat, mower, two pens; four of five is enough).
+- **Measured** (`node tools/dev/fs.js all 0 200`: the rules alone, 60 steps a second):
+
+  | Yard | the yard's script | no taps | one bread and nothing else (330 places) | script, each tap 0–0.8 s late and up to 12 px off (200 runs) | random thumb (200 runs) |
+  |---|---|---|---|---|---|
+  | 1 | passes | lost | 35 places pass | 200 | 59 |
+  | 2 | passes | lost | 0 | 200 | 2 |
+  | 3 | passes | lost | 0 | 200 | 3 |
+  | 4 | passes | lost | 0 | 200 | 1 |
+  | 5 | passes 5 of 5 | lost | 0 | 180 | 1 |
+
+  Yard 1 is meant to be won with one good tap. Without its gate taps a script loses yards 2, 4 and 5; without bread it loses all five.
+- **Deadlines a first try runs into** (measured the same way): yard 2, the gate must be shut within about 3.5 s of the first tap; yard 3, the obvious way (bread on the first nest, then on the second) works only if the second bread is thrown within 0.6 s of the first hatching (I moved the second egg from 10.3 s to 10.6 s; it was 0.3 s), standing between the two nests works with room to spare; yard 4, the mother must not be sent off in the first 2.5 s and the gate must be shut by about 7 s.
+- **Rules checked on every frame** with a thumb that taps four times a second, half of it on gates (`fs.js wild`): 814,611 frames over 1,000 runs, no fault (nobody inside a hedge or a shut gate, nobody off the yard, no broken numbers). One fault found by reasoning and closed before it could show: a gate could shut between a head and the ducklings behind it, and they would have walked through it; a gate now refuses to shut on a passing line.
+- **Official bot test** (`python3 tools/bot_test.py toy-first-sight --runs 10 --max-seconds 90`; the seed picks the yard, so each yard twice): idle, spam, hold, random 0 of 10; intended 10 of 10; no page errors.
+- **Real touch** (`python3 tools/dev/fs_live.py site`, the bundle on 390x844, 360x640, 412x915 with touches and 1280x800 with a mouse): nine checks each (the yard waits, bread starts the clock, yard 1 won, next yard, gate shuts, gate opens, RETRY, a lost yard, try again), all 36 pass, no page errors.
+- **Published** as a private page: slug `7bde1666-f2fa-4718-b181-3badef95d476`, version 1796941961-07d0, index.html sha256 33b213e3… as tested.
+- **Not checked:** the sounds by ear, a real phone, and whether it is fun. No person has played it. The test players show that the rules hold and that the yards can be won and lost; nothing more.
+- **Weak spots I know of:** bodies pass through one another (the mower drives over the mother); the cat turns round in one frame; yards 2 to 5 will usually be lost once before they are understood; the toy has one layout per yard, so a solved yard is solved; and the doing may come down to "walk the mother to each nest in time", which is exactly what his play has to judge.
+- **Queue:** this is the seventh thing waiting for his verdict, against the two-toys rule. Built because he said "build"; told to him.

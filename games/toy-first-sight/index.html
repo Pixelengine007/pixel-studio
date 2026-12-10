@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>First Sight (grey toy) — Pixel Studio</title>
+  <meta name="claude:search" content="First Sight is a small puzzle toy played with taps, in plain flat shapes. A farmyard is seen from above: eggs hatch on visible clocks and each duckling follows the first thing it sees, its mother, a cat or a robot mower. You throw bread to lead the mother duck and shut or open gates, over five short yards. A grey-box prototype of a duckling imprinting game.">
+  <link rel="icon" href="data:,">
+  <style>
+    html, body { margin: 0; height: 100%; background: #6f8f66; overflow: hidden; touch-action: none; }
+    #game { width: 100%; height: 100%; }
+  </style>
+</head>
+<body>
+  <div id="boot" style="position:fixed;left:0;right:0;top:42%;z-index:-1;text-align:center;color:#18301c;font:15px monospace;padding:0 16px">Loading the toy...</div>
+  <script>
+    // if anything fails, say so on the screen instead of showing an empty page
+    window.addEventListener('error', function (e) {
+      var d = document.getElementById('boot'); if (d.style.zIndex === '9') return; var what = e.message ? e.message + ' (' + String(e.filename || '').split('/').pop() + ':' + (e.lineno || '?') + ')' : 'a file did not load: ' + ((e.target && (e.target.src || e.target.href)) || 'unknown');
+      d.style.zIndex = 9; d.style.color = '#ff7a6a'; d.style.background = '#111'; d.style.top = '30%'; d.textContent = 'Something went wrong: ' + what;
+    }, true);
+  </script>
+  <div id="game"></div>
+  <script src="../../vendor/phaser-3.90.0.min.js"></script>
+  <script src="../../shared/studio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
