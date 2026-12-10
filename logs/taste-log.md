@@ -144,3 +144,4 @@
 
 ## 10 Dec 2026, 23:20 — Floor Thirteen
 "On the phone I don't see wich floor is wich number" (an hour after the thing became a guest; first sign that he is playing it on his phone). A plain fault, not a taste: the only numbers in the play view were small unlit plates above the gates, lost in the dark slab. Fixed at once (polish, no approval needed).
+| 10 Dec 2026 (22:59, 23:05) | Black Box chapter one (after the feel pass) | no verdict yet | "Make the gameplay more realistic and more fun", then, asked by card which new rules: "Improve the gameplay, not by adding things, but improving what we already have" | The same answer he gave for Fist Fight: no new rules unless he asks. Read as retuning the rules' numbers (pace, smoke, the door, where it starts), measured with test players. |

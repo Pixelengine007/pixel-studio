@@ -9,6 +9,7 @@
 //   4. Drag up to walk forward, down to walk back (a short drag is slow, a long one fast). Stand still at the cockpit door to open it.
 //   5. (Thomas's yes, 7 Dec) The call button: tap any row to light it for two seconds, three times a run. You make the wall, or the reveal, yourself.
 // The mission: from the tail to the cockpit door, past it, and through.
+// (10 Dec, his "improve what we already have": the numbers retuned, no rule added; measured with tools/dev/bbfeel.py, see the decision log.)
 (function () {
   'use strict';
   const S = window.Studio, RES = 1, TAU = Math.PI * 2;
@@ -16,11 +17,11 @@
   const ROWS = 16, ROWH = 30, Y0 = 76, AX = 180, CX0 = 70, CX1 = 290, AX0 = 164, AX1 = 196;   // the cabin: 16 rows, the door above row 0, the tail below row 15
   // the numbers of the toy, in one place so that the test scripts can try others (window.__bbCfg before the game loads)
   const C = Object.assign({
-    WALK: 80, VIT: 110, WAKE: 0.8, CATCH: 15, EYES: 46,      // you walk; in the dark it comes faster; it takes a moment to get up when its light goes
+    WALK: 60, VIT: 110, WAKE: 0.8, CATCH: 15, EYES: 46,      // you walk (a brisk walk through a wreck; 80 was a jog); in the dark it comes faster; it takes a moment to get up when its light goes
     HOLD: 1.6,                                               // a sign over it holds at most this long once it sits there (0 = the sign keeps its own time)
     ON0: 2, ON1: 4, OFF0: 3, OFF1: 6, FLICK: 0.7,            // seconds a sign stays on, stays off, and flickers before going out
-    SMOKE: 18, SMOKE0: 160, DOOR: 2,                         // the smoke rises so fast from so far below the tail; the door takes so long
-    IT0: 3, IT1: 6, ITLIT: 2.5, STARTLIT: 6,                 // it starts in one of these rows, lit this long; your own row stays lit this long
+    SMOKE: 26, SMOKE0: 160, DOOR: 3,                         // the smoke rises so fast from so far below the tail (18 never came near a player who kept moving: waiting for ever won); the door is jammed, so long to force (2)
+    IT0: 5, IT1: 8, ITLIT: 2.5, STARTLIT: 6,                 // it starts in one of these rows (mid-cabin; 3-6 met you near the door), lit this long; your own row stays lit this long
     CALLS: 3, CALLT: 2, TAP: 0.3,                            // calls a run, seconds a call lights a row, the longest press that still counts as a tap
   }, window.__bbCfg || {});
   const WALK = C.WALK, VIT = C.VIT, WAKE = C.WAKE, CATCH = C.CATCH, EYES = C.EYES, FLICK = C.FLICK, SMOKE = C.SMOKE, SMOKE0 = C.SMOKE0, DOOR = C.DOOR, DRAG = 5, PUSH = 40;

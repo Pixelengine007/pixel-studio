@@ -440,7 +440,7 @@
     let la = 0; if (playing) { let tx = null, tyy = 0; if (eyesOn) { tx = AX; tyy = it.y; } else if (itLit && Math.abs(ir - rowOf(P.y)) <= 2) { tx = ITX[side]; tyy = rowY(ir) + 14; } if (tx !== null && Math.abs(tx - AX) + Math.abs(tyy - P.y) > 4) la = clamp(Math.atan2(tx - AX, -(tyy - P.y)), -2.4, 2.4); }
     C.lookA += (la - C.lookA) * Math.min(1, dt * 6);
     // you, walking the aisle
-    if (Math.abs(P.th) > 0.05) C.walk += dt * 4.5 * Math.abs(P.th);
+    if (Math.abs(P.th) > 0.05) C.walk += dt * 2.94 * Math.abs(P.th);      // a foot lands with each step sound (one every 0.34 s at full stride; 4.5 stepped half again too fast)
     if (!shut) g.shadow(AX, py + 4, 9, 4);
     if (!caught && !((end || itLit) && !won) && !itLit && !it.frozen && Math.abs(it.y - P.y) < 46 && playing) { const ph = (t * 0.7 + it.moves * 0.37) % 1, shut = ph < 0.06, half = ph < 0.1;      // its eyes in the dark, blinking now and then: a blink is what tells you they are eyes
       // drawn before you, so when it is right behind you they peek past your shoulders instead of sitting on your back like marks on the jacket
