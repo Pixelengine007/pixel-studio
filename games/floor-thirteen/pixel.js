@@ -50,6 +50,9 @@
     rose: ['#1e0c12', '#36161f', '#52242e', '#70343c', '#8e4a4c', '#ac6660'],
     paper: ['#1a160a', '#2e2812', '#463c1c', '#60542a', '#7c6e3c', '#9a8c54'],
     moonsky: ['#1a2350', '#243066', '#30407a', '#45588e', '#647aa6', '#97a7c6'],
+    skin: ['#3a1e22', '#6e3a36', '#a85e4e', '#d88c6c', '#f2b48e', '#ffd8b8'],      // look 9: warm skin, so faces read first
+    skinB: ['#241210', '#4a2418', '#7a4026', '#a8643a', '#cc8a52', '#e8b07a'],
+    blush: ['#5a2028', '#8a3036', '#b84a48', '#e0706a', '#f49488', '#ffc0b0'],
   };
   const NAMES = Object.keys(RAMP), RI = {};
   NAMES.forEach((k, i) => { RI[k] = i; });
@@ -91,16 +94,25 @@
         R[i] = ri; S[i] = und ? clamp(lit3(nx, ny), 0, 5) : fn ? clamp(sh(px, py, nx, ny), 0, 5) : sv; E[i] = ev; D[i] = iv; if (iv) { if (px < x0) x0 = px; if (py < y0) y0 = py; if (px > x1) x1 = px; if (py > y1) y1 = py; } } }
       if (iv && x1 >= 0) box(iv, x0, y0, x1, y1);
     };
-    b.poly = (pts, ramp, sh, id, em) => {
-      const ys = pts.map((p) => p[1]);
+    b.poly = (pts, ramp, sh, id, em) => {      // written straight into the arrays, the same pixels as a put for each
+      const ys = pts.map((p) => p[1]), ri = typeof ramp === 'number' ? ramp : RI[ramp], fn = typeof sh === 'function', sv = fn ? 0 : clamp(sh, 0, 5), iv = id || 0, ev = em || 0, R = b.R, S = b.S, E = b.EM, D = b.ID, ya = b.top || 0, yb = b.clip ? Math.min(H, b.clip) : H;
+      let qx0 = 1e9, qy0 = 1e9, qx1 = -1, qy1 = -1;
       for (let py = Math.floor(Math.min(...ys)); py <= Math.ceil(Math.max(...ys)); py++) {
+        if (py < ya || py >= yb) continue;
         const Y = py + 0.5, hits = [];
         for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) { const [xi, yi] = pts[i], [xj, yj] = pts[j]; if ((yi > Y) !== (yj > Y)) hits.push(((xj - xi) * (Y - yi)) / (yj - yi) + xi); }
         hits.sort((a, c) => a - c);
-        for (let k = 0; k + 1 < hits.length; k += 2) for (let px = Math.ceil(hits[k] - 0.5); px <= Math.floor(hits[k + 1] - 0.5); px++) b.put(px, py, ramp, typeof sh === 'function' ? sh(px, py) : sh, id, em);
+        for (let k = 0; k + 1 < hits.length; k += 2) for (let px = Math.max(0, Math.ceil(hits[k] - 0.5)), pe = Math.min(W - 1, Math.floor(hits[k + 1] - 0.5)); px <= pe; px++) { const q = py * W + px; R[q] = ri; S[q] = fn ? clamp(sh(px, py), 0, 5) : sv; E[q] = ev; D[q] = iv; if (px < qx0) qx0 = px; if (px > qx1) qx1 = px; if (py < qy0) qy0 = py; if (py > qy1) qy1 = py; }
       }
+      if (iv && qx1 >= 0) box(iv, qx0, qy0, qx1, qy1);
     };
-    b.line = (x0, y0, x1, y1, ramp, sh, t = 1, id, em) => { const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0))); for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n, y = y0 + (y1 - y0) * i / n; for (let a = 0; a < t; a++) for (let c = 0; c < t; c++) b.put(x + a - (t >> 1), y + c - (t >> 1), ramp, typeof sh === 'function' ? sh(i / n) : sh, id, em); } };
+    b.line = (x0, y0, x1, y1, ramp, sh, t = 1, id, em) => {      // the same pixels, in the same order, as a put for each step and each pixel of its square; written straight into the arrays
+      const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0))), ri = typeof ramp === 'number' ? ramp : RI[ramp], fn = typeof sh === 'function', sv = fn ? 0 : clamp(sh, 0, 5), iv = id || 0, ev = em || 0, R = b.R, S = b.S, E = b.EM, D = b.ID, ya = b.top || 0, yb = b.clip ? Math.min(H, b.clip) : H, h = t >> 1;
+      let qx0 = 1e9, qy0 = 1e9, qx1 = -1, qy1 = -1;
+      for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n, y = y0 + (y1 - y0) * i / n, s = fn ? clamp(sh(i / n), 0, 5) : sv;
+        for (let a = 0; a < t; a++) { const px = Math.round(x + a - h); if (px < 0 || px >= W) continue; for (let c = 0; c < t; c++) { const py = Math.round(y + c - h); if (py < ya || py >= yb) continue; const k = py * W + px; R[k] = ri; S[k] = s; E[k] = ev; D[k] = iv; if (px < qx0) qx0 = px; if (px > qx1) qx1 = px; if (py < qy0) qy0 = py; if (py > qy1) qy1 = py; } } }
+      if (iv && qx1 >= 0) box(iv, qx0, qy0, qx1, qy1);
+    };
     // edges: a dark selective outline, and a moonlit rim one pixel inside the upper-right edge
     b.outline = (id, rim = true) => {
       const bx = b.box[id]; if (!bx) return;
@@ -232,118 +244,209 @@
   function shadow(b, x, y, rx, ry) { for (let py = Math.ceil(y - ry); py <= y + ry; py++) { if (py < 0 || py >= b.H) continue; for (let px = Math.ceil(x - rx); px <= x + rx; px++) { if (px < 0 || px >= b.W) continue; const nx = (px - x) / rx, ny = (py - y) / ry, i = py * b.W + px; if (nx * nx + ny * ny <= 1 && b.ID[i] === 0 && b.EM[i] === 0 && b.S[i] > 0) b.S[i] -= 1; } } }
   // a limb: a tapering tube, shaded across its width like a cylinder lit from the upper right
   function tube(b, x0, y0, x1, y1, w0, w1, ramp, base, id) {
-    const dx = x1 - x0, dy = y1 - y0, l2 = dx * dx + dy * dy || 1, m = Math.max(w0, w1);
+    const dx = x1 - x0, dy = y1 - y0, l2 = dx * dx + dy * dy || 1, m = Math.max(w0, w1), W = b.W, H = b.H, ri = typeof ramp === 'number' ? ramp : RI[ramp], iv = id || 0, R = b.R, S = b.S, E = b.EM, D = b.ID, ya = b.top || 0, yb = b.clip ? Math.min(H, b.clip) : H;      // written straight into the arrays, the same pixels as a put for each
+    let qx0 = 1e9, qy0 = 1e9, qx1 = -1, qy1 = -1;
     for (let py = Math.floor(Math.min(y0, y1) - m); py <= Math.ceil(Math.max(y0, y1) + m); py++) for (let px = Math.floor(Math.min(x0, x1) - m); px <= Math.ceil(Math.max(x0, x1) + m); px++) {
       const q = clamp(((px + 0.5 - x0) * dx + (py + 0.5 - y0) * dy) / l2, 0, 1), ex = px + 0.5 - x0 - dx * q, ey = py + 0.5 - y0 - dy * q, h = w0 + (w1 - w0) * q;
       if (ex * ex + ey * ey > h * h) continue; const s = (ex * 0.8 - ey * 0.6) / h;
-      b.put(px, py, ramp, base + (s > 0.35 ? 2 : s > -0.4 ? 1 : 0), id);
+      if (px < 0 || px >= W || py < ya || py >= yb) continue; const k = py * W + px; R[k] = ri; S[k] = clamp(base + (s > 0.35 ? 2 : s > -0.4 ? 1 : 0), 0, 5); E[k] = 0; D[k] = iv; if (px < qx0) qx0 = px; if (px > qx1) qx1 = px; if (py < qy0) qy0 = py; if (py > qy1) qy1 = py;
     }
+    if (iv && qx1 >= 0) { const bb = b.box[iv] || (b.box[iv] = [qx0, qy0, qx1, qy1]); if (qx0 < bb[0]) bb[0] = qx0; if (qy0 < bb[1]) bb[1] = qy0; if (qx1 > bb[2]) bb[2] = qx1; if (qy1 > bb[3]) bb[3] = qy1; }
   }
   // a drawing kit for one scale: world units in, pixels out. (x, y) is the pixel of world (0, 0); K pixels to a world unit
-  function kit(b, ox, oy, K) {
-    const X = (x) => ox + x * K, Y = (y) => oy + y * K, rx = (v) => Math.round(v);
+  function kit(b, ox, oy, K, KY = K) {      // KY: the scale for y, when a figure is drawn taller or shorter than its fellows
+    const X = (x) => ox + x * K, Y = (y) => oy + y * KY, rx = (v) => Math.round(v);
     const rect = (x, y, w, h, ramp, sh, id, em) => { const x0 = rx(X(x)), y0 = rx(Y(y)); b.rect(x0, y0, Math.max(1, rx(X(x + w)) - x0), Math.max(1, rx(Y(y + h)) - y0), ramp, sh, id, em); };
     return {
       K, X, Y, rect,
-      ell: (x, y, erx, ery, ramp, sh, id, em) => b.ell(X(x), Y(y), erx * K, ery * K, ramp, sh, id, em),
+      ell: (x, y, erx, ery, ramp, sh, id, em) => b.ell(X(x), Y(y), erx * K, ery * KY, ramp, sh, id, em),
       line: (x0, y0, x1, y1, ramp, sh, t, id, em) => b.line(X(x0), Y(y0), X(x1), Y(y1), ramp, sh, Math.max(1, t * K), id, em),
       tube: (x0, y0, x1, y1, w0, w1, ramp, base, id) => tube(b, X(x0), Y(y0), X(x1), Y(y1), w0 * K, w1 * K, ramp, base, id),
       poly: (pts, ramp, sh, id, em) => b.poly(pts.map(([x, y]) => [X(x), Y(y)]), ramp, sh, id, em),
       light: (x, y, r, s) => b.light(X(x), Y(y), r * K, s),
       digits: (str, x, y, k, ramp, sh, em) => digits(b, str, X(x), Y(y), k * K, ramp, sh, em),
       ring: (x, y, r, ramp, sh) => ring(b, X(x), Y(y), r * K, ramp, sh),
-      shadow: (x, y, srx, sry) => shadow(b, X(x), Y(y), srx * K, sry * K),
+      shadow: (x, y, srx, sry) => shadow(b, X(x), Y(y), srx * K, sry * KY),
       // edge tests for shade functions, which see pixels: is this pixel within the first (or last) world unit of the rect's rows or columns?
       top: (py, y) => py < rx(Y(y + 1)), bot: (py, y, h) => py >= rx(Y(y + h - 1)), left: (px, x) => px < rx(X(x + 1)), right: (px, x, w) => px >= rx(X(x + w - 1)),
-      wx: (px) => (px - ox) / K, wy: (py) => (py - oy) / K,      // world coordinates of a pixel
+      wx: (px) => (px - ox) / K, wy: (py) => (py - oy) / KY,      // world coordinates of a pixel
     };
   }
 
   // ---------- people, a hotel's worth: small figures, feet at (x, y) in pixels, about 26 world units tall ----------
-  const HS = 1.3;      // heads larger than life, so faces read on a phone (research, 8 Dec 2026: viewers read faces first)
+  const HS = 1.45;      // heads larger than life, so faces read on a phone (research, 8 Dec 2026: viewers read faces first)
   const CAST = [
-    { coat: ['ink', 2], legs: ['ink', 1], skin: 'cream', hair: ['wood', 1], hat: 'bowler', hc: ['ink', 2], bag: 'case', vee: 1, acc: 'wine' },
-    { coat: ['sp4', 1], long: 1, skin: 'cream', hair: ['straw', 3], hat: 'cloche', hc: ['sp4', 0], bag: 'purse', acc: 'red' },
-    { coat: ['dust', 2], legs: ['dust', 1], skin: 'rope', hair: ['ink', 1], hat: 'cap', hc: ['dust', 1], bag: null, scarf: 1, acc: 'sp1' },
-    { coat: ['ink', 1], legs: ['ink', 0], skin: 'cream', hair: ['white', 3], hat: 'top', hc: ['ink', 1], bag: 'cane', vee: 1, acc: 'red' },
-    { coat: ['wine', 2], long: 1, skin: 'cream', hair: ['wood', 2], hat: 'none', bag: 'basket', apron: 1 },
-    { coat: ['rope', 2], legs: ['dirt', 1], skin: 'cream', hair: ['wood', 1], hat: 'fedora', hc: ['dirt', 3], bag: 'case', scarf: 1, acc: 'gold' },
-    { coat: ['sp2', 1], long: 1, skin: 'rope', hair: ['ink', 0], hat: 'none', bag: 'purse' },
-    { coat: ['velvet', 2], legs: ['ink', 1], skin: 'cream', hair: ['straw', 2], hat: 'bowler', hc: ['velvet', 1], bag: null, vee: 1, acc: 'gold' },
+    { coat: ['ink', 2], legs: ['ink', 1], skin: 'skin', hair: ['wood', 1], iris: 'wood', hat: 'bowler', bw: 1, bh: 1, hc: ['ink', 2], bag: 'case', vee: 1, acc: 'wine' },
+    { coat: ['sp4', 1], long: 1, skin: 'skin', hair: ['straw', 3], iris: 'sp1', hat: 'cloche', bw: 0.9, bh: 0.95, hc: ['sp4', 0], bag: 'purse', acc: 'red' },
+    { coat: ['dust', 2], legs: ['dust', 1], skin: 'skinB', hair: ['ink', 1], iris: 'wood', hat: 'cap', bw: 0.88, bh: 1.06, hc: ['dust', 1], bag: null, scarf: 1, acc: 'sp1' },
+    { coat: ['ink', 1], legs: ['ink', 0], skin: 'skin', hair: ['white', 3], iris: 'rock', hat: 'top', bw: 1.06, bh: 0.93, hc: ['ink', 1], bag: 'cane', vee: 1, acc: 'red', tache: 1 },
+    { coat: ['wine', 2], long: 1, skin: 'skin', hair: ['wood', 2], iris: 'velvet', hat: 'none', bw: 1.1, bh: 0.9, bag: 'basket', apron: 1 },
+    { coat: ['rope', 2], legs: ['dirt', 1], skin: 'skin', hair: ['wood', 1], iris: 'wood', hat: 'fedora', bw: 1.2, bh: 1.05, hc: ['dirt', 3], bag: 'case', scarf: 1, acc: 'gold' },
+    { coat: ['sp2', 1], long: 1, skin: 'skinB', hair: ['ink', 0], iris: 'wood', hat: 'none', bw: 0.92, bh: 1.05, bag: 'purse' },
+    { coat: ['velvet', 2], legs: ['ink', 1], skin: 'skin', hair: ['straw', 2], iris: 'sp1', hat: 'bowler', bw: 1.14, bh: 0.92, hc: ['velvet', 1], bag: null, vee: 1, acc: 'gold' },
   ];
-  function face(gh, hy, sk, hair, side, id, blink, worry, look) {
-    const lk = (look || 0) * 0.4;
-    const Rh = (x0, y0, w, h, ramp, sh) => gh.rect(x0, y0, w, h, ramp, sh, id);
-    gh.ell(0.4 - 2.9, hy + 0.4, 0.7, 1, sk, side < 0 ? 3 : 2, id); gh.ell(0.4 + 2.9, hy + 0.4, 0.7, 1, sk, side > 0 ? 3 : 2, id);      // ears
-    if (blink) { Rh(-1.9, hy + 0.2, 1.6, 0.4, sk, 1); Rh(0.7, hy + 0.2, 1.6, 0.4, sk, 1); }
-    else { Rh(-1.9, hy - 0.5, 1.6, 1.3, 'white', 4); Rh(0.7, hy - 0.5, 1.6, 1.3, 'white', 4); Rh(-1.5 + lk, hy - 0.5, 0.8, 1.3, 'ink', 0); Rh(1.1 + lk, hy - 0.5, 0.8, 1.3, 'ink', 0); Rh(-1.5 + lk, hy - 0.5, 0.4, 0.4, 'white', 5); Rh(1.1 + lk, hy - 0.5, 0.4, 0.4, 'white', 5); }
-    Rh(-2.5, hy + 1.1, 1, 0.5, 'red', 3); Rh(1.9, hy + 1.1, 1, 0.5, 'red', 3);      // cheeks
-    Rh(-2, hy - 1.3 - (worry ? 0.3 : 0), 1.7, 0.5, hair[0], Math.max(0, hair[1] - 1)); Rh(0.7, hy - 1.3 - (worry ? 0.3 : 0), 1.7, 0.5, hair[0], Math.max(0, hair[1] - 1));      // brows
-    Rh(side > 0 ? -0.1 : 0.4, hy + 0.6, 0.6, 0.9, sk, 1);      // the nose's shadow, away from the light
-    Rh(-0.5, hy + 1.9, 1.8, 0.45, 'wine', worry ? 1 : 2);      // the mouth
+  // the head, close (look 9): a skull narrowing to the chin, lit from the side its light is on (side), the brim's shadow across the brow; hair with a lit band; ears;
+  // eyes with whites, irises and a catchlight; brows, a nose and a mouth that show what they feel (expr: calm, hope, smile, fear, worry); the thing: hollow black eyes, a smile from ear to ear
+  function head(b, hk, hy, id, E) {
+    const L = E.side || 1, off = !!E.off, cx = 0.4, rx = off ? 3.25 : 2.9, ry = off ? 4.0 : 3.3, sk = E.sk, hr = E.hair[0], hs = E.hair[1], expr = E.expr || 'calm';
+    const blob = (x0, y0, rx0, ry0, inside, shade, ramp) => {      // a shape given by a test on its own normalised coordinates, written straight into the arrays
+      const W0 = b.W, H0 = b.H, X0 = Math.max(0, Math.floor(hk.X(x0 - rx0))), X1 = Math.min(W0, Math.ceil(hk.X(x0 + rx0))), Y0 = Math.max(b.top || 0, Math.floor(hk.Y(y0 - ry0))), Y1 = Math.min(H0, b.clip || H0, Math.ceil(hk.Y(y0 + ry0))), ri = RI[ramp], R0 = b.R, S0 = b.S, E0 = b.EM, D0 = b.ID, dnx = 1 / (hk.K * rx0);
+      let bx0 = 1e9, by0 = 1e9, bx1 = -1, by1 = -1;
+      for (let py = Y0; py < Y1; py++) { const ny = (hk.wy(py + 0.5) - y0) / ry0; let nx = (hk.wx(X0 + 0.5) - x0) / rx0; for (let px = X0, i = py * W0 + X0; px < X1; px++, i++, nx += dnx) { if (!inside(nx, ny)) continue; R0[i] = ri; S0[i] = clamp(shade(nx, ny), 0, 5); E0[i] = 0; D0[i] = id; if (px < bx0) bx0 = px; if (px > bx1) bx1 = px; if (py < by0) by0 = py; if (py > by1) by1 = py; } }
+      if (id && bx1 >= 0) { const bb = b.box[id] || (b.box[id] = [bx0, by0, bx1, by1]); if (bx0 < bb[0]) bb[0] = bx0; if (by0 < bb[1]) bb[1] = by0; if (bx1 > bb[2]) bb[2] = bx1; if (by1 > bb[3]) bb[3] = by1; } };
+    const skull = (nx, ny) => { const w = ny > 0.25 ? 1 - (ny - 0.25) * (off ? 0.3 : 0.55) : 1; return (nx / w) * (nx / w) + ny * ny <= 1; };
+    [-1, 1].forEach((sd) => hk.ell(cx + sd * (rx - 0.1), hy + 0.35, 0.62, 0.95, sk, (px, py, nx, ny) => (sd === L ? (nx * sd < 0 ? 2 : 3) : 1), id));      // ears, behind the skull's edge
+    blob(cx, hy, rx, ry, skull, (nx, ny) => { const d = nx * L * 0.75 - ny * 0.45, yy = hy + ny * ry; let sh = off ? (d > 0.3 ? 5 : d > -0.4 ? 4 : 3) : d > 0.55 ? 5 : d > -0.1 ? 4 : d > -0.55 ? 3 : 2;      // faces are the lightest thing on a figure, so they read on a phone      // the thing's face is bone-pale, so it reads in the dark
+      if (!off && d > 0.3 && ny > -0.78 && ny < -0.32 && nx * L > 0.05 && nx * L < 0.55) sh = 5;      // a highlight high on the forehead
+      if (E.brim !== undefined && yy < E.brim + 0.9) sh = Math.max(1, sh - 1);      // the brim's shadow across the brow
+      if (ny > 0.8) sh = Math.max(1, sh - 1);      // under the chin
+      return sh; }, sk);
+    if (E.style && E.style !== 'none') {      // hair: over the top, down at the temples; a bob also frames the face
+      const bob = E.style === 'bob', hl = (nx) => hy - (bob ? 0.95 : 1.25) + nx * nx * 1.9;
+      blob(cx, hy, rx + 0.45, ry + 0.25, (nx, ny) => { const yy = hy + ny * (ry + 0.25); if (nx * nx + ny * ny <= 1 && yy < hl(nx)) return true; return bob && Math.abs(nx) > 0.7 && Math.abs(nx) < 1.0 && ny > -0.62 && ny < 0.74; },
+        (nx, ny) => { const d = nx * L * 0.6 - ny * 0.55; return clamp(hs + (d > 0.62 ? 2 : d > 0.12 ? 1 : 0) - (Math.abs(nx) > 0.8 && ny > 0 ? 1 : 0), 0, 5); }, hr); }
+    const ey = hy + 0.1, lk = E.look || 0;
+    if (!E.det) { if (!E.blink) { hk.rect(cx - 1.75 + lk * 0.3, ey - 0.4, 0.8, 0.9, 'ink', 0, id); hk.rect(cx + 0.95 + lk * 0.3, ey - 0.4, 0.8, 0.9, 'ink', 0, id); } return; }
+    if (off) {      // the thing: it turns its face to the lift; eyes black from lid to lid, a smile too wide, hollow cheeks; never a blink
+      const fx = cx + lk * 0.55;
+      [-1, 1].forEach((sd) => { const ex = fx + sd * 1.45; hk.ell(ex, ey - 0.1, 1.2, 1.0, sk, 1, id); hk.ell(ex, ey, 0.98, 0.74, 'ink', 0, id); hk.rect(fx + sd * 2.0 - 0.45, hy + 0.95, 0.9, 1.0, sk, 2, id); });
+      for (let k = -8; k <= 8; k++) { const u = k / 8, xx = fx + u * 2.8, yy = hy + 2.3 - u * u * 0.7; hk.rect(xx - 0.2, yy, 0.42, 0.3, 'ink', 1, id); }
+      hk.rect(fx - 1.7, hy + 2.75, 3.4, 0.26, sk, 1, id);
+      return; }
+    const wide = expr === 'fear', happy = expr === 'smile' || expr === 'hope';
+    [-1, 1].forEach((sd) => { const ex = cx + sd * 1.32, ix = ex + lk * 0.3 + (wide ? 0 : 0.05 * L), sry = wide ? 0.9 : expr === 'smile' ? 0.52 : 0.74;
+      const by = ey - 1.38 - (wide ? 0.3 : 0) - (expr === 'hope' ? 0.15 : 0), lift = expr === 'worry' || wide ? 0.5 : 0;
+      hk.line(cx + sd * 0.6, by - lift, cx + sd * 2.0, by + 0.12, hr, Math.max(0, hs - 1), 0.36, id);      // the brow: its inner end up when they fear or worry
+      if (E.blink) { hk.line(ex - 0.85, ey + 0.12, ex + 0.85, ey + 0.12, 'ink', 1, 0.34, id); return; }
+      hk.ell(ex, ey, 0.88, sry, 'white', (px, py, nx, ny) => (ny < -0.35 ? 3 : 4), id);      // the white, shaded under the lid
+      hk.ell(ix, ey + 0.06, wide ? 0.38 : 0.5, Math.min(sry, 0.62), E.iris || 'wood', (px, py, nx, ny) => (ny < -0.25 ? 2 : 3), id);      // the iris
+      hk.ell(ix, ey + 0.08, wide ? 0.2 : 0.25, wide ? 0.22 : 0.3, 'ink', 0, id);      // the pupil
+      hk.rect(ix - 0.34, ey - 0.3, 0.26, 0.26, 'white', 5, id);      // the catchlight
+      hk.line(ex - 0.92, ey - sry + 0.06, ex + 0.92, ey - sry + 0.02, 'ink', 1, 0.24, id); hk.line(ex + sd * 0.8, ey - sry * 0.55, ex + sd * 1.12, ey - sry - 0.08, 'ink', 1, 0.22, id);      // the upper lid and its lashes
+      if (expr === 'smile') hk.line(ex - 0.8, ey + sry + 0.05, ex + 0.8, ey + sry + 0.05, sk, 4, 0.3, id); });      // smiling eyes: the cheek pushes up
+    hk.rect(cx - L * 0.45 - 0.22, hy + 0.55, 0.45, 1.0, sk, 1, id); hk.rect(cx + L * 0.12 - 0.2, hy + 1.28, 0.42, 0.3, sk, 5, id);      // the nose: its shadow away from the light, its tip in it
+    [-1, 1].forEach((sd) => hk.ell(cx + sd * 1.95, hy + 1.25, 0.62, 0.34, 'blush', sd === L ? 4 : 3, id));      // cheeks
+    if (E.tache) [-1, 1].forEach((sd) => { hk.ell(cx + sd * 0.6, hy + 1.55, 0.66, 0.3, hr, hs, id); hk.ell(cx + sd * 1.22, hy + 1.38, 0.26, 0.26, hr, Math.min(5, hs + 1), id); });      // a waxed moustache
+    const my = hy + (E.tache ? 2.12 : 1.95);
+    if (wide) { hk.ell(cx, my + 0.15, 0.55, 0.62, 'ink', 1, id); hk.rect(cx - 0.42, my - 0.42, 0.84, 0.22, 'white', 4, id); }      // open in fear: a dark O, the top teeth
+    else if (happy) { const w = expr === 'smile' ? 1.15 : 0.85, cv = expr === 'smile' ? 0.4 : 0.22; for (let k = -4; k <= 4; k++) { const u = k / 4; hk.rect(cx + u * w - 0.15, my + 0.12 - u * u * cv, 0.3, 0.24, 'wine', 2, id); } hk.rect(cx - 0.35, my + 0.4, 0.7, 0.2, 'blush', 4, id); }
+    else if (expr === 'worry') { hk.line(cx - 0.62, my + 0.22, cx + 0.62, my - 0.02, 'wine', 2, 0.3, id); }
+    else { hk.rect(cx - 0.68, my, 1.36, 0.3, 'wine', 2, id); hk.rect(cx - 0.42, my + 0.3, 0.84, 0.24, 'blush', 4, id); }
   }
   function mini(b, x, y, c, o) {
     // a figure as a silhouette: a dark mass with one lit edge, a face turned half to shadow, one accent of colour. (x, y) is the middle of the feet.
-    const K = o.K, g = kit(b, x, y, K), id = o.id, big = K >= 1.75, det = K >= 2.7, side = o.side || 1, off = o.off ? 1 : 0, reach = o.reach || 0, lean = o.lean || 0, gh = kit(b, x + lean * K, y, K);      // det: drawn close enough for a face and hands; side: which side its light is on; off: the one that is not a guest, a little wrong in every measure; lean: the body leans this far (in units, at the head), the feet stay
+    const K = o.K, KX = K * (c.bw || 1), KY = K * (c.bh || 1), g = kit(b, x, y, KX, KY), id = o.id, big = K >= 1.75, det = K >= 2.7, side = o.side || 1, off = o.off ? 1 : 0, reach = o.reach || 0, lean = o.lean || 0, gh = kit(b, x + lean * KX, y, KX, KY);      // det: drawn close enough for a face and hands; side: which side its light is on; off: the one that is not a guest, a little wrong in every measure; lean: the body leans this far (in units, at the head), the feet stay
     const f = o.walk !== undefined ? Math.floor(o.walk * 2) & 3 : -1, sw = f < 0 ? 0 : [2, 0, -2, 0][f], lift = f === 1 || f === 3 ? 1 : 0, br = o.breath ? 0.6 : 0;
     const cr = c.coat[0], cl = Math.max(0, c.coat[1] - 1), sk = c.skin, top = -20 - lift - br - off * 5, hem = -8 - lift - off * 3, hy = top - 4.2 - off * 0.8;      // hy: the middle of the head
     const R = (x0, y0, w, h, ramp, sh) => g.rect(x0, y0, w, h, ramp, sh, id);
-    const rows = (y0, y1, fn) => { for (let py = Math.round(y + y0 * K); py < Math.round(y + y1 * K); py++) fn(py, (py + 0.5 - y) / K); };
-    const span = (py, x0, x1, fn) => { for (let px = Math.round(x + x0 * K); px < Math.round(x + x1 * K); px++) fn(px, (px + 0.5 - x) / K); };
+    const rows = (y0, y1, fn) => { for (let py = Math.round(y + y0 * KY); py < Math.round(y + y1 * KY); py++) fn(py, (py + 0.5 - y) / KY); };
+    const span = (py, x0, x1, fn) => { for (let px = Math.round(x + x0 * KX); px < Math.round(x + x1 * KX); px++) fn(px, (px + 0.5 - x) / KX); };
     const lg = c.legs ? c.legs[0] : cr, ll = c.legs ? Math.max(0, c.legs[1] - 1) : cl;
-    if (c.long) { rows(hem, 0, (py, wy) => { const w = 4.5 + (wy - hem) * 0.4; span(py, -w, w, (px, wx) => b.put(px, py, cr, cl + (wx > w * 0.55 ? 1 : 0), id)); }); R(-4, -1, 3, 1, 'ink', 0); R(1, -1, 3, 1, 'ink', 0); }
-    else for (let s2 = 0; s2 < 2; s2++) { const lx = s2 ? 1.8 : -1.8, fx = lx + (s2 ? sw : -sw); g.tube(lx, hem, fx, -2, det ? 1.75 : 1.6, det ? 1.35 : 1.4, lg, (s2 ? 1 : -1) === side ? ll + 1 : ll, id); if (det) { g.line(lx + side * 0.55, hem + 0.5, fx + side * 0.5, -2.5, lg, ll + 2, 0.35, id); g.ell(fx + (s2 ? 0.6 : -0.6), -1, 2.1, 1.15, 'ink', (px, py, nx, ny) => (ny < -0.2 && nx * side > 0 ? 3 : 1), id); } else R(fx - 1.5, -2, 3.5, 2, 'ink', 0); }
-    rows(top, hem, (py, wy) => { const r = wy - top, w = det ? (r < 0.8 ? 2.9 : r < 2 ? 4.4 : 4.85 - 0.7 * Math.sin(clamp((r - 2.4) / 8.4, 0, 1) * Math.PI) + (r > 9 ? (r - 9) * 0.12 : 0)) + (f >= 0 ? sw * 0.25 : 0) : (r < 1 ? 2.6 : r < 2.5 ? 3.8 : 4.6 + (f >= 0 ? sw * 0.25 : 0)), lx = lean * (hem - wy) / (hem - top); span(py, -w + lx, w + lx, (px, wx) => { const q = (wx - lx) * side / w; b.put(px, py, cr, Math.max(0, cl + (q > 0.45 && r > 1 ? 1 : 0) + (det && q > 0.8 && r > 1 ? 1 : 0) - (det && q < -0.55 ? 1 : 0)), id); }); });      // close: shoulders and a waist, lit on one side, darker on the other      // the coat: dark, its edge lit on the side its light is on; it leans with the body and its hem swings with a step
-    if (c.vee) { if (det) { const lt = lean * 0.95; g.poly([[-2.4 + lt, top], [2.4 + lt, top], [0 + lt, top + 5.5]], 'white', 3, id); g.poly([[-2.4 + lt, top], [-0.2 + lt, top + 5.5], [-1.4 + lt, top + 6.2], [-3.4 + lt, top + 1]], cr, cl + 1, id); g.poly([[2.4 + lt, top], [0.2 + lt, top + 5.5], [1.4 + lt, top + 6.2], [3.4 + lt, top + 1]], cr, cl + 1, id); if (!off) R(-0.35 + lt, top + 0.6, 0.7, 4.2, c.acc || 'wine', 3); [top + 7.5, top + 10].forEach((yy) => R(-0.4 + lean * 0.7, yy, 0.8, 0.8, 'ink', 3)); } else R(-1 + lean, top + 1, 2, 3.5, 'white', 2); }
-    if (c.apron) R(-3 + lean * 0.4, top + 6, 6, hem - top - 2, 'cream', 2);
-    [[-1, 0], [1, 1]].forEach(([sd, li]) => { if (o.wave !== undefined && sd === -1 && det) { const ax0 = -4.6 + lean * 0.9, wv = Math.sin(o.wave), ex1 = ax0 - 2.1, ey1 = top - 0.8, hx = ax0 - 2 + wv * 1.7, hy2 = top - 7.2; g.tube(ax0, top + 1.6, ex1, ey1, 1.5, 1.3, cr, cl + (sd === side ? 1 : 0), id); g.tube(ex1, ey1, hx, hy2 + 1.2, 1.3, 1.15, cr, cl + (sd === side ? 1 : 0), id); R(hx - 1.1, hy2 + 0.7, 2.2, 0.7, cr, cl + 2); g.ell(hx, hy2 - 0.2, 1.2, 1.25, sk, sd === side ? 3 : 2, id); return; }      // hailing the lift
-      const ax = sd * (det ? 4.6 : 5.2) + lean * 0.9, len = 8.5 + off * 6, ex = ax + sd * (0.3 + reach * 5) + (det ? sd * 0.3 : 0), ey = top + 2 + len * (1 - reach * 1.6); if (det && reach < 0.3) { const elx = ax + sd * 1, ely = top + 2 + len * 0.52; g.tube(ax, top + 1.6, elx, ely, 1.5, 1.3, cr, cl + (sd === side ? 1 : 0), id); g.tube(elx, ely, ex, ey, 1.3, 1.15, cr, cl + (sd === side ? 1 : 0), id); } else g.tube(ax, top + 2, ex, ey, 1.4, 1.2, cr, cl + (sd === side ? 1 : 0), id); if (det) { R(ex - 1.1, ey - 0.6, 2.2, 0.7, cr, cl + 2); g.ell(ex, ey + 0.9 + off * 0.6, 1.15, 1.1 + off * 0.8, sk, off ? 5 : (sd === side ? 3 : 2), id); } else R(ex - 1, ey, 2, 1.8 + off, sk, off ? 5 : 2); });      // sleeves with a cuff, hands
-    // what they carry: the one accent of colour, or a case
-    if (c.bag === 'case') { R(3, -7.6, 7, 5.6, 'wood', (px, py) => (g.top(py, -7.6) ? 3 : px > x + 8.6 * K ? 2 : 1)); R(5, -8.6, 2.6, 1, 'wood', 1); R(3, -5.2, 7, 0.6, 'gold', 2); }      // held at the hand, its handle in the fist; a brass strap
-    else if (c.bag === 'purse') { R(5.5, -10, 4, 3.5, c.acc || 'wine', 3); }
-    else if (c.bag === 'basket') { R(2.8, -8.2, 7, 4.5, 'straw', (px, py) => (g.top(py, -8.2) ? 4 : 2)); R(4.8, -10.2, 3, 2, 'straw', 2); }
-    else if (c.bag === 'cane') { R(6.5, -9, 1, 8, 'wood', 2); R(5.5, -10, 3, 1, 'gold', 4); }
+    // look 9: the body drawn as cloth over a body: every round part lit from the side its light is on and from above (lit edge, light, middle, shadow), folds where cloth folds, a walk that swings the arms
+    const lit = (q) => (q > 0.72 ? 2 : q > 0.28 ? 1 : q < -0.55 ? -1 : 0), lxw = (yy) => lean * (hem - yy) / (hem - top);
+    const RA = b.R, SA = b.S, EA = b.EM, DA = b.ID, BW0 = b.W, Y0c = b.top || 0, Y1c = Math.min(b.H, b.clip || b.H); let qx0 = 1e9, qy0 = 1e9, qx1 = -1, qy1 = -1;      // straight into the arrays (the figure's box is kept as it goes)
+    const P = (px, py, ri, sh) => { if (px < 0 || px >= BW0 || py < Y0c || py >= Y1c) return; const i = py * BW0 + px; RA[i] = ri; SA[i] = sh < 0 ? 0 : sh > 5 ? 5 : sh; EA[i] = 0; DA[i] = id; if (px < qx0) qx0 = px; if (px > qx1) qx1 = px; if (py < qy0) qy0 = py; if (py > qy1) qy1 = py; };
+    const commitBox = () => { if (qx1 < 0 || !id) return; const bb = b.box[id] || (b.box[id] = [qx0, qy0, qx1, qy1]); if (qx0 < bb[0]) bb[0] = qx0; if (qy0 < bb[1]) bb[1] = qy0; if (qx1 > bb[2]) bb[2] = qx1; if (qy1 > bb[3]) bb[3] = qy1; };
+    const limb = (x0, y0, x1, y1, w0, w1, ramp, base) => { const X0 = x + x0 * KX, Y0 = y + y0 * KY, X1 = x + x1 * KX, Y1 = y + y1 * KY, dx = X1 - X0, dy = Y1 - Y0, l2 = dx * dx + dy * dy || 1, m = Math.max(w0, w1) * KX, ri = RI[ramp];
+      for (let py = Math.floor(Math.min(Y0, Y1) - m); py <= Math.ceil(Math.max(Y0, Y1) + m); py++) { const ry = py + 0.5 - Y0; for (let px = Math.floor(Math.min(X0, X1) - m); px <= Math.ceil(Math.max(X0, X1) + m); px++) {
+        const rx = px + 0.5 - X0, q0 = (rx * dx + ry * dy) / l2, qq = q0 < 0 ? 0 : q0 > 1 ? 1 : q0, ex = rx - dx * qq, ey = ry - dy * qq, hh = (w0 + (w1 - w0) * qq) * KX; if (ex * ex + ey * ey > hh * hh) continue;
+        const sv = (ex * side * 0.85 - ey * 0.45) / hh; P(px, py, ri, base + (sv > 0.55 ? 2 : sv > -0.2 ? 1 : 0)); } } };
+    if (!c.long) for (let s2 = 0; s2 < 2; s2++) { const sd = s2 ? 1 : -1, hx = sd * 1.75, fx = hx + (s2 ? sw : -sw), ky = (hem - 2.2) / 2, kx = (hx + fx) / 2 + (f >= 0 ? side * 0.3 : 0), base = sd === side ? ll + 1 : ll;      // trousers: thigh and shin, a crease in the light; shoes with a toe, a sole and a shine
+      limb(hx, hem - 0.4, kx, ky, det ? 1.8 : 1.6, 1.55, lg, base); limb(kx, ky, fx, -2.1, 1.55, det ? 1.3 : 1.35, lg, base);
+      if (det) g.line(kx + side * 0.55, ky - 1.2, fx + side * 0.5, -2.6, lg, Math.min(5, ll + 2), 0.28, id);
+      const tx = fx + side * 0.55; g.ell(tx, -1.05, det ? 2.15 : 1.9, 1.1, 'ink', (px, py, nx, ny) => (ny > 0.5 ? 0 : ny < -0.2 && nx * side > 0.05 ? 3 : 1), id); if (det) R(tx + side * 0.75 - 0.3, -1.85, 0.6, 0.38, 'ink', 5); }
+    else { const wT = top + 8.2, wB = -3.1 - lift * 0.3;
+      for (let s2 = 0; s2 < 2; s2++) { const sd = s2 ? 1 : -1, fx = sd * 1.25 + (s2 ? sw : -sw) * 0.55, st = sk === 'skinB' ? 'skinB' : 'ink'; limb(sd * 1.25, wB - 0.5, fx, -1.9, 0.78, 0.62, st, st === 'ink' ? 1 : 2);
+        const tx = fx + side * 0.4; g.ell(tx, -0.95, 1.55, 0.92, c.acc || 'wine', (px, py, nx, ny) => (ny > 0.5 ? 0 : ny < -0.2 && nx * side > 0.05 ? 4 : 2), id); R(tx - side * 1.05 - 0.25, -1.25, 0.5, 1.25, c.acc || 'wine', 1); }      // stockings, shoes with a heel
+      rows(wT, wB, (py, wy) => { const r = (wy - wT) / (wB - wT), w = 3.7 + r * 2.4 + (f >= 0 ? sw * 0.3 * r : 0), lx = lxw(wy) * (1 - r); span(py, -w + lx, w + lx, (px, wx) => { const uq = (wx - lx) / w; let sh2 = cl + lit(uq * side);      // the skirt: flaring, three folds that open towards the hem, a lit hem
+        if (det && [-0.5, 0.06, 0.56].some((u0) => Math.abs(uq - u0 * (0.35 + 0.65 * r)) < 0.035 + 0.035 * r)) sh2 -= 1; if (r > 0.93) sh2 += 1; P(px, py, RI[cr], sh2); }); }); }
+    const tEnd = c.long ? top + 8.2 : hem;      // the coat or the bodice: rounded shoulders, a chest, a waist, the coat flaring to its hem; lit edge, light, middle, shadow
+    rows(top, tEnd, (py, wy) => { const r = wy - top, prof = r < 1.3 ? 2.6 + 2.0 * Math.sqrt(Math.max(0, r) / 1.3) : r < 7.5 ? 4.6 - 0.45 * Math.pow((r - 1.3) / 6.2, 1.5) : 4.15 + 0.6 * Math.min(1, (r - 7.5) / 4.5), w = (det ? prof : r < 1 ? 2.6 : r < 2.5 ? 3.8 : 4.6) + (f >= 0 && r > 7 ? sw * 0.25 : 0) + off * 0.25, lx = lxw(wy);
+      const rc = RI[cr]; span(py, -w + lx, w + lx, (px, wx) => { const uq = (wx - lx) * side / w; let sh2 = cl + lit(uq); if (r < 0.9) sh2 += 1; if (r > tEnd - top - 0.6) sh2 -= 1; P(px, py, rc, sh2); }); });
+    if (det) { [-1, 1].forEach((sd) => g.line(sd * 3.4 + lxw(top + 3), top + 3, sd * 1.8 + lxw(top + 7.2), top + 7.2, cr, Math.max(0, cl - (sd === side ? 0 : 1)), 0.3, id));      // folds from the armpits to the waist
+      if (!c.long && !off) [-1, 1].forEach((sd) => { const py0 = top + 9.3, xa = sd * 1.3 + lxw(py0), xb = sd * 3.7 + lxw(py0); g.line(xa, py0, xb, py0, cr, Math.max(0, cl - 1), 0.3, id); g.line(xa, py0 - 0.32, xb, py0 - 0.32, cr, Math.min(5, cl + 1), 0.2, id); });      // pocket flaps
+      if (c.long) { R(-3.95 + lxw(top + 7.5), top + 7.5, 7.9, 0.95, c.acc || 'wine', (px) => clamp(3 + lit((g.wx(px) - lxw(top + 7.5)) * side / 3.95), 0, 5)); R(-0.65 + lxw(top + 7.5), top + 7.4, 1.3, 1.15, 'gold', 4); R(-0.25 + lxw(top + 7.5), top + 7.7, 0.5, 0.55, 'gold', 2); } }      // a belt with a buckle
+    if (c.vee) { if (det) { const lt = lean * 0.95; g.poly([[-2.4 + lt, top], [2.4 + lt, top], [0 + lt, top + 5.5]], 'white', 3, id); [-1, 1].forEach((sd) => g.poly([[sd * 0.15 + lt, top - 0.2], [sd * 1.5 + lt, top - 0.1], [sd * 0.5 + lt, top + 1.2]], 'white', sd === side ? 5 : 4, id));      // the shirt and its collar points
+        g.poly([[-2.4 + lt, top], [-0.2 + lt, top + 5.5], [-1.4 + lt, top + 6.2], [-3.4 + lt, top + 1]], cr, Math.min(5, cl + (side < 0 ? 2 : 1)), id); g.poly([[2.4 + lt, top], [0.2 + lt, top + 5.5], [1.4 + lt, top + 6.2], [3.4 + lt, top + 1]], cr, Math.min(5, cl + (side > 0 ? 2 : 1)), id);      // the lapels, the one in the light lighter
+        if (!off) { R(-0.55 + lt, top + 0.5, 1.1, 0.8, c.acc || 'wine', 4); R(-0.35 + lt, top + 1.2, 0.7, 4.0, c.acc || 'wine', 3); R(-0.15 + lt, top + 1.4, 0.3, 3.0, c.acc || 'wine', 4); R(2.2 + lean * 0.85, top + 3.4, 1.3, 0.7, 'white', 4); R(2.2 + lean * 0.85, top + 3.4, 0.5, 0.35, 'white', 5); }      // a tie with its knot; a pocket square
+        g.line(lean * 0.6, top + 6.2, lean * 0.15, hem - 0.3, cr, Math.max(0, cl - 1), 0.28, id); g.line(lean * 0.6 + side * 0.32, top + 6.4, lean * 0.15 + side * 0.32, hem - 0.3, cr, Math.min(5, cl + 1), 0.2, id);      // the coat's front edge
+        [top + 7.5, top + 10].forEach((yy) => { R(-0.4 + lean * 0.7, yy, 0.8, 0.8, 'ink', 3); R(-0.3 + lean * 0.7, yy, 0.3, 0.3, 'ink', 5); }); } else R(-1 + lean, top + 1, 2, 3.5, 'white', 2); }
+    if (c.apron && det) { const aT = top + 8.6, aB = -3.8; rows(aT, aB, (py, wy) => { const r = (wy - aT) / (aB - aT), w = 2.3 + r * 0.9; span(py, -w, w, (px, wx) => b.put(px, py, 'cream', clamp(3 + lit(wx / w * side) - (Math.abs(wx - w * 0.3) < 0.12 ? 1 : 0) + (r > 0.9 ? 1 : 0), 0, 5), id)); }); R(-2.3, aT - 0.4, 4.6, 0.5, 'cream', 4); [-1, 1].forEach((sd) => g.line(sd * 2.3, aT - 0.2, sd * 3.6, aT - 0.9, 'cream', 3, 0.3, id)); }      // an apron, its strings round the back
+    else if (c.apron) R(-3 + lean * 0.4, top + 6, 6, hem - top - 2, 'cream', 2);
+    [[-1, 0], [1, 1]].forEach(([sd, li]) => { if (o.wave !== undefined && sd === -1 && det) { const ax0 = -4.4 + lean * 0.9, wv = Math.sin(o.wave), ex1 = ax0 - 2.1, ey1 = top - 0.8, hx = ax0 - 2 + wv * 1.7, hy2 = top - 7.2; limb(ax0, top + 1.6, ex1, ey1, 1.45, 1.25, cr, cl + (sd === side ? 1 : 0)); limb(ex1, ey1, hx, hy2 + 1.2, 1.25, 1.1, cr, cl + (sd === side ? 1 : 0)); R(hx - 1.1, hy2 + 0.7, 2.2, 0.7, cr, Math.min(5, cl + 2)); g.ell(hx, hy2 - 0.2, 1.2, 1.25, sk, sd === side ? 3 : 2, id); g.ell(hx + sd * 0.9, hy2 + 0.1, 0.4, 0.55, sk, 2, id); return; }      // hailing the lift
+      const ax = sd * (det ? 4.35 : 5.2) + lean * 0.9, len = 9 + off * 6, swing = f >= 0 ? (sd > 0 ? -sw : sw) * 0.45 : 0, base = cl + (sd === side ? 1 : 0);
+      if (det && reach < 0.3) { const elx = ax + sd * 0.6 + swing * 0.5, ely = top + 1.6 + len * 0.5, hx = ax + sd * 0.2 + swing, hyA = top + 1.6 + len;      // upper arm and forearm, a little bent; the coat's cuff, the shirt's cuff; a hand with a thumb and its fingers parted
+        limb(ax, top + 1.5, elx, ely, 1.45, 1.25, cr, base); limb(elx, ely, hx, hyA - 0.5, 1.25, 1.05, cr, base); R(hx - 1.15, hyA - 1.15, 2.3, 0.65, cr, Math.min(5, base + 1)); if (!off) R(hx - 0.95, hyA - 0.55, 1.9, 0.35, 'white', 4);
+        g.ell(hx, hyA + 0.55 + off * 0.6, 1.1, 1.15 + off * 0.8, sk, off ? (sd === side ? 4 : 3) : (sd === side ? 3 : 2), id);
+        if (off) for (let k = -1; k <= 1; k++) g.line(hx + k * 0.55, hyA + 1.3, hx + k * 0.7, hyA + 3.3 - Math.abs(k) * 0.5, sk, 3, 0.36, id);
+        else { g.ell(hx - sd * 0.85, hyA + 0.3, 0.42, 0.55, sk, sd === side ? 4 : 2, id); g.line(hx - 0.2, hyA + 1.05, hx - 0.2, hyA + 1.65, sk, 1, 0.2, id); g.line(hx + 0.35, hyA + 1.0, hx + 0.35, hyA + 1.6, sk, 1, 0.2, id); } }
+      else { const ex = ax + sd * (0.3 + reach * 5) + (det ? sd * 0.3 : 0), ey = top + 2 + len * (1 - reach * 1.6); if (det) { limb(ax, top + 1.6, ex, ey, 1.4, 1.15, cr, base); R(ex - 1.1, ey - 0.6, 2.2, 0.7, cr, Math.min(5, base + 1)); g.ell(ex, ey + 0.9 + off * 0.6, 1.15, 1.1 + off * 0.8, sk, off ? (sd === side ? 4 : 3) : (sd === side ? 3 : 2), id); if (off) for (let k = -1; k <= 1; k++) g.line(ex + k * 0.55, ey + 1.6, ex + k * 0.7, ey + 3.6 - Math.abs(k) * 0.5, sk, 3, 0.36, id); }
+        else { g.tube(ax, top + 2, ex, ey, 1.4, 1.2, cr, base, id); R(ex - 1, ey, 2, 1.8 + off, sk, off ? 5 : 2); } } });
+    // what they carry: the one accent of colour, or a case, held at the right hand (x 4.55, y about -8.8)
+    if (c.bag === 'case') { R(1.2, -7.6, 7, 5.6, 'wood', (px, py) => (g.top(py, -7.6) ? 3 : px > x + 6.8 * KX ? 2 : 1)); R(3.3, -8.6, 2.6, 1, 'wood', 1); R(1.2, -5.2, 7, 0.6, 'gold', 2); R(2.1, -7.6, 0.5, 5.6, 'gold', 1); R(6.4, -7.6, 0.5, 5.6, 'gold', 1); }      // a case: its handle in the fist, brass straps
+    else if (c.bag === 'purse') { g.line(4.55, -8.6, 4.6, -6.9, 'gold', 3, 0.25, id); R(2.9, -7.0, 3.6, 3.0, c.acc || 'wine', (px, py) => (g.top(py, -7.0) ? 4 : 3)); R(4.3, -6.4, 0.6, 0.6, 'gold', 4); }
+    else if (c.bag === 'basket') { R(1.4, -7.7, 6.4, 4.2, 'straw', (px, py) => (g.top(py, -7.7) ? 4 : (Math.floor(g.wy(py) * 2) % 2 ? 2 : 3))); R(3.4, -9.6, 2.4, 0.5, 'straw', 3); R(3.4, -9.6, 0.5, 2, 'straw', 3); R(5.3, -9.6, 0.5, 2, 'straw', 3); }
+    else if (c.bag === 'cane') { R(4.15, -8.6, 0.9, 8.6, 'wood', (px) => (g.wx(px) > 4.6 ? 3 : 2)); R(3.4, -9.5, 2.8, 0.9, 'gold', 4); }
     const Rh = (x0, y0, w, h, ramp, sh) => gh.rect(x0, y0, w, h, ramp, sh, id);
-    const hyN = hy - (HS - 1) * 3.3, hk = kit(b, x + lean * K + 0.4 * K * (1 - HS), y + hyN * K - hy * K * HS, K * HS), RH = (x0, y0, w, h, ramp, sh) => hk.rect(x0, y0, w, h, ramp, sh, id);      // the head is drawn larger than life (HS), its bottom where it was
-    // the head: an oval, the face turned half to shadow; the hat as one dark shape with the accent on its band
-    hk.ell(0.4, hy, 2.9 + off * 0.5, 3.3 + off * 0.8, sk, (px, py, nx, ny) => (off ? 5 : nx * side > 0.15 ? (det && nx * side > 0.45 && ny > -0.3 && ny < 0.35 ? 4 : 3) : 2), id);
-    if (det && !off) Rh(-0.6, top - 1.6, 2, 1.8, sk, 1);      // a neck
-    const hc = c.hc || ['ink', 0];
-    if (c.hair && c.hat !== 'cloche') hk.ell(0.4, hy - 2.2, 3.1, 1.6, c.hair[0], Math.max(0, c.hair[1] - 1), id);
-    if (c.hat === 'bowler') { hk.ell(0.4, hy - 3.4, 2.8, 2.1, hc[0], hc[1], id); RH(-4, hy - 2.4, 9, 1, hc[0], hc[1] + 1); RH(-2.5, hy - 3, 6, 0.8, c.acc || 'wine', 3); }
-    else if (c.hat === 'cloche') { hk.ell(0.4, hy - 1.2, 3.6, 3.2, hc[0], hc[1], id); RH(-3.5, hy + 1, 8, 1, hc[0], hc[1] + 1); RH(1.5, hy - 1.5, 2, 2, c.acc || 'red', 4); }
-    else if (c.hat === 'cap') { RH(-3.5, hy - 4.6, 8, 2.6, hc[0], hc[1]); RH(-3.5, hy - 2, 9, 1, hc[0], Math.max(0, hc[1] - 1)); }
-    else if (c.hat === 'top') { RH(-2.6, hy - 8.5, 6.2, 6.5, hc[0], (px) => (hk.wx(px) > 1 ? hc[1] + 1 : hc[1])); RH(-2.6, hy - 3.4, 6.2, 0.8, c.acc || 'red', 3); RH(-4.5, hy - 2, 10, 1, hc[0], hc[1] + 1); }
-    else if (c.hat === 'fedora') { RH(-2.6, hy - 6.5, 6.2, 4.5, hc[0], hc[1]); RH(-2.6, hy - 2.8, 6.2, 0.8, c.acc || 'ink', 1); RH(-4.5, hy - 2, 10, 1, hc[0], hc[1] + 1); }
-    if (c.scarf) { Rh(-3, top - 0.5, 6, 1.6, c.acc || 'red', 3); }
-    if (off && det) { RH(-2.3, hy - 0.8, 2, 1.6, 'ink', 0); RH(0.9, hy - 0.8, 2, 1.6, 'ink', 0); RH(-2.4, hy + 1.8, 5.6, 1.1, 'ink', 0); for (let k = 0; k < 6; k++) RH(-2.1 + k * 0.9, hy + 1.8, 0.5, 0.55, 'white', 5); RH(-2.6, hy - 1.6, 2.4, 0.4, 'white', 3); RH(0.8, hy - 1.6, 2.4, 0.4, 'white', 3); }      // close: eyes too big and empty, a smile too wide, with teeth
-    else if (off) { RH(-2, hy - 0.4, 1.5, 1, 'ink', 0); RH(0.9, hy - 0.4, 1.5, 1, 'ink', 0); RH(-1.8, hy + 2, 3.8, 0.6, 'red', 1); }      // hollow eyes and a smile too wide on a face too pale
-    else if (det) face(hk, hy, sk, c.hair || ['ink', 1], side, id, o.blink, o.worry, o.look);
-    else if (big && !o.blink) { RH(-1.4, hy + 0.1, 0.8, 0.9, 'ink', 0); RH(1.1, hy + 0.1, 0.8, 0.9, 'ink', 0); }
-    b.outline(id, true);
-    return { x: x + (0.4 + lean) * K, y: y + hyN * K, k: K * HS };
+    const hyN = hy - (HS - 1) * 3.3, hk = kit(b, x + (lean + 0.4) * KX - 0.4 * K * HS, y + hyN * KY - hy * K * HS, K * HS), RH = (x0, y0, w, h, ramp, sh) => hk.rect(x0, y0, w, h, ramp, sh, id);      // the head is drawn larger than life (HS), its bottom where it was
+    // the head (look 9): drawn by head(); then the hat over it, shaded as a shape, its brim's shadow already on the brow
+    const hc = c.hc || ['ink', 0], brim = { bowler: hy - 1.3, top: hy - 1.1, fedora: hy - 1.1, cap: hy - 1.2, cloche: hy - 0.5 }[c.hat];
+    if (det && !off) { Rh(-0.6, top - 1.6, 2, 1.8, sk, 2); Rh(-0.6, top - 1.6, 2, 0.7, sk, 1); }      // a neck, in the chin's shadow
+    head(b, hk, hy, id, { sk, hair: c.hair || ['ink', 1], style: c.hat === 'cloche' ? 'none' : c.long ? 'bob' : 'short', side, look: o.look, blink: o.blink, expr: o.expr || (o.worry ? 'worry' : 'calm'), iris: c.iris, off, brim, det, big, tache: c.tache });
+    const cyl = (px, cxh, hw, base) => { const u = (hk.wx(px) - cxh) / hw * side; return clamp(base + (u > 0.42 ? 2 : u > -0.25 ? 1 : 0), 0, 5); }, rowTop = (py, yy) => py < Math.round(hk.Y(yy)) + 1;
+    const brimOval = (rw, rh, yy) => hk.ell(0.5, yy, rw, rh, hc[0], (px, py, nx, ny) => clamp(hc[1] + (ny < -0.15 ? (nx * side > 0.2 ? 2 : 1) : 0) - (ny > 0.45 ? 1 : 0), 0, 5), id);      // a brim seen a little from above: its top in the light
+    if (c.hat === 'bowler') { brimOval(4.3, 0.75, hy - 1.95); hk.ell(0.4, hy - 3.4, 2.8, 2.1, hc[0], (px, py, nx, ny) => clamp(hc[1] + (nx * side > 0.25 && ny < -0.05 ? 2 : nx * side > -0.3 ? 1 : 0), 0, 5), id); RH(-2.5, hy - 2.8, 6, 0.75, c.acc || 'wine', (px) => cyl(px, 0.5, 3, 2)); }
+    else if (c.hat === 'cloche') { hk.ell(0.4, hy - 2.5, 3.55, 2.5, hc[0], (px, py, nx, ny) => clamp(hc[1] + (nx * side > 0.3 && ny < 0 ? 2 : nx * side > -0.2 ? 1 : 0), 0, 5), id); RH(-3.3, hy - 1.3, 7.4, 0.8, hc[0], (px, py) => (rowTop(py, hy - 1.3) ? hc[1] + 2 : hc[1] + 1)); RH(1.6, hy - 2.8, 1.8, 1.8, c.acc || 'red', 4); RH(2.1, hy - 2.4, 0.6, 0.6, c.acc || 'red', 5); }
+    else if (c.hat === 'cap') { hk.ell(0.4 - side * 0.25, hy - 2.95, 3.55, 1.8, hc[0], (px, py, nx, ny) => clamp(hc[1] + (nx * side > 0.2 && ny < 0 ? 2 : nx * side > -0.35 ? 1 : 0) - (ny > 0.55 ? 1 : 0), 0, 5), id); hk.ell(0.4 + side * 1.7, hy - 1.7, 2.6, 0.55, hc[0], (px, py, nx, ny) => (ny < 0 ? Math.min(5, hc[1] + 1) : Math.max(0, hc[1] - 1)), id); RH(0.15, hy - 4.85, 0.6, 0.45, hc[0], Math.min(5, hc[1] + 2)); }      // a flat cap: a soft crown, a peak over the eyes, a button
+    else if (c.hat === 'top') { brimOval(4.6, 0.75, hy - 1.95); RH(-2.6, hy - 8.5, 6.2, 6.6, hc[0], (px) => cyl(px, 0.5, 3.1, hc[1])); hk.ell(0.5, hy - 8.5, 3.1, 0.55, hc[0], Math.min(5, hc[1] + 3), id); RH(-2.6, hy - 3.3, 6.2, 0.8, c.acc || 'red', (px) => cyl(px, 0.5, 3.1, 2)); }
+    else if (c.hat === 'fedora') { brimOval(5.0, 0.8, hy - 1.95); for (let py = Math.round(hk.Y(hy - 6.4)); py < Math.round(hk.Y(hy - 2.2)); py++) { const v = (hk.wy(py + 0.5) - (hy - 6.4)) / 4.2, hw = 2.55 + v * 0.55; for (let px = Math.round(hk.X(0.5 - hw)); px < Math.round(hk.X(0.5 + hw)); px++) { const ux = (hk.wx(px + 0.5) - 0.5) / hw; b.put(px, py, hc[0], clamp(hc[1] + (ux * side > 0.4 ? 2 : ux * side > -0.25 ? 1 : 0) - (v < 0.22 && Math.abs(ux) < 0.18 ? 2 : 0), 0, 5), id); } } RH(-2.6, hy - 3.0, 6.2, 0.8, c.acc || 'ink', (px) => cyl(px, 0.5, 3.1, 1)); }      // a fedora: a crown pinched at the top, a band, a wide brim
+    if (c.scarf) { Rh(-3, top - 0.5, 6, 1.6, c.acc || 'red', (px) => (gh.wx(px) * side > 1 ? 4 : 3)); Rh(side * 1.2 - 0.6, top + 1, 1.2, 2.6, c.acc || 'red', 2); }      // a scarf, one end hanging
+    commitBox(); b.outline(id, true);
+    return { x: x + (0.4 + lean) * KX, y: y + hyN * KY, k: K * HS, look: o.look || 0 };
   }
   // the one that rings from the dark: dressed like a guest, and wrong in every measure: too tall, arms too long, head too big, face too pale, no pupils, a smile too wide, no shadow, and it never breathes or blinks
-  const IT = { coat: ['ink', 1], legs: ['ink', 0], skin: 'white', hair: ['ink', 0], hat: 'bowler', hc: ['ink', 0], bag: null, vee: 1 };
+  const IT = { coat: ['ink', 2], legs: ['ink', 1], skin: 'white', hair: ['ink', 0], hat: 'bowler', hc: ['ink', 0], bag: null, vee: 1, bw: 0.84, bh: 1.06 };      // look 9: narrower and taller than any guest
   // you, the night porter: a red jacket with brass buttons, a pillbox cap, a hand on the lever (lever: pixel position of the handle)
   function porter(b, x, y, o) {
     const K = o.K, g = kit(b, x, y, K), id = o.id, big = K >= 1.75, det = K >= 2.7, side = o.side || -1, br = o.breath ? 0.6 : 0, top = -20 - br, hem = -8, hy = top - 4.2, lean = o.lean || 0, gh = kit(b, x + lean * K, y, K);
     const R = (x0, y0, w, h, ramp, sh) => g.rect(x0, y0, w, h, ramp, sh, id), Rh = (x0, y0, w, h, ramp, sh) => gh.rect(x0, y0, w, h, ramp, sh, id);
-    for (let s2 = 0; s2 < 2; s2++) { const lx = s2 ? 1.8 : -1.8; g.tube(lx, hem, lx, -2, det ? 1.75 : 1.6, det ? 1.35 : 1.4, 'ink', (s2 ? 1 : -1) === side ? 2 : 1, id); if (det) { g.line(lx + side * 0.55, hem + 0.5, lx + side * 0.5, -2.5, 'ink', 3, 0.35, id); g.ell(lx + (s2 ? 0.6 : -0.6), -1, 2.1, 1.15, 'ink', (px, py, nx, ny) => (ny < -0.2 && nx * side > 0 ? 3 : 0), id); } else R(lx - 1.5, -2, 3.5, 2, 'ink', 0); }
-    for (let py = Math.round(y + top * K); py < Math.round(y + hem * K); py++) { const r = (py + 0.5 - y) / K - top, w = det ? (r < 0.8 ? 2.9 : r < 2 ? 4.4 : 4.85 - 0.7 * Math.sin(clamp((r - 2.4) / 8.4, 0, 1) * Math.PI)) : r < 1 ? 2.6 : r < 2.5 ? 3.8 : 4.6, wy = (py + 0.5 - y) / K, lx = lean * (hem - wy) / (hem - top) * K; for (let px = Math.round(x + lx - w * K); px < Math.round(x + lx + w * K); px++) { const u = (px + 0.5 - x - lx) / (w * K) * side; b.put(px, py, 'red', 2 + (u > 0.45 && r > 1 ? 1 : 0) + (det && u > 0.8 && r > 1 ? 1 : 0) - (det && u < -0.55 ? 1 : 0), id); } }
-    if (det) { R(-4.6 + lean, top + 0.2, 9.2, 1, 'gold', 3); R(-0.2 + lean * 0.9, top + 1, 0.4, 10, 'red', 1); [-1, 1].forEach((sd) => R(sd * 4.6 - 1.4 + lean, top + 0.6, 2.8, 1.3, 'gold', sd === side ? 4 : 2)); R(-4.4 + lean * 0.2, hem - 1.2, 8.8, 1, 'gold', 2); }      // close: a braid at the collar, epaulettes, the jacket's seam and hem braid
-    [top + 3, top + 6, top + 9].forEach((yy) => { const lx = lean * (hem - yy) / (hem - top); R(-1.6 + lx, yy, 1, 1, 'gold', 4); R(0.9 + lx, yy, 1, 1, 'gold', 4); }); Rh(-1, top + 0.6, 2, 2, 'white', 3);
-    if (det && o.salute) { /* the left arm is drawn after the head: a hand to the cap */ } else if (det) { g.tube(-4.6 + lean, top + 1.6, -5.4 + lean * 0.7, top + 6.4, 1.5, 1.3, 'red', side < 0 ? 3 : 2, id); g.tube(-5.4 + lean * 0.7, top + 6.4, -5.5 + lean * 0.5, top + 10.5, 1.3, 1.15, 'red', side < 0 ? 3 : 2, id); } else g.tube(-5.2 + lean, top + 2, -5.5 + lean * 0.5, top + 10.5, 1.4, 1.2, 'red', side < 0 ? 3 : 2, id); if (det && o.salute) { } else if (det) { R(-6.6 + lean * 0.5, top + 9.6, 2.3, 0.8, 'gold', 3); g.ell(-5.5 + lean * 0.5, top + 11.6, 1.15, 1.1, 'cream', side < 0 ? 3 : 2, id); } else R(-6.5 + lean * 0.5, top + 10.5, 2, 1.8, 'cream', 2);      // the left arm hangs; the right one is on the lever
-    const lx = o.lever[0], ly = o.lever[1]; tube(b, x + (4.6 + lean) * K, y + (top + 2) * K, lx, ly, 1.4 * K, 1.1 * K, 'red', 3, id); b.rect(Math.round(lx - K), Math.round(ly - K), Math.max(1, Math.round(2.4 * K)), Math.max(1, Math.round(1.8 * K)), 'cream', 3, id);
+    const rows = (y0, y1, fn) => { for (let py = Math.round(y + y0 * K); py < Math.round(y + y1 * K); py++) fn(py, (py + 0.5 - y) / K); }, span = (py, x0, x1, fn) => { for (let px = Math.round(x + x0 * K); px < Math.round(x + x1 * K); px++) fn(px, (px + 0.5 - x) / K); };
+    // look 9: the uniform drawn as cloth: trousers with a red stripe, a fitted double-breasted jacket with gold piping and round buttons, epaulettes with a fringe, a standing collar; white gloves
+    const lit = (q) => (q > 0.72 ? 2 : q > 0.28 ? 1 : q < -0.55 ? -1 : 0), lxw = (yy) => lean * (hem - yy) / (hem - top);
+    const RA = b.R, SA = b.S, EA = b.EM, DA = b.ID, BW0 = b.W, Y0c = b.top || 0, Y1c = Math.min(b.H, b.clip || b.H); let qx0 = 1e9, qy0 = 1e9, qx1 = -1, qy1 = -1;      // straight into the arrays (the figure's box is kept as it goes)
+    const P = (px, py, ri, sh) => { if (px < 0 || px >= BW0 || py < Y0c || py >= Y1c) return; const i = py * BW0 + px; RA[i] = ri; SA[i] = sh < 0 ? 0 : sh > 5 ? 5 : sh; EA[i] = 0; DA[i] = id; if (px < qx0) qx0 = px; if (px > qx1) qx1 = px; if (py < qy0) qy0 = py; if (py > qy1) qy1 = py; };
+    const commitBox = () => { if (qx1 < 0 || !id) return; const bb = b.box[id] || (b.box[id] = [qx0, qy0, qx1, qy1]); if (qx0 < bb[0]) bb[0] = qx0; if (qy0 < bb[1]) bb[1] = qy0; if (qx1 > bb[2]) bb[2] = qx1; if (qy1 > bb[3]) bb[3] = qy1; };
+    const limb = (x0, y0, x1, y1, w0, w1, ramp, base) => { const X0 = x + x0 * K, Y0 = y + y0 * K, X1 = x + x1 * K, Y1 = y + y1 * K, dx = X1 - X0, dy = Y1 - Y0, l2 = dx * dx + dy * dy || 1, m = Math.max(w0, w1) * K, ri = RI[ramp];
+      for (let py = Math.floor(Math.min(Y0, Y1) - m); py <= Math.ceil(Math.max(Y0, Y1) + m); py++) { const ry = py + 0.5 - Y0; for (let px = Math.floor(Math.min(X0, X1) - m); px <= Math.ceil(Math.max(X0, X1) + m); px++) {
+        const rx = px + 0.5 - X0, q0 = (rx * dx + ry * dy) / l2, qq = q0 < 0 ? 0 : q0 > 1 ? 1 : q0, ex = rx - dx * qq, ey = ry - dy * qq, hh = (w0 + (w1 - w0) * qq) * K; if (ex * ex + ey * ey > hh * hh) continue;
+        const sv = (ex * side * 0.85 - ey * 0.45) / hh; P(px, py, ri, base + (sv > 0.55 ? 2 : sv > -0.2 ? 1 : 0)); } } };
+    for (let s2 = 0; s2 < 2; s2++) { const sd = s2 ? 1 : -1, hx = sd * 1.75, ky = (hem - 2.2) / 2, base = sd === side ? 2 : 1;
+      limb(hx, hem - 0.4, hx, ky, det ? 1.8 : 1.6, 1.55, 'ink', base); limb(hx, ky, hx, -2.1, 1.55, det ? 1.3 : 1.35, 'ink', base);
+      if (det) g.line(hx + sd * 1.15, hem - 0.2, hx + sd * 0.95, -2.5, 'red', 2, 0.32, id);      // the stripe down the trouser
+      const tx = hx + side * 0.55; g.ell(tx, -1.05, det ? 2.15 : 1.9, 1.1, 'ink', (px, py, nx, ny) => (ny > 0.5 ? 0 : ny < -0.2 && nx * side > 0.05 ? 3 : 1), id); if (det) R(tx + side * 0.75 - 0.3, -1.85, 0.6, 0.38, 'ink', 5); }      // polished shoes
+    rows(top, hem, (py, wy) => { const r = wy - top, prof = r < 1.3 ? 2.6 + 2.0 * Math.sqrt(Math.max(0, r) / 1.3) : r < 7.5 ? 4.6 - 0.5 * Math.pow((r - 1.3) / 6.2, 1.5) : 4.1 + 0.45 * Math.min(1, (r - 7.5) / 4.5), w = det ? prof : r < 1 ? 2.6 : r < 2.5 ? 3.8 : 4.6, lx = lxw(wy);
+      span(py, -w + lx, w + lx, (px, wx) => { const uq = (wx - lx) * side / w; let sh2 = 2 + lit(uq); if (r < 0.9) sh2 += 1; if (r > hem - top - 0.6) sh2 -= 1; P(px, py, RI.red, sh2); }); });
+    if (det) { [-1, 1].forEach((sd) => { g.line(sd * 1.3 + lxw(top + 1), top + 1, sd * 2.6 + lxw(hem - 1), hem - 1.1, 'gold', sd === side ? 4 : 3, 0.32, id); g.line(sd * 3.4 + lxw(top + 3), top + 3, sd * 2.2 + lxw(top + 7.2), top + 7.2, 'red', sd === side ? 2 : 1, 0.28, id); });      // the gold piping down the front; folds from the armpits
+      [-1, 1].forEach((sd) => { const ex0 = sd * 4.4 + lean - 1.5; R(ex0, top + 0.2, 3, 1.2, 'gold', (px) => clamp(3 + lit((g.wx(px) - sd * 4.4 - lean) * side / 1.5), 0, 5)); for (let k = 0; k < 4; k++) R(ex0 + 0.3 + k * 0.75, top + 1.4, 0.35, 1.1, 'gold', sd === side ? 3 : 2); });      // epaulettes with a fringe
+      R(-2.3 + lean, top - 0.7, 4.6, 1.4, 'red', (px) => clamp(3 + lit((g.wx(px) - lean) * side / 2.3), 0, 5)); R(-2.3 + lean, top + 0.3, 4.6, 0.4, 'gold', 4);      // the standing collar with its braid
+      R(-4.3 + lxw(hem - 1.2), hem - 1.2, 8.6, 0.9, 'gold', (px) => clamp(2 + lit((g.wx(px) - lxw(hem - 1.2)) * side / 4.3), 0, 5)); }      // the braid round the hem
+    [top + 3, top + 5.8, top + 8.6].forEach((yy) => { const lx = lxw(yy); [-1.55, 1.55].forEach((bx) => { g.ell(bx + lx, yy + 0.45, 0.5, 0.5, 'gold', (px, py, nx, ny) => (nx * side > 0 && ny < 0 ? 5 : 3), id); }); });      // two rows of brass buttons
+    if (det && o.salute) { /* the left arm is drawn after the head: a hand to the cap */ }
+    else if (det) { const ex = -4.95 + lean * 0.8, ey = top + 6.6, hx = -4.75 + lean * 0.5, hyA = top + 10.8; limb(-4.35 + lean, top + 1.5, ex, ey, 1.45, 1.25, 'red', side < 0 ? 3 : 2); limb(ex, ey, hx, hyA - 0.5, 1.25, 1.05, 'red', side < 0 ? 3 : 2); R(hx - 1.15, hyA - 1.15, 2.3, 0.7, 'gold', 3);
+      g.ell(hx, hyA + 0.55, 1.15, 1.15, 'white', side < 0 ? 4 : 3, id); g.ell(hx + 0.85, hyA + 0.3, 0.42, 0.55, 'white', 3, id); g.line(hx - 0.25, hyA + 1.05, hx - 0.25, hyA + 1.65, 'white', 2, 0.2, id); g.line(hx + 0.3, hyA + 1.0, hx + 0.3, hyA + 1.6, 'white', 2, 0.2, id); }      // the left arm hangs, a white glove
+    else { g.tube(-5.2 + lean, top + 2, -5.5 + lean * 0.5, top + 10.5, 1.4, 1.2, 'red', side < 0 ? 3 : 2, id); R(-6.5 + lean * 0.5, top + 10.5, 2, 1.8, 'white', 3); }
+    { const lx = o.lever[0], ly = o.lever[1], sx0 = x + (4.35 + lean) * K, sy0 = y + (top + 1.6) * K, mx = (sx0 + lx) / 2 + 0.6 * K, my = Math.max(sy0, ly) + 1.6 * K;      // the right arm on the lever: shoulder, a bent elbow, the gloved hand round the handle
+      tube(b, sx0, sy0, mx, my, 1.45 * K, 1.25 * K, 'red', side > 0 ? 3 : 2, id); tube(b, mx, my, lx, ly, 1.25 * K, 1.05 * K, 'red', side > 0 ? 3 : 2, id);
+      b.rect(Math.round(lx - K), Math.round(ly - K), Math.max(1, Math.round(2.4 * K)), Math.max(1, Math.round(1.8 * K)), 'white', 4, id); b.rect(Math.round(lx - K), Math.round(ly + 0.4 * K), Math.max(1, Math.round(2.4 * K)), Math.max(1, Math.round(0.4 * K)), 'white', 2, id); b.rect(Math.round(lx - 1.2 * K), Math.round(ly - 1.4 * K), Math.max(1, Math.round(2.6 * K)), Math.max(1, Math.round(0.6 * K)), 'gold', 3, id); }
+    Rh(-0.9, top - 0.3, 1.8, 1.1, 'white', 4);      // a white collar under the chin
     const hyN = hy - (HS - 1) * 3.3, hk = kit(b, x + lean * K + 0.4 * K * (1 - HS), y + hyN * K - hy * K * HS, K * HS), RH = (x0, y0, w, h, ramp, sh) => hk.rect(x0, y0, w, h, ramp, sh, id);      // the head larger than life, as the guests'
-    if (det) Rh(-0.6, top - 1.6, 2, 1.8, 'cream', 1);      // a neck
-    hk.ell(0.4, hy, 2.9, 3.3, 'cream', (px, py, nx, ny) => (nx * side > 0.15 ? (det && nx * side > 0.45 && ny > -0.3 && ny < 0.35 ? 4 : 3) : 2), id);
-    hk.ell(0.4, hy - 2.3, 3.1, 1.4, 'wood', 1, id);
-    RH(-2.8, hy - 5.6, 6.6, 3.4, 'red', (px) => (hk.wx(px) > 1 ? 3 : 2)); RH(-2.8, hy - 2.6, 6.6, 0.8, 'gold', 3);
-    if (det) { face(hk, hy, 'cream', ['wood', 2], side, id, o.blink, o.worry, o.look); RH(-0.6, hy - 4.6, 2, 1.6, 'gold', 4); hk.line(-2.4, hy + 2.6, 3.2, hy + 2.6, 'ink', 2, 0.3, id); }      // the cap's badge and chin strap
-    else if (big && !o.blink) { RH(-1.4, hy + 0.1, 0.8, 0.9, 'ink', 0); RH(1.1, hy + 0.1, 0.8, 0.9, 'ink', 0); }
-    if (det && o.salute) { const ex1 = -7.2 + lean, ey1 = top + 0.4, hx = -4.4 + lean, hy2 = hyN - 2.6; g.tube(-4.6 + lean, top + 1.6, ex1, ey1, 1.5, 1.3, 'red', side < 0 ? 3 : 2, id); g.tube(ex1, ey1, hx - 0.6, hy2 + 0.6, 1.3, 1.15, 'red', side < 0 ? 3 : 2, id); g.rect(hx - 1.9 , hy2 - 0.1, 1.6, 1.3, 'gold', 3, id); g.ell(hx + 0.4, hy2, 1.2, 1.15, 'cream', 3, id); }      // good night: a hand to the cap
-    b.outline(id, true);
+    if (det) { Rh(-0.6, top - 1.6, 2, 1.8, 'skin', 2); Rh(-0.6, top - 1.6, 2, 0.7, 'skin', 1); }      // a neck, in the chin's shadow
+    head(b, hk, hy, id, { sk: 'skin', hair: ['wood', 2], style: 'short', side, look: o.look, blink: o.blink, expr: o.expr || (o.worry ? 'worry' : 'calm'), iris: 'sp1', brim: hy - 1.8, det, big, tache: 1 });
+    { const cyl = (px, base) => { const u = (hk.wx(px) - 0.5) / 3.3 * side; return clamp(base + (u > 0.42 ? 2 : u > -0.25 ? 1 : 0), 0, 5); };      // the pillbox cap: a red drum lit on one side, its top catching the light, a gold band, the badge, the chin strap
+      RH(-2.8, hy - 5.6, 6.6, 3.4, 'red', (px) => cyl(px, 1)); hk.ell(0.5, hy - 5.6, 3.3, 0.6, 'red', 4, id); RH(-2.8, hy - 2.6, 6.6, 0.8, 'gold', (px) => cyl(px, 2));
+      if (det) { RH(-0.6, hy - 4.6, 2, 1.6, 'gold', 3); RH(-0.25, hy - 4.3, 0.7, 0.7, 'gold', 5); hk.line(-2.4, hy + 2.85, 3.2, hy + 2.85, 'ink', 2, 0.3, id); } }
+    if (det && o.salute) { const ex1 = -7.2 + lean, ey1 = top + 0.4, hx = -4.4 + lean, hy2 = hyN - 2.6; g.tube(-4.6 + lean, top + 1.6, ex1, ey1, 1.5, 1.3, 'red', side < 0 ? 3 : 2, id); g.tube(ex1, ey1, hx - 0.6, hy2 + 0.6, 1.3, 1.15, 'red', side < 0 ? 3 : 2, id); g.rect(hx - 1.9 , hy2 - 0.1, 1.6, 1.3, 'gold', 3, id); g.ell(hx + 0.4, hy2, 1.2, 1.15, 'white', 4, id); }      // good night: a hand to the cap
+    commitBox(); b.outline(id, true);
     if (o.flash) { const bx = b.box[id]; if (bx) for (let py = bx[1]; py <= bx[3]; py++) for (let px = bx[0]; px <= bx[2]; px++) { const i = py * b.W + px; if (b.ID[i] === id && b.EM[i] !== 2) { b.R[i] = RI.red; b.S[i] = Math.max(2, b.S[i]); b.EM[i] = 1; } } }
   }
 
@@ -477,9 +580,9 @@
       g.ell(cx, sp, rr, rr, 'moonsky', sky, 0, 1); R(w.x0, sp, w.x1 - w.x0, w.bot - sp, 'moonsky', sky, 1);
       for (let px = Math.round(g.X(w.x0)); px < Math.round(g.X(w.x1)); px++) { const xx = wx(px), roof = 14 + fbm(xx * 0.06 + k * 5, 7) * 16 + (fl(xx / 9) % 3) * 3; for (let py = Math.round(g.Y(w.bot - roof)); py < Math.round(g.Y(w.bot)); py++) { const lit = fl(xx * 1.2) % 3 === 1 && fl(wy(py) * 0.6) % 3 === 1 && hash(fl(xx * 1.2) * 31 + fl(wy(py) * 0.6) * 7, 23 + k) > 0.7; wb.put(px, py, lit ? 'fire' : 'hill', lit ? 2 : 1, 0, 1); } }
       if (k === 0) { g.ell(cx + 22, sp - 6, 8, 8, 'cream', (px, py, nx, ny) => (nx * 0.6 - ny * 0.6 > -0.2 ? 5 : 4), 0, 1); g.ell(cx + 19.5, sp - 8, 2, 1.6, 'cream', 3, 0, 1); }
-      for (let mx = w.x0 + rr / 3; mx < w.x1 - 1; mx += rr / 3) R(mx - 0.6, sp - Math.sqrt(Math.max(0, rr * rr - (mx - cx) * (mx - cx))), 1.2, w.bot - sp + Math.sqrt(Math.max(0, rr * rr - (mx - cx) * (mx - cx))), 'ink', 1);      // mullions
-      for (let ty = sp; ty < w.bot - 2; ty += 16) R(w.x0, ty, w.x1 - w.x0, 1.1, 'ink', 1);      // transoms
-      for (let a = 0.26; a < 3; a += 0.52) g.line(cx, sp, cx + Math.cos(a) * rr, sp - Math.sin(a) * rr, 'ink', 1, 1);      // the fan of the arch
+      for (let mx = w.x0 + rr / 3; mx < w.x1 - 1; mx += rr / 3) R(mx - 0.6, sp - Math.sqrt(Math.max(0, rr * rr - (mx - cx) * (mx - cx))), 1.2, w.bot - sp + Math.sqrt(Math.max(0, rr * rr - (mx - cx) * (mx - cx))), 'ink', 2);      // mullions (look 9: a step lighter, so the cage stands out)
+      for (let ty = sp; ty < w.bot - 2; ty += 16) R(w.x0, ty, w.x1 - w.x0, 1.1, 'ink', 3);      // transoms
+      for (let a = 0.26; a < 3; a += 0.52) g.line(cx, sp, cx + Math.cos(a) * rr, sp - Math.sin(a) * rr, 'ink', 3, 1);      // the fan of the arch
       g.ell(cx, sp, 4, 4, 'ink', 1);
       [[w.x0 - 15, 1], [w.x1 + 3, -1]].forEach(([dx, sd]) => { for (let py = Math.round(g.Y(w.top - 6)); py < Math.round(g.Y(w.bot + 8)); py++) { const v = (wy(py) - w.top + 6) / (w.bot - w.top + 14), bulge = Math.sin(v * Math.PI) * 3 * (v > 0.75 ? 1.6 : 1); for (let px = Math.round(g.X(dx - (sd < 0 ? 0 : bulge))); px < Math.round(g.X(dx + 12 + (sd > 0 ? 0 : bulge))); px++) { const u = (wx(px) - dx) / 12, fold = Math.sin(u * 11 + v * 2) > 0.35; wb.put(px, py, 'wine', fold ? 3 : (sd > 0 ? u > 0.5 : u < 0.5) ? 2 : 1); } } R(dx - 1, w.top - 8, 14, 2, 'gold', 3); }); });      // velvet drapes either side, gathered low
     // between and below the great windows the hotel lives on: a lit gallery on the ninth floor, the great clock on the fifth, the ballroom's tall doors at the foot of the atrium
@@ -567,8 +670,9 @@
     return fbF;
   }
   // ---------- the hotel, built once per scale ----------
-  function buildWorld(K) {
-    const OX = K > 1.5 ? Math.max(0, Math.floor(Math.min(180, CAMX2) - 180 / K - 8)) : 0, XE = K > 1.5 ? Math.min(W, Math.ceil(Math.max(180, CAMX2) + 180 / K + 8)) : W;      // the close scales keep only what the camera can reach
+  function* buildWorldG(K, cxLo, cxHi) {      // the whole hotel at one scale; a generator that pauses after each floor
+    const lo = cxLo === undefined ? Math.min(180, CAMX2) : cxLo, hi = cxHi === undefined ? Math.max(180, CAMX2) : cxHi;
+    const OX = K > 1.5 ? Math.max(0, Math.floor(lo - 180 / K - 8)) : 0, XE = K > 1.5 ? Math.min(W, Math.ceil(hi + 180 / K + 8)) : W;      // the close scales keep only what the camera can reach
     const BW = Math.round((XE - OX) * K), BH = Math.round((WY1 - WY0) * K), wb = Buf(BW, BH, true), g = kit(wb, -OX * K, -WY0 * K, K);
     const R = (x, y, w, h, ramp, sh, em) => g.rect(x, y, w, h, ramp, sh, 0, em), wx = g.wx, wy = g.wy, fl = Math.floor;
     // the night above the roof line and the street below the lobby
@@ -660,6 +764,7 @@
       [WX0 - 1, WX1 - 5].forEach((cx) => R(cx, y - 15, 6, 25, 'wine', (px, py) => (fl(wx(px) - cx) % 3 === 0 ? 1 : g.top(py, y - 15) ? 3 : 2)));
       R(WX0 - 2, y + 10, WX1 - WX0 + 4, 2, 'cream', (px, py) => (g.top(py, y + 10) ? 4 : 2));
       if (f === 9) g.ell(WX0 + 26, y - 6, 4, 4, 'cream', (px, py, nx, ny) => (nx * 0.5 - ny * 0.6 > -0.25 ? 5 : 4), 0, 1);
+      yield;      // one floor at a time, so a world can be built a slice a frame
     }
     // the stairwell's tall windows, two floors high, on the moonlit night; the city in them is drawn each frame (it slides as you ride)
     TALLW.forEach((w, k) => { const cx = (w.x0 + w.x1) / 2, rr = (w.x1 - w.x0) / 2, sp = w.top + rr;
@@ -674,6 +779,7 @@
     }
     return { K, BW, BH, wb, OXp: Math.round(OX * K) };
   }
+  function buildWorld(K, cxLo, cxHi) { const it = buildWorldG(K, cxLo, cxHi); let r = it.next(); while (!r.done) r = it.next(); return r.value; }
   const BTX = (f) => 30 + (f - 1) * 27, BTY = 50.5;      // the board's buttons
   function hallLamp(g, y, on, sw) {      // the lantern that hangs over every landing's door: brass and glass on a short chain; lit, or dead where it stands
     const x = DX + 8 + sw, yt = y - 21.4, e = on ? 1 : 0;
@@ -719,14 +825,31 @@
     // the worlds: the 1x one first; the others one per frame while the start screen stands, so the zoom never waits on a drawing
     const world = (K) => C.worlds[K] || (C.worlds[K] = buildWorld(K));
     const far = (K) => (C.fars || (C.fars = {}))[K] || (C.fars[K] = buildFar(K * FPF));
+    const KP = 6.9, PXC = 158, PXS = 179, worldP = () => C.worlds.P;      // the punch-in's own drawing of the hotel, 1.5 times closer, kept to what the cut can show
     world(1); far(1); if (C.built < SCALES.length) { world(SCALES[C.built]); far(SCALES[C.built]); C.built += 1; }
+    else if (!C.worlds.P) { const it = C.pGen || (C.pGen = buildWorldG(KP, PXC, PXS)), r = it.next(); if (r.done) { C.worlds.P = r.value; C.pGen = null; } }      // built a floor a frame, on the start screen or, if play began first, while it plays (no punch-in until it is done)
     // the zoom: in on the cage when the night starts, out to the whole hotel when it ends
     if (C.prevState !== sc.state) { if (sc.state === 'playing') { const fromStart = C.prevState === 'ready' || !!C.fromFront; C.fromFront = false; C.open = fromStart ? t : -9; C.close = undefined; C.zoom = { dir: 1, t0: t + (fromStart ? 0.65 : 0) }; } else if (end) { const hold = sc.state === 'lost' && /^IT /.test(sc.why || '') ? 2.2 : 0.9; C.zoom = { dir: -1, t0: t + hold }; C.close = t + hold + STEP * SCALES.length + 0.15; C.frontMode = won || /^DAWN/.test(sc.why || '') ? 'dawn' : /^IT /.test(sc.why || '') ? 'dark' : 'night'; } C.prevState = sc.state; }      // the end closes the doll's house again: the front slides shut over the cut-away (first light on a night seen through; one red window when it got in)      // the end is seen close up for a moment before the view steps back out
     if (C.zoom) { const z = C.zoom, n = Math.floor((t - z.t0) / STEP), top = SCALES.length - 1; C.level = clamp(z.dir > 0 ? n : top - n, 0, top); if (C.level === (z.dir > 0 ? top : 0) && t - z.t0 > STEP * SCALES.length) C.zoom = null; }
-    const K = SCALES[C.level], Wd = world(K), wb = Wd.wb, h = H - BY, u = (K - 1) / (SCALES[SCALES.length - 1] - 1);      // u: how far into the close-up
+    // the punch-in (look 9): at the moments that matter the view cuts in close on the gate (a guest stepping in, a guest going home while the lift stands, it at your gate, the scare), and cuts back the moment the lift moves
+    let pf = -1, pScare = false, pX = PXC;      // pX: where the close-up looks (it follows a guest stepping in)
+    if (C.worlds.P && C.level === SCALES.length - 1 && (!C.zoom || (C.zoom.dir < 0 && t < C.zoom.t0)) && sc.state !== 'ready') {
+      const still = Math.abs(car.v) < 1.5 && !car.th, itG = playing && it.ringing && car.floor === it.floor && car.floor >= 0, stS = sc.state === 'lost' && /^IT /.test(sc.why || '') && C.scareT0 !== undefined ? t - C.scareT0 : -1;
+      if (stS >= 0.15 && stS < 2.1) { pf = car.floor >= 0 ? car.floor : clamp(Math.round((Y0 - car.y) / FH), 0, NF); pScare = true; }
+      else if (playing && still) {
+        if (itG && it.atT > 0.3) { pf = it.floor; pX = 166; }      // it and the cage in one frame: it at the gate, the people inside
+        else { const w = C.walkers.find((v) => (v.kind === 'board' && t - v.t0 > 0.18) || (v.kind === 'leave' && v.f > 0 && v.walkT > 0 && t - v.t0 > 0.25 && t - v.t0 < 1.9));
+          if (w) { pf = w.kind === 'board' ? w.g.floor : w.f; if (w.kind === 'board') { const e = clamp((t - w.t0 - 0.1) / 0.6, 0, 1); pX = PXC + (PXS - 5 - PXC) * e * e * (3 - 2 * e); } C.pHold = { f: pf, x: pX, until: t + (w.kind === 'board' ? 0.55 : 0.2) }; }
+          else if (C.pHold && t < C.pHold.until) { pf = C.pHold.f; pX = C.pHold.x; } }
+        if (pf >= 0 && Math.abs(car.y - fy(pf)) > 2.5) pf = -1;      // only on the floor the lift stands at
+      }
+      if (!playing && !(stS >= 0)) C.pHold = null;
+    }
+    const KN = SCALES[C.level], K = pf >= 0 ? KP : KN, Wd = pf >= 0 ? worldP() : world(K), wb = Wd.wb, h = H - BY, u = (KN - 1) / (SCALES[SCALES.length - 1] - 1);      // u: how far into the close-up (the punch-in counts as the close-up)
     // the camera: the whole hotel at 1x, the cage in the close-up; in between it slides from one to the other
     { C.lead = (C.lead || 0) + (clamp(car.v * 0.22, -30, 30) - (C.lead || 0)) * Math.min(1, 3 * dt); const tx = 180 + (CAMX2 - 180) * u, ty0 = CAMY1 + (car.y + C.lead * u - CAMY1) * u, ty = u > 0 ? Math.min(ty0, Math.max(CAMY1, fy(0) + 44 - h / 2 / K)) : ty0, a = C.zoom ? 1 : Math.min(1, 7 * dt); const oy = C.cam.y; C.cam.x += (tx - C.cam.x) * a; C.cam.y += (ty - C.cam.y) * a; C.camV = dt > 0 ? (C.cam.y - oy) / dt : 0; }
-    const OXp = Wd.OXp || 0, bx0 = clamp(Math.round(C.cam.x * K - 180), OXp, OXp + Wd.BW - W), by0 = clamp(Math.round((C.cam.y - WY0) * K - h / 2), 0, Wd.BH - h);      // bx0 counts from the hotel's left edge; the world buffer may start further right (OXp)
+    const CV = pf >= 0 ? { x: pScare ? PXS : pX, y: fy(pf) - 2 } : C.cam;      // where the view looks: the punch-in's own spot, or the camera that follows the lift (which goes on following underneath, so the cut back is clean)
+    const OXp = Wd.OXp || 0, bx0 = clamp(Math.round(CV.x * K - 180), OXp, OXp + Wd.BW - W), by0 = clamp(Math.round((CV.y - WY0) * K - h / 2), 0, Wd.BH - h);      // bx0 counts from the hotel's left edge; the world buffer may start further right (OXp)
     const g = kit(fb, -bx0, BY - by0 - WY0 * K, K), X = g.X, Y = g.Y; C.view = g;
     // the window on the world, under the fixed board
     fb.R.set(C.hb.R, 0); fb.S.set(C.hb.S, 0); fb.EM.set(C.hb.EM, 0);
@@ -735,7 +858,7 @@
     // through the open shaft: the far side of the atrium, smaller and moving slower than the hotel in front (depth); it rains on its windows
     const FARM = C.farm || (C.farm = new Uint8Array(W * H)); FARM.fill(0);
     const RSP = C.rsp || (C.rsp = (() => { const a = new Float32Array(W * 2); for (let x = 0; x < W; x++) { const col = x >> 1; a[x * 2] = hash(col, 181) > 0.55 ? 70 + hash(col, 182) * 40 : 0; a[x * 2 + 1] = hash(col, 183) * 60; } return a; })());      // the rain's columns: speed (0 = none) and offset, worked out once
-    { const Fd = far(K), fw = Fd.wb, fox = Math.round((C.cam.x - FX0) * Fd.Kb - 180), foy = Math.round((C.cam.y - FY0) * Fd.Kb - h / 2 - BY), sxa = Math.max(0, Math.floor(X(SX0)) - 1), sxb = Math.min(W, Math.ceil(X(SX1)) + 1), MS = RI.moonsky;
+    { const Fd = far(KN), fw = Fd.wb, fox = Math.round((CV.x - FX0) * Fd.Kb - 180), foy = Math.round((CV.y - FY0) * Fd.Kb - h / 2 - BY), sxa = Math.max(0, Math.floor(X(SX0)) - 1), sxb = Math.min(W, Math.ceil(X(SX1)) + 1), MS = RI.moonsky;
       for (let sy = BY; sy < H; sy++) { const fyp = sy + foy; if (fyp < 0 || fyp >= fw.H) continue; const ro = fyp * fw.W;
         for (let x = sxa, i = sy * W + sxa; x < sxb; x++, i++) { if (fb.R[i] !== -2) continue; const fxp = x + fox; if (fxp < 0 || fxp >= fw.W) { fb.R[i] = -1; continue; } const j = ro + fxp; let r = fw.R[j], sh = fw.S[j];
           if (r === MS && fw.EM[j] === 1) { const sp = RSP[x * 2]; if (sp && ((sy + t * sp + RSP[x * 2 + 1]) % 14) < 1.4) sh = Math.min(5, sh + 1); }
@@ -779,14 +902,14 @@
     // the sky over the roof turns towards dawn as the night runs out
     { const k = won ? 1 : clamp(1 - (sc.dawnLeft === undefined ? RU.DAWN : sc.dawnLeft) / RU.DAWN, 0, 1), R8 = fb.R, S8 = fb.S, top = Math.round(Y(WY0)), bot = Math.round(Y(72)); for (let sy = Math.max(BY, top); sy < Math.min(H, bot); sy++) { const v = (sy - top) / Math.max(1, bot - top); let r, sh; if (k < 0.7) { r = RI.skyA; sh = v < 0.4 ? 1 : v < 0.7 ? 2 : 3; } else if (k < 0.9) { r = RI.dawnA; sh = v < 0.3 ? 0 : v < 0.6 ? 1 : v < 0.85 ? 2 : 3; } else { r = v < 0.45 ? RI.dawnA : RI.dawnB; sh = v < 0.2 ? 2 : v < 0.45 ? 4 : v < 0.7 ? 0 : v < 0.9 ? 1 : 2; } if (k < 0.7 && r === RI.skyA) continue; for (let x = 0, i = sy * W; x < W; x++, i++) { if (R8[i] === RI.skyA || R8[i] === RI.dawnA || R8[i] === RI.dawnB || (k > 0.8 && R8[i] === RI.white)) { R8[i] = r; S8[i] = sh; } } } }
     // depth: the far city behind every window slides against the hotel as the view moves (parallax); mist drifts through the shaft; dust turns in the cage lamp
-    { const R8 = fb.R, S8 = fb.S, EM8 = fb.EM, px0 = C.cam.x * 0.45, py0 = C.cam.y * 0.25, sky = RI.cloud, RCX = C.rcx || (C.rcx = new Float32Array(W)), RRF = C.rrf || (C.rrf = new Float32Array(W));
+    { const R8 = fb.R, S8 = fb.S, EM8 = fb.EM, px0 = CV.x * 0.45, py0 = CV.y * 0.25, sky = RI.cloud, RCX = C.rcx || (C.rcx = new Float32Array(W)), RRF = C.rrf || (C.rrf = new Float32Array(W));
       for (let x = 0; x < W; x++) { const cx = (bx0 + x + 0.5) / K + px0; RCX[x] = cx; RRF[x] = 16 + fbm(cx * 0.012, 3) * 14 + (((cx / 23) | 0) % 3) * 4; }
       for (let sy = BY; sy < H; sy++) { const wy = (by0 + sy - BY + 0.5) / K + WY0; if (wy > 640 || wy < 72) continue;
         for (let x = 0, i = sy * W; x < W; x++, i++) { if (R8[i] !== sky || EM8[i] !== 1) continue;
           const cx = RCX[x], roofs = RRF[x], f = Math.round((Y0 - wy) / FH), local = (wy - fy(f)) + 4 + py0 * 0.2;      // roof line in window rows, below which the city stands (worked out per column)
           if (local > roofs * 0.55 - 4) { if (Math.floor(cx) % 5 === 2 && Math.floor(local) % 4 === 1 && hash(((cx / 5) | 0) * 31 + ((local / 4) | 0) * 7, 21) > 0.93) { R8[i] = RI.fire; S8[i] = 2; } else { R8[i] = RI.hill; S8[i] = local > roofs * 0.55 + 4 ? 0 : 1; } }
           else if (local > roofs * 0.55 - 8) { R8[i] = RI.fog; S8[i] = 3; } } }
-      TALLW.forEach((w) => { const y0 = Math.max(BY, Math.round(Y(w.top))), y1 = Math.min(H, Math.round(Y(w.bot))); if (y0 >= y1) return; const sink = (C.cam.y - w.bot) * 0.07;
+      TALLW.forEach((w) => { const y0 = Math.max(BY, Math.round(Y(w.top))), y1 = Math.min(H, Math.round(Y(w.bot))); if (y0 >= y1) return; const sink = (CV.y - w.bot) * 0.07;
         for (let x = Math.max(0, Math.round(X(w.x0))), x1 = Math.min(W, Math.round(X(w.x1))); x < x1; x++) {      // column by column: the roof line, the rain and the cloud bands depend on the column, not on every pixel
           const wx = (bx0 + x + 0.5) / K, cx = wx * 1.6 + 40, roof = 7 + fbm(cx * 0.03, 7) * 9 + ((((cx / 9) | 0) * 7) % 5) * 1.2, col = Math.floor(wx * 1.3), rain = hash(col, 81) > 0.45, rsp = 16 + hash(col, 82) * 12, roff = hash(col, 83) * 60 + t * rsp;
           let band = -1, cl = 0;
@@ -897,20 +1020,20 @@
       if (w && w.kind === 'leave' && (w.f > 0 || w.hall)) { const tau = t - w.t0; let x = w.x1, yy = w.y, lean = 0;
         if (tau < w.walkT) { const a = tau / w.walkT, e = a < 0.15 ? (a / 0.15) * (a / 0.15) * 0.15 : a; x = w.x0 + (w.x1 - w.x0) * e; lean = -1.2 * Math.min(1, a / 0.15); if (away && x > GX - 2) x = GX - 2; }
         else { const z = zOf(w); if (z >= 0) return; yy = w.y - 3.5 * (z + 1); }
-        if (!onScreen(yy)) return; g.shadow(x, yy - 1, 7, 2); mini(fb, X(x), Y(yy), c, { K, id: 20 + q.id, side: -1, walk: (t - w.t0) * 3, blink: blinkOf(q.id), lean }); return; }
-      if (w) { const a = clamp((t - w.t0) / (w.kind === 'board' ? 0.7 : 2.4), 0, 1), dir = Math.sign(w.x1 - w.x0); let x, lean; if (w.kind === 'board') { const u = a < 0.2 ? 0 : (a - 0.2) / 0.8, e = u < 0.6 ? (u / 0.6) * (u / 0.6) * (3 - 2 * u / 0.6) * 1.06 : 1.06 - 0.06 * ((u - 0.6) / 0.4); x = w.x0 - dir * 1.5 * Math.sin(Math.min(1, a / 0.2) * Math.PI) + (w.x1 - w.x0) * e; lean = dir * (a < 0.2 ? -0.8 * Math.sin(a / 0.2 * Math.PI) : u < 0.8 ? 1.4 : 1.4 * (1 - u) / 0.2); } else { const e = a < 0.15 ? (a / 0.15) * (a / 0.15) * 0.15 : a; x = w.x0 + (w.x1 - w.x0) * e; lean = dir * (a < 0.15 ? 1.2 * a / 0.15 : a > 0.92 ? 1.2 * (1 - a) / 0.08 : 1.2); } if (w.kind !== 'board' && away && x > GX - 2) x = GX - 2; /* stepped out as the cage left: already on the landing */ if (!onScreen(w.y)) return; g.shadow(x, w.y - 1, 7, 2); mini(fb, X(x), Y(w.y), c, { K, id: 20 + q.id, walk: a > 0.1 && a < 0.97 ? (t - w.t0) * 3 : undefined, blink: blinkOf(q.id), lean }); return; }
+        if (!onScreen(yy)) return; g.shadow(x, yy - 1, 7, 2); mini(fb, X(x), Y(yy), c, { K, id: 20 + q.id, side: -1, walk: (t - w.t0) * 3, blink: blinkOf(q.id), lean, expr: 'smile' }); return; }
+      if (w) { const a = clamp((t - w.t0) / (w.kind === 'board' ? 0.7 : 2.4), 0, 1), dir = Math.sign(w.x1 - w.x0); let x, lean; if (w.kind === 'board') { const u = a < 0.2 ? 0 : (a - 0.2) / 0.8, e = u < 0.6 ? (u / 0.6) * (u / 0.6) * (3 - 2 * u / 0.6) * 1.06 : 1.06 - 0.06 * ((u - 0.6) / 0.4); x = w.x0 - dir * 1.5 * Math.sin(Math.min(1, a / 0.2) * Math.PI) + (w.x1 - w.x0) * e; lean = dir * (a < 0.2 ? -0.8 * Math.sin(a / 0.2 * Math.PI) : u < 0.8 ? 1.4 : 1.4 * (1 - u) / 0.2); } else { const e = a < 0.15 ? (a / 0.15) * (a / 0.15) * 0.15 : a; x = w.x0 + (w.x1 - w.x0) * e; lean = dir * (a < 0.15 ? 1.2 * a / 0.15 : a > 0.92 ? 1.2 * (1 - a) / 0.08 : 1.2); } if (w.kind !== 'board' && away && x > GX - 2) x = GX - 2; /* stepped out as the cage left: already on the landing */ if (!onScreen(w.y)) return; g.shadow(x, w.y - 1, 7, 2); mini(fb, X(x), Y(w.y), c, { K, id: 20 + q.id, walk: a > 0.1 && a < 0.97 ? (t - w.t0) * 3 : undefined, blink: blinkOf(q.id), lean, expr: w.kind === 'board' ? 'smile' : 'calm' }); return; }
       if (q.state === 'wait') { const y = fy(q.floor) + 16; if (!onScreen(y)) return; const fret = q.wait > q.patience - 7;
-        if (q.wait < 1.15) { if (q.wait < 0.6) return; const out = (q.wait - 0.6) / 0.55, e = out * out * (3 - 2 * out), yy = y - 3.5 + 3.5 * e; g.shadow(GUESTX, yy - 1, 7, 2); mini(fb, X(GUESTX), Y(yy), c, { K, id: 20 + q.id, side: -1, walk: out < 0.92 ? q.wait * 3.2 : undefined, blink: blinkOf(q.id), lean: Math.sin(out * Math.PI) * 0.5 }); return; }      // the doors swing open and the guest steps out of the lit room, towards us
+        if (q.wait < 1.15) { if (q.wait < 0.6) return; const out = (q.wait - 0.6) / 0.55, e = out * out * (3 - 2 * out), yy = y - 3.5 + 3.5 * e; g.shadow(GUESTX, yy - 1, 7, 2); mini(fb, X(GUESTX), Y(yy), c, { K, id: 20 + q.id, side: -1, walk: out < 0.92 ? q.wait * 3.2 : undefined, blink: blinkOf(q.id), lean: Math.sin(out * Math.PI) * 0.5, look: 1 }); return; }      // the doors swing open and the guest steps out of the lit room, towards us
         const dcar = Math.abs(cy - fy(q.floor)), hail = dcar > 6 && dcar < FH * 2.4 ? t * (fret ? 14 : 9) + q.id : undefined;      // the lift is near but not here: an arm goes up
-        g.shadow(GUESTX, y - 1, 7, 2); mini(fb, X(GUESTX), Y(y), c, { K, id: 20 + q.id, side: -1, worry: fret, look: 1, wave: hail, blink: blinkOf(q.id), breath: breathOf(q.id), lean: fret ? Math.sin(t * 2.4 + q.id) * 1.1 : Math.sin(t * 0.8 + q.id * 1.7) * 0.35 }); }
-      else if (q.state === 'ride' && q === sc.rider) { g.shadow(CABX + 5, cy + 14, 7, 2); mini(fb, X(CABX + 5), Y(cy + 15), c, { K, id: 20 + q.id, side: LX >= CABX + 5 ? 1 : -1, blink: blinkOf(q.id), breath: breathOf(q.id), worry: atGate, look: atGate ? -1 : 0, lean: atGate ? 0.9 + Math.sin(t * 31) * 0.25 : clamp(B.a * 2.4, -1.3, 1.3) }); }
+        g.shadow(GUESTX, y - 1, 7, 2); mini(fb, X(GUESTX), Y(y), c, { K, id: 20 + q.id, side: -1, worry: fret, expr: fret ? 'worry' : hail !== undefined ? 'hope' : dcar <= 6 ? 'smile' : 'calm', look: 1, wave: hail, blink: blinkOf(q.id), breath: breathOf(q.id), lean: fret ? Math.sin(t * 2.4 + q.id) * 1.1 : Math.sin(t * 0.8 + q.id * 1.7) * 0.35 }); }
+      else if (q.state === 'ride' && q === sc.rider) { g.shadow(CABX + 5, cy + 14, 7, 2); mini(fb, X(CABX + 5), Y(cy + 15), c, { K, id: 20 + q.id, side: LX >= CABX + 5 ? 1 : -1, blink: blinkOf(q.id), breath: breathOf(q.id), worry: atGate, expr: atGate || fl > 0.45 ? 'fear' : 'calm', look: atGate ? -1 : 0, lean: atGate ? 0.9 + Math.sin(t * 31) * 0.25 : clamp(B.a * 2.4, -1.3, 1.3) }); }
     });
     let eyes = null;
     if (scare && st >= 0.3) eyes = mini(fb, X(CABX + (sc.rider ? -3 : 8)), Y(cy + 15), IT, { K, id: 19, off: true, reach: st >= 0.95 ? 0.7 : 0.25, lean: st >= 0.95 ? 2.6 : 1.2 });
-    else if (it.ringing && onScreen(fy(it.floor))) { const y = fy(it.floor) + 16; { const rc = atGate ? clamp(it.atT / RU.DOOR, 0, 1) : 0; const near = Math.max(0, 1 - Math.abs(cy - fy(it.floor)) / (FH * 2)); const q4 = rc * 4, k4 = Math.min(3, Math.floor(q4)), f4 = q4 - k4, step = rc >= 1 ? 1 : (k4 + (f4 > 0.72 ? (f4 - 0.72) / 0.28 : 0)) / 4; eyes = mini(fb, X(GUESTX + 2 + step * 7), Y(y), IT, { K, id: 19, off: true, side: -1, reach: rc, lean: rc * 3.5 + near * 0.9 * Math.min(1, Math.max(0, Math.sin(t * 0.45 + 1)) * 1.6) }); } }
+    else if (it.ringing && onScreen(fy(it.floor))) { const y = fy(it.floor) + 16; { const rc = atGate ? clamp(it.atT / RU.DOOR, 0, 1) : 0; const near = Math.max(0, 1 - Math.abs(cy - fy(it.floor)) / (FH * 2)); const q4 = rc * 4, k4 = Math.min(3, Math.floor(q4)), f4 = q4 - k4, step = rc >= 1 ? 1 : (k4 + (f4 > 0.72 ? (f4 - 0.72) / 0.28 : 0)) / 4; eyes = mini(fb, X(GUESTX + 2 + step * 7), Y(y), IT, { K, id: 19, off: true, side: -1, look: clamp((LX - GUESTX) / 30, -1, 1), reach: rc, lean: rc * 3.5 + near * 0.9 * Math.min(1, Math.max(0, Math.sin(t * 0.45 + 1)) * 1.6) }); } }
     // you, at the lever
     g.shadow(CABX + 21, cy + 14, 7, 2);
-    porter(fb, X(CABX + 21), Y(cy + 15), { K, id: 2, side: LX >= CABX + 21 ? 1 : -1, worry: atGate || scare, look: atGate || car.open > 0 || (lv > 0 && lamps[lv]) ? -1 : 0, salute: !scare && (won || (playing && t - (C.saluteT === undefined ? -9 : C.saluteT) < 0.95)), lean: scare && st >= 0.95 ? 1.8 : clamp(-car.v / 60, -1, 1) * 1.3 + (car.th ? 0.5 : 0), breath: Math.floor(t * 1.3) & 1, blink: ((t * 0.37) % 1) < 0.045, lever: C.lever, flash: !itWhy && sc.state === 'lost' && sc.endT < 1.2 && Math.floor(t * 12) % 2 === 0 });
+    porter(fb, X(CABX + 21), Y(cy + 15), { K, id: 2, side: LX >= CABX + 21 ? 1 : -1, worry: atGate || scare, expr: atGate || scare || fl > 0.45 ? 'fear' : !scare && (won || (playing && t - (C.saluteT === undefined ? -9 : C.saluteT) < 1.6)) ? 'smile' : 'calm', look: atGate || car.open > 0 || (lv > 0 && lamps[lv]) ? -1 : 0, salute: !scare && (won || (playing && t - (C.saluteT === undefined ? -9 : C.saluteT) < 0.95)), lean: scare && st >= 0.95 ? 1.8 : clamp(-car.v / 60, -1, 1) * 1.3 + (car.th ? 0.5 : 0), breath: Math.floor(t * 1.3) & 1, blink: ((t * 0.37) % 1) < 0.045, lever: C.lever, flash: !itWhy && sc.state === 'lost' && sc.endT < 1.2 && Math.floor(t * 12) % 2 === 0 });
     // moths round the bulb and round every lit corridor lamp; dust shaken off the cage by a hard stop
     if (u > 0.5) { const moth = (cx, cy2, k, r) => { const a = t * (2.3 + k * 0.41) + k * 2.1 + Math.sin(t * 4.7 + k) * 0.9, rr = r * (0.7 + 0.35 * Math.sin(t * 1.3 + k * 1.9)), x = cx + Math.cos(a) * rr * 1.4, y = cy2 + Math.sin(a) * rr * 0.75 + Math.sin(t * 9 + k) * 0.5;
         const px = Math.round(X(x)), py = Math.round(Y(y)), s = Math.max(1, Math.round(K * 0.45)), up = Math.floor(t * 22 + k * 5) % 2; fb.rect(px, py, s, s + 1, 'cream', 4, 0, 1); fb.rect(px - s, py - (up ? s : 0), s, s, 'cream', 3, 0, 1); fb.rect(px + s, py - (up ? s : 0), s, s, 'cream', 3, 0, 1); };
@@ -921,7 +1044,7 @@
     if (C.level === SCALES.length - 1 && !C.zoom) {
       const P = 1.35, s1 = K * P / 2.5, mid = BY + h / 2, lampY = Y(cy - 12), put = (x, y, sh) => { if (x >= 0 && x < W && y >= BY && y < H) { const i = y * W + x, warm = sh >= 2 && Math.abs(y - lampY) < 130; fb.R[i] = warm ? RI.gold : sh >= 2 ? RI.fog : RI.ink; fb.S[i] = warm ? (Math.abs(y - lampY) < 60 ? 2 : 1) : sh >= 2 ? 1 : sh; fb.EM[i] = 1; fb.ID[i] = 0; } };
       NEAR.forEach(([wyb, sx, links], k) => {      // a chain from the dark above, ending in a hook, at the screen's right edge
-        const link = Math.round(7 * s1), hy = Math.round(mid + (wyb - C.cam.y) * K * P), top = hy - links * link; if (top > H || hy + 20 < BY) return;
+        const link = Math.round(7 * s1), hy = Math.round(mid + (wyb - CV.y) * K * P), top = hy - links * link; if (top > H || hy + 20 < BY) return;
         const sw = Math.sin(t * 0.8 + k * 1.9) * 0.03 + clamp(-(C.camV || 0) * 0.0015, -0.12, 0.12), ax = sx;
         for (let j = 0; j < links; j++) { const ly = top + j * link, lx = Math.round(ax + Math.sin(sw) * (ly - top)); if (ly + link < BY) continue;
           if (j % 2 === 0) { for (let a = 0; a < 22; a++) { const an = a / 22 * TAU; for (let w = 0; w < 2; w++) put(Math.round(lx + Math.cos(an) * (2.4 - w * 0.5) * s1), Math.round(ly + 3.5 * s1 + Math.sin(an) * (4.4 - w * 0.5) * s1), w === 0 && an > Math.PI * 0.6 && an < Math.PI * 1.4 ? 2 : 0); } }
@@ -933,7 +1056,7 @@
     // light: the cage's lamp, which flickers while it is at the gate; and its spill through the gate into whatever corridor you stand level with
     if (flick > 0) { g.light(LX, LY, 86, 4.2 * flick); g.light(CARX + 2, cy, 56 + 20 * openK, 2.9 * flick); }
     // its eyes: pale when the cage is near, red when you are level; always at the end of a lost run
-    if (eyes) { const d = Math.abs(cy - fy(it.floor)), show = end ? !won : d < FH * 2.6; if (show) { const red = atGate || end; const ek = eyes.k || K; [[-2.5, 2], [1, 2]].forEach(([dx, w]) => fb.rect(Math.round(eyes.x + dx * ek), Math.round(eyes.y - 0.5 * ek), Math.max(1, Math.round(w * ek)), Math.max(1, Math.round(1.5 * ek)), red ? 'red' : 'white', red ? 4 : 5, 0, 1)); if (end && !scare) ring(fb, eyes.x, eyes.y + 14 * K, 24 * K, 'red', 4); } }
+    if (eyes) { const d = Math.abs(cy - fy(it.floor)), show = end ? !won : d < FH * 2.6; if (show) { const red = atGate || end; const ek = eyes.k || K, fx = 0.4 + (eyes.look || 0) * 0.55 - 0.4, gs = 0.2; [-1, 1].forEach((sd) => { if (red) { const ex = eyes.x + (fx + sd * 1.45) * ek, ey = eyes.y + 0.1 * ek; fb.ell(ex, ey, Math.max(1.2, 0.44 * ek), Math.max(1, 0.38 * ek), 'red', 3, 0, 1); fb.ell(ex, ey, Math.max(0.7, 0.22 * ek), Math.max(0.6, 0.2 * ek), 'red', 5, 0, 1); } else fb.rect(Math.round(eyes.x + (fx + sd * 1.45 - gs / 2) * ek), Math.round(eyes.y + (0.1 - gs / 2) * ek), Math.max(1, Math.round(gs * ek)), Math.max(1, Math.round(gs * ek)), 'white', 5, 0, 1); }); /* a pale pinpoint in each black eye, following the lift; red and glowing when it is at your gate or in with you */ if (end && !scare) ring(fb, eyes.x, eyes.y + 14 * K, 24 * K, 'red', 4); } }
     // the frame: its edges two clean steps darker (a rounded frame round the gate); when it stands at your gate, the dark turns red and the frame closes in on a heartbeat
     if (!C.vig || C.vig.length !== W * H) { C.vig = new Float32Array(W * H); const cxv = W / 2 + 10, cyv = BY + (H - BY) * 0.5; for (let yy = BY; yy < H; yy++) for (let xx = 0; xx < W; xx++) { const uu = (xx - cxv) / (W * 0.56), vv = (yy - cyv) / ((H - BY) * 0.55); C.vig[yy * W + xx] = uu * uu * uu * uu + vv * vv * vv * vv; } }
     const danger = playing && atGate, beat = danger ? ((t * 1.5) % 1 < 0.12 || ((t * 1.5) % 1 > 0.22 && (t * 1.5) % 1 < 0.32) ? 0.3 : 0.12) : 0, VIG = C.vig, vOn = false, v1 = 9, v2 = 9;
@@ -984,7 +1107,7 @@
         else { const lc = (L[i] + 0.3) | 0, on = lc >= 1 && (ID[i] || openX(x)); sh = s0 - 1 + (on ? Math.min(3, lc) : 0) - dim; lut = !on ? COLD32 : ID[i] === 19 ? COL32 : COLW32; }
         if (em === 2) { sh = 0; const id = ID[i];      // the outline: dark, except where light comes from behind the figure (a rim of light, as pixel artists draw it)
           if (id && id !== 19 && fl <= 0.4) { const FI = RI.fire, lit2 = (j) => EM[j] === 1 && R8[j] === FI; if (lit2(i - 1) || lit2(i + 1) || lit2(i - W)) { o32[i] = COL32[FI * 6 + 4]; continue; }      // a lit doorway right behind the silhouette
-            if (halo && ((L[i] + 0.3) | 0) >= 2) { const dir = hbx > x ? 1 : -1; if (ID[i + dir] !== id && Math.abs(sy - hby) < 30 * K) { sh = 4; lut = danger ? COLR32 : COLW32; } } } }      // the side facing the bulb
+            if (halo) { const lcO = (L[i] + 0.3) | 0, dir = hbx > x ? 1 : -1, near = Math.abs(sy - hby) < 30 * K; if (near && lcO >= 2 && ID[i + dir] !== id) { sh = 4; lut = danger ? COLR32 : COLW32; } else if (near && lcO >= 1 && !danger && ID[i - dir] !== id) { sh = 3; lut = COLH32; } } } }      // the side facing the bulb: warm; the other side: a cool rim from the great windows behind
         else if (fog && FARM[i] && !ID[i]) { if (lut !== COLH32) { sh -= fog; lut = COLH32; } }      // the far side keeps its haze away from the cage (no bands); the rays fade back into it
         else if (fog && !lanP && !(z === 1 && (lit || lobby) && sh > s0)) { sh -= fog; if (fog >= 2 || !ID[i]) lut = COLD32; }      // (a landing under its own lantern keeps its warmth however far the cage is)
         if (fl > 0.1 && lut === COLD32 && em !== 2) sh += fl > 0.6 ? 2 : 1;
