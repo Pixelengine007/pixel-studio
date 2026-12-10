@@ -67,6 +67,9 @@
       this.registerTools();
       S.bindInput(this);
       this.keys = !S.fixed && this.input.keyboard ? this.input.keyboard.addKeys('W,S,UP,DOWN,ENTER,SPACE') : null;
+      this.prim = null; this.sec = {}; this.seen = {};      // the finger that walks, and any other finger (a second thumb tapping a row)
+      if (!S.fixed && this.input.manager.pointersTotal < 2) this.input.addPointer(1);
+      if (!S.fixed) for (const q of this.input.manager.pointers) this.seen[q.id] = q.downTime;      // the tap that restarted the run (play again goes straight to playing) is not a call      // Phaser tracks one finger unless asked: a second thumb's tap was dropped
     }
 
     // which row a tap on the screen calls: the picture knows its camera; with no picture (the bot test) the screen is the cabin
@@ -85,18 +88,41 @@
     myRow() { return rowOf(this.p.y); }
     itVisible() { return this.lit(this.itRow()); }
 
+    otherFingers(pts, touching) {      // a short tap by a finger other than the walking one calls the row under it, as a tap with the walking finger does
+      for (const q of pts) {
+        if (q === this.prim) continue;
+        const s = this.sec[q.id];
+        if (q.isDown && (!s || s.dt !== q.downTime)) this.sec[q.id] = { dt: q.downTime, t0: this.t, x: q.x, y: q.y, moved: this.swallow ? 99 : 0, row: this.tapRow(q.x / RES, q.y / RES) };
+        else if (q.isDown) s.moved = Math.max(s.moved, Math.abs(q.x - s.x) / RES, Math.abs(q.y - s.y) / RES);
+        else if (s) { s.moved = Math.max(s.moved, Math.abs(q.upX - s.x) / RES, Math.abs(q.upY - s.y) / RES); delete this.sec[q.id]; this.seen[q.id] = s.dt; if (this.t - s.t0 < C.TAP && s.moved < 8 && s.row >= 0) this.call(s.row); }
+        else if (!this.swallow && q.downTime > (this.seen[q.id] || 0) && q.upTime >= q.downTime) {      // pressed and lifted between two frames (a quick tap or click, by any finger)
+          this.seen[q.id] = q.downTime;
+          if (q.upTime - q.downTime < C.TAP * 1000 && Math.max(Math.abs(q.upX - q.downX), Math.abs(q.upY - q.downY)) / RES < 8) { const r = this.tapRow(q.downX / RES, q.downY / RES); if (r >= 0) this.call(r); }
+        }
+      }
+    }
+
     update(time, delta) {
       const dt = Math.min(delta / 1000, 1 / 30), P = this.p, it = this.it;
       S.input.update();
       this.t += dt; this.shake = Math.max(0, this.shake - dt * 14);
       if (this.msg && (this.msg.t -= dt) <= 0) this.msg = null;
+      if (this.state !== 'playing' && !S.fixed) for (const q of this.input.manager.pointers) this.seen[q.id] = q.downTime;      // presses before the run (the start tap) or after it are never calls
       if (this.state === 'ready') { if (S.input.pressed || (this.keys && this.keys.ENTER.isDown)) { this.state = 'playing'; started = true; this.swallow = true; } return; }
       if (this.state !== 'playing') { this.endT += dt; if (this.endT > (this.state === 'won' ? 2.2 : 1.5) && (S.input.pressed || (this.keys && this.keys.ENTER.isDown))) this.scene.restart(); return; }
       // ---------- input: a vertical drag walks; up is forward ----------
       let th = 0;
-      const touching = S.fixed ? S.input.down : this.input.activePointer.isDown, px = S.input.x / RES, py = S.input.y / RES;
+      let touching, px, py;
+      if (S.fixed) { touching = S.input.down; px = S.input.x / RES; py = S.input.y / RES; }
+      else {      // the walking finger is the one that came down first; it alone moves the lever
+        const pts = this.input.manager.pointers;
+        if (this.prim && !this.prim.isDown) this.prim = null;
+        if (!this.prim) { let best = null; for (const q of pts) if (q.isDown && (!best || q.downTime < best.downTime)) best = q; if (best) { if (this.press) { this.press = null; this.stick = null; this.knob = null; } this.prim = best; delete this.sec[best.id]; this.seen[best.id] = best.downTime; } }      // a finger that takes over (the walking one lifted) starts its own lever, not the old one's
+        touching = !!this.prim; px = (touching ? this.prim.x : S.input.x) / RES; py = (touching ? this.prim.y : S.input.y) / RES;
+        this.otherFingers(pts, touching);
+      }
       if (touching && !this.press) { this.press = { x: px, y: py, ox: px, oy: py, t0: this.t, moved: 0, row: this.tapRow(px, py) }; if (this.swallow) this.press.moved = 99; }      // the touch that started the run is not a call
-      else if (S.input.pressed && !touching && !this.press && !this.swallow && this.tapRow(px, py) >= 0) this.call(this.tapRow(px, py));      // a tap that began and ended between two frames
+      else if (S.fixed && S.input.pressed && !touching && !this.press && !this.swallow && this.tapRow(px, py) >= 0) this.call(this.tapRow(px, py));      // a tap that began and ended between two frames (the tools'; a person's is read from the finger itself in otherFingers: S.input.pressed is also set by UP, W and SPACE, so walking by keys spent a call at the mouse)
       if (!touching) this.swallow = false;
       if (this.press) {
         this.press.moved = Math.max(this.press.moved, Math.abs(px - this.press.ox), Math.abs(py - this.press.oy));
