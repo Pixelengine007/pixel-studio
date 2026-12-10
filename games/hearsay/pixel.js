@@ -627,8 +627,173 @@
     yard(b, v.yard, x + (k % 2 ? 24 : -24), y0 + 62);
   }
 
+  // ---------- the hand that shows what to do (version 19). Thomas, 10 Dec 2026: "somebody sould understand what he needs to do in the
+  // first 5 sec without reading". A pointing hand, its fingertip at the top, drawn over everything and lit by nothing (it is not in the
+  // village), with the interface's gold at the cuff; a tap is a gold ring swelling from the fingertip ----------
+  const HAND = [
+    '........oooo..............',
+    '.......omhhho.............',
+    '.......omllho.............',
+    '.......omllho.............',
+    '.......omllho.............',
+    '.......omllho.............',
+    '.......omllho.............',
+    '.......omllho.............',
+    '.......omllho.............',
+    '.......omllhooooo.........',
+    '.......omllhomllhooo......',
+    '.......omllhomllhmlho.....',
+    '.......omllhomllhmllhooo..',
+    '.......omllhmmllhmllhmlho.',
+    '...oooomlllhmlllhmlllmllo.',
+    '..ommllolllmmllllmlllmllo.',
+    '..omllllllllmlllllmlllmlo.',
+    '..omlllllllllmllllmllllmo.',
+    '...omlllllllllmmmmmmmmmmo.',
+    '...omllllllllllllllllllmo.',
+    '....omlllllllllllllllllmo.',
+    '.....omllllllllllllllllmo.',
+    '.....omlllllllllllllllmmo.',
+    '......ommllllllllllllmmo..',
+    '......ommmmmmmmmmmmmmmmo..',
+    '......oggggggggggggggGgo..',
+    '......oggggggggggggggggo..',
+    '......oKKKKKKKKKKKKKKKKo..',
+    '......oooooooooooooooooo..',
+  ];
+  const HANDC = { o: ['ink', 1], h: ['cream', 5], l: ['cream', 4], m: ['cream', 3], g: ['gold', 4], G: ['gold', 5], K: ['gold', 3] };
+  const HANDP = []; HAND.forEach((row, r) => [...row].forEach((ch, c) => { if (HANDC[ch]) HANDP.push([c - 10, r, RI[HANDC[ch][0]], HANDC[ch][1]]); }));
+  function hand(b, x, y) { const x0 = Math.round(x), y0 = Math.round(y); for (const [dx, dy, r, s] of HANDP) b.put(x0 + dx, y0 + dy, r, s, 0, 1); }
+  // a tap: a gold ring that swells from the fingertip and fades (q 0..1), with a dark shadow so it shows on snow
+  function tapRing(b, x, y, q) {
+    if (!(q >= 0 && q <= 1)) return;
+    const r = 3 + q * 12, n = Math.max(16, Math.round(r * 6.4)), sh = q < 0.45 ? 5 : q < 0.75 ? 4 : 3;
+    for (let pass = 0; pass < 2; pass++) for (let i = 0; i < n; i++) { const a = i / n * TAU, px = Math.round(x + Math.cos(a) * r), py = Math.round(y + Math.sin(a) * r); if (pass) b.put(px, py, 'gold', sh, 0, 1); else b.put(px + 1, py + 1, 'ink', 1, 0, 1); }
+  }
+  // gold dots from the one chosen to where the hand is: "this one, there"
+  function dots(b, x0, y0, x1, y1, sh) {
+    const n = Math.floor(Math.hypot(x1 - x0, y1 - y0) / 6);
+    for (let i = 1; i < n; i++) { const px = Math.round(x0 + (x1 - x0) * i / n), py = Math.round(y0 + (y1 - y0) * i / n); b.rect(px, py, 2, 2, 'ink', 1, 0, 1); b.rect(px - 1, py - 1, 2, 2, 'gold', sh, 0, 1); }
+  }
+  const ease = (q) => (q <= 0 ? 0 : q >= 1 ? 1 : q * q * (3 - 2 * q));
+  const mix2 = (a, c, q) => [a[0] + (c[0] - a[0]) * q, a[1] + (c[1] - a[1]) * q];
+  // one showing of the move, c seconds into it: the hand comes in from below on the right, taps the one alone (a ring), carries a line
+  // of dots to the house and taps where they will stand. real: the taps really choose and send (the start screen), so the hand then
+  // leaves; otherwise (the first day's hint) a dashed ring marks the one meant and the hand waits at the house, then it starts again
+  function gesture(fb, tip, c, real, H, sx, sy) {
+    if (c < 0 || c >= (real ? 1.95 : 2.0)) return;
+    const P1 = [sx, sy - 3], P0 = [Math.min(350, sx + 70), Math.min(H - 34, sy + 107)];
+    let p = tip, press = false;
+    if (c < 0.45) p = mix2(P0, P1, ease(c / 0.45));
+    else if (c < 0.7) { p = P1; press = c > 0.47 && c < 0.64; }
+    else if (c < 1.25) p = mix2(P1, tip, ease((c - 0.7) / 0.55));
+    else if (c < 1.47 || !real) press = c > 1.27 && c < 1.44;
+    else p = mix2(tip, [Math.min(372, tip[0] + 60), tip[1] + 100], ease((c - 1.47) / 0.48));
+    if (c >= 0.49 && (!real || c < 1.3)) { if (!real) ring(fb, sx, sy - 4, 15, 'gold', 4, 6, Math.floor(c * 20)); dots(fb, sx, sy - 4, p[0], p[1] + 2, 4); }
+    tapRing(fb, P1[0], P1[1], (c - 0.49) / 0.35); tapRing(fb, tip[0], tip[1], (c - 1.29) / 0.35);
+    hand(fb, p[0], p[1] + (press ? 2 : 0));
+  }
+  // the move the hand shows: someone alone to the house of someone else alone (never two who feud), the shortest walk, and not a new
+  // pair in the house the knock would come to (the first lesson is two to a house; the knock is taught when it comes). tip: where the
+  // newcomer will stand, which is where the hand taps
+  const alone1 = (sc, p) => p.alive && p.state !== 'walk' && (p.state === 'out' || (p.state === 'home' && p.house !== null && sc.houses[p.house].occ.length === 1));
+  function teachTarget(sc, s) {
+    let best = null;
+    sc.houses.forEach((h) => {
+      const q = h.occ[0]; if (h.occ.length !== 1 || q === s || sc.hasFeud(s.id, q.id)) return;
+      let edge = null; sc.houses.forEach((c) => { const n = c.occ.length - (c.id === s.house && s.state === 'home' ? 1 : 0); if (n > 0 && (!edge || sc.rank(c) < sc.rank(edge))) edge = c; });
+      let len = 0, x = s.x, y = s.y; sc.route(s, h).forEach((w) => { len += Math.hypot(w.x - x, w.y - y); x = w.x; y = w.y; });
+      const score = len + (edge === h ? 1000 : 0), sp = sc.slotPos(h, q.slot === 1 ? 0 : 1);
+      if (!best || score < best.score) best = { h, len, score, tip: [sp.x, sp.y - 2] };
+    });
+    return best;
+  }
+  function teachMove(sc) {
+    let best = null;
+    // someone with no feud first: their choice shows no red crosses, so the first thing seen is only "there"
+    sc.v.forEach((s) => { if (!alone1(sc, s)) return; const tg = teachTarget(sc, s), foes = sc.v.filter((q) => q.alive && q !== s && sc.hasFeud(s.id, q.id)).length; if (tg) tg.score += 150 * foes; if (tg && (!best || tg.score < best.score)) best = Object.assign({ s }, tg); });
+    return best;
+  }
+  // the first day: until you have sent someone, and after that whenever 3 s pass without a tap while someone is still alone, the hand
+  // shows a move; once you have chosen someone it taps where they should go. It only draws: the rules are not touched
+  function hint(fb, sc, ev, t) {
+    // the quiet time counts from your last tap (a choice or a send), not from someone arriving
+    const home = sc.v.filter((p) => p.state === 'home').length, key = sc.sel + ':' + sc.log.length, sent = sc.log.some((l) => l[0] === 'send');
+    if (ev.hk !== key) { ev.hk = key; ev.hAct = t; }
+    if (ev.hHome !== home + ':' + key) { ev.hHome = home + ':' + key; ev.hPlan = null; }
+    const from = sent ? ev.hAct + 3 : ev.hAct; if (t < from) return;
+    const c = t - from;
+    if (sc.sel !== null) {
+      const s = sc.v[sc.sel], tg = alone1(sc, s) ? teachTarget(sc, s) : null; if (!tg) return;
+      const q = c % 1.2, tip = tg.tip;
+      dots(fb, s.x, s.y - 4, tip[0], tip[1] + 2, 4); tapRing(fb, tip[0], tip[1], (q - 0.6) / 0.35);
+      hand(fb, tip[0], tip[1] + (q > 0.58 && q < 0.78 ? 2 : q < 0.5 ? Math.round(5 * (1 - q / 0.5)) : 0));
+      return;
+    }
+    let m = teachMove(sc);
+    if (!m && sent) {
+      // nobody alone has anyone alone to go to (feuds, or a new pair at the forest edge): the intended player's next move
+      if (!ev.hPlan) { const lp = sc.lastPairs; ev.hPlan = sc.plan(); sc.lastPairs = lp; }
+      const cmd = ev.hPlan.find(([pid, hid]) => { const p = sc.v[pid]; return p.alive && p.state !== 'walk' && !(p.state === 'home' && p.house === hid); });
+      if (cmd) { const h = sc.houses[cmd[1]]; m = { s: sc.v[cmd[0]], tip: [h.x, h.y - 2] }; }
+    }
+    if (m) gesture(fb, m.tip, c % 2.6, false, sc.H, m.s.x, m.s.y);
+  }
+  // ---------- the start screen shows the game (version 19). It was the village at night, one door open, and six lines of rules to
+  // read. Now a copy of the first day plays itself, round after round, drawn by frame() like any day: a hand taps someone alone, then
+  // the house of someone else alone; they run there and the window flares; the fog rolls in; at night it comes out of the trees for
+  // the two still alone and drags them off; a pink dawn. 4.1 s to the first one taken, 7.2 s a round. The copy has the first day's own
+  // houses, people and feuds, so the hand on the first day shows the same move; the rules' scene is never touched. ----------
+  const DL = { G0: 0.25, SEL: 0.74, SEND: 1.54, NIGHT: 3.1, MORN: 6.4, LOOP: 7.2 };
+  let DEMO = null;
+  function demoTick(sc) {
+    const R = RU();
+    if (!DEMO || DEMO.base !== sc) {
+      DEMO = null;
+      const D = Object.create(sc);
+      D.v = sc.v.map((p) => Object.assign({}, p, { path: [] }));
+      D.houses = sc.houses.map((h) => Object.assign({}, h, { occ: h.occ.map((q) => D.v[q.id]) }));
+      Object.assign(D, { state: 'playing', phase: 'day', night: 0, left: R.DAY_LEN(1), sel: null, msg: null, log: [], takenNow: [], knock: null, intro: false, endT: 0, demo: true });
+      const m = teachMove(D); if (!m) return null;
+      const A = m.s, q = m.h.occ[0], P = mkPath([[A.x, A.y]].concat(D.route(A, m.h).map((w) => [w.x, w.y])));
+      DEMO = { base: sc, D, occ0: sc.houses.map((h) => h.occ.map((r) => r.id)), p0: sc.v.map((p) => ({ house: p.house, slot: p.slot, x: p.x, y: p.y })),
+        a: A.id, hb: m.h.id, slot: q.slot === 1 ? 0 : 1, tip: m.tip, P, walkT: clamp(P.len / 180, 0.5, 1.0),
+        lone: D.v.filter((p) => p !== A && p !== q && alone1(D, p)).map((p) => p.id), lastU: -1, t0: sc.t, u: 0 };
+    }
+    const M = DEMO, D = M.D, u = (sc.t - M.t0) % DL.LOOP;
+    if (u < M.lastU && cache) cache.ev = null;      // a new round: forget the last one's events (the taken, the prints, the scarves)
+    M.lastU = u; M.u = u; D.t = sc.t;
+    // everyone back where the day began, then the script up to u
+    D.houses.forEach((h, i) => { h.occ = M.occ0[i].map((id) => D.v[id]); });
+    D.v.forEach((p, i) => Object.assign(p, M.p0[i], { alive: true, state: 'home', door: null, target: null, path: [], fade: 0 }));
+    const A = D.v[M.a], hB = D.houses[M.hb];
+    D.sel = u >= DL.SEL && u < DL.SEND ? M.a : null;
+    if (u >= DL.SEND) {
+      const h0 = D.houses[M.p0[M.a].house], k = (u - DL.SEND) / M.walkT; h0.occ = h0.occ.filter((r) => r !== A);
+      if (k < 1) { const a = along(M.P, k * M.P.len); Object.assign(A, { house: null, state: 'walk', target: M.hb, x: a[0], y: a[1] }); }
+      else { const sp = D.slotPos(hB, M.slot); Object.assign(A, { house: M.hb, slot: M.slot, state: 'home', x: sp.x, y: sp.y }); hB.occ.push(A); }
+    }
+    if (u < DL.NIGHT) {
+      const f = u < 2.2 ? 0.95 - u / 2.2 * 0.5 : u < 2.5 ? 0.45 - (u - 2.2) / 0.3 * 0.25 : Math.max(0, 0.2 - (u - 2.5) / (DL.NIGHT - 2.5) * 0.2);
+      Object.assign(D, { phase: 'day', night: 0, left: f * R.DAY_LEN(1), takenNow: [] });
+    } else {
+      const lone = M.lone.map((id) => D.v[id]), morn = u >= DL.MORN;
+      lone.forEach((p, i) => { p.at = R.NIGHT_LEN - 1.0 - i * 0.35; p.why = 'ALONE'; });
+      Object.assign(D, { phase: morn ? 'morning' : 'night', night: 1, left: morn ? R.MORNING_LEN - (u - DL.MORN) : R.NIGHT_LEN - (u - DL.NIGHT), takenNow: lone });
+      lone.forEach((p) => {
+        const tu = DL.NIGHT + R.NIGHT_LEN - p.at; if (u < tu) return;
+        p.alive = false; p.fade = clamp(1 - (u - tu) * 0.9, 0, 1);
+        if (p.house !== null) { const h = D.houses[p.house]; h.occ = h.occ.filter((r) => r !== p); p.house = null; }
+      });
+    }
+    return D;
+  }
+  function demoHand(fb, sc) { const M = DEMO; if (M && M.D === sc) { const p0 = M.p0[M.a]; gesture(fb, M.tip, M.u - DL.G0, true, sc.H, p0.x, p0.y); } }
+
   // ---------- one frame ----------
   function frame(sc, ctx) {
+    // the start screen: the first day plays itself (version 19), drawn by this same function from a scripted copy of the scene
+    if (sc.state === 'ready' && !sc.demo) { const D = demoTick(sc); if (D) return frame(D, ctx); }
     const H = sc.H;
     // a new game (PLAY AGAIN) has new house objects in the same places: keep the drawn village (drawing it again took half a
     // second on a slow phone), give the new houses their chimney and stove, and forget the last game's events
@@ -713,8 +878,8 @@
       sc.houses.forEach((h) => { const foe = h.occ.find((q) => sc.hasFeud(s.id, q.id)); if (foe) { dashBox(fb, h.x - 40, h.y - 42, 80, 70, 'red', 4, 0); cross(fb, h.x - 4, h.y - 41); } else if (h.occ.length < 2 && s.house !== h.id) dashBox(fb, h.x - 40, h.y - 42, 80, 70, 'sp3', 3, 0); });
     }
     const loose = sc.alive().filter((p) => p.state !== 'home' || !sc.houses[p.house] || sc.houses[p.house].occ.length < 2);
-    if (day && !ready && sc.sel === null) loose.forEach((s) => s.state !== 'walk' && sc.v.forEach((q) => { if (q.alive && q !== s && sc.hasFeud(s.id, q.id)) fb.line(s.x, s.y - 8, q.x, q.y - 8, 'red', 1, 1, 0, 1); }));
-    if (day && sc.sel !== null) { const s = sc.v[sc.sel]; sc.v.forEach((q) => { if (q.alive && q !== s && sc.hasFeud(s.id, q.id)) fb.line(s.x, s.y - 8, q.x, q.y - 8, 'red', 4, 1, 0, 1); }); }
+    if (day && !ready && !sc.demo && sc.sel === null) loose.forEach((s) => s.state !== 'walk' && sc.v.forEach((q) => { if (q.alive && q !== s && sc.hasFeud(s.id, q.id)) fb.line(s.x, s.y - 8, q.x, q.y - 8, 'red', 1, 1, 0, 1); }));
+    if (day && !sc.demo && sc.sel !== null) { const s = sc.v[sc.sel]; sc.v.forEach((q) => { if (q.alive && q !== s && sc.hasFeud(s.id, q.id)) fb.line(s.x, s.y - 8, q.x, q.y - 8, 'red', 4, 1, 0, 1); }); }
     // the taken: held a moment where they are, then dragged out of the door and along the prints into the trees (1.9 s; the
     // rules took them already, this only shows where they went). ev.gone keeps who, when, why and the way they are dragged.
     const gone = ev.gone || (ev.gone = {}), TLg = treeLine(sc);
@@ -858,12 +1023,16 @@
         }
       }
     }
-    C.bandOn = playing && !morning && !(day && sc.night === 0 && sc.intro && sc.t < 14);
+    // the faces from the first moment (version 19: the first day's written warning is gone; the hand shows what to do)
+    C.bandOn = playing && (!morning || !!sc.demo);
     C.endBand = !playing && !ready && end;
-    C.hear = playing && (morning || !C.bandOn) && (morning || day) ? hearsay(fb, sc, C, t, !morning) : null;
+    C.hear = playing && morning && !sc.demo ? hearsay(fb, sc, C, t, false) : null;
     if (C.bandOn) band12(fb, sc, C, t, ev, gone, frac, night);
     else if (C.endBand) band12(fb, sc, C, t, ev, gone, frac, sc.state !== 'won', { won: sc.state === 'won', endT: sc.endT });
     if (ready) titleArt(fb, sc, C, t);
+    // the hand (version 19): on the start screen it plays the first move; on the first day it shows a move until you make one
+    if (sc.demo) demoHand(fb, sc);
+    else if (playing && day && sc.night === 0) hint(fb, sc, ev, t);
     // light in clean steps
     const R8 = fb.R, S8 = fb.S, EM = fb.EM, L = fb.L, o32 = C.out32;
     const warmA = day && !evening ? clamp((0.4 - frac) / 0.12, 0, 1) : 0, dawnA = day && sc.night > 0 ? clamp((frac - 0.84) / 0.12, 0, 1) : 0;
@@ -1056,15 +1225,20 @@
       if (lyy > (C.endBand ? endTop(sc) - 70 : C.bandOn ? bandTop(sc) - 12 : C.hear ? C.hear.top - 12 : H)) return;      // never over the band of faces or the end panel above it
       text(ctx, p.letter, lx, lyy, 1, p.state === 'home' ? PALE : '#ffffff', '#04030a');
     });
+    // the title (CHAPTER ONE no longer lies over the end of HEARSAY) and the start button
+    const title = () => { band(ctx, 66); text(ctx, 'HEARSAY', 12, 10, 6, SNOW, '#0a0e1a', 'left'); text(ctx, 'CHAPTER', 348, 12, 2, DIMC, '#04030a', 'right'); text(ctx, 'ONE', 348, 30, 2, DIMC, '#04030a', 'right'); text(ctx, 'VERSION 19', 348, 52, 1, DIMC, '#04030a', 'right'); };
+    const start = (y) => { panel(ctx, 48, y, 264, 37); text(ctx, touch ? 'TAP TO START' : 'CLICK TO START', 180, y + 8, 3, Math.sin(t * 4) > -0.3 ? GOLD : '#aa6010', null); };
     if (sc.state === 'ready') {
-      band(ctx, 66); text(ctx, 'HEARSAY', 14, 10, 6, SNOW, '#0a0e1a', 'left'); text(ctx, 'CHAPTER ONE', 346, 34, 2, DIMC, '#04030a', 'right'); text(ctx, 'VERSION 18', 346, 52, 1, DIMC, '#04030a', 'right');
+      // only when the start screen cannot show the game (it always can): the old words
+      title();
       const y = H - 212; panel(ctx, 8, y, 344, 134);
       text(ctx, 'IT TAKES WHO SLEEPS ALONE', 180, y + 10, 2, '#ec5550', null);
       ['TAP SOMEONE, THEN A HOUSE.', 'TWO TO A HOUSE. SOME REFUSE.', 'ALL PAIRED? IT KNOCKS AT THE', 'FOREST EDGE. OLD PAIRS HOLD.', 'SEVEN NIGHTS. KEEP 6 OF 12.'].forEach((s, k) => text(ctx, s, 180, y + 34 + k * 19, 2, PALE, null));
-      panel(ctx, 56, H - 66, 248, 37); text(ctx, touch ? 'TAP TO START' : 'CLICK TO START', 180, H - 58, 3, Math.sin(t * 4) > -0.3 ? GOLD : '#aa6010', null);
+      start(H - 66);
       return;
     }
     letters();
+    if (!sc.demo) {
     band(ctx, 74);
     // the strip: the day, the living, the clock, the state of things, and a line of help (both at full size: 27 letters fit)
     const when = !playing ? (sc.state === 'won' ? 'THE SEVENTH DAWN' : `AFTER NIGHT ${sc.night}`) : sc.phase === 'night' ? `NIGHT ${sc.night} OF ${R.NIGHTS}` : sc.phase === 'morning' ? `DAWN ${sc.night}` : `DAY ${Math.min(R.NIGHTS, sc.night + 1)} OF ${R.NIGHTS}`;
@@ -1095,9 +1269,10 @@
       else if (sc.knock.settled && since < 3.2) text(ctx, 'THEY KEEP STILL', clamp(h.x, 92, 268), h.y + 42, 2, GREEN, '#04030a');
     } }
     else if (sc.phase === 'morning') text(ctx, 'MORNING. THE HEARSAY.', 14, 36, 2, DIMC, '#04030a', 'left');
+    }
     // chapter cards at the turns of the week, big enough to read at a glance: at dusk the night's number (the seventh is THE LAST
     // NIGHT) and what is at stake tonight; at dawn the dawn's number
-    if (playing && (sc.phase === 'night' || sc.phase === 'morning')) {
+    if (playing && !sc.demo && (sc.phase === 'night' || sc.phase === 'morning')) {
       const nightP = sc.phase === 'night', since = nightP ? R.NIGHT_LEN - sc.left : R.MORNING_LEN - sc.left, show = nightP ? 1.15 : 1.2;      // gone before the first one is taken (1.2 s into the night)
       if (since >= 0 && since < show) {
         const big = nightP ? (sc.night >= R.NIGHTS ? 'THE LAST NIGHT' : `NIGHT ${sc.night}`) : `DAWN ${sc.night}`, k = big.length > 9 ? 4 : 5;
@@ -1138,6 +1313,7 @@
     if (sc.msg && playing) { const w = sc.msg.str.length * 12 + 16; panel(ctx, 180 - w / 2, BY - 6, w, 20); text(ctx, sc.msg.str, 180, BY, 2, sc.msg.col === '#ff7a6a' ? RED : PALE, null); }
     // the hearsay: what the village says in the morning, and the first day's warning
     if (C.hear && playing) C.hear.words.forEach(([str, x, y, k, col, ol, al]) => text(ctx, str, x, y, k, col, ol || null, al || 'center'));
+    if (sc.demo) { title(); start(bandTop(sc) - 46); }
     if (!playing) {
       const won = sc.state === 'won', ev = C.ev || { causes: {} }, cz = ev.causes || {};
       // who was taken is no longer a list of names: the twelve faces under this panel show it (band12 with E), each taken one with
@@ -1159,5 +1335,6 @@
     }
   }
 
-  window.HSPixel = { frame, cache: () => cache };
+  // teach: the move the hand would show (for the test tools); read only
+  window.HSPixel = { frame, cache: () => cache, teach: (sc) => { const m = teachMove(sc); return m ? { s: m.s.id, h: m.h.id, tip: m.tip } : null; } };
 })();
