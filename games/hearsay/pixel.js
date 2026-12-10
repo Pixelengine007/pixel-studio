@@ -421,6 +421,88 @@
       cache.set(key, keep);
     });
   }
+  // ---------- the hearsay as faces (version 17): the morning's report and the first day's warning were lines of names ("STORMED
+  // OUT: ELS ON COR, ANNA ON LOTTE, ..."). Now a pale board along the bottom: each one taken an empty window with the reason, each
+  // feud two angry faces with a red crack between them (the one who stormed out in a cold window with the red mark). The rules'
+  // own words are read for who (sc.news), so the board says exactly what the report said. ----------
+  const FW = 36, FH = 34;
+  // one face in a window, drawn once for each look it takes and copied after that
+  function faceTile(fb, C, cx, wy, cast, o) {
+    cx = Math.round(cx); const wx = cx - FW / 2, x0 = wx - 2, y0 = wy - 2, w = FW + 4, h = FH + 5, cache = C.cells || (C.cells = new Map());
+    const key = ['H', o.id, o.ramp, o.s0, o.fr, o.fs, o.eyes, o.brows, o.mouth, o.dx || 0, o.dark ? 1 : 0, o.mark ? 1 : 0].join(','), hit = cache.get(key);
+    if (hit) { for (let r = 0; r < h; r++) { const a = (y0 + r) * 360 + x0, o2 = r * w; fb.R.set(hit.R.subarray(o2, o2 + w), a); fb.S.set(hit.S.subarray(o2, o2 + w), a); fb.EM.set(hit.EM.subarray(o2, o2 + w), a); } return; }
+    fb.rect(wx - 1, wy - 1, FW + 2, FH + 2, o.fr, o.fs, 0, 1);
+    fb.rect(wx, wy, FW, FH, o.ramp, (px, py) => { const dx = (wx + FW - 1 - px) / FW, dy = (py - wy) / FH; return dx * dx + dy * dy * 1.6 < 0.3 ? Math.min(5, o.s0 + 1) : o.s0; }, 0, 1);
+    bust(fb, cx, wy + 3, cast, o);
+    fb.rect(wx - 1, wy + FH, FW + 2, 1, o.fr, o.fs, 0, 1);
+    if (o.mark) anger(fb, wx + FW - 5, wy + 3);
+    const keep = { R: new Int8Array(w * h), S: new Int8Array(w * h), EM: new Uint8Array(w * h) };
+    for (let r = 0; r < h; r++) { const a = (y0 + r) * 360 + x0; keep.R.set(fb.R.subarray(a, a + w), r * w); keep.S.set(fb.S.subarray(a, a + w), r * w); keep.EM.set(fb.EM.subarray(a, a + w), r * w); }
+    cache.set(key, keep);
+  }
+  // what the board holds, read from the rules' report. first: the first day's warning (the feuds the week starts with)
+  function hearRead(sc, first) {
+    const who = (n) => sc.v.find((p) => p.name === n), out = { taken: [], pairs: [], lines: [] };
+    if (first) { Object.keys(sc.feuds).forEach((k) => { const [a, b] = k.split(':').map((q) => sc.v[+q]); if (a && b) out.pairs.push([a, b]); }); return out; }
+    sc.news.forEach((ln) => {
+      if (ln.startsWith('TAKEN:')) ln.slice(6).replace(/\.$/, '').split(',').forEach((q) => { const m = /^\s*(\S+)(?: \((\w+)\))?\s*$/.exec(q), pp = m && who(m[1]); if (pp) out.taken.push([pp, m[2] || 'OPENED']); });
+      else if (ln.includes('STORMED OUT')) { const re = /(\w+) (?:STORMED OUT )?ON (\w+)/g; let m; while ((m = re.exec(ln))) { const a = who(m[1]), b = who(m[2]); if (a && b) out.pairs.push([a, b]); } }
+      else out.lines.push(ln);
+    });
+    return out;
+  }
+  // draws the board's faces into the picture and returns where its words go (ui() writes them)
+  function hearsay(fb, sc, C, t, first) {
+    const R = RU(), since = first ? sc.t : R.MORNING_LEN - sc.left, d = hearRead(sc, first), words = [], rows = [];
+    const INK = '#363c4a', BLUE = '#2c3c5c', REDD = '#c42636', ORG = '#c25400', GRN = '#1e7a46';
+    if (first) rows.push(['t', 'TWO TO A HOUSE BEFORE DARK.', INK], ['t', 'FEUDS: NEVER UNDER ONE ROOF', ORG], ['p']);
+    else {
+      d.lines.filter((l) => l.startsWith('NOBODY')).forEach((l) => rows.push(['t', l, GRN]));
+      if (d.taken.length) rows.push(['k']);
+      d.lines.filter((l) => l.startsWith('IT KNOCKED')).forEach((l) => wrap(l, 27).forEach((w2) => rows.push(['t', w2, BLUE])));
+      if (d.pairs.length) rows.push(['t', d.pairs.length > 1 ? 'NEW FEUDS: THEY FELL OUT' : 'A NEW FEUD: THEY FELL OUT', ORG], ['p']);
+      d.lines.filter((l) => !l.startsWith('NOBODY') && !l.startsWith('IT KNOCKED')).forEach((l) => wrap(l, 27).forEach((w2) => rows.push(['t', w2, REDD])));
+      rows.push(['g']);      // TAP TO GO ON: its room is kept from the start, so the board never jumps
+    }
+    const hOf = { t: 18, p: 51, k: 50, g: 24 }, h = rows.reduce((a, r) => a + hOf[r[0]], 0) + 12, top = sc.H - h;
+    { const r0 = RI.snow; for (let y = Math.max(0, top - 4); y < sc.H; y++) { const a = y * 360; fb.R.fill(r0, a, a + 360); fb.S.fill(y === top - 4 ? 3 : 4, a, a + 360); fb.EM.fill(1, a, a + 360); fb.ID.fill(0, a, a + 360); } }
+    let y = top + 6, nid = 30;
+    rows.forEach((r) => {
+      if (r[0] === 't') words.push([r[1], 180, y + 2, 2, r[2]]);
+      else if (r[0] === 'g') { if (since > 0.6) words.push(['TAP TO GO ON', 180, y + 6, 2, Math.sin(t * 4) > -0.3 ? BLUE : '#8a9ab8']); }
+      else if (r[0] === 'k') {
+        // the taken: an empty window with their shadow and scarf, the reason over it; each flashes red as it comes in
+        // (the word TAKEN stands left of them, in the same row: the board stays low)
+        const n = d.taken.length, sp = Math.min(54, 268 / n), gw = 68 + sp * (n - 1) + FW, left = Math.round(180 - gw / 2), xs = left + 68 + FW / 2;
+        // on a red card: the worst news of the morning is the loudest thing on the board
+        { const cx0 = Math.max(0, left - 8), cw2 = Math.min(360 - cx0, gw + 16), rr = RI.red; for (let yy = y - 3; yy < y + 47; yy++) { const a2 = yy * 360 + cx0; fb.R.fill(rr, a2, a2 + cw2); fb.S.fill(3, a2, a2 + cw2); } }
+        words.push(['TAKEN', left, y + 12, 2, '#ffffff', null, 'left']);
+        d.taken.forEach(([pp, why], i) => {
+          const rv = since - 0.1 - i * 0.06; if (rv < 0) return; const fl = rv < 0.14, cx = Math.round(xs + i * sp);      // all in before a tap can go on (0.6 s)
+          faceTile(fb, C, cx, y, CAST[pp.id], { id: nid++, dark: true, eyes: 'open', brows: '', mouth: 'flat', ramp: fl ? 'red' : 'fog', s0: 3, fr: fl ? 'red' : 'fog', fs: 1 });
+          words.push([why, cx, y + 24, 1, '#ff6470', '#18223a'], [pp.name, cx, y + 37, 1, '#ffd8d0']);
+        });
+      } else {
+        // the feuds: two angry faces, a red crack between them. In the morning they shout as they come in, and the one who stormed
+        // out sits in a cold window with the red mark (the other still has the house)
+        // each pair on a white card of its own, so four in a row still read as four pairs
+        const n = d.pairs.length, gap = 8, pw = FW * 2 + gap, sp = n > 3 ? pw + 8 : Math.min(118, 344 / n), xs = 180 - sp * (n - 1) / 2, y1 = y + 3;
+        d.pairs.forEach(([a, b], j) => {
+          const rv = since - (first ? 0.3 + j * 0.2 : 0.25 + j * 0.11); if (rv < 0) return;
+          const mid = Math.round(xs + j * sp), hot = !first && rv < 0.7, sh = hot ? ((t * 14) | 0) % 2 : 0;
+          { const mg = n > 3 ? 3 : 5, cx0 = mid - pw / 2 - mg, cw2 = pw + 2 * mg, r5 = RI.snow; for (let yy = y1 - 3; yy < y1 + 47; yy++) { const a2 = yy * 360 + cx0; fb.R.fill(r5, a2, a2 + cw2); fb.S.fill(5, a2, a2 + cw2); } }
+          [a, b].forEach((pp, k) => faceTile(fb, C, mid + (k ? 1 : -1) * (FW + gap) / 2, y1, CAST[pp.id], {
+            id: nid++, eyes: 'open', brows: 'down', mouth: hot && sh === k ? 'o' : 'flat', dx: hot ? (sh === k ? (k ? -1 : 1) : 0) : 0,
+            ramp: !first && k === 0 ? 'ice' : 'cream', s0: !first && k === 0 ? 3 : 4, fr: 'red', fs: 3, mark: !first && k === 0 }));
+          const g2 = Math.min(1, rv / 0.25), yb = y1 + 1 + Math.round((FH - 2) * g2); let ax = mid, ay = y1 + 1;
+          for (let q = 1; ay < yb; q++) { const by = Math.min(yb, ay + 5), bx = mid + (q % 2 ? 2 : -2); fb.line(ax, ay, bx, by, 'red', 4, 2, 0, 1); ax = bx; ay = by; }
+          words.push([a.name, mid - (FW + gap) / 2, y1 + 37, 1, INK], [b.name, mid + (FW + gap) / 2, y1 + 37, 1, INK]);
+        });
+      }
+      y += hOf[r[0]];
+    });
+    return { top, words };
+  }
   function treeLine(sc) { return RU().TOP + sc.OY + RU().FOREST - 10; }
   function pineTree(b, x, base, h, sh, snowy) {
     const trunk = Math.max(2, Math.round(h * 0.18));
@@ -750,6 +832,7 @@
     // the twelve as faces along the bottom (not under the morning's hearsay or the first day's warning, which sit there)
     C.bandOn = playing && !morning && !(day && sc.night === 0 && sc.intro && sc.t < 14);
     C.endBand = !playing && !ready && end;
+    C.hear = playing && (morning || !C.bandOn) && (morning || day) ? hearsay(fb, sc, C, t, !morning) : null;
     if (C.bandOn) band12(fb, sc, C, t, ev, gone, frac, night);
     else if (C.endBand) band12(fb, sc, C, t, ev, gone, frac, sc.state !== 'won', { won: sc.state === 'won', endT: sc.endT });
     if (ready) titleArt(fb, sc, C, t);
@@ -918,11 +1001,11 @@
       // after a won week the survivors stand in the lanes (see frame()): their letters go with them
       let lx = p.x, lyy = p.y + 12;
       if (sc.state === 'won' && p.state === 'home' && p.house !== null && sc.houses[p.house]) { const hh = sc.houses[p.house]; lx = hh.x + (p.slot ? 12 : -12); lyy = sc.laneY[hh.row] + 7; }
-      if (lyy > (C.endBand ? endTop(sc) - 70 : C.bandOn ? bandTop(sc) - 12 : H)) return;      // never over the band of faces or the end panel above it
+      if (lyy > (C.endBand ? endTop(sc) - 70 : C.bandOn ? bandTop(sc) - 12 : C.hear ? C.hear.top - 12 : H)) return;      // never over the band of faces or the end panel above it
       text(ctx, p.letter, lx, lyy, 1, p.state === 'home' ? PALE : '#ffffff', '#04030a');
     });
     if (sc.state === 'ready') {
-      band(ctx, 66); text(ctx, 'HEARSAY', 14, 10, 6, SNOW, '#0a0e1a', 'left'); text(ctx, 'CHAPTER ONE', 346, 34, 2, DIMC, '#04030a', 'right'); text(ctx, 'VERSION 16', 346, 52, 1, DIMC, '#04030a', 'right');
+      band(ctx, 66); text(ctx, 'HEARSAY', 14, 10, 6, SNOW, '#0a0e1a', 'left'); text(ctx, 'CHAPTER ONE', 346, 34, 2, DIMC, '#04030a', 'right'); text(ctx, 'VERSION 17', 346, 52, 1, DIMC, '#04030a', 'right');
       const y = H - 212; panel(ctx, 8, y, 344, 134);
       text(ctx, 'IT TAKES WHO SLEEPS ALONE', 180, y + 10, 2, '#ec5550', null);
       ['TAP SOMEONE, THEN A HOUSE.', 'TWO TO A HOUSE. SOME REFUSE.', 'ALL PAIRED? IT KNOCKS AT THE', 'FOREST EDGE. OLD PAIRS HOLD.', 'SEVEN NIGHTS. KEEP 6 OF 12.'].forEach((s, k) => text(ctx, s, 180, y + 34 + k * 19, 2, PALE, null));
@@ -1002,14 +1085,7 @@
     const BY = sc.laneY[3] + 24;
     if (sc.msg && playing) { const w = sc.msg.str.length * 12 + 16; panel(ctx, 180 - w / 2, BY - 6, w, 20); text(ctx, sc.msg.str, 180, BY, 2, sc.msg.col === '#ff7a6a' ? RED : PALE, null); }
     // the hearsay: what the village says in the morning, and the first day's warning
-    if ((sc.phase === 'morning' || (sc.phase === 'day' && sc.night === 0 && sc.intro && sc.t < 14)) && playing) {
-      const rows = [];
-      sc.news.forEach((s) => { const col = s.startsWith('TAKEN') ? RED : s.startsWith('STORMED') || s.includes('STORMED OUT') ? ORANGE : s.startsWith('IT KNOCKED') ? SNOW : PALE; wrap(s, 27).forEach((l) => rows.push([l, col])); });
-      if (sc.phase === 'morning' && sc.left < R.MORNING_LEN - 0.6) rows.push(['', PALE], ['TAP TO GO ON', Math.sin(t * 4) > -0.3 ? GOLD : '#aa6010']);
-      const ph = rows.length * 18 + 16, py = Math.min(BY + 2, H - 10 - ph);
-      panel(ctx, 8, py, 344, ph);
-      rows.forEach(([s, col], k) => text(ctx, s, 180, py + 10 + k * 18, 2, col, null));
-    }
+    if (C.hear && playing) C.hear.words.forEach(([str, x, y, k, col, ol, al]) => text(ctx, str, x, y, k, col, ol || null, al || 'center'));
     if (!playing) {
       const won = sc.state === 'won', ev = C.ev || { causes: {} }, cz = ev.causes || {};
       // who was taken is no longer a list of names: the twelve faces under this panel show it (band12 with E), each taken one with
