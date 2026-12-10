@@ -176,7 +176,8 @@
       b.put(px, py, ramp, base + (s > 0.35 ? 2 : s > -0.4 ? 1 : 0), id, em);
     }
   }
-  function ring(b, x, y, r, ramp, sh) { const n = Math.max(12, Math.round(r * 3.2)); for (let i = 0; i < n; i++) { const a = i / n * TAU; b.put(x + Math.cos(a) * r, y + Math.sin(a) * r, ramp, sh, 0, 1); } }
+  function ring(b, x, y, r, ramp, sh) { const n = Math.max(12, Math.ceil(r * TAU * 1.5));      // enough points for an unbroken line (r * 3.2 left a gap every 2 px: a dotted ring)
+    for (let i = 0; i < n; i++) { const a = i / n * TAU; b.put(x + Math.cos(a) * r, y + Math.sin(a) * r, ramp, sh, 0, 1); } }
   function shadow(b, x, y, rx, ry) { for (let py = Math.ceil(y - ry); py <= y + ry; py++) { if (py < 0 || py >= b.H) continue; for (let px = Math.ceil(x - rx); px <= x + rx; px++) { if (px < 0 || px >= b.W) continue; const nx = (px - x) / rx, ny = (py - y) / ry, i = py * b.W + px; if (nx * nx + ny * ny <= 1 && b.ID[i] === 0 && b.EM[i] === 0 && b.S[i] > 0) b.S[i] -= 1; } } }
   // a drawing kit for one scale: world units in, pixels out. (ox, oy) is the pixel of world (0, 0); K pixels to a world unit
   function kit(b, ox, oy, K) {
@@ -409,7 +410,8 @@
     if (tailOn) for (let k = 0; k < 24; k++) { const life = (t * (0.35 + hash(k, 121) * 0.3) + hash(k, 122)) % 1, x = HX0 + hash(k, 123) * (HX1 - HX0) + Math.sin(t * 2 + k) * 4, y = YB + 80 - life * 70; g.rect(x, y, 1 / K + 0.5, 1 / K + 0.5, 'fire', life < 0.5 ? 5 : 4, 0, 1); }
     // it: seated in a lit row, in plain view; in the dark only its eyes, only when it is loose and almost on you; risen over you when it has you
     // the door: a ring of light grows as you hold still at it; when you win it swings open and the cockpit's instruments light the aisle
-    if (sc.open > 0 && !won) { const n = Math.max(3, Math.round(sc.open / 2 * 28)); for (let i = 0; i < n; i++) { const a = -TAU / 4 + i / 28 * TAU; g.rect(AX + Math.cos(a) * 15 - 0.5, Y0 + 8 + Math.sin(a) * 15 - 0.5, 1, 1, 'sp3', 4, 0, 1); } }
+    if (sc.open > 0 && !won) {      // the door's progress: a dim green track, filled clockwise from the top in pale green as you hold still (it was 28 loose dots that read as a pattern, not a timer)
+      const N = 240, f = Math.min(1, sc.open / sc.C.DOOR); for (let i = 0; i < N; i++) { const a = -TAU / 4 + i / N * TAU, on = i < f * N; g.rect(AX + Math.cos(a) * 13 - 0.55, Y0 + 10 + Math.sin(a) * 13 - 0.55, 1.1, 1.1, 'sp3', on ? 4 : 0, 0, on ? 1 : 0); } }      // r 13 about the door spot, so its top (where the fill starts) clears the bulkhead
     if (won && !shut) {
       g.rect(AX0 - 6, Y0 - 17, AX1 - AX0 + 12, 12, 'deep', 0, 0, 0);
       for (let k = 0; k < 14; k++) g.rect(AX0 - 4 + hash(k, 131) * (AX1 - AX0 + 6), Y0 - 16 + hash(k, 132) * 9, 1.2, 1, hash(k, 133) > 0.5 ? 'sp3' : 'gold', 4 + (Math.sin(t * 3 + k) > 0.6 ? 1 : 0), 0, 1);      // the instruments, still lit
@@ -422,7 +424,7 @@
     if (Math.abs(P.th) > 0.05) C.walk += dt * 4.5 * Math.abs(P.th);
     if (!shut) g.shadow(AX, py + 4, 9, 4);
     if (!shut) you(g, AX, py, { id: 2, walk: Math.abs(P.th) > 0.05 || atDoorOut ? C.walk + (atDoorOut ? sc.endT * 4 : 0) : undefined, breath: Math.floor(t * 1.3) & 1, flash: caught && sc.endT < 1.2 && Math.floor(t * 12) % 2 === 0 });
-    if (caught) { const k = Math.min(1, sc.endT / 0.7), e = 1 - (1 - k) * (1 - k); thingRisen(g, AX, P.y + 1.6 * e, { id: 3 }); g.ring(AX, P.y - 2, 22 - 6 * e, 'red', 4); }      // it leans down onto you and the ring closes in, so the held moment still moves
+    if (caught) { const k = Math.min(1, sc.endT / 0.7), e = 1 - (1 - k) * (1 - k); thingRisen(g, AX, P.y + 1.6 * e, { id: 3 }); g.ring(AX, P.y - 2, 22 - 6 * e, 'red', 4); g.ring(AX, P.y - 2, 22 - 6 * e - 0.45, 'red', 2); }      // it leans down onto you and the ring closes in, so the held moment still moves
     else if ((end || itLit) && !won) { const x = ITX[side], y = rowY(ir) + 14; g.shadow(x, y + 3, 11, 5); thingSeated(g, x, y, { id: 3, t, red: near && playing }); }
     else if (itLit) { const x = ITX[side], y = rowY(ir) + 14; g.shadow(x, y + 3, 11, 5); thingSeated(g, x, y, { id: 3, t, red: false }); }
     else if (!it.frozen && Math.abs(it.y - P.y) < 46 && playing) { const ph = (t * 0.7 + it.moves * 0.37) % 1, shut = ph < 0.06, half = ph < 0.1;      // its eyes in the dark, blinking now and then: a blink is what tells you they are eyes
@@ -629,7 +631,8 @@
       else if (t < 5.5 && sc.itVisible() && it.moves === 0 && !(cache && cache.zoomed)) rows.push([`THAT IS IT, IN ROW ${ir + 1}`, RED], ['IT ONLY MOVES IN THE DARK', PALE], [touch ? 'DRAG UP TO WALK FORWARD' : 'UP ARROW WALKS FORWARD', PALE]);
       else if (!sc.firstMove) rows.push([touch ? 'DRAG UP TO WALK. SMOKE COMES' : 'PRESS UP. THE SMOKE COMES', PALE]);
       else if (sc.itVisible() && ir === my) rows.push(['IT IS IN YOUR ROW. GO', RED], ['THE LIGHT HOLDS IT', PALE]);
-      else if (sc.flicker(my)) rows.push(['YOUR LIGHT IS GOING. MOVE', ORANGE]);
+      else if (P.y < Y0 + 14 && sc.open < C.DOOR && (sc.flicker(my) || sc.smokeY - P.y < 70)) rows.push(['HOLD STILL AT THE DOOR', GREEN], sc.flicker(my) ? [sc.calls > 0 ? (touch ? 'LIGHT GOING: TAP YOUR ROW' : 'LIGHT GOING: CLICK YOUR ROW') : 'YOUR LIGHT IS GOING', ORANGE] : ['THE SMOKE IS ON YOU', RED]);      // at the door MOVE or UP was wrong: stepping off drains the door
+      else if (sc.flicker(my)) rows.push(['YOUR LIGHT IS GOING', ORANGE], [sc.calls > 0 ? (touch ? 'FIND LIGHT, OR TAP A ROW' : 'FIND LIGHT, OR CLICK A ROW') : 'FIND LIGHT', PALE]);      // MOVE alone sent a first-timer up into the dark row it had crept into
       else if (sc.smokeY - P.y < 70) rows.push(['THE SMOKE IS ON YOU. UP', RED]);
       else if (P.y < Y0 + 14 && sc.open < C.DOOR) rows.push(['HOLD STILL AT THE DOOR', GREEN]);
       else if (!sc.itVisible() && !sc.passed && it.moves > 0 && !sc.lit(my) && t < 40) rows.push(['IN THE DARK, AND IT IS LOOSE', RED], [sc.calls > 0 ? 'FIND LIGHT, OR TAP A ROW' : 'FIND LIGHT', PALE]);
