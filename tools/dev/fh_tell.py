@@ -1,4 +1,4 @@
-# Usage: python3 tools/dev/fh_tell.py LOOK ODDS [out-prefix]      e.g.  fh_tell.py 3 none,shadow,still,stare,float,hands /home/claude/shots/tell
+# Usage: python3 tools/dev/fh_tell.py LOOK ODDS [out-prefix]      e.g.  fh_tell.py 3 none,shadow,still,stare,wet,hands /home/claude/shots/tell
 # Since 10 Dec 2026 the other caller must look exactly like a guest but for one oddity: run this after any change to the picture. 'none' must give 0 frames.
 # Is anything but its oddity different? Two copies of pixel.js draw, every frame, the very same moment of one game: copy A with a real guest standing at floor 5,
 # copy B with the other caller there, dressed as that guest (same look, same id so the same breath and blink phases). Their pixels are compared frame by frame

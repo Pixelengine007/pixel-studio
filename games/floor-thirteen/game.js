@@ -16,7 +16,7 @@
   const ACC = 240, VMAX = 150, BRAKE = 300, SNAP = 8, LEVEL = 5;                    // car motion: it takes about a floor to stop from full speed
   const GUESTS = 6, PATIENCE = 35, FIRST = 45, WALKOFFS = 2, DAWN = 170, SPAWN = 6, WAITING = 1;  // the night; the first guest waits longer while you learn the lever. 10 Dec 23:31, his "give me more time with picking up the guest en not to many guest at ones": one guest waiting at a time (was two), a gap after each pickup, patience 35 s (was 22; the first 45, was 32)
   const TAP = 0.22, DRAG = 6, REACH = 66, OPENT = 0.6, DOOR = 4.0, SETTLE = 0.5;    // input and the gate; taps are ignored for a moment after a start; DOOR: how long you may look at it before it opens the gate itself (2.2 s while the lamp told it, 3.0 s when only looking told it, 4.0 s since 23:31)
-  const ODD = ['shadow', 'still', 'stare', 'float', 'hands'], EASY = ['float', 'hands', 'shadow'];      // what is off about it tonight; the first night of a visit draws from the plainest three
+  const ODD = ['shadow', 'still', 'stare', 'wet', 'hands'], EASY = ['wet', 'hands', 'shadow'];      // what is off about it tonight (wet from the rain since 11 Dec; its feet off the floor before, too hard to see); the first night of a visit draws from the plainest three
   const fy = (f) => Y0 - f * FH;
   window.FTRules = { FLOORS, FH, Y0, GUESTS, WALKOFFS, DAWN, DOOR, OPENT, VMAX, REACH, ODD, fy };
 

@@ -102,3 +102,6 @@ Mood: an old grand hotel at three in the morning. The lift is the one warm thing
 
 ## 11 Dec 2026, 13:25: the zoom moves every frame
 - On his "still not smooth very glitchy": the zoom and the close look are continuous (a new scale every frame, eased, the frame drawn at the drawing just below and enlarged up to a fifth on the canvas while it moves); the hotel is drawn at nine scales a fifth apart (1, 1.21, 1.46, 1.77, 2.14, 2.6, 3.14, 3.8, 4.6), the far side at three and resampled to the exact scale; no drawing is made while the view moves; the start screen draws only the front. Measured with `tools/dev/fh_smooth.py`.
+
+## 11 Dec 2026, 16:26: wet instead of floating
+- On "do something els than floating": the copy has come in from the rain. Drops run off its fingertips and its coat hem (white 3 tail, white 5 head, a splash 1.5 units wide), and a puddle spreads where it stands (water ramp, rx 3 to 9.5 units over six seconds, the lit doorway mirrored in fire 4 and white 4, a glint). Drawn only at 2.7x and closer. The floating feet are gone (`upQ`).
