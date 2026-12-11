@@ -105,3 +105,6 @@ Mood: an old grand hotel at three in the morning. The lift is the one warm thing
 
 ## 11 Dec 2026, 16:26: wet instead of floating
 - On "do something els than floating": the copy has come in from the rain. Drops run off its fingertips and its coat hem (white 3 tail, white 5 head, a splash 1.5 units wide), and a puddle spreads where it stands (water ramp, rx 3 to 9.5 units over six seconds, the lit doorway mirrored in fire 4 and white 4, a glint). Drawn only at 2.7x and closer. The floating feet are gone (`upQ`).
+
+## 11 Dec 2026, 19:01: the end screen shows what was off
+- On "review and improve the game": `oddInset()` draws a 200 x 128 picture in a gold frame above the end panel whenever it rang that night: a panelled wall, two lit doorways, the carpet, a guest and it in the same clothes at 3x, the oddity drawn as at the gate (drops and puddle, long fingers, no shadows, eyes on you, frozen beside a guest who breathes), labelled A GUEST and IT. The win headline is ALL HOME BY DAWN.

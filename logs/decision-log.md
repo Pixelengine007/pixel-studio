@@ -1358,3 +1358,13 @@ Review: thumbnails of the same scripted film on look 3 and look 4 (ride, storm, 
 - **Checked**: `fh_tell.py 3 none` 0 of 399 frames (nothing else gives it away), `wet` 252 frames differ, all of them the drops and the puddle; whole nights with the wet copy forced, drawn frame by frame (intended and looker win, naive lets it in, no page errors); bot test (idle, spam, hold, random lose; intended 100%); touch check 9 of 9; the built page on three screens.
 - Published to both pages (versions 1797003582-8152 and 1797003583-c531; sha256 55e7263f…). It waits for his verdict by play.
 
+## 11 Dec 2026, 19:30 — Floor Thirteen: review and improve (his "review and improve the game", 19:01, with the first page open)
+- **Read as** his standing meaning: find the errors, make what is there smoother and clearer, no new rule.
+- **Reviewed**: stills of every stage of a night at phone size (`fh_shots.py`), each oddity drawn beside the guest it copies at true phone size (`fh_tell.py`), the end screens after a lost and a won night for every oddity, whole nights, the zooms (done this afternoon).
+- **Found and changed**:
+  - *A loss did not teach.* The end panel named what was off (IT WAS DRIPPING WET) but never showed it, and the floating feet had shown that a name alone does not tell a player what to look for next time. Now, whenever it rang that night, a framed picture stands above the panel: A GUEST and IT side by side in the same clothes on a landing, as they stood at the gate, the one difference drawn and moving (the drops and the puddle, the long fingers, the missing shadow on the doorway, the eyes on you, the stillness beside a guest who breathes, blinks and sways). Picture only; the rules and the panel's lines unchanged.
+  - *The win headline read as a breakdown.* THE LIFT IS DOWN is now ALL HOME BY DAWN.
+- **Looked at and left**: the four other oddities at phone size (the missing shadow, the long fingers and the eyes can be found when you look; the stillness needs a few seconds of watching, which is what it is for); the frame rate on a slow phone (about 10 frames a second on a processor slowed four times, told to him this afternoon; no cheap change found that keeps the picture exactly).
+- **Checked**: `fh_tell.py 3 none` 0 of 399 frames; the end screens for all five oddities, lost and won, without errors; bot test (idle, spam, hold, random lose; intended 100%); touch check 9 of 9; the built page on three screens.
+- Published to both pages (versions 1797013518-e94d and 1797013519-5037; sha256 d588d326…). It waits for his verdict by play.
+

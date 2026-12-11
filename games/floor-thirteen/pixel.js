@@ -1055,12 +1055,14 @@
     const blinkOf = (k) => ((t * 0.31 + k * 0.173) % 1) < 0.035, breathOf = (k) => ((t * 0.42 + k * 0.29) % 1) < 0.45;
     const shadowQ = (q, x, y, rx, ry) => { if (!oddOf(q, 'shadow')) g.shadow(x, y, rx, ry); }, idQ = (q) => (isF(q) ? 28 : 20 + q.id);
     // the 'wet' oddity (since 11 Dec, "do something els than floating"): it has come in from the rain, and every guest comes from a dry room. Drops run off its fingers and its coat, and where it stands a puddle spreads on the carpet
-    const puddleQ = (q, x, yF, st) => { if (!oddOf(q, 'wet') || st < 0) return null; const e = clamp(st / 6, 0, 1), rx = 3 + 6.5 * e * (2 - e), ry = rx * 0.22;
-      g.ell(x + 0.6, yF - 0.6, rx, ry, 'water', (px, py, nx, ny) => (ny > 0.5 ? 5 : ny > 0.1 ? 4 : 3)); return () => { g.rect(x + 0.6 - rx * 0.62, yF - 0.6 - ry * 0.55, rx * 0.7, 0.32, 'fire', 4); g.rect(x + 0.6 - rx * 0.4, yF - 0.6 - ry * 0.55 + 0.32, rx * 0.42, 0.26, 'white', 4); if (Math.sin(t * 3.1 + x) > -0.2) g.rect(x + 0.6 + rx * 0.62, yF - 0.6 + ry * 0.15, 0.4, 0.3, 'white', 5); }; };      // the sheen goes on after the shadow: the lit doorway behind it, mirrored in the water, and a glint
-    const dripsQ = (q, x, yF, lean, wave) => { if (!oddOf(q, 'wet') || K < 2.7) return; const c = castOf(q), bw = c.bw || 1, bh = c.bh || 1;
+    const puddleAt = (gk, x, yF, st) => { const e = clamp(st / 6, 0, 1), rx = 3 + 6.5 * e * (2 - e), ry = rx * 0.22;
+      gk.ell(x + 0.6, yF - 0.6, rx, ry, 'water', (px, py, nx, ny) => (ny > 0.5 ? 5 : ny > 0.1 ? 4 : 3)); return () => { gk.rect(x + 0.6 - rx * 0.62, yF - 0.6 - ry * 0.55, rx * 0.7, 0.32, 'fire', 4); gk.rect(x + 0.6 - rx * 0.4, yF - 0.6 - ry * 0.55 + 0.32, rx * 0.42, 0.26, 'white', 4); if (Math.sin(t * 3.1 + x) > -0.2) gk.rect(x + 0.6 + rx * 0.62, yF - 0.6 + ry * 0.15, 0.4, 0.3, 'white', 5); }; };      // the sheen goes on after the shadow: the lit doorway behind it, mirrored in the water, and a glint
+    const puddleQ = (q, x, yF, st) => (!oddOf(q, 'wet') || st < 0 ? null : puddleAt(g, x, yF, st));
+    const dripsAt = (gk, x, yF, lean, wave, c, seed) => { const bw = c.bw || 1, bh = c.bh || 1;
       [[-4.55, -7.6, 0.71, 0], [4.55, -7.6, 0.83, 0.45], [-1.6, -8.2, 0.97, 0.2]].forEach(([dx, dy, per, ph]) => { if (wave !== undefined && dx < -4) return;      // fingertips, the hem of the coat; not the hand that waves
-        const p = (((t + ph * per + q.id * 0.13) % per) + per) % per / per, xs = x + (dx + (dx * dx > 9 ? (lean || 0) * 0.9 : 0)) * bw, y0 = yF + dy * bh, yf = yF - 0.25;
-        if (p < 0.85) { const a = p / 0.85, yy = y0 + (yf - y0) * a * a; g.rect(xs - 0.15, yy - 0.95, 0.3, 0.6, 'white', 3); g.rect(xs - 0.22, yy - 0.42, 0.44, 0.42, 'white', 5); } else g.rect(xs - 0.75, yf - 0.24, 1.5, 0.24, 'white', 4); }); };      // a drop, a fall that quickens, a splash
+        const p = (((t + ph * per + seed * 0.13) % per) + per) % per / per, xs = x + (dx + (dx * dx > 9 ? (lean || 0) * 0.9 : 0)) * bw, y0 = yF + dy * bh, yf = yF - 0.25;
+        if (p < 0.85) { const a = p / 0.85, yy = y0 + (yf - y0) * a * a; gk.rect(xs - 0.15, yy - 0.95, 0.3, 0.6, 'white', 3); gk.rect(xs - 0.22, yy - 0.42, 0.44, 0.42, 'white', 5); } else gk.rect(xs - 0.75, yf - 0.24, 1.5, 0.24, 'white', 4); }); };      // a drop, a fall that quickens, a splash
+    const dripsQ = (q, x, yF, lean, wave) => { if (oddOf(q, 'wet') && K >= 2.7) dripsAt(g, x, yF, lean, wave, castOf(q), q.id); };
     const wallShadow = (id, ox, oy) => { const bx = fb.box[id]; if (!bx) return; const dx = Math.round(ox * K), dy = Math.round(oy * K), S8 = fb.S, E8 = fb.EM, D8 = fb.ID, M = C.wsm || (C.wsm = new Uint8Array(W * H)), list = C.wsl || (C.wsl = []); list.length = 0;      // the caller's shadow thrown on the doorway behind it by the light from the shaft: everyone has one, or nearly everyone
       for (let py = bx[1]; py <= bx[3]; py++) for (let px = bx[0], i = py * W + bx[0]; px <= bx[2]; px++, i++) { if (D8[i] !== id) continue; const tx = px - dx, ty = py + dy; if (tx < 0 || tx >= W || ty < BY || ty >= H) continue; const j = ty * W + tx; if (D8[j] !== 0 || M[j] || E8[j] === 2) continue; M[j] = 1; list.push(j); }
       for (let k = 0; k < list.length; k++) { const j = list[k]; M[j] = 0; S8[j] = Math.max(0, S8[j] - 2); } };
@@ -1175,6 +1177,25 @@
     const shk = Math.max(sc.shake || 0, scare && st >= 0.95 && st < 1.25 ? 2.6 : 0, 1.2 * Math.max(0, 1 - (t - (C.vshakeT === undefined ? -9 : C.vshakeT)) / 0.22));
     if (shk > 0.5) { const dx = Math.round(Math.sin(t * 61) * shk * 0.9 * K), dy = Math.round(Math.cos(t * 47) * shk * 0.9 * K); if (dx || dy) { const tmp = C.tmp || (C.tmp = new Uint32Array(o32.length)); tmp.set(o32); for (let y = BY; y < H; y++) { const sy = clamp(y - dy, BY, H - 1) * W; for (let x = 0; x < W; x++) o32[y * W + x] = tmp[sy + clamp(x - dx, 0, W - 1)]; } } }
     drawFront(fl, o32);
+    // what was off, shown (11 Dec, "review and improve"): above the end panel's line, a guest and it in the same clothes on a landing, as they stood at the gate; the one thing that differs is the only thing drawn differently
+    function oddInset(o32) {
+      if (!end || C.zc || !(it.rings > 0) || ['shadow', 'still', 'stare', 'wet', 'hands'].indexOf(it.odd) < 0 || !(sc.endT > (sc.state === 'lost' && /^IT /.test(sc.why || '') ? 2.5 : 0.5))) return null;
+      const IW = 200, IH = 128, ix0 = (W - IW) >> 1, iy0 = H - 180 - IH; if (iy0 < BY + 8) return null;
+      const B = C.inB || (C.inB = Buf(IW, IH, true)); B.R.fill(-1); B.S.fill(0); B.EM.fill(0); B.ID.fill(0); B.box = {};
+      const KI = 3, gI = kit(B, IW / 2, IH - 9, KI), odd = it.odd, c = CAST[it.look % CAST.length];
+      gI.rect(-34, -44, 68, 45, 'wood', 1);      // the landing: a panelled wall, a lit doorway behind each of them, the carpet
+      [-16, 16].forEach((x) => { gI.rect(x - 6.5, -30, 13, 30, 'fire', 3); gI.rect(x - 7.5, -31, 15, 1, 'wood', 3); gI.rect(x - 7.5, -31, 1, 31, 'wood', 3); gI.rect(x + 6.5, -31, 1, 31, 'wood', 3); });
+      gI.rect(-34, 0, 68, 3.2, 'red', 2); gI.rect(-34, 0, 68, 0.5, 'red', 4);
+      [[-16, 1, false], [16, 2, true]].forEach(([x, id, isIt]) => { const has = (o) => isIt && odd === o, still = has('still'), lean = still ? 0 : Math.sin(t * 0.8 + id * 1.7) * 0.35;
+        const sheen = has('wet') ? puddleAt(gI, x, 0, 6) : null; if (!has('shadow')) gI.shadow(x, -1, 7, 2); if (sheen) sheen();
+        mini(B, gI.X(x), gI.Y(0), c, { K: KI, id, side: -1, blink: still ? false : ((t * 0.31 + id * 0.173) % 1) < 0.035, breath: still ? false : ((t * 0.42 + id * 0.29) % 1) < 0.45, lean, look: has('stare') ? 0 : Math.sin(t * 0.9 + id * 2.3) > 0.8 ? -0.6 : 1, claw: has('hands'), expr: 'calm' });
+        if (!has('shadow')) { const bx = B.box[id]; if (bx) { const dx = Math.round(2.6 * KI), dy = Math.round(0.6 * KI), M = new Uint8Array(IW * IH);      // its shadow on the doorway behind, as at the gate
+          for (let py = bx[1]; py <= bx[3]; py++) for (let px = bx[0]; px <= bx[2]; px++) { if (B.ID[py * IW + px] !== id) continue; const tx = px - dx, ty = py + dy; if (tx < 0 || tx >= IW || ty < 0 || ty >= IH) continue; const j = ty * IW + tx; if (B.ID[j] !== 0 || M[j] || B.EM[j] === 2) continue; M[j] = 1; B.S[j] = Math.max(0, B.S[j] - 2); } } }
+        if (has('wet')) dripsAt(gI, x, 0, lean, undefined, c, 2); });
+      const GD = COL32[RI.gold * 6 + 4];
+      for (let y = -2; y < IH + 2; y++) for (let x = -2; x < IW + 2; x++) { const sx = ix0 + x, sy = iy0 + y; if (sx < 0 || sx >= W || sy < 0 || sy >= H) continue;
+        if (x < 0 || y < 0 || x >= IW || y >= IH) { o32[sy * W + sx] = GD; continue; } const k = y * IW + x, r = B.R[k]; if (r >= 0) o32[sy * W + sx] = COL32[r * 6 + (B.EM[k] === 2 ? 0 : B.S[k])]; }      // a gold frame round it
+      return { ix0, iy0, IW, IH }; }
     function drawFront(fl, o32) { const opening = playing && C.open !== undefined && t - C.open < 0.65, closing = end && C.close !== undefined && t >= C.close, FS = C.facades || (C.facades = {}), front = (m) => (FS[m] && FS[m].H === H ? FS[m] : (FS[m] = buildFacade(H, m)));
       if (end && C.frontMode) front(C.frontMode);      // drawn during the close-up's last moment, so the closing never waits on it
       if (sc.state === 'ready' || opening || closing) { const mode = closing ? C.frontMode : 'night', Fc = front(mode), tc = closing ? t - C.close : 0, d = opening ? Math.round(Math.pow((t - C.open) / 0.65, 2) * 200) : closing ? Math.round(Math.pow(1 - Math.min(1, tc / 0.6), 2) * 200) : 0, RS = mode === 'dawn' ? null : C.rsp, MID = 180;      // the hotel's front: the title picture; it opens down the middle, and shuts again when the night is over
@@ -1186,6 +1207,7 @@
           o32[sy * W + x] = lut[r * 6 + (sh < 0 ? 0 : sh > 5 ? 5 : sh)]; }
         if (mode === 'dawn' && !d) { const bc = COL32[DA * 6 + 1]; for (let k = 0; k < 5; k++) { const bx = Math.round(((t * (14 + k * 3) + k * 83) % 420) - 30), by = Math.round(BY + 26 + k * 19 + Math.sin(t * 1.1 + k * 2) * 5), up = Math.floor(t * 5 + k) % 2 ? -1 : 1;      // birds over the roofs
             [[-2, up], [-1, 0], [0, 0], [1, 0], [2, up]].forEach(([ox, oy]) => { const px = bx + ox, py = by + oy; if (px < 0 || px >= W || py < BY || py >= H) return; const rr = Fc.R[py * W + px]; if (rr === DA || rr === DB) o32[py * W + px] = bc; }); } } } }
+    C.inset = oddInset(o32);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.putImageData(C.img, 0, 0);
     if (C.zc) { const z = C.zc, oc = C.oc || (C.oc = document.createElement('canvas')); if (oc.width !== W || oc.height !== H) { oc.width = W; oc.height = H; C.ocx = oc.getContext('2d'); }
@@ -1237,7 +1259,8 @@
     } else if (sc.endT > (sc.state === 'lost' && /^IT /.test(sc.why || '') ? 2.5 : 0.5)) {      // when it got in, the panel waits until the view has stepped out
       const won = sc.state === 'won', y = H - 150;
       panel(ctx, 14, y - 14, 332, 146);
-      text(ctx, won ? 'THE LIFT IS DOWN' : 'THE NIGHT IS OVER', 180, y, 3, won ? GREEN : RED, null);
+      text(ctx, won ? 'ALL HOME BY DAWN' : 'THE NIGHT IS OVER', 180, y, 3, won ? GREEN : RED, null);      // (it said THE LIFT IS DOWN, which reads as broken)
+      if (C.inset) { const q = C.inset; text(ctx, 'A GUEST', q.ix0 + q.IW / 2 - 48, q.iy0 + 6, 2, '#ffffff', null); text(ctx, 'IT', q.ix0 + q.IW / 2 + 48, q.iy0 + 6, 2, RED, null); }      // over the two of them
       text(ctx, won ? 'TOMORROW IT RINGS AGAIN' : sc.why, 180, y + 32, 2, '#ffffff', null);
       const ODDL = { shadow: 'IT HAD NO SHADOW', still: 'IT NEVER BREATHED OR BLINKED', stare: 'ITS EYES NEVER LEFT YOU', wet: 'IT WAS DRIPPING WET', hands: 'ITS FINGERS WERE TOO LONG' }[it.odd] || '';
       text(ctx, `GUESTS ${sc.served}/${RU.GUESTS}  LOST ${sc.walked}  TIME ${Math.round(sc.t)}S`, 180, y + 58, 2, PALE, null);
