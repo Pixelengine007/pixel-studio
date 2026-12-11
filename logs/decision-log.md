@@ -1399,3 +1399,8 @@ Review: thumbnails of the same scripted film on look 3 and look 4 (ride, storm, 
 - **Checked**: the rendered night peaks at 0.24 with no clipping; `fh_tell.py 3 none` 0 of 399 frames; bot test (idle, spam, hold, random lose; intended 100%); touch check 9 of 9; the built page on three screens. All sound synthesized in code (original).
 - Published to both pages (versions 1797019958-26bd and 1797019959-414e; sha256 9c520f8f…). It waits for his verdict by play.
 
+## 11 Dec 2026, 21:30 — Floor Thirteen: review and improve, fifth pass (his "review and improve the game", 21:14): nothing changed, one proposal
+- **Looked at**: where frames spend memory (a sampling heap profile of play: almost nothing kept per frame, garbage collection 1–3 % of the time, so no hitches from it); which moments are slowest (the close look at a gate about a tenth heavier than the plain close-up, no single bad moment); the copy's arrival in step with the new door creak (its stand-in steps out 0.6 s after its bell, as a guest does); the four other oddities at phone size again.
+- **Decision: no change.** Nothing found that would make the game better rather than only different; changing it anyway would be churn. Said so to him plainly.
+- **The weakness that remains is a rule, so it is his**: every night is as hard as the first (`ft_wild.py`: the intended, rough and looker players win 30 of 30), so the second question, does it stay fun, is not answered. Proposed for his yes: each night won in a row is a little harder (the copy may wear any of the five oddities, the subtler ones too; it rings sooner; guests wait a few seconds less), and a loss starts again at night one. Not built.
+
