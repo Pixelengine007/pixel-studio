@@ -14,8 +14,8 @@
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const FLOORS = 12, FH = 40, Y0 = 580, SX0 = 150, SX1 = 210, CW = 54, CH = 34;      // floors 1..12 above the lobby (0); the shaft; the car
   const ACC = 240, VMAX = 150, BRAKE = 300, SNAP = 8, LEVEL = 5;                    // car motion: it takes about a floor to stop from full speed
-  const GUESTS = 6, PATIENCE = 22, FIRST = 32, WALKOFFS = 2, DAWN = 170, SPAWN = 7, WAITING = 2;  // the night; the first guest waits longer while you learn the lever
-  const TAP = 0.22, DRAG = 6, REACH = 66, OPENT = 0.6, DOOR = 3.0, SETTLE = 0.5;    // input and the gate; taps are ignored for a moment after a start; DOOR: how long you may look at it before it opens the gate itself (2.2 s while the lamp told it)
+  const GUESTS = 6, PATIENCE = 35, FIRST = 45, WALKOFFS = 2, DAWN = 170, SPAWN = 6, WAITING = 1;  // the night; the first guest waits longer while you learn the lever. 10 Dec 23:31, his "give me more time with picking up the guest en not to many guest at ones": one guest waiting at a time (was two), a gap after each pickup, patience 35 s (was 22; the first 45, was 32)
+  const TAP = 0.22, DRAG = 6, REACH = 66, OPENT = 0.6, DOOR = 4.0, SETTLE = 0.5;    // input and the gate; taps are ignored for a moment after a start; DOOR: how long you may look at it before it opens the gate itself (2.2 s while the lamp told it, 3.0 s when only looking told it, 4.0 s since 23:31)
   const ODD = ['shadow', 'still', 'stare', 'float', 'hands'], EASY = ['float', 'hands', 'shadow'];      // what is off about it tonight; the first night of a visit draws from the plainest three
   const fy = (f) => Y0 - f * FH;
   window.FTRules = { FLOORS, FH, Y0, GUESTS, WALKOFFS, DAWN, DOOR, OPENT, VMAX, REACH, ODD, fy };
@@ -109,7 +109,7 @@
       // ---------- the night: guests ring, wait, walk off ----------
       this.dawnLeft = DAWN - this.t;
       if (this.dawnLeft <= 0) { this.finish(false, 'DAWN. THE NIGHT IS OVER'); return; }
-      this.spawnT -= dt;
+      if (this.waiting().length < WAITING) this.spawnT -= dt;      // the next guest's clock runs only while nobody is waiting: a gap of SPAWN seconds after each pickup
       if (this.spawnT <= 0 && this.spawned < GUESTS && this.waiting().length < WAITING) {
         this.spawnT = SPAWN; const floor = this.freeFloor([this.rider ? this.rider.dest : -1]);
         let dest = 0; if (this.rand() < 0.45) { dest = this.freeFloor([floor]); }      // most go down to the lobby, some to another floor

@@ -67,7 +67,11 @@ with serve_repo() as base, sync_playwright() as p:
     print('it rings', sc()); page.screenshot(path=f'{OUT}/{W}_it.png')
     page.evaluate("(() => { const s = window.__studio.game.scene.scenes[0]; s.car.y = 580 - s.it.floor * 40; s.car.v = 0; })()"); page.wait_for_timeout(1500)
     print('at its gate', sc()); page.screenshot(path=f'{OUT}/{W}_gate.png')
-    page.wait_for_timeout(2300); s = sc(); expect('it opens the gate after %.1f s level with it' % page.evaluate('window.FTRules ? window.FTRules.DOOR : 2.2'), s['st'] == 'lost', str(s)); page.screenshot(path=f'{OUT}/{W}_lost.png')      # DOOR: 2.2 s while the lamp told it, 3.0 s since 10 Dec (time to look)
+    door = page.evaluate('window.FTRules ? window.FTRules.DOOR : 2.2'); t0 = page.evaluate('window.__studio.game.scene.scenes[0].t')
+    for _ in range(60):      # wait on the game's own clock (a slow page runs its clock slower than the wall's), at most 12 s
+        page.wait_for_timeout(200); s = sc()
+        if s['st'] != 'playing' or page.evaluate('window.__studio.game.scene.scenes[0].t') - t0 > door + 1.5: break
+    expect('it opens the gate after %.1f s level with it' % door, s['st'] == 'lost', str(s)); page.screenshot(path=f'{OUT}/{W}_lost.png')      # DOOR: 2.2 s while the lamp told it, 3.0 s since 10 Dec (time to look)
     # restart with a tap, then stage the win: six served, at the lobby, tap
     page.wait_for_timeout(1400); down(cx, cy); up(); page.wait_for_timeout(700)
     s = sc(); expect('a tap restarts the run', s['st'] == 'playing' and s['opens'] == 0, str(s))

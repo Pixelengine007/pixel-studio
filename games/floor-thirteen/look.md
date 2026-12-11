@@ -96,3 +96,6 @@ Mood: an old grand hotel at three in the morning. The lift is the one warm thing
 
 ## 10 Dec 2026, 23:25: floor numbers you can read on a phone
 - On his "On the phone I don't see wich floor is wich number": a lit enamel sign with the floor's number on the middle of every landing gate (L at the lobby), level with the cage when it stands there; the rider's floor sign glows gold with the arrow beside it; on the board a bright ring round the floor the lift is at. The old small plates over the gates stay in the world drawing but were never readable.
+
+## 10 Dec 2026, 23:31 (finished 11 Dec): a smoother zoom, a calmer night
+- On his "Make the zoom in more smooth and give me more time with picking up the quest en not to many guest at ones". The start zoom runs through nine drawings (1, 1.35, 1.9, 2.35, 2.8, 3.25, 3.7, 4.15, 4.6) on an ease in and out over 0.9 s instead of five at 0.11 s a step; the close look at whoever waits at your gate eases in through 5.35 and 6.1 to 6.9 instead of cutting. Rules, numbers only: one guest waiting at a time, 6 s after each pickup before the next rings, guests wait 35 s (the first 45), 4.0 s level with it before it opens the gate.

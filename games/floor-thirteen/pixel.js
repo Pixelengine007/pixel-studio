@@ -197,7 +197,9 @@
   const WY0 = -100, WY1 = 740;                                     // the world's rows: sky over the roof line (72), street under the lobby (640)
   const CX0 = 18, LX0 = 111, GX = 154, SX0 = 160, SX1 = 232, IX0 = 238, WX0 = 316, WX1 = 352;      // corridor rooms, the landings (open to the stairwell, a door into each corridor), landing gate, shaft, indicator wall, windows
   const CARW = 44, CARX = 166, CABX = 174, LAMPX = 188, GUESTX = 143, DX = 135;          // the cage and where people stand; DX: the landing door's frame, beside the guest's place
-  const SCALES = [1, 1.9, 2.8, 3.7, 4.6], STEP = 0.11, CAMX2 = 171.4, CAMY1 = 322;         // the zoom's steps and their pace; where the close-up looks; where the whole view looks
+  const SCALES = [1, 1.35, 1.9, 2.35, 2.8, 3.25, 3.7, 4.15, 4.6], ZT = 0.9, CAMX2 = 171.4, CAMY1 = 322;         // the zoom's steps (nine real drawings since 10 Dec 23:31, "Make the zoom in more smooth"; five before) and how long it takes, eased; where the close-up looks; where the whole view looks
+  const FARS = [1, 1.9, 2.8, 3.7, 4.6], BQ = [];      // the far side is drawn at five scales and shared by its neighbours
+  [0, 8, 4, 2, 6, 1, 3, 5, 7].forEach((i) => { BQ.push(['w', SCALES[i]]); if (FARS.includes(SCALES[i])) BQ.push(['f', SCALES[i]]); });      // what the start screen makes, one drawing a frame (the old five first, each world and its far side in frames of their own)
   // what your eyes make of the dark: every colour again, drained and blue
   const COLD32 = new Uint32Array(NAMES.length * 6);
   NAMES.forEach((k, i) => RAMP[k].forEach((h, s) => {
@@ -823,17 +825,18 @@
     { const kNow = playing ? clamp(1 - (sc.dawnLeft === undefined ? RU.DAWN : sc.dawnLeft) / RU.DAWN, 0, 1) : sc.state === 'ready' ? 0 : won || /^DAWN/.test(sc.why || '') ? 1 : (C.kD || 0);      // how far the night has turned: with the DAWN gauge; a won night ends in first light
       C.kD = t < C.lastT ? kNow : won ? Math.min(1, (C.kD || 0) + dt * 0.45) : kNow; }
     const PH = Math.round(clamp(C.kD || 0, 0, 1) * (NPH - 1)), COLD32 = COLDP[PH], COLH32 = COLHP[PH], EML = SKYP[PH];      // this step's colours (inside the frame these names mean the hour's own tables)
-    if (t < C.lastT) { C.itKey = null; C.itQ = null; C.itLook = undefined; C.saluteT = -9; C.fromFront = C.close !== undefined && C.lastT >= C.close; C.close = undefined; if (C.lanA) C.lanA.fill(1); C.walkers = []; C.prev = {}; C.level = 0; C.zoom = null; C.cam = { x: 180, y: CAMY1 }; C.lead = 0; C.prevState = ''; C.vshakeT = -9; } C.lastT = t;
+    if (t < C.lastT) { C.pz = 0; C.pSpot = null; C.itKey = null; C.itQ = null; C.itLook = undefined; C.saluteT = -9; C.fromFront = C.close !== undefined && C.lastT >= C.close; C.close = undefined; if (C.lanA) C.lanA.fill(1); C.walkers = []; C.prev = {}; C.level = 0; C.zoom = null; C.cam = { x: 180, y: CAMY1 }; C.lead = 0; C.prevState = ''; C.vshakeT = -9; } C.lastT = t;
     if (sc.car.open > 0 && !C.wasOpen) C.vshakeT = t; C.wasOpen = sc.car.open > 0;
     // the worlds: the 1x one first; the others one per frame while the start screen stands, so the zoom never waits on a drawing
-    const world = (K) => C.worlds[K] || (C.worlds[K] = buildWorld(K));
-    const far = (K) => (C.fars || (C.fars = {}))[K] || (C.fars[K] = buildFar(K * FPF));
-    const KP = 6.9, PXC = 158, PXS = 179, worldP = () => C.worlds.P;      // the punch-in's own drawing of the hotel, 1.5 times closer, kept to what the cut can show
-    world(1); far(1); if (C.built < SCALES.length) { world(SCALES[C.built]); far(SCALES[C.built]); C.built += 1; }
-    else if (!C.worlds.P) { const it = C.pGen || (C.pGen = buildWorldG(KP, PXC, PXS)), r = it.next(); if (r.done) { C.worlds.P = r.value; C.pGen = null; } }      // built a floor a frame, on the start screen or, if play began first, while it plays (no punch-in until it is done)
+    const done = (w) => { w.wb.ID = null; return w; };      // once drawn, a world's id array is never read again: let it go (a quarter of its memory)
+    const world = (K) => C.worlds[K] || (C.worlds[K] = done(buildWorld(K)));
+    const far = (K0) => { const K = FARS.reduce((a, b) => (Math.abs(b - K0) < Math.abs(a - K0) ? b : a)); return (C.fars || (C.fars = {}))[K] || (C.fars[K] = done(buildFar(K * FPF))); };
+    const KP = 6.9, PXC = 158, PXS = 179, PL = [[0, ''], [5.35, 'P1'], [6.1, 'P2'], [KP, 'P']];      // the punch-in's own drawings of the hotel, 1.5 times closer and two in between, kept to what the close look can show
+    world(1); far(1); if (C.built < BQ.length) { const q = BQ[C.built]; if (q[0] === 'w') world(q[1]); else far(q[1]); C.built += 1; }
+    else { const nx = [3, 1, 2].find((i) => !C.worlds[PL[i][1]]); if (nx !== undefined) { const it = C.pGen || (C.pGen = buildWorldG(PL[nx][0], PXC, PXS)), r = it.next(); if (r.done) { C.worlds[PL[nx][1]] = done(r.value); C.pGen = null; } } }      // built a floor a frame, on the start screen or, if play began first, while it plays (no close look until the closest is done)
     // the zoom: in on the cage when the night starts, out to the whole hotel when it ends
-    if (C.prevState !== sc.state) { if (sc.state === 'playing') { const fromStart = C.prevState === 'ready' || !!C.fromFront; C.fromFront = false; C.open = fromStart ? t : -9; C.close = undefined; C.zoom = { dir: 1, t0: t + (fromStart ? 0.65 : 0) }; } else if (end) { const hold = sc.state === 'lost' && /^IT /.test(sc.why || '') ? 2.2 : 0.9; C.zoom = { dir: -1, t0: t + hold }; C.close = t + hold + STEP * SCALES.length + 0.15; C.frontMode = won || /^DAWN/.test(sc.why || '') ? 'dawn' : /^IT /.test(sc.why || '') ? 'dark' : 'night'; } C.prevState = sc.state; }      // the end closes the doll's house again: the front slides shut over the cut-away (first light on a night seen through; one red window when it got in)      // the end is seen close up for a moment before the view steps back out
-    if (C.zoom) { const z = C.zoom, n = Math.floor((t - z.t0) / STEP), top = SCALES.length - 1; C.level = clamp(z.dir > 0 ? n : top - n, 0, top); if (C.level === (z.dir > 0 ? top : 0) && t - z.t0 > STEP * SCALES.length) C.zoom = null; }
+    if (C.prevState !== sc.state) { if (sc.state === 'playing') { const fromStart = C.prevState === 'ready' || !!C.fromFront; C.fromFront = false; C.open = fromStart ? t : -9; C.close = undefined; C.zoom = { dir: 1, t0: t + (fromStart ? 0.65 : 0) }; } else if (end) { const hold = sc.state === 'lost' && /^IT /.test(sc.why || '') ? 2.2 : 0.9; C.zoom = { dir: -1, t0: t + hold }; C.close = t + hold + ZT + 0.15; C.frontMode = won || /^DAWN/.test(sc.why || '') ? 'dawn' : /^IT /.test(sc.why || '') ? 'dark' : 'night'; } C.prevState = sc.state; }      // the end closes the doll's house again: the front slides shut over the cut-away (first light on a night seen through; one red window when it got in)      // the end is seen close up for a moment before the view steps back out
+    if (C.zoom) { const z = C.zoom, top = SCALES.length - 1, a = clamp((t - z.t0) / ZT, 0, 1), e = a * a * (3 - 2 * a); let lv2 = Math.round((z.dir > 0 ? e : 1 - e) * top); while (lv2 > 0 && lv2 < top && !C.worlds[SCALES[lv2]]) lv2 += z.dir > 0 ? -1 : 1; C.level = lv2; if (a >= 1) { C.level = z.dir > 0 ? top : 0; C.zoom = null; } }      // eased: slow off the start, slow into the end; a drawing not made yet is stepped over, never waited for
     // the punch-in (look 9): at the moments that matter the view cuts in close on the gate (a guest stepping in, a guest going home while the lift stands, it at your gate, the scare), and cuts back the moment the lift moves
     let pf = -1, pScare = false, pX = PXC;      // pX: where the close-up looks (it follows a guest stepping in)
     if (C.worlds.P && C.level === SCALES.length - 1 && (!C.zoom || (C.zoom.dir < 0 && t < C.zoom.t0)) && sc.state !== 'ready') {
@@ -848,10 +851,14 @@
       }
       if (!playing && !(stS >= 0)) C.pHold = null;
     }
-    const KN = SCALES[C.level], K = pf >= 0 ? KP : KN, Wd = pf >= 0 ? worldP() : world(K), wb = Wd.wb, h = H - BY, u = (KN - 1) / (SCALES[SCALES.length - 1] - 1);      // u: how far into the close-up (the punch-in counts as the close-up)
+    // the close look eases in and out through the drawings in between (10 Dec: "Make the zoom in more smooth"); the camera slides with it
+    if (pf >= 0) C.pSpot = { x: pScare ? PXS : pX, y: fy(pf) - 2 };
+    C.pz = C.level === SCALES.length - 1 && C.pSpot ? clamp((C.pz || 0) + (pf >= 0 ? dt / 0.34 : -dt / 0.2), 0, 1) : 0;
+    const pe = C.pz * C.pz * (3 - 2 * C.pz); let pi = Math.round(pe * 3); while (pi > 0 && !C.worlds[PL[pi][1]]) pi--;
+    const KN = SCALES[C.level], K = pi > 0 ? PL[pi][0] : KN, Wd = pi > 0 ? C.worlds[PL[pi][1]] : world(K), wb = Wd.wb, h = H - BY, u = (KN - 1) / (SCALES[SCALES.length - 1] - 1);      // u: how far into the close-up (the punch-in counts as the close-up)
     // the camera: the whole hotel at 1x, the cage in the close-up; in between it slides from one to the other
-    { C.lead = (C.lead || 0) + (clamp(car.v * 0.22, -30, 30) - (C.lead || 0)) * Math.min(1, 3 * dt); const tx = 180 + (CAMX2 - 180) * u, ty0 = CAMY1 + (car.y + C.lead * u - CAMY1) * u, ty = u > 0 ? Math.min(ty0, Math.max(CAMY1, fy(0) + 44 - h / 2 / K)) : ty0, a = C.zoom ? 1 : Math.min(1, 7 * dt); const oy = C.cam.y; C.cam.x += (tx - C.cam.x) * a; C.cam.y += (ty - C.cam.y) * a; C.camV = dt > 0 ? (C.cam.y - oy) / dt : 0; }
-    const CV = pf >= 0 ? { x: pScare ? PXS : pX, y: fy(pf) - 2 } : C.cam;      // where the view looks: the punch-in's own spot, or the camera that follows the lift (which goes on following underneath, so the cut back is clean)
+    { C.lead = (C.lead || 0) + (clamp(car.v * 0.22, -30, 30) - (C.lead || 0)) * Math.min(1, 3 * dt); const tx = 180 + (CAMX2 - 180) * u, ty0 = CAMY1 + (car.y + C.lead * u - CAMY1) * u, ty = u > 0 ? Math.min(ty0, Math.max(CAMY1, fy(0) + 44 - h / 2 / KN)) : ty0, a = C.zoom ? 1 : Math.min(1, 7 * dt); const oy = C.cam.y; C.cam.x += (tx - C.cam.x) * a; C.cam.y += (ty - C.cam.y) * a; C.camV = dt > 0 ? (C.cam.y - oy) / dt : 0; }
+    const CV = pe > 0 ? { x: C.cam.x + (C.pSpot.x - C.cam.x) * pe, y: C.cam.y + (C.pSpot.y - C.cam.y) * pe } : C.cam;      // where the view looks: on the way from the camera that follows the lift (it goes on following underneath) to the close look's own spot
     const OXp = Wd.OXp || 0, bx0 = clamp(Math.round(CV.x * K - 180), OXp, OXp + Wd.BW - W), by0 = clamp(Math.round((CV.y - WY0) * K - h / 2), 0, Wd.BH - h);      // bx0 counts from the hotel's left edge; the world buffer may start further right (OXp)
     const g = kit(fb, -bx0, BY - by0 - WY0 * K, K), X = g.X, Y = g.Y; C.view = g;
     // the window on the world, under the fixed board
