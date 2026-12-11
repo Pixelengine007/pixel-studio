@@ -1368,3 +1368,15 @@ Review: thumbnails of the same scripted film on look 3 and look 4 (ride, storm, 
 - **Checked**: `fh_tell.py 3 none` 0 of 399 frames; the end screens for all five oddities, lost and won, without errors; bot test (idle, spam, hold, random lose; intended 100%); touch check 9 of 9; the built page on three screens.
 - Published to both pages (versions 1797013518-e94d and 1797013519-5037; sha256 d588d326…). It waits for his verdict by play.
 
+## 11 Dec 2026, 20:40 — Floor Thirteen: review and improve, second pass (his "review and improve the game", 19:52)
+- **Read as** his standing meaning again (errors out, smoother, no new rule). The open item from the first pass was smoothness on a slow phone, so this pass went there first, with the picture held exactly (`fh_exact`: every frame of a whole night compared pixel for pixel with the build before, 0 of 2711 differ).
+- **Faster frames**, found by profiling a close-up in play on a processor slowed four times, line by line:
+  - *The far side of the atrium* was copied by testing every pixel of the shaft for an opening; each drawing of the hotel now knows, row by row, where it is open, and at rest (the far side at its own scale) whole runs are copied at once; the rain runs down only where the far side's drawing has window sky. This line was the most expensive in the frame (11% of all time) and is now about half that.
+  - *The two cage lights* are added in one pass (each pixel's sum read and written once, the same sums in the same order).
+  - *The landing doors' leaves* take their shades from each column's and row's place on the leaf, worked out once per leaf, instead of two divisions and calls a pixel.
+  - Measured on the same frames, processor slowed four times: median 42.5 → 38.4 ms, mean 48.1 → 43.8 (about a tenth faster).
+- **Error found and fixed**: when the dripping copy walked away from a gate, its puddle vanished in one frame. The water now stays behind and shrinks to nothing over its walk.
+- **Looked at and left**: an imprecise thumb still wins every test night (`ft_wild.py`, the rough player 30 of 30), so the driving needs nothing; the light pass itself (a fifth of the frame) has no cheap change that keeps the picture.
+- **Checked**: `fh_exact` 0 of 2711 frames against the build before (the speed-ups change no pixel); `fh_tell.py 3 none` 0 of 399; whole nights with the wet copy forced (intended and looker win, naive lets it in, no page errors); bot test (idle, spam, hold, random lose; intended 100%); touch check 9 of 9; the built page on three screens.
+- Published to both pages (versions 1797016992-d6af and 1797016993-af18; sha256 59a8fa2e…). It waits for his verdict by play.
+

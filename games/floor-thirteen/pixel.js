@@ -126,6 +126,13 @@
       edge.forEach(([x, y]) => { const i = y * W + x; b.S[i] = 0; b.EM[i] = 2; });
       rimPx.forEach((i) => { if (b.EM[i] === 0) b.S[i] = Math.min(5, b.S[i] + 1); });
     };
+    b.light2 = (xa, ya, ra, sa, xb, yb, rb, sb) => {      // two lights at once: each pixel's sum read and written once, the first light added before the second as before
+      const top = b.top || 0, y0 = Math.max(top, Math.floor(Math.min(ya - ra, yb - rb))), y1 = Math.min(H - 1, Math.ceil(Math.max(ya + ra, yb + rb))), x0 = Math.max(0, Math.floor(Math.min(xa - ra, xb - rb))), x1 = Math.min(W - 1, Math.ceil(Math.max(xa + ra, xb + rb)));
+      const r2a = ra * ra, ia = 1024 / r2a, r2b = rb * rb, ib = 1024 / r2b, L = b.L, DA = b.dxa || (b.dxa = new Float64Array(W)), DB = b.dxb || (b.dxb = new Float64Array(W));
+      for (let px = x0; px <= x1; px++) { DA[px] = (px - xa) * (px - xa); DB[px] = (px - xb) * (px - xb); }
+      for (let py = y0; py <= y1; py++) { const ya2 = (py - ya) * (py - ya), yb2 = (py - yb) * (py - yb), inA = ya2 < r2a, inB = yb2 < r2b; if (!inA && !inB) continue; const o = py * W;
+        for (let px = x0; px <= x1; px++) { const da = DA[px] + ya2, db = DB[px] + yb2; if (da >= r2a && db >= r2b) continue; let v = L[o + px];
+          if (da < r2a) v = Math.fround(v + sa * FALLSQ[(da * ia) | 0]); if (db < r2b) v = Math.fround(v + sb * FALLSQ[(db * ib) | 0]); L[o + px] = v; } } };
     b.light = (x, y, r, s) => {
       const x0 = Math.max(0, Math.floor(x - r)), x1 = Math.min(W - 1, Math.ceil(x + r)), y0 = Math.max(b.top || 0, Math.floor(y - r)), y1 = Math.min(H - 1, Math.ceil(y + r));
       const r2 = r * r, inv = 1024 / r2; for (let py = y0; py <= y1; py++) { const dy2 = (py - y) * (py - y); if (dy2 >= r2) continue; const o = py * W; for (let px = x0; px <= x1; px++) { const d2 = (px - x) * (px - x) + dy2; if (d2 < r2) b.L[o + px] += s * FALLSQ[(d2 * inv) | 0]; } }      // the falloff by squared distance: no root per pixel
@@ -267,7 +274,7 @@
       line: (x0, y0, x1, y1, ramp, sh, t, id, em) => b.line(X(x0), Y(y0), X(x1), Y(y1), ramp, sh, Math.max(1, t * K), id, em),
       tube: (x0, y0, x1, y1, w0, w1, ramp, base, id) => tube(b, X(x0), Y(y0), X(x1), Y(y1), w0 * K, w1 * K, ramp, base, id),
       poly: (pts, ramp, sh, id, em) => b.poly(pts.map(([x, y]) => [X(x), Y(y)]), ramp, sh, id, em),
-      light: (x, y, r, s) => b.light(X(x), Y(y), r * K, s),
+      light: (x, y, r, s) => b.light(X(x), Y(y), r * K, s), light2: (x1, y1, r1, s1, x2, y2, r2, s2) => b.light2(X(x1), Y(y1), r1 * K, s1, X(x2), Y(y2), r2 * K, s2),
       digits: (str, x, y, k, ramp, sh, em) => digits(b, str, X(x), Y(y), k * K, ramp, sh, em),
       ring: (x, y, r, ramp, sh) => ring(b, X(x), Y(y), r * K, ramp, sh),
       shadow: (x, y, srx, sry) => shadow(b, X(x), Y(y), srx * K, sry * KY),
@@ -831,7 +838,8 @@
     if (t < C.lastT) { C.pz = 0; C.pSpot = null; C.itKey = null; C.itQ = null; C.itLook = undefined; C.saluteT = -9; C.fromFront = C.close !== undefined && C.lastT >= C.close; C.close = undefined; if (C.lanA) C.lanA.fill(1); C.walkers = []; C.prev = {}; C.level = 0; C.zoom = null; C.cam = { x: 180, y: CAMY1 }; C.lead = 0; C.prevState = ''; C.vshakeT = -9; } C.lastT = t;
     if (sc.car.open > 0 && !C.wasOpen) C.vshakeT = t; C.wasOpen = sc.car.open > 0;
     // the drawings: the 1x world and far side at once; the rest a slice at a time (a floor of a world), a few milliseconds a frame, while the start screen stands or play is calm, never while the view moves (a frame that builds is a frame that stutters)
-    const done = (w) => { w.wb.ID = null; if (w.OXp !== undefined) { const b = w.wb, SK = RI.cloud, cr = new Int16Array(w.BH * 2).fill(-1); for (let y = 0; y < w.BH; y++) { const o = y * w.BW; let a = -1, z = -1; for (let x = 0; x < w.BW; x++) if (b.R[o + x] === SK && b.EM[o + x] === 1) { if (a < 0) a = x; z = x; } cr[y * 2] = a; cr[y * 2 + 1] = z; } w.cloudRows = cr; } return w; };      // once drawn, a world's id array is never read again: let it go (a quarter of its memory); and note, row by row, where its windows show the sky
+    const done = (w) => { w.wb.ID = null; if (w.OXp !== undefined) { const b = w.wb, SK = RI.cloud, cr = new Int16Array(w.BH * 2).fill(-1), ni = new Int32Array(w.BH + 1), nr = []; for (let y = 0; y < w.BH; y++) { const o = y * w.BW; let a = -1, z = -1; ni[y] = nr.length; for (let x = 0; x < w.BW; x++) { const r = b.R[o + x]; if (r === SK && b.EM[o + x] === 1) { if (a < 0) a = x; z = x; } if (r === -2 && (x === 0 || b.R[o + x - 1] !== -2)) nr.push(x); if (r === -2 && (x === w.BW - 1 || b.R[o + x + 1] !== -2)) nr.push(x + 1); } cr[y * 2] = a; cr[y * 2 + 1] = z; } ni[w.BH] = nr.length; w.cloudRows = cr; w.openIdx = ni; w.openRuns = Int32Array.from(nr); }
+      else if (w.Kb !== undefined) { const b = w.wb, MS = RI.moonsky, mi = new Int32Array(w.BH + 1), mr = []; for (let y = 0; y < w.BH; y++) { const o = y * w.BW; mi[y] = mr.length; for (let x = 0; x < w.BW; x++) { const on = b.R[o + x] === MS && b.EM[o + x] === 1; if (on && (x === 0 || !(b.R[o + x - 1] === MS && b.EM[o + x - 1] === 1))) mr.push(x); if (on && (x === w.BW - 1 || !(b.R[o + x + 1] === MS && b.EM[o + x + 1] === 1))) mr.push(x + 1); } } mi[w.BH] = mr.length; w.skyIdx = mi; w.skyRuns = Int32Array.from(mr); } return w; };      // once drawn, a world's id array is never read again: let it go (a quarter of its memory); and note, row by row, where its windows show the sky and where it is open to the far side
     const world = (K) => C.worlds[K] || (C.worlds[K] = done(buildWorld(K)));
     const far = (K0) => { const fs = C.fars || (C.fars = {}); let best = 0; FARS.forEach((k) => { if (fs[k] && (!best || Math.abs(Math.log(k / K0)) < Math.abs(Math.log(best / K0)))) best = k; }); return best ? fs[best] : (fs[1] = done(buildFar(FPF))); };      // the nearest made
     world(1); far(1);
@@ -887,7 +895,15 @@
     { const Fd = far(KN), fw = Fd.wb, Kt = KN * FPF, rr0 = Fd.Kb / Kt, foxT = (CV.x - FX0) * Kt - 180, foyT = (CV.y - FY0) * Kt - h / 2 - BY, sxa = Math.max(0, Math.floor(X(SX0)) - 1), sxb = Math.min(W, Math.ceil(X(SX1)) + 1), MS = RI.moonsky;      // Kt: the scale the far side should have here; its drawing is Fd.Kb
       const FCM = C.fcm || (C.fcm = new Int32Array(W)); for (let x = sxa; x < sxb; x++) FCM[x] = Math.floor((x + 0.5 + foxT) * rr0);
       const FR = fb.R, FS = fb.S, FE = fb.EM, WR = fw.R, WS = fw.S, WE = fw.EM, fwW = fw.W;
+      const NI = Wd.openIdx, NR = Wd.openRuns, SKI = Fd.skyIdx, SKR = Fd.skyRuns, off = bx0 - (Wd.OXp || 0), fo = sxa < sxb ? FCM[sxa] - sxa : 0; let exact = rr0 === 1 && !!NI; for (let x = sxa; exact && x < sxb; x++) if (FCM[x] !== x + fo) exact = false;      // at rest the far side is at its own scale, a pixel for a pixel: whole runs are copied at once
       for (let sy = BY; sy < H; sy++) { const fyp = Math.floor((sy + 0.5 + foyT) * rr0); if (fyp < 0 || fyp >= fw.H) continue; const ro = fyp * fw.W;
+        if (exact) { const wr = by0 + sy - BY; for (let k = NI[wr], ke = NI[wr + 1]; k < ke; k += 2) { const xa = Math.max(sxa, NR[k] - off), xb = Math.min(sxb, NR[k + 1] - off); if (xa >= xb) continue;
+            const ca = Math.max(xa, -fo), cb = Math.min(xb, fwW - fo), rw = sy * W;      // the part of the run the far side's drawing covers; the rest is nothing
+            for (let x = xa; x < xb && x < ca; x++) FR[rw + x] = -1; for (let x = Math.max(xa, cb); x < xb; x++) FR[rw + x] = -1;
+            if (ca < cb) { const i0 = rw + ca, j0 = ro + ca + fo, n = cb - ca; FR.set(WR.subarray(j0, j0 + n), i0); FS.set(WS.subarray(j0, j0 + n), i0); FE.set(WE.subarray(j0, j0 + n), i0); FARM.fill(1, i0, i0 + n);
+              if (SKI) for (let k2 = SKI[fyp], ke2 = SKI[fyp + 1]; k2 < ke2; k2 += 2) { const xa2 = Math.max(ca, SKR[k2] - fo), xb2 = Math.min(cb, SKR[k2 + 1] - fo); for (let x = xa2, i = rw + xa2; x < xb2; x++, i++) { const sp = RSP[x * 2]; if (sp && ((sy + t * sp + RSP[x * 2 + 1]) % 14) < 1.4) FS[i] = Math.min(5, FS[i] + 1); } }
+              else for (let x = ca, i = i0; x < cb; x++, i++) { if (FR[i] === MS && FE[i] === 1) { const sp = RSP[x * 2]; if (sp && ((sy + t * sp + RSP[x * 2 + 1]) % 14) < 1.4) FS[i] = Math.min(5, FS[i] + 1); } } } }      // rain down the far windows (only where its drawing has window sky)
+          continue; }
         for (let x = sxa, i = sy * W + sxa; x < sxb; x++, i++) { if (FR[i] !== -2) continue; const fxp = FCM[x]; if (fxp < 0 || fxp >= fwW) { FR[i] = -1; continue; } const j = ro + fxp; let r = WR[j], sh = WS[j]; const em = WE[j];
           if (r === MS && em === 1) { const sp = RSP[x * 2]; if (sp && ((sy + t * sp + RSP[x * 2 + 1]) % 14) < 1.4) sh = Math.min(5, sh + 1); }
           FR[i] = r; FS[i] = sh; FE[i] = em; FARM[i] = 1; } }
@@ -981,7 +997,10 @@
             if (tc >= Math.max(lw, rw)) return lt ? 1 : 0;
             return lt ? (lw > rw ? 3 : 2) : 1; }, 0, 1); inCorr(f, y); }
         [[x0, 1], [x1, -1]].forEach(([hx, sd]) => { const lx0 = sd > 0 ? hx : hx - leaf;      // the leaves: mahogany, two panels each, a brass handle; lit on the edge when the room behind is lit
-          g.rect(lx0, yt, leaf, H2, 'wood', (px, py) => { const u = (g.wx(px) - lx0) / leaf, v = g.wy(py) - yt; return (sd > 0 ? u < 0.1 : u > 0.9) || v < 0.8 ? 4 : (sd > 0 ? u > 0.9 : u < 0.1) ? 1 : v > 17 && v < 29.5 && u > 0.2 && u < 0.8 ? 2 : 3; }, 0, 0);
+          { const cc = C.leafC || (C.leafC = new Int8Array(W)), rc = C.leafR || (C.leafR = new Int8Array(H)), xa = Math.max(Math.round(X(lx0)) - 1, 0), xb = Math.min(Math.round(X(lx0 + leaf)) + 1, W), ya = Math.max(Math.round(Y(yt)) - 1, 0), yb = Math.min(Math.round(Y(yt + H2)) + 1, H);      /* a pixel wider all round than the rectangle, so every pixel it paints has its classes */
+            for (let px = xa; px < xb; px++) { const u = (g.wx(px) - lx0) / leaf; cc[px] = (sd > 0 ? u < 0.1 : u > 0.9) ? 4 : (sd > 0 ? u > 0.9 : u < 0.1) ? 1 : u > 0.2 && u < 0.8 ? 2 : 3; }      // 4 the lit edge, 1 the hinge, 2 the middle, 3 the rest
+            for (let py = ya; py < yb; py++) { const v = g.wy(py) - yt; rc[py] = v < 0.8 ? 4 : v > 17 && v < 29.5 ? 2 : 3; }      // 4 the top, 2 the lower panel, 3 the rest
+            g.rect(lx0, yt, leaf, H2, 'wood', (px, py) => { const c2 = cc[px], r2 = rc[py]; return c2 === 4 || r2 === 4 ? 4 : c2 === 1 ? 1 : r2 === 2 && c2 === 2 ? 2 : 3; }, 0, 0); }
           if (leaf > 2.5) { const gx0 = lx0 + leaf * 0.2, gw2 = leaf * 0.6; g.rect(gx0, yt + 2.5, gw2, 12, lt && DL[f] > 0.02 ? 'fire' : 'moonsky', (px, py) => { const v = (g.wy(py) - yt - 2.5) / 12, u = (g.wx(px) - gx0) / gw2; return lt && DL[f] > 0.02 ? (v < 0.5 ? 4 : 3) : (u + v * 0.6 < 0.45 ? 4 : v > 0.7 ? 2 : 3); }, 0, lt && DL[f] > 0.02 ? 1 : 0); g.rect(gx0 + gw2 / 2 - 0.3, yt + 2.5, 0.6, 12, 'wood', 2, 0, 0); g.rect(gx0, yt + 8.2, gw2, 0.6, 'wood', 2, 0, 0); }      // frosted glass in the upper panel, two by two panes
           if (o > 0.05 && lt) g.rect(sd > 0 ? hx + leaf - 0.6 : hx - leaf, yt, 0.6, H2, 'fire', 4, 0, 1);
           if (leaf > 4) g.rect(sd > 0 ? hx + leaf - 1.6 : hx - leaf + 0.8, y - 3, 0.8, 1.8, 'gold', 4, 0, 0); }); }
@@ -1055,7 +1074,7 @@
     const blinkOf = (k) => ((t * 0.31 + k * 0.173) % 1) < 0.035, breathOf = (k) => ((t * 0.42 + k * 0.29) % 1) < 0.45;
     const shadowQ = (q, x, y, rx, ry) => { if (!oddOf(q, 'shadow')) g.shadow(x, y, rx, ry); }, idQ = (q) => (isF(q) ? 28 : 20 + q.id);
     // the 'wet' oddity (since 11 Dec, "do something els than floating"): it has come in from the rain, and every guest comes from a dry room. Drops run off its fingers and its coat, and where it stands a puddle spreads on the carpet
-    const puddleAt = (gk, x, yF, st) => { const e = clamp(st / 6, 0, 1), rx = 3 + 6.5 * e * (2 - e), ry = rx * 0.22;
+    const puddleAt = (gk, x, yF, st, k = 1) => { const e = clamp(st / 6, 0, 1), rx = (3 + 6.5 * e * (2 - e)) * k, ry = rx * 0.22;
       gk.ell(x + 0.6, yF - 0.6, rx, ry, 'water', (px, py, nx, ny) => (ny > 0.5 ? 5 : ny > 0.1 ? 4 : 3)); return () => { gk.rect(x + 0.6 - rx * 0.62, yF - 0.6 - ry * 0.55, rx * 0.7, 0.32, 'fire', 4); gk.rect(x + 0.6 - rx * 0.4, yF - 0.6 - ry * 0.55 + 0.32, rx * 0.42, 0.26, 'white', 4); if (Math.sin(t * 3.1 + x) > -0.2) gk.rect(x + 0.6 + rx * 0.62, yF - 0.6 + ry * 0.15, 0.4, 0.3, 'white', 5); }; };      // the sheen goes on after the shadow: the lit doorway behind it, mirrored in the water, and a glint
     const puddleQ = (q, x, yF, st) => (!oddOf(q, 'wet') || st < 0 ? null : puddleAt(g, x, yF, st));
     const dripsAt = (gk, x, yF, lean, wave, c, seed) => { const bw = c.bw || 1, bh = c.bh || 1;
@@ -1085,7 +1104,7 @@
     });
     // the other caller, dressed as one of tonight's guests: drawn by the very code that draws them, with its one oddity; moving on, it goes back in through its door like a guest who gave up
     if (FQ) { if (FQ.wait >= 0.6) waitFig(FQ, castOf(FQ)); }
-    C.walkers.forEach((w) => { if (isF(w.g) && w.kind === 'leave' && w.f > 0) { const z = zOf(w); if (z >= 0) return; const yy = w.y - 3.5 * (z + 1); if (!onScreen(yy)) return; shadowQ(w.g, GUESTX, yy - 1, 7, 2); mini(fb, X(GUESTX), Y(yy), castOf(w.g), { K, id: 28, side: -1, walk: (t - w.t0) * 3, blink: false, expr: 'calm', look: oddOf(w.g, 'stare') ? 0 : undefined, claw: oddOf(w.g, 'hands') }); dripsQ(w.g, GUESTX, yy, 0); } });
+    C.walkers.forEach((w) => { if (isF(w.g) && w.kind === 'leave' && w.f > 0) { if (oddOf(w.g, 'wet') && t - w.t0 < w.T * 0.92 && onScreen(w.y)) puddleAt(g, GUESTX, w.y, 6, 1 - (t - w.t0) / w.T)();      /* the water it stood in stays behind a moment, shrinking, as it walks off */ const z = zOf(w); if (z >= 0) return; const yy = w.y - 3.5 * (z + 1); if (!onScreen(yy)) return; shadowQ(w.g, GUESTX, yy - 1, 7, 2); mini(fb, X(GUESTX), Y(yy), castOf(w.g), { K, id: 28, side: -1, walk: (t - w.t0) * 3, blink: false, expr: 'calm', look: oddOf(w.g, 'stare') ? 0 : undefined, claw: oddOf(w.g, 'hands') }); dripsQ(w.g, GUESTX, yy, 0); } });
     let eyes = null;
     if (scare && st >= 0.3) eyes = mini(fb, X(CABX + (sc.rider ? -3 : 8)), Y(cy + 15), trueOf(C.itLook === undefined ? it.look : C.itLook), { K, id: 19, off: true, reach: st >= 0.95 ? 0.7 : 0.25, lean: st >= 0.95 ? 2.6 : 1.2 });      // once it is in, the guest it wore has its own face
     // you, at the lever
@@ -1111,7 +1130,7 @@
       });
     }
     // light: the cage's lamp, which flickers while it is at the gate; and its spill through the gate into whatever corridor you stand level with
-    if (flick > 0) { g.light(LX, LY, 86, 4.2 * flick); g.light(CARX + 2, cy, 56 + 20 * openK, 2.9 * flick); }
+    if (flick > 0) g.light2(LX, LY, 86, 4.2 * flick, CARX + 2, cy, 56 + 20 * openK, 2.9 * flick);
     // its eyes: pale when the cage is near, red when you are level; always at the end of a lost run
     if (eyes) { const show = end && !won; if (show) { const red = true; const ek = eyes.k || K, fx = 0.4 + (eyes.look || 0) * 0.55 - 0.4, gs = 0.2; [-1, 1].forEach((sd) => { if (red) { const ex = eyes.x + (fx + sd * 1.45) * ek, ey = eyes.y + 0.1 * ek; fb.ell(ex, ey, Math.max(1.2, 0.44 * ek), Math.max(1, 0.38 * ek), 'red', 3, 0, 1); fb.ell(ex, ey, Math.max(0.7, 0.22 * ek), Math.max(0.6, 0.2 * ek), 'red', 5, 0, 1); } else fb.rect(Math.round(eyes.x + (fx + sd * 1.45 - gs / 2) * ek), Math.round(eyes.y + (0.1 - gs / 2) * ek), Math.max(1, Math.round(gs * ek)), Math.max(1, Math.round(gs * ek)), 'white', 5, 0, 1); }); /* a pale pinpoint in each black eye, following the lift; red and glowing when it is at your gate or in with you */ if (end && !scare) ring(fb, eyes.x, eyes.y + 14 * K, 24 * K, 'red', 4); } }
     // the frame: its edges two clean steps darker (a rounded frame round the gate); when it stands at your gate, the dark turns red and the frame closes in on a heartbeat
