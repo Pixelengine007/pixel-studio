@@ -99,3 +99,6 @@ Mood: an old grand hotel at three in the morning. The lift is the one warm thing
 
 ## 10 Dec 2026, 23:31 (finished 11 Dec): a smoother zoom, a calmer night
 - On his "Make the zoom in more smooth and give me more time with picking up the quest en not to many guest at ones". The start zoom runs through nine drawings (1, 1.35, 1.9, 2.35, 2.8, 3.25, 3.7, 4.15, 4.6) on an ease in and out over 0.9 s instead of five at 0.11 s a step; the close look at whoever waits at your gate eases in through 5.35 and 6.1 to 6.9 instead of cutting. Rules, numbers only: one guest waiting at a time, 6 s after each pickup before the next rings, guests wait 35 s (the first 45), 4.0 s level with it before it opens the gate.
+
+## 11 Dec 2026, 13:25: the zoom moves every frame
+- On his "still not smooth very glitchy": the zoom and the close look are continuous (a new scale every frame, eased, the frame drawn at the drawing just below and enlarged up to a fifth on the canvas while it moves); the hotel is drawn at nine scales a fifth apart (1, 1.21, 1.46, 1.77, 2.14, 2.6, 3.14, 3.8, 4.6), the far side at three and resampled to the exact scale; no drawing is made while the view moves; the start screen draws only the front. Measured with `tools/dev/fh_smooth.py`.

@@ -197,9 +197,11 @@
   const WY0 = -100, WY1 = 740;                                     // the world's rows: sky over the roof line (72), street under the lobby (640)
   const CX0 = 18, LX0 = 111, GX = 154, SX0 = 160, SX1 = 232, IX0 = 238, WX0 = 316, WX1 = 352;      // corridor rooms, the landings (open to the stairwell, a door into each corridor), landing gate, shaft, indicator wall, windows
   const CARW = 44, CARX = 166, CABX = 174, LAMPX = 188, GUESTX = 143, DX = 135;          // the cage and where people stand; DX: the landing door's frame, beside the guest's place
-  const SCALES = [1, 1.35, 1.9, 2.35, 2.8, 3.25, 3.7, 4.15, 4.6], ZT = 0.9, CAMX2 = 171.4, CAMY1 = 322;         // the zoom's steps (nine real drawings since 10 Dec 23:31, "Make the zoom in more smooth"; five before) and how long it takes, eased; where the close-up looks; where the whole view looks
-  const FARS = [1, 1.9, 2.8, 3.7, 4.6], BQ = [];      // the far side is drawn at five scales and shared by its neighbours
-  [0, 8, 4, 2, 6, 1, 3, 5, 7].forEach((i) => { BQ.push(['w', SCALES[i]]); if (FARS.includes(SCALES[i])) BQ.push(['f', SCALES[i]]); });      // what the start screen makes, one drawing a frame (the old five first, each world and its far side in frames of their own)
+  const SCALES = [1, 1.21, 1.46, 1.77, 2.14, 2.6, 3.14, 3.8, 4.6], ZT = 1.1, CAMX2 = 171.4, CAMY1 = 322;         // the hotel's drawings, each about a fifth larger than the last (11 Dec: "still not smooth very glitchy"); the zoom runs through every scale in between, a new one every frame, eased over ZT seconds; where the close-up looks; where the whole view looks
+  const FARS = [1, 2.14, 4.6], KP = 6.9, PXC = 158, PXS = 179, PL = [[KP, 'P'], [6.1, 'P2'], [5.35, 'P1']];      // the far side is drawn at three scales and resampled to the exact one; the punch-in's own drawings of the hotel, 1.5 times closer and two in between, kept to what the close look can show
+  const BQ = [];      // what is made after the first frame, a slice at a time: the hotel at every scale and the far side (the zoom in waits for these), then the punch-in's
+  [8, 4, 2, 6, 1, 3, 5, 7].forEach((i) => BQ.push(['w', SCALES[i], SCALES[i]])); [4.6, 2.14].forEach((k) => BQ.push(['f', k])); PL.forEach(([k, key]) => BQ.push(['w', key, k, PXC, PXS]));
+  const NEED = BQ.findIndex((q) => q[0] === 'w' && typeof q[1] === 'string');      // the zoom in waits until the queue has got this far
   // what your eyes make of the dark: every colour again, drained and blue
   const COLD32 = new Uint32Array(NAMES.length * 6);
   NAMES.forEach((k, i) => RAMP[k].forEach((h, s) => {
@@ -817,6 +819,7 @@
   const IRON = (() => { const m = new Uint8Array(601 * 321); for (let j = 0; j <= 320; j++) for (let i = 0; i <= 600; i++) m[j * 601 + i] = WAVE(i / 10, j / 10) || LACE(i / 10, j / 10) ? 1 : 0; return m; })();      // both, as a lookup table at a tenth of a unit
   const ironAt = (u, v) => (u < 0 || u > 60 || v < 0 || v > 32 ? 0 : IRON[Math.round(v * 10) * 601 + Math.round(u * 10)]);
   // ---------- one frame ----------
+  function rainCols() { return cache.rsp || (cache.rsp = (() => { const a = new Float32Array(W * 2); for (let x = 0; x < W; x++) { const col = x >> 1; a[x * 2] = hash(col, 181) > 0.55 ? 70 + hash(col, 182) * 40 : 0; a[x * 2 + 1] = hash(col, 183) * 60; } return a; })()); }      // the rain's columns: speed (0 = none) and offset, worked out once
   function frame(sc, ctx) {
     const H = sc.H;
     if (!cache || cache.H !== H) { const img = ctx.createImageData(W, H); cache = { H, worlds: {}, hb: buildBoard(), fb: Buf(W, H), img, out32: new Uint32Array(img.data.buffer), lastT: 0, walkers: [], prev: {}, level: 0, zoom: null, cam: { x: 180, y: CAMY1 }, built: 0, prevState: '' }; }
@@ -827,16 +830,27 @@
     const PH = Math.round(clamp(C.kD || 0, 0, 1) * (NPH - 1)), COLD32 = COLDP[PH], COLH32 = COLHP[PH], EML = SKYP[PH];      // this step's colours (inside the frame these names mean the hour's own tables)
     if (t < C.lastT) { C.pz = 0; C.pSpot = null; C.itKey = null; C.itQ = null; C.itLook = undefined; C.saluteT = -9; C.fromFront = C.close !== undefined && C.lastT >= C.close; C.close = undefined; if (C.lanA) C.lanA.fill(1); C.walkers = []; C.prev = {}; C.level = 0; C.zoom = null; C.cam = { x: 180, y: CAMY1 }; C.lead = 0; C.prevState = ''; C.vshakeT = -9; } C.lastT = t;
     if (sc.car.open > 0 && !C.wasOpen) C.vshakeT = t; C.wasOpen = sc.car.open > 0;
-    // the worlds: the 1x one first; the others one per frame while the start screen stands, so the zoom never waits on a drawing
-    const done = (w) => { w.wb.ID = null; return w; };      // once drawn, a world's id array is never read again: let it go (a quarter of its memory)
+    // the drawings: the 1x world and far side at once; the rest a slice at a time (a floor of a world), a few milliseconds a frame, while the start screen stands or play is calm, never while the view moves (a frame that builds is a frame that stutters)
+    const done = (w) => { w.wb.ID = null; if (w.OXp !== undefined) { const b = w.wb, SK = RI.cloud, cr = new Int16Array(w.BH * 2).fill(-1); for (let y = 0; y < w.BH; y++) { const o = y * w.BW; let a = -1, z = -1; for (let x = 0; x < w.BW; x++) if (b.R[o + x] === SK && b.EM[o + x] === 1) { if (a < 0) a = x; z = x; } cr[y * 2] = a; cr[y * 2 + 1] = z; } w.cloudRows = cr; } return w; };      // once drawn, a world's id array is never read again: let it go (a quarter of its memory); and note, row by row, where its windows show the sky
     const world = (K) => C.worlds[K] || (C.worlds[K] = done(buildWorld(K)));
-    const far = (K0) => { const K = FARS.reduce((a, b) => (Math.abs(b - K0) < Math.abs(a - K0) ? b : a)); return (C.fars || (C.fars = {}))[K] || (C.fars[K] = done(buildFar(K * FPF))); };
-    const KP = 6.9, PXC = 158, PXS = 179, PL = [[0, ''], [5.35, 'P1'], [6.1, 'P2'], [KP, 'P']];      // the punch-in's own drawings of the hotel, 1.5 times closer and two in between, kept to what the close look can show
-    world(1); far(1); if (C.built < BQ.length) { const q = BQ[C.built]; if (q[0] === 'w') world(q[1]); else far(q[1]); C.built += 1; }
-    else { const nx = [3, 1, 2].find((i) => !C.worlds[PL[i][1]]); if (nx !== undefined) { const it = C.pGen || (C.pGen = buildWorldG(PL[nx][0], PXC, PXS)), r = it.next(); if (r.done) { C.worlds[PL[nx][1]] = done(r.value); C.pGen = null; } } }      // built a floor a frame, on the start screen or, if play began first, while it plays (no close look until the closest is done)
+    const far = (K0) => { const fs = C.fars || (C.fars = {}); let best = 0; FARS.forEach((k) => { if (fs[k] && (!best || Math.abs(Math.log(k / K0)) < Math.abs(Math.log(best / K0)))) best = k; }); return best ? fs[best] : (fs[1] = done(buildFar(FPF))); };      // the nearest made
+    world(1); far(1);
+    { const hold = !!(C.zoom && C.zoom.dir > 0 && t >= C.zoom.t0 && C.built < NEED), calm = sc.state === 'ready' || (playing && !C.zoom && !(C.pz > 0 && C.pz < 1) && Math.abs(car.v) < 1 && !car.th), all = window.Studio.fixed;      // the tools draw every frame the same way: everything at once
+      if (hold) C.zoom.t0 = t;      // a player who taps at once: the open doll's house holds still while the drawings the zoom needs are made
+      if (C.built < BQ.length && (calm || hold || all)) { const t0 = performance.now();
+        do { const q = BQ[C.built]; C.slices = (C.slices || 0) + 1;
+          if (q[0] === 'f') { C.fars[q[1]] = done(buildFar(q[1] * FPF)); C.built += 1; }
+          else { const gen = C.gen || (C.gen = buildWorldG(q[2], q[3], q[4])), r = gen.next(); if (r.done) { C.worlds[q[1]] = done(r.value); C.gen = null; C.built += 1; } }
+        } while (C.built < BQ.length && (all || performance.now() - t0 < (hold ? 60 : sc.state === 'ready' ? 30 : 4))); } }      // (at least one slice a frame)
+    // the start screen: the hotel's front covers the whole picture, so nothing behind it is drawn (the frame costs a fraction, and the drawings get the time)
+    if (sc.state === 'ready' && !C.zoom) { const o32 = C.out32, hb = C.hb;
+      for (let i = 0, n = BY * W; i < n; i++) { const r = hb.R[i]; o32[i] = r < 0 ? 0xff000000 : COL32[r * 6 + hb.S[i]]; }
+      rainCols(); drawFront(storm(t).f, o32); C.zc = null; C.view = null; C.prevState = sc.state;
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.putImageData(C.img, 0, 0); ui(sc, ctx, C); return; }
     // the zoom: in on the cage when the night starts, out to the whole hotel when it ends
     if (C.prevState !== sc.state) { if (sc.state === 'playing') { const fromStart = C.prevState === 'ready' || !!C.fromFront; C.fromFront = false; C.open = fromStart ? t : -9; C.close = undefined; C.zoom = { dir: 1, t0: t + (fromStart ? 0.65 : 0) }; } else if (end) { const hold = sc.state === 'lost' && /^IT /.test(sc.why || '') ? 2.2 : 0.9; C.zoom = { dir: -1, t0: t + hold }; C.close = t + hold + ZT + 0.15; C.frontMode = won || /^DAWN/.test(sc.why || '') ? 'dawn' : /^IT /.test(sc.why || '') ? 'dark' : 'night'; } C.prevState = sc.state; }      // the end closes the doll's house again: the front slides shut over the cut-away (first light on a night seen through; one red window when it got in)      // the end is seen close up for a moment before the view steps back out
-    if (C.zoom) { const z = C.zoom, top = SCALES.length - 1, a = clamp((t - z.t0) / ZT, 0, 1), e = a * a * (3 - 2 * a); let lv2 = Math.round((z.dir > 0 ? e : 1 - e) * top); while (lv2 > 0 && lv2 < top && !C.worlds[SCALES[lv2]]) lv2 += z.dir > 0 ? -1 : 1; C.level = lv2; if (a >= 1) { C.level = z.dir > 0 ? top : 0; C.zoom = null; } }      // eased: slow off the start, slow into the end; a drawing not made yet is stepped over, never waited for
+    let KZ = 0;      // the view's own scale while the zoom runs: every frame a new one, evenly to the eye (equal steps of its logarithm), eased at both ends; drawn at the nearest drawing below it and enlarged the rest of the way on the canvas
+    if (C.zoom) { const z = C.zoom, top = SCALES.length - 1, a = clamp((t - z.t0) / ZT, 0, 1), e = a * a * (3 - 2 * a); KZ = Math.pow(SCALES[top], z.dir > 0 ? e : 1 - e); let lv = 0; for (let i = 1; i <= top; i++) if (SCALES[i] <= KZ * 1.0001 && C.worlds[SCALES[i]]) lv = i; C.level = lv; if (a >= 1) { C.level = z.dir > 0 ? top : 0; C.zoom = null; KZ = 0; } }
     // the punch-in (look 9): at the moments that matter the view cuts in close on the gate (a guest stepping in, a guest going home while the lift stands, it at your gate, the scare), and cuts back the moment the lift moves
     let pf = -1, pScare = false, pX = PXC;      // pX: where the close-up looks (it follows a guest stepping in)
     if (C.worlds.P && C.level === SCALES.length - 1 && (!C.zoom || (C.zoom.dir < 0 && t < C.zoom.t0)) && sc.state !== 'ready') {
@@ -854,26 +868,30 @@
     // the close look eases in and out through the drawings in between (10 Dec: "Make the zoom in more smooth"); the camera slides with it
     if (pf >= 0) C.pSpot = { x: pScare ? PXS : pX, y: fy(pf) - 2 };
     C.pz = C.level === SCALES.length - 1 && C.pSpot ? clamp((C.pz || 0) + (pf >= 0 ? dt / 0.34 : -dt / 0.2), 0, 1) : 0;
-    const pe = C.pz * C.pz * (3 - 2 * C.pz); let pi = Math.round(pe * 3); while (pi > 0 && !C.worlds[PL[pi][1]]) pi--;
-    const KN = SCALES[C.level], K = pi > 0 ? PL[pi][0] : KN, Wd = pi > 0 ? C.worlds[PL[pi][1]] : world(K), wb = Wd.wb, h = H - BY, u = (KN - 1) / (SCALES[SCALES.length - 1] - 1);      // u: how far into the close-up (the punch-in counts as the close-up)
+    const pe = C.pz * C.pz * (3 - 2 * C.pz), KN = SCALES[C.level], KV = pe > 0 ? KN * Math.pow(KP / KN, pe) : KZ || KN;      // KV: the scale the eye sees this frame
+    let K = KN, Wd = world(KN); if (pe > 0) { const q = PL.find(([k, key]) => k <= KV * 1.0001 && C.worlds[key]); if (q) { K = q[0]; Wd = C.worlds[q[1]]; } }      // K: the drawing it is drawn at
+    const wb = Wd.wb, h = H - BY, KM = KZ || KN, u = (KM - 1) / (SCALES[SCALES.length - 1] - 1);      // u: how far into the close-up (the punch-in counts as the close-up)
     // the camera: the whole hotel at 1x, the cage in the close-up; in between it slides from one to the other
-    { C.lead = (C.lead || 0) + (clamp(car.v * 0.22, -30, 30) - (C.lead || 0)) * Math.min(1, 3 * dt); const tx = 180 + (CAMX2 - 180) * u, ty0 = CAMY1 + (car.y + C.lead * u - CAMY1) * u, ty = u > 0 ? Math.min(ty0, Math.max(CAMY1, fy(0) + 44 - h / 2 / KN)) : ty0, a = C.zoom ? 1 : Math.min(1, 7 * dt); const oy = C.cam.y; C.cam.x += (tx - C.cam.x) * a; C.cam.y += (ty - C.cam.y) * a; C.camV = dt > 0 ? (C.cam.y - oy) / dt : 0; }
+    { C.lead = (C.lead || 0) + (clamp(car.v * 0.22, -30, 30) - (C.lead || 0)) * Math.min(1, 3 * dt); const tx = 180 + (CAMX2 - 180) * u, ty0 = CAMY1 + (car.y + C.lead * u - CAMY1) * u, ty = u > 0 ? Math.min(ty0, Math.max(CAMY1, fy(0) + 44 - h / 2 / KM)) : ty0, a = C.zoom ? 1 : Math.min(1, 7 * dt); const oy = C.cam.y; C.cam.x += (tx - C.cam.x) * a; C.cam.y += (ty - C.cam.y) * a; C.camV = dt > 0 ? (C.cam.y - oy) / dt : 0; }
     const CV = pe > 0 ? { x: C.cam.x + (C.pSpot.x - C.cam.x) * pe, y: C.cam.y + (C.pSpot.y - C.cam.y) * pe } : C.cam;      // where the view looks: on the way from the camera that follows the lift (it goes on following underneath) to the close look's own spot
     const OXp = Wd.OXp || 0, bx0 = clamp(Math.round(CV.x * K - 180), OXp, OXp + Wd.BW - W), by0 = clamp(Math.round((CV.y - WY0) * K - h / 2), 0, Wd.BH - h);      // bx0 counts from the hotel's left edge; the world buffer may start further right (OXp)
-    const g = kit(fb, -bx0, BY - by0 - WY0 * K, K), X = g.X, Y = g.Y; C.view = g;
+    const g = kit(fb, -bx0, BY - by0 - WY0 * K, K), X = g.X, Y = g.Y;
+    { const f = KV / K; if (f > 1.0005) { const sw = W / f, shh = h / f, sx = clamp((CV.x - W / 2 / KV) * K - bx0, 0, W - sw), sy = clamp(BY + (CV.y - WY0 - h / 2 / KV) * K - by0, BY, H - shh); C.zc = { sx, sy, sw, sh: shh, f }; C.view = { K: KV, X: (v) => (g.X(v) - sx) * f, Y: (v) => BY + (g.Y(v) - sy) * f }; } else { C.zc = null; C.view = g; } }      // the frame is drawn at K; the part of it the eye's scale KV shows is enlarged onto the screen
     // the window on the world, under the fixed board
     fb.R.set(C.hb.R, 0); fb.S.set(C.hb.S, 0); fb.EM.set(C.hb.EM, 0);
     for (let sy = 0; sy < h; sy++) { const o = (by0 + sy) * Wd.BW + bx0 - OXp, d = (BY + sy) * W; fb.R.set(wb.R.subarray(o, o + W), d); fb.S.set(wb.S.subarray(o, o + W), d); fb.EM.set(wb.EM.subarray(o, o + W), d); }
     fb.ID.fill(0); fb.L.fill(0); fb.box = {};
     // through the open shaft: the far side of the atrium, smaller and moving slower than the hotel in front (depth); it rains on its windows
     const FARM = C.farm || (C.farm = new Uint8Array(W * H)); FARM.fill(0);
-    const RSP = C.rsp || (C.rsp = (() => { const a = new Float32Array(W * 2); for (let x = 0; x < W; x++) { const col = x >> 1; a[x * 2] = hash(col, 181) > 0.55 ? 70 + hash(col, 182) * 40 : 0; a[x * 2 + 1] = hash(col, 183) * 60; } return a; })());      // the rain's columns: speed (0 = none) and offset, worked out once
-    { const Fd = far(KN), fw = Fd.wb, fox = Math.round((CV.x - FX0) * Fd.Kb - 180), foy = Math.round((CV.y - FY0) * Fd.Kb - h / 2 - BY), sxa = Math.max(0, Math.floor(X(SX0)) - 1), sxb = Math.min(W, Math.ceil(X(SX1)) + 1), MS = RI.moonsky;
-      for (let sy = BY; sy < H; sy++) { const fyp = sy + foy; if (fyp < 0 || fyp >= fw.H) continue; const ro = fyp * fw.W;
-        for (let x = sxa, i = sy * W + sxa; x < sxb; x++, i++) { if (fb.R[i] !== -2) continue; const fxp = x + fox; if (fxp < 0 || fxp >= fw.W) { fb.R[i] = -1; continue; } const j = ro + fxp; let r = fw.R[j], sh = fw.S[j];
-          if (r === MS && fw.EM[j] === 1) { const sp = RSP[x * 2]; if (sp && ((sy + t * sp + RSP[x * 2 + 1]) % 14) < 1.4) sh = Math.min(5, sh + 1); }
-          fb.R[i] = r; fb.S[i] = sh; fb.EM[i] = fw.EM[j]; FARM[i] = 1; } }
-      { const ccx = (196 - FX0) * Fd.Kb - fox, ccy = (fy(5) - 3 - FY0) * Fd.Kb - foy, rr = 15 * Fd.Kb; if (ccy > BY - rr && ccy < H + rr) { const hrs = 23.5 + clamp(C.kD || 0, 0, 1) * 6.5, th = Math.max(1, Math.round(Fd.Kb * 0.55));      // the great clock: half past eleven when the night starts, six when it is over
+    const RSP = rainCols();
+    { const Fd = far(KN), fw = Fd.wb, Kt = KN * FPF, rr0 = Fd.Kb / Kt, foxT = (CV.x - FX0) * Kt - 180, foyT = (CV.y - FY0) * Kt - h / 2 - BY, sxa = Math.max(0, Math.floor(X(SX0)) - 1), sxb = Math.min(W, Math.ceil(X(SX1)) + 1), MS = RI.moonsky;      // Kt: the scale the far side should have here; its drawing is Fd.Kb
+      const FCM = C.fcm || (C.fcm = new Int32Array(W)); for (let x = sxa; x < sxb; x++) FCM[x] = Math.floor((x + 0.5 + foxT) * rr0);
+      const FR = fb.R, FS = fb.S, FE = fb.EM, WR = fw.R, WS = fw.S, WE = fw.EM, fwW = fw.W;
+      for (let sy = BY; sy < H; sy++) { const fyp = Math.floor((sy + 0.5 + foyT) * rr0); if (fyp < 0 || fyp >= fw.H) continue; const ro = fyp * fw.W;
+        for (let x = sxa, i = sy * W + sxa; x < sxb; x++, i++) { if (FR[i] !== -2) continue; const fxp = FCM[x]; if (fxp < 0 || fxp >= fwW) { FR[i] = -1; continue; } const j = ro + fxp; let r = WR[j], sh = WS[j]; const em = WE[j];
+          if (r === MS && em === 1) { const sp = RSP[x * 2]; if (sp && ((sy + t * sp + RSP[x * 2 + 1]) % 14) < 1.4) sh = Math.min(5, sh + 1); }
+          FR[i] = r; FS[i] = sh; FE[i] = em; FARM[i] = 1; } }
+      { const ccx = (196 - FX0) * Kt - Math.round(foxT), ccy = (fy(5) - 3 - FY0) * Kt - Math.round(foyT), rr = 15 * Kt; if (ccy > BY - rr && ccy < H + rr) { const hrs = 23.5 + clamp(C.kD || 0, 0, 1) * 6.5, th = Math.max(1, Math.round(Kt * 0.55));      // the great clock: half past eleven when the night starts, six when it is over
           [[(hrs % 12) / 12 * TAU - Math.PI / 2, 0.52, th + 1], [(hrs % 1) * TAU - Math.PI / 2, 0.82, th]].forEach(([a, len, tk]) => { const n = Math.ceil(rr * len); for (let q = 0; q <= n; q++) { const px = Math.round(ccx + Math.cos(a) * q), py = Math.round(ccy + Math.sin(a) * q); for (let oy = 0; oy < tk; oy++) for (let ox = 0; ox < tk; ox++) { const xx = px + ox - (tk >> 1), yy = py + oy - (tk >> 1); if (xx < 0 || xx >= W || yy < BY || yy >= H) continue; const i = yy * W + xx; if (FARM[i]) { fb.R[i] = RI.ink; fb.S[i] = 1; fb.EM[i] = 1; } } } }); } } }
     { const fc = clamp((Y0 - car.y) / FH, 0, NF), fn = Math.round(fc); if (fn >= 1 && sc.state !== 'ready') { const cx = BTX(fn), lvl = Math.abs(fc - fn) < 0.12; for (let py = 37; py <= 64; py++) for (let px = cx - 14; px <= cx + 14; px++) { const d = Math.hypot(px + 0.5 - cx, py + 0.5 - BTY); if (d >= 10.6 && d < 12.9) { const i = py * W + px; fb.R[i] = RI.cream; fb.S[i] = lvl ? 5 : 3; fb.EM[i] = 1; } } } }      // the board: a bright ring round the floor the lift is at (brighter when it stands level)
     { const fc = clamp((Y0 - car.y) / FH, 0, NF); if (fc >= 0.5) { const px = 30 + (fc - 1) * 27; for (let k = 0; k < 4; k++) fb.rect(Math.round(px - k), 62 + k, 2 * k + 1, 1, 'gold', k === 0 ? 5 : 3, 0, 1); } }
@@ -920,8 +938,10 @@
     // depth: the far city behind every window slides against the hotel as the view moves (parallax); mist drifts through the shaft; dust turns in the cage lamp
     { const R8 = fb.R, S8 = fb.S, EM8 = fb.EM, px0 = CV.x * 0.45, py0 = CV.y * 0.25, sky = RI.cloud, RCX = C.rcx || (C.rcx = new Float32Array(W)), RRF = C.rrf || (C.rrf = new Float32Array(W));
       for (let x = 0; x < W; x++) { const cx = (bx0 + x + 0.5) / K + px0; RCX[x] = cx; RRF[x] = 16 + fbm(cx * 0.012, 3) * 14 + (((cx / 23) | 0) % 3) * 4; }
+      const CRW = Wd.cloudRows, cro = bx0 - (Wd.OXp || 0);
       for (let sy = BY; sy < H; sy++) { const wy = (by0 + sy - BY + 0.5) / K + WY0; if (wy > 640 || wy < 72) continue;
-        for (let x = 0, i = sy * W; x < W; x++, i++) { if (R8[i] !== sky || EM8[i] !== 1) continue;
+        let xa = 0, xb = W - 1; if (CRW) { const wr = by0 + sy - BY; xa = CRW[wr * 2] - cro; xb = CRW[wr * 2 + 1] - cro; if (CRW[wr * 2] < 0 || xb < 0 || xa >= W) continue; if (xa < 0) xa = 0; if (xb > W - 1) xb = W - 1; }      // only where this row of the drawing has window sky
+        for (let x = xa, i = sy * W + xa; x <= xb; x++, i++) { if (R8[i] !== sky || EM8[i] !== 1) continue;
           const cx = RCX[x], roofs = RRF[x], f = Math.round((Y0 - wy) / FH), local = (wy - fy(f)) + 4 + py0 * 0.2;      // roof line in window rows, below which the city stands (worked out per column)
           if (local > roofs * 0.55 - 4) { if (Math.floor(cx) % 5 === 2 && Math.floor(local) % 4 === 1 && hash(((cx / 5) | 0) * 31 + ((local / 4) | 0) * 7, 21) > 0.93) { R8[i] = RI.fire; S8[i] = 2; } else { R8[i] = RI.hill; S8[i] = local > roofs * 0.55 + 4 ? 0 : 1; } }
           else if (local > roofs * 0.55 - 8) { R8[i] = RI.fog; S8[i] = 3; } } }
@@ -1089,7 +1109,7 @@
     const danger = false, beat = danger ? ((t * 1.5) % 1 < 0.12 || ((t * 1.5) % 1 > 0.22 && (t * 1.5) % 1 < 0.32) ? 0.3 : 0.12) : 0, VIG = C.vig, vOn = false, v1 = 9, v2 = 9;
     const halo = flick > 0 && u > 0.5, hbx = X(LX), hby = Y(LY), hr1 = (7.5 * K) * (7.5 * K), hr2 = (4 * K) * (4 * K);      // the bulb's halo in the air: two clean rings
     // light in clean steps: where a pixel is in the hotel decides what the dark does to it
-    const R8 = fb.R, S8 = fb.S, EM = fb.EM, L = fb.L, ID = fb.ID, o32 = C.out32;
+    const R8 = fb.R, S8 = fb.S, EM = fb.EM, L = fb.L, ID = fb.ID, o32 = C.out32, RFI = RI.fire;
     const dim = scare ? (scareDark ? 1 : 0) : end ? Math.min(2, 1 + Math.floor(sc.endT * 4)) : 0, dawn = won ? 1 : 0;
     const colZ = C.colZ || (C.colZ = new Uint8Array(W)), colD = C.colD || (C.colD = new Float32Array(W)), colDL = C.colDL || (C.colDL = new Float32Array(W));
     const colX = C.colX || (C.colX = new Float32Array(W)), colM = C.colM || (C.colM = new Uint8Array(W)), colDM = C.colDM || (C.colDM = new Float32Array(W)), colCH = C.colCH || (C.colCH = new Float32Array(W)), CHY = -9999;      // (the well's chandelier is gone; its light with it)
@@ -1133,7 +1153,7 @@
         else if (z === 2) { const lc = (L[i] + 0.3) | 0, chd = colCH[x] + (wy - CHY) * (wy - CHY); if (ID[i] || em === 3) { sh = s0 - 1 + Math.min(2, lc) - dim; lut = lc < 1 ? COLD32 : ID[i] === 19 ? COL32 : COLW32; } else if (lc >= 1 && openX(x) && !(lc >= 2 && shadowX(x))) { sh = s0 - 1 + Math.min(3, lc) - dim; lut = COLW32; } else if (chd < 320) { sh = s0 + (chd < 110 ? 1 : 0) - dim; lut = COLW32; } else { sh = s0 - 1 + (lc >= 3 ? 1 : 0) + beam(colX[x], wy) - dim; lut = COLD32; } }      // the chandelier's warm light on the plaster      // the cage and its people by the cage's own lamp; the well's wall pale under the skylight, warm only close to the lamp
         else { const lc = (L[i] + 0.3) | 0, on = lc >= 1 && (ID[i] || openX(x)); sh = s0 - 1 + (on ? Math.min(3, lc) : 0) - dim; lut = !on ? COLD32 : ID[i] === 19 ? COL32 : COLW32; }
         if (em === 2) { sh = 0; const id = ID[i];      // the outline: dark, except where light comes from behind the figure (a rim of light, as pixel artists draw it)
-          if (id && id !== 19 && fl <= 0.4) { const FI = RI.fire, lit2 = (j) => EM[j] === 1 && R8[j] === FI; if (lit2(i - 1) || lit2(i + 1) || lit2(i - W)) { o32[i] = COL32[FI * 6 + 4]; continue; }      // a lit doorway right behind the silhouette
+          if (id && id !== 19 && fl <= 0.4) { const FI = RFI; if ((EM[i - 1] === 1 && R8[i - 1] === FI) || (EM[i + 1] === 1 && R8[i + 1] === FI) || (EM[i - W] === 1 && R8[i - W] === FI)) { o32[i] = COL32[FI * 6 + 4]; continue; }      // a lit doorway right behind the silhouette
             if (halo) { const lcO = (L[i] + 0.3) | 0, dir = hbx > x ? 1 : -1, near = Math.abs(sy - hby) < 30 * K; if (near && lcO >= 2 && ID[i + dir] !== id) { sh = 4; lut = danger ? COLR32 : COLW32; } else if (near && lcO >= 1 && !danger && ID[i - dir] !== id) { sh = 3; lut = COLH32; } } } }      // the side facing the bulb: warm; the other side: a cool rim from the great windows behind
         else if (fog && FARM[i] && !ID[i]) { if (lut !== COLH32) { sh -= fog; lut = COLH32; } }      // the far side keeps its haze away from the cage (no bands); the rays fade back into it
         else if (fog && !lanP && !(z === 1 && (lit || lobby) && sh > s0)) { sh -= fog; if (fog >= 2 || !ID[i]) lut = COLD32; }      // (a landing under its own lantern keeps its warmth however far the cage is)
@@ -1146,7 +1166,8 @@
     // the cage shudders against the buffers, and while it works at the gate
     const shk = Math.max(sc.shake || 0, scare && st >= 0.95 && st < 1.25 ? 2.6 : 0, 1.2 * Math.max(0, 1 - (t - (C.vshakeT === undefined ? -9 : C.vshakeT)) / 0.22));
     if (shk > 0.5) { const dx = Math.round(Math.sin(t * 61) * shk * 0.9 * K), dy = Math.round(Math.cos(t * 47) * shk * 0.9 * K); if (dx || dy) { const tmp = C.tmp || (C.tmp = new Uint32Array(o32.length)); tmp.set(o32); for (let y = BY; y < H; y++) { const sy = clamp(y - dy, BY, H - 1) * W; for (let x = 0; x < W; x++) o32[y * W + x] = tmp[sy + clamp(x - dx, 0, W - 1)]; } } }
-    { const opening = playing && C.open !== undefined && t - C.open < 0.65, closing = end && C.close !== undefined && t >= C.close, FS = C.facades || (C.facades = {}), front = (m) => (FS[m] && FS[m].H === H ? FS[m] : (FS[m] = buildFacade(H, m)));
+    drawFront(fl, o32);
+    function drawFront(fl, o32) { const opening = playing && C.open !== undefined && t - C.open < 0.65, closing = end && C.close !== undefined && t >= C.close, FS = C.facades || (C.facades = {}), front = (m) => (FS[m] && FS[m].H === H ? FS[m] : (FS[m] = buildFacade(H, m)));
       if (end && C.frontMode) front(C.frontMode);      // drawn during the close-up's last moment, so the closing never waits on it
       if (sc.state === 'ready' || opening || closing) { const mode = closing ? C.frontMode : 'night', Fc = front(mode), tc = closing ? t - C.close : 0, d = opening ? Math.round(Math.pow((t - C.open) / 0.65, 2) * 200) : closing ? Math.round(Math.pow(1 - Math.min(1, tc / 0.6), 2) * 200) : 0, RS = mode === 'dawn' ? null : C.rsp, MID = 180;      // the hotel's front: the title picture; it opens down the middle, and shuts again when the night is over
         const sunY = mode === 'dawn' ? Fc.TOP - 46 + Math.max(0, tc - 0.6) * 60 : -1, beatR = mode === 'dark' && ((t * 1.1) % 1 < 0.12 || ((t * 1.1) % 1 > 0.2 && (t * 1.1) % 1 < 0.3)) ? 1 : 0, DA = RI.dawnA, DB = RI.dawnB, FI = RI.fire, RD = RI.red;
@@ -1159,6 +1180,8 @@
             [[-2, up], [-1, 0], [0, 0], [1, 0], [2, up]].forEach(([ox, oy]) => { const px = bx + ox, py = by + oy; if (px < 0 || px >= W || py < BY || py >= H) return; const rr = Fc.R[py * W + px]; if (rr === DA || rr === DB) o32[py * W + px] = bc; }); } } } }
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.putImageData(C.img, 0, 0);
+    if (C.zc) { const z = C.zc, oc = C.oc || (C.oc = document.createElement('canvas')); if (oc.width !== W || oc.height !== H) { oc.width = W; oc.height = H; C.ocx = oc.getContext('2d'); }
+      C.ocx.putImageData(C.img, 0, 0); const sm = ctx.imageSmoothingEnabled; ctx.imageSmoothingEnabled = true; ctx.drawImage(oc, z.sx, z.sy, z.sw, z.sh, 0, BY, W, H - BY); ctx.imageSmoothingEnabled = sm; }      // at most a fifth larger, for the frames of a zoom; at rest every pixel is a drawn pixel
     ui(sc, ctx, C);
   }
 
@@ -1215,5 +1238,5 @@
     }
   }
 
-  window.FTPixel = { frame, cache: () => cache };
+  window.FTPixel = { frame, cache: () => cache, _world: buildWorld, _far: buildFar };      // the last two for the tools (timing the drawings)
 })();
