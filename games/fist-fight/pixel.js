@@ -240,7 +240,6 @@
     wind: P({ hx: -4, hy: 66, lean: -0.02, tw: -1, nf: [-26, 122], ff: [34, 108], head: 0.12, fa: 16, na: -18, hf: 2 }),      // the lead hand low and out, measuring: his face is open while he winds up
     swing: P({ hx: 9, hy: 66, lean: 0.34, tw: 1, nf: [68, 125], ff: [22, 114], fa: 21, na: -13, hn: 8, head: 0.18, mouth: 1 }),
     swingThru: P({ hx: 11, hy: 63, lean: 0.46, tw: 1, nf: [48, 98], ff: [20, 108], fa: 21, na: -11, hn: 8, head: 0.14 }),
-    recoil: P({ hx: -3, hy: 69, lean: -0.01, head: -0.1, ff: [28, 104], nf: [-4, 108], fa: 13, fl: 3, na: -18, eye: 1, mouth: 1 }),      // thrown off balance by a guard: the weight on the back foot, both hands down and out, the face open (and within a step of a punch)
     hit: P({ hx: -3, hy: 68, lean: 0.02, head: -0.12, ff: [27, 108], nf: [12, 106], fa: 16, na: -16, eye: 1, mouth: 1 }),      // the guard drops (below the chin, so he reads as open); the snap is added in poseOf
     stunA: P({ hx: -4, hy: 63, lean: 0.02, head: 0.34, ff: [21, 100], nf: [9, 98], fa: 15, na: -15, eye: 1 }),      // rubber legs: the knees go
     stunB: P({ hx: 1, hy: 59, lean: 0.16, head: 0.3, ff: [25, 97], nf: [13, 95], fa: 18, na: -13, eye: 1 }),
@@ -339,6 +338,7 @@
         // A punch: a short dip back (the fist was drawn back while the thumb was down), then the fist speeds up all the way
         // into the face, the rear heel turning up behind it; it stays there an instant and snaps back, a little past the guard.
         const k = f.kind, E = ext(k), hook = k === 'hook', arm = k === 'jab' ? 'ff' : 'nf';
+        const onG = !lands && !missed && !outOfReach, thru = hook && !onG;      // it meets his guard (or will: the same signs the rules read)
         const C0 = hook ? POSE.hookCock : k === 'jab' ? POSE.jabCock : POSE.crossCock, C = hook ? C0 : mix(g, C0, 0.7);
         const a = hook ? 0.045 : 0.03, hold = 0.04;
         const ctl = hook ? [E.nf[0] - 22, E.nf[1] + 9] : null;      // the hook comes round, not straight
@@ -349,19 +349,12 @@
           p[arm === 'ff' ? 'smF' : 'smN'] = Math.sin(Math.PI * u);
           trail = [1, 2, 3].map((n) => path(t - n / 60)); tk = arm === 'ff' ? 'trF' : 'trN';
         } else if (t < tell + hold) p = E;      // on the face (the rules settle it in this moment, and a hit holds it there)
-        else if (hook && t < tell + hold + 0.09) p = mix(E, POSE.hookThru, out((t - tell - hold) / 0.09));      // then the hook follows through (until version 11 it left the face before the blow was settled)
-        else { const st = hook ? tell + hold + 0.09 : tell + hold; p = mix(hook ? POSE.hookThru : E, g, over((t - st) / (d - st))); }
-        { const W = E.lw || 0, w0 = rs.lw0 || 0, st = hook ? tell + hold + 0.09 : tell + hold; lw = t < tell ? w0 + (W - w0) * ease(t / tell) : t < st ? W : W * (1 - ease((t - st) / Math.max(0.05, d - st))); }
-        break;
-      }
-      case 'recoil': {
-        const u = t / d, w = Math.sin(t * 17) * 0.05;
-        const met = rs.kind === 'jab' || !rs.kind ? strike(POSE.jab, true, true) : strike(POSE[rs.kind === 'cross' ? 'cross' : 'hook'], false, true);      // the punch as it met his guard
-        // He stays open, hands down, for as long as the rules keep him open, and only begins to gather himself in the last tenth
-        // (a quarter of the way: a sign that it is nearly over); the hands snap up when the rules close it (SOFT.guard). Until
-        // version 12 they came up over the last 28% of the opening: what you saw was shut before the rules shut it.
-        const sway = P(Object.assign({}, POSE.recoil, { lean: POSE.recoil.lean + w, hx: POSE.recoil.hx - Math.abs(w) * 20 }));
-        p = u < 0.2 ? mix(met, POSE.recoil, ease(u / 0.2)) : u < 0.9 ? sway : mix(sway, g, 0.25 * ease((u - 0.9) / 0.1));
+        else if (thru && t < tell + hold + 0.09) p = mix(E, POSE.hookThru, out((t - tell - hold) / 0.09));      // then the hook follows through (until version 11 it left the face before the blow was settled)
+        else { const st = thru ? tell + hold + 0.09 : tell + hold; p = mix(thru ? POSE.hookThru : E, g, over((t - st) / (d - st))); }
+        // Since version 15 a punch on a guard just stops there (the man who threw it is not thrown off balance): the fist bounces a
+        // little off the guard and the arm comes back as from any punch, ready for the next. A hook that meets a guard does not follow through.
+        if (onG && t >= tell) { const u = sat((t - tell) / 0.12); p = Object.assign({}, p); p[arm] = [p[arm][0] - 5 * Math.sin(Math.PI * u), p[arm][1] + 1.5 * Math.sin(Math.PI * u)]; }
+        { const W = E.lw || 0, w0 = rs.lw0 || 0, st = thru ? tell + hold + 0.09 : tell + hold; lw = t < tell ? w0 + (W - w0) * ease(t / tell) : t < st ? W : W * (1 - ease((t - st) / Math.max(0.05, d - st))); }
         break;
       }
       case 'hit': {      // the guard drops; the body comes back at once (the next punch of a combo still finds the face), the hands stay down while the rules keep him open (until version 12 they were back up at half time); the snap itself is added below
@@ -406,8 +399,9 @@
         const low = P(Object.assign({}, g, { ff: [g.ff[0] - 1, g.ff[1] - 24], nf: [g.nf[0] + 4, g.nf[1] - 22], head: g.head - 0.08, lean: g.lean - 0.02 }));
         const sag = f.g === undefined ? 0 : sat((0.5 - f.g) / 0.5), up = sag > 0 ? P(Object.assign({}, POSE.block, { ff: [POSE.block.ff[0] + 3 * sag, POSE.block.ff[1] - 10 * sag], nf: [POSE.block.nf[0] + 2 * sag, POSE.block.nf[1] - 10 * sag], head: POSE.block.head - 0.08 * sag })) : POSE.block;
         p = rs.block > 0.01 ? mix(low, up, ease(rs.block)) : low;
-        // the right thumb just pressed: the fist that will go first is drawn back (a quick punch flies when the thumb comes up)
-        if (f.down && !f.used && sc.state === 'playing') p = mix(p, f.combo === 0 ? POSE.jabCock : f.combo === 1 ? POSE.crossCock : POSE.hookCock, ease(sat(f.downT / 0.06)));
+        // the right thumb just pressed: the fist that will go first is drawn back (a quick punch flies when the thumb comes up); since
+        // version 15 the guard stays up until it goes, so with the guard up the fist is only cocked a little, still in front of the face
+        if (f.down && !f.used && sc.state === 'playing') p = mix(p, f.combo === 0 ? POSE.jabCock : f.combo === 1 ? POSE.crossCock : POSE.hookCock, ease(sat(f.downT / 0.06)) * (1 - 0.6 * rs.block));
         // before the bell (and behind the start screen): the taunt, gone by the time the fight starts
         const intro = sc.state === 'won' || sc.state === 'lost' ? 0 : sat((sc.wait - 0.15) / 0.25);
         if (intro > 0) p = mix(p, his ? mix(POSE.palmA, POSE.palmB, Math.abs(Math.sin(T * 7.5))) : mix(POSE.waveA, POSE.waveB, 0.5 + 0.5 * Math.sin(T * 9)), ease(intro));
@@ -444,7 +438,7 @@
     else if (f.st === 'hit' || f.st === 'reel' || f.st === 'floored' || T - f.hurt < 0.25) face = 'hurt';
     else if (f.st === 'windup' || f.st === 'swing') face = 'angry';
     else if (f.st === 'punch' || T - f.guardT < 0.25) face = 'effort';
-    else if (f.st === 'miss' || f.st === 'recoil') face = 'shock';
+    else if (f.st === 'miss') face = 'shock';
     else if (tired) face = 'tired';
     p.face = face; p.pant = tired && pa > 0 ? 1 : 0;
     // a soft belly shakes after a blow, and a little with every step
@@ -925,7 +919,7 @@
     // the man who has just been hit shakes while the picture holds still
     const x0 = (px0 - P0.pos * Z + ex0 - E0.pos * Z) / 2;      // the middle of the floor on screen
     const quiver = (f) => (sc.freeze > 0 && f.hurt === T ? (Math.floor(rs.clock * 40) % 2 ? 1 : -1) * (sc.freeze > 0.07 ? 3 : 2) : 0);
-    const SOFT = { punch: 0.06, guard: 0.09, windup: 0.08, swing: 0, win: 0.12, hit: 0.05, stun: 0.07, reel: 0.1, recoil: 0.06, miss: 0.06, floored: 0.06, ko: 0.06 }, AIR = { ko: 0.5 };      // only a man knocked out goes down to the floor
+    const SOFT = { punch: 0.06, guard: 0.09, windup: 0.08, swing: 0, win: 0.12, hit: 0.05, stun: 0.07, reel: 0.1, miss: 0.06, floored: 0.06, ko: 0.06 }, AIR = { ko: 0.5 };      // only a man knocked out goes down to the floor
     const posed = (f, n, block, x) => {
       const m = rs.man[n];
       m.step += ((Math.abs(f.walk) > 1 || Math.abs(f.vel) > 14 ? 1 : 0) - m.step) * Math.min(1, dT * 12);
@@ -986,7 +980,7 @@
     const qP = quiver(P0), qE = quiver(E0);
     const me = { X: px0 + qP, Y, f: 1, pose: pp, look: LOOK[0], T, hp: P0.hp }, him = { X: ex0 + qE, Y, f: -1, pose: ep, look: LOOK[1], T, hp: E0.hp };
     // the one who is hitting stands in front
-    const himFirst = P0.st === 'punch' || P0.st === 'swing' || P0.st === 'win' || E0.st === 'ko' || E0.st === 'hit' || E0.st === 'stun' || E0.st === 'reel' || E0.st === 'recoil' || E0.st === 'miss';
+    const himFirst = P0.st === 'punch' || P0.st === 'swing' || P0.st === 'win' || E0.st === 'ko' || E0.st === 'hit' || E0.st === 'stun' || E0.st === 'reel' || E0.st === 'miss';
     const lP = T - P0.hurt < 0.05 && P0.st !== 'ko', lE = T - E0.hurt < 0.05 && E0.st !== 'ko';
     const shot = (imp) => ({ pp, ep, pXl: me.X, eXl: him.X, qP, qE, Z, Y, P: { pos: P0.pos, hp: P0.hp }, E: { pos: E0.pos, hp: E0.hp }, fx: fxCopy(sc), imp, flash: false, off, kt: rs.kt, ramp: rs.ramp, dim: rs.dim, sway, clock: rs.clock, lx0: x0, himFirst, lP, lE, ko: over });
 
@@ -1041,7 +1035,6 @@
     if (E0.spent && !rs.eSpent && !sc.msg && !fresh(1)) call('NO GUARD!', '#ffd23a', 1);      // a guard gives out
     if (P0.spent && !rs.pSpent && !sc.msg && !fresh(0)) call('NO GUARD!', '#ec5550', 0);
     rs.eSpent = E0.spent; rs.pSpent = P0.spent;
-    if (E0.st !== rs.eSt) { if (E0.st === 'recoil' && !sc.msg) call('OPEN!', '#ffd23a', 1); rs.eSt = E0.st; }
     record(rs, shot(false));
 
     ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -1064,13 +1057,16 @@
     ctx.fillStyle = low ? '#86142a' : '#aa6010'; if (hp > 0) ctx.fillRect(right ? x + 3 + iw - hp : x + 3, y + 10, hp, 2);
   }
   // The guard, under the health: it drains while the guard is up and fills while it is down (teal, bright while held; gold when it is
-  // nearly spent). Spent, it blinks red, with a white mark where it will come up again.
-  function gbar(ctx, x, y, w, f, right, pulse, gUp) {
+  // nearly spent). Spent, it blinks red, with a white mark where it will come up again. Since version 15 every punch a guard stops
+  // tires it: the piece of the bar that punch cost flashes white and fades.
+  function gbar(ctx, x, y, w, f, right, pulse, gUp, T, gBlock) {
     panel(ctx, x, y, w, 9);
     const iw = w - 6, n = Math.round(iw * f.g), put = (k, col) => { if (k > 0) { ctx.fillStyle = col; ctx.fillRect(right ? x + 3 + iw - k : x + 3, y + 3, k, 3); } };
     ctx.fillStyle = '#0a0812'; ctx.fillRect(x + 3, y + 3, iw, 3);
     if (f.spent) { put(n, pulse ? '#ec5550' : '#86142a'); const m = Math.round(iw * gUp); ctx.fillStyle = '#e6e6f0'; ctx.fillRect(right ? x + 3 + iw - m : x + 2 + m, y + 2, 1, 5); }
     else put(n, f.g < 0.3 ? (pulse ? '#ffd23a' : '#e29a1c') : f.st === 'guard' && f.block ? '#56bab0' : '#2a8e8c');
+    const fl = T - f.chipT, k = Math.round(iw * Math.min(1, f.g + gBlock)) - n;
+    if (fl >= 0 && fl < 0.35 && !f.spent && k > 0) { ctx.globalAlpha = 1 - fl / 0.35; ctx.fillStyle = '#ffffff'; ctx.fillRect(right ? x + 3 + iw - n - k : x + 3 + n, y + 3, k, 3); ctx.globalAlpha = 1; }
   }
   function button(ctx, x, y, w, h, on, label, kind, move, charge) {
     ctx.globalAlpha = on ? 0.95 : 0.6;
@@ -1102,7 +1098,7 @@
     const jolt = (f) => (T - f.hurt < 0.16 ? Math.round(Math.sin(rs.clock * 95) * 2) : 0);
     const pulse = Math.floor(rs.clock * 4) % 2 === 0;
     bar(ctx, 8, 10 + jolt(P0), 150, P0, false, pulse); bar(ctx, 202, 10 + jolt(E0), 150, E0, true, pulse);
-    gbar(ctx, 8, 26 + jolt(P0), 150, P0, false, pulse, sc.num.gUp); gbar(ctx, 202, 26 + jolt(E0), 150, E0, true, pulse, sc.num.gUp);
+    gbar(ctx, 8, 26 + jolt(P0), 150, P0, false, pulse, sc.num.gUp, T, sc.num.gBlock); gbar(ctx, 202, 26 + jolt(E0), 150, E0, true, pulse, sc.num.gUp, T, sc.num.gBlock);
     if (sc.count !== rs.countWas) { rs.countWas = sc.count; rs.countAt = rs.clock; }
     panel(ctx, 163, 6, 34, 23); text(ctx, sc.level, 180, 11, 2, '#ffd23a');
     text(ctx, 'YOU', 10, 39, 2, '#e6e6f0', '#04030a', 'left'); text(ctx, 'HIM', 350, 39, 2, '#e6e6f0', '#04030a', 'right');
@@ -1114,7 +1110,7 @@
       // the big punch is on its way
       if (E0.st === 'windup' && rs.him) { const on = Math.floor(T * 12) % 2; text(ctx, '!', rs.him.top[0], rs.him.top[1] - 44, 5, on ? '#ffd23a' : '#ec5550'); }
       // he is open: a gold arrow over his head (a sign of the game, not stars in the room)
-      if (rs.him && (E0.st === 'stun' || ((E0.st === 'recoil' || E0.st === 'miss') && E0.t > 0.08) || (E0.st === 'guard' && !E0.block && (E0.spent || E0.downFor > 0.2) && E0.pos - P0.pos <= sc.num.reach))) {      // (and since version 14: his guard down within your reach)
+      if (rs.him && (E0.st === 'stun' || (E0.st === 'miss' && E0.t > 0.08) || (E0.st === 'guard' && !E0.block && (E0.spent || E0.downFor > 0.2) && E0.pos - P0.pos <= sc.num.reach))) {      // (and since version 14: his guard down within your reach)
         const x = Math.round(rs.him.top[0]), y = Math.round(rs.him.top[1] - 26 - Math.abs(Math.sin(rs.clock * 7)) * 5);
         ctx.fillStyle = '#04030a'; for (let r = 0; r < 7; r++) ctx.fillRect(x - 8 + r, y + r - 1, 17 - r * 2, 3);
         ctx.fillStyle = Math.floor(rs.clock * 8) % 2 ? '#ffd23a' : '#fff4a8'; for (let r = 0; r < 6; r++) ctx.fillRect(x - 6 + r, y + r, 13 - r * 2, 1);
@@ -1135,9 +1131,9 @@
       text(ctx, 'LEFT THUMB STILL: GUARD', 180, y + 76, 2, '#56bab0'); text(ctx, 'LEFT THUMB SLIDES: STEP', 180, y + 94, 2, '#ffd23a'); text(ctx, 'RIGHT THUMB TAPS: PUNCH', 180, y + 112, 2, '#ec5550');
       text(ctx, 'HOLD, LET GO: BIG PUNCH', 180, y + 130, 2, '#ec5550');
       text(ctx, 'THE SAME RULES FOR BOTH.', 180, y + 160, 2, '#e6e6f0'); text(ctx, 'A GUARD STOPS PUNCHES,', 180, y + 178, 2, '#e6e6f0');
-      text(ctx, 'BUT IT TIRES.', 180, y + 196, 2, '#e6e6f0'); text(ctx, 'HIT HIM WHEN HE IS OPEN.', 180, y + 214, 2, '#e6e6f0'); text(ctx, 'KEYS: ARROWS, DOWN, SPACE', 180, y + 244, 2, '#9494a8');
+      text(ctx, 'BUT EVERY PUNCH TIRES IT.', 180, y + 196, 2, '#e6e6f0'); text(ctx, 'HIT HIM WHEN HE IS OPEN.', 180, y + 214, 2, '#e6e6f0'); text(ctx, 'KEYS: ARROWS, DOWN, SPACE', 180, y + 244, 2, '#9494a8');
       if (Math.floor(T * 2.2) % 2 === 0) text(ctx, 'TAP TO FIGHT', 180, y + 292, 3, '#fff8ea');
-      text(ctx, 'VERSION 14', 180, VH - 96, 1, '#9494a8', null);
+      text(ctx, 'VERSION 15', 180, VH - 96, 1, '#9494a8', null);
     }
     if (sc.state === 'won' || sc.state === 'lost') {
       const a = sc.endT, won = sc.state === 'won';

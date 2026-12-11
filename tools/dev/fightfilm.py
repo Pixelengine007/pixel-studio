@@ -3,7 +3,8 @@
 # Moments: ko (your punch knocks him out), lost (his cross knocks you out), swing (his big punch breaks your guard),
 # floored (his big punch lands, no guard), combo (jab, cross, hook into an open man), hit (his cross lands), idle, walk,
 # yourbig (you hold and let go: your big punch breaks his guard), counter (you hit his big punch first), hisdown (his guard down, you punch),
-# tired (your guard gives out), match (a real fight: the intended test player against his mind).
+# tired (your guard gives out), match (a real fight: the intended test player against his mind),
+# string (version 15: jab, cross, hook into his raised guard: each stops there and tires it).
 #   LEVEL=3 in front runs fight 3 (the test players start in fight 1 otherwise).
 import os, sys, base64
 sys.path.insert(0, '/home/claude/pixel-studio/tools')
@@ -14,11 +15,11 @@ from PIL import Image
 moments = sys.argv[1].split(','); every = int(sys.argv[2]) if len(sys.argv) > 2 else 2; frames = int(sys.argv[3]) if len(sys.argv) > 3 else 24
 # Version 14: his mind is switched off in set moments (window.__ffStill holds his guard up or down) so only the moment plays.
 SETUP = {
-  'ko': "window.__ffStill = { block: false }; E.hp = 1; sc.set(E, 'recoil', 0.7); E.t = 0.1; P.pos = E.pos - 84;",
+  'ko': "window.__ffStill = { block: false }; E.hp = 1; sc.set(E, 'stun', 0.9); E.t = 0.1; P.pos = E.pos - 84;",
   'lost': "window.__ffStill = { block: true }; P.hp = 1; sc.set(E, 'punch', 0.26, 'cross'); E.saw = true; E.t = 0.0; P.pos = E.pos - 84;",
   'swing': "window.__ffStill = { block: true }; sc.set(E, 'windup', 1.2); E.t = 0.25; E.used = true; E.rel = true; P.pos = E.pos - 84;",
   'floored': "window.__ffStill = { block: true }; sc.set(E, 'windup', 1.2); E.t = 0.25; E.used = true; E.rel = true; P.pos = E.pos - 84;",
-  'combo': "window.__ffStill = { block: false }; E.hp = 90; sc.set(E, 'recoil', 0.7); E.t = 0.05; P.pos = E.pos - 84;",
+  'combo': "window.__ffStill = { block: false }; E.hp = 90; sc.set(E, 'stun', 0.9); E.t = 0.05; P.pos = E.pos - 84;",
   'hit': "window.__ffStill = { block: true }; sc.set(E, 'punch', 0.26, 'cross'); E.saw = true; E.t = 0.0; P.pos = E.pos - 84;",
   'idle': "window.__ffStill = { block: true };",
   'walk': "window.__ffStill = { block: true }; P.pos = -90; E.pos = 40;",
@@ -27,6 +28,7 @@ SETUP = {
   'hisdown': "window.__ffStill = { block: false }; E.downFor = 0.5; P.pos = E.pos - 84;",
   'tired': "window.__ffStill = { block: true }; P.g = 0.06; P.pos = E.pos - 84;",
   'match': "window.__ffStill = null;",
+  'string': "window.__ffStill = { block: true }; P.pos = E.pos - 84;",
 }
 INPUT = {      # f: frames since the setup (a tap: the right thumb down for 5 frames, then up)
   'ko': "f >= 1 && f < 6 ? { hold: true } : { block: true }",
@@ -34,6 +36,7 @@ INPUT = {      # f: frames since the setup (a tap: the right thumb down for 5 fr
   'swing': "{ block: true }",
   'floored': "{}",
   'combo': "(f >= 1 && f < 6) || (f >= 16 && f < 20) || (f >= 30 && f < 34) ? { hold: true } : {}",
+  'string': "(f >= 1 && f < 6) || (f >= 16 && f < 20) || (f >= 30 && f < 34) ? { hold: true, block: true } : { block: true }",
   'hit': "{}",
   'idle': "{ block: true }",
   'walk': "f < 60 ? { mx: 1, block: true } : { mx: -1, block: true }",

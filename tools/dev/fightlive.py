@@ -4,7 +4,7 @@ sys.path.insert(0, '/home/claude/pixel-studio/tools')
 from playwright.sync_api import sync_playwright
 from browser import launch, serve_repo
 errors = []; fails = []
-G = "(() => { const sc = window.__studio.game.scene.scenes[0], P = sc.p, E = sc.e; return { state: sc.state, st: P.st, kind: P.kind, block: P.block, breaks: sc.breaks, eblock: E.block, est: E.st, ehp: E.hp, hp: P.hp, bounced: sc.bounced, level: sc.level, wait: sc.wait, H: sc.H, pos: +P.pos.toFixed(1), epos: +E.pos.toFixed(1), air: sc.air, move: sc.ctl.move }; })()"
+G = "(() => { const sc = window.__studio.game.scene.scenes[0], P = sc.p, E = sc.e; return { state: sc.state, st: P.st, kind: P.kind, block: P.block, breaks: sc.breaks, eblock: E.block, est: E.st, ehp: E.hp, hp: P.hp, bounced: sc.bounced, level: sc.level, eg: +sc.e.g.toFixed(3), wait: sc.wait, H: sc.H, pos: +P.pos.toFixed(1), epos: +E.pos.toFixed(1), air: sc.air, move: sc.ctl.move }; })()"
 # He is held still (his mind switched off, window.__ffStill) so only your buttons are tested; HIS = his guard up or down.
 STILL = "(() => { const sc = window.__studio.game.scene.scenes[0]; window.__ffStill = { block: false }; sc.wait = 0; sc.set(sc.e, 'guard'); sc.set(sc.p, 'guard'); sc.p.buf = 0; sc.p.pos = -42; sc.e.pos = 42; sc.p.vel = sc.e.vel = 0; sc.p.g = sc.e.g = 1; sc.p.spent = sc.e.spent = false; sc.e.block = false; })()"
 HIS = "(() => { window.__ffStill = { block: true }; })()"
@@ -53,7 +53,9 @@ with serve_repo() as base, sync_playwright() as p:
         page.wait_for_timeout(150); g = page.evaluate(G); check('three taps: jab, cross, hook', g['ehp'] == 77 and g['est'] == 'reel', [g['ehp'], g['est']])
         page.wait_for_timeout(900); page.evaluate(STILL); page.evaluate(HIS); page.wait_for_timeout(80)
         page.mouse.down(); page.wait_for_timeout(30); page.mouse.up(); page.wait_for_timeout(160)
-        g = page.evaluate(G); check('a punch on his guard bounces off', g['st'] == 'recoil' and g['bounced'] >= 1 and g['eblock'], [g['st'], g['bounced'], g['eblock']])
+        g = page.evaluate(G); check('a punch on his guard stops there: no stagger, his guard tired by it (version 15)', g['st'] == 'punch' and g['bounced'] >= 1 and g['eblock'] and g['eg'] < 0.9, [g['st'], g['bounced'], g['eblock'], g['eg']])
+        page.mouse.down(); page.wait_for_timeout(30); page.mouse.up(); page.wait_for_timeout(160)
+        g = page.evaluate(G); check('and you can punch again at once: the cross, on his guard too', g['st'] == 'punch' and g['kind'] == 'cross' and g['bounced'] >= 2 and g['eg'] < 0.8, [g['st'], g['kind'], g['bounced'], g['eg']])
         page.wait_for_timeout(800); page.evaluate(STILL); page.evaluate(HIS); page.wait_for_timeout(80)
         # the big punch: hold the right thumb (it is drawn back), let go (it goes); it breaks his guard
         page.mouse.move(*R); page.mouse.down(); page.wait_for_timeout(450)
@@ -76,7 +78,7 @@ with serve_repo() as base, sync_playwright() as p:
             page.evaluate(T, ['touchend', [l], [r]]); page.wait_for_timeout(40)      # the right thumb comes up, the left stays
             m = page.evaluate(G)
             page.wait_for_timeout(420)
-            g = page.evaluate(G); check('left thumb guards, right thumb punches as it comes up, the guard comes back up', a['block'] and m0['st'] == 'guard' and not m0['block'] and m['st'] == 'punch' and g['block'] and g['st'] == 'guard', [a['block'], m0['st'], m0['block'], m['st'], g['block'], g['st']])
+            g = page.evaluate(G); check('left thumb guards (still up while the right thumb is down: version 15), right thumb punches as it comes up, the guard comes back up', a['block'] and m0['st'] == 'guard' and m0['block'] and m['st'] == 'punch' and g['block'] and g['st'] == 'guard', [a['block'], m0['st'], m0['block'], m['st'], g['block'], g['st']])
             page.evaluate(T, ['touchend', [], [l]]); page.wait_for_timeout(150)
             g = page.evaluate(G); check('both thumbs off: guard down', not g['block'], g['block'])
         else:

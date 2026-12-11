@@ -45,7 +45,7 @@ with serve_repo() as base, sync_playwright() as p:
                 heads = [circ(h, 26) for h in (mh, hh) if h]
                 if miss >= 0 and mt and ht: crs.append(('MISS', rect_text(min(max((mt[0] + ht[0]) / 2, 30), 330), min(mt[1], ht[1]) - 18 - miss / 0.5 * 8, 'MISS', 2)))
                 if band:
-                    if any(hit(band, h) for h in heads): over['hint line over a head'] += 1
+                    if any(hit(band, h) for h in heads): over['hint line over a head (' + msg.replace('|', ' / ') + ')'] += 1
                     for text, r in crs:
                         if hit(band, r): over['hint line and ' + text] += 1
                     if hits and hit(band, hits): over['hint line and the hits count'] += 1

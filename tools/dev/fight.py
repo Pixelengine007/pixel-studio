@@ -1,5 +1,5 @@
 # Test players on the fist fight: python3 fight.py <policy,policy> <runs> [level]   (env OFF = another family of seeds)
-# (version 14 on: the same rules for both men, so every rule check is made for both)
+# (version 14 on: the same rules for both men, so every rule check is made for both; version 15: a punch on a guard stops there and tires it)
 # Every run starts again under our own stepping. Every frame is checked for bad numbers and impossible states.
 import sys, os
 sys.path.insert(0, '/home/claude/pixel-studio/tools')
@@ -13,7 +13,7 @@ RUN = """(pol) => {
   const basic = { idle: () => ({ down: false }), hold: () => ({ down: true }), spam: (o, f) => ({ down: f % 2 === 0 }), random: () => ({ down: r() < 0.08, left: r() < 0.3, right: r() < 0.3 }),
     mashguard: (o, f) => ({ block: true, punch: f % 12 === 0 }), slowmash: (o, f) => ({ punch: f % 40 === 0, block: true }),
     wild: (o, f) => { const m = Math.floor(f / (80 + S.seed % 70)) % 4; const w = Math.floor(f / (23 + S.seed % 31)) % 5; return { block: m === 0 ? true : m === 1 ? false : m === 2 ? Math.floor(f / (9 + S.seed % 17)) % 2 === 0 : r() < 0.5, mx: w === 1 ? -1 : w === 3 ? 1 : 0, punch: r() < [0.008, 0.004, 0.03, 0.2][m] }; } };
-  const ST = ['guard', 'punch', 'recoil', 'miss', 'hit', 'stun', 'reel', 'windup', 'swing', 'floored', 'ko', 'win'];
+  const ST = ['guard', 'punch', 'miss', 'hit', 'stun', 'reel', 'windup', 'swing', 'floored', 'ko', 'win'];
   let was = null, holdUntil = 0; const wound = [-1, -1];
   basic.holdmash = (o, f) => { if (f >= holdUntil) holdUntil = f + 1 + Math.floor(r() * 90); return { hold: (holdUntil - f) % 97 > 20 && r() < 0.98, block: r() < 0.6, mx: r() < 0.1 ? -1 : r() < 0.1 ? 1 : 0 }; };
   // Since version 14 the same rules hold for both men, so every check is made for both (a: the man hurt, b: the other).
@@ -35,11 +35,16 @@ RUN = """(pol) => {
         if (a.block && a.st !== 'guard') bad.push(who + ': guard up while ' + a.st);
         if (a.spent && a.block) bad.push(who + ': a spent guard is up');
         if (!(a.g >= 0 && a.g <= 1)) bad.push(who + ': guard ' + a.g);
+        // version 15: a punch stopped on a guard tires it (by 0.12, less what a moment's rest gives back) and leaves the man who threw it in his punch
+        if (a.guardT !== wa.guardT && wa.st === 'guard' && wa.block) {
+          if (!(a.spent || wa.g - a.g >= 0.11)) bad.push(who + ': a punch on the guard did not tire it (' + wa.g.toFixed(2) + ' -> ' + a.g.toFixed(2) + ')');
+          if (wb.st === 'punch' && b.st !== 'punch' && b.st !== 'guard' && b.st !== 'hit' && b.st !== 'reel' && b.st !== 'stun') bad.push('a punch on a guard left the puncher ' + b.st);
+        }
         if (a.st === 'windup' && wa.st !== 'windup') wound[i] = sc.t;
         if (a.st === 'swing' && wa.st === 'windup' && sc.t - wound[i] < 0.4 - 0.02) bad.push(who + ': a big punch let go after only ' + (sc.t - wound[i]).toFixed(2) + ' s');
       });
     }
-    was = { m: men.map((a) => ({ hp: a.hp, st: a.st, t: a.t, saw: a.saw, block: a.block, cov: cov(a), gap: E.pos - P.pos })) };
+    was = { m: men.map((a) => ({ hp: a.hp, st: a.st, t: a.t, saw: a.saw, block: a.block, cov: cov(a), gap: E.pos - P.pos, guardT: a.guardT, g: a.g })) };
     if (!isFinite(P.pos + P.vel + E.pos + E.vel + P.hp + E.hp + sc.t + P.t + E.t + P.g + E.g)) bad.push('NaN');
     if (ST.indexOf(P.st) < 0 || ST.indexOf(E.st) < 0) bad.push('state ' + P.st + '/' + E.st);
     if (Math.abs(P.pos) > 96.01 || Math.abs(E.pos) > 96.01) bad.push('off the screen ' + P.pos.toFixed(1) + ' ' + E.pos.toFixed(1));
