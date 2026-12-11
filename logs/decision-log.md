@@ -1389,3 +1389,13 @@ Review: thumbnails of the same scripted film on look 3 and look 4 (ride, storm, 
 - **Checked**: four screens (two phones, a desktop, a phone held sideways): sharp where enlarged 2x or more, smooth on the desktop, the loading line gone once the game is up, the sideways note shown only sideways; bot test (idle, spam, hold, random lose; intended 100%); touch check 9 of 9; the built page on three screens. The game's own code is untouched.
 - Published to both pages (versions 1797019311-1cef and 1797019312-8045; sha256 f9c78b2d…). It waits for his verdict by play.
 
+## 11 Dec 2026, 21:15 — Floor Thirteen: review and improve, fourth pass (his "review and improve the game", 21:04)
+- **Read as** before. The picture, the page and the speed had been looked at; this pass listened. A night's sound, rendered offline from the game's own sound log and measured (peak, loudness, and the share of each sound a phone's speaker can play, 300 Hz and up).
+- **Found**: the storm has flashed over the hotel since look 3 without a sound; a guest stepping out of a door made none either; and the moment it gets in used the same thin falling note as a night lost to the clock.
+- **Changed, sound only (rules and picture untouched)**:
+  - *Thunder* after every flash of lightning, a little later the way thunder comes, its pitch varied a little each time: a crack, then a rumble placed where a phone's speaker can still play it (about half its energy above 300 Hz; a first try with the rumble lower had only a fifth there), and a low layer for headphones.
+  - *A latch and a door's creak* 0.6 s after every bell, when whoever rang steps out. Every bell has it, a guest's and its, so it tells nothing.
+  - *The scare*: when it gets in, a burst, two notes grinding against each other and a falling growl, instead of the plain falling note, which stays for nights lost to the clock or to walk-offs.
+- **Checked**: the rendered night peaks at 0.24 with no clipping; `fh_tell.py 3 none` 0 of 399 frames; bot test (idle, spam, hold, random lose; intended 100%); touch check 9 of 9; the built page on three screens. All sound synthesized in code (original).
+- Published to both pages (versions 1797019958-26bd and 1797019959-414e; sha256 9c520f8f…). It waits for his verdict by play.
+

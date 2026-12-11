@@ -843,6 +843,7 @@
     const world = (K) => C.worlds[K] || (C.worlds[K] = done(buildWorld(K)));
     const far = (K0) => { const fs = C.fars || (C.fars = {}); let best = 0; FARS.forEach((k) => { if (fs[k] && (!best || Math.abs(Math.log(k / K0)) < Math.abs(Math.log(best / K0)))) best = k; }); return best ? fs[best] : (fs[1] = done(buildFar(FPF))); };      // the nearest made
     world(1); far(1);
+    { const st = storm(t); if (st.f > 0 && C.thK !== st.k) { C.thK = st.k; if (window.Studio && (sc.state === 'playing' || sc.state === 'ready')) window.Studio.sfx('thunder', 0.86 + hash(st.k, 77) * 0.28); } }      // every flash of lightning is followed by its thunder (heard once the first tap has woken the sound)
     { const hold = !!(C.zoom && C.zoom.dir > 0 && t >= C.zoom.t0 && C.built < NEED), calm = sc.state === 'ready' || (playing && !C.zoom && !(C.pz > 0 && C.pz < 1) && Math.abs(car.v) < 1 && !car.th), all = window.Studio.fixed;      // the tools draw every frame the same way: everything at once
       if (hold) C.zoom.t0 = t;      // a player who taps at once: the open doll's house holds still while the drawings the zoom needs are made
       if (C.built < BQ.length && (calm || hold || all)) { const t0 = performance.now();

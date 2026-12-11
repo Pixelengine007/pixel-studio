@@ -21,7 +21,10 @@
   window.FTRules = { FLOORS, FH, Y0, GUESTS, WALKOFFS, DAWN, DOOR, OPENT, VMAX, REACH, ODD, fy };
 
   S.defineSfx('hum', [{ type: 'sine', f0: 70, f1: 70, at: 0, dur: 0.3, vol: 0.05 }]);
-  S.defineSfx('bell', [{ type: 'triangle', f0: 1320, f1: 1300, at: 0, dur: 0.35, vol: 0.12 }]);
+  S.defineSfx('bell', [{ type: 'triangle', f0: 1320, f1: 1300, at: 0, dur: 0.35, vol: 0.12 },
+    { type: 'square', f0: 1900, f1: 950, at: 0.56, dur: 0.025, vol: 0.035 }, { type: 'sawtooth', f0: 210, f1: 300, at: 0.6, att: 0.06, dur: 0.42, vol: 0.05, bp: 650, q: 4 }]);      // the bell, then a latch and the creak of the door as whoever rang steps out (every bell the same: a guest's and its)
+  S.defineSfx('thunder', [{ type: 'noise', at: 0.45, att: 0.01, dur: 0.3, vol: 0.1, bp: 1100, q: 1.1 }, { type: 'noise', at: 0.5, att: 0.09, dur: 2.6, vol: 0.3, bp: 440, q: 0.6 }, { type: 'noise', at: 0.55, att: 0.2, dur: 2.2, vol: 0.12, bp: 190, q: 0.8 }, { type: 'sine', f0: 92, f1: 48, at: 0.5, att: 0.1, dur: 1.8, vol: 0.05 }]);      // after the flash: a crack, then a rumble pitched where a phone's speaker can still play it, and a low one for headphones
+  S.defineSfx('scare', [{ type: 'noise', at: 0, dur: 0.55, vol: 0.24, bp: 520, q: 0.8 }, { type: 'square', f0: 1160, f1: 1090, at: 0, att: 0.02, dur: 1.1, vol: 0.05 }, { type: 'square', f0: 1230, f1: 1310, at: 0, att: 0.02, dur: 1.1, vol: 0.05 }, { type: 'sawtooth', f0: 240, f1: 38, at: 0.03, dur: 1.5, vol: 0.17 }]);      // it is in: a burst, two notes that grind against each other, a growl that falls away
   S.defineSfx('gate', [{ type: 'noise', at: 0, dur: 0.12, vol: 0.1 }, { type: 'square', f0: 180, f1: 120, at: 0, dur: 0.12, vol: 0.05 }]);
   S.defineSfx('stop', [{ type: 'sine', f0: 120, f1: 60, at: 0, dur: 0.15, vol: 0.14 }]);
   S.defineSfx('step', [{ type: 'sine', f0: 86, f1: 60, at: 0, dur: 0.07, vol: 0.12 }]);
@@ -153,7 +156,7 @@
       this.say('NOBODY HERE', '#8a92b4');
     }
 
-    finish(won, why) { if (this.state !== 'playing') return; this.state = won ? 'won' : 'lost'; this.why = why || ''; this.endT = 0; S.sfx(won ? 'won' : 'lost'); }
+    finish(won, why) { if (this.state !== 'playing') return; this.state = won ? 'won' : 'lost'; this.why = why || ''; this.endT = 0; S.sfx(won ? 'won' : /^IT /.test(this.why) ? 'scare' : 'lost'); }      // when it got in, the scare; a night lost to the clock or to walk-offs, the plain fall
 
     // ---------- test players (they know which caller is not a guest; a person has to look); the looker stands at every gate LOOK seconds first ----------
     registerTools() {
