@@ -25,6 +25,11 @@
     }, true);
     // the loading line shows until the game is up (it sat under the page's background, so a slow phone showed an empty page while 1.2 MB of engine loaded)
     (function wait() { var s = window.__studio, d = document.getElementById('boot'); if (s && s.ready) { if (d && d.style.zIndex !== '9') d.style.display = 'none'; } else setTimeout(wait, 150); })();
+    // sharp pixels (12 Dec; noted missing on 11 Dec): where the canvas is shown at twice its size or more (every phone) the browser enlarges it pixel by pixel;
+    // on a screen that enlarges it less (a desktop window), pixel by pixel would make some pixels wider than others, so there it stays smooth (as Fist Fight and Floor Thirteen)
+    (function crisp() { var c = document.querySelector('#game canvas'); if (!c) return setTimeout(crisp, 200);
+      var f = function () { var r = c.getBoundingClientRect(), k = r.width * (window.devicePixelRatio || 1) / c.width; c.style.imageRendering = k >= 1.9 ? 'pixelated' : 'auto'; };
+      f(); window.addEventListener('resize', function () { setTimeout(f, 60); }); setTimeout(f, 1000); })();
   </script>
   <div id="game"></div>
   <script src="../../vendor/phaser-3.90.0.min.js"></script>
