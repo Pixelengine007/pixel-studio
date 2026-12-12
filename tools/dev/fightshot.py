@@ -65,6 +65,12 @@ STAGES = {
   'v15bounce': "E.block = true; E.g = 0.9; for (let i = 0; i < 14; i++) sc.draw(); sc.set(P, 'punch', 0.26, 'cross'); P.t = 0.16; P.done = true; P.stopped = true; P.combo = 2; E.guardT = E.chipT = sc.t - 0.06; E.g = 0.66; sc.spark('guard', E); sc.fx[0].a = 0.06; hold();",
   'v15hook': "E.block = true; E.g = 0.7; for (let i = 0; i < 14; i++) sc.draw(); sc.set(P, 'punch', 0.38, 'hook'); P.t = 0.16; P.done = true; P.stopped = true; E.guardT = E.chipT = sc.t - 0.06; E.g = 0.42; sc.spark('guard', E); sc.fx[0].a = 0.06; hold();",
   'v15hisblock': "P.block = true; sc.ctl.guard = true; P.g = 0.8; for (let i = 0; i < 14; i++) sc.draw(); sc.set(E, 'punch', 0.26, 'cross'); E.t = 0.13; E.done = true; E.stopped = true; P.guardT = P.chipT = sc.t - 0.03; P.g = 0.56; sc.spark('guard', P); sc.fx[0].a = 0.03; sc.say('HIT BACK BETWEEN HIS|PUNCHES, OR STEP BACK.', 1.8, true); hold();",
+  # 11 Dec review: a reeling or rocked man covers his face (the rules count him covered), and a punch that meets him stops on his fists
+  'reelcover': "sc.set(E, 'reel', 0.62); E.t = 0.3; hold();",
+  'reeljab': "sc.set(E, 'reel', 0.62); E.t = 0.3; for (let i = 0; i < 6; i++) sc.draw(); sc.set(P, 'punch', 0.26, 'jab'); P.t = 0.12; P.done = true; P.stopped = true; E.guardT = sc.t - 0.02; sc.spark('guard', E); sc.fx[0].a = 0.02; hold();",
+  'floorcover': "sc.set(E, 'floored', 0.7); E.t = 0.3; hold();",
+  'floorjab': "sc.set(E, 'floored', 0.7); E.t = 0.3; for (let i = 0; i < 6; i++) sc.draw(); sc.set(P, 'punch', 0.26, 'cross'); P.t = 0.12; P.done = true; P.stopped = true; E.guardT = sc.t - 0.02; sc.spark('guard', E); sc.fx[0].a = 0.02; hold();",
+  'youreel': "sc.set(P, 'reel', 0.62); P.t = 0.3; for (let i = 0; i < 6; i++) sc.draw(); sc.set(E, 'punch', 0.26, 'jab'); E.t = 0.12; E.done = true; E.stopped = true; P.guardT = sc.t - 0.02; sc.spark('guard', P); sc.fx[0].a = 0.02; hold();",
   'v15hitback': "sc.set(E, 'hit', 0.4); E.t = 0.03; E.hurt = sc.t - 0.03; E.hp = 81; sc.set(P, 'punch', 0.26, 'jab'); P.t = 0.12; P.landed = true; P.done = true; sc.spark('hit', E); sc.fx[0].a = 0.04; hold();",
   **{'sheet%d%s' % (n, 'ab'[w]): "g.loop.sleep(); window.FFPixel.sheet(g.context, %d, %d);" % (n, w) for n in range(6) for w in range(2)},
 }

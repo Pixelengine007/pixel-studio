@@ -243,8 +243,8 @@
     hit: P({ hx: -3, hy: 68, lean: 0.02, head: -0.12, ff: [27, 108], nf: [12, 106], fa: 16, na: -16, eye: 1, mouth: 1 }),      // the guard drops (below the chin, so he reads as open); the snap is added in poseOf
     stunA: P({ hx: -4, hy: 63, lean: 0.02, head: 0.34, ff: [21, 100], nf: [9, 98], fa: 15, na: -15, eye: 1 }),      // rubber legs: the knees go
     stunB: P({ hx: 1, hy: 59, lean: 0.16, head: 0.3, ff: [25, 97], nf: [13, 95], fa: 18, na: -13, eye: 1 }),
-    reel: P({ hx: -12, hy: 65, lean: -0.24, head: -0.28, ff: [26, 118], nf: [-10, 110], fa: 10, fl: 3, na: -20, eye: 1, mouth: 1 }),      // staggered by the hook; his feet step back under him
-    floored: P({ hx: -14, hy: 58, lean: -0.3, head: -0.34, ff: [26, 122], nf: [-16, 106], fa: 12, fl: 4, na: -22, eye: 1, mouth: 1 }),      // rocked back hard: the knees dip, the arms go out for balance
+    reel: P({ hx: -12, hy: 65, lean: -0.24, head: -0.28, ff: [-11, 124], nf: [-16, 121], fa: 10, fl: 3, na: -20, eye: 1, mouth: 1 }),      // staggered by the hook, his feet stepping back under him, both fists up over his face (the rules count a reeling man as covered: since 11 Dec the picture shows it, and a punch that meets him stops on his fists; before, his arms were flung out and it stopped on his bare face)
+    floored: P({ hx: -14, hy: 58, lean: -0.3, head: -0.34, ff: [-17, 115], nf: [-22, 112], fa: 12, fl: 4, na: -22, eye: 1, mouth: 1 }),      // rocked back hard: the knees dip, both fists up over his face (covered, like a reeling man; until 11 Dec the arms went out for balance)
     miss: P({ hx: 3, hy: 64, lean: 0.3, tw: 1, head: 0.3, nf: [46, 98], ff: [24, 106], fa: 21, na: -12, nl: 2, mouth: 1 }),
     missBig: P({ hx: 4, hy: 60, lean: 0.38, tw: 1, head: 0.34, nf: [44, 82], ff: [22, 98], fa: 22, na: -10, nl: 3, mouth: 1 }),
     palmA: P({ hx: 0, hy: 70, lean: 0.1, head: 0.14, ff: [24, 108], nf: [4, 112] }),      // before the bell he pounds a fist into his hand
@@ -1133,7 +1133,7 @@
       text(ctx, 'THE SAME RULES FOR BOTH.', 180, y + 160, 2, '#e6e6f0'); text(ctx, 'A GUARD STOPS PUNCHES,', 180, y + 178, 2, '#e6e6f0');
       text(ctx, 'BUT EVERY PUNCH TIRES IT.', 180, y + 196, 2, '#e6e6f0'); text(ctx, 'HIT HIM WHEN HE IS OPEN.', 180, y + 214, 2, '#e6e6f0'); text(ctx, 'KEYS: ARROWS, DOWN, SPACE', 180, y + 244, 2, '#9494a8');
       if (Math.floor(T * 2.2) % 2 === 0) text(ctx, 'TAP TO FIGHT', 180, y + 292, 3, '#fff8ea');
-      text(ctx, 'VERSION 15', 180, VH - 96, 1, '#9494a8', null);
+      text(ctx, 'VERSION 16', 180, VH - 96, 1, '#9494a8', null);
     }
     if (sc.state === 'won' || sc.state === 'lost') {
       const a = sc.endT, won = sc.state === 'won';

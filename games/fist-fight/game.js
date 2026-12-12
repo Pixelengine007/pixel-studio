@@ -102,9 +102,9 @@
         react: 0.22 + 0.25 * f,      // 0.47, 0.42, 0.38, 0.35, 0.32, 0.30, 0.29, 0.27 ... 0.22 s
         spread: 0.06,
         punish: Math.min(1, 0.8 + 0.07 * L), combo: 2 + Math.min(1, 0.2 * L),      // (a third punch: never in the first fight, then 2, 4, 6, 8 times in ten, always from the sixth)
-        counter: Math.min(0.8, 0.1 + 0.14 * L), back: Math.min(0.45, 0.3 + 0.04 * L),
+        counter: Math.min(0.8, 0.2 + 0.12 * L), back: 0.45,      // (11 Dec review: from the first fight it steps back from a big punch as often as later, and hits it first a little more: random big punches won 17 first fights in 20)
         hitDown: Math.min(1, 0.2 + 0.15 * L), reachOut: L >= 2 ? 6 : 0,
-        bare: Math.min(0.8, 0.4 + 0.05 * L), hitBack: Math.min(0.45, 0.2 + 0.03 * L), stepBack: Math.min(0.3, 0.2 + 0.02 * L), rhythm: Math.min(0.8, 0.2 + 0.08 * L),
+        bare: Math.min(0.8, 0.4 + 0.05 * L), hitBack: Math.min(0.45, 0.2 + 0.03 * L), stepBack: Math.min(0.3, 0.2 + 0.02 * L), rhythm: Math.min(0.8, 0.5 + 0.05 * L),      // (11 Dec review: 0.2 at first let a guard that jabs every 0.67 s win half the first fights)
         patience: [1 + 0.08 * L, 2 + 0.12 * L].map((v) => Math.min(v, 3.2)),      // 1-2 s in the first fight, 1.7-3.1 s by the tenth
         probe: Math.max(0.15, 0.9 - 0.15 * L),      // what it tries: early, mostly a string at the guard; later the big punch, or nothing
         big: Math.min(0.75, 0.15 + 0.08 * L), bigAfter: Math.max(0.8, 2.2 - 0.2 * L),
@@ -162,6 +162,8 @@
     }
 
     say(text, secs, untilHit) { this.msg = { text, t: secs || 2.2, life: secs || 2.2, untilHit: !!untilHit }; }      // untilHit: a line that asks for a punch goes once the punch lands
+    // you are already doing it: your punch is on its way, or your right thumb is down. A line that asks for a punch is not said then.
+    acting() { const P = this.p; return P.down || P.buf > 0 || P.st === 'punch' || P.st === 'windup' || P.st === 'swing'; }
     spark(type, who, big) { this.fx.push({ type, side: who.side, a: 0, life: type === 'ko' ? 1.2 : big ? 0.42 : 0.3, big: !!big, seed: Math.floor(this.rand() * 1000) }); }
     set(f, st, dur, kind) { f.st = st; f.t = 0; f.dur = dur || 0; f.kind = kind || ''; f.done = false; f.landed = false; f.missed = false; f.stopped = false; }
     push(f, v) { f.vel += v * f.side; }      // a shove away from the other man
@@ -180,7 +182,9 @@
       f.g = 0; f.spent = true; f.block = false; S.sfx('spent');
       if (f === this.p) { this.spentN += 1; if (hints() && (seen.spent += 1) <= 2) this.say('YOUR GUARD IS SPENT.|STEP BACK UNTIL IT RECOVERS.', 2); }
       else this.eSpent += 1;
+      this.makeWay();      // NO GUARD!
     }
+    makeWay() { if (this.msg && this.msg.held) this.msg = null; }      // a line kept up after the punch it asked for has landed gives way to a callout
 
     hurt(f, dmg) {
       f.hp = Math.max(0, f.hp - dmg); f.hurt = this.t;
@@ -213,7 +217,7 @@
         f.combo = 0; f.missed = true;
         if (own) this.set(f, 'miss', MISS, kind);
         if (you) { this.air += 1; this.note = { who: -1, t: this.t }; if (hints() && (seen.far += 1) <= 2) this.say('TOO FAR. STEP IN FIRST.', 1.4); }
-        else { this.dodged += 1; this.note = { who: 1, t: this.t }; if (own && hints() && (seen.miss += 1) <= 3) this.say('HE MISSED. STEP IN, HIT!', 1, true); }
+        else { this.dodged += 1; this.note = { who: 1, t: this.t }; if (own && hints() && !this.acting() && (seen.miss += 1) <= 3) this.say('HE MISSED. STEP IN, HIT!', 1, true); }
         return;
       }
       // What it was thrown at counts: one thrown at an open man lands even if he covers up in the tenth of a second it takes,
@@ -234,7 +238,7 @@
           else if (hints() && seen.bounce === 1 && this.bounced >= 8 && !this.msg) { seen.bounce = 2; this.say('HOLD RIGHT THUMB, LET GO:|THE BIG PUNCH BREAKS IT.', 2.6); }      // (two lines: three covered his head now that nobody staggers back)
         } else {
           this.blocks += 1;
-          if (own && hints() && (seen.back === 0 || (seen.back === 1 && this.blocks >= 6 && !this.msg))) { seen.back += 1; this.say('HIT BACK BETWEEN HIS|PUNCHES, OR STEP BACK.', 1.8, true); }
+          if (own && hints() && !this.acting() && (seen.back === 0 || (seen.back === 1 && this.blocks >= 6 && !this.msg))) { seen.back += 1; this.say('HIT BACK BETWEEN HIS|PUNCHES, OR STEP BACK.', 1.8, true); }
         }
         return;
       }
@@ -243,14 +247,17 @@
       if (o.st === 'punch') { if (you) this.eInPunch += 1; else this.inPunch += 1; }      // hit while his own punch was out
       f.landed = true; f.combo += 1; f.comboT = 0.7;
       if (you) {
-        if (this.msg && this.msg.untilHit) this.msg = null;      // done what it asked: the line makes way for what the punch did (COUNTER!)
+        if (this.msg && this.msg.untilHit) {      // done what it asked. A counter: the line goes at once for COUNTER! (a callout is not drawn over a line, so a line
+          // kept up here would take it away). Any other blow: the line stays until it has been up 0.8 s (12 Dec: it could flicker for a fifth of a second).
+          if (cut || this.msg.life - this.msg.t >= 0.8) this.msg = null; else { this.msg.t = Math.min(this.msg.t, 0.8 - (this.msg.life - this.msg.t)); this.msg.held = true; }
+        }
         this.count = cut || this.t - this.countT > 0.8 ? 1 : this.count + 1; this.countT = this.t;
       } else if (wasDown) this.downHits += 1;
       o.buf = 0; o.combo = 0;      // a man who is hit loses the punch he had in mind
       if (this.hurt(o, DMG[kind] + (cut ? DMG.counter : 0))) { this.spark('hit', o, true); S.sfx('big'); return; }
       if (cut) {
         this.set(o, 'stun', STUN); this.push(o, 60); this.follow(f, 60); this.freeze = 0.09; this.shake = 4; this.spark('hit', o, true); S.sfx('hook');
-        if (you) this.cuts += 1; else { this.cutYou += 1; if (hints() && (seen.cut += 1) <= 2) this.say('HE SAW IT COMING.|THROW IT WHEN HE IS OPEN.', 2); }
+        if (you) this.cuts += 1; else { this.cutYou += 1; this.makeWay(); if (hints() && (seen.cut += 1) <= 2) this.say('HE SAW IT COMING.|THROW IT WHEN HE IS OPEN.', 2); }
       } else if (kind === 'hook') { this.set(o, 'reel', REEL); this.push(o, 190); this.freeze = 0.1; this.shake = 6; this.spark('hit', o, true); S.sfx('hook'); f.combo = 0; }
       else { const rest = o.st === 'stun' ? o.dur - o.t : 0; this.set(o, 'hit', Math.max(HIT, rest)); this.push(o, 30); this.follow(f, 30); this.freeze = 0.05; this.shake = 2; this.spark('hit', o, kind === 'cross'); S.sfx(kind === 'cross' ? 'hook' : 'jab'); }
     }
@@ -262,13 +269,14 @@
       if (this.gap() > REACH) {      // it hits air: a long moment open
         f.missed = true; if (own) this.set(f, 'miss', MISS_BIG, 'big');
         if (you) { this.air += 1; this.note = { who: -1, t: this.t }; }
-        else { this.dodged += 1; this.note = { who: 1, t: this.t }; if (own && hints() && (seen.miss += 1) <= 3) this.say('HE MISSED. STEP IN, HIT!', 1, true); }
+        else { this.dodged += 1; this.note = { who: 1, t: this.t }; if (own && hints() && !this.acting() && (seen.miss += 1) <= 3) this.say('HE MISSED. STEP IN, HIT!', 1, true); }
         return;
       }
       f.landed = true; o.buf = 0; o.combo = 0;
       if (this.covered(o)) {
         // the guard breaks
         if (you) this.breaks += 1; else this.broken += 1;
+        this.makeWay();      // GUARD BREAK!
         this.spark('crack', o, true); S.sfx('crack'); this.freeze = 0.12; this.shake = 7;
         this.tire(o, G_BREAK);
         if (this.hurt(o, DMG.break)) return;
@@ -292,7 +300,7 @@
     windup(f) {
       this.set(f, 'windup', WIND_MAX); f.used = true; f.rel = false; f.block = false; S.sfx('wind');
       if (f === this.p) this.winds += 1;
-      else if (hints() && (seen.winds += 1) <= 3) this.say('HIT HIM NOW!', 0.9, true);
+      else if (hints() && !this.acting() && (seen.winds += 1) <= 3) this.say('HIT HIM NOW!', 0.9, true);
     }
     step(f, v, dt) {      // v > 0 toward the other man
       const o = this.other(f), lo = f.side < 0 ? -EDGE : o.pos + NEAR, hi = f.side < 0 ? o.pos - NEAR : EDGE;
@@ -539,7 +547,7 @@
       // a few words for a newcomer about the guard
       if (hints()) {
         if (P.block && P.g < 0.3 && !P.spent && seen.tired < 2 && !this.msg) { seen.tired += 1; this.say('YOUR GUARD IS TIRING.|LET GO OF IT A MOMENT.', 2.2); }
-        if (E.downFor > 0.3 && E.st === 'guard' && this.gap() <= REACH && !this.msg && seen.down < 3) { seen.down += 1; this.say('HIS GUARD IS DOWN. PUNCH!', 1, true); }
+        if (E.downFor > 0.3 && E.st === 'guard' && this.gap() <= REACH && !this.msg && seen.down < 3 && !this.acting()) { seen.down += 1; this.say('HIS GUARD IS DOWN. PUNCH!', 1, true); }
       }
     }
 

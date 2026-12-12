@@ -1,4 +1,4 @@
-# Test players on the fist fight: python3 fight.py <policy,policy> <runs> [level]   (env OFF = another family of seeds)
+# Test players on the fist fight: python3 fight.py <policy,policy> <runs> [level]   (env OFF = another family of seeds; TUNE='{ back: 0.5 }' other numbers for his mind)
 # (version 14 on: the same rules for both men, so every rule check is made for both; version 15: a punch on a guard stops there and tires it)
 # Every run starts again under our own stepping. Every frame is checked for bad numbers and impossible states.
 import sys, os
@@ -8,6 +8,7 @@ from browser import launch, open_game, serve_repo
 pols, runs = sys.argv[1].split(','), int(sys.argv[2]); level = sys.argv[3] if len(sys.argv) > 3 else '1'
 RUN = """(pol) => {
   const S = window.__studio; S.api.reset(S.seed); S.setInput({ down: false }); S.step(1);
+  if (window.__ffTune) { const sc0 = S.game.scene.scenes[0]; Object.assign(sc0.k, (new Function('L', 'K', 'return (' + window.__ffTune + ')'))(sc0.level - 1, sc0.k)); }      // TUNE: other numbers for his mind
   const sc = S.game.scene.scenes[0], A = S.api, bad = []; let f = 0;
   const r = S.rng(S.seed * 7919 + 13);
   const basic = { idle: () => ({ down: false }), hold: () => ({ down: true }), spam: (o, f) => ({ down: f % 2 === 0 }), random: () => ({ down: r() < 0.08, left: r() < 0.3, right: r() < 0.3 }),
@@ -60,7 +61,9 @@ with serve_repo() as base, sync_playwright() as p:
     for pol in pols:
         res = []
         for seed in [(k * 7919 + 104729 + int(os.environ.get('OFF', '0'))) % 1000003 for k in range(1, runs + 1)]:
-            page = open_game(b, base, 'fist-fight', 'bot', seed, errors, 'level=' + level); res.append(page.evaluate(RUN, pol)); page.close()
+            page = open_game(b, base, 'fist-fight', 'bot', seed, errors, 'level=' + level)
+            if os.environ.get('TUNE'): page.evaluate('(t) => { window.__ffTune = t; }', os.environ['TUNE'])
+            res.append(page.evaluate(RUN, pol)); page.close()
         won = [r for r in res if r['state'] == 'won']; ts = sorted(r['t'] for r in res); hp = sorted(r['hp'] for r in won) or [0]
         med = lambda k: sorted(r[k] for r in res)[len(res) // 2]
         print(f"{pol:10s} won {len(won):3d}/{runs}  time {ts[0]}-{ts[len(ts)//2]}-{ts[-1]}s  health left {hp[0]}-{hp[len(hp)//2]}-{hp[-1]}  his (median) {med('ehp')}  blocks {med('blocks')} bounced {med('bounced')} cut off {med('cuts')} broken {med('broken')} his cut {med('cutYou')} your breaks {med('breaks')} he missed {med('dodged')} you missed {med('air')}  other: {set(r['state'] for r in res) - {'won'}}  bad: {[r['bad'] for r in res if r['bad']][:2]}")
