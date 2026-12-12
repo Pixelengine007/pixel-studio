@@ -1,0 +1,68 @@
+# The Pixel Studio arcade: 100 full games, built by reuse
+
+Thomas, 13 Dec 2026 00:27: "i want you to build 100 full games, without my validation. the only knowledge you have are the previous games you have build. It is important that you build the games efficient by reusing." He gave no approval per idea and no verdict by play. The list is the top 100 of the rated idea Sheet (`arcade/games.json`, rank 1–100). The log entry is in `logs/decision-log.md`, and the project's `claude/creative-log-part-2.md`.
+
+**Any session can continue this work:** pick the next `todo` in `arcade/games.json`, build it as described below, test it, mark it `built`, run `python3 arcade/build_hub.py`, commit and push.
+
+## What a full game is here
+
+It follows the chapter-one standard of the earlier games, kept small:
+
+- **Title screen.** The game's world sits behind a panel with the name, one line of goal and a hand that shows the move. A tap starts play.
+- **The run.** Five rounds that get harder. Each round has a goal (a count) and a clock. Running out of time costs a life and replays the round.
+- **Lives.** 3 by default, 4–5 where the game is hectic.
+- **End.** Clearing round 5 wins. Losing the last life is game over.
+- **Score and best.** A time bonus is added per round. The best score is saved, and the end panel offers PLAY AGAIN and MENU.
+- **Art.** HD pixel art at 360 × 640 in the house style (`docs/visual-standard.md`): ramps of six shades, light from the upper right, selective outlines, no dithering, no blend modes, no enlarged pixels.
+- **Sound.** Original synthesized effects (`shared/arcade.js`), audible on a phone speaker. There is no music yet.
+- **Bot tests.** `tools/bot_test.py` must pass. Idle, spam, hold and random lose every run, and the intended policy wins at least sometimes.
+
+## Lessons from the earlier games that every game follows
+
+These are Thomas's feedback, as recorded in the logs:
+
+- The goal is clear in the first 5 seconds without reading. The hint hand plays until the first touch.
+- Figures are large: people are 54–66 px tall. The screen is bright and colourful, with no near-black areas, and one clear subject.
+- The difficulty climbs, because "Now it's to easy" was the verdict that came back.
+- A thumb is forgiving. A tap counts within about 30 px, and every throw or hit has a moment of flight or warning.
+- Something reacts to what you do (a crowd, water, a creature) so every run makes its own moments.
+- Juice: faces react, the screen shakes, particles fly, callouts and floating points appear.
+- The view is sharp on phones, and a phone held sideways shows "Turn your phone upright".
+
+## The kit (reuse first)
+
+| File | What it holds |
+|---|---|
+| `shared/studio.js` | Rng, sound, input and the bot and clip hooks. It is unchanged apart from exporting `unlockAudio`. |
+| `shared/paint.js` (`window.Paint`) | The night-ferry pixel engine made general. `ramp(hex)` builds six shades from any colour; `Buf(W,H)` offers `put rect ell disc poly line tube outline light shadow shade`; `resolve` turns the buffer into colour. It also has `text` (5 × 7 font), `big` (large letters snapped to pixels), the figures `person`, `quad` (dog, sheep, cow, pig, fox, cat, goat, horse, llama, deer, wolf), `bird` and `fish`, the scenery `sky`, `ridge`, `cloud`, `tree`, `bush`, `house`, `fence`, `water`, `ground` and `lamp`, and the UI pieces `panel`, `heart` and `bar`. |
+| `shared/arcade.js` (`window.Arcade.run(def)`) | The shell: canvas and scaling, the fixed 60 Hz step, input with gestures, rounds, lives, clock, score, best, HUD, callouts, particles, floating text, shake, the hint hand, title and end screens, and the bot API. No Phaser, so pages load fast. |
+| `arcade/page.html` | The page for every game. Replace `{{TITLE}}`. |
+| `arcade/probe.py` | Shows how far each bot gets per run, and grabs frames (`--clipshot out.png:SECONDS`, `--shot` for the title). |
+
+### The `def` a game passes to `Arcade.run`
+
+- **`slug`, `title`, `sub`, `hint`.** `sub` is one goal line. `hint` is `{type: 'tap' | 'hold' | 'swipe' | 'drag', x, y, x2, y2}`.
+- **`lives`.** Optional, default 3.
+- **`setup(G)`.** Returns the world `w`.
+- **`round(G, w, r)`.** Sets `G.goal`, `G.limit` (seconds) and the round's difficulty.
+- **`retry(G, w, r)`.** Optional; runs after a timeout.
+- **`bg(G, w, b, P)`.** Draws the static picture once per round. Call `G.redrawBg()` when it should change.
+- **`update(G, w, dt)`.** The rules. Calls available from it:
+  - `G.in`: `down`, `pressed`, `released`, `x`, `y`, `sx`, `sy`, `held`, `dx`, `dy`, `swipe` and `tap`.
+  - `G.gain(k)` adds progress towards the goal. `G.add(points, x, y)` adds score and shows floating points.
+  - `G.hurt(msg, x, y)` costs a life.
+  - Effects and sound: `G.sfx(name)`, `G.burst`, `G.float`, `G.callout` and `G.shake`.
+  - Randomness: `G.rand`, `G.rnd(a, b)` and `G.pick(arr)`.
+- **`draw(G, w, b, P)`.** Draws the moving things, back to front. Give each figure its own id with `G.id()` so it gets an outline.
+- **`observe(G, w)` and `intended(o, f)`.** The bot policy returns `{down, x, y}` in game pixels. A tap means `down` true then false: throws happen on release.
+
+Built-in sounds: `tap pop good great splat whoosh thud crash splash boing fail round lose cheer tick alarm bark chirp`.
+
+## Process per game (about an hour)
+
+1. Read its line in `games.json`, decide the one act, what pushes back, and what changes over the five rounds.
+2. Copy the closest built game's shape. Reuse its painters and rules; write only what is new.
+3. Create `games/<slug>/index.html` from `arcade/page.html` and write `games/<slug>/game.js`.
+4. Run `python3 arcade/probe.py <slug> --runs 6 --strategies intended,spam,hold,random`, then `python3 tools/bot_test.py <slug> --runs 6`. Tune until the trivial strategies lose and intended wins about 2–5 times in 6.
+5. Look at a frame (`--clipshot /tmp/x.png:10`). Fix anything unclear at phone size.
+6. Mark the game `built` in `games.json`, rebuild the hub, commit and push.

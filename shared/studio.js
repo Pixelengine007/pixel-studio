@@ -293,7 +293,7 @@
   // ---------- Game creation and tool hooks ----------
   const studio = {
     W, H, DT, PAL, hex, mode, fixed, seed: parseInt(params.get('seed') || '1', 10),
-    rng, sprite, frames, text, input, bindInput, sfx, defineSfx, soundLog, renderAudio,
+    rng, sprite, frames, text, input, bindInput, sfx, defineSfx, soundLog, renderAudio, unlockAudio,   // unlockAudio: for games without Phaser input (shared/arcade.js)
     game: null, ready: false, frameIndex: 0, api: null,
   };
 
