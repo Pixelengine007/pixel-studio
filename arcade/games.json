@@ -81,7 +81,7 @@
   "clip": "one wobbly stripe across a perfect pitch",
   "reel": 4,
   "build": 5,
-  "status": "todo"
+  "status": "built"
  },
  {
   "rank": 7,
@@ -95,7 +95,8 @@
   "clip": "a booster settling onto a rolling deck",
   "reel": 4,
   "build": 5,
-  "status": "todo"
+  "status": "parked",
+  "note": "13 Dec: the landing bot reaches round 3-4 but never wins; landing windows, fuel and deck roll need a rethink"
  },
  {
   "rank": 8,

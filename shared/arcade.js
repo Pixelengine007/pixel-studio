@@ -66,6 +66,7 @@
     const best = { v: 0 }; try { best.v = parseInt(localStorage.getItem('pxa-best-' + def.slug) || '0', 10) || 0; } catch (e) { /* storage blocked */ }
     const G = { W, H, P, S, def, rounds, round: 1, score: 0, lives: LIVES, t: 0, rt: 0, time: 0, mode: S.fixed ? 'play' : 'title', modeT: 0, won: false,
       goal: 10, got: 0, limit: 0, ambient: 0, flash: 0, shakeT: 0, shakeA: 0, parts: [], floats: [], callT: 0, callTxt: '', nextId: 1, best: 0, newBest: false, hintShown: false };
+    G.bgBuf = bgBuf;                                       // the static picture: a game may paint lasting marks into it (mowed grass, splats)
     G.in = { down: false, pressed: false, released: false, x: W / 2, y: H / 2, sx: 0, sy: 0, held: 0, dx: 0, dy: 0, swipe: null, tap: false };
     G.rand = S.rng(S.seed);
     G.rnd = (a, b) => a + (b - a) * G.rand();
