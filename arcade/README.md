@@ -2,6 +2,8 @@
 
 Thomas, 13 Dec 2026 00:27: "i want you to build 100 full games, without my validation. the only knowledge you have are the previous games you have build. It is important that you build the games efficient by reusing." He gave no approval per idea and no verdict by play. The list is the top 100 of the rated idea Sheet (`arcade/games.json`, rank 1–100). The log entry is in `logs/decision-log.md`, and the project's `claude/creative-log-part-2.md`.
 
+**Published:** the claude.ai artifact "Pixel Studio Arcade", slug `e4b478ae-b306-40dc-ac48-061bbead9283` (url https://claude.ai/artifact/VF1Haa5kBSwpZvwivqVJ74). Republish with publish_files in patch mode: `index.html` from `arcade/hub.html`, plus each new game's `games/<slug>/index.html`, `game.js` and `thumb.png`, and any changed `shared/*.js`.
+
 **Any session can continue this work:** pick the next `todo` in `arcade/games.json`, build it as described below, test it, mark it `built`, run `python3 arcade/build_hub.py`, commit and push.
 
 ## What a full game is here

@@ -11,7 +11,7 @@
   "clip": "a chain of lanterns catching fire",
   "reel": 5,
   "build": 4,
-  "status": "todo"
+  "status": "built"
  },
  {
   "rank": 2,
@@ -25,7 +25,7 @@
   "clip": "a blob of kids chasing a ball",
   "reel": 5,
   "build": 4,
-  "status": "todo"
+  "status": "built"
  },
  {
   "rank": 3,

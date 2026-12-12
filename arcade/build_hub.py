@@ -43,7 +43,7 @@ def page(prefix):
         cards.append(f'<a class="card" href="{prefix}games/{g["slug"]}/index.html">{body}</a>' if ok else f'<div class="card soon">{body}</div>')
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pixel Studio Arcade</title><link rel="icon" href="data:,"><style>{CSS}</style></head>
+<title>Pixel Studio Arcade</title><meta name="claude:search" content="A menu of small original pixel-art phone games by Pixel Studio. Each card shows a game's picture, name and one-line idea; tap one to play it in portrait. Arcade, casual and party games drawn in HD pixel art."><link rel="icon" href="data:,"><style>{CSS}</style></head>
 <body><header><h1>PIXEL STUDIO ARCADE</h1><p>{len(built)} of {len(games)} games built · tap a game to play · portrait phone first</p></header>
 <main class="grid">{''.join(cards)}</main>
 <footer>Original games by Pixel Studio, made with AI assistance (Claude). Art and sound are drawn and synthesized in code.</footer>
@@ -54,3 +54,10 @@ def page(prefix):
 (ROOT / "arcade/hub.html").write_text(page(""))
 (ROOT / "arcade/index.html").write_text(page("../"))
 print(f"hub: {len(built)} built of {len(games)}")
+
+TEMPLATE = (ROOT / "arcade/page.html").read_text()
+for g in built:
+    search = f"{g['name']} is a small pixel-art phone game: {g['pitch']} One-touch controls, five rounds that get harder, played in portrait."
+    page_html = TEMPLATE.replace("{{TITLE}}", html.escape(g["name"])).replace("{{SEARCH}}", html.escape(search, quote=True))
+    (ROOT / "games" / g["slug"] / "index.html").write_text(page_html)
+print("pages written:", len(built))
