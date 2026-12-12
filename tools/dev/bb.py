@@ -15,12 +15,15 @@ RUN = """(pol) => {
   const S = window.__studio, sc = S.game.scene.scenes[0], A = S.api, bad = []; let f = 0, wa = 0; const RS = S.game.canvas.width / 360;
   const Y0 = 76, ROWH = 30, ROWS = 16, rowOf = (y) => Math.max(0, Math.min(ROWS - 1, Math.floor((y - Y0) / ROWH)));
   const wild = (o, f) => { if (f % 30 === 0) wa = (Math.abs(Math.sin(f * 12.9898 + S.seed) * 43758.5453) % 1); return wa < 0.2 ? { down: false } : { down: true, x: 180 * RS, y: (400 + (wa < 0.65 ? -45 : 45) * (f % 30 === 0 ? 0 : 1)) * RS }; };
-  const basic = { idle: () => ({ down: false }), hold: () => ({ down: true, x: 180 * RS, y: 400 * RS }), spam: (o, f) => ({ down: f % 2 === 0, x: 180 * RS, y: 400 * RS }), wild };
-  let prevOpen = 0, prevItY = sc.it.y, prevLit = sc.lit(rowOf(sc.it.y)), maxWait = 0, waitT = 0, passT = -1, inDark = 0;
+  let ra = 0, rb = 0; const roam = (o, f) => { if (f % 28 === 0) { ra = Math.abs(Math.sin(f * 78.233 + S.seed) * 43758.5453) % 1; rb = Math.abs(Math.sin(f * 12.9898 + S.seed * 3) * 43758.5453) % 1; } if (ra < 0.12) return { down: f % 28 < 2, x: (90 + rb * 180) * RS, y: (120 + rb * 400) * RS }; if (ra < 0.2) return { down: false }; const a = Math.floor(rb * 8) / 8 * Math.PI * 2 + (ra < 0.6 ? Math.PI : 0) * (rb < 0.3 ? 1 : 0); return f % 28 === 0 ? { down: true, x: 180 * RS, y: 400 * RS } : { down: true, x: (180 + Math.sin(a) * 48) * RS, y: (400 - Math.cos(a) * 48) * RS }; };      // the stick any way (sideways too), now and then a tap
+  const basic = { idle: () => ({ down: false }), roam, hold: () => ({ down: true, x: 180 * RS, y: 400 * RS }), spam: (o, f) => ({ down: f % 2 === 0, x: 180 * RS, y: 400 * RS }), wild };
+  let prevOpen = 0, prevItX = sc.it.x, prevItY = sc.it.y, prevLit = sc.lit(rowOf(sc.it.y)), maxWait = 0, waitT = 0, passT = -1, inDark = 0;
   while (A.status().state === 'playing' && f < 60 * 120) {
     S.setInput((basic[pol] || A.policies[pol])(A.observe(), f)); S.step(1); f++;
     const P = sc.p, it = sc.it, ir = rowOf(it.y), lit = sc.lit(ir);
-    if (!isFinite(P.y + it.y + sc.smokeY + sc.open)) bad.push('NaN');
+    if (!isFinite(P.x + P.y + it.x + it.y + sc.smokeY + sc.open)) bad.push('NaN');
+    { const inAisle = P.x >= 169 - 0.01 && P.x <= 191 + 0.01, oy = P.y - (Y0 + rowOf(P.y) * ROWH); if (!inAisle && !(P.x >= 76 - 0.01 && P.x <= 284 + 0.01 && oy >= 0.5 - 0.01 && oy <= 4 + 0.01)) bad.push('you inside the seats ' + P.x.toFixed(1) + ',' + P.y.toFixed(1)); }
+    if (prevLit && lit && Math.abs(it.x - prevItX) > 0.01 && !it.frozen) bad.push('it moved sideways in the light');
     if (P.y < Y0 + 5.9 || P.y > Y0 + ROWS * ROWH - 5.9) bad.push('you out of the cabin ' + P.y.toFixed(1));
     if (it.y < Y0 + 3.9 || it.y > Y0 + ROWS * ROWH - 3.9) bad.push('it out of the cabin');
     if (prevLit && lit && Math.abs(it.y - prevItY) > 0.01) bad.push('it moved in the light');
@@ -29,13 +32,14 @@ RUN = """(pol) => {
     if (sc.state === 'lost' && sc.why.startsWith('IT') && (sc.lit(rowOf(P.y)) || lit)) bad.push('caught in light');
     if (sc.state === 'lost' && sc.why.startsWith('IT') && it.wake > 0) bad.push('caught while it was still getting up');
     if (sc.smokeY < P.y - 4 && sc.state === 'playing') bad.push('alive inside the smoke');
-    if (sc.open > prevOpen + 1e-9 && !(P.y < Y0 + 14)) bad.push('door opening from afar');      // it may drain away from the door (the ring shrinks as you leave), never grow
+    if (sc.open > prevOpen + 1e-9 && !(P.y < Y0 + 14 && Math.abs(P.x - 180) < 16)) bad.push('door opening from afar');
+    if (sc.state === 'lost' && sc.why.startsWith('IT') && Math.hypot(it.x - P.x, it.y - P.y) >= 15) bad.push('caught from afar');      // it may drain away from the door (the ring shrinks as you leave), never grow
     if (sc.calls < 0 || sc.calls > 3 || sc.calls + sc.called !== 3) bad.push('calls miscounted');
     for (let q = 0; q < ROWS; q++) if (sc.lights[q].call > 0 && !sc.lit(q)) bad.push('a called row is dark');
     if (Math.abs(P.th) < 0.05) { waitT += 1 / 60; maxWait = Math.max(maxWait, waitT); } else waitT = 0;
     if (!sc.lit(rowOf(P.y))) inDark += 1 / 60;
     if (passT < 0 && sc.passed) passT = sc.t;
-    prevItY = it.y; prevLit = lit; prevOpen = sc.open;
+    prevItX = it.x; prevItY = it.y; prevLit = lit; prevOpen = sc.open;
     if (bad.length > 5) break;
   }
   return { state: A.status().state, why: sc.why, t: +sc.t.toFixed(1), row: rowOf(sc.p.y), moves: sc.it.moves, pass: +passT.toFixed(1), wait: +maxWait.toFixed(1), dark: +inDark.toFixed(1), called: sc.called, bad: bad.slice(0, 3) };

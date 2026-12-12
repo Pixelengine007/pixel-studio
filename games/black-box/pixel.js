@@ -272,15 +272,21 @@
     // a person, not a token: the stride is a smooth cycle (feet and arms against each other, the shoulders swaying with each step), the back rises with each breath
     // (faster and deeper when afraid or in smoke), a cough doubles you forward, in smoke one arm holds a sleeve over the mouth, the head turns to look at it, the hull's lurch moves you
     const id = o.id, big = g.K >= 1.75, walking = o.walk !== undefined, ph = walking ? o.walk * Math.PI : 0, sw = walking ? 3 * Math.sin(ph) : 0, br = o.br || 0, cg = o.cough || 0;
-    const fx = x; x += (o.lurch || 0) + (walking ? 0.35 * Math.sin(ph) : 0); const yb = y - 0.9 * cg;
-    [[-1, -sw], [1, sw]].forEach(([sd, st]) => g.ell(fx + sd * 3, y + 5 + st, 1.6, 2.2, 'ink', 1, id));                                                     // shoes, stepping
-    [[-1, sw], [1, -sw]].forEach(([sd, st]) => { if (sd > 0 && o.mouth) return; g.tube(x + sd * 7, yb + 1, x + sd * 8.6, yb + 6 + st, 2, 1.6, 'white', 3, id); g.ell(x + sd * 8.8, yb + 6.6 + st, 1.4, 1.4, 'cream', 4, id); });      // arms, swinging against the step
-    g.ell(x, yb, 8, 6 + br, 'white', (px, py, nx, ny) => { const l = nx * 0.5 - ny * 0.6; return l > 0.35 ? 5 : l > -0.45 ? 4 : 3; }, id);          // shoulders and back
-    if (big) { g.line(x, yb + 1, x, yb + 5.5, 'white', 2, 0.5, id); g.line(x - 3, yb - 4.5, x, yb - 3, 'white', 2, 0.5, id); g.line(x + 3, yb - 4.5, x, yb - 3, 'white', 2, 0.5, id); }      // the back seam and the collar
-    g.ell(x, yb - 2, 4.4, 4.2, 'wood', (px, py, nx, ny) => { const l = nx * 0.5 - ny * 0.6; return l > 0.3 ? 3 : l > -0.4 ? 2 : 1; }, id);            // the top of the head
-    if (big) { g.line(x - 1.5, yb - 5, x - 2.5, yb + 0.5, 'wood', 3, 0.4, id); g.line(x + 1, yb - 5.5, x + 2, yb, 'wood', 1, 0.4, id); }             // hair, combed back
-    const la = o.look || 0; g.rect(x + Math.sin(la) * 3.9 - 1, yb - 2 - Math.cos(la) * 3.9 - 0.5, 2, 1, 'cream', 4, id);                          // the brow: up the aisle, or turned to where it is
-    if (o.mouth) { g.tube(x + 7, yb + 0.5, x + 2.4, yb - 5.6, 2, 1.6, 'white', 3, id); g.ell(x + 1.8, yb - 6.2, 1.5, 1.4, 'cream', 4, id); }     // a sleeve held over the mouth against the smoke
+    // turned the way you walk (o.face, 0 = up the aisle, clockwise): every part is placed in your own frame (x right, y back) and turned with you
+    const fa = o.face || 0, ca = Math.cos(fa), sa = Math.sin(fa), cx = x + (o.lurch || 0), cy = y;
+    const P = (lx, ly) => [cx + lx * ca - ly * sa, cy + lx * sa + ly * ca];
+    const E = (lx, ly, rx, ry, ramp, sh) => { const [qx, qy] = P(lx, ly); g.ell(qx, qy, Math.sqrt((rx * ca) ** 2 + (ry * sa) ** 2), Math.sqrt((rx * sa) ** 2 + (ry * ca) ** 2), ramp, sh, id); };
+    const T = (ax, ay, bx, by, w0, w1, ramp, sh) => { const [p0, q0] = P(ax, ay), [p1, q1] = P(bx, by); g.tube(p0, q0, p1, q1, w0, w1, ramp, sh, id); };
+    const Ln = (ax, ay, bx, by, ramp, sh, w) => { const [p0, q0] = P(ax, ay), [p1, q1] = P(bx, by); g.line(p0, q0, p1, q1, ramp, sh, w, id); };
+    const sway = walking ? 0.35 * Math.sin(ph) : 0, yb = -0.9 * cg;      // the shoulders sway with each step; a cough doubles you forward
+    [[-1, -sw], [1, sw]].forEach(([sd, st]) => E(sd * 3, 5 + st, 1.6, 2.2, 'ink', 1));                                                                // shoes, stepping
+    [[-1, sw], [1, -sw]].forEach(([sd, st]) => { if (sd > 0 && o.mouth) return; T(sway + sd * 7, yb + 1, sway + sd * 8.6, yb + 6 + st, 2, 1.6, 'white', 3); E(sway + sd * 8.8, yb + 6.6 + st, 1.4, 1.4, 'cream', 4); });      // arms, swinging against the step
+    E(sway, yb, 8, 6 + br, 'white', (px, py, nx, ny) => { const l = nx * 0.5 - ny * 0.6; return l > 0.35 ? 5 : l > -0.45 ? 4 : 3; });              // shoulders and back
+    if (big) { Ln(sway, yb + 1, sway, yb + 5.5, 'white', 2, 0.5); Ln(sway - 3, yb - 4.5, sway, yb - 3, 'white', 2, 0.5); Ln(sway + 3, yb - 4.5, sway, yb - 3, 'white', 2, 0.5); }      // the back seam and the collar
+    E(sway, yb - 2, 4.4, 4.2, 'wood', (px, py, nx, ny) => { const l = nx * 0.5 - ny * 0.6; return l > 0.3 ? 3 : l > -0.4 ? 2 : 1; });                // the top of the head
+    if (big) { Ln(sway - 1.5, yb - 5, sway - 2.5, yb + 0.5, 'wood', 3, 0.4); Ln(sway + 1, yb - 5.5, sway + 2, yb, 'wood', 1, 0.4); }                 // hair, combed back
+    const la = o.look || 0, [bx, by] = P(sway + Math.sin(la) * 3.9, yb - 2 - Math.cos(la) * 3.9); g.rect(bx - 1, by - 0.5, 2, 1, 'cream', 4, id);      // the brow: the way you walk, or turned to where it is
+    if (o.mouth) { T(sway + 7, yb + 0.5, sway + 2.4, yb - 5.6, 2, 1.6, 'white', 3); E(sway + 1.8, yb - 6.2, 1.5, 1.4, 'cream', 4); }               // a sleeve held over the mouth against the smoke
     g.b.outline(id, true);
     if (o.flash) { const b = g.b, bx = b.box[id]; if (bx) for (let py = bx[1]; py <= bx[3]; py++) for (let px = bx[0]; px <= bx[2]; px++) { const i = py * b.W + px; if (b.ID[i] === id && b.EM[i] !== 2) { b.R[i] = RI.red; b.S[i] = Math.max(2, b.S[i]); b.EM[i] = 1; } } }
   }
@@ -330,14 +336,18 @@
     p = { top, h, idx: Int32Array.from(idx), R: Int8Array.from(R), S: Int8Array.from(S), EM: Uint8Array.from(E) }; cache.patches[key] = p; return p;
   }
   // one row of the world (pixel row wr at scale K) with its signs, coloured for the light state st and nothing moving through it; kept once made
-  function keptRow(kept, Wd, K, wr, st, zone, colIn, colNear) {
-    const key = wr * 4 + st + 1; let row = kept.get(key); if (row) return row;
+  // the light, in clean steps: a code per row and, near a row's edges, per line of pixels. 0 dark (cold), 1-3 the warm steps a light fades through and spills
+  // over a row's edge with, 4 a lit row, 5 a called row (white). Far and near are the two tables of a row: away from the aisle's signs, and near them.
+  const CODE_F = [[2, DARK], [1, -2], [1, -1], [1, 0], [1, 1], [0, 2]], CODE_N = [[2, DARK], [1, -2], [1, -1], [1, 1], [1, 2], [0, 3]];
+  const codeT = (c, dim) => { const f = CODE_F[c], n = CODE_N[c]; return [sht(f[0], f[1] - dim), sht(n[0], n[1] - dim), sht(f[0], -6), f[0]]; };
+  function keptRow(kept, Wd, K, wr, st, zone, colIn, colNear) {      // st: the light code of this line of pixels (-1 outside the cabin)
+    const key = wr * 8 + st + 1; let row = kept.get(key); if (row) return row;
+    cache.misses = (cache.misses || 0) + 1;      // rows coloured afresh (the tools count them)
     row = new Uint32Array(W); const R = new Int8Array(W), S = new Int8Array(W), E = new Uint8Array(W);
     if (wr < Wd.BH) { const o = wr * Wd.BW; R.set(Wd.wb.R.subarray(o, o + W)); S.set(Wd.wb.S.subarray(o, o + W)); E.set(Wd.wb.EM.subarray(o, o + W)); } else { R.fill(RI.ash); }
     const w = (wr + 0.5) / K;
     if (w >= Y0 && w < YB) { const r = rowOf(w), pt = signPatch(K, Wd.ox, r, cache.lastState[r]); const ly = wr - pt.top; if (ly >= 0 && ly < pt.h) for (let j = 0; j < pt.idx.length; j++) { const pi = pt.idx[j]; if (((pi / W) | 0) !== ly) continue; const x = pi % W; R[x] = pt.R[j]; S[x] = pt.S[j]; E[x] = pt.EM[j]; } }
-    const cast = zone ? (st === 1 ? 1 : st === 2 ? 0 : 2) : 2;
-    const Tfar = zone ? (st > 0 ? sht(cast, 1 + (st === 2 ? 1 : 0)) : sht(2, DARK)) : null, Tnear = zone ? (st > 0 ? sht(cast, 2 + (st === 2 ? 1 : 0)) : Tfar) : null, Tline = zone ? sht(cast, -6) : null;
+    const CT = zone ? codeT(Math.max(0, st), 0) : null, Tfar = zone ? CT[0] : null, Tnear = zone ? CT[1] : null, Tline = zone ? CT[2] : null;
     for (let x = 0; x < W; x++) {
       const r = R[x]; if (r < 0) { row[x] = 0xff000000; continue; }
       const em = E[x]; if (em === 1) { row[x] = COL32B[r * 6 + S[x]]; continue; }
@@ -345,17 +355,18 @@
       if (zone && colIn[x]) { row[x] = em === 2 ? Tline[k] : colNear[x] ? Tnear[k] : Tfar[k]; continue; }
       const sh = em === 2 ? 0 : S[x] + DARK; row[x] = COLD32[r * 6 + (sh < 0 ? 0 : sh)];      // the night outside the hull: as far below its colours as a dark row (it was a step darker: a quarter of the start screen read as black)
     }
+    if (kept.size > 6000) { let n = 0; for (const k of kept.keys()) { kept.delete(k); if (++n >= 1500) break; } }      // fading lights pass through more codes than before: keep the memory bounded (6000 rows of 360 px is about 9 MB) by forgetting the oldest rows, never all at once (that froze a frame)
     kept.set(key, row); return row;
   }
 
   // ---------- one frame ----------
   function frame(sc, ctx) {
     const H = sc.H;
-    if (!cache || cache.H !== H) { const img = ctx.createImageData(W, H); cache = { H, fear: 0, hb: 0.85, brP: 0, coughNext: null, coughT: -9, hbT: -9, lookA: 0, gT: 99, gS: 0, worlds: {}, built: 0, fb: Buf(W, H), img, dirty: new Uint8Array(H), rowCache: {}, patches: {}, out32: new Uint32Array(img.data.buffer), rowS: new Int8Array(H), rowC: new Uint8Array(H), colIn: new Uint8Array(W), colNear: new Uint8Array(W), walk: 0, lastT: 0, level: 0, zoom: null, zoomed: false, prevState: '', cam: null }; }
+    if (!cache || cache.H !== H) { const img = ctx.createImageData(W, H); cache = { H, face: 0, fear: 0, hb: 0.85, brP: 0, coughNext: null, coughT: -9, hbT: -9, lookA: 0, gT: 99, gS: 0, worlds: {}, built: 0, fb: Buf(W, H), img, dirty: new Uint8Array(H), rowCache: {}, patches: {}, out32: new Uint32Array(img.data.buffer), rowS: new Int8Array(H), rowC: new Uint8Array(H), colIn: new Uint8Array(W), colNear: new Uint8Array(W), walk: 0, lastT: 0, level: 0, zoom: null, zoomed: false, prevState: '', cam: null }; }
     STRIP.h = clamp(Math.floor((H - 170) / ROWS), 20, 30);      // the column's lamps: as tall as this screen allows
     const C = cache, fb = C.fb, t = sc.t, P = sc.p, it = sc.it, end = sc.state === 'won' || sc.state === 'lost', won = sc.state === 'won', playing = sc.state === 'playing';
     const caught = sc.state === 'lost' && sc.why && sc.why.startsWith('IT');
-    if (t < C.lastT) { C.level = 0; C.zoom = null; C.zoomed = false; C.prevState = ''; C.cam = null; C.goT = null; C.hintKey = null; C.fear = 0; C.hb = 0.85; C.brP = 0; C.coughNext = null; C.coughT = -9; C.hbT = -9; C.lookA = 0; C.gT = 99; C.gS = 0; }
+    if (t < C.lastT) { C.level = 0; C.zoom = null; C.zoomed = false; C.prevState = ''; C.cam = null; C.goT = null; C.hintKey = null; C.fear = 0; C.hb = 0.85; C.brP = 0; C.coughNext = null; C.coughT = -9; C.hbT = -9; C.lookA = 0; C.gT = 99; C.gS = 0; C.face = 0; C.vis = null; }
     const dt = t >= C.lastT ? Math.min(0.05, t - C.lastT) : 0; C.lastT = t;
     // the worlds: the 1x one first; the others one per frame, so the zoom never waits on a drawing
     const world = (K) => C.worlds[K] || (C.worlds[K] = buildWorld(K));
@@ -382,6 +393,14 @@
     // the signs' state this instant: a flickering sign blinks, a called sign burns white; when the run is over the clock stops and a sign stays as it was
     const blink = playing && Math.floor(t * 14) % 2 === 0, state = [];
     for (let r = 0; r < ROWS; r++) { const lit = sc.lit(r), fl = sc.flicker(r), called = sc.lights[r].call > 0; state[r] = lit && !(fl && blink) ? (called ? 2 : 1) : 0; }
+    // smooth light (Thomas, 12 Dec, "make the lights more smooth with each other"): a light fades on in about 0.2 s and out in about 0.3 s, in clean steps,
+    // while a flickering sign's blink stays sharp (it is the warning); the rules decide light the instant it changes, the picture only eases it
+    const vis = C.vis || (C.vis = new Float32Array(ROWS).fill(-1)), code = C.code || (C.code = new Int8Array(ROWS));
+    for (let r = 0; r < ROWS; r++) {
+      const lit = sc.lit(r), tgt = lit ? (sc.lights[r].call > 0 ? 5 : 4) : 0;
+      if (vis[r] < 0 || !playing) vis[r] = tgt; else if (vis[r] < tgt) vis[r] = Math.min(tgt, vis[r] + dt * 18); else if (vis[r] > tgt) vis[r] = Math.max(tgt, Math.min(tgt === 0 ? 2.4 : 9, vis[r]) - dt * 14);      // going out it drops two steps at once (the rules call it dark that instant), then a short glow
+      code[r] = lit && state[r] === 0 ? 0 : Math.round(vis[r]);
+    }
     const ir = rowOf(it.y), itLit = sc.lit(ir), near = Math.abs(ir - rowOf(P.y)) <= 1, side = it.seat ? 1 : 0;
     const atDoorOut = won && sc.endT > 0.25, shut = won && sc.endT > 1.3, py = atDoorOut ? Math.max(Y0 - 14, P.y - (sc.endT - 0.25) * 30) : P.y;      // having won, you step through the door, and it shuts behind you
     const dim = end && !(won && sc.endT < 0.6) ? Math.min(2, Math.floor(Math.max(0, sc.endT - 0.9) * 4)) : 0;      // the end darkens the cabin under the panel, after the moment has been seen
@@ -437,18 +456,20 @@
     C.brP += dt * (2.1 + 5 * Math.max(C.fear, ds < 70 ? 0.6 : 0)); const br = (0.22 + 0.4 * C.fear) * (0.5 + 0.5 * Math.sin(C.brP));
     if (playing && ds < 45) { if (C.coughNext == null) C.coughNext = t + 0.4; if (t >= C.coughNext) { C.coughT = t; if (ST) ST.sfx('cough'); C.coughNext = t + 1.5 + hash(Math.floor(t * 10), 31) * 1.5; } } else C.coughNext = null;
     const cg = t - C.coughT < 0.45 ? Math.sin((t - C.coughT) / 0.45 * Math.PI) : 0;
-    let la = 0; if (playing) { let tx = null, tyy = 0; if (eyesOn) { tx = AX; tyy = it.y; } else if (itLit && Math.abs(ir - rowOf(P.y)) <= 2) { tx = ITX[side]; tyy = rowY(ir) + 14; } if (tx !== null && Math.abs(tx - AX) + Math.abs(tyy - P.y) > 4) la = clamp(Math.atan2(tx - AX, -(tyy - P.y)), -2.4, 2.4); }
+    let la = 0; if (playing) { let tx = null, tyy = 0; if (eyesOn) { tx = it.x; tyy = it.y; } else if (itLit && Math.abs(ir - rowOf(P.y)) <= 2) { tx = it.x; tyy = rowY(ir) + 14; } if (tx !== null && Math.abs(tx - P.x) + Math.abs(tyy - P.y) > 4) { let d = Math.atan2(tx - P.x, -(tyy - P.y)) - C.face; d = Math.atan2(Math.sin(d), Math.cos(d)); la = clamp(d, -2.4, 2.4); } }      // the head turns to it, from the way the body faces
     C.lookA += (la - C.lookA) * Math.min(1, dt * 6);
+    if ((P.th || 0) > 0.15) { const want = Math.atan2(P.vx || 0, -(P.vy || 0)); let d = want - C.face; d = Math.atan2(Math.sin(d), Math.cos(d)); C.face += d * Math.min(1, dt * 9); }      // you turn the way you walk (eased, the short way round)
+    else if (!playing) C.face += (0 - C.face) * Math.min(1, dt * 4);
     // you, walking the aisle
     if (Math.abs(P.th) > 0.05) C.walk += dt * 2.94 * Math.abs(P.th);      // a foot lands with each step sound (one every 0.34 s at full stride; 4.5 stepped half again too fast)
-    if (!shut) g.shadow(AX, py + 4, 9, 4);
+    if (!shut) g.shadow(P.x, py + 4, 9, 4);
     if (!caught && !((end || itLit) && !won) && !itLit && !it.frozen && Math.abs(it.y - P.y) < 46 && playing) { const ph = (t * 0.7 + it.moves * 0.37) % 1, shut = ph < 0.06, half = ph < 0.1;      // its eyes in the dark, blinking now and then: a blink is what tells you they are eyes
       // drawn before you, so when it is right behind you they peek past your shoulders instead of sitting on your back like marks on the jacket
-      [-3.4, 1.6].forEach((dx) => { if (shut) g.rect(AX + dx, it.y - 1.4, 1.8, 0.4, 'red', 3, 0, 1); else { g.rect(AX + dx, it.y - 2.2, 1.8, half ? 0.6 : 1.2, 'red', 4, 0, 1); if (!half) g.rect(AX + dx + 0.4, it.y - 2.2, 0.6, 0.5, 'red', 5, 0, 1); } }); }
-    if (!shut) you(g, AX, py, { id: 2, walk: Math.abs(P.th) > 0.05 || atDoorOut ? C.walk + (atDoorOut ? sc.endT * 4 : 0) : undefined, br: playing ? br : 0.15, cough: playing ? cg : 0, mouth: playing && ds < 70, look: playing ? C.lookA : 0, lurch: C.gS * Math.sin(C.gT * 16) * 0.9, flash: caught && sc.endT < 1.2 && Math.floor(t * 12) % 2 === 0 });
-    if (caught) { const k = Math.min(1, sc.endT / 0.7), e = 1 - (1 - k) * (1 - k); thingRisen(g, AX, P.y + 1.6 * e, { id: 3 }); g.ring(AX, P.y - 2, 22 - 6 * e, 'red', 4); g.ring(AX, P.y - 2, 22 - 6 * e - 0.45, 'red', 2); }      // it leans down onto you and the ring closes in, so the held moment still moves
-    else if ((end || itLit) && !won) { const x = ITX[side], y = rowY(ir) + 14; g.shadow(x, y + 3, 11, 5); thingSeated(g, x, y, { id: 3, t, red: near && playing }); }
-    else if (itLit) { const x = ITX[side], y = rowY(ir) + 14; g.shadow(x, y + 3, 11, 5); thingSeated(g, x, y, { id: 3, t, red: false }); }
+      [-3.4, 1.6].forEach((dx) => { if (shut) g.rect(it.x + dx, it.y - 1.4, 1.8, 0.4, 'red', 3, 0, 1); else { g.rect(it.x + dx, it.y - 2.2, 1.8, half ? 0.6 : 1.2, 'red', 4, 0, 1); if (!half) g.rect(it.x + dx + 0.4, it.y - 2.2, 0.6, 0.5, 'red', 5, 0, 1); } }); }
+    if (!shut) you(g, P.x, py, { id: 2, face: C.face, walk: Math.abs(P.th) > 0.05 || atDoorOut ? C.walk + (atDoorOut ? sc.endT * 4 : 0) : undefined, br: playing ? br : 0.15, cough: playing ? cg : 0, mouth: playing && ds < 70, look: playing ? C.lookA : 0, lurch: C.gS * Math.sin(C.gT * 16) * 0.9, flash: caught && sc.endT < 1.2 && Math.floor(t * 12) % 2 === 0 });
+    if (caught) { const k = Math.min(1, sc.endT / 0.7), e = 1 - (1 - k) * (1 - k); thingRisen(g, P.x, P.y + 1.6 * e, { id: 3 }); g.ring(P.x, P.y - 2, 22 - 6 * e, 'red', 4); g.ring(P.x, P.y - 2, 22 - 6 * e - 0.45, 'red', 2); }      // it leans down onto you and the ring closes in, so the held moment still moves
+    else if ((end || itLit) && !won) { const x = it.x, y = rowY(ir) + 14; g.shadow(x, y + 3, 11, 5); thingSeated(g, x, y, { id: 3, t, red: near && playing }); }
+    else if (itLit) { const x = it.x, y = rowY(ir) + 14; g.shadow(x, y + 3, 11, 5); thingSeated(g, x, y, { id: 3, t, red: false }); }
 
     // the smoke from the tail: a grey tide with a ragged top, always seen
     { const syW = sc.smokeY * K - by0; if (syW < H + 10 * K) {
@@ -459,10 +480,18 @@
         const cx = gx * K - bx0, cy = gy * K - by0; if (cy + rr < 0 || cy - rr > H || cx + rr < 0 || cx - rr > W) continue;
         for (let y = Math.max(0, Math.floor(cy - rr)); y <= Math.min(H - 1, Math.ceil(cy + rr)); y++) for (let x = Math.max(0, Math.floor(cx - rr)); x <= Math.min(W - 1, Math.ceil(cx + rr)); x++) {
           const dd = ((x + 0.5 - cx) ** 2 + (y + 0.5 - cy) ** 2) / (rr * rr), i = y * W + x; if (dd > 1 || fb.R[i] !== RI.smoke) continue; fb.R[i] = RI.fire; fb.S[i] = dd < 0.2 ? 1 : 0; } } } }
-    // light in clean steps: the row a pixel lies in decides what the dark does to it
+    // light in clean steps: the row a pixel lies in decides what the dark does to it, except near its edges, where light spills over (in steps)
+    // toward a darker neighbour a row's own light drops a step in its last 3 units; a brighter neighbour's light reaches 6 units into it, two steps down, then three
+    const lightAt = (w) => {
+      if (w < Y0 || w >= YB) return code[rowOf(w)];
+      const r = rowOf(w), oy = w - rowY(r), c = code[r], up = r > 0 ? code[r - 1] : 0, dn = r < ROWS - 1 ? code[r + 1] : 0;
+      let v = c; if ((oy < 3 && up < c) || (ROWH - oy < 3 && dn < c)) v = c - 1;
+      const s1 = oy < 3 ? up - 2 : oy < 6 ? up - 3 : -9, s2 = ROWH - oy < 3 ? dn - 2 : ROWH - oy < 6 ? dn - 3 : -9;
+      return Math.max(0, Math.min(4, Math.max(v, s1, s2)), c === 5 && v === 5 ? 5 : 0);
+    };
     const R8 = fb.R, S8 = fb.S, EM = fb.EM, ID = fb.ID, L = fb.L, o32 = C.out32, rowS = C.rowS, rowC = C.rowC, colIn = C.colIn, colNear = C.colNear;
     for (let x = 0; x < W; x++) { const w = (x + bx0 + 0.5) / K; colIn[x] = w >= CX0 - 8 && w < CX1 + 8 ? 1 : 0; colNear[x] = Math.abs(w - AX) < 48 ? 1 : 0; }
-    for (let sy = 0; sy < H; sy++) { const w = (sy + by0 + 0.5) / K, inCab = w >= Y0 - 18 && w < YB + 18; rowS[sy] = inCab ? state[rowOf(w)] : -1; rowC[sy] = inCab ? (w >= Y0 && w < YB ? 1 : 2) : 0; }
+    for (let sy = 0; sy < H; sy++) { const w = (sy + by0 + 0.5) / K, inCab = w >= Y0 - 18 && w < YB + 18; rowS[sy] = inCab ? lightAt(w) : -1; rowC[sy] = inCab ? (w >= Y0 && w < YB ? 1 : 2) : 0; }
     // the cockpit's light down the aisle when you win: on each screen row, the columns of the widening wedge
     const dl0 = C.dl0 || (C.dl0 = new Int16Array(H)), dl1 = C.dl1 || (C.dl1 = new Int16Array(H));
     for (let sy = 0; sy < H; sy++) { dl0[sy] = 0; dl1[sy] = 0; if (!(won && !shut)) continue; const w = (sy + by0 + 0.5) / K; if (w > Y0 - 17 && w < Y0 + 90) { const half = 8 + (w - Y0 + 17) * 0.5; let x0 = -1, x1 = -1; for (let x = 0; x < W; x++) if (Math.abs((x + bx0 + 0.5) / K - AX) < half) { if (x0 < 0) x0 = x; x1 = x + 1; } if (x0 >= 0) { dl0[sy] = x0; dl1[sy] = x1; } } }
@@ -472,15 +501,14 @@
       const st = rowS[sy], zone = rowC[sy], a = dl0[sy], z = dl1[sy];
       if (!dirty[sy]) { o32.set(keptRow(kept, Wd, K, by0 + sy, st, zone, colIn, colNear), sy * W); continue; }
       // this row's tables: a lit row warm (white when called), brightest at its signs on the aisle; a dark row cold, you a step less dark
-      const cast = zone ? (st === 1 ? 1 : st === 2 ? 0 : 2) : 2;
-      const Tfar = zone ? (st > 0 ? sht(cast, 1 + (st === 2 ? 1 : 0) - dim) : sht(2, DARK - dim)) : null, Tnear = zone ? (st > 0 ? sht(cast, 2 + (st === 2 ? 1 : 0) - dim) : Tfar) : null;
-      const Tyou = zone && st === 0 ? sht(2, DARK + 2 - dim) : Tfar, Tline = zone ? sht(cast, -6) : null;      // you: two steps above a dark row, so you always find yourself
+      const CT = zone ? codeT(Math.max(0, st), dim) : null, Tfar = zone ? CT[0] : null, Tnear = zone ? CT[1] : null, Tline = zone ? CT[2] : null;
+      const Tyou = zone && st <= 1 ? sht(2, DARK + 2 - dim) : Tfar;      // you: two steps above a dark row, so you always find yourself
       for (let x = 0, i = sy * W; x < W; x++, i++) {
         const r = R8[i]; if (r < 0) { o32[i] = 0xff000000; continue; }
         const em = EM[i]; if (em === 1) { o32[i] = COL32B[r * 6 + S8[i]]; continue; }
         const k = r * 6 + S8[i];
         if (x >= a && x < z) { o32[i] = em === 2 ? DOOR0[k] : DOOR[k]; continue; }      // the cockpit's light down the aisle
-        if (zone && colIn[x]) { o32[i] = em === 2 ? Tline[k] : st === 0 && ID[i] === 2 ? Tyou[k] : colNear[x] ? Tnear[k] : Tfar[k]; continue; }
+        if (zone && colIn[x]) { o32[i] = em === 2 ? Tline[k] : st <= 1 && ID[i] === 2 ? Tyou[k] : colNear[x] ? Tnear[k] : Tfar[k]; continue; }
         const lc = (L[i] + 0.3) | 0, sh = em === 2 ? 0 : S8[i] + DARK + lc - dim, lut = lc < 1 ? COLD32 : COL32B;      // the night outside, and the fire's reach
         o32[i] = lut[r * 6 + (sh < 0 ? 0 : sh > 5 ? 5 : sh)];
       }
@@ -587,14 +615,13 @@
     const G = RI.gold, WT = RI.white;
     for (let r = 0; r < 12; r++) {
       const y = rowY(r) + 15; if ((y + 4) * K - by0 < HUD || (y - 6) * K - by0 > H || y > sc.smokeY - 8) continue;
-      const st = state[r], cast = st === 1 ? 1 : st === 2 ? 0 : 2;
-      const Tn = st > 0 ? sht(cast, 2 + (st === 2 ? 1 : 0) - dim) : sht(2, DARK - dim), Tf = st > 0 ? sht(cast, 1 + (st === 2 ? 1 : 0) - dim) : Tn;
+      const st = state[r], CT = codeT(cache.code ? cache.code[r] : (st === 2 ? 5 : st === 1 ? 4 : 0), dim), Tn = CT[1], Tf = CT[0];      // lit by the row's light code, so they fade with it
       for (let sd = 0; sd < 2; sd++) for (let k = 0; k < 3; k++) {
         if (hash(r * 3 + k + sd * 11, 91) > 0.72) continue;                                   // it fell onto the seat
-        if (seatedIt && ir === r && sd === side && k === (sd === 0 ? 2 : 0)) continue;        // it sits there
+        if (seatedIt && ir === r && Math.abs(SEATX[sd][k] + 12 - sc.it.x) < 4) continue;        // it sits there
         const ax = SEATX[sd][k] + 12, ph = hash(r * 7 + k + sd * 3, 97) * TAU, T = Math.abs(ax - AX) < 48 ? Tn : Tf;
         // the aisle seats' masks swing when you brush past them (you only: it never moves them, so they tell nothing about where it is)
-        const brush = (k === (sd === 0 ? 2 : 0)) ? Math.max(0, 1 - Math.abs(sc.p.y - y) / 14) * Math.min(1, Math.abs(sc.p.th || 0) * 2) : 0;
+        const brush = Math.max(0, 1 - Math.hypot((SEATX[sd][k] + 12 - sc.p.x) / 16, (sc.p.y - y) / 14)) * Math.min(1, Math.abs(sc.p.th || 0) * 2);      // any mask you walk under
         const gS = cache.gS || 0, cx = ax + 2 * Math.sin(t * 1.7 + ph) + 2.5 * brush * Math.sin(t * 4.3 + ph) + 3.5 * gS * Math.sin(t * 5.1 + ph), cy = y + 1.1 * Math.sin(t * 1.15 + ph * 1.3) + 1.4 * gS * Math.sin(t * 4.4 + ph);      // fixed speeds: only the size of a swing follows the brush, so nothing jumps
         const put = (x, yy, ramp, sh) => { const px = Math.round(x * K - bx0), py = Math.round(yy * K - by0); if (px < 0 || px >= W || py < HUD || py >= H) return; o32[py * W + px] = (px >= dl0[py] && px < dl1[py] ? DOOR : T)[ramp * 6 + sh]; };
         // the tube, from above the seat back down to the cup
@@ -654,7 +681,9 @@
       if (sc.itVisible()) { const ey = ty + Math.round((S.h - 8) / 2) - 2; fill(ctx, '#ffffff', S.x + 5, ey, 2, 2); fill(ctx, '#ffffff', S.x + 10, ey, 2, 2); } else { fill(ctx, '#6a6a80', S.x + 3, ty + 1, S.w - 8, S.h - 10); fill(ctx, '#04030a', S.x + 4, ty + 2, S.w - 10, S.h - 12); }
     }
     // the lever, a line with a knob that follows your thumb
-    if (sc.stick && playing && !window.Studio.fixed) { const s = sc.stick, k = sc.knob || s; ctx.globalAlpha = 0.45; fill(ctx, '#ffffff', s.x - 1, s.y - 46, 2, 92); dots(ctx, s.x, s.y - 46, 3, 8, 2, '#ffffff'); dots(ctx, s.x, s.y + 46, 3, 8, 2, '#ffffff'); ctx.globalAlpha = Math.abs(P.th) > 0.05 ? 0.8 : 0.5; for (let j = -5; j <= 5; j++) { const w = Math.round(Math.sqrt(30 - j * j)); fill(ctx, P.th > 0.05 ? GREEN : P.th < -0.05 ? GOLD : '#ffffff', k.x - w, k.y + j, w * 2 + 1, 1); } ctx.globalAlpha = 1; }
+    if (sc.stick && playing && !window.Studio.fixed) {      // the thumb stick: a ring as far as a full push reaches, and the knob where your thumb is (any way now, not only up and down)
+      const s = sc.stick, k = sc.knob || s; ctx.globalAlpha = 0.4; for (let i = 0; i < 200; i++) { const a = i / 200 * TAU; fill(ctx, '#ffffff', Math.round(s.x + Math.cos(a) * 45), Math.round(s.y + Math.sin(a) * 45), 2, 2); }      // an unbroken ring, not a dotted one
+      ctx.globalAlpha = (P.th || 0) > 0.05 ? 0.8 : 0.5; for (let j = -5; j <= 5; j++) { const w = Math.round(Math.sqrt(30 - j * j)); fill(ctx, (P.th || 0) > 0.05 ? GREEN : '#ffffff', Math.round(k.x) - w, Math.round(k.y) + j, w * 2 + 1, 1); } ctx.globalAlpha = 1; }
     if (sc.state === 'ready') {
       panel(ctx, 40, 150, 280, 92);
       text(ctx, 'BLACK BOX', 180, 166, 5, GOLD, '#480c1c'); text(ctx, 'CHAPTER ONE', 180, 214, 2, DIMC, null);
@@ -667,7 +696,7 @@
     if (playing) {
       let rows = []; const hy = Math.min(H, 640) - 44;
       if (sc.msg && sc.msg.str) rows.push([sc.msg.str, sc.msg.col]);
-      else if (t < 5.5 && sc.itVisible() && it.moves === 0 && !(cache && cache.zoomed)) rows.push([`THAT IS IT, IN ROW ${ir + 1}`, RED], ['IT ONLY MOVES IN THE DARK', PALE], [touch ? 'DRAG UP TO WALK FORWARD' : 'UP ARROW WALKS FORWARD', PALE]);
+      else if (t < 5.5 && sc.itVisible() && it.moves === 0 && !(cache && cache.zoomed)) rows.push([`THAT IS IT, IN ROW ${ir + 1}`, RED], ['IT ONLY MOVES IN THE DARK', PALE], [touch ? 'DRAG TO WALK, ANY WAY' : 'ARROWS WALK, ANY WAY', PALE]);      // free movement: the aisle, and the gaps between the seat rows
       else if (!sc.firstMove) rows.push([touch ? 'DRAG UP TO WALK. SMOKE COMES' : 'PRESS UP. THE SMOKE COMES', PALE]);
       else if (sc.itVisible() && ir === my) rows.push(['IT IS IN YOUR ROW. GO', RED], ['THE LIGHT HOLDS IT', PALE]);
       else if (P.y < Y0 + 14 && sc.open < C.DOOR && (sc.flicker(my) || sc.smokeY - P.y < 70)) rows.push(['HOLD STILL AT THE DOOR', GREEN], sc.flicker(my) ? [sc.calls > 0 ? (touch ? 'LIGHT GOING: TAP YOUR ROW' : 'LIGHT GOING: CLICK YOUR ROW') : 'YOUR LIGHT IS GOING', ORANGE] : ['THE SMOKE IS ON YOU', RED]);      // at the door MOVE or UP was wrong: stepping off drains the door
@@ -696,5 +725,5 @@
     }
   }
 
-  window.BBPixel = { frame, cache: () => cache, rowAt, rowPoint, strip: STRIP, steps: buildSteps };
+  window.BBPixel = { frame, cache: () => cache, rowAt, rowPoint, strip: STRIP, steps: buildSteps, sht, ri: () => RI, names: NAMES };
 })();

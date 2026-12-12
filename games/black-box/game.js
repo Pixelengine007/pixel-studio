@@ -7,6 +7,8 @@
 //      The moment it is in a lit row it sits still, in a seat, in plain view: it cannot cross a lit row unseen. In a lit row you are safe.
 //   3. In a dark row, if it reaches you, it has you. Smoke rises from the tail, so you cannot wait for ever.
 //   4. Drag up to walk forward, down to walk back (a short drag is slow, a long one fast). Stand still at the cockpit door to open it.
+//      (Thomas, 12 Dec, by card "Anywhere in the cabin":) the drag is a free stick: walk any way, up and down the aisle and sideways into the gap
+//      in front of each row's seats; the seats block you. In the dark it comes for you there too: along the aisle to your row, then into the gap.
 //   5. (Thomas's yes, 7 Dec) The call button: tap any row to light it for two seconds, three times a run. You make the wall, or the reveal, yourself.
 // The mission: from the tail to the cockpit door, past it, and through.
 // (10 Dec, his "improve what we already have": the numbers retuned, no rule added; measured with tools/dev/bbfeel.py, see the decision log.)
@@ -15,6 +17,10 @@
   const S = window.Studio, RES = 1, TAU = Math.PI * 2;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const ROWS = 16, ROWH = 30, Y0 = 76, AX = 180, CX0 = 70, CX1 = 290, AX0 = 164, AX1 = 196;   // the cabin: 16 rows, the door above row 0, the tail below row 15
+  const SEATC = [88, 116, 144, 216, 244, 272], ITX = [144, 216];      // the seats' centres across the cabin (as pixel.js draws them); the aisle seats, where it sits on reaching a lit row from the aisle
+  const GAP0 = 0.5, GAP1 = 4;      // where you can stand in a row away from the aisle: the gap between the seat back ahead (it ends 4 above the row) and the front of this row's cushions (5 below its top), your centre kept inside the row
+  // can you stand here? the aisle, all its length; or the gap in front of a row's seats, wall to wall
+  const walkable = (x, y) => { if (y < Y0 + 6 || y > YB - 6) return false; if (x >= AX0 + 5 && x <= AX1 - 5) return true; if (x < CX0 + 6 || x > CX1 - 6) return false; const oy = y - rowY(rowOf(y)); return oy >= GAP0 && oy <= GAP1; };
   // the numbers of the toy, in one place so that the test scripts can try others (window.__bbCfg before the game loads)
   const C = Object.assign({
     WALK: 60, VIT: 110, WAKE: 0.8, CATCH: 15, EYES: 46,      // you walk (a brisk walk through a wreck; 80 was a jog); in the dark it comes faster; it takes a moment to get up when its light goes
@@ -60,9 +66,9 @@
       this.C = C; if (!window.__bbHooked) { window.__bbHooked = true; this.game.events.on('postrender', () => current && current.draw()); }
       this.rand = S.rng(S.seed); this.fx = S.rng(S.seed * 7 + 3);
       this.t = 0; this.state = S.fixed || started ? 'playing' : 'ready'; this.endT = 0;
-      this.p = { y: rowY(ROWS - 1) + ROWH / 2, th: 0, still: 0, stepT: 0 };
+      this.p = { x: AX, y: rowY(ROWS - 1) + ROWH / 2, th: 0, vx: 0, vy: 0, still: 0, stepT: 0 };
       const itRow = C.IT0 + Math.floor(this.rand() * (C.IT1 - C.IT0 + 1));          // between you and the door
-      this.it = { y: rowY(itRow) + ROWH / 2, frozen: true, wake: WAKE, seat: itRow % 2, moves: 0, lastRow: itRow, seenRow: itRow, revealed: 0 };
+      this.it = { x: ITX[itRow % 2], y: rowY(itRow) + ROWH / 2, frozen: true, wake: WAKE, seat: itRow % 2, moves: 0, lastRow: itRow, seenRow: itRow, revealed: 0 };
       const onFrac = (C.ON0 + C.ON1) / (C.ON0 + C.ON1 + C.OFF0 + C.OFF1);
       this.lights = Array.from({ length: ROWS }, () => { const on = this.rand() < onFrac; return { on, left: on ? C.ON0 * 0.5 + this.rand() * C.ON1 : C.OFF0 * 0.5 + this.rand() * C.OFF1, call: 0 }; });
       this.lights[itRow] = { on: true, left: C.ITLIT, call: 0 };                    // you see it before anything happens
@@ -73,7 +79,7 @@
       this.touch = 'ontouchstart' in window || (navigator.maxTouchPoints || 0) > 0;
       this.registerTools();
       S.bindInput(this);
-      this.keys = !S.fixed && this.input.keyboard ? this.input.keyboard.addKeys('W,S,UP,DOWN,ENTER,SPACE') : null;
+      this.keys = !S.fixed && this.input.keyboard ? this.input.keyboard.addKeys('W,S,A,D,UP,DOWN,LEFT,RIGHT,ENTER,SPACE') : null;
       this.prim = null; this.sec = {}; this.seen = {};      // the finger that walks, and any other finger (a second thumb tapping a row)
       if (!S.fixed && this.input.manager.pointersTotal < 2) this.input.addPointer(1);
       if (!S.fixed) for (const q of this.input.manager.pointers) this.seen[q.id] = q.downTime;      // the tap that restarted the run (play again goes straight to playing) is not a call      // Phaser tracks one finger unless asked: a second thumb's tap was dropped
@@ -118,7 +124,7 @@
       if (this.state === 'ready') { if (S.input.pressed || (this.keys && this.keys.ENTER.isDown)) { this.state = 'playing'; started = true; this.swallow = true; } return; }
       if (this.state !== 'playing') { this.endT += dt; if (this.endT > (this.state === 'won' ? 2.2 : 1.5) && (S.input.pressed || (this.keys && this.keys.ENTER.isDown))) this.scene.restart(); return; }
       // ---------- input: a vertical drag walks; up is forward ----------
-      let th = 0;
+      let sx = 0, sy = 0;      // the stick: where you push, as a fraction of a full push (up is forward)
       let touching, px, py;
       if (S.fixed) { touching = S.input.down; px = S.input.x / RES; py = S.input.y / RES; }
       else {      // the walking finger is the one that came down first; it alone moves the lever
@@ -133,22 +139,30 @@
       if (!touching) this.swallow = false;
       if (this.press) {
         this.press.moved = Math.max(this.press.moved, Math.abs(px - this.press.ox), Math.abs(py - this.press.oy));
-        this.press.x = px;
-        if (Math.abs(py - this.press.y) > PUSH + DRAG) this.press.y = py - Math.sign(py - this.press.y) * (PUSH + DRAG);      // the lever follows the thumb past its range, so turning round is quick
-        const dy = py - this.press.y;
-        th = -clamp((Math.abs(dy) - DRAG) / PUSH, 0, 1) * Math.sign(dy);
-        this.stick = { x: this.press.x, y: this.press.y }; this.knob = { x: this.press.x, y: this.press.y + clamp(dy, -PUSH - DRAG, PUSH + DRAG) };
+        let dx = px - this.press.x, dy = py - this.press.y, d = Math.hypot(dx, dy);
+        if (d > PUSH + DRAG) { const k = (d - PUSH - DRAG) / d; this.press.x += dx * k; this.press.y += dy * k; dx = px - this.press.x; dy = py - this.press.y; d = PUSH + DRAG; }      // the stick follows the thumb past its range, so turning round is quick
+        const f = d > 0 ? clamp((d - DRAG) / PUSH, 0, 1) / d : 0; sx = dx * f; sy = dy * f;      // any way: a short push is slow, a long one fast
+        this.stick = { x: this.press.x, y: this.press.y }; this.knob = { x: this.press.x + dx, y: this.press.y + dy };
         if (!touching) {      // a short press that did not move is a tap: it calls the row under the finger
-          const pr = this.press; this.press = null; this.stick = null; this.knob = null; th = 0;
+          const pr = this.press; this.press = null; this.stick = null; this.knob = null; sx = 0; sy = 0;
           if (this.t - pr.t0 < C.TAP && pr.moved < 8 && pr.row >= 0) this.call(pr.row);      // the row under the finger when it touched, even if the view moved since
         }
       }
       const K = this.keys;
-      if (K) { if (K.UP.isDown || K.W.isDown) th = 1; else if (K.DOWN.isDown || K.S.isDown) th = -1; if (Phaser.Input.Keyboard.JustDown(K.SPACE)) this.call(Math.max(0, this.myRow() - 1)); }
-      P.th = th;
-      // ---------- you ----------
-      if (Math.abs(th) > 0.05) { P.y = clamp(P.y - th * WALK * dt, Y0 + 6, YB - 6); P.still = 0; this.firstMove = true; if ((P.stepT -= Math.abs(th) * dt) <= 0) { P.stepT = 0.34; S.sfx('step', 0.9 + this.fx() * 0.2); } }
-      else P.still += dt;
+      if (K) { const kx = (K.RIGHT.isDown || K.D.isDown ? 1 : 0) - (K.LEFT.isDown || K.A.isDown ? 1 : 0), ky = (K.DOWN.isDown || K.S.isDown ? 1 : 0) - (K.UP.isDown || K.W.isDown ? 1 : 0); if (kx || ky) { const n = Math.hypot(kx, ky); sx = kx / n; sy = ky / n; } if (Phaser.Input.Keyboard.JustDown(K.SPACE)) this.call(Math.max(0, this.myRow() - 1)); }
+      // ---------- you: anywhere you can stand ----------
+      const sp = Math.hypot(sx, sy);
+      if (sp > 0.05) {
+        // help into and out of the gaps: pushing sideways near a row's gap slides you to it, pushing along the aisle from a gap draws you back to the aisle
+        const inAisle = P.x >= AX0 + 5 && P.x <= AX1 - 5, gy = rowY(rowOf(P.y)) + (GAP0 + GAP1) / 2;
+        let vx = sx, vy = sy;
+        if (inAisle && Math.abs(sx) > Math.abs(sy) && Math.abs(P.y - gy) > 1.6 && Math.abs(P.y - gy) < 13) vy = Math.sign(gy - P.y) * Math.max(Math.abs(vy), 0.7 * Math.abs(sx));
+        if (!inAisle && Math.abs(sy) > Math.abs(sx)) vx = Math.sign(AX - P.x) * Math.max(Math.abs(vx), Math.abs(sy));
+        const nx = P.x + vx * WALK * dt, ny = P.y + vy * WALK * dt;
+        if (walkable(nx, ny)) { P.x = nx; P.y = ny; } else if (walkable(nx, P.y)) P.x = nx; else if (walkable(P.x, ny)) P.y = ny;
+        P.still = 0; this.firstMove = true; if ((P.stepT -= sp * dt) <= 0) { P.stepT = 0.34; S.sfx('step', 0.9 + this.fx() * 0.2); }
+      } else P.still += dt;
+      P.th = sp; P.vx = sx; P.vy = sy;      // how hard you push (0-1) and which way: the picture walks and turns you by these
       // ---------- the signs ----------
       for (let r = 0; r < ROWS; r++) {
         const L = this.lights[r], wasLit = this.lit(r), wasFlick = this.flicker(r);
@@ -163,29 +177,34 @@
       else {
         it.frozen = false;
         if (it.wake > 0) it.wake -= dt;
-        else {
+        else if (Math.abs(it.y - P.y) > 2.5 && Math.abs(it.x - AX) > 1) {      // in a gap or a seat and you are not level with it: back out to the aisle first
+          if (Math.abs(it.x - AX) < 40 && Math.abs(it.x - ITX[it.x < AX ? 0 : 1]) < 2) it.x = AX;      // from the aisle seat it is in the aisle at once (as before you could move sideways)
+          else it.x += Math.sign(AX - it.x) * Math.min(Math.abs(AX - it.x), VIT * dt);
+        }
+        else if (Math.abs(it.y - P.y) > 2.5) {      // along the aisle, always towards you
           const dir = Math.sign(P.y - it.y) || -1;
-          let ny = clamp(it.y + dir * VIT * dt, Y0 + 4, YB - 4);
+          let ny = clamp(it.y + dir * Math.min(VIT * dt, Math.abs(P.y - it.y)), Y0 + 4, YB - 4);
           const nr = rowOf(ny);
           if (nr !== r && this.lit(nr)) ny = dir > 0 ? rowY(nr) + 3 : rowY(nr + 1) - 3;      // into the light, and no further
           if (nr !== r) { it.moves += 1; it.lastRow = nr; if (Math.abs(nr - this.myRow()) <= 5) S.sfx('creak', 0.8 + 0.5 * (1 - Math.abs(nr - this.myRow()) / 5)); }
           it.y = ny;
           if (nr !== r && this.lit(nr)) { this.sit(nr); it.wake = WAKE; it.seenRow = nr; }
         }
+        else it.x += Math.sign(P.x - it.x) * Math.min(Math.abs(P.x - it.x), VIT * dt);      // level with you: into the gap after you
       }
       if (!this.passed && it.y > P.y) { this.passed = true; this.say('IT IS BEHIND YOU NOW', '#ffd23a'); }
-      if (Math.abs(it.y - P.y) < CATCH && it.wake <= 0 && !this.lit(this.myRow()) && !this.lit(this.itRow())) { this.lostAt = this.myRow(); this.finish(false, 'IT TOOK YOU IN ROW ' + (this.myRow() + 1)); return; }
+      if (Math.hypot(it.x - P.x, it.y - P.y) < CATCH && it.wake <= 0 && !this.lit(this.myRow()) && !this.lit(this.itRow())) { this.lostAt = this.myRow(); this.finish(false, 'IT TOOK YOU IN ROW ' + (this.myRow() + 1)); return; }
       // ---------- the smoke ----------
       this.smokeY -= SMOKE * dt;
       if (P.y > this.smokeY - 4) { this.finish(false, 'THE SMOKE TOOK YOU IN ROW ' + (this.myRow() + 1)); return; }
       // ---------- the door ----------
-      const atDoor = P.y < Y0 + 14;
+      const atDoor = P.y < Y0 + 14 && Math.abs(P.x - AX) < 16;
       if (atDoor && P.still > 0.1) { const o0 = this.open; this.open += dt; if (Math.floor(this.open * 4) !== Math.floor(o0 * 4)) S.sfx('door'); if (this.open >= DOOR) { this.finish(true); return; } }
       else this.open = Math.max(0, this.open - dt * 2);
     }
 
     // it sits down in the light: in a seat, in plain view, and the sign over it will not hold for long
-    sit(r) { const it = this.it; it.frozen = true; it.seat = r % 2; S.sfx('sit'); if (C.HOLD > 0) this.lights[r].left = Math.min(this.lights[r].left, C.HOLD); if (it.moves > 0 && it.revealed === 0) { it.revealed = this.t; this.say('THERE. IT MOVED IN THE DARK', '#ff7a6a'); } }
+    sit(r) { const it = this.it; it.frozen = true; if (Math.abs(it.x - AX) < 6) it.x = ITX[r % 2]; else it.x = SEATC.reduce((a, c) => (Math.abs(c - it.x) < Math.abs(a - it.x) ? c : a), SEATC[0]); it.seat = it.x < AX ? 0 : 1; S.sfx('sit'); if (C.HOLD > 0) this.lights[r].left = Math.min(this.lights[r].left, C.HOLD); if (it.moves > 0 && it.revealed === 0) { it.revealed = this.t; this.say('THERE. IT MOVED IN THE DARK', '#ff7a6a'); } }
 
     finish(won, why) { if (this.state !== 'playing') return; this.state = won ? 'won' : 'lost'; this.why = why || ''; this.endT = 0; S.sfx(won ? 'won' : (why && why.startsWith('IT') ? 'caught' : 'lost')); if (!won && why && why.startsWith('IT')) this.shake = 6; }
 
@@ -273,7 +292,7 @@
       // a person: the fair player's decisions, but each one reaches the thumb only after so many frames (27 = 0.45 s, 36 = 0.6 s)
       const lag = (pol, n) => { const q = []; return () => { q.push(pol()); return q.length > n ? q.shift() : { down: false, x: AX * RES, y: 400 * RES }; }; };
       S.registerApi({
-        observe: () => ({ t: this.t, calls: this.calls, p: Math.round(this.p.y), row: this.myRow(), it: [Math.round(this.it.y), this.itRow(), this.it.frozen, this.itVisible()], moves: this.it.moves, passed: this.passed, smoke: Math.round(this.smokeY), open: +this.open.toFixed(1), lights: this.lights.map((L, r) => this.lit(r) ? (this.flicker(r) ? 2 : 1) : 0), left: this.lights.map((L, r) => +this.remain(r).toFixed(1)) }),
+        observe: () => ({ t: this.t, calls: this.calls, p: Math.round(this.p.y), px: Math.round(this.p.x), itx: Math.round(this.it.x), row: this.myRow(), it: [Math.round(this.it.y), this.itRow(), this.it.frozen, this.itVisible()], moves: this.it.moves, passed: this.passed, smoke: Math.round(this.smokeY), open: +this.open.toFixed(1), lights: this.lights.map((L, r) => this.lit(r) ? (this.flicker(r) ? 2 : 1) : 0), left: this.lights.map((L, r) => +this.remain(r).toFixed(1)) }),
         status: () => ({ state: this.state, score: (ROWS - 1 - this.myRow()) * 5 + (this.state === 'won' ? 100 : 0), time: this.t }),
         reset: (seed) => { S.seed = seed; this.scene.restart(); },
         policies: { intended: make(), showcase: make(), fair: make('fair'), naive: make('naive'), lightonly: make('lightonly'), tapper: make('tapper'), person: lag(make('fair'), 27), person60: lag(make('fair'), 36) },
