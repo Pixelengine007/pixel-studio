@@ -1,62 +1,56 @@
-# The arcade standard
+# The arcade quality bar
 
-Thomas, 13 Dec 2026 01:10: "use floor 13 and outrun the flock as a game and visual standard".
+- **Thomas, 13 Dec 2026 01:10:** "use floor 13 and outrun the flock as a game and visual standard".
+- **01:20:** "as standart i dont mean copy, but the quality standart".
 
-Every arcade game is held to these two games. A game counts as built only when it passes every check below.
-- **Floor Thirteen**: `games/floor-thirteen/` (rules `game.js`, picture `pixel.js`, sheet `look.md`).
+Floor Thirteen and Outrun the Flock set the **level** every arcade game must reach. They do not set its look, its story or its mechanics. Each game designs its own characters, setting, palette, mood, camera and screens, as CLAUDE.md already says ("samples show technique only").
+
+Shared across games, because Thomas asked for reuse: only what the player does not see as a style. That means the pixel engine (`shared/hd.js`: buffer, ramps, outlines, light, colour twins, font), the camera and zoom, levels, stars and saves, input, sound, and the test tools.
+
+The references, for the level:
+- **Floor Thirteen**: `games/floor-thirteen/` (`look.md` records how far each look round went).
 - **Outrun the Flock**: artifact `2960aba3-fba5-447d-9df4-47cd2a8ead13`, `claude/flock-review-2026-12-10.md`, `FLOCK_FEEDBACK_CHECKLIST.md`.
 
-The games built before this date (Lantern River to Human Cannonball, 9 games) fall short of the standard. Each one is rebuilt to it.
+The nine games built before 13 Dec are below this level and are rebuilt.
 
-## The game
+## The game: as good as those two
 
-1. **You are someone, in a place, with a stake.** For example, Floor Thirteen: the night porter of a grand hotel, six guests to bring home before dawn. The start picture shows who and where without words.
-2. **One core action, easy and satisfying to control.** It is taught in play by a hand in the first five seconds, with no reading (Hearsay's lesson). Flock keeps steering forgiving; difficulty never comes from fighting the controls.
-3. **Something that reacts in its own way** to what you do: a flock, a crowd, water, fire, a heavy machine, creatures. Every run then makes its own moments.
-4. **A fair threat, and a way to recover.** Danger shows a tell before it strikes: Flock's fox wiggles in a crouch inside a gold ring, and in Floor Thirteen it waits 4 s at the gate. One bad try costs little, and a retry is quick.
-5. **A run has an arc: teach, pressure, payoff.** The clock is in the picture. In Floor Thirteen the night turns from blue to gold and the great clock runs to six.
-6. **Levels with different jobs, not more of the same.** In Flock, each of the eight fields asks for something the others don't. An arcade game gets five levels: four jobs, then a finale that uses everything. Each level has three stars: done, under par, and perfect (or calm). A retry never erases a better result. Progress is saved per game.
-7. **The ending pays off.** There is a breath after the tension and a visible consequence. The end shows the run's moment as a picture, as Floor Thirteen frames A GUEST beside IT, and not only as numbers.
-8. **It is not a minigame or a chore.** It can grow into more chapters, which the paid unlock sells.
-9. **It passes the bot tests:** no page errors, no trivial strategy (idle, spam, hold, random) wins, and the intended strategy can win.
+1. **A real game, not a minigame.** You are someone with something at stake. Something pushes back. The ending pays off, and the game can grow into more chapters.
+2. **The core action feels good in the first ten seconds.** It is easy to control and taught without reading, and difficulty never comes from fighting the controls.
+3. **Something reacts in its own way** to what you do, so every run makes its own moments. Floor Thirteen has the guests and the thing; Flock has the flock and the fox.
+4. **Threats are fair.** You can read them before they strike, and one bad try costs little.
+5. **Levels ask for different things,** not more of the same. Each has a reason to replay (stars or a best). A retry never erases a better result, and progress is saved.
+6. **The pacing has an arc:** teach, pressure, payoff, and a breath after the tension.
+7. **No obvious problems:** art that matches collision, no stuck states, no sliding or floating, text that fits, a quick restart. Flock's escaped-defect checks apply.
+8. **Bot tests:** no page errors, no trivial strategy (idle, spam, hold, random) wins, and the intended strategy can win.
 
-## The picture
+## The picture: the same craft, its own design
 
-1. **HD pixel art, 360 wide**, with real pixels at every scale: six-shade colour ramps, selective outlines, no dithering, no blend modes. It is drawn with `shared/hd.js`, the Floor Thirteen engine shared.
-2. **One focal light, warm against cool.** Floor Thirteen has the lift's bulb and a lantern over every door. By day there is one sun, and everything that stands casts a shadow along it, as in Flock. Nothing else on screen is as bright as the focal light. Every ramp has four colour twins: cold (unlit at night), warm (lit), haze (far away) and red (danger).
-3. **The camera.**
-   - The whole place is the start picture.
-   - On the tap it opens and eases into a close-up that follows the action. The zoom is continuous and eased, with a new scale every frame.
-   - At the moments that matter, the camera cuts to a close-up 1.5 times nearer.
-   - At the end it steps back out to the picture, which now shows the outcome (first light on a won night, one red window when it got in).
-4. **People.**
-   - They stand about 80 to 100 px tall in the close-up.
-   - Heads are 1.45 times life size. Eyes have whites, an iris, a pupil and a catchlight; faces have brows, a nose and cheeks.
-   - Five expressions are set by the play: calm, hope, smile, worry, fear.
-   - Hats are shaped. Bodies are cloth over a body, with hands and shoes.
-   - Each person has their own build and one accent colour.
-   - The face is the lightest thing on a figure. Rim light comes from the light behind them.
-   - In Flock, animals have a gait of several beats, start and stop, and idle life: they pant, wag, blink and sit.
-5. **Depth.** A far layer sits in haze with parallax (about 0.6 of the size and speed), with a mid layer and a near layer in front of it. Every level has its own corner of the place.
-6. **Life and motion.**
-   - There is weather or ambient life: rain, lightning, moths at the lamps, dust in the light, birds, cloud shadows.
-   - Things have weight: they settle, swing and bounce.
-   - People breathe, blink, shift their weight and look at what matters.
-   - The hour turns with the clock.
-7. **The interface is in the picture wherever possible.** Floor Thirteen's top strip has figures for the goal and a bar running from moon to sun. Numbers sit on signs in the world.
-8. **Phone.**
-   - Dark tones are lifted toward night blue.
-   - Sharp pixels, a Loading... line, and a notice to turn the phone upright.
-   - Taps forgive the way a thumb lands.
-   - Measured on the play area with `tools/dev/look.py`:
+1. **HD pixel art at 360 × 640,** drawn pixel by pixel in colour ramps with clean shade steps and selective outlines. No dithering, no lower resolution, no blend modes.
+2. **Its own art direction,** written down before drawing as a short look sheet in the game's folder (like `look.md`): mood, light, palette, shape language, characters. It must not look like Floor Thirteen, Flock or another arcade game.
+3. **Light and atmosphere** that give the scene a mood, with one clear focal point and a picture that reads at a glance.
+4. **Depth:** layers and parallax, with near, mid and far ground.
+5. **Characters drawn with care:**
+   - They are large enough on a phone that faces read.
+   - Faces and expressions follow the play.
+   - Clothes have form. Each character has its own build, silhouette and accent colour.
+   - Animals have real gaits and idle life.
+6. **Life and motion:** ambient life and weather, weight in how things move, characters that breathe, blink and react.
+7. **Screens that belong to the game:**
+   - A start screen that shows the world.
+   - An end screen that shows what happened.
+   - An interface that reads at a glance, in the picture where it can be.
+8. **Phone:**
+   - Sharp pixels, a Loading... line, a notice to turn the phone upright, and taps that forgive the way a thumb lands.
+   - Readable by the numbers, measured with `tools/dev/look.py` on the play area:
      - Night scenes: near-black ≤ 8%, median luma ≥ 55, colourfulness ≥ 65.
      - Day scenes: median luma ≥ 55, colourfulness ≥ 75.
-   - For reference: Floor Thirteen's look 9 measures 4–9%, 63–72 and 82–85. Flock's day fields measure under 1%, 55–61 and 78–91.
-9. **Sound.** Every event has a sound, and the warning is the loudest. Nothing clips.
+     - These are the levels both references reached.
+9. **Sound:** a sound for every event, the warnings loudest, nothing clipping.
 
 ## Checks for every game
 
 - `tools/bot_test.py` and `arcade/probe.py`.
-- Frames at fixed moments, looked at full size and at phone size: the start picture, play, a close-up, and the end picture.
-- `tools/dev/look.py` numbers on a play frame, compared with the targets above.
-- A frame of an old build beside the new one when a game is rebuilt.
+- Frames at fixed moments (start, play, a key moment, end), looked at full size and at phone size.
+- `look.py` numbers.
+- For a rebuilt game: the old frame beside the new one.
