@@ -106,7 +106,8 @@
         if (r.k === 'water') { die(G, w, 'SPLASH!'); return; } if (r.k === 'pipe') { die(G, w, 'TOO HOT!'); return; }
         if (r.k === 'bonk') { s.bonkT = 0.6; G.sfx('bonk'); continue; }
         s.st = r.k; s.i = r.i; s.vx = s.vy = 0; G.sfx('stick'); const o = L.solids[r.i]; if (r.k === 'top' && o[2] >= 80 && prog(L, s.x, s.y) > prog(L, s.safe.x, L.solids[s.safe.i][1]) - 1) s.safe = { x: Math.max(o[0] + 10, Math.min(s.x, o[0] + o[2] - 80)), i: r.i }; break; }      // a place to come back to: wide enough, and not at its very edge
-      if (want) for (let k = 0; k < 2; k++) w.parts.push({ x: s.x - TX * 12 + G.rnd(-2, 2), y: s.y - TY * 12 + 4 + G.rnd(-2, 2), vx: -TX * 120 + G.rnd(-30, 30), vy: -TY * 120 + G.rnd(-30, 30), life: 0.4, c: G.pick(['#9af07a', '#d8ff9a', '#ffe86a']), g: 60 });
+      if (want) { for (let k = 0; k < 3; k++) w.parts.push({ x: s.x - TX * 24 + G.rnd(-3, 3), y: s.y - TY * 24 + 4 + G.rnd(-3, 3), vx: -TX * 150 + G.rnd(-40, 40), vy: -TY * 150 + G.rnd(-40, 40), life: G.rnd(0.35, 0.6), c: G.pick(['#5ae05a', '#9af07a', '#d8ff9a', '#ffe86a']), g: 320, sz: G.rnd(1.6, 2.8) });
+        if (w.t % 0.07 < dt) w.parts.push({ x: s.x - TX * 30, y: s.y - TY * 30 + 4, vx: -TX * 40 + G.rnd(-10, 10), vy: -TY * 40 - 12, life: 0.7, c: '#eef4e6', g: -20, puff: 1 }); }
     } else if (!(want && s.st === 'wall')) { crawl(G, w, dt); if (s.st === 'top' && L.pipes.some(([a, b, y]) => s.x > a && s.x < b && Math.abs(L.solids[s.i][1] - y) < 1)) { die(G, w, 'TOO HOT!'); return; } }
     // the thrush and the hedgehog
     stepBird(G, w, dt); stepHog(G, w, dt);
@@ -141,7 +142,7 @@
   const SB = HD.Buf(120, 120);
   function snailPic(s, k, G, w) {      // into SB: foot on (60, 70), facing right
     HD.clear(SB); const id = 251, X = 60, Y = 70, t = w.t, ex = s.face, cr = s.st !== 'air' ? Math.sin(s.walk) * 0.6 : 0;
-    if (s.flame > 0) { const f = s.flame * (0.8 + 0.2 * Math.sin(t * 40)); [[16, '#5ae05a', 3], [11, '#b8ff7a', 4], [6, '#fff6a0', 5]].forEach(([L0, c, sh]) => SB.poly([[X - 12 * k, Y - 9 * k], [X - (12 + L0 * f) * k, Y - 4 * k], [X - 12 * k, Y - 1 * k]], c, sh, 0, 1)); }
+    if (s.flame > 0) { const f = s.flame * (0.8 + 0.2 * Math.sin(t * 40)), fl = 0.85 + 0.15 * Math.sin(t * 57); [[32, '#3ac84a', 2, 6], [26, '#5ae05a', 3, 5], [18, '#b8ff7a', 4, 3.6], [9, '#fff6a0', 5, 2]].forEach(([L0, c, sh, hw]) => SB.poly([[X - 11 * k, Y - (5 + hw) * k], [X - (11 + L0 * f * fl) * k, Y - 5 * k], [X - 11 * k, Y - (5 - hw) * k]], c, sh, 0, 1)); }
     SB.ell(X + cr * k, Y - 3 * k, 12 * k, 3.6 * k, '#efe0c0', (px, py, nx, ny) => (ny < -0.2 ? 4 : 3), id);
     HD.tube(SB, X + 7 * k, Y - 4 * k, X + 10 * k, Y - 9 * k, 3.6 * k, 3.2 * k, '#efe0c0', 3, id);
     [[9, -17, 0.6], [13, -16, 0]].forEach(([ex2, ey, sh]) => HD.tube(SB, X + 10 * k, Y - 9 * k, X + ex2 * k, Y + ey * k + Math.sin(t * 3 + sh) * 0.6 * k, 1.1 * k, 0.9 * k, '#e8d6b0', 3, id));
@@ -246,7 +247,7 @@
     const air = s.st === 'air', ang = s.dead > 0 ? 0 : air ? Math.atan2(s.vy, Math.max(30, s.vx)) * 0.8 : s.st === 'wall' ? -Math.PI / 2 : 0;
     s.face = s.dead > 0 ? 'dizzy' : w.done ? 'joy' : s.bonkT > 0 ? 'dizzy' : (w.bird && w.bird.see > 0.5) || (w.hog && Math.abs(w.hog.x - s.x) < 90 && onLawn(w)) ? 'fear' : s.hold ? 'focus' : s.slime < 20 ? 'sleepy' : air ? 'happy' : 'calm';
     if (s.dead <= 0 || Math.floor(t * 10) % 2) { snailPic(s, k * SZ, G, w); const ox = s.st === 'wall' ? R : 0, oy = s.st === 'top' ? R : air ? R * 0.5 : 0; blitTurned(NB, ang, g.X(s.x + ox), g.Y(s.y + oy)); }
-    for (const p of w.parts) NB.rect(Math.round(g.X(p.x)), Math.round(g.Y(p.y)), Math.max(1, Math.round(1.6 * k)), Math.max(1, Math.round(1.6 * k)), p.c, 5, 0, 1);
+    for (const p of w.parts) { if (p.puff) { const r = (2.5 + (0.7 - p.life) * 11) * k; NB.ell(g.X(p.x), g.Y(p.y), r, r, p.c, p.life > 0.35 ? 4 : 3, 0); continue; } const z = Math.max(1, Math.round((p.sz || 1.6) * k)); NB.rect(Math.round(g.X(p.x)), Math.round(g.Y(p.y)), z, z, p.c, 5, 0, 1); }
     if (G.mode === 'title') title(G, w, NB);
   }
   function bird(G, w, NB, g, b) {      // the thrush: speckled breast, a head cocked at the ground, hops
