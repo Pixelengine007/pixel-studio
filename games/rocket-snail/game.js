@@ -333,11 +333,11 @@
     const v = decide(o, P.burn > 0 ? o : Object.assign({}, o, st), P); return { down: v, x: 180, y: 420 }; }; }
 
   window.Stage.run({
-    slug: 'rocket-snail', title: 'Rocket Snail', world: { W: 2900, H: 1200 }, scales: [0.62, 0.82, 1], night: false, lives: 3,
+    slug: 'rocket-snail', title: 'Rocket Snail', world: { W: 2900, H: 1200 }, scales: [0.62, 1.25], night: false, lives: 3,
     levels: LV.map((l) => ({ name: l.name, par: l.par })), uiColors: { edge: '#8ae05a', text: '#ffd23a', panel: 'rgba(20, 34, 24, 0.86)' },
     setup, level, update, idle, draw, far, paint, hud, clearPanel, endPanel, titlePanel: () => {}, levelAt, badges: false, demo: true, demoLen: 40, demoDone: (G, w) => w.demoOver,
-    camera: (G, w) => { const s = w.sn, L = w.L; return { x: Math.min(s.x + 90, L.W - 180), y: Math.min(s.y - 150, L.H - 320), k: 1 }; },
-    establish: (G, w) => { const s = w.sn; if (!s) return { x: 300, y: 600, k: 0.62 }; return G.mode === 'end' ? { x: s.x, y: s.y - 120, k: 0.82 } : { x: s.x + 160, y: s.y - 200, k: 0.62 }; },
+    camera: (G, w) => { const s = w.sn, L = w.L; return { x: Math.min(s.x + 72, L.W - 144), y: Math.min(s.y - 110, L.H - 256), k: 1.25 }; },
+    establish: (G, w) => { const s = w.sn; if (!s) return { x: 300, y: 600, k: 0.62 }; return G.mode === 'end' ? { x: s.x, y: s.y - 120, k: 0.62 } : { x: s.x + 160, y: s.y - 200, k: 0.62 }; },
     hint: { type: 'hold', x: 180, y: 420 }, timeMsg: 'TOO SLOW!',
     observe, intended, policies: { person25: person(0.25, 0.12), person40: person(0.4, 0.18), person60: person(0.6, 0.24) },
   });

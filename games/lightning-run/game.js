@@ -98,7 +98,7 @@
     for (const c of w.cats) if (!c.gone && Math.abs(c.x - b.x) < 70) { c.scared = 1; if (play) G.sfx('meow'); }
     if (what === 'cloud') { G.sfx('fizzle'); w.flash = 0.3; if (play) G.callout('FIZZLE', 'red'); }
     else G.sfx('thunder');
-    if (what === 'rod') { q.glow = 1.6; G.sfx('ground'); G.shake(3, 0.25); if (play) { G.add(100, q.x, q.tip - 20); G.callout('GROUNDED!', 'green'); G.gain(1); } }
+    if (what === 'rod') { q.glow = 1.6; G.sfx('ground'); G.shake(3, 0.25); const bull = Math.abs(b.x - q.x) < 3; if (play) { G.add(bull ? 150 : 100, q.x, q.tip - 20); G.callout(bull ? 'BULLSEYE!' : 'GROUNDED!', bull ? 'gold' : 'green'); G.gain(1); } }
     else if (what === 'house') { w.dark[q.i] = true; G.sfx('blackout'); G.shake(5, 0.3); if (play) G.hurt('BLACKOUT!'); else w.demoOver = true; }
     else if (what === 'tree') { for (let i = 0; i < 10; i++) w.parts.push({ x: b.x + G.rnd(-8, 8), y: b.y, vx: G.rnd(-10, 10), vy: G.rnd(-40, -20), life: 1.6, c: '#8a8a9a', g: -6 }); if (play) G.callout('ZAP!', 'gold'); }
     else if (what === 'water' || what === 'ship') { for (let i = 0; i < 12; i++) w.parts.push({ x: b.x, y: GROUND, vx: G.rnd(-50, 50), vy: G.rnd(-140, -40), life: 0.7, c: '#8ac8f0', g: 400 }); if (play) G.callout('SPLASH', 'gold'); }

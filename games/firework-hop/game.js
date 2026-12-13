@@ -372,6 +372,7 @@
     for (let y = 0; y < H; y++) { const wy = top + y / cam.k, i = clamp(Math.round(alt(wy) / 3400 * 35), 0, 35); b.rect(0, y, W, 1, 'fhsky' + Math.floor(i / 6), i % 6, 0, 1); }
     const mY = H / 2 + (MOON.y - cam.y) * cam.k, mX = W / 2 + (MOON.x - cam.x) * cam.k;      // the moon's halo, in three clean rings
     if (mY > -300 && mY < H + 300) [250, 190, 140].forEach((r, i) => b.ell(mX, mY, r * cam.k, r * cam.k, 'fhhalo' + i, 0, 0, 1));
+    else { const a = clamp(alt(cam.y) / 3000, 0, 1), r = Math.round(8 + a * 26), mx = 292, my = Math.round(84 + (1 - a) * 18); b.ell(mx, my, r + 7, r + 7, 'fhhalo2', 0, 0, 1); b.ell(mx, my, r, r, '#fff2cc', (px, py, nx, ny) => (nx > 0.3 && ny > -0.3 ? 3 : 4), 0, 1); b.ell(mx - r * 0.3, my - r * 0.2, r * 0.18, r * 0.18, '#fff2cc', 2, 0, 1); b.ell(mx + r * 0.2, my + r * 0.35, r * 0.12, r * 0.12, '#fff2cc', 2, 0, 1); }
     // stars: thicker the higher you are; they twinkle
     const off = cam.y * 0.4 * cam.k;
     for (let gy = -1; gy < Math.ceil(H / 22) + 1; gy++) { const cell = Math.floor(off / 22) + gy, sy = cell * 22 - off; for (let gx = 0; gx < 17; gx++) { const h = HD.hash(gx * 131 + cell, 77), a = alt(top + (sy + 11) / cam.k); if (h > (a < 400 ? 0.92 : a < 1300 ? 0.75 : 0.55)) continue;

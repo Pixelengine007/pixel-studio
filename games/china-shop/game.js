@@ -85,7 +85,9 @@
     w.tabs.forEach((tb, i) => fillTable(tb, n, i));
     w.floor = L.floor.map(([x, y], i) => ({ x, y, r: 9, w: 0, ph: i * 1.7, p: PATS[i % 3], dead: false }));
     // the piece of the day, at the front of its table
-    const [ti, ix] = L.item; let tb, it;
+    let [ti, ix] = L.item, tb, it;
+    G.rand(); G.rand();      // the generator's first draws lean high for small seeds; the third is fair
+    if (typeof ti === 'number' && G.rand() < 0.5) { const t0 = w.tabs[ti], j = w.tabs.findIndex((q, k) => k !== ti && q.r === undefined && q.y === t0.y); if (j >= 0) { ti = j; ix = WW - ix; } }
     if (ti === 'r0') { tb = w.tabs.find((q) => q.r !== undefined); it = { x: tb.x, y: tb.y - tb.r + 8, k: 'gold', p: GOLD, ph: 0, w: 0, z: 0 }; tb.items = tb.items.filter((q) => Math.hypot(q.x - it.x, q.y - it.y) > 10); }
     else { tb = w.tabs[ti]; const fy = tb.y + tb.h - 7; tb.items = tb.items.filter((q) => Math.abs(q.x - ix) > 9 || Math.abs(q.y - fy) > 3); it = { x: ix, y: fy, k: L.want, p: L.want === 'gold' ? GOLD : '#2c54b8', ph: 0, w: 0, z: 0 }; }
     const K = KIND[it.k]; it.st = K[0]; it.dc = K[1]; it.hh = K[2]; it.tgt = true; it.hx = it.x; it.hy = it.y; it.tb = tb; tb.items.push(it); tb.items.sort((a, b) => a.y - b.y); w.tgt = it; w.tgtFloor = null;

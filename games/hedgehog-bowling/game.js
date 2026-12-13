@@ -85,7 +85,7 @@
     const h = w.hog, p = gangAt(w.L, q, w.lt), strike = q.firstRoll === h.roll; q.done = true; q.saved = true; h.saves += 1; w.cheer = 1.5;
     w.drops.push({ q, x: p.x, y: p.y, t: 0, big: q.nb > 5 }); G.sfx(strike ? 'strike' : 'saved'); G.shake(strike ? 3 : 1.5, 0.2);
     if (strike) for (let k = 0; k < 30; k++) { const a = G.rnd(-Math.PI, 0), v = G.rnd(80, 220); w.parts.push({ k: 'bit', x: p.x, y: p.y - 10, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: G.rnd(0.6, 1.1), c: BCOL[k % BCOL.length] }); }
-    if (G.mode === 'play') { G.add(strike ? 150 : 50, p.x, p.y - 30); G.callout(strike && h.saves > 1 ? 'DOUBLE STRIKE!' : strike ? 'STRIKE!' : h.saves > 1 ? 'DOUBLE!' : 'CAKE SAVED!', strike ? 'gold' : 'green'); G.gain(1); return G.mode !== 'play'; }
+    if (G.mode === 'play') { G.add(strike ? 150 : 50, p.x, p.y - 30); const late = p.y < ESC + 45; if (late) G.add(50); G.callout(strike && h.saves > 1 ? 'DOUBLE STRIKE!' : strike ? 'STRIKE!' : h.saves > 1 ? 'DOUBLE!' : late ? 'JUST IN TIME!' : 'CAKE SAVED!', strike || late ? 'gold' : 'green'); G.gain(1); return G.mode !== 'play'; }
     if (w.gangs.every((g2) => g2.done)) w.demoOver = true; return false;
   }
   function tick(G, w, dt) {

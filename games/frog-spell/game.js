@@ -65,10 +65,10 @@
     for (let i = 0; i < 6; i++) { const a = i / 6 * TAU; w.parts.push({ x: x + Math.cos(a) * 6, y: y - 8 + Math.sin(a) * 4, vx: Math.cos(a) * 22, vy: Math.sin(a) * 14 - 10, life: 0.7, c: i % 2 ? '#c8f4b8' : '#9ad88a', puff: 1 }); }
     w.parts.push({ x, y: y - 6, vx: 0, vy: 0, life: 0.3, c: '#e8ffd0', ring: 1 }); G.shake(2, 0.15); }
   function hitGuest(G, w, gq, d) { const play = G.mode === 'play'; w.spell = null; w.cool = 0.35; gq.frog = 1; poof(G, w, d.x, d.y); G.sfx('ribbit');
-    if (gq.hat === GREEN) { if (play) { G.add(100, d.x, d.y - 16); G.callout('RIBBIT!', 'green'); G.gain(1); } else if (w.guests.filter((q) => q.hat === GREEN && !q.frog).length === 0) w.demoOver = true; }
-    else { G.sfx('oops'); gq.wrong = true; if (play) { G.score = Math.max(0, G.score - 50); G.rt += 3; G.callout('WRONG HAT!', 'red'); } outOf(G, w); } }      // a wrong frog croaks, costs a spell, time and points, and turns back
+    if (gq.hat === GREEN) { w.kingMood = ['joy', 1.4]; if (play) { G.add(100, d.x, d.y - 16); G.callout('RIBBIT!', 'green'); G.gain(1); } else if (w.guests.filter((q) => q.hat === GREEN && !q.frog).length === 0) w.demoOver = true; }
+    else { G.sfx('oops'); gq.wrong = true; w.kingMood = ['angry', 1.6]; if (play) { G.score = Math.max(0, G.score - 50); G.rt += 3; G.callout('WRONG HAT!', 'red'); } outOf(G, w); } }      // a wrong frog croaks, costs a spell, time and points, and turns back
   function hitKing(G, w) { const K = kingAt(w.L, T(w)); w.spell = null; w.cool = 0.5; w.kingFrog = true; w.kingT = 0; poof(G, w, K.x, K.y); G.sfx('roar'); G.shake(5, 0.4); if (G.mode === 'play') G.hurt('THE KING!'); else w.demoOver = true; }
-  function stepBits(G, w, dt) { for (const p of w.parts) { p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt; } w.parts = w.parts.filter((p) => p.life > 0); for (const gq of w.guests) if (gq.frog) { gq.frog += dt; if (gq.wrong && gq.frog > 4) { gq.frog = 0; gq.wrong = false; } } if (w.kingFrog) { w.kingT = (w.kingT || 0) + dt; if (w.kingT > 4) w.kingFrog = false; } }
+  function stepBits(G, w, dt) { if (w.kingMood) { w.kingMood[1] -= dt; if (w.kingMood[1] <= 0) w.kingMood = null; } for (const p of w.parts) { p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt; } w.parts = w.parts.filter((p) => p.life > 0); for (const gq of w.guests) if (gq.frog) { gq.frog += dt; if (gq.wrong && gq.frog > 4) { gq.frog = 0; gq.wrong = false; } } if (w.kingFrog) { w.kingT = (w.kingT || 0) + dt; if (w.kingT > 4) w.kingFrog = false; } }
   function idle(G, w, dt) { if (G.mode === 'title' || !w.L) return; w.t += dt; stepBits(G, w, dt); }
 
   // ---------- drawing ----------
@@ -87,12 +87,12 @@
     if (hat === GREEN) { b.rect(Math.round(hx - 3 * k), Math.round(hy - 13.4 * k), Math.round(6 * k), Math.round(3.4 * k), hat, (px) => (px > hx + k ? 4 : 3), id); b.rect(Math.round(hx - 3 * k), Math.round(hy - 7.6 * k), Math.round(6 * k), Math.max(1, Math.round(k)), '#e8ffd0', 5, id); }
     b.outline(id); [-1, 1].forEach((sd) => b.put(hx + sd * 1.8 * k + dir * 0.6 * k, hy - 0.6 * k, 'ink', 1, id));
   }
-  function king(b, x, y, k, id, t, frog) {
+  function king(b, x, y, k, id, t, frog, mood) {
     if (frog) { guest(b, x, y, 'hare', '#ffd23a', '#e8b830', k * 1.5, id, t, true, 1); return; }
     b.ell(x, y, 12 * k, 9 * k, '#c83a4a', (px, py, nx, ny) => (nx * 0.5 - ny * 0.6 > 0.35 ? 4 : 3), id); b.ell(x, y - 13 * k, 10 * k, 9.4 * k, '#a8582a', (px, py, nx, ny) => ((Math.floor(Math.atan2(ny, nx) * 4) % 2) ? 3 : 2), id);
     b.ell(x, y - 12 * k, 6 * k, 5.6 * k, '#e8b060', (px, py, nx, ny) => (nx * 0.5 - ny * 0.6 > 0.3 ? 4 : 3), id); b.ell(x, y - 9.6 * k, 2.4 * k, 1.6 * k, '#f4d8b0', 4, id);
     b.poly([[x - 6 * k, y - 19 * k], [x - 6 * k, y - 25 * k], [x - 3 * k, y - 22 * k], [x, y - 26 * k], [x + 3 * k, y - 22 * k], [x + 6 * k, y - 25 * k], [x + 6 * k, y - 19 * k]], '#ffd23a', 4, id); b.outline(id);
-    B.eyes(b, x, y - 13 * k, 1.5 * k, 5 * k, 'focus', { iris: '#3a2a1a', look: [0, 0.6], skin: '#e8b060', skinSh: 3, id });
+    B.eyes(b, x, y - 13 * k, 1.5 * k, 5 * k, mood || 'focus', { iris: '#3a2a1a', look: [0, 0.6], skin: '#e8b060', skinSh: 3, id }); if (mood === 'joy') B.mouth(b, x, y - 9 * k, 4 * k, 'open', { id }); else if (mood === 'angry') B.mouth(b, x, y - 9 * k, 4 * k, 'frown', { id });
   }
   function paint(G, w, b, g, s) {
     const L = w.L; if (!L) return;
@@ -117,7 +117,7 @@
     // the dancers, back to front, and the king
     const D = dancers(L, tt), K = kingAt(L, tt), list = D.map((d) => ({ y: d.y, f: () => { const gq = w.guests[d.id], id = G.id(); if (gq.hat === GREEN && !(gq.frog > 0) && !gq.wrong) { const ks = k * GS, on = Math.sin(t * 6 + d.id) > -0.3; NB.ell(d.x, d.y + 4 * ks, 11 * ks, 4.4 * ks, GREEN, (px, py, nx, ny) => (Math.hypot(nx, ny) > 0.74 ? (on ? 5 : 4) : -9), 0, 1); }
       guest(NB, d.x, d.y, gq.sp, gq.hat, gq.gown, k * GS, id, t, gq.frog > 0, Math.cos(d.a) > 0 ? 1 : -1); } }));
-    list.push({ y: K.y, f: () => king(NB, K.x, K.y, k * 1.5, G.id(), t, w.kingFrog) }); list.sort((a, b) => a.y - b.y).forEach((q) => q.f());
+    list.push({ y: K.y, f: () => king(NB, K.x, K.y, k * 1.5, G.id(), t, w.kingFrog, w.kingMood && w.kingMood[0]) }); list.sort((a, b) => a.y - b.y).forEach((q) => q.f());
     // the spell: a green star with a sparkling trail, lighting what it passes
     const sp = w.spell; if (sp) { sp.trail.forEach((q, i) => NB.rect(Math.round(q.x - 1), Math.round(q.y - 1), 2, 2, i % 2 ? '#d8ffc0' : '#7ae05a', 5, 0, 1)); NB.ell(sp.x, sp.y, 5, 5, '#9aff7a', (px, py, nx, ny) => (Math.hypot(nx, ny) < 0.5 ? 5 : 4), 0, 1); NB.light(sp.x, sp.y, 50, 2); }
     for (const p of w.parts) { if (p.puff) { const r = 3 + (0.7 - p.life) * 12; NB.ell(p.x, p.y, r, r * 0.85, p.c, p.life > 0.3 ? 4 : 3, 0); continue; } if (p.ring) { const r = 6 + (0.3 - p.life) * 80; NB.ell(p.x, p.y, r, r * 0.6, p.c, (px, py, nx, ny) => (Math.hypot(nx, ny) > 0.84 ? 5 : -9), 0, 1); continue; } NB.rect(Math.round(p.x), Math.round(p.y), 2, 2, p.c, 5, 0, 1); }

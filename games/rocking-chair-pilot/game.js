@@ -259,11 +259,11 @@
     return { down: false }; }; }
 
   window.Stage.run({
-    slug: 'rocking-chair-pilot', title: 'Rocking Chair Pilot', world: { W: 3000, H: WH }, scales: [0.64, 0.85, 1], night: false, lives: 3,
+    slug: 'rocking-chair-pilot', title: 'Rocking Chair Pilot', world: { W: 3000, H: WH }, scales: [0.64, 1.25], night: false, lives: 3,
     levels: LV.map((l) => ({ name: l.name, par: l.par })), uiColors: { edge: '#c88a4a', text: '#ffd23a', panel: 'rgba(60, 40, 30, 0.86)' }, timeMsg: 'TEA IS COLD!',
     setup, level, update, idle, draw, far, paint, hud, clearPanel, endPanel, titlePanel: () => {}, levelAt, badges: false, demo: true, demoLen: 40, demoDone: (G, w) => w.demoOver,
-    camera: (G, w) => { const c = w.ch, L = w.L; return { x: Math.min(c.x + 80, L.W - 180), y: Math.min(c.y - 40, WH - 320), k: 1 }; },
-    establish: (G, w) => { const c = w.ch; if (!c) return { x: 300, y: 600, k: 0.64 }; return G.mode === 'end' ? { x: c.x, y: c.y - 80, k: 0.85 } : { x: c.x + 160, y: c.y - 160, k: 0.64 }; },
+    camera: (G, w) => { const c = w.ch, L = w.L; return { x: Math.min(c.x + 70, L.W - 144), y: Math.min(c.y - 30, WH - 256), k: 1.25 }; },
+    establish: (G, w) => { const c = w.ch; if (!c) return { x: 300, y: 600, k: 0.64 }; return G.mode === 'end' ? { x: c.x, y: c.y - 80, k: 0.64 } : { x: c.x + 160, y: c.y - 160, k: 0.64 }; },
     hint: { type: 'tap', x: 180, y: 420 },
     observe, intended, policies: { person25: person(0.25, 0.05), person40: person(0.4, 0.08), person60: person(0.6, 0.12) },
   });

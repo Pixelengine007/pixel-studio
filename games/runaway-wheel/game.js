@@ -69,7 +69,7 @@
       if (Math.abs(wh.v) < 4 && Math.abs(sn) < 0.03 && Math.abs(wh.lean) < 0.05) { wh.v = 0; a = 0; }
       wh.v += a * dt; const nx = wh.x + wh.v * cs * dt, ny = contact(L, nx), vy = (ny - wh.y) / dt;
       const k3 = 4 * dt, yb = wh.y + wh.vy * k3 + 0.5 * GA * k3 * k3, yc = contact(L, wh.x + wh.v * cs * k3);
-      if (yc > yb + 3 && wh.v > 160) { wh.ground = false; wh.vx = wh.v * cs; wh.x = nx; wh.y = wh.y + wh.vy * dt + 0.5 * GA * dt * dt; wh.air = 0; }      // a few frames on, the street is below where it would fly to: it flies, at the lip
+      if (yc > yb + 3 && wh.v > 160) { if (G.mode === 'play' && wh.v > 240) G.float('WHEEE!', wh.x, wh.y - R - 30, 'gold'); wh.ground = false; wh.vx = wh.v * cs; wh.x = nx; wh.y = wh.y + wh.vy * dt + 0.5 * GA * dt * dt; wh.air = 0; }      // a few frames on, the street is below where it would fly to: it flies, at the lip
       else { wh.x = nx; wh.vy += (vy - wh.vy) * 0.5; wh.y = ny; wh.vx = wh.v * cs; }
       if (Math.abs(wh.v) > 60 && wh.lean < -0.5 && G.mode === 'play' && w.t % 0.25 < dt) G.sfx('screech');
     } else {
