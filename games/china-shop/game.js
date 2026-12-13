@@ -17,19 +17,19 @@
 
   // ---------- the five days: tables [x, y, w, h, fill], round tables { c: [x, y, r], fill }, floor vases, the piece of the day ----------
   const LV = [
-    { name: 'THE TEAPOT', want: 'teapot', par: 26, limit: 80,
+    { name: 'THE TEAPOT', want: 'teapot', par: 26, limit: 60,
       tables: [[44, 240, 120, 26, 'cups'], [276, 240, 120, 26, 'mix'], [44, 380, 120, 26, 'plates'], [276, 380, 120, 26, 'bowls'], [44, 520, 120, 26, 'mix'], [276, 520, 120, 26, 'cups'], [44, 660, 120, 26, 'bowls'], [276, 660, 120, 26, 'plates']],
       floor: [[30, 330], [410, 470], [30, 610], [410, 750]], item: [1, 296] },
-    { name: 'TALL VASES', want: 'vase', par: 30, limit: 80,
+    { name: 'TALL VASES', want: 'vase', par: 30, limit: 65,
       tables: [[40, 220, 136, 26, 'vases'], [264, 220, 136, 26, 'mix'], [40, 310, 136, 26, 'mix'], [264, 310, 136, 26, 'vases'], [40, 400, 136, 26, 'vases'], [264, 400, 136, 26, 'plates'], [40, 490, 136, 26, 'bowls'], [264, 490, 136, 26, 'vases'], [40, 580, 136, 26, 'vases'], [264, 580, 136, 26, 'cups'], [40, 670, 136, 26, 'plates'], [264, 670, 136, 26, 'vases'], [40, 760, 136, 26, 'mix'], [264, 760, 136, 26, 'bowls']],
       floor: [[206, 462], [236, 640], [208, 812]], item: [4, 162] },
-    { name: 'THE CAT', want: 'jug', par: 36, limit: 85,
+    { name: 'THE CAT', want: 'jug', par: 36, limit: 70,
       tables: [[40, 220, 140, 26, 'cups'], [260, 220, 140, 26, 'vases'], [40, 320, 140, 26, 'mix'], [260, 320, 140, 26, 'plates'], [40, 420, 140, 26, 'vases'], [260, 420, 140, 26, 'cups'], [40, 580, 140, 26, 'bowls'], [260, 580, 140, 26, 'mix'], [40, 680, 140, 26, 'plates'], [260, 680, 140, 26, 'vases'], [40, 780, 140, 26, 'cups'], [260, 780, 140, 26, 'bowls']],
       floor: [[30, 470], [410, 560]], item: [2, 92], cat: [[66, 512], [374, 512]] },
-    { name: 'DUSTING DAY', want: 'stand', par: 40, limit: 100,
+    { name: 'DUSTING DAY', want: 'stand', par: 40, limit: 80,
       tables: [[70, 240, 100, 26, 'cups'], [270, 240, 100, 26, 'vases'], [70, 350, 100, 26, 'plates'], [270, 350, 100, 26, 'mix'], [70, 460, 100, 26, 'vases'], [270, 460, 100, 26, 'cups'], [70, 570, 100, 26, 'mix'], [270, 570, 100, 26, 'bowls'], [70, 680, 100, 26, 'cups'], [270, 680, 100, 26, 'vases']],
       round: [{ c: [220, 405, 26], fill: 'ring' }, { c: [220, 625, 26], fill: 'ring' }], floor: [[40, 800], [400, 800]], item: [1, 352], dust: [[120, 300], [320, 300], [320, 625], [120, 625]] },
-    { name: 'THE GRAND DISPLAY', want: 'gold', par: 44, limit: 100,
+    { name: 'THE GRAND DISPLAY', want: 'gold', par: 44, limit: 85,
       tables: [[40, 220, 150, 26, 'vases'], [250, 220, 150, 26, 'cups'], [40, 316, 110, 26, 'mix'], [290, 316, 110, 26, 'plates'], [30, 440, 76, 26, 'vases'], [334, 440, 76, 26, 'vases'], [40, 600, 110, 26, 'bowls'], [290, 600, 110, 26, 'mix'], [40, 700, 150, 26, 'cups'], [250, 700, 150, 26, 'vases'], [40, 790, 130, 26, 'plates'], [270, 790, 130, 26, 'cups']],
       round: [{ c: [220, 460, 36], fill: 'tower' }], floor: [[60, 560], [380, 560]], item: ['r0', 0], cat: 'ring' },
   ];
