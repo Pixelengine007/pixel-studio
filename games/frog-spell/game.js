@@ -61,7 +61,9 @@
   function bounce(G, w) { const sp = w.spell; sp.b += 1; G.sfx('ping'); for (let i = 0; i < 5; i++) w.parts.push({ x: sp.x, y: sp.y, vx: G.rnd(-50, 50), vy: G.rnd(-50, 50), life: 0.3, c: '#b8ff9a' }); if (sp.b > BOUNCES) fizzle(G, w); }
   function outOf(G, w) { if (w.spells > 0 || w.spell || G.got >= G.goal) return; if (G.mode === 'play') { G.hurt('NO SPELLS!'); if (G.mode === 'play') { const h = G.hurtLv, g0 = G.got; level(G, w, G.level); G.hurtLv = h; G.got = 0; } } else w.demoOver = true; }
   function fizzle(G, w) { const sp = w.spell; if (!sp) return; for (let i = 0; i < 8; i++) w.parts.push({ x: sp.x, y: sp.y, vx: G.rnd(-40, 40), vy: G.rnd(-40, 40), life: 0.4, c: '#8ae07a' }); w.spell = null; w.cool = 0.25; G.sfx('fizz'); outOf(G, w); }
-  function poof(G, w, x, y) { for (let i = 0; i < 18; i++) { const a = G.rnd(0, TAU), v = G.rnd(30, 110); w.parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0.6, c: G.pick(['#9aff7a', '#e8ffd0', '#5ae05a']) }); } }
+  function poof(G, w, x, y) { for (let i = 0; i < 18; i++) { const a = G.rnd(0, TAU), v = G.rnd(30, 110); w.parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0.6, c: G.pick(['#9aff7a', '#e8ffd0', '#5ae05a']) }); }
+    for (let i = 0; i < 6; i++) { const a = i / 6 * TAU; w.parts.push({ x: x + Math.cos(a) * 6, y: y - 8 + Math.sin(a) * 4, vx: Math.cos(a) * 22, vy: Math.sin(a) * 14 - 10, life: 0.7, c: i % 2 ? '#c8f4b8' : '#9ad88a', puff: 1 }); }
+    w.parts.push({ x, y: y - 6, vx: 0, vy: 0, life: 0.3, c: '#e8ffd0', ring: 1 }); G.shake(2, 0.15); }
   function hitGuest(G, w, gq, d) { const play = G.mode === 'play'; w.spell = null; w.cool = 0.35; gq.frog = 1; poof(G, w, d.x, d.y); G.sfx('ribbit');
     if (gq.hat === GREEN) { if (play) { G.add(100, d.x, d.y - 16); G.callout('RIBBIT!', 'green'); G.gain(1); } else if (w.guests.filter((q) => q.hat === GREEN && !q.frog).length === 0) w.demoOver = true; }
     else { G.sfx('oops'); gq.wrong = true; if (play) { G.score = Math.max(0, G.score - 50); G.rt += 3; G.callout('WRONG HAT!', 'red'); } outOf(G, w); } }      // a wrong frog croaks, costs a spell, time and points, and turns back
@@ -118,7 +120,7 @@
     list.push({ y: K.y, f: () => king(NB, K.x, K.y, k * 1.5, G.id(), t, w.kingFrog) }); list.sort((a, b) => a.y - b.y).forEach((q) => q.f());
     // the spell: a green star with a sparkling trail, lighting what it passes
     const sp = w.spell; if (sp) { sp.trail.forEach((q, i) => NB.rect(Math.round(q.x - 1), Math.round(q.y - 1), 2, 2, i % 2 ? '#d8ffc0' : '#7ae05a', 5, 0, 1)); NB.ell(sp.x, sp.y, 5, 5, '#9aff7a', (px, py, nx, ny) => (Math.hypot(nx, ny) < 0.5 ? 5 : 4), 0, 1); NB.light(sp.x, sp.y, 50, 2); }
-    for (const p of w.parts) NB.rect(Math.round(p.x), Math.round(p.y), 2, 2, p.c, 5, 0, 1);
+    for (const p of w.parts) { if (p.puff) { const r = 3 + (0.7 - p.life) * 12; NB.ell(p.x, p.y, r, r * 0.85, p.c, p.life > 0.3 ? 4 : 3, 0); continue; } if (p.ring) { const r = 6 + (0.3 - p.life) * 80; NB.ell(p.x, p.y, r, r * 0.6, p.c, (px, py, nx, ny) => (Math.hypot(nx, ny) > 0.84 ? 5 : -9), 0, 1); continue; } NB.rect(Math.round(p.x), Math.round(p.y), 2, 2, p.c, 5, 0, 1); }
     // Madame Newt at the gallery rail, with her wand
     { const x = LX, y = LY + 52, id = G.id(), aim = sp ? Math.atan2(sp.vy, sp.vx) : -Math.PI / 2 + Math.sin(t) * 0.3;
       NB.ell(x, y, 30, 22, '#3a2a6a', (px, py) => ((Math.floor(px / 5) + Math.floor(py / 5)) % 7 === 0 ? 5 : 3), id); NB.ell(x, y - 26, 15, 13, '#f08a3a', (px, py, nx, ny) => (HD.hash(Math.floor(px / 3) * 7 + Math.floor(py / 3), 3) > 0.85 ? 2 : nx * 0.5 - ny * 0.6 > 0.3 ? 4 : 3), id);
