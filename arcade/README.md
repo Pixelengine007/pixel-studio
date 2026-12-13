@@ -52,11 +52,13 @@ Every game is built (or rebuilt) on the new kit:
 
 - Recycling Night (new 13 Dec: midnight on a terraced street, seen through your own eyes from a third-floor balcony; you lob the empties into the bottle banks below by colour; every miss smashes and a neighbour across the street wakes up in a lit window (the first one each night shown close up); four awake and the night starts again; the fox on the lids, the banks across the road with night traffic and car alarms, after the party; night numbers: colourfulness 57–62, luma 121, near-black 1% (colour just under the 65 aim); intended 6/6 in about 40 s, trivial 0).
 
-**Artifact's live version:** `1797166154-bee6` (13 Dec 12:49 UTC). Use it as `base_version` for the next republish.
+- Frisbee Dog (new 13 Dec: a big city park side on; Juno throws, Biscuit the scruffy terrier works out where the disc will land, runs, hops the hedges by himself and leaps to snatch it; only catches before it touches the ground count, a catch in a leap is shown close up; the meadow, hedges, the pond (splash, he swims), Flash the greyhound who steals low throws, sunset with trees that keep a high throw; colourfulness 93–98, luma 159; intended 6/6 in about 35 s, trivial 0).
+
+**Artifact's live version:** `1797166743-f740` (13 Dec 12:59 UTC). Use it as `base_version` for the next republish.
 
 **Queue:**
 1. All games built under the first kit are rebuilt (13 Dec).
-2. Next, new games in rank order: frisbee-dog, ... (four throwing games in a row: each needs its own twist so the arcade does not feel like one game reskinned)
+2. Next, new games in rank order: trapeze, rope-swing-lake, bungee-operator, pendulum-painter, ... (four throwing games in a row: each needs its own twist so the arcade does not feel like one game reskinned)
 3. Booster Landing stays parked.
 
 ## The first kit (before 13 Dec 01:10), kept for the old builds
