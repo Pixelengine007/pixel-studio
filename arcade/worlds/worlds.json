@@ -30,7 +30,8 @@
   "build": 4,
   "star": true,
   "cast": "passengers: fairground animals (badgers, hens, a goat); a creature town",
-  "status": "todo"
+  "status": "built",
+  "line": "The fair's big wheel has broken loose with six animals aboard; lean them forward or back to roll it down a hill town and stop it before the river."
  },
  {
   "rank": 3,
