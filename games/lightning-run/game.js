@@ -19,8 +19,8 @@
   const LV = [
     { name: 'FIRST STORM', town: 'town', goal: 3, par: 28, speed: 220, clouds: 0, gusts: 0 },
     { name: 'RAIN CLOUDS', town: 'market', goal: 4, par: 34, speed: 228, clouds: 3, gusts: 0 },
-    { name: 'THE HARBOUR', town: 'harbour', goal: 4, par: 36, speed: 236, clouds: 2, gusts: 1, ships: 2 },
-    { name: 'WINDY CITY', town: 'city', goal: 4, par: 38, speed: 240, clouds: 2, gusts: 2 },
+    { name: 'THE HARBOUR', town: 'harbour', goal: 4, par: 36, speed: 240, clouds: 3, gusts: 1, ships: 2 },
+    { name: 'WINDY CITY', town: 'city', goal: 4, par: 38, speed: 234, clouds: 2, gusts: 2 },
     { name: 'THE BIG STORM', town: 'old', goal: 5, par: 44, speed: 250, clouds: 3, gusts: 2 },
   ];
   const ROOFC = ['#4a5a7a', '#a8483a', '#4a8a7a', '#5a5a6a', '#3a7a6a', '#e8e0d0', '#6a6a8a'], WALLC = ['#e8d8c0', '#c8b8a8', '#d8c0a0', '#b8b0b8', '#c8c0b0', '#f0f0f0', '#a89a8a'];
@@ -199,7 +199,7 @@
     for (let i = 0; i < G.goal; i++) { const on = i < G.got; ui.px(206 + i * 15, 7, 9, 9, on ? '#ffe86a' : '#5a5470'); if (on) ui.px(208 + i * 15, 8, 3, 3, '#ffffff'); }
     ui.text(String(Math.max(0, Math.ceil(G.limit - G.rt))), 352, 8, G.limit - G.rt < 12 ? '#ff6a5a' : '#c8d8ff', 'r');
     if (w.startT < 2.4 && G.mode === 'play') { ui.box(70, 150, 220, 36, 'rgba(14, 14, 40, 0.86)', '#ffe86a'); ui.text('STORM ' + G.level, 180, 157, '#ffe86a'); ui.text(w.L.name, 180, 171, '#ffffff'); }
-    if (G.level === 1 && G.mode === 'play' && w.startT > 2.4 && w.startT < 9) { ui.box(60, 190, 240, 30, 'rgba(14, 14, 40, 0.72)'); ui.text('TAP LEFT OR RIGHT TO FORK', 180, 194, '#ffffff'); ui.text('HIT THE RODS, NOT THE HOUSES', 180, 207, '#ffe86a'); }
+    if (G.level === 1 && G.mode === 'play' && w.startT > 2.4 && w.startT < 9) { ui.box(60, 240, 240, 30, 'rgba(14, 14, 40, 0.72)'); ui.text('TAP LEFT OR RIGHT TO FORK', 180, 244, '#ffffff'); ui.text('HIT THE RODS, NOT THE HOUSES', 180, 257, '#ffe86a'); }
   }
   function clearPanel(G, w, ui) { ui.box(50, 230, 260, 104, 'rgba(14, 14, 40, 0.88)', '#ffe86a'); ui.text('STORM ' + G.level + ' GROUNDED', 180, 242, '#ffe86a'); ui.big(w.L.name, 180, 256, 18, '#e8f4ff', '#6a9ad8');
     for (let q = 0; q < 3; q++) if (G.modeT > 0.3 + q * 0.25) ui.star(150 + q * 30, 292, q < G.lastStars, true); if (G.level < 5) ui.text('NEXT: ' + LV[G.level].name, 180, 318, '#e8e8ff'); }
