@@ -1,0 +1,22 @@
+# Hedgehog Bowling: look sheet
+
+- **Where:** a birthday party room seen from above, by day, in the house style (360 × 640, colour ramps, selective outlines, no dithering).
+- **The far wall:** striped pink paper, bunting, a round open window on a blue sky with clouds, pink curtains. This window is where the gangs try to escape.
+- **The floor:**
+  - long honey planks with clean seams;
+  - a band of sunlight falling from the window, one shade lighter;
+  - a round blue rug with a gold border.
+- **The table along the bottom:** a white cloth with a pink scalloped edge, and a plate for every place. Cakes waiting at the same place are stacked.
+- **The guests:** four animals seen from behind as they watch the room (a hedgehog, a mouse, a rabbit, a badger). They jump with their arms up when a cake is saved and slump when one is lost. No humans.
+- **Spike:**
+  - rolling: a brown spiky ball whose spines turn as he rolls;
+  - stopped: a hedgehog seen from above with a cream face, turned towards the gang nearest the window;
+  - after a long, bouncy roll: dizzy eyes.
+- **The balloon gangs:** three to eight balloons in seven colours, each with a face. Their strings tie them to the cake they carry, and they cast a shadow on the floor.
+  - Faces: mischievous teeth while they float, a grin near the window, a frightened "o" when Spike rolls at them.
+- **Pops:** a white ring and shreds in the balloon's colour.
+- **Saves:** the cake drops to the floor with a little bounce and sparkles, then slides back to its plate.
+- **Escapes:** the gang drifts out of the window, shrinking.
+- **Party 3:** presents with yellow ribbons, to bounce off.
+- **Party 4:** a fan on the left wall, with wind streaks.
+- **Party 5:** presents, plus a fan on the right wall.

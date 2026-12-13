@@ -1588,3 +1588,18 @@ First game: Pie Fight (#150): intended wins 3 of 6, reaching round 5 every run; 
 - **Web check:** Find the Frog (itch.io) does the reverse. Nothing like it on phones was found.
 - **Published:** version `1797181768-3abd`.
 - **Not checked:** sound, a real phone, fun. It may be easier for the test players than for people.
+
+## 2026-12-13 18:30 — Invented Worlds: #8 Hedgehog Bowling (#10) built and published; the builds stop here
+- **What:** a birthday party seen from above. Balloon-monster gangs float the cakes towards the open window; you flick Spike the hedgehog to pop them. Look sheet: `games/hedgehog-bowling/look.md`.
+- **Decisions:**
+  - **Pops only while he rolls.** A hedgehog resting in the path doesn't win.
+  - **Gangs spring up off the table and come out in waves of two or three.** In the first version every gang came out alone next to the waiting hedgehog, and even a 0.6 s test player saved everything without a loss.
+  - **Faster gangs (26 to 42 px/s).** Even after the waves, the first measure was 0 lives lost for every test player.
+  - **Test players made more human:** they see one bounce ahead, misjudge timing, and aim 4° to 8° off.
+  - **No per-pop numbers on screen.** They cluttered the floor; the save shows what the gang was worth.
+- **Measured:**
+  - Bot test (8 runs): trivial 0 of 8; intended 8 of 8 in 93 s.
+  - 0.6 s players lose up to 1.2 lives a party and fail 1 of 6 on parties 3 and 5.
+- **Web check:** hedgehog balloon games and a bouncing thorn-ball balloon puzzle exist; this rule (bowling at gangs that carry cakes away) was not found.
+- **Published:** version `1797182969-03fd`.
+- **Stop:** Thomas said "finisch the game and stop" (18:28). The builds stop after this game: 8 built, 2 skipped (Avalanche Ball, Golden Goose). #11 Sock Monster is next if he restarts it.

@@ -5,7 +5,7 @@ Thomas, 13 Dec 2026 15:08: "Create the first 100 ranked games, with the same rul
 - **The list:** `worlds.json`, the top 100 rows of the Sheet "1000 invented-world game ideas" (https://claude.ai/artifact/MU3Y2NK5sqKZNpnuDBC7TM), in rank order. Each entry has the pitch, its non-human cast (`cast`), a one-line description for the hub (`line`, once built) and its status.
 - **Published:** the claude.ai artifact "Invented Worlds", slug `a956d228-8564-4a90-9e05-984eedb0f85e` (https://claude.ai/artifact/MupfJBWp8rxCURvp9Cv9v5).
   - Republish it with publish_files in patch mode: `index.html` from `arcade/worlds/hub.html`, plus each new game's `games/<slug>/index.html`, `game.js` and `thumb.png`, and any changed `shared/*.js` (studio, hd, beasts, stage).
-  - Live version: `1797181768-3abd`.
+  - Live version: `1797182969-03fd`.
 - **Rules (from the first arcade, 13 Dec 00:27):** no approval per idea, no verdict by play, reuse. Bot tests before publishing, original art and sound, and nothing posted to Instagram without Thomas's OK.
 - **No humans:** every character is a creature, an animal, an object or a spirit. Where a pitch names villagers, knights, children or a king, the cast is recast (see `cast` in the list). Witches, wizards and giants that look like people are recast too.
 - **The bar:** `arcade/STANDARD.md` (Floor Thirteen and Outrun the Flock).
@@ -143,8 +143,28 @@ The first arcade's games were put beside Floor Thirteen. Their figures are about
    - **Web check:** Find the Frog (itch.io) runs the other way (turning frogs back at a party). No game of bouncing frog spells at chosen dancers was found.
    - **Not checked:** the sound by ear, a real phone, fun. Real players aiming at turning dancers will miss more than the test players, who know the dance.
 
+8. **Hedgehog Bowling** (rank #10, built eighth, 13 Dec):
+   - **The game:** a birthday party seen from above. Gangs of balloon monsters lift the cakes off the table and float them towards the open window. Flick Spike the hedgehog (a swipe, or a tap where he should roll) and he rolls as a spiky ball, bouncing off the walls and the presents.
+   - **Popping:** he pops every balloon he touches while he rolls. A resting hedgehog lays his spines flat, so lying in wait does nothing.
+   - **Gangs:** each pop slows its gang. Pop them all and the cake drops and is carried back. A gang springs up off the table before it settles to its float, and gangs come out two or three at a time, so you choose which to chase.
+   - **Scoring:** a whole gang in one roll is a STRIKE. A cake out of the window costs one of three lives.
+   - **Levels:**
+     1. PARTY TIME.
+     2. MORE CAKE.
+     3. THE BIG CAKE: eight balloons, presents to bounce off.
+     4. THE FAN: it pushes the gangs right.
+     5. THE BIRTHDAY: ten gangs, presents, a fan pushing left.
+   - **Guests:** four animal guests watch from behind and cheer or slump.
+   - **Planner:** for every direction (1.7° steps) at four strengths, it rolls Spike against where every balloon will be, and takes the roll worth most. Balloons near the window count more, and finishing a gang adds a bonus.
+   - **Test persons:** each plans for the moment they will flick, misjudges the gangs' timing by up to 0.6 of their delay, sees only one bounce ahead, and flicks 4° to 8° off with 14% to 28% error in strength.
+   - **Measured:**
+     - Bot test (8 runs): idle, spam, hold and random 0 of 8 (spam and random tap one point and stall there). Intended 8 of 8 over all five parties in 93 s, losing no cake.
+     - Per level (6 runs each): 0.25 s players clear everything without a loss. 0.4 s players lose at most 0.5 lives a party. 0.6 s players lose 0.2 to 1.2 lives a party and fail 1 of 6 on parties 3 and 5.
+   - **Web check:** hedgehog-and-balloon games exist (Hedgehog Balloon Race, Hedgy Pop, Hedgehog Go! Go!), and so does a thorn ball bounced into balloons (Thorn And Balloons, a slingshot puzzle with gravity). No game of bowling a rolling hedgehog at balloon gangs that carry things away was found.
+   - **Not checked:** the sound by ear, a real phone, fun. Real players aim worse than the test players, who know the physics.
+
 ## Queue
 
-The rank order is in `worlds.json`. #10 Hedgehog Bowling, #11 Sock Monster, #12 Bone Fetch, #13 Head Hoops, ... A skipped idea keeps its row with status `skipped` and a note.
+The rank order is in `worlds.json`. #11 Sock Monster, #12 Bone Fetch, #13 Head Hoops, #14 Frog Rain, ... Stopped after Hedgehog Bowling on Thomas's word (13 Dec 18:28, "finisch the game and stop"). A skipped idea keeps its row with status `skipped` and a note.
 
 Of the 100, 22 are throwing games and 16 catching games, so each one needs its own twist and look, or the series will feel like one game reskinned.
