@@ -1603,3 +1603,32 @@ First game: Pie Fight (#150): intended wins 3 of 6, reaching round 5 every run; 
 - **Web check:** hedgehog balloon games and a bouncing thorn-ball balloon puzzle exist; this rule (bowling at gangs that carry cakes away) was not found.
 - **Published:** version `1797182969-03fd`.
 - **Stop:** Thomas said "finisch the game and stop" (18:28). The builds stop after this game: 8 built, 2 skipped (Avalanche Ball, Golden Goose). #11 Sock Monster is next if he restarts it.
+
+## 2026-12-13 19:25 — Invented Worlds: an improve pass on all 8 games (Thomas: "imrpove all existing games")
+- **Read as:** the 8 games in Invented Worlds, the page he had open. The other chat's arcade is that chat's work.
+- **Method:**
+  - For each game: a review sheet of frames and a per-level measure with the test players.
+  - Then fix the biggest weaknesses: clarity in the first seconds, readable heroes and targets, faults, difficulty spikes, sounds a phone can play.
+  - The four shared files were not touched (the arcade uses them).
+- **Firework Hop:** the hardest game: show 1 was failed by most test players and the planner won only 83%.
+  - Taps forgiving (a rocket as it was up to 0.46 s ago).
+  - No double life loss from a burst.
+  - No fall from a stray tap.
+  - Green rings on rockets in reach.
+  - A target rocket waits for her.
+  - Smaller cracker rings.
+  - A gentler first show.
+  - Now: planner 100%; a 0.4 s player clears 7/8 of show 1.
+- **Runaway Wheel:**
+  - A stopping zone you can see from far (chequered band, flags, STOP board).
+  - A route bar.
+  - One step penalty per flight.
+- **China Shop:** the elephant reads as an elephant from behind (big ears out, shorter body, no eyes on the back of its head). A quicker owl was tried and dropped: it made the planners loop.
+- **Rocket Snail:** a rocket you can see (a long jet, falling slime, steam).
+- **Lightning Run:** teaching lines moved off the callouts; storms 3 and 4 smoothed.
+- **Rocking Chair Pilot:** smaller, slower flocks.
+- **Frog Spell:** green rings under the targets and taller green hats; softer light pools.
+- **Hedgehog Bowling:** phone-audible bounce and landing; a red flash at the window when a cake escapes.
+- **Checked:** bot tests on all 8: trivial 0%, intended 100%.
+- **Published:** version `1797186345-3171`.
+- **Not checked:** sound by ear, a real phone, fun.

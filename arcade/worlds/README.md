@@ -5,7 +5,7 @@ Thomas, 13 Dec 2026 15:08: "Create the first 100 ranked games, with the same rul
 - **The list:** `worlds.json`, the top 100 rows of the Sheet "1000 invented-world game ideas" (https://claude.ai/artifact/MU3Y2NK5sqKZNpnuDBC7TM), in rank order. Each entry has the pitch, its non-human cast (`cast`), a one-line description for the hub (`line`, once built) and its status.
 - **Published:** the claude.ai artifact "Invented Worlds", slug `a956d228-8564-4a90-9e05-984eedb0f85e` (https://claude.ai/artifact/MupfJBWp8rxCURvp9Cv9v5).
   - Republish it with publish_files in patch mode: `index.html` from `arcade/worlds/hub.html`, plus each new game's `games/<slug>/index.html`, `game.js` and `thumb.png`, and any changed `shared/*.js` (studio, hd, beasts, stage).
-  - Live version: `1797182969-03fd`.
+  - Live version: `1797186345-3171`.
 - **Rules (from the first arcade, 13 Dec 00:27):** no approval per idea, no verdict by play, reuse. Bot tests before publishing, original art and sound, and nothing posted to Instagram without Thomas's OK.
 - **No humans:** every character is a creature, an animal, an object or a spirit. Where a pitch names villagers, knights, children or a king, the cast is recast (see `cast` in the list). Witches, wizards and giants that look like people are recast too.
 - **The bar:** `arcade/STANDARD.md` (Floor Thirteen and Outrun the Flock).
@@ -162,6 +162,35 @@ The first arcade's games were put beside Floor Thirteen. Their figures are about
      - Per level (6 runs each): 0.25 s players clear everything without a loss. 0.4 s players lose at most 0.5 lives a party. 0.6 s players lose 0.2 to 1.2 lives a party and fail 1 of 6 on parties 3 and 5.
    - **Web check:** hedgehog-and-balloon games exist (Hedgehog Balloon Race, Hedgy Pop, Hedgehog Go! Go!), and so does a thorn ball bounced into balloons (Thorn And Balloons, a slingshot puzzle with gravity). No game of bowling a rolling hedgehog at balloon gangs that carry things away was found.
    - **Not checked:** the sound by ear, a real phone, fun. Real players aim worse than the test players, who know the physics.
+
+## Improve pass on all 8 games (13 Dec, 19:25, on Thomas's "imrpove all existing games")
+
+Each game was reviewed from frames: the title, level 1 early and late, levels 3 and 5, and the end of a lost game. Each was also measured per level with the test players. The biggest weaknesses were fixed, and each game passed the bot test again. All four shared files were left untouched, because the other chat's arcade uses them.
+
+- **Firework Hop.** It was the hardest by far. A 0.4 s test player cleared show 1 two times in six, and the planner won only 83% of whole runs.
+  - A tap now means the rocket where the thumb came down, as it is or as it was up to half a second ago.
+  - A burst under Pip no longer takes a life by itself; only the fall does. Catching a rocket on the way down shows SAVED!.
+  - A tap on empty sky, or in the first 0.2 s after a landing, no longer throws her off. Stray second taps had sent her into the lake.
+  - Rockets in reach wear a green ring.
+  - A rocket she is flying to waits for her.
+  - A cracker's ring reaches 64 px instead of 95, and the planner keeps away from crackers about to go.
+  - The first show is gentler.
+  - Now: planner 100%. A 0.4 s player clears 7/8, 6/6, 6/6, 5/8 and 2/8 of the shows (was 2/6, 1/6, 3/6, 2/6, 1/6).
+- **Runaway Wheel.** The stopping zone was a thin strip.
+  - It is now a tall green-and-white chequered band with flag poles at both ends and a STOP board above the wheel.
+  - A route bar along the top shows the wheel, steps, gaps, humps and the zone.
+  - Going too fast on the steps costs one life per flight of steps (it was one every 1.5 s).
+  - The test players now push on when the wheel stops on a step (before, it could stand there for ever).
+- **China Shop.** From behind, the glass elephant read as a slug with eyes, and up the shop is the way it walks most.
+  - Its ears are now big and out to the sides, its body is shorter, and the back of its head has no eyes.
+  - A quicker owl was tried. It made the test players loop, so it was left out.
+- **Rocket Snail.** The rocket now shows: a jet twice as long and wider, slime drops that fall, and puffs of steam.
+- **Lightning Run.** The teaching lines sat under the callouts (GROUNDED! covered them) and now sit below them. Storm 3 is a little harder and storm 4 a little easier. A 0.6 s player now clears 5/6 and 5/12 of them (was 6/6 and 0/6).
+- **Rocking Chair Pilot.** The geese flight has smaller, slower flocks. That flight is still the hard one for test players.
+- **Frog Spell.** Every dancer in a green hat stands on a green ring and wears a taller hat, so the targets read at a glance. The chandelier pools are softer.
+- **Hedgehog Bowling.** The bounce and the cake landing are now pitched for a phone speaker (they were below what it plays). The window flashes red when a cake gets out.
+- **Bot tests (all 8):** idle, spam, hold and random win 0%; the intended player wins 100%.
+- **Not checked:** the sound by ear, a real phone, fun.
 
 ## Queue
 
