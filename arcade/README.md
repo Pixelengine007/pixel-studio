@@ -41,11 +41,13 @@ Every game is built (or rebuilt) on the new kit:
 
 - Dust Bunnies (rebuilt 13 Dec: Theo's house before Mum comes up, five rooms with blocks, a cat and gusts; colourfulness 96, median luma 165; intended 6/6, trivial 0).
 
-**Artifact's live version:** `1797124141-95d3` (13 Dec 01:09 UTC). Use it as `base_version` for the next republish.
+- Wasp Jam (Grandma Rose's picnic in the hay meadow), Lawn Stripes (Grace mows the stadium on match morning, the camera following the mower), Boomerang (Nico and Grandpa's orange grove at golden hour), Brick Toss (a terrace going up one floor a day; the camera zooms out to frame high throws), Human Cannonball (Carla at the Great Galvani Circus at night): all rebuilt 13 Dec, intended 33–100%, trivial 0, phone numbers met.
+
+**Artifact's live version:** `1797159935-13ca` (13 Dec 11:05 UTC). Use it as `base_version` for the next republish.
 
 **Queue:**
-1. Rebuild the five games still on the first kit, in rank order: wasp-jam, lawn-stripes, boomerang, brick-toss, human-cannonball.
-2. Then rank 8 onward (brakeman, swan-pedalo, ...).
+1. All games built under the first kit are rebuilt (13 Dec).
+2. Next, new games in rank order from 8: brakeman, swan-pedalo, scoop-toss, baggage-handler, ...
 3. Booster Landing stays parked.
 
 ## The first kit (before 13 Dec 01:10), kept for the old builds
