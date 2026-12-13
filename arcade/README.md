@@ -37,10 +37,12 @@ Every game is built (or rebuilt) on the new kit:
 - Pie Fight (rebuilt 13 Dec: a silent-film bakery in five reels; colourfulness 80, median luma 172, near-black 2%; intended 6/6, trivial 0).
 - Lantern River (rebuilt 13 Dec: Wish Night, five stretches of river to the sea gate, the night turning to dawn; night numbers: colourfulness 68, median luma 85, near-black 0%; intended 6/6, trivial 0).
 
-**Artifact's live version:** `1797123253-c546` (13 Dec 00:54 UTC). Use it as `base_version` for the next republish.
+- Kid Soccer (rebuilt 13 Dec: Saturday morning league in an autumn park, five match days with mud, daisies, big kids and a dog; colourfulness 70, median luma 144; intended 2–4/6, trivial 0).
+
+**Artifact's live version:** `1797123691-e3ff` (13 Dec 01:01 UTC). Use it as `base_version` for the next republish.
 
 **Queue:**
-1. Rebuild the seven games still on the first kit, in rank order: kid-soccer, dust-bunnies, wasp-jam, lawn-stripes, boomerang, brick-toss, human-cannonball.
+1. Rebuild the six games still on the first kit, in rank order: dust-bunnies, wasp-jam, lawn-stripes, boomerang, brick-toss, human-cannonball.
 2. Then rank 8 onward (brakeman, swan-pedalo, ...).
 3. Booster Landing stays parked.
 
