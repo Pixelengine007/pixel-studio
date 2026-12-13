@@ -1632,3 +1632,23 @@ First game: Pie Fight (#150): intended wins 3 of 6, reaching round 5 every run; 
 - **Checked:** bot tests on all 8: trivial 0%, intended 100%.
 - **Published:** version `1797186345-3171`.
 - **Not checked:** sound by ear, a real phone, fun.
+
+## 2026-12-13 19:38 — Invented Worlds: improve pass 2 on all 8 games (Thomas: "again")
+- **Aim:** after pass 1's fixes and clarity, this pass is about feel (each game's key moment shows more) and push-back (three games are harder).
+- **Firework Hop:** CLOSE ONE!, a spark trail on every hop, a landing ring.
+- **Runaway Wheel:**
+  - Shorter stopping zones on streets 2 to 4. Street 5 kept at 150 after 130 failed every 0.4 s run.
+  - A perfect-stop line.
+  - Braking sparks.
+- **China Shop:** time limits cut by about a fifth (60 to 85 s).
+- **Rocket Snail:** a red ! when the thrush has seen her; a sharper thrush and a quicker hedgehog.
+- **Lightning Run:** more sparks, a shock ring, a jolt on a grounded bolt.
+- **Rocking Chair Pilot:** SINK / FLY / FLIP on the meter; push puffs.
+- **Frog Spell:** a smoke cloud, a ring and a jolt when a dancer turns into a frog.
+- **Hedgehog Bowling:** dust, chain counts, strike confetti.
+- **Checked:** bot tests on all 8: trivial 0%, intended 100%.
+- **Published:** version `1797187128-204c`.
+- **Not checked:** sound by ear, a real phone, fun.
+- **Not done:**
+  - A closer camera on the small heroes (snail, chair, dancers). It needs a larger painted scale per game, which costs a lot of phone memory; it was left out for now.
+  - China Shop plays the same every time: its layouts have no randomness. That is open.

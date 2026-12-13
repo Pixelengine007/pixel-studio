@@ -5,7 +5,7 @@ Thomas, 13 Dec 2026 15:08: "Create the first 100 ranked games, with the same rul
 - **The list:** `worlds.json`, the top 100 rows of the Sheet "1000 invented-world game ideas" (https://claude.ai/artifact/MU3Y2NK5sqKZNpnuDBC7TM), in rank order. Each entry has the pitch, its non-human cast (`cast`), a one-line description for the hub (`line`, once built) and its status.
 - **Published:** the claude.ai artifact "Invented Worlds", slug `a956d228-8564-4a90-9e05-984eedb0f85e` (https://claude.ai/artifact/MupfJBWp8rxCURvp9Cv9v5).
   - Republish it with publish_files in patch mode: `index.html` from `arcade/worlds/hub.html`, plus each new game's `games/<slug>/index.html`, `game.js` and `thumb.png`, and any changed `shared/*.js` (studio, hd, beasts, stage).
-  - Live version: `1797186345-3171`.
+  - Live version: `1797187128-204c`.
 - **Rules (from the first arcade, 13 Dec 00:27):** no approval per idea, no verdict by play, reuse. Bot tests before publishing, original art and sound, and nothing posted to Instagram without Thomas's OK.
 - **No humans:** every character is a creature, an animal, an object or a spirit. Where a pitch names villagers, knights, children or a king, the cast is recast (see `cast` in the list). Witches, wizards and giants that look like people are recast too.
 - **The bar:** `arcade/STANDARD.md` (Floor Thirteen and Outrun the Flock).
@@ -190,6 +190,35 @@ Each game was reviewed from frames: the title, level 1 early and late, levels 3 
 - **Frog Spell.** Every dancer in a green hat stands on a green ring and wears a taller hat, so the targets read at a glance. The chandelier pools are softer.
 - **Hedgehog Bowling.** The bounce and the cake landing are now pitched for a phone speaker (they were below what it plays). The window flashes red when a cake gets out.
 - **Bot tests (all 8):** idle, spam, hold and random win 0%; the intended player wins 100%.
+- **Not checked:** the sound by ear, a real phone, fun.
+
+## Improve pass 2 on all 8 games (13 Dec, 19:38, on Thomas's "again")
+
+This pass is about feel and push-back: each game's key moment shows more, and three games push back harder.
+
+- **Firework Hop:**
+  - CLOSE ONE! (+50 and a jolt) when the rocket she just left goes off behind her within 0.6 s.
+  - A trail of sparks behind every hop, and a ring where she lands.
+- **Runaway Wheel:**
+  - The stopping zones are shorter on streets 2 to 4: 170, 170 and 150 px (were 200, 200 and 180). Street 5 stays at 150, because 130 made 0.4 s players fail it every time.
+  - A white line marks the perfect stop, also on the route bar.
+  - Braking hard throws sparks off the rim.
+- **China Shop:** tighter time limits: 60, 65, 70, 80 and 85 s (were 80, 80, 85, 100 and 100). The test players still make it; real players have to hurry.
+- **Rocket Snail:**
+  - A red ! over the thrush once it has seen her.
+  - The thrush sees farther (380 px, was 330) and hops faster.
+  - The hedgehog walks faster (30 px/s, was 22).
+  - Gardens 4 and 5 now cost the test players a little more.
+- **Lightning Run:** strikes hit harder: 26 sparks (were 16), a shock ring where the bolt lands, and a jolt on a grounded bolt.
+- **Rocking Chair Pilot:**
+  - The rock meter says SINK, FLY and FLIP.
+  - Every push puffs air behind the chair: gold for a push in time, grey for one against the swing.
+- **Frog Spell:** the change into a frog is a moment: a swelling cloud of green smoke, a ring and a small jolt.
+- **Hedgehog Bowling:**
+  - Dust behind fast rolls.
+  - x2, x3 … over a chain of pops.
+  - Confetti on a strike.
+- **Bot tests (all 8):** trivial 0%, intended 100%.
 - **Not checked:** the sound by ear, a real phone, fun.
 
 ## Queue
