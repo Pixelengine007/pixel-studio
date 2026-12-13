@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Human Cannonball — Pixel Studio</title>
+<meta name="claude:search" content="Human Cannonball is a small pixel-art phone game: You are the circus cannonball: set the angle and the powder, while clowns carry the net and keep getting distracted. One-touch controls, five rounds that get harder, played in portrait.">
+<link rel="icon" href="data:,">
+<style>
+html, body { margin: 0; height: 100%; background: #100c1c; overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none; }
+#game { display: flex; align-items: center; justify-content: center; height: 100%; color: #cfe8ff; font: 14px monospace; }
+#rotate { display: none; position: fixed; inset: 0; background: #100c1c; color: #fff; align-items: center; justify-content: center; font: 16px monospace; z-index: 9; }
+</style>
+</head>
+<body>
+<div id="game">Loading...</div>
+<div id="rotate">Turn your phone upright</div>
+<script src="../../shared/studio.js"></script>
+<script src="../../shared/paint.js"></script>
+<script src="../../shared/arcade.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
