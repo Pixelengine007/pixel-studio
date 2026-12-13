@@ -4,6 +4,12 @@
 // teaching hand, and the hooks the studio's bot and clip tools use. Drawn with shared/hd.js (the studio's pixel engine).
 // Stage.run({ slug, title, world:{W,H}, scales, night, levels, lives, paint, setup, level, update, draw, far, camera, establish,
 //             titleArt, endArt, hud, stars, observe, intended, hint, idle })
+// Added 13 Dec 2026 for the Invented Worlds series (all optional, so the arcade games are unchanged):
+//   demo: true            the start screen plays the game itself with the intended policy, the hand showing each tap (taught without words);
+//                         demoLen (seconds before the demo starts over, default 14), demoDone(G, w) (true to start over sooner), demoLevel
+//   badges: false         no shared row of level badges: the game draws its own picker in titlePanel and says where a tap lands with
+//   levelAt(G, x, y)      the level a tap on the start screen picks (0: none), in place of the badges
+//   G.demo                true while the demo plays (the game may skip sounds or effects then)
 (function () {
   'use strict';
   const S = window.Studio, HD = window.HD, W = 360, H = 640, DT = 1 / 60, DTMS = 1000 / 60, ZT = 0.9;
@@ -29,6 +35,7 @@
   const ease = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
 
   function run(def) {
+    const QL = Math.max(1, +(new URLSearchParams(location.search).get('level') || 1));      // tools may start at a level (?level=3)
     const NL = def.levels ? def.levels.length : 5, LIVES = def.lives || 3, SC = (def.scales || [1]).slice().sort((a, b) => a - b), WW = def.world ? def.world.W : W, WH = def.world ? def.world.H : H;
     const root = document.getElementById('game') || document.body; root.innerHTML = '';
     const cv = document.createElement('canvas'), ctx = cv.getContext('2d'); root.appendChild(cv);
@@ -117,6 +124,23 @@
     const badge = (i) => [W / 2 + (i - (NL - 1) / 2) * 52, H - 64];
     function badgeAt(x, y) { for (let i = 0; i < NL; i++) { const [bx, by] = badge(i); if (Math.abs(x - bx) < 24 && Math.abs(y - by) < 26) return i + 1; } return 0; }
 
+    // ---------- the demo on the start screen: the intended policy plays a level; its taps are shown by the hand ----------
+    const demo = { on: false, t: 0, f: 0, prev: false, sx: 0, sy: 0, held: 0, tap: null };
+    function demoReset() { G.w = def.setup ? def.setup(G) : {}; startLevel(def.demoLevel || 1); demo.on = true; demo.t = 0; demo.f = 0; demo.prev = false; demo.tap = null; }
+    function demoStep() {
+      if (!demo.on) demoReset(); G.demo = true;
+      const o = Object.assign({ level: G.level, got: G.got, goal: G.goal, lives: G.lives, rt: G.rt, limit: G.limit, cam: G.cam, mode: 'play', demo: true }, def.observe ? def.observe(G, G.w) : {});
+      const p = def.intended ? def.intended(o, demo.f++) || {} : {}, real = G.in;
+      const I = { down: !!p.down, pressed: false, released: false, x: p.x === undefined ? W / 2 : p.x, y: p.y === undefined ? H / 2 : p.y, sx: demo.sx, sy: demo.sy, held: demo.held, dx: 0, dy: 0, swipe: null, tap: false, wx: 0, wy: 0, left: !!p.left, right: !!p.right };
+      I.pressed = I.down && !demo.prev; I.released = !I.down && demo.prev; demo.prev = I.down;
+      if (I.pressed) { I.sx = demo.sx = I.x; I.sy = demo.sy = I.y; I.held = demo.held = 0; demo.tap = { x: I.x, y: I.y, t: G.t }; }
+      if (I.down) { demo.held += DT; I.held = demo.held; I.dx = I.x - I.sx; I.dy = I.y - I.sy; }
+      if (I.released) { const len = Math.hypot(I.x - I.sx, I.y - I.sy); I.swipe = { dx: I.x - I.sx, dy: I.y - I.sy, len, dt: Math.max(DT, I.held) }; I.tap = I.held < 0.35 && len < 14; }
+      const wv = G.toWorld(I.x, I.y); I.wx = wv[0]; I.wy = wv[1];
+      G.in = I; G.rt += DT; def.update(G, G.w, DT); G.in = real; demo.t += DT;
+      if (demo.t > (def.demoLen || 14) || (def.demoDone && def.demoDone(G, G.w))) demoReset();
+    }
+
     // ---------- one fixed step ----------
     function tick() {
       readInput(); G.t += DT; G.modeT += DT; const I = G.in;
@@ -127,10 +151,11 @@
       camStep();
       if (G.mode === 'title') { if (def.idle) def.idle(G, G.w, DT);
         if (I.tap && I.y < 24 && I.x < 64) { location.href = '../../index.html'; return; }
-        if (I.released && G.modeT > 0.3) { const b = badgeAt(I.x, I.y), first = (() => { for (let i = 1; i <= NL; i++) if (!save.lv[i - 1] || !save.lv[i - 1].stars) return Math.min(i, save.open); return 1; })(), lv = b && b <= save.open ? b : (b ? 0 : first);
-          if (lv) { reset(undefined, lv); G.mode = 'play'; G.modeT = 0; G.sfx('tap'); startMove(); } } return; }
+        if (I.released && G.modeT > 0.3) { const b = def.levelAt ? def.levelAt(G, I.x, I.y) : def.badges === false ? 0 : badgeAt(I.x, I.y), first = (() => { for (let i = 1; i <= NL; i++) if (!save.lv[i - 1] || !save.lv[i - 1].stars) return Math.min(i, save.open); return 1; })(), lv = b && b <= save.open ? b : (b ? 0 : first);
+          if (lv) { G.demo = false; demo.on = false; reset(undefined, lv); G.mode = 'play'; G.modeT = 0; G.sfx('tap'); startMove(); return; } }
+        if (def.demo) demoStep(); return; }
       if (G.mode === 'clear') { if (def.idle) def.idle(G, G.w, DT); if (G.modeT > 2.2 || (!S.fixed && G.modeT > 0.8 && I.tap)) { startLevel(G.level + 1); G.mode = 'play'; G.modeT = 0; startMove(); } return; }
-      if (G.mode === 'end') { if (def.idle) def.idle(G, G.w, DT); if (!S.fixed && G.modeT > 1.4 && I.released) { G.mode = 'title'; G.modeT = 0; G.w = def.setup ? def.setup(G) : {}; startLevel(1); startMove(); G.sfx('tap'); } return; }
+      if (G.mode === 'end') { if (def.idle) def.idle(G, G.w, DT); if (!S.fixed && G.modeT > 1.4 && I.released) { G.mode = 'title'; G.modeT = 0; demo.on = false; G.w = def.setup ? def.setup(G) : {}; startLevel(1); startMove(); G.sfx('tap'); } return; }
       if (move) return;      // nothing is played while the view moves
       if (I.pressed) G.hintShown = true; G.rt += DT; G.time += DT;
       def.update(G, G.w, DT);
@@ -163,6 +188,7 @@
       G.floats.forEach((f) => HD.btext(NB, f.txt, g.X(f.x), g.Y(f.y), f.r, 5, 'c'));
       if (def.art && (G.mode === 'title' || G.mode === 'end')) def.art(G, G.w, g, NB);      // the game's own title or end picture, part of the world picture
       if (G.mode === 'play' && !G.hintShown && G.level === 1 && !S.fixed && !move) drawHint(NB, def.hint, G.t);
+      if (G.mode === 'title' && def.demo && demo.tap && G.t - demo.tap.t < 0.75) { const k = (G.t - demo.tap.t) / 0.75, pr = k < 0.22 ? 3 : 0; if (k > 0.12) ringS(NB, demo.tap.x, demo.tap.y, 5 + (k - 0.12) * 26); hand(NB, demo.tap.x - 1, demo.tap.y + 4 - pr, pr); }
       HD.resolve(NB, FB, o32, G.mood);
       octx.putImageData(img, 0, 0);
       ctx.imageSmoothingEnabled = false; let dx = 0, dy = 0; if (G.shakeT > 0) { dx = Math.round((G.rand() - 0.5) * 2 * G.shakeA) * K; dy = Math.round((G.rand() - 0.5) * 2 * G.shakeA) * K; }
@@ -170,7 +196,7 @@
       // the interface
       if (G.mode === 'title') {
         ui.box(4, 4, 56, 16, 'rgba(8, 6, 16, 0.7)'); ui.text('< MENU', 32, 9, '#cfe8ff');
-        for (let i = 0; i < NL; i++) { const [bx, by] = badge(i), open = i + 1 <= save.open, L = save.lv[i] || { stars: 0 }; ui.box(bx - 22, by - 22, 44, 44, open ? UC.panel : 'rgba(10, 8, 20, 0.5)', open ? UC.edge : '#3a3450');
+        if (def.badges !== false) for (let i = 0; i < NL; i++) { const [bx, by] = badge(i), open = i + 1 <= save.open, L = save.lv[i] || { stars: 0 }; ui.box(bx - 22, by - 22, 44, 44, open ? UC.panel : 'rgba(10, 8, 20, 0.5)', open ? UC.edge : '#3a3450');
           ui.big(String(i + 1), bx, by - 19, 16, open ? UC.text : UC.dim, open ? UC.edge : UC.dim); for (let q = 0; q < 3; q++) ui.star(bx - 12 + q * 12, by + 6, q < L.stars); }
         if (def.titlePanel) def.titlePanel(G, G.w, ui); else if (def.levels) { const nm = def.levels[Math.min(save.open, NL) - 1].name; if (Math.floor(G.t * 2) % 2 === 0) ui.text('TAP TO PLAY', W / 2, H - 112, '#ffffff'); ui.text(nm, W / 2, H - 100, '#e8dcc4'); }
       } else {
@@ -190,10 +216,10 @@
     S.registerApi({
       observe: () => Object.assign({ level: G.level, got: G.got, goal: G.goal, lives: G.lives, rt: G.rt, limit: G.limit, cam: G.cam, mode: G.mode }, def.observe ? def.observe(G, G.w) : {}),
       status: () => ({ state: G.mode === 'end' ? (G.won ? 'won' : 'lost') : 'playing', score: G.score, time: G.time }),
-      reset: (seed) => { reset(seed, 1); G.mode = 'play'; G.modeT = 0; move = null; G.cam = clampCam(def.camera ? def.camera(G, G.w) : G.cam); G.cam.k = snap(G.cam.k); },
-      policies: { intended: (o, f) => (def.intended ? def.intended(o, f) : { down: false }) },
+      reset: (seed) => { reset(seed, Math.min(QL, NL)); G.mode = 'play'; G.modeT = 0; move = null; G.cam = clampCam(def.camera ? def.camera(G, G.w) : G.cam); G.cam.k = snap(G.cam.k); },
+      policies: Object.assign({ intended: (o, f) => (def.intended ? def.intended(o, f) : { down: false }) }, def.policies || {}),      // def.policies: more test players (people with reaction delays)
     });
-    reset(); build(SC[0]); queue = SC.slice(1);
+    reset(undefined, S.fixed ? Math.min(QL, NL) : 1); build(SC[0]); queue = SC.slice(1);
     if (S.fixed) { while (queue.length) build(queue.shift()); G.mode = 'play'; G.cam = clampCam(def.camera ? def.camera(G, G.w) : G.cam); G.cam.k = snap(G.cam.k); }
     else G.cam = clampCam(def.establish ? def.establish(G, G.w) : G.cam);
     if (S.fixed) { S.game = { canvas: cv, step: () => { tick(); if (S.mode === 'clip') render(); }, loop: { sleep() {} } }; S.ready = true; render(); }

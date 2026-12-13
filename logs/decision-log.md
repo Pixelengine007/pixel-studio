@@ -1451,3 +1451,41 @@ First game: Pie Fight (#150): intended wins 3 of 6, reaching round 5 every run; 
 - **What stays shared** (reuse, his order of 00:27): the engine technique in `shared/hd.js` (buffer, ramps, outlines, light, colour twins as tools, font, big letters), and the invisible machinery: camera and zoom, levels, stars and saves, input, sound, tests. F13's cast (`CAST`, `mini`) stays in hd.js only as a technique reference; no game uses it as its look.
 - **Lesson** (his earlier "dont take everything to extreme/literal"): his first message was a level to reach, and I turned it into a parts list.
 - **01:24, Thomas:** "it is alowed to share in the 100 games some visuals, but it should never feel like a copy". So shared visual parts (figure construction, props, scenery pieces) are allowed. The test is the feeling: a new game's frames are put beside the games already built, and if it feels like one of them it is not done. Added to `arcade/STANDARD.md`.
+
+## 2026-12-13 15:08 — Invented Worlds: the first 100 ranked games of the second idea bank, no humans
+- **Thomas, 15:08:** "from all usefull knowledge you have of this project and the chat Fun game ideas. Create the first 100 ranked games, with the same rules as the chat Fun game ideas. Not allowed to use humans as charachters. quality benchmark is floor 13 and outrun the flock."
+- **15:10:** "you dont have to litterly everything the same as the previous chats if you think you can do things better in a other way"
+- **Read as:**
+  - Build the top 100 of the second idea bank (the Sheet "1000 invented-world game ideas", https://claude.ai/artifact/MU3Y2NK5sqKZNpnuDBC7TM) as full games, in the Sheet's rank order. He had that Sheet open.
+  - The rules of 00:27 hold: no approval per idea, no verdict by play, reuse.
+  - No human characters. Ideas whose pitch names villagers, knights, children, a king and so on are recast with creatures, animals, objects or spirits.
+  - The bar is Floor Thirteen and Outrun the Flock (`arcade/STANDARD.md`).
+  - The method may differ from the arcade's.
+- **What changes, and why.** Frisbee Dog and Trapeze were put beside Floor Thirteen. The figures are about 30 px tall, so faces don't read. A panel of rules covers the start picture. Every game shares the same level badges, hearts and panels, so the copy test fails. Each took about 15 minutes, with no look round. So:
+  1. Casts of creatures with big faces that read, 60–100 px in play, with expressions and idle life. They come from one shared creature construction, and each game designs its own cast.
+  2. The start screen is the game playing itself, with the hand showing the move and the title in big letters; there is no paragraph of rules. The end screen is a picture of what happened.
+  3. Each game owns its interface: no shared badge row or panel look.
+  4. Each game gets a look round: frames beside Floor Thirteen, Flock and the series so far, and film strips for motion.
+  5. Each idea gets a quick web check. If a polished phone version exists, the idea gets a twist or is skipped, and Thomas is told.
+  6. The series has its own list (`arcade/worlds.json`) and its own hub (a separate artifact), so the arcade of the first bank is left as it is.
+- **Cost, said to him:** hours per game, not 15 minutes. 100 games are weeks of work. The pace is measured on the first game.
+
+## 2026-12-13 15:47 — Invented Worlds #1: Firework Hop, built and published
+- **Built:** `games/firework-hop/`, the first game of the series. Look sheet: `games/firework-hop/look.md`.
+- **The game:**
+  - Pip, a red-eyed tree frog with a paper lantern on her back, rides the Lantern Festival's rockets up from a lake town to the moon.
+  - You tap the rocket you want, and the hop is aimed to meet it. Her speed is fixed, so too far is too far. A tap on empty sky hops that way.
+  - Rockets have a visible fuse that flashes red for its last 0.8 s. A burst under her costs a life. So does a fall out of the picture, after which a rescue rocket brings her back.
+  - Five shows, each with its own job: plain; gusts; a cloud bank that hides rockets, so you read their glow; red crackers that burst early in a ring; the finale, landing on the moon.
+- **Why "tap the rocket" and not "tap where to jump":** test players with a human reaction time could not lead a moving rocket. A 0.25 s person died in show 1 or 2 when they had to aim the jump themselves. With the aimed hop, a 0.4 s person clears show 1 nearly always and show 5 about one time in four, and the skill moves to choosing which rocket and when.
+- **Spawner:** each "route" rocket is aimed to pass Pip's predicted height, still rising at a chosen speed, a hop to one side. When her fuse is short and nothing is in reach, one more is sent, so a climb is never hopeless. A rocket launched later from the same pier can never catch hers (same gravity), which is why the first version gave the bot nothing to hop to.
+- **New shared pieces, all optional, so the first arcade's games are unchanged:**
+  - `shared/beasts.js`: creature faces and bodies.
+  - `shared/stage.js`: `demo` (the start screen plays itself, with the hand on each tap), `badges: false` and `levelAt` (a game's own level picker), `policies` (more test players), and `?level=N` for tools.
+  - `arcade/worlds/frames.py`, `levels.py`, `build.py`.
+- **Measured:**
+  - Bot test: idle, spam, hold and random 0 of 6; intended 5 of 6 over all five shows (about 57 s).
+  - Per show, 8 runs each: a 0.4 s person 6–8/8, 6/8, 6/8, 4/8, 2/8; a 0.6 s person 3/8 on show 1.
+- **Web check:** riding fireworks exists in small games (Rocket Mayhem rides missiles past walls; Rocket Rush is a New Year jump game where fireworks destroy the platforms). Hopping from rocket to rocket before the fuse runs out was not found.
+- **Published:** the new artifact "Invented Worlds" (slug `a956d228-8564-4a90-9e05-984eedb0f85e`, version `1797173274-7c16`), apart from the first arcade.
+- **Not checked:** the sound by ear, a real phone, fun. Look rounds were checked on frames only: start, play in every show, the garland finish, the moon and the end picture.
