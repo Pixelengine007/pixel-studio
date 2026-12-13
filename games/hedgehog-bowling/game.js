@@ -68,12 +68,13 @@
     if (w.queued) { w.queued.t -= dt; if (sp0 < READY) { go(G, w, w.queued.f); w.queued = null; } else if (w.queued.t <= 0) w.queued = null; }
     const was = Math.hypot(h.vx, h.vy), hits = advance(h, dt, L.boxes), sp = Math.hypot(h.vx, h.vy); h.spin += sp * dt / R;
     if (hits && was > 70) { h.bounces += 1; G.sfx('bonk', 0.9 + Math.min(1, was / PMAX) * 0.3); for (let j = 0; j < 5; j++) w.parts.push({ k: 'dust', x: h.x + G.rnd(-6, 6), y: h.y + G.rnd(-6, 6), vx: G.rnd(-30, 30), vy: G.rnd(-30, 30), life: G.rnd(0.25, 0.45) }); if (was > 300) G.shake(1.5, 0.12); }
+    if (sp > 260 && w.t % 0.05 < dt) w.parts.push({ k: 'dust', x: h.x - h.vx / sp * 10 + G.rnd(-3, 3), y: h.y + 6 + G.rnd(-2, 2), vx: -h.vx * 0.05, vy: -h.vy * 0.05, life: 0.4 });
     if (was > 0 && sp === 0) { h.stopT = 0; h.dizzy = h.bounces >= 3 ? 0.9 : 0; }
     if (sp === 0) { h.stopT += dt; h.dizzy = Math.max(0, h.dizzy - dt); }
     // the pops: only while he rolls (a resting hedgehog lays his spines flat)
     if (sp > POPV) for (const q of w.gangs) { if (!q.alive || q.done) continue; const p = gangAt(L, q, w.lt);
       for (let j = 0; j < q.nb; j++) { const b = q.balloons[j]; if (b.popped) continue; const [bx, by] = balloonAt(p, b, j, w.lt); if ((bx - h.x) ** 2 + (by - h.y) ** 2 > (R + BR) ** 2) continue;
-        b.popped = true; h.combo += 1; if (q.firstRoll < 0) q.firstRoll = h.roll; G.sfx('pop', 1 + Math.min(h.combo - 1, 8) * 0.09); if (play) G.add(10 * h.combo);
+        b.popped = true; h.combo += 1; if (q.firstRoll < 0) q.firstRoll = h.roll; if (h.combo >= 2 && G.mode === 'play') G.float('x' + h.combo, h.x, h.y - 26, h.combo >= 4 ? 'gold' : 'cream'); G.sfx('pop', 1 + Math.min(h.combo - 1, 8) * 0.09); if (play) G.add(10 * h.combo);
         for (let k = 0; k < 12; k++) { const a = k / 12 * TAU + G.rnd(0, 0.5), v = G.rnd(50, 120); w.parts.push({ k: 'bit', x: bx, y: by, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: G.rnd(0.25, 0.5), c: b.c }); }
         w.parts.push({ k: 'ring', x: bx, y: by, life: 0.14 });
         if (q.balloons.every((bb) => bb.popped)) { if (save(G, w, q)) return; break; } } }
@@ -83,6 +84,7 @@
   function save(G, w, q) {
     const h = w.hog, p = gangAt(w.L, q, w.lt), strike = q.firstRoll === h.roll; q.done = true; q.saved = true; h.saves += 1; w.cheer = 1.5;
     w.drops.push({ q, x: p.x, y: p.y, t: 0, big: q.nb > 5 }); G.sfx(strike ? 'strike' : 'saved'); G.shake(strike ? 3 : 1.5, 0.2);
+    if (strike) for (let k = 0; k < 30; k++) { const a = G.rnd(-Math.PI, 0), v = G.rnd(80, 220); w.parts.push({ k: 'bit', x: p.x, y: p.y - 10, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: G.rnd(0.6, 1.1), c: BCOL[k % BCOL.length] }); }
     if (G.mode === 'play') { G.add(strike ? 150 : 50, p.x, p.y - 30); G.callout(strike && h.saves > 1 ? 'DOUBLE STRIKE!' : strike ? 'STRIKE!' : h.saves > 1 ? 'DOUBLE!' : 'CAKE SAVED!', strike ? 'gold' : 'green'); G.gain(1); return G.mode !== 'play'; }
     if (w.gangs.every((g2) => g2.done)) w.demoOver = true; return false;
   }
