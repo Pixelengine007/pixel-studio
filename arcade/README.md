@@ -54,12 +54,13 @@ Every game is built (or rebuilt) on the new kit:
 
 - Frisbee Dog (new 13 Dec: a big city park side on; Juno throws, Biscuit the scruffy terrier works out where the disc will land, runs, hops the hedges by himself and leaps to snatch it; only catches before it touches the ground count, a catch in a leap is shown close up; the meadow, hedges, the pond (splash, he swims), Flash the greyhound who steals low throws, sunset with trees that keep a high throw; colourfulness 93–98, luma 159; intended 6/6 in about 35 s, trivial 0).
 - Trapeze (new 13 Dec: a flying-trapeze rig on a city rooftop at sunset; tap to leave the board when Teo calls HEP!, tap again to let go, meet his hands in the air; Teo hangs by his knees and swings in his own rhythm; in the somersault round a tap in the air tucks; after a catch you may fly back to your bar for a bonus; a miss drops you in the net and you climb back up; the sunset in clean bands with a ringed sun, puffy clouds lit from below, two layers of towers rimmed by the sun; the night show with a city glow, a ringed moon, searchlights and spotlight pools on the crowd; the catch shown close up. Bot 100% in about 83 s; idle, spam, hold and random never win; colourfulness 97–99 by day, 67 at night; frame median 50 ms on a processor slowed four times)
+- Rope Swing Lake (new 13 Dec: a summer lake seen from the side with the water cut away, so the shallow sand, the drop-off and the deep water are plain to see; press and hold to leap off the high bank on the oak's rope, let go to fly, press again in the air to tuck (you turn faster), let go to open out; doing nothing turns you onto your back for a flop; Ade, Noor and Pip hold up a card each, shown big at the top; too shallow, the bank, the dock or Mr Osei's canoe costs a life; rounds: warm-up, splash Noor on her pink ring with a cannonball, head first, the canoe, golden hour with a bigger swing and a backflip in reach. Bot 100% in about 50 s; idle, spam, hold and random never win; colourfulness 98–128; frame median 50 ms on a processor slowed four times)
 
-**Artifact's live version:** `1797168016-3adf` (13 Dec 13:20 UTC). Use it as `base_version` for the next republish.
+**Artifact's live version:** `1797169217-3775` (13 Dec 13:40 UTC). Use it as `base_version` for the next republish.
 
 **Queue:**
 1. All games built under the first kit are rebuilt (13 Dec).
-2. Next, new games in rank order: rope-swing-lake, bungee-operator, pendulum-painter, spinning-plates, trampoline-rescue, ... (four throwing games in a row: each needs its own twist so the arcade does not feel like one game reskinned)
+2. Next, new games in rank order: bungee-operator, pendulum-painter, spinning-plates, trampoline-rescue, freefall-catch, ... (four throwing games in a row: each needs its own twist so the arcade does not feel like one game reskinned)
 3. Booster Landing stays parked.
 
 ## The first kit (before 13 Dec 01:10), kept for the old builds
