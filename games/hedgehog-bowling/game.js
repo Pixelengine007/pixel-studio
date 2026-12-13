@@ -23,12 +23,12 @@
   // ---------- sounds ----------
   S.defineSfx('flick', [{ type: 'noise', at: 0, dur: 0.09, vol: 0.12, bp: 900, q: 1 }, { type: 'triangle', f0: 520, f1: 880, at: 0, dur: 0.09, vol: 0.05 }]);
   S.defineSfx('pop', [{ type: 'noise', at: 0, dur: 0.05, vol: 0.3, bp: 2400, q: 0.7 }, { type: 'triangle', f0: 1300, f1: 420, at: 0, dur: 0.06, vol: 0.07 }]);
-  S.defineSfx('bonk', [{ type: 'triangle', f0: 300, f1: 200, at: 0, dur: 0.07, vol: 0.09 }, { type: 'noise', at: 0, dur: 0.04, vol: 0.05, bp: 500, q: 1 }]);
+  S.defineSfx('bonk', [{ type: 'triangle', f0: 520, f1: 360, at: 0, dur: 0.07, vol: 0.1 }, { type: 'noise', at: 0, dur: 0.04, vol: 0.08, bp: 1300, q: 1 }]);
   S.defineSfx('saved', [{ type: 'triangle', f0: 784, f1: 784, at: 0, dur: 0.08, vol: 0.08 }, { type: 'triangle', f0: 988, f1: 988, at: 0.08, dur: 0.08, vol: 0.08 }, { type: 'triangle', f0: 1319, f1: 1319, at: 0.16, dur: 0.16, vol: 0.08 }]);
   S.defineSfx('strike', [{ type: 'square', f0: 523, f1: 523, at: 0, dur: 0.07, vol: 0.06 }, { type: 'square', f0: 659, f1: 659, at: 0.07, dur: 0.07, vol: 0.06 }, { type: 'square', f0: 784, f1: 784, at: 0.14, dur: 0.07, vol: 0.06 }, { type: 'square', f0: 1047, f1: 1047, at: 0.21, dur: 0.22, vol: 0.07 }]);
   S.defineSfx('gone', [{ type: 'square', f0: 620, f1: 420, at: 0, dur: 0.16, vol: 0.07 }, { type: 'square', f0: 420, f1: 230, at: 0.16, dur: 0.3, vol: 0.07 }]);
   S.defineSfx('giggle', [{ type: 'triangle', f0: 1500, f1: 1800, at: 0, dur: 0.05, vol: 0.05 }, { type: 'triangle', f0: 1650, f1: 1950, at: 0.08, dur: 0.05, vol: 0.05 }, { type: 'triangle', f0: 1800, f1: 2100, at: 0.16, dur: 0.06, vol: 0.05 }]);
-  S.defineSfx('thud', [{ type: 'triangle', f0: 200, f1: 120, at: 0, dur: 0.08, vol: 0.1 }]);
+  S.defineSfx('thud', [{ type: 'triangle', f0: 420, f1: 260, at: 0, dur: 0.09, vol: 0.11 }, { type: 'noise', at: 0, dur: 0.05, vol: 0.07, bp: 900, q: 1 }]);
 
   // ---------- the world: where a gang is, worked out from its own clock (the planner uses the same functions) ----------
   function gangX(L, q, t, y) { const age = Math.max(0, t - q.t0); let x = q.x0 + Math.sin(age * 0.9 + q.ph) * q.sway; if (L.fan) x += L.fan * (0.5 + 0.5 * Math.sin(t * 0.45)) * Math.min(1, age / 2);
@@ -191,6 +191,7 @@
     if (L.fan) { const side = L.fan > 0 ? -1 : 1, fx = side < 0 ? 10 : W - 10, fy = 330, s = 0.5 + 0.5 * Math.sin(lt * 0.45), id = G.id();
       NB.rect(fx - 8, fy - 2, 16, 26, '#c8ccd8', 3, id); NB.ell(fx, fy - 6, 13, 13, '#9aa2b8', 3, id); for (let k = 0; k < 3; k++) { const a = lt * 18 + k / 3 * TAU; NB.ell(fx + Math.cos(a) * 6, fy - 6 + Math.sin(a) * 6, 4, 4, '#e8ecf4', 4, id); } NB.ell(fx, fy - 6, 2.5, 2.5, '#5a6278', 2, id); NB.outline(id);
       for (let k = 0; k < Math.round(3 + s * 6); k++) { const yy = 150 + ((k * 61) % 360), xx = side < 0 ? X0 + ((lt * 160 + k * 97) % 300) : X1 - ((lt * 160 + k * 97) % 300); NB.rect(Math.round(xx), Math.round(yy), 10, 1, 'white', 5, 0, 1); } }
+    if (w.sad > 0.9 && Math.floor(t * 8) % 2) NB.ell(180, 64, 41, 43, '#ec3a3a', (px, py, nx, ny) => (Math.hypot(nx, ny) > 0.86 ? 4 : -9), 0, 1);
     // the guests, seen from behind as they watch
     GUESTS.forEach((gst, i) => guest(NB, gst, i, t, w));
     if (G.mode === 'title') title(G, w, NB);
