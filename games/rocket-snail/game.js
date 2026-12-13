@@ -124,13 +124,13 @@
   }
   function stepBird(G, w, dt) {
     const b = w.bird, s = w.sn; if (!b) return; const L = w.L; b.t += dt; b.peck = Math.max(0, b.peck - dt); b.hop = Math.max(0, b.hop - dt);
-    const ground = onLawn(w), d = s.x - b.x; b.see = ground && Math.abs(d) < 330 ? Math.min(1, b.see + dt * 3) : Math.max(0, b.see - dt);
+    const ground = onLawn(w), d = s.x - b.x; b.see = ground && Math.abs(d) < 380 ? Math.min(1, b.see + dt * 3) : Math.max(0, b.see - dt);
     if (b.hop <= 0) { let tx; if (b.see > 0.5) tx = s.x; else tx = clamp(s.x + Math.sin(b.t * 0.4) * 160 + 120, L.thrush[0], L.thrush[1]);
-      const dx = tx - b.x; if (Math.abs(dx) > 8) { b.dir = Math.sign(dx); b.x += b.dir * Math.min(Math.abs(dx), b.see > 0.5 ? 46 : 26); b.hop = b.see > 0.5 ? 0.36 : 0.7; b.x = clamp(b.x, L.thrush[0], L.thrush[1]); } else b.hop = 0.4; }
+      const dx = tx - b.x; if (Math.abs(dx) > 8) { b.dir = Math.sign(dx); b.x += b.dir * Math.min(Math.abs(dx), b.see > 0.5 ? 50 : 26); b.hop = b.see > 0.5 ? 0.32 : 0.7; b.x = clamp(b.x, L.thrush[0], L.thrush[1]); } else b.hop = 0.4; }
     if (ground && Math.abs(s.x - b.x - b.dir * 30) < 22 && s.dead <= 0) { b.peck = 0.4; die(G, w, 'PECKED!'); }
     if (b.see > 0.5 && b.t % 1.6 < dt) G.sfx('chirp');
   }
-  function stepHog(G, w, dt) { const h = w.hog, s = w.sn; if (!h) return; const L = w.L; h.x += h.dir * 22 * dt; h.walk += dt * 8; if (h.x > L.hog[1]) h.dir = -1; if (h.x < L.hog[0]) h.dir = 1;
+  function stepHog(G, w, dt) { const h = w.hog, s = w.sn; if (!h) return; const L = w.L; h.x += h.dir * 30 * dt; h.walk += dt * 8; if (h.x > L.hog[1]) h.dir = -1; if (h.x < L.hog[0]) h.dir = 1;
     if (onLawn(w) && Math.abs(s.x - h.x) < 24 && s.dead <= 0) die(G, w, 'MUNCHED!'); }
   function stepBits(G, w, dt) {
     for (const p of w.parts) { p.vy += (p.g || 0) * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt; } w.parts = w.parts.filter((p) => p.life > 0);
@@ -259,6 +259,7 @@
     const hy = Y - (66 - (b.peck > 0 ? 18 : 0)) * k, hx = X + d * (24 + (b.peck > 0 ? 8 : 0)) * k; NB.ell(hx, hy, 14 * k, 12 * k, '#9a7a56', (px, py, nx, ny) => (ny < -0.3 ? 4 : 3), id);
     NB.poly([[hx + d * 10 * k, hy - 2 * k], [hx + d * 26 * k, hy + 3 * k], [hx + d * 10 * k, hy + 5 * k]], '#e8b040', 4, id); NB.outline(id);
     B.eye(NB, hx + d * 5 * k, hy - 3 * k, 3.4 * k, { iris: '#1a1410', look: [d * 0.5, b.see > 0.5 ? 0.8 : 0.3], lid: b.see > 0.5 ? 0.3 : 0.1, slant: b.see > 0.5 ? 0.5 * d : 0, skin: '#9a7a56', skinSh: 3, id });
+    if (b.see > 0.5) { const ey = hy - 34 * k + Math.sin(w.t * 12) * 2 * k, eid = G.id(); NB.rect(Math.round(hx - 4 * k), Math.round(ey - 4 * k), Math.round(8 * k), Math.round(18 * k), '#ec3a3a', 4, eid); NB.rect(Math.round(hx - 4 * k), Math.round(ey + 17 * k), Math.round(8 * k), Math.round(7 * k), '#ec3a3a', 4, eid); NB.outline(eid); }
   }
   function hog(G, w, NB, g, h) { const k = g.K, X = g.X(h.x), Y = g.Y(800), d = h.dir, id = G.id();
     [-10, 8].forEach((lx, i) => HD.tube(NB, X + lx * k, Y - 8 * k, X + (lx + Math.sin(h.walk + i * 3) * 3) * k, Y, 2.4 * k, 2 * k, '#6a4a3a', 1, id));
