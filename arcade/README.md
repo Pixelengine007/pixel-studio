@@ -46,11 +46,13 @@ Every game is built (or rebuilt) on the new kit:
 - Brakeman (new 13 Dec: the Switchback Railway on the pier, 1904; you brake before each crest, a ride photo at airtime; colourfulness 75, median luma 172; intended 6/6, trivial 0).
 - Swan Pedalo (new 13 Dec: a first date on the park boating lake, five evenings; you pedal one side, Rosa the other in her own rhythm, so the swan goes straight only when you pedal together; ducklings, a fountain that bubbles before it sprays, the rowing club, fireworks night; both faces large in the bottom corners; day colourfulness about 98, luma 118; night luma 68, colourfulness 59–64; intended 6/6 in about 80 s, trivial 0).
 
-**Artifact's live version:** `1797163312-49be` (13 Dec 12:01 UTC). Use it as `base_version` for the next republish.
+- Scoop Toss (new 13 Dec: Luca's ice-cream van crawls through a pastel suburb on the hottest day and the kids chase it with empty cones; swipe back to flick scoops onto the cones, the scoops each cone still wants shown dotted on it; pigeons, a bike gang, a dog, a heatwave that melts the stacks; colourfulness 74–81, luma 172; intended 6/6 in about 60 s, trivial 0).
+
+**Artifact's live version:** `1797164553-9f6a` (13 Dec 12:22 UTC). Use it as `base_version` for the next republish.
 
 **Queue:**
 1. All games built under the first kit are rebuilt (13 Dec).
-2. Next, new games in rank order: scoop-toss, baggage-handler, recycling-night, frisbee-dog, ...
+2. Next, new games in rank order: baggage-handler, recycling-night, frisbee-dog, ... (four throwing games in a row: each needs its own twist so the arcade does not feel like one game reskinned)
 3. Booster Landing stays parked.
 
 ## The first kit (before 13 Dec 01:10), kept for the old builds
