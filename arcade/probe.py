@@ -19,7 +19,7 @@ RUN_JS = """
   let f = 0, status = S.api.status(), o = null;
   while (status.state === 'playing' && f < maxFrames) { o = S.api.observe(); S.setInput(policy(o, f)); S.step(1); f++; status = S.api.status(); }
   o = S.api.observe();
-  return { state: status.state, score: status.score, time: Math.round(status.time), round: o.round, got: o.got, goal: o.goal, lives: o.lives };
+  return { state: status.state, score: status.score, time: Math.round(status.time), round: o.round !== undefined ? o.round : o.level, got: o.got, goal: o.goal, lives: o.lives };
 }
 """ % STRATEGIES_JS
 

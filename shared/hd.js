@@ -394,7 +394,7 @@
     return { cold: mix(H0.cold[j], H0.cold[j + 1]), haze: mix(H0.haze[j], H0.haze[j + 1]), sky: sa.map((c, s) => PACK(...c.map((v, i) => Math.round(v + (sb[s][i] - v) * u)))), k: q }; }
   // a round vignette, two clean steps darker towards the edges (Floor Thirteen look 4): made once per size
   const VIGS = {};
-  function vig(W0, H0) { const key = W0 + 'x' + H0; if (VIGS[key]) return VIGS[key]; const V = new Uint8Array(W0 * H0); for (let y = 0; y < H0; y++) for (let x = 0; x < W0; x++) { const nx = (x + 0.5 - W0 / 2) / (W0 / 2), ny = (y + 0.5 - H0 / 2) / (H0 / 2), d = Math.pow(Math.abs(nx), 3) + Math.pow(Math.abs(ny), 3); V[y * W0 + x] = d > 0.92 ? 2 : d > 0.62 ? 1 : 0; } return (VIGS[key] = V); }
+  function vig(W0, H0) { const key = W0 + 'x' + H0; if (VIGS[key]) return VIGS[key]; const V = new Uint8Array(W0 * H0); for (let y = 0; y < H0; y++) for (let x = 0; x < W0; x++) { const nx = (x + 0.5 - W0 / 2) / (W0 / 2), ny = (y + 0.5 - H0 / 2) / (H0 / 2), d = Math.pow(Math.abs(nx), 3) + Math.pow(Math.abs(ny), 3); V[y * W0 + x] = d > 1.25 ? 2 : d > 0.9 ? 1 : 0; } return (VIGS[key] = V); }
   // the last pass: ramp and shade become colour under the light of the moment.
   //  nb: the near picture; fb: the far layer (or null), used where nothing near was drawn; o32: the output pixels.
   //  M: { night: 1 for a night scene (unlit = cold twin, lit = warm twin), 0 by day; dim: shade steps off everything; hour: hourKeys(..);
@@ -446,7 +446,12 @@
     for (let yy = 0; yy < k.h; yy++) for (let xx = 0; xx < k.w; xx++) if (k.m[yy * k.w + xx]) { const f = (yy - k.top) / span; b.put(x0 + xx, y0 + yy, rp, f < 0.22 ? 5 : f < 0.55 ? 4 : f < 0.85 ? 3 : 2, 0, 1); }
     return { w: k.w, h: k.bot - k.top + 1 }; }
 
+
+  // the 5x7 font drawn into a buffer (so it sits on the pixel grid and can be part of the picture): em 1 keeps it out of the light
+  function btext(b, str, x, y, ramp, sh, align, k) { str = String(str).toUpperCase(); k = k || 1; const w = str.length * 6 * k - k; let x0 = Math.round(align === 'l' ? x : align === 'r' ? x - w : x - w / 2); y = Math.round(y);
+    const ri = typeof ramp === 'number' ? ramp : RI[ramp]; [...str].forEach((ch, n) => { const gl = F5[ch] || F5[' ']; for (let r = 0; r < 7; r++) for (let q = 0; q < 5; q++) if (gl[r * 5 + q] === '1') { const px = x0 + (n * 6 + q) * k, py = y + r * k; b.rect(px - 1, py - 1, k + 2, k + 2, 'ink', 0, 0, 1); } });
+    [...str].forEach((ch, n) => { const gl = F5[ch] || F5[' ']; for (let r = 0; r < 7; r++) for (let q = 0; q < 5; q++) if (gl[r * 5 + q] === '1') b.rect(x0 + (n * 6 + q) * k, y + r * k, k, k, ri, sh === undefined ? 5 : sh, 0, 1); }); return w; }
   Object.keys(RAMP).forEach((k) => addRamp(k, RAMP[k]));
-  window.HD = { RAMP, RI, NAMES, addRamp, rampOf, tables, PACK, HEX, Buf, clear, copyWin, resolve, lutCold, lutHaze, hourKeys, HOURS, vig, lit3, blit, lantern, text, panel, digits, ring, shadow, tube, kit, head, mini, CAST, HS, big, hash, noise1, fbm, clamp, TAU,
+  window.HD = { RAMP, RI, NAMES, addRamp, rampOf, tables, PACK, HEX, Buf, clear, copyWin, resolve, lutCold, lutHaze, hourKeys, HOURS, vig, lit3, blit, lantern, text, btext, F5, bigMask, panel, digits, ring, shadow, tube, kit, head, mini, CAST, HS, big, hash, noise1, fbm, clamp, TAU,
     cols: () => { tables(); return { COL32, COLW32, COLR32 }; } };
 })();
