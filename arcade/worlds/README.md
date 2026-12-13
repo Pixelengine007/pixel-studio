@@ -5,7 +5,7 @@ Thomas, 13 Dec 2026 15:08: "Create the first 100 ranked games, with the same rul
 - **The list:** `worlds.json`, the top 100 rows of the Sheet "1000 invented-world game ideas" (https://claude.ai/artifact/MU3Y2NK5sqKZNpnuDBC7TM), in rank order. Each entry has the pitch, its non-human cast (`cast`), a one-line description for the hub (`line`, once built) and its status.
 - **Published:** the claude.ai artifact "Invented Worlds", slug `a956d228-8564-4a90-9e05-984eedb0f85e` (https://claude.ai/artifact/MupfJBWp8rxCURvp9Cv9v5).
   - Republish it with publish_files in patch mode: `index.html` from `arcade/worlds/hub.html`, plus each new game's `games/<slug>/index.html`, `game.js` and `thumb.png`, and any changed `shared/*.js` (studio, hd, beasts, stage).
-  - Live version: `1797179339-12d6`.
+  - Live version: `1797180128-b37b`.
 - **Rules (from the first arcade, 13 Dec 00:27):** no approval per idea, no verdict by play, reuse. Bot tests before publishing, original art and sound, and nothing posted to Instagram without Thomas's OK.
 - **No humans:** every character is a creature, an animal, an object or a spirit. Where a pitch names villagers, knights, children or a king, the cast is recast (see `cast` in the list). Witches, wizards and giants that look like people are recast too.
 - **The bar:** `arcade/STANDARD.md` (Floor Thirteen and Outrun the Flock).
@@ -84,8 +84,30 @@ The first arcade's games were put beside Floor Thirteen. Their figures are about
    - **Web check:** Rocket Snail (Pearacidic Games, a 2017 jam game for the web) is a snail with boosters collecting hearts. No phone game of a snail burning its own slime to fly was found.
    - **Not checked:** the sound by ear, a real phone, fun. The look is simpler than China Shop's; the far house is the same in every garden.
 
+5. **Lightning Run** (#6, 13 Dec):
+   - **The game:** you are the lightning. Each strike drops from a storm cloud and zig-zags down over a night town. Tap (or hold, or swipe) left or right and it forks that way; the old line runs on as a fork that dies, so every run draws forked lightning.
+   - **Goal:** land on the lightning rods, which pull a near bolt in (as rods do). A house you strike goes dark (blackout: a life). Trees, gardens and water are harmless misses.
+   - **Levels:**
+     1. FIRST STORM.
+     2. RAIN CLOUDS: they put the bolt out.
+     3. THE HARBOUR: ships with rods on their masts, a lighthouse.
+     4. WINDY CITY: gust bands push the bolt sideways, taller buildings.
+     5. THE BIG STORM: the town hall's spire.
+   - **Look:** night mode. The bolt lights the town around it in true colour (white light, not gold). Every strike flashes the picture. Cats sleep on the roofs and scatter when a strike lands near them.
+   - **Tuning, by measuring:**
+     - A steeper zig-zag (0.45 sideways to 0.89 down).
+     - Rods pull a bolt within 26 units.
+     - Gardens between the houses.
+     - No rod near the screen's edges: a bolt held to one side used to ride the edge down onto one.
+     - 52 s per storm: random tapping used to win 1 of 8 runs with more time.
+   - **Measured:**
+     - Bot test (8 runs): idle, spam, hold and random 0 of 8; intended 8 of 8 over all five storms in about 105 s.
+     - Per level (6 runs each): a 0.25 s person clears all, losing at most 0.7 lives. A 0.4 s person and a 0.6 s person clear levels 1, 2 and the harbour, but on the windy city and the big storm they clear only 1 to 3 of 6.
+   - **Web check:** Thunder On (Ludum Dare 34) and Brain Bolt are jam games where a bolt picks left or right on its way down. No phone game with forks, rods against houses, gusts and moving masts was found.
+   - **Not checked:** the sound by ear, a real phone, fun.
+
 ## Queue
 
-The rank order is in `worlds.json`. #6 Lightning Run, #7 Rocking Chair Pilot, #8 Golden Goose, #9 Frog Spell, ... A skipped idea keeps its row with status `skipped` and a note.
+The rank order is in `worlds.json`. #7 Rocking Chair Pilot, #8 Golden Goose, #9 Frog Spell, #10 Hedgehog Bowling, ... A skipped idea keeps its row with status `skipped` and a note.
 
 Of the 100, 22 are throwing games and 16 catching games, so each one needs its own twist and look, or the series will feel like one game reskinned.

@@ -98,7 +98,8 @@
   "build": 5,
   "star": false,
   "cast": "creatures only",
-  "status": "todo"
+  "status": "built",
+  "line": "You are the lightning: zig-zag down from the storm cloud, tap left or right to fork, and land on the lightning rods, not the houses. Rain clouds put you out; gusts push you; ships carry rods across the harbour."
  },
  {
   "rank": 7,

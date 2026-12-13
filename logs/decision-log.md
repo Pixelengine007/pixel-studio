@@ -1541,3 +1541,19 @@ First game: Pie Fight (#150): intended wins 3 of 6, reaching round 5 every run; 
 - **Web check:** a 2017 jam game, Rocket Snail (a snail with boosters collecting hearts), exists. No polished phone version was found.
 - **Published:** version `1797179339-12d6`.
 - **Not checked:** sound, a real phone, fun. The look is simpler than the first three games.
+
+## 2026-12-13 17:42 — Invented Worlds #5: Lightning Run (#6), built and published
+- **The game:** you are lightning over a stormy night town. The bolt zig-zags down; tapping left or right forks it, and the old line runs on as a fork that dies. Land on the lightning rods and not on the houses: a struck house blacks out and costs a life. Look sheet: `games/lightning-run/look.md`.
+- **Decisions, each from measuring:**
+  - **Steeper zig-zag (0.45 sideways to 0.89 down).** At 0.57 sideways, 0.25 s test players already overshot every rod.
+  - **Rods pull a near bolt in** (26 units), as real rods do. This makes the last moment fair and draws a bend into the rod.
+  - **Gardens and trees between the houses,** so a miss is not always a blackout.
+  - **No rod near the screen's edges.** A bolt held to one side rode the edge down onto the rod at the edge, and random tapping won the whole game in 1 of 6 runs.
+  - **52 s per storm** (was 75). With more time, random tapping collected enough rods to win 1 of 8.
+  - **The harbour comes before the windy city:** it measured easier.
+- **Measured:**
+  - Bot test (8 runs): trivial 0 of 8; intended 8 of 8 in about 105 s.
+  - Per level, a 0.25 s person clears everything. Slower test players clear only 1 to 3 of 6 on the last two storms.
+- **Web check:** jam games exist where a bolt picks left or right on its way down (Thunder On, Ludum Dare 34; Brain Bolt). No polished phone version was found.
+- **Published:** version `1797180128-b37b`.
+- **Not checked:** sound, a real phone, fun.
