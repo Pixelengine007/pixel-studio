@@ -48,11 +48,13 @@ Every game is built (or rebuilt) on the new kit:
 
 - Scoop Toss (new 13 Dec: Luca's ice-cream van crawls through a pastel suburb on the hottest day and the kids chase it with empty cones; swipe back to flick scoops onto the cones, the scoops each cone still wants shown dotted on it; pigeons, a bike gang, a dog, a heatwave that melts the stacks; colourfulness 74–81, luma 172; intended 6/6 in about 60 s, trivial 0).
 
-**Artifact's live version:** `1797164553-9f6a` (13 Dec 12:22 UTC). Use it as `base_version` for the next republish.
+- Baggage Handler (new 13 Dec: on a sunny apron you throw cases into a jet's hold, in perspective, into the picture; every case's owner watches from a window and is shown close up in a window frame; the belt loader is broken; fragile cases and a cat that must not be missed, heavy trunks and light bags, a crosswind with a windsock, last call with the door closing and the plane pushing back; colourfulness 75–80, luma 179; intended 6/6 in about 44 s, trivial 0).
+
+**Artifact's live version:** `1797165370-a086` (13 Dec 12:36 UTC). Use it as `base_version` for the next republish.
 
 **Queue:**
 1. All games built under the first kit are rebuilt (13 Dec).
-2. Next, new games in rank order: baggage-handler, recycling-night, frisbee-dog, ... (four throwing games in a row: each needs its own twist so the arcade does not feel like one game reskinned)
+2. Next, new games in rank order: recycling-night, frisbee-dog, ... (four throwing games in a row: each needs its own twist so the arcade does not feel like one game reskinned)
 3. Booster Landing stays parked.
 
 ## The first kit (before 13 Dec 01:10), kept for the old builds
