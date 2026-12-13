@@ -89,8 +89,8 @@
       const ri = typeof ramp === 'number' ? ramp : RI[ramp], und = sh === undefined, fn = typeof sh === 'function', sv = und || fn ? 0 : clamp(sh, 0, 5), iv = id || 0, ev = em || 0, R = b.R, S = b.S, E = b.EM, D = b.ID;
       const ya = Math.max(Math.floor(cy - ry), b.top || 0), yb = Math.min(Math.ceil(cy + ry), H - 1, (b.clip || H) - 1), xa = Math.max(Math.floor(cx - rx), 0), xb = Math.min(Math.ceil(cx + rx), W - 1); let x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1;
       for (let py = ya; py <= yb; py++) { const ny = (py + 0.5 - cy) / ry, ny2 = ny * ny; for (let px = xa; px <= xb; px++) {
-        const nx = (px + 0.5 - cx) / rx; if (nx * nx + ny2 > 1) continue; const i = py * W + px;
-        R[i] = ri; S[i] = und ? clamp(lit3(nx, ny), 0, 5) : fn ? clamp(sh(px, py, nx, ny), 0, 5) : sv; E[i] = ev; D[i] = iv; if (iv) { if (px < x0) x0 = px; if (py < y0) y0 = py; if (px > x1) x1 = px; if (py > y1) y1 = py; } } }
+        const nx = (px + 0.5 - cx) / rx; if (nx * nx + ny2 > 1) continue; const i = py * W + px, fv = fn ? sh(px, py, nx, ny) : 0; if (fv < -5) continue;      // a shade function may leave a pixel out (any value below -5)
+        R[i] = ri; S[i] = und ? clamp(lit3(nx, ny), 0, 5) : fn ? clamp(fv, 0, 5) : sv; E[i] = ev; D[i] = iv; if (iv) { if (px < x0) x0 = px; if (py < y0) y0 = py; if (px > x1) x1 = px; if (py > y1) y1 = py; } } }
       if (iv && x1 >= 0) box(iv, x0, y0, x1, y1);
     };
     b.poly = (pts, ramp, sh, id, em) => {      // written straight into the arrays, the same pixels as a put for each

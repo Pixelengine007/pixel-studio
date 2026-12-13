@@ -84,7 +84,7 @@
       if (G.punch && G.t >= G.punch.until) { G.punch = null; startMove(0.4); }
       const tg = target();
       if (move) { const u = ease((G.t - move.t0) / move.dur), f = move.from; G.cam = { x: f.x + (tg.x - f.x) * u, y: f.y + (tg.y - f.y) * u, k: Math.exp(Math.log(f.k) + (Math.log(tg.k) - Math.log(f.k)) * u) }; if (u >= 1) move = null; }
-      else { const a = 1 - Math.exp(-DT * 7); G.cam = { x: G.cam.x + (tg.x - G.cam.x) * a, y: G.cam.y + (tg.y - G.cam.y) * a, k: tg.k }; }
+      else { const a = 1 - Math.exp(-DT * 7), ak = 1 - Math.exp(-DT * 5); G.cam = { x: G.cam.x + (tg.x - G.cam.x) * a, y: G.cam.y + (tg.y - G.cam.y) * a, k: Math.abs(tg.k - G.cam.k) < 0.004 ? tg.k : Math.exp(Math.log(G.cam.k) + (Math.log(tg.k) - Math.log(G.cam.k)) * ak) }; }      // the zoom eases too, so the view can frame a throw near or far
       G.cam = clampCam(G.cam);
     }
 
