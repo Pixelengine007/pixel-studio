@@ -5,7 +5,7 @@ Thomas, 13 Dec 2026 15:08: "Create the first 100 ranked games, with the same rul
 - **The list:** `worlds.json`, the top 100 rows of the Sheet "1000 invented-world game ideas" (https://claude.ai/artifact/MU3Y2NK5sqKZNpnuDBC7TM), in rank order. Each entry has the pitch, its non-human cast (`cast`), a one-line description for the hub (`line`, once built) and its status.
 - **Published:** the claude.ai artifact "Invented Worlds", slug `a956d228-8564-4a90-9e05-984eedb0f85e` (https://claude.ai/artifact/MupfJBWp8rxCURvp9Cv9v5).
   - Republish it with publish_files in patch mode: `index.html` from `arcade/worlds/hub.html`, plus each new game's `games/<slug>/index.html`, `game.js` and `thumb.png`, and any changed `shared/*.js` (studio, hd, beasts, stage).
-  - Live version: `1797173274-7c16`.
+  - Live version: `1797175005-c7af`.
 - **Rules (from the first arcade, 13 Dec 00:27):** no approval per idea, no verdict by play, reuse. Bot tests before publishing, original art and sound, and nothing posted to Instagram without Thomas's OK.
 - **No humans:** every character is a creature, an animal, an object or a spirit. Where a pitch names villagers, knights, children or a king, the cast is recast (see `cast` in the list). Witches, wizards and giants that look like people are recast too.
 - **The bar:** `arcade/STANDARD.md` (Floor Thirteen and Outrun the Flock).
@@ -44,8 +44,17 @@ The first arcade's games were put beside Floor Thirteen. Their figures are about
      - A 0.6 s person: 3/8 on show 1, rarely further.
    - **Not checked:** the sound by ear, a real phone, fun.
 
+2. **Runaway Wheel** (#2, 13 Dec):
+   - **The game:** the fair's big Ferris wheel has broken loose with six animal passengers: badger, hen, goat, owl, pig and rabbit. You drag right to make them lean forward (faster) and left to lean back (brake). The wheel rolls down the cobbled streets of a hill town at golden hour.
+   - **Levels:** stop inside the marked zone before the fountain, the bakery wall, the chapel, the town wall or the river. In between: humps that need speed, stalls to smash, steps with a speed limit (too fast throws the passengers about: a life), and a ramp jump over a gap that needs the run-up taken at speed. The third star is a perfect stop, within 30 px of the zone's middle.
+   - **Physics:** the wheel rests where its rim meets the ground (a circle on the street line), so it rolls over steps and edges like a big wheel. It flies when the street a few frames ahead is below its ballistic path. Gondolas swing on their pivots with every push and jolt.
+   - **Measured:**
+     - Bot test: idle, spam, hold and random 0 of 6 (the wheel breaks loose already rolling, so doing nothing crashes it); intended 6 of 6 over all five streets in about 49 s.
+     - Per level (6 runs each): people at 0.25 and 0.4 s clear levels 1–5. The steps cost a 0.4 s person 2 lives. A 0.6 s person clears levels 1–4 and fails the river.
+   - **Not checked:** the sound by ear, a real phone, fun. Real people overshoot the stopping zone more than these test players do.
+
 ## Queue
 
-The rank order is in `worlds.json`. #2 Runaway Wheel, #3 Avalanche Ball, #4 China Shop, #5 Rocket Snail, ...
+The rank order is in `worlds.json`. #3 Avalanche Ball, #4 China Shop, #5 Rocket Snail, #6 Lightning Run, ...
 
 Of the 100, 22 are throwing games and 16 catching games, so each one needs its own twist and look, or the series will feel like one game reskinned.

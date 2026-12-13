@@ -1489,3 +1489,23 @@ First game: Pie Fight (#150): intended wins 3 of 6, reaching round 5 every run; 
 - **Web check:** riding fireworks exists in small games (Rocket Mayhem rides missiles past walls; Rocket Rush is a New Year jump game where fireworks destroy the platforms). Hopping from rocket to rocket before the fuse runs out was not found.
 - **Published:** the new artifact "Invented Worlds" (slug `a956d228-8564-4a90-9e05-984eedb0f85e`, version `1797173274-7c16`), apart from the first arcade.
 - **Not checked:** the sound by ear, a real phone, fun. Look rounds were checked on frames only: start, play in every show, the garland finish, the moon and the end picture.
+
+## 2026-12-13 16:16 — Invented Worlds #2: Runaway Wheel, built and published
+- **The game:** the fair's Ferris wheel has broken loose with six animal passengers, rolling down the cobbled streets of a hill town (golden hour, a day scene: a deliberate contrast with Firework Hop's night).
+  - A drag right makes the passengers lean forward (faster); a drag left leans them back (brake).
+  - Each of the five streets ends in a stopping zone before something you must not hit.
+  - On the way: humps, stalls, steps with a speed limit, and a ramp jump over a gap.
+  - Look sheet: `games/runaway-wheel/look.md`.
+- **Decisions:**
+  - **Why side-on and lean = speed:** side-on makes the wheel big, so the passengers' faces read. A rolling wheel can't really be steered seen from behind (it is a line edge-on). "Steer it away from the river" became "stop it before the river".
+  - **Contact:** the wheel rests where its rim meets the street (a circle on a polyline, sampled every 2 px), so a 110-unit wheel rolls over 22-unit steps and over edges. It leaves the ground when the street 4 frames ahead lies below its ballistic path. A first test on curvature misfired over every step corner.
+  - **Hard landings** frighten the passengers but cost no life. Test players lost a life on every good jump, which made the jump level punishing for doing it right.
+  - **The wheel breaks loose already rolling** (110 units/s), so doing nothing crashes it. Before this, idle, spam and hold never ended a run.
+  - **The third star is a perfect stop** (within 30 px of the zone's middle), so experts have something to chase.
+- **Bug found and fixed:** the intended player kept its "holding" flag after letting go in a zone. In the next level its first press started where the drag already was, so it read as no lean. Every full run stalled on level 2 while each level passed on its own.
+- **Measured:**
+  - Bot test: trivial 0 of 6; intended 6 of 6 (about 49 s for all five).
+  - Per level (6 runs each): 0.25 and 0.4 s people clear all five. The steps cost a 0.4 s person 2 lives. A 0.6 s person clears levels 1–4 and fails the river.
+- **Web check:** a runaway Ferris wheel is a cartoon trope (The Simpsons, Family Guy; a Twisted Metal Black level can send one rolling). No game of steering one by leaning its passengers was found. The core loop is the proven gas-and-brake terrain kind (Hill Climb Racing); the stop-in-the-zone finish is ours.
+- **Published:** to "Invented Worlds", version `1797175005-c7af`.
+- **Not checked:** sound, a real phone, fun.
