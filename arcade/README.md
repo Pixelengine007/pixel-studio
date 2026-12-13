@@ -43,11 +43,14 @@ Every game is built (or rebuilt) on the new kit:
 
 - Wasp Jam (Grandma Rose's picnic in the hay meadow), Lawn Stripes (Grace mows the stadium on match morning, the camera following the mower), Boomerang (Nico and Grandpa's orange grove at golden hour), Brick Toss (a terrace going up one floor a day; the camera zooms out to frame high throws), Human Cannonball (Carla at the Great Galvani Circus at night): all rebuilt 13 Dec, intended 33–100%, trivial 0, phone numbers met.
 
-**Artifact's live version:** `1797159935-13ca` (13 Dec 11:05 UTC). Use it as `base_version` for the next republish.
+- Brakeman (new 13 Dec: the Switchback Railway on the pier, 1904; you brake before each crest, a ride photo at airtime; colourfulness 75, median luma 172; intended 6/6, trivial 0).
+- Swan Pedalo (new 13 Dec: a first date on the park boating lake, five evenings; you pedal one side, Rosa the other in her own rhythm, so the swan goes straight only when you pedal together; ducklings, a fountain that bubbles before it sprays, the rowing club, fireworks night; both faces large in the bottom corners; day colourfulness about 98, luma 118; night luma 68, colourfulness 59–64; intended 6/6 in about 80 s, trivial 0).
+
+**Artifact's live version:** `1797163312-49be` (13 Dec 12:01 UTC). Use it as `base_version` for the next republish.
 
 **Queue:**
 1. All games built under the first kit are rebuilt (13 Dec).
-2. Next, new games in rank order from 8: brakeman, swan-pedalo, scoop-toss, baggage-handler, ...
+2. Next, new games in rank order: scoop-toss, baggage-handler, recycling-night, frisbee-dog, ...
 3. Booster Landing stays parked.
 
 ## The first kit (before 13 Dec 01:10), kept for the old builds
