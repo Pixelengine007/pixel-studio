@@ -82,7 +82,7 @@
     if (sp === 'badger') { b.ell(hx, hy, 1.4 * k, 4.4 * k, 'white', 5, id); [-1, 1].forEach((sd) => b.ell(hx + sd * 2.6 * k, hy, 1.2 * k, 3.6 * k, '#2a2a34', 1, id)); }
     if (sp === 'fox') b.ell(hx + dir * 1.6 * k, hy + 1.8 * k, 2.4 * k, 1.6 * k, '#fff0e0', 5, id);
     b.rect(Math.round(hx - 4.4 * k), Math.round(hy - 6 * k), Math.round(8.8 * k), Math.max(1, Math.round(1.6 * k)), hat, 3, id); b.rect(Math.round(hx - 3 * k), Math.round(hy - 10.4 * k), Math.round(6 * k), Math.round(4.6 * k), hat, (px) => (px > hx + k ? 4 : 3), id);
-    if (hat === GREEN) b.rect(Math.round(hx - 3 * k), Math.round(hy - 7.6 * k), Math.round(6 * k), Math.max(1, Math.round(k)), '#e8ffd0', 5, id);
+    if (hat === GREEN) { b.rect(Math.round(hx - 3 * k), Math.round(hy - 13.4 * k), Math.round(6 * k), Math.round(3.4 * k), hat, (px) => (px > hx + k ? 4 : 3), id); b.rect(Math.round(hx - 3 * k), Math.round(hy - 7.6 * k), Math.round(6 * k), Math.max(1, Math.round(k)), '#e8ffd0', 5, id); }
     b.outline(id); [-1, 1].forEach((sd) => b.put(hx + sd * 1.8 * k + dir * 0.6 * k, hy - 0.6 * k, 'ink', 1, id));
   }
   function king(b, x, y, k, id, t, frog) {
@@ -110,10 +110,11 @@
   function draw(G, w, g, NB) {
     const L = w.L; if (!L) return; const k = g.K, t = w.t, tt = T(w); G.mood.night = 1; G.mood.hour = HOUR;
     // chandeliers: warm pools of light on the floor
-    [[96, 210], [264, 210], [96, 440], [264, 440], [180, 328]].forEach(([x, y], i) => { NB.light(x, y, 58, 3.2); NB.ell(x, y, 5, 4, '#fff0b0', 5, 0, 1); for (let j = 0; j < 6; j++) { const a = j / 6 * TAU + t * 0.3; NB.put(x + Math.cos(a) * 9, y + Math.sin(a) * 6, '#ffe070', 5, 0, 1); } });
+    [[96, 210], [264, 210], [96, 440], [264, 440], [180, 328]].forEach(([x, y], i) => { NB.light(x, y, 60, 2.5); NB.ell(x, y, 5, 4, '#fff0b0', 5, 0, 1); for (let j = 0; j < 6; j++) { const a = j / 6 * TAU + t * 0.3; NB.put(x + Math.cos(a) * 9, y + Math.sin(a) * 6, '#ffe070', 5, 0, 1); } });
     NB.light(LX, LY + 30, 60, 1.4);
     // the dancers, back to front, and the king
-    const D = dancers(L, tt), K = kingAt(L, tt), list = D.map((d) => ({ y: d.y, f: () => { const gq = w.guests[d.id], id = G.id(); guest(NB, d.x, d.y, gq.sp, gq.hat, gq.gown, k * GS, id, t, gq.frog > 0, Math.cos(d.a) > 0 ? 1 : -1); } }));
+    const D = dancers(L, tt), K = kingAt(L, tt), list = D.map((d) => ({ y: d.y, f: () => { const gq = w.guests[d.id], id = G.id(); if (gq.hat === GREEN && !(gq.frog > 0) && !gq.wrong) { const ks = k * GS, on = Math.sin(t * 6 + d.id) > -0.3; NB.ell(d.x, d.y + 4 * ks, 11 * ks, 4.4 * ks, GREEN, (px, py, nx, ny) => (Math.hypot(nx, ny) > 0.74 ? (on ? 5 : 4) : -9), 0, 1); }
+      guest(NB, d.x, d.y, gq.sp, gq.hat, gq.gown, k * GS, id, t, gq.frog > 0, Math.cos(d.a) > 0 ? 1 : -1); } }));
     list.push({ y: K.y, f: () => king(NB, K.x, K.y, k * 1.5, G.id(), t, w.kingFrog) }); list.sort((a, b) => a.y - b.y).forEach((q) => q.f());
     // the spell: a green star with a sparkling trail, lighting what it passes
     const sp = w.spell; if (sp) { sp.trail.forEach((q, i) => NB.rect(Math.round(q.x - 1), Math.round(q.y - 1), 2, 2, i % 2 ? '#d8ffc0' : '#7ae05a', 5, 0, 1)); NB.ell(sp.x, sp.y, 5, 5, '#9aff7a', (px, py, nx, ny) => (Math.hypot(nx, ny) < 0.5 ? 5 : 4), 0, 1); NB.light(sp.x, sp.y, 50, 2); }
