@@ -1,0 +1,23 @@
+{
+  "about": "Numbers and rules the idea loop's scripts read. Why each value was chosen is in ideas/calibration.md (set in setup, 13-14 Dec 2026, on five builds with a known verdict).",
+  "dupe_cut": 0.70,
+  "gameplay": {
+    "rounds": 200,
+    "noise": 0.125,
+    "skill_strong": 1.0,
+    "skill_random": 2.0,
+    "start_fair": 0.5,
+    "harder_min_lost": 0.0,
+    "harder_factor": 1.0,
+    "mix_change": 0.2,
+    "openings_gate": false,
+    "opening_moves": 5,
+    "opening_rounds": 10,
+    "min_reach": 20,
+    "min_moves": 20,
+    "warn_only": ["rounds_differ", "risk_pays"],
+    "risk_choice_gate": true,
+    "first_look_right": 4,
+    "first_look_viewers": 5
+  }
+}

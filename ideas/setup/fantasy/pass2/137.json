@@ -1,0 +1,86 @@
+{
+ "num": 137,
+ "name": "Avalanche Ball",
+ "descriptions": {
+  "premise": "A snow giant throws a snowball from a peak; it grows into an avalanche that must bury the bandit camp and spare the village.",
+  "rule": "Launch a rolling object by swipe; it gathers size on the way; aim so it hits the target zone and avoids the protected zone.",
+  "genre": "Aim-and-launch physics destruction / growing-snowball game"
+ },
+ "searches": [
+  "[extended] game throw giant snowball grows into avalanche bury bandit camp not village",
+  "[extended] game aim a growing snowball roll down mountain destroy enemies avoid village swipe",
+  "[extended] game aim avalanche trigger snow slide from mountain to bury enemies without hitting villagers puzzle physics",
+  "itch.io avalanche snowball game aim throw grows bury enemies avoid village",
+  "Steam game roll snowball down mountain grow destroy village avalanche aim",
+  "Google Play App Store snowball avalanche game swipe launch snowball grows crush village",
+  "Poki CrazyGames snowball avalanche game grow rolling snowball",
+  "Ludum Dare Global Game Jam snowball avalanche grows aim protect village destroy camp",
+  "Flashpoint Flash game snowball roll grows bigger knock down enemies avalanche",
+  "YouTube mobile game launch giant snowball avalanche destroy base gameplay"
+ ],
+ "closest": [
+  {
+   "name": "Snowball Destroyer",
+   "link": "https://www.gamepix.com/play/snowball-destroyer",
+   "core_rule": "Throw Santa's snowball with a power meter, then steer it as it grows smashing objects",
+   "look": "3D whimsical snowy",
+   "same_rule": true,
+   "same_look": false
+  },
+  {
+   "name": "Avalanche (cyril-malec)",
+   "link": "https://cyril-malec.itch.io/avalanche",
+   "core_rule": "Push a snowball that grows by merging and picking up trees, then strike a human settlement for points",
+   "look": "Winter, log cabins",
+   "same_rule": true,
+   "same_look": false
+  },
+  {
+   "name": "snowball effect",
+   "link": "https://westicles.itch.io/snowball-effect",
+   "core_rule": "Roll down a mountain absorbing smaller prey and dodging bigger ones",
+   "look": "HTML5 canvas, dusk snowfield",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Snowball Avalanche",
+   "link": "https://maxmorfix.itch.io/snowball-avalanche",
+   "core_rule": "Roll a snowball down hills with boost (GMTK 2024 jam)",
+   "look": "3D Unity",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Growing a snowball as it rolls and wrecking a settlement is an existing genre (Snowball Destroyer, itch Avalanche, Snow Roll.io, Snowball Evolution). The only new element is aiming the single launch so it hits enemy camp but spares a village, a two-sided target choice, which I did not find in these games.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "new_at_rule_level": false,
+ "closest_game": {
+  "name": "Snowball Destroyer",
+  "link": "https://www.gamepix.com/play/snowball-destroyer",
+  "how_ours_differs": "It is a steered endless runner with a power-meter throw; ours is a one-shot swipe aim where the avalanche must hit the camp and avoid the village."
+ },
+ "games_found": [
+  {
+   "name": "Snowball Destroyer",
+   "link": "https://www.gamepix.com/play/snowball-destroyer",
+   "one_line_rule": "Throw a snowball with a meter, steer it while it grows smashing objects"
+  },
+  {
+   "name": "Avalanche (cyril-malec)",
+   "link": "https://cyril-malec.itch.io/avalanche",
+   "one_line_rule": "Push a growing snowball into a settlement for points"
+  },
+  {
+   "name": "snowball effect",
+   "link": "https://westicles.itch.io/snowball-effect",
+   "one_line_rule": "Roll down a mountain absorbing smaller prey"
+  },
+  {
+   "name": "Snowball Avalanche",
+   "link": "https://maxmorfix.itch.io/snowball-avalanche",
+   "one_line_rule": "Roll a snowball down hills with a booster"
+  }
+ ]
+}

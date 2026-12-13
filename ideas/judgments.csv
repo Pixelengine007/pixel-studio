@@ -1,0 +1,56 @@
+cycle,id,check,test,result,measure,reason
+0,hearsay-v20,gameplay part 1,skill_shows,pass,"mean scores strong 225.7, noisy 223.7, random 28.2 (strong/noisy 1.01, noisy/random 7.92); need >= 1.0 and >= 2.0, strictly rising",setup calibration on a build with a known verdict
+0,hearsay-v20,gameplay part 1,no_simple_plan_wins,pass,"noisy mean 223.7; calm 50.3, sameSide 35.7, sameRhythm 17.6, atOnce 32.1, alwaysWait 23",setup calibration on a build with a known verdict
+0,hearsay-v20,gameplay part 1,it_gets_harder,fail,"noisy lost 0.000 of rounds (need 0.0); failure rate earlier half 0.000, later half 0.000 (need later >= 1.0 x earlier); per step 0: 0/200, 1: 0/200, 2: 0/200, 3: 0/200, 4: 0/200, 5: 0/200, 6: 0/200, 7: 0/200",setup calibration on a build with a known verdict
+0,hearsay-v20,gameplay part 1,start_is_fair,pass,noisy reached step 1 in 1.00 of rounds (need 0.5),setup calibration on a build with a known verdict
+0,hearsay-v20,gameplay part 1 (reported only),rounds_differ,pass,"move mix step 0 vs step 6: 0.31 (need 0.2); distinct openings in 10 seeded rounds: 10 (openings reported, not gated)",setup calibration on a build with a known verdict
+0,hearsay-v20,gameplay part 1 (reported only),risk_pays,fail,no decision with a risky option was recorded; mean score in survived rounds greedy 225.7 vs safe 225.7; survived greedy 1.00 vs safe 1.00,setup calibration on a build with a known verdict
+0,hearsay-v20,gameplay part 1,risk_choice_exists,fail,no decision with a risky option was recorded: the adapter found no risk-or-reward choice in the game,setup calibration on a build with a known verdict
+0,hearsay-v20,gameplay part 2,first look,pass,5 of 5 viewers named control and goal,setup calibration
+0,hearsay-v20,gameplay part 3,defects,pass,no defects,setup calibration
+0,hearsay-v20,gameplay part 4,case against,pass,"its 3 confirmed measures (noisy wins 100%; strong score CV 0.025; strong and noisy 0.9% apart) would also fail approved builds (part4-against-known.md; the third on the reading ""finishes = wins""): notes only",setup calibration
+0,hearsay-v20,gameplay check,verdict,fail,record: fail,right
+0,floor13-dec11,gameplay part 1,skill_shows,pass,"mean scores strong 220, noisy 215.3, random 18.2 (strong/noisy 1.02, noisy/random 11.83); need >= 1.0 and >= 2.0, strictly rising",setup calibration on a build with a known verdict
+0,floor13-dec11,gameplay part 1,no_simple_plan_wins,pass,"noisy mean 215.3; calm 34.9, sameSide 33, sameRhythm 0, atOnce 34.9, alwaysWait 0",setup calibration on a build with a known verdict
+0,floor13-dec11,gameplay part 1,it_gets_harder,pass,"noisy lost 0.030 of rounds (need 0.0); failure rate earlier half 0.003, later half 0.005 (need later >= 1.0 x earlier); per step 0: 0/200, 1: 2/200, 2: 0/198, 3: 1/198, 4: 1/197, 5: 2/196, 6: 0/194",setup calibration on a build with a known verdict
+0,floor13-dec11,gameplay part 1,start_is_fair,pass,noisy reached step 1 in 1.00 of rounds (need 0.5),setup calibration on a build with a known verdict
+0,floor13-dec11,gameplay part 1 (reported only),rounds_differ,pass,"move mix step 0 vs step 6: 1.00 (need 0.2); distinct openings in 10 seeded rounds: 10 (openings reported, not gated)",setup calibration on a build with a known verdict
+0,floor13-dec11,gameplay part 1 (reported only),risk_pays,fail,no decision with a risky option was recorded; mean score in survived rounds greedy 220 vs safe 220; survived greedy 1.00 vs safe 1.00,setup calibration on a build with a known verdict
+0,floor13-dec11,gameplay part 1,risk_choice_exists,fail,no decision with a risky option was recorded: the adapter found no risk-or-reward choice in the game,setup calibration on a build with a known verdict
+0,floor13-dec11,gameplay part 2,first look,pass,5 of 5 viewers named control and goal,setup calibration
+0,floor13-dec11,gameplay part 3,defects,fail,D2 hard-edged pale patch round the moving cage; D4 mixed pixel sizes in the zoom; D9 label collisions,setup calibration
+0,floor13-dec11,gameplay part 4,case against,pass,its 2 confirmed measures (noisy loses 3% < 5%; distinct move-kind sequences 0.48 < 0.5) would also fail approved Night Train and Tanglefoot: notes only,setup calibration
+0,floor13-dec11,gameplay check,verdict,fail,record: fail,right
+0,fistfight-v8,gameplay part 1,skill_shows,pass,"mean scores strong 2422.4, noisy 944.8, random 9.6 (strong/noisy 2.56, noisy/random 98.16); need >= 1.0 and >= 2.0, strictly rising",setup calibration on a build with a known verdict
+0,fistfight-v8,gameplay part 1,no_simple_plan_wins,pass,"noisy mean 944.8; calm 609.5, sameSide 0, sameRhythm 0, atOnce 0, alwaysWait 0",setup calibration on a build with a known verdict
+0,fistfight-v8,gameplay part 1,it_gets_harder,pass,"noisy lost 1.000 of rounds (need 0.0); failure rate earlier half 0.073, later half 0.453 (need later >= 1.0 x earlier); per step 0: 2/200, 1: 3/198, 2: 18/195, 3: 33/177, 4: 67/144, 5: 31/77, 6: 24/46, 7: 9/22",setup calibration on a build with a known verdict
+0,fistfight-v8,gameplay part 1,start_is_fair,pass,noisy reached step 1 in 0.99 of rounds (need 0.5),setup calibration on a build with a known verdict
+0,fistfight-v8,gameplay part 1 (reported only),rounds_differ,fail,"move mix step 0 vs step 11: 0.04 (need 0.2); distinct openings in 10 seeded rounds: 1 (openings reported, not gated)",setup calibration on a build with a known verdict
+0,fistfight-v8,gameplay part 1 (reported only),risk_pays,fail,mean score in survived rounds greedy 2422.4 vs safe None; survived greedy 1.00 vs safe 0.00,setup calibration on a build with a known verdict
+0,fistfight-v8,gameplay part 1,risk_choice_exists,pass,a decision with a risky option was recorded,setup calibration on a build with a known verdict
+0,fistfight-v8,gameplay part 2,first look,pass,5 of 5 viewers named control and goal,setup calibration
+0,fistfight-v8,gameplay part 3,defects,pass,D9 overlapping callouts: on the fix list,setup calibration
+0,fistfight-v8,gameplay part 4,case against,pass,"""a wall"" (one step >50% noisy failures, 0.522) fails this approved build itself: note only",setup calibration
+0,fistfight-v8,gameplay check,verdict,pass,record: pass,right
+0,nighttrain-toy2,gameplay part 1,skill_shows,pass,"mean scores strong 158.7, noisy 155.6, random 62.5 (strong/noisy 1.02, noisy/random 2.49); need >= 1.0 and >= 2.0, strictly rising",setup calibration on a build with a known verdict
+0,nighttrain-toy2,gameplay part 1,no_simple_plan_wins,pass,"noisy mean 155.6; calm 140.1, sameSide 19.6, sameRhythm 0, atOnce 89.2, alwaysWait 0",setup calibration on a build with a known verdict
+0,nighttrain-toy2,gameplay part 1,it_gets_harder,pass,"noisy lost 0.035 of rounds (need 0.0); failure rate earlier half 0.000, later half 0.027 (need later >= 1.0 x earlier); per step 0: 0/200, 1: 7/200, 2: 0/63",setup calibration on a build with a known verdict
+0,nighttrain-toy2,gameplay part 1,start_is_fair,pass,noisy reached step 1 in 1.00 of rounds (need 0.5),setup calibration on a build with a known verdict
+0,nighttrain-toy2,gameplay part 1 (reported only),rounds_differ,pass,"move mix step 0 vs step 2: 0.52 (need 0.2); distinct openings in 10 seeded rounds: 10 (openings reported, not gated)",setup calibration on a build with a known verdict
+0,nighttrain-toy2,gameplay part 1 (reported only),risk_pays,fail,mean score in survived rounds greedy 159.0 vs safe 159.9; survived greedy 0.99 vs safe 0.99,setup calibration on a build with a known verdict
+0,nighttrain-toy2,gameplay part 1,risk_choice_exists,pass,a decision with a risky option was recorded,setup calibration on a build with a known verdict
+0,nighttrain-toy2,gameplay part 2,first look,pass,5 of 5 viewers named control and goal,setup calibration
+0,nighttrain-toy2,gameplay part 3,defects,pass,D5 grey-box shapes: on the fix list,setup calibration
+0,nighttrain-toy2,gameplay part 4,case against,pass,"no measure confirmed (round 31 s, 73.5% noisy wins without a grab, 1.5% same sequences)",setup calibration
+0,nighttrain-toy2,gameplay check,verdict,pass,record: pass,right
+0,tanglefoot-toy3,gameplay part 1,skill_shows,pass,"mean scores strong 470, noisy 344.9, random 126.0 (strong/noisy 1.36, noisy/random 2.74); need >= 1.0 and >= 2.0, strictly rising",setup calibration on a build with a known verdict
+0,tanglefoot-toy3,gameplay part 1,no_simple_plan_wins,pass,"noisy mean 344.9; calm 280, sameSide 0, sameRhythm 0, atOnce 280, alwaysWait 0",setup calibration on a build with a known verdict
+0,tanglefoot-toy3,gameplay part 1,it_gets_harder,pass,"noisy lost 0.005 of rounds (need 0.0); failure rate earlier half 0.000, later half 0.002 (need later >= 1.0 x earlier); per step 0: 0/200, 1: 0/200, 2: 0/200, 3: 1/200, 4: 0/200, 5: 0/200",setup calibration on a build with a known verdict
+0,tanglefoot-toy3,gameplay part 1,start_is_fair,pass,noisy reached step 1 in 1.00 of rounds (need 0.5),setup calibration on a build with a known verdict
+0,tanglefoot-toy3,gameplay part 1 (reported only),rounds_differ,pass,"move mix step 0 vs step 5: 0.50 (need 0.2); distinct openings in 10 seeded rounds: 1 (openings reported, not gated)",setup calibration on a build with a known verdict
+0,tanglefoot-toy3,gameplay part 1 (reported only),risk_pays,fail,mean score in survived rounds greedy 230 vs safe 200; survived greedy 1.00 vs safe 1.00,setup calibration on a build with a known verdict
+0,tanglefoot-toy3,gameplay part 1,risk_choice_exists,pass,a decision with a risky option was recorded,setup calibration on a build with a known verdict
+0,tanglefoot-toy3,gameplay part 2,first look,pass,5 of 5 viewers named control and goal,setup calibration
+0,tanglefoot-toy3,gameplay part 3,defects,pass,"D5 NO ART YET label, D9 end text over giants: on the fix list",setup calibration
+0,tanglefoot-toy3,gameplay part 4,case against,pass,noisy loses 0.5% < 5% and identical nights fail this approved build itself: notes only,setup calibration
+0,tanglefoot-toy3,gameplay check,verdict,pass,record: pass,right

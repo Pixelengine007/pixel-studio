@@ -1,0 +1,71 @@
+{
+ "num": 103,
+ "name": "Frog Spell",
+ "descriptions": {
+  "premise": "A wizard at a royal ball turns dancing guests into frogs; the king is among the dancers.",
+  "rule": "Swipe to throw a spell at moving targets, hit only those with a marked trait (green hat); misses bounce around the room and can hit a forbidden target.",
+  "genre": "Selective-target throw/launch with ricochet (hit-these-not-those)."
+ },
+ "searches": [
+  "game turn guests into frogs spell throw wizard party king frog",
+  "game swipe to cast spell at selected targets only, avoid hitting innocent, bouncing projectile ricochet",
+  "itch.io frog spell game transform people into frogs throw",
+  "Poki CrazyGames game turn only the right people into frogs, wrong target penalty swipe aim",
+  "Steam game wizard ballroom polymorph guests frog ricochet spell bounce walls puzzle",
+  "Google Play app store game witch transform frog tap target ballroom dancing guests hat colour",
+  "Flash game shoot magic at people in crowd turn bad ones into frogs avoid king",
+  "itch.io swipe to throw potion spell at party guests identify by hat colour don't hit royalty"
+ ],
+ "closest": [
+  {
+   "name": "Sorcerer's Snafu",
+   "link": "https://devguybry.itch.io/sorcerers-snafu",
+   "core_rule": "Move with arrows, cast curses (turn villagers into frogs, make them fly, compliment them) within range, switch spells",
+   "look": "pixel art, moody purple",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Frog Magic",
+   "link": "https://kell-karasek.itch.io/frog-magic",
+   "core_rule": "Top-down shooter as a frog girl escaping a lab with tongue and magic",
+   "look": "cute hand-drawn 2D",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Frogzard",
+   "link": "https://memeric.itch.io/frogzard",
+   "core_rule": "Platformer as a frog casting three spells in order",
+   "look": "pixel art 2D",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Turning people into frogs by spell is an old trope and Sorcerer's Snafu does it as its core verb. Hit-the-right-targets-not-the-wrong-ones throwing is a very common casual pattern (e.g. Hit/Don't-hit flick games), and bouncing projectiles are standard (Peggle-likes). A reviewer could say this is just that pattern reskinned. But no found game combines swipe-thrown bouncing spells with picking targets by a trait among dancers where the miss endangers a forbidden target.",
+ "label": "nothing found",
+ "verdict": "keep",
+ "new_at_rule_level": true,
+ "closest_game": {
+  "name": "Sorcerer's Snafu",
+  "link": "https://devguybry.itch.io/sorcerers-snafu",
+  "how_ours_differs": "It is a range-cast fighting game; ours is a swiped, bouncing throw where choosing who to hit by hat and risking the king is the decision."
+ },
+ "games_found": [
+  {
+   "name": "Sorcerer's Snafu",
+   "link": "https://devguybry.itch.io/sorcerers-snafu",
+   "one_line_rule": "cast curses that turn villagers into frogs in melee range"
+  },
+  {
+   "name": "Frog Magic",
+   "link": "https://kell-karasek.itch.io/frog-magic",
+   "one_line_rule": "frog girl top-down shooter with magic"
+  },
+  {
+   "name": "Frogzard",
+   "link": "https://memeric.itch.io/frogzard",
+   "one_line_rule": "frog wizard platformer with cycling spells"
+  }
+ ]
+}

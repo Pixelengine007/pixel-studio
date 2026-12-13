@@ -1,0 +1,81 @@
+{
+ "num": 104,
+ "name": "Hedgehog Bowling",
+ "descriptions": {
+  "premise": "A curled-up hedgehog is the bowling ball against balloon monsters stealing cake.",
+  "rule": "Swipe to roll a ball-shaped animal down a lane to knock/pop targets before they escape.",
+  "genre": "Bowling / physics launcher with a deadline."
+ },
+ "searches": [
+  "hedgehog bowling game roll hedgehog ball pop balloons",
+  "hedgehog curled ball launcher game knock down enemies physics mobile",
+  "itch.io hedgehog bowling game jam",
+  "game spiky hedgehog ball rolls down lane knock over balloons enemies steal cake",
+  "Poki CrazyGames bowling game animal as ball swipe to roll",
+  "Steam Google Play hedgehog bowling ball strike game spiky",
+  "YouTube mobile game gameplay hedgehog ball bowling strike balloons",
+  "itch.io animal ball bowling physics game pins are monsters hedgehog armadillo roll"
+ ],
+ "closest": [
+  {
+   "name": "DogBowling",
+   "link": "https://elisenaps.itch.io/dogbowling",
+   "core_rule": "Bowl a spherical dog at monsters, curve it, avoid fireballs; two-minute pixel-art jam game",
+   "look": "pixel art dungeon as bowling alley",
+   "same_rule": true,
+   "same_look": false
+  },
+  {
+   "name": "Bowling Monsters",
+   "link": "https://jotaxd.itch.io/bowling-monsters",
+   "core_rule": "Pins turned monsters; throw the bowling ball at them",
+   "look": "simple 2D",
+   "same_rule": true,
+   "same_look": false
+  },
+  {
+   "name": "Bowling Defense",
+   "link": "https://bryengx.itch.io/bowling-defense",
+   "core_rule": "Knock down advancing pins with balls before they reach you",
+   "look": "3D",
+   "same_rule": true,
+   "same_look": false
+  }
+ ],
+ "case_against": "DogBowling already rolls a living animal as a ball at monsters in pixel art, and several jam games bowl balls at monster pins. Hedgehog here is only a skin, and popping targets before they leave is a timer on a standard bowling launcher.",
+ "label": "same rule, new premise, no twist that changes decisions",
+ "verdict": "keep",
+ "new_at_rule_level": false,
+ "closest_game": {
+  "name": "DogBowling",
+  "link": "https://elisenaps.itch.io/dogbowling",
+  "how_ours_differs": "Hedgehog/balloon/cake setting and a leaving-with-cake deadline; the rule (roll animal-ball at monster targets) is the same, so it is a reskin."
+ },
+ "games_found": [
+  {
+   "name": "DogBowling",
+   "link": "https://elisenaps.itch.io/dogbowling",
+   "one_line_rule": "roll a spherical dog at monsters in a bowling-alley dungeon"
+  },
+  {
+   "name": "Bowling Monsters",
+   "link": "https://jotaxd.itch.io/bowling-monsters",
+   "one_line_rule": "throw a bowling ball at monster pins"
+  },
+  {
+   "name": "Bowling Defense",
+   "link": "https://bryengx.itch.io/bowling-defense",
+   "one_line_rule": "knock down advancing pins with balls"
+  },
+  {
+   "name": "Hedgehog Launch 2",
+   "link": "https://www.seeles.ai/games/casual/hedgehog-launch-2",
+   "one_line_rule": "slingshot a hedgehog upward collecting coins"
+  },
+  {
+   "name": "Hedgehog Balloon Race",
+   "link": "https://apps.apple.com/us/app/id1498247594",
+   "one_line_rule": "swipe to keep a balloon from popping on hedgehogs"
+  }
+ ]
+}

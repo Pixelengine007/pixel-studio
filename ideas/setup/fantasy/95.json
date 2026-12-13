@@ -1,0 +1,78 @@
+{
+ "num": 95,
+ "name": "Runaway Wheel",
+ "descriptions": {
+  "premise": "A fair's big wheel breaks loose and rolls through a town toward a river.",
+  "rule": "Shift passenger weight (lean) to steer a rolling wheel away from the river and obstacles; indirect steering of a heavy object.",
+  "genre": "Physics steering / endless avoider"
+ },
+ "searches": [
+  "runaway ferris wheel rolling through town game steer",
+  "lean passengers to steer rolling wheel balance game itch.io",
+  "rolling giant wheel physics game steer by shifting weight avoid obstacles",
+  "ferris wheel escapes rolls downhill game physics passengers cabins lean",
+  "out of control ferris wheel rolling game Steam OR itch.io OR Newgrounds"
+ ],
+ "closest": [
+  {
+   "name": "People Wheel",
+   "link": "https://apps.apple.com/us/app/id1544301174",
+   "core_rule": "Pick up people to build a giant human wheel, tap-hold to roll through obstacles",
+   "look": "Hyper-casual 3D",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Wheel to Heaven",
+   "link": "https://aokutor.itch.io/wheel-to-heaven",
+   "core_rule": "Rotate a ferris wheel with A/D, dodge lightning by moving cabins, keep crowd happy",
+   "look": "Carnival-themed jam game",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Rolling Wheel",
+   "link": "https://apps.apple.com/be/app/rolling-wheel/id6755328602",
+   "core_rule": "One-touch steering of a rolling wheel through traffic, endless",
+   "look": "Arcade",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Steering a rolling thing around obstacles by one-touch input is a generic arcade genre (Rolling Wheel, Wheel Avoid, People Wheel), and ferris-wheel jam games exist (Wheel to Heaven, Perish Wheel). Leaning to steer is just indirect steering. No game found with a loose ferris wheel rolling through a town steered by passenger lean.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "new_at_rule_level": true,
+ "closest_game": {
+  "name": "Wheel to Heaven",
+  "link": "https://aokutor.itch.io/wheel-to-heaven",
+  "how_ours_differs": "There the wheel stays fixed and you spin it; ours rolls across a town and you steer its path by leaning passengers."
+ },
+ "games_found": [
+  {
+   "name": "Wheel to Heaven",
+   "link": "https://aokutor.itch.io/wheel-to-heaven",
+   "one_line_rule": "Spin a ferris wheel to dodge lightning"
+  },
+  {
+   "name": "Perish Wheel",
+   "link": "https://mechanical-duck.itch.io/perish-wheel",
+   "one_line_rule": "Survive disasters on a spinning ferris wheel"
+  },
+  {
+   "name": "People Wheel",
+   "link": "https://apps.apple.com/us/app/id1544301174",
+   "one_line_rule": "Build and roll a human wheel through obstacles"
+  },
+  {
+   "name": "Rolling Wheel",
+   "link": "https://apps.apple.com/be/app/rolling-wheel/id6755328602",
+   "one_line_rule": "Steer a rolling wheel through traffic"
+  },
+  {
+   "name": "Wheel Avoid",
+   "link": "https://alperen-uzun.itch.io/wheel-avoid",
+   "one_line_rule": "Hold to spin/release to stop, avoid obstacles"
+  }
+ ]
+}

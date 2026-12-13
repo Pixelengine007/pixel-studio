@@ -1,0 +1,78 @@
+{
+ "num": 137,
+ "name": "Avalanche Ball",
+ "descriptions": {
+  "premise": "A snow giant throws a snowball from a peak that becomes an avalanche, burying bandits and not the village.",
+  "rule": "Aim and throw (swipe) once; the ball grows as it rolls, so choose angle and power so the avalanche hits the camp and misses the village.",
+  "genre": "Physics launcher / aim-and-fling puzzle (Angry Birds-like)"
+ },
+ "searches": [
+  "snowball grows into avalanche game aim bury camp not village",
+  "roll snowball down mountain grow bigger destroy village game",
+  "avalanche game throw snowball swipe aim itch.io Poki CrazyGames",
+  "launch snowball cause avalanche bury enemy camp spare village physics puzzle game",
+  "trigger avalanche aim slope destroy targets level-based puzzle game"
+ ],
+ "closest": [
+  {
+   "name": "Avalanche (cyril-malec)",
+   "link": "https://cyril-malec.itch.io/avalanche",
+   "core_rule": "Steer a snowball rolling down a hill toward a village; stay small by hitting trees so you do not destroy it",
+   "look": "3D Unity",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Snowball Avalanche",
+   "link": "https://maxmorfix.itch.io/snowball-avalanche",
+   "core_rule": "Snowball grows by merging and picking up trees; bigger does more damage to the settlement",
+   "look": "Not described",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Something About a Snowball",
+   "link": "https://hergusbergus.itch.io/something-about-a-snowball",
+   "core_rule": "Roll a growing snowball down a slope (jam game)",
+   "look": "Not described",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Snowball-grows-as-it-rolls is an old, common mechanic (Snowball Evolution, Snow Grow, many jam games), and the village-versus-camp choice is there in cyril-malec's Avalanche (do not destroy the village) and Snowball Avalanche (destroy the settlement). Aim-and-fling physics launchers are a crowded genre. I did not find one where a single thrown ball becomes an avalanche aimed at enemies while sparing a village.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "new_at_rule_level": true,
+ "closest_game": {
+  "name": "Avalanche (cyril-malec)",
+  "link": "https://cyril-malec.itch.io/avalanche",
+  "how_ours_differs": "That game is continuous steering of a rolling ball to avoid the village; ours is one aimed throw with a good target (camp) and a bad one (village) to choose between."
+ },
+ "games_found": [
+  {
+   "name": "Avalanche (cyril-malec)",
+   "link": "https://cyril-malec.itch.io/avalanche",
+   "one_line_rule": "Steer snowball, keep small, avoid destroying village"
+  },
+  {
+   "name": "Snowball Avalanche",
+   "link": "https://maxmorfix.itch.io/snowball-avalanche",
+   "one_line_rule": "Grow snowball to damage settlement"
+  },
+  {
+   "name": "Something About a Snowball",
+   "link": "https://hergusbergus.itch.io/something-about-a-snowball",
+   "one_line_rule": "Roll a growing snowball downhill"
+  },
+  {
+   "name": "Snowball Evolution",
+   "link": "https://www.crazygames.com/game/snowball-evolution",
+   "one_line_rule": "Roll and grow a snowball through levels"
+  },
+  {
+   "name": "Avalanche (mek2)",
+   "link": "https://mek2.itch.io/avalanche",
+   "one_line_rule": "Snowball launcher to solve puzzles up a mountain"
+  }
+ ]
+}

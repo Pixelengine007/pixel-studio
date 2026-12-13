@@ -1,0 +1,88 @@
+{
+ "num": 103,
+ "name": "Frog Spell",
+ "descriptions": {
+  "premise": "A wizard flings frog spells at dancing ball guests; only green hats should be turned, a miss may hit the king.",
+  "rule": "Swipe-throw a projectile at moving targets, only those with one attribute are valid, misses ricochet and can hit a protected target.",
+  "genre": "Ricochet shooter / avoid-the-innocent aim puzzle"
+ },
+ "searches": [
+  "[extended] game turn dancing guests into frogs spell only green hats, miss bounces and hits king",
+  "[extended] swipe throw at moving crowd target only the marked ones, ricochet misses hit innocent, avoid hitting friendlies mobile game",
+  "frog spell game wizard turn people into frogs puzzle",
+  "itch.io turn guests into frogs ballroom spell ricochet game jam",
+  "Steam ricochet shooter avoid hitting innocents bounce shots hit only the targets",
+  "Google Play swipe shoot bouncing bullets kill only enemies spare civilians puzzle",
+  "App Store ricochet puzzle shoot target not hostage bounce shot",
+  "Poki shoot only the right characters bounce innocents game",
+  "CrazyGames wizard spell transform frog crowd party game",
+  "Ludum Dare frog transformation spell guests king throw game",
+  "Global Game Jam turn people into frogs wizard party game",
+  "Flashpoint flash game ricochet shoot bad guys not good guys bounce shot",
+  "YouTube mobile game turn dancing people into frogs spell throw",
+  "[extended] hyper-casual swipe to shoot, hit enemy with specific color/hat, bystanders must not be hit, bullets bounce off walls",
+  "game aim spell at party guests identify by clue, wrong guest turned, curse thrown ricochet"
+ ],
+ "closest": [
+  {
+   "name": "Ricochet Kills (GamePix / Addicting Games)",
+   "link": "https://www.gamepix.com/play/ricochet-kills",
+   "core_rule": "Clear all criminals with limited bouncing bullets that pierce targets; static levels; innocents not confirmed",
+   "look": "2D puzzle, metal beams",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Mr Ricochet (iOS)",
+   "link": "https://apps.apple.com/us/app/mr-ricochet/id1467891191",
+   "core_rule": "Aim precisely to take down bad guys in puzzle levels, three stars per level; innocent rules not stated",
+   "look": "cartoon",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Ritual of Ribbit",
+   "link": "https://manabreak.itch.io/ritual-of-ribbit",
+   "core_rule": "Platformer about spellcasting frogs",
+   "look": "2D pixel art",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Bouncing-shot puzzle shooters (Ricochet Kills series, Mr Bullet, Mr Ricochet) are a huge category and ones with 'don't hit the hostage/innocent' constraints are common in that genre, so ricochet-at-targets is not new. I could not confirm any of them has a moving dancing crowd where validity is an attribute (hat colour) and the stray bounce can hit a specific protected VIP, and could not open Mr Bullet's page to check its innocents (blocked). No frog-transformation party game found; frog hits were only platformers/other genres.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "new_at_rule_level": false,
+ "closest_game": {
+  "name": "Ricochet Kills",
+  "link": "https://www.gamepix.com/play/ricochet-kills",
+  "how_ours_differs": "Ricochet Kills is static limited-bullet puzzle levels; ours has moving crowd targets picked by an attribute, a swipe-thrown spell, and a ricochet that can hit the king, so the player decides which guest and which angle in real time."
+ },
+ "games_found": [
+  {
+   "name": "Ricochet Kills",
+   "link": "https://www.gamepix.com/play/ricochet-kills",
+   "one_line_rule": "Bounce bullets to clear all criminals in few shots."
+  },
+  {
+   "name": "Mr Ricochet",
+   "link": "https://apps.apple.com/us/app/mr-ricochet/id1467891191",
+   "one_line_rule": "Aim bouncing shots to take down bad guys per level."
+  },
+  {
+   "name": "Bouncy Bullet",
+   "link": "https://gamepix.com/play/bouncy-bullet",
+   "one_line_rule": "Physics puzzle of bouncing bullets (details not opened)."
+  },
+  {
+   "name": "Ritual of Ribbit",
+   "link": "https://manabreak.itch.io/ritual-of-ribbit",
+   "one_line_rule": "Platformer about spellcasting frogs."
+  },
+  {
+   "name": "Magic Frog",
+   "link": "https://store.steampowered.com/app/3531180/Magic_Frog",
+   "one_line_rule": "Broomstick side-scroller shooter as a frog sorcerer apprentice."
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "num": 51,
+ "name": "Firework Hop",
+ "descriptions": {
+  "premise": "A rider on a firework rocket in the night sky, leaping between rockets.",
+  "rule": "Tap to leap from the rocket you ride (fuse burning, it will burst) to the next rocket before yours explodes; climb as high as possible; timing and choice of next rocket are the decisions, the fuse pushes back.",
+  "genre": "One-tap vertical hopper (Doodle Jump / Icy Tower style with expiring platforms)"
+ },
+ "searches": [
+  "game ride firework rocket jump between rockets before it explodes",
+  "hop between exploding fireworks climb night sky tap game itch.io",
+  "jump from platform to platform before it explodes timer endless vertical climber mobile game",
+  "\"Firework Hop\" game",
+  "jump from rocket to rocket flying upward endless tap game rockets explode timer Google Play"
+ ],
+ "closest": [
+  {
+   "name": "Firecracker Climb",
+   "link": "https://superdude23.itch.io/firecracker-climb",
+   "core_rule": "Flappy-style: D/A jump forward/back with firecrackers up a mountain, dodge pillars",
+   "look": "Not described; jam-style screenshots",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Firework Jumper",
+   "link": "https://rawg.io/games/firework-jumper",
+   "core_rule": "Platformer; double jump fires a projectile, resets on hit",
+   "look": "2D black-and-white pixel art",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Rocket Rush",
+   "link": "https://two-flying-cats.itch.io/rocket-rush",
+   "core_rule": "Jump as high as you can; fireworks launch from below and destroy platforms after New Year",
+   "look": "Cute 2D animal characters",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Hopping upward between short-lived platforms is a well-worn genre (Doodle Jump, Icy Tower, crumbling-platform climbers), and several itch games combine fireworks with jumping upward (Rocket Rush, Firework Jumper, Firecracker Climb). A rocket-as-platform with a fuse is a reskin of timed platforms. I did not find a game where the platforms are rockets you ride and must leave before they burst.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "new_at_rule_level": true,
+ "closest_game": {
+  "name": "Rocket Rush",
+  "link": "https://two-flying-cats.itch.io/rocket-rush",
+  "how_ours_differs": "Rocket Rush has you outjump rising fireworks on static platforms; ours makes the firework itself the vehicle with a fuse, and you must leap from one to the next."
+ },
+ "games_found": [
+  {
+   "name": "Rocket Rush",
+   "link": "https://two-flying-cats.itch.io/rocket-rush",
+   "one_line_rule": "Jump high; fireworks from below destroy platforms"
+  },
+  {
+   "name": "Firework Jumper",
+   "link": "https://rawg.io/games/firework-jumper",
+   "one_line_rule": "Climb a city platformer, double jump shoots"
+  },
+  {
+   "name": "Firecracker Climb",
+   "link": "https://superdude23.itch.io/firecracker-climb",
+   "one_line_rule": "Flappy-style jumps up a mountain with firecrackers"
+  },
+  {
+   "name": "Firework Rush",
+   "link": "https://celiapplepi.itch.io/firework-rush",
+   "one_line_rule": "Click speed sets upward speed; steer lanes as a firework"
+  }
+ ]
+}

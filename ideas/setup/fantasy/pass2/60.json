@@ -1,0 +1,95 @@
+{
+ "num": 60,
+ "name": "Rocking Chair Pilot",
+ "descriptions": {
+  "premise": "Grandma's rocking chair flies over a village when rocked.",
+  "rule": "Tap in rhythm to build swing amplitude of a vehicle, which lifts it; too much swing flips and crashes it.",
+  "genre": "One-button steer-and-fly / momentum rhythm casual"
+ },
+ "searches": [
+  "game flying rocking chair grandma rock to fly over village",
+  "[extended] tap rhythm to rock and swing vehicle higher, too much swing flips it, one-button game",
+  "one-button flying game rhythm tapping momentum pendulum steer and fly casual mobile",
+  "[extended] itch.io rocking chair flying game jam",
+  "Steam rocking chair flying physics game grandma",
+  "Google Play tap to rock swing pendulum flying game rhythm",
+  "App Store rocking chair game fly tap rhythm",
+  "Poki game swing rock to fly tap timing momentum",
+  "CrazyGames rocking chair flying game",
+  "Ludum Dare rocking chair flying game tilt balance flip",
+  "Global Game Jam rocking chair game fly",
+  "Flashpoint flash game rocking chair fly swing",
+  "YouTube gameplay flying rocking chair game rock to fly",
+  "[extended] game build swing amplitude by timing taps, too high swing flips over, launch flying",
+  "\"rocking chair\" flying game tap to rock \"flip\" physics browser",
+  "Swing Copters tap alternate direction swinging gameplay rule",
+  "rhythm rocking to fly game old lady chair flies"
+ ],
+ "closest": [
+  {
+   "name": "Flying Chairs (iOS)",
+   "link": "https://apps.apple.com/gm/app/flying-chairs/id6444367663",
+   "core_rule": "Spin/tap to launch a flying chair into the sky; listing says 'How fast can you spin', details sparse",
+   "look": "not described",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Chair Spinning Simulator (Steam)",
+   "link": "https://store.steampowered.com/app/1763590",
+   "core_rule": "Spin a chair to build speed, then blast off into space in 60 s, upgrade between runs",
+   "look": "not confirmed",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Rocket Lawnchair",
+   "link": "https://jitspoe.itch.io/rocketlawnchair",
+   "core_rule": "Keep a thruster-powered lawnchair airborne as long as possible; thrusters on keys",
+   "look": "3D low-poly",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "A flying chair is an established joke premise (Flying Chairs, Rocket Lawnchair, Project Rocket Chair, Chair Spinning Simulator), and one-button 'swing/pendulum to move' controls exist (Swing Copters, Stickman Hook). I found no game where rhythmic tapping builds rocking amplitude that lifts the chair with a flip-over risk, but the pieces are all familiar. Rocking-chair-specific search results only returned Rocking Chair Farmer (a farming game, unrelated rule).",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "new_at_rule_level": true,
+ "closest_game": {
+  "name": "Flying Chairs",
+  "link": "https://apps.apple.com/gm/app/flying-chairs/id6444367663",
+  "how_ours_differs": "Flying Chairs is a tap-to-launch chair; ours is a rhythm-amplitude rule where timing builds lift and over-rocking flips the chair, so the player decides how hard to push each beat."
+ },
+ "games_found": [
+  {
+   "name": "Flying Chairs",
+   "link": "https://apps.apple.com/gm/app/flying-chairs/id6444367663",
+   "one_line_rule": "Tap to send a spinning flying chair skyward."
+  },
+  {
+   "name": "Chair Spinning Simulator",
+   "link": "https://store.steampowered.com/app/1763590",
+   "one_line_rule": "Spin a chair for speed, blast off, upgrade."
+  },
+  {
+   "name": "Rocket Lawnchair",
+   "link": "https://jitspoe.itch.io/rocketlawnchair",
+   "one_line_rule": "Thruster lawnchair, stay airborne."
+  },
+  {
+   "name": "Project Rocket Chair",
+   "link": "https://edgarsbgames.itch.io/projectrocketchair",
+   "one_line_rule": "Rotate and fire a chair booster through 10 physics levels."
+  },
+  {
+   "name": "Rocking Chair Farmer",
+   "link": "https://ropy.itch.io/rocking-chair-farmer-mini-jame-gem",
+   "one_line_rule": "Farm 1000 coins while dodging bugs, rest in a rocking chair."
+  },
+  {
+   "name": "Swing Copters",
+   "link": "https://en.wikipedia.org/wiki/Swing_Copters",
+   "one_line_rule": "Tap to switch swing direction of a propeller-hat character through gates."
+  }
+ ]
+}

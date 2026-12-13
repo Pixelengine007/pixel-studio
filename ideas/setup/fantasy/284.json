@@ -1,0 +1,78 @@
+{
+ "num": 284,
+ "name": "China Shop",
+ "descriptions": {
+  "premise": "An invisible elephant in a china shop; things shatter around an apparently empty space.",
+  "rule": "Move through shop aisles to the teapot without brushing fragile objects; planning a safe path around breakables (stealth/avoidance); objects you touch break.",
+  "genre": "Sneak / careful-navigation avoider"
+ },
+ "searches": [
+  "invisible elephant china shop game",
+  "bull in a china shop game avoid breaking things reach goal stealth",
+  "invisible character sneaking through shop objects break when you touch them game",
+  "elephant china shop game you are the elephant careful not to break anything",
+  "invisible player objects fall and break when touched stealth reverse game itch.io jam"
+ ],
+ "closest": [
+  {
+   "name": "Elephant in the China Shop",
+   "link": "https://lounge-dev-knights.itch.io/gameoff-2022",
+   "core_rule": "Place bait items to lure the elephant, click cupboards to stop it; broken china shrinks budget",
+   "look": "2D cartoon maze",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Porzelfant",
+   "link": "https://rawg.io/games/porzelfant",
+   "core_rule": "You are the shopkeeper clearing the way by clicking to stop an elephant smashing porcelain",
+   "look": "Small tile-based cute",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Bull in a China Shop (milk9111)",
+   "link": "https://milk9111.itch.io/bull-in-a-china-shop",
+   "core_rule": "Grid puzzle: bull slides along lanes to the exit",
+   "look": "Simple 2D",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "The elephant/bull in a china shop premise is used in many jam games, and carefully moving a large clumsy thing past breakables is a common avoidance theme (Bull Bros, China Mahler). The invisibility twist is mostly presentation. Still, every game found has you as the shopkeeper, a lure player, or a rampager, none as a careful invisible elephant.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "new_at_rule_level": true,
+ "closest_game": {
+  "name": "Elephant in the China Shop",
+  "link": "https://lounge-dev-knights.itch.io/gameoff-2022",
+  "how_ours_differs": "There you manage a visible elephant from outside with lures; ours you are the elephant sneaking to the teapot, and the wrecks are the only sign of you."
+ },
+ "games_found": [
+  {
+   "name": "Elephant in the China Shop",
+   "link": "https://lounge-dev-knights.itch.io/gameoff-2022",
+   "one_line_rule": "Lure an elephant with items to limit breakage"
+  },
+  {
+   "name": "Porzelfant",
+   "link": "https://rawg.io/games/porzelfant",
+   "one_line_rule": "Click to clear the way before an elephant smashes porcelain"
+  },
+  {
+   "name": "Bull in a China Shop",
+   "link": "https://milk9111.itch.io/bull-in-a-china-shop",
+   "one_line_rule": "Slide a bull along lanes to the exit"
+  },
+  {
+   "name": "Invisible Elephant",
+   "link": "https://artless.itch.io/invisible-elephant",
+   "one_line_rule": "Short box-testing puzzle game, about 10 levels"
+  },
+  {
+   "name": "ELE RAMPAGE",
+   "link": "https://store.steampowered.com/app/1755130/ELE_RAMPAGE/",
+   "one_line_rule": "Play an angry elephant smashing killer robots"
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "num": 60,
+ "name": "Rocking Chair Pilot",
+ "descriptions": {
+  "premise": "Grandma's rocking chair flies over a village when rocked.",
+  "rule": "Tap in rhythm to build rocking swing that lifts the chair; rocking too hard flips it.",
+  "genre": "Rhythm-timing flight / one-button physics"
+ },
+ "searches": [
+  "rocking chair flies game rock rhythm tap",
+  "flying grandma rocking chair game itch.io",
+  "rocking chair flying physics game rock back and forth to fly",
+  "game pilot a rocking chair itch.io OR Steam OR CrazyGames",
+  "swing momentum game rhythm tap to swing player flips if too hard flying old lady"
+ ],
+ "closest": [
+  {
+   "name": "Rocket Lawnchair",
+   "link": "https://jitspoe.itch.io/rocketlawnchair",
+   "core_rule": "Physics sim: four thrusters on a rocket lawnchair, keep it airborne, fuel upgrades",
+   "look": "3D low-poly",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Project Rocket Chair",
+   "link": "https://edgarsbgames.itch.io/projectrocketchair",
+   "core_rule": "HTML5: rotate with A/D, space fires the chair's booster across 10 levels",
+   "look": "Not described",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Swing Copters",
+   "link": "https://www.mobygames.com/game/ipad/swing-copters",
+   "core_rule": "Tap to switch swing direction of a propeller-hat character through gaps",
+   "look": "Retro pixel mobile",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Flying furniture exists (rocket lawnchair, rocket chair games), and tap-to-swing flight is Swing Copters' rule. A game titled Rocking Pilot is listed on RAWG, but I could not read its description. Rhythmic tapping that builds momentum with a flip risk resembles swing-physics games.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "new_at_rule_level": true,
+ "closest_game": {
+  "name": "Project Rocket Chair",
+  "link": "https://edgarsbgames.itch.io/projectrocketchair",
+  "how_ours_differs": "Theirs flies a chair by rocket booster and rotation; ours has no engine and lifts by rhythmic rocking with a too-hard flip. Caveat: a RAWG entry called Rocking Pilot could not be checked."
+ },
+ "games_found": [
+  {
+   "name": "Rocket Lawnchair",
+   "link": "https://jitspoe.itch.io/rocketlawnchair",
+   "one_line_rule": "Fly a thruster-powered lawnchair as long as possible"
+  },
+  {
+   "name": "Project Rocket Chair",
+   "link": "https://edgarsbgames.itch.io/projectrocketchair",
+   "one_line_rule": "Rotate and fire a chair's booster through 10 levels"
+  },
+  {
+   "name": "Swing Copters",
+   "link": "https://www.mobygames.com/game/ipad/swing-copters",
+   "one_line_rule": "Tap to swing a propeller-hat character through gaps"
+  },
+  {
+   "name": "Rocking Pilot (RAWG listing, unread)",
+   "link": "https://rawg.io/games/rocking-pilot/suggestions",
+   "one_line_rule": "Listing found but rules not readable"
+  }
+ ]
+}

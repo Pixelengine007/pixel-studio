@@ -1,0 +1,75 @@
+{
+ "num": 106,
+ "name": "Sock Monster",
+ "descriptions": {
+  "premise": "A waddling monster under the bed eats socks and sneezes the wrong ones back.",
+  "rule": "Swipe to toss colour-coded items into a moving mouth; wrong colour is returned as a penalty.",
+  "genre": "Throw-and-match feeding game."
+ },
+ "searches": [
+  "sock monster game throw socks into monster mouth under bed",
+  "game feed monster correct colour wrong colour spits back sneeze throw items swipe",
+  "itch.io sock monster game toss socks",
+  "game throw sock into laundry monster mouth wrong colour spit out Google Play",
+  "Poki CrazyGames feed the monster throw correct colour food flick game",
+  "Steam game monster under the bed sock throwing kids bedroom tidy",
+  "YouTube game gameplay throw socks monster sneezes back wrong colour"
+ ],
+ "closest": [
+  {
+   "name": "Feed the Fiend",
+   "link": "https://bentu578.itch.io/feed-the-fiend",
+   "core_rule": "Drag the food type the monster asks for to it; wrong feeds grow it",
+   "look": "pixel-art food, wooden UI",
+   "same_rule": true,
+   "same_look": false
+  },
+  {
+   "name": "Sock 'Em Up",
+   "link": "https://weird-demon-games.itch.io/sock-em-up",
+   "core_rule": "Match socks in pairs then throw sockballs at a moving landlord",
+   "look": "colourful arcade",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "SockMonster",
+   "link": "https://pungocorp.itch.io/sockmonster",
+   "core_rule": "You are the monster eating lone socks, not pairs",
+   "look": "2D arcade",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Feed-the-monster-the-right-thing games are a whole genre (Feed the Monsters, Feed the Fiend), and Sock 'Em Up throws socks at a moving target. Sneezing wrong items back is only a penalty animation.",
+ "label": "same rule, new premise, no twist that changes decisions",
+ "verdict": "keep",
+ "new_at_rule_level": false,
+ "closest_game": {
+  "name": "Feed the Fiend",
+  "link": "https://bentu578.itch.io/feed-the-fiend",
+  "how_ours_differs": "Ours throws with a swipe at a waddling mouth and wrong items come back at you, but the decision (match the right item to the monster) is the same, so it is largely a reskin."
+ },
+ "games_found": [
+  {
+   "name": "Feed the Fiend",
+   "link": "https://bentu578.itch.io/feed-the-fiend",
+   "one_line_rule": "drag the requested food to a monster"
+  },
+  {
+   "name": "Sock 'Em Up",
+   "link": "https://weird-demon-games.itch.io/sock-em-up",
+   "one_line_rule": "pair socks and throw sockballs at a landlord"
+  },
+  {
+   "name": "SockMonster",
+   "link": "https://pungocorp.itch.io/sockmonster",
+   "one_line_rule": "monster eats lone socks"
+  },
+  {
+   "name": "Feed the Monsters",
+   "link": "https://novelgames.com/en/feedmonsters/",
+   "one_line_rule": "feed monsters matching items"
+  }
+ ]
+}

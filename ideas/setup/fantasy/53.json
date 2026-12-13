@@ -1,0 +1,73 @@
+{
+ "num": 53,
+ "name": "Rocket Snail",
+ "descriptions": {
+  "premise": "A snail whose shell is a rocket, crawling in a garden and flying over walls.",
+  "rule": "Hold to burn a limited slime fuel: crawl slowly on the ground for free or fly fast in the air while the fuel drains.",
+  "genre": "One-button fuel-limited flight / physics launcher"
+ },
+ "searches": [
+  "snail with rocket shell game",
+  "game hold to burn limited fuel crawl slowly or fly fast snail slime",
+  "one-button rocket flight game limited fuel ground slow air fast itch.io snail",
+  "snail jetpack game Google Play OR \"App Store\" fuel slime",
+  "slug rocket boost game slime meter fuel Ludum Dare OR \"Global Game Jam\""
+ ],
+ "closest": [
+  {
+   "name": "Rocket Snail (pearacidic)",
+   "link": "https://pearacidic.itch.io/rocket-snail",
+   "core_rule": "Unity platformer: snail with jet boosters, W/Up boosts, A/D tilt, fly up to collect hearts (Short and Sweet Jam). Page does not mention a fuel limit.",
+   "look": "Not described in text; animated GIF and screenshots only",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Hermit the Sea Caterpillar (rocket shell)",
+   "link": "https://sharpedstonestudios.itch.io/hermit-the-sea-caterpillar/devlog/262191/the-rocket-shell-and-its-rarities",
+   "core_rule": "Arcade game where a sluggish creature has a rocket shell; mechanics not described on page",
+   "look": "2D pixel art, cute",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Slime Rocket",
+   "link": "https://ultimateprogrammer.itch.io/slime-rocket",
+   "core_rule": "GMTK 2020 jam: slime with a rocket looking for fuel; controls not stated",
+   "look": "Retro 2D pixel art",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "A snail with jet boosters already exists (Rocket Snail, a jam game), and a rocket-shell creature appears in Hermit the Sea Caterpillar. Hold-to-thrust with limited fuel is one of the most common mechanics (Rocket Lawnchair, Jetpack-style games). The premise is therefore not new, and the rule is generic. I could not verify whether the existing Rocket Snail has a fuel limit, so the slime-fuel crawl-or-fly trade-off may exist there unseen.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "new_at_rule_level": true,
+ "closest_game": {
+  "name": "Rocket Snail (pearacidic)",
+  "link": "https://pearacidic.itch.io/rocket-snail",
+  "how_ours_differs": "Theirs is a platformer where you boost up to collect hearts with no fuel trade-off found on the page; ours makes every burn spend slime so the repeated decision is crawl slowly versus fly fast. Unverified: their game may have a boost limit. The premise (snail with rocket) is the same, so only the rule is new."
+ },
+ "games_found": [
+  {
+   "name": "Rocket Snail",
+   "link": "https://pearacidic.itch.io/rocket-snail",
+   "one_line_rule": "Snail with jet boosters boosts and tilts to collect hearts"
+  },
+  {
+   "name": "Hermit the Sea Caterpillar",
+   "link": "https://sharpedstonestudios.itch.io/hermit-the-sea-caterpillar",
+   "one_line_rule": "Sluggish sea caterpillar with a rocket shell, action arcade"
+  },
+  {
+   "name": "Slime Rocket",
+   "link": "https://ultimateprogrammer.itch.io/slime-rocket",
+   "one_line_rule": "Slime with a rocket hunts for fuel (GMTK 2020 jam)"
+  },
+  {
+   "name": "Rocket Lawnchair",
+   "link": "https://jitspoe.itch.io/rocketlawnchair",
+   "one_line_rule": "Fly a lawnchair with thrusters and fuel upgrades"
+  }
+ ]
+}

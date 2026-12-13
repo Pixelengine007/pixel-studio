@@ -1,0 +1,75 @@
+{
+ "num": 108,
+ "name": "Bone Fetch",
+ "descriptions": {
+  "premise": "A skeleton dog collapses into bones whenever he catches a thrown bone; a cat steals pieces.",
+  "rule": "Throw a bone with a swipe for the dog, then rebuild him quickly before a thief takes a piece.",
+  "genre": "Throw-and-fetch plus fast reassembly puzzle."
+ },
+ "searches": [
+  "skeleton dog fetch bone game falls apart reassemble",
+  "game throw bone for skeleton dog catches it falls apart cat steals bone",
+  "itch.io skeleton dog fetch game",
+  "game skeleton dog collapses into bones reassemble pieces before stolen mobile Google Play",
+  "Steam game skeleton pet dog fetch bone rebuild skeleton assemble bones",
+  "Ludum Dare Global Game Jam skeleton dog fetch bone falls apart",
+  "game dog fetch bone bone-throwing mobile swipe dog catches and breaks apart skeleton puppy halloween"
+ ],
+ "closest": [
+  {
+   "name": "Just Bones",
+   "link": "https://www.mobygames.com/game/143645/just-bones/",
+   "core_rule": "Platformer: a skeleton collects bones and reassembles after falls",
+   "look": "2D",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Bone-Fetcher 3000",
+   "link": "https://rawg.io/games/bone-fetcher-3000",
+   "core_rule": "Dog catches falling bones (catch game)",
+   "look": "16-bit top-down",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Dog Bone Mania",
+   "link": "https://toucharcade.com/games/dog-bone-mania",
+   "core_rule": "Cut ropes to bring a puppy home collecting bones",
+   "look": "cartoon physics",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Throwing for a dog is the basic fetch pattern, and skeletons reassembling themselves is found in Just Bones; Bone-Fetcher 3000 and Dog Bone Mania cover bone/dog catching. Someone could say it is fetch plus a build-a-skeleton minigame.",
+ "label": "nothing found",
+ "verdict": "keep",
+ "new_at_rule_level": true,
+ "closest_game": {
+  "name": "Just Bones",
+  "link": "https://www.mobygames.com/game/143645/just-bones/",
+  "how_ours_differs": "Just Bones is a platformer where you reassemble yourself; ours is a throw-and-fetch loop where the catch breaks the dog and a thief races your rebuilding."
+ },
+ "games_found": [
+  {
+   "name": "Just Bones",
+   "link": "https://www.mobygames.com/game/143645/just-bones/",
+   "one_line_rule": "skeleton platformer, reassemble after falls"
+  },
+  {
+   "name": "Bone-Fetcher 3000",
+   "link": "https://rawg.io/games/bone-fetcher-3000",
+   "one_line_rule": "dog catches bones"
+  },
+  {
+   "name": "Dog Bone Mania",
+   "link": "https://toucharcade.com/games/dog-bone-mania",
+   "one_line_rule": "rope-cutting puzzle bringing a puppy home with bones"
+  },
+  {
+   "name": "Give a Dog A Bone",
+   "link": "https://ayitzmatt.itch.io/give-a-dog-a-bone",
+   "one_line_rule": "cat retrieves a dog's bones, foxes end the run"
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "num": 83,
+ "name": "Golden Goose",
+ "descriptions": {
+  "premise": "A goose that lays golden eggs and is weighed down by them, flying over rooftops.",
+  "rule": "Tap to flap; eggs accumulate as weight, so drop them onto the right roofs to regain height.",
+  "genre": "Weight-management flappy flyer / one-button flight"
+ },
+ "searches": [
+  "goose lays golden eggs too heavy to fly game drop eggs",
+  "game drop items to lose weight and stay in the air flying bird tap, itch.io",
+  "flying goose game golden eggs drop on rooftops Poki OR CrazyGames OR itch.io",
+  "game bird lays eggs gets heavier must drop them to keep flying jam"
+ ],
+ "closest": [
+  {
+   "name": "Pudgy Bird",
+   "link": "https://deathcloudgames.itch.io/pudgy-bird",
+   "core_rule": "Tap to flap; each bug eaten makes the bird heavier and harder to stay airborne (GMTK 2024)",
+   "look": "Colourful, quirky, Unity",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Cargo Drop",
+   "link": "https://tarask8.itch.io/cargo-drop",
+   "core_rule": "Hold to fly; collected valuables add weight, drop items to stay airborne, crash ends run",
+   "look": "Cartoon 3D",
+   "same_rule": true,
+   "same_look": false
+  },
+  {
+   "name": "Golden Egg Goose (Jam Prototype)",
+   "link": "https://ran-dreille.itch.io/golden-egg-goose-prototype",
+   "core_rule": "Tower-defence style: goose produces golden eggs to collect for money while shooting enemies",
+   "look": "Pixel art",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "The weight-versus-flight rule exists in two games: Pudgy Bird (gain weight, harder to fly) and Cargo Drop (drop items to stay airborne). A golden-egg goose is a jam theme (Golden Egg Goose). The twist is thin: weight comes from the goose's own eggs, and drops must land on targets.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "new_at_rule_level": false,
+ "closest_game": {
+  "name": "Cargo Drop",
+  "link": "https://tarask8.itch.io/cargo-drop",
+  "how_ours_differs": "Theirs adds weight by pickups you choose and discards freely; ours forces weight on you on a timer and ties each drop to a target roof, so dropping is both a need and a scoring decision."
+ },
+ "games_found": [
+  {
+   "name": "Cargo Drop",
+   "link": "https://tarask8.itch.io/cargo-drop",
+   "one_line_rule": "Plane gets heavier with loot; drop items to stay airborne"
+  },
+  {
+   "name": "Pudgy Bird",
+   "link": "https://deathcloudgames.itch.io/pudgy-bird",
+   "one_line_rule": "Flap bird that gets heavier with each bug eaten"
+  },
+  {
+   "name": "Golden Egg Goose (Jam Prototype)",
+   "link": "https://ran-dreille.itch.io/golden-egg-goose-prototype",
+   "one_line_rule": "Goose lays golden eggs for money while you shoot enemies"
+  },
+  {
+   "name": "Dodo Drop",
+   "link": "https://junkware.itch.io/dodo-drop",
+   "one_line_rule": "One-button juggling of a flightless dodo through clouds"
+  }
+ ]
+}

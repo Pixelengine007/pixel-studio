@@ -1,0 +1,10 @@
+{
+ "end_state": "won",
+ "round_frames": 1394,
+ "restart_frames_after_end_screen": 22,
+ "seed": 5,
+ "policy": "intended",
+ "start": "frames 0-92 every 4th",
+ "mid_from": 697,
+ "end": "last 12 frames, end screen after 1.5 s, then the first 11 frames after the restart"
+}

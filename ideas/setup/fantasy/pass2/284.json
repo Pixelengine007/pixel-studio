@@ -1,0 +1,102 @@
+{
+ "num": 284,
+ "name": "China Shop",
+ "descriptions": {
+  "premise": "An invisible elephant sneaks through a china shop to reach a teapot; only the china shattering around empty space reveals where it is.",
+  "rule": "Move a large, clumsy, unseen body through a room packed with fragile objects; each contact destroys one (and may give your position away); reach the goal object with as few breakages or as little exposure as possible.",
+  "genre": "Top-down stealth / careful-navigation arcade game with stick control."
+ },
+ "searches": [
+  "[extended] invisible elephant china shop game",
+  "[extended] game move invisible creature through room of fragile objects, everything you touch shatters, reach goal",
+  "stealth game sneak through shop without breaking things top-down mobile",
+  "itch.io bull in a china shop game jam sneak don't break",
+  "Steam game china shop destruction avoid breaking porcelain stealth",
+  "Google Play elephant china shop game",
+  "App Store bull in china shop game avoid breaking vases",
+  "Poki china shop game",
+  "CrazyGames elephant china shop sneak game",
+  "Ludum Dare invisible elephant china shop",
+  "Global Game Jam bull in a china shop avoid breaking fragile objects game",
+  "Flashpoint Flash game china shop bull elephant breaking dishes",
+  "YouTube gameplay invisible elephant china shop game",
+  "game carefully steer huge clumsy creature through fragile glassware, losing score for each item knocked over, reach exit",
+  "invisible player stealth game objects move or break reveal your position to guard",
+  "[extended] invisible monster game clumsy knocks over things guards track you by the noise and broken objects"
+ ],
+ "closest": [
+  {
+   "name": "Pole in a China Shop (Mini Jam 87: Break)",
+   "link": "https://hammyrrh.itch.io/pole-in-a-china-shop",
+   "core_rule": "Move around plates without causing trouble and reach the goal without breaking things (page text is thin).",
+   "look": "Not described on the page.",
+   "same_rule": true,
+   "same_look": false
+  },
+  {
+   "name": "Bull In A China Shop (GMTK 2020, snail-rhymer)",
+   "link": "https://snail-rhymer.itch.io/bull-in-a-china-shop",
+   "core_rule": "Steer a bull (A/D turn) through a china shop to reach the checkout before closing, avoiding bumps.",
+   "look": "Not described (only a cover image).",
+   "same_rule": true,
+   "same_look": false
+  },
+  {
+   "name": "Elephant in the China Shop (Game Off 2022)",
+   "link": "https://lounge-dev-knights.itch.io/gameoff-2022",
+   "core_rule": "Indirect: buy bait items (grass, apples, bananas) to steer an elephant out of a shop while protecting china; clicking a cupboard stops it; breakage cuts your budget.",
+   "look": "2D cartoon, Godot.",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Invisible Elephant (Artless Games)",
+   "link": "https://artless.itch.io/invisible-elephant",
+   "core_rule": "Grid/box-pushing puzzle in which the elephant is invisible; test boxes one by one, 10 levels.",
+   "look": "Not described; browser Unity build.",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Careful movement through a shop full of breakables toward a goal, with the clumsy animal as hero, already exists as small jam games (Pole in a China Shop, Bull In A China Shop GMTK 2020). 'Elephant in a china shop' is a stock idiom with several jam games (Elephant in the China Shop, Like an Elephant in a Porcelain Shop, China Mahler, Fine China), and an 'invisible elephant' game exists as a puzzle. Stealth games with a detection meter are also a vast genre. None found combines an invisible player whose only trace is the breakage, but the decisions (route among fragile things, minimise contact) are those of the existing careful-navigation jam games.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "new_at_rule_level": false,
+ "closest_game": {
+  "name": "Pole in a China Shop",
+  "link": "https://hammyrrh.itch.io/pole-in-a-china-shop",
+  "how_ours_differs": "Ours makes the player invisible, so breakage is the only trace of where you are and each break is both a cost and a signal to whoever hunts you; that turns route choice into a trade between fewer breaks and being located. Those pages did not show a pursuer or exposure rule (their pages are thin, so this is unconfirmed)."
+ },
+ "games_found": [
+  {
+   "name": "Pole in a China Shop",
+   "link": "https://hammyrrh.itch.io/pole-in-a-china-shop",
+   "one_line_rule": "Move around plates and reach the goal without breaking things."
+  },
+  {
+   "name": "Bull In A China Shop (snail-rhymer)",
+   "link": "https://snail-rhymer.itch.io/bull-in-a-china-shop",
+   "one_line_rule": "Steer a bull to the checkout before closing without bumping."
+  },
+  {
+   "name": "Elephant in the China Shop",
+   "link": "https://lounge-dev-knights.itch.io/gameoff-2022",
+   "one_line_rule": "Lure an elephant out of a shop with bait while limiting broken china."
+  },
+  {
+   "name": "Like an Elephant in a Porcelain Shop",
+   "link": "https://ciresgames.itch.io/like-an-elephant-in-a-porcelain-shop",
+   "one_line_rule": "Tiny elephant eats fruit to grow and break out through a porcelain door."
+  },
+  {
+   "name": "Invisible Elephant",
+   "link": "https://artless.itch.io/invisible-elephant",
+   "one_line_rule": "Grid box puzzle with an invisible elephant, test boxes one by one."
+  },
+  {
+   "name": "China Mahler",
+   "link": "https://shoefishergames.itch.io/china-mahler",
+   "one_line_rule": "Godot Wild Jam 44 entry, act like a bull in a china shop (fragile theme); rule not confirmed."
+  }
+ ]
+}

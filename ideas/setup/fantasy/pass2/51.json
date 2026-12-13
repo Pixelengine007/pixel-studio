@@ -1,0 +1,92 @@
+{
+ "num": 51,
+ "name": "Firework Hop",
+ "descriptions": {
+  "premise": "Ride a firework rocket at night that bursts after a few seconds and leap to the next rocket to climb the sky.",
+  "rule": "Stand on a platform that expires on a timer; tap to jump to the next expiring platform before it vanishes; climb as high as possible.",
+  "genre": "One-tap endless vertical jumper / timing platformer"
+ },
+ "searches": [
+  "[extended] game ride firework rocket jump to next rocket before it explodes climb sky",
+  "[extended] game hop between expiring platforms timer jump to next before it explodes endless climb tap",
+  "[extended] \"ride\" rocket leap to another rocket before it explodes mobile game one tap rocket jumper",
+  "[extended] game hop from one burning fuse bomb to the next climb endless vertical jumper timed platforms disappear mobile",
+  "itch.io game jam firework rocket jump between rockets before explode",
+  "Steam game jump between exploding timed platforms rockets climb upward",
+  "Poki CrazyGames hop between fireworks rockets tap to jump next firework",
+  "Ludum Dare Global Game Jam rocket hopping fuse timer jump to next bomb before it blows up",
+  "Flashpoint Flash game jump from bomb to bomb before it explodes climb higher",
+  "YouTube mobile game gameplay jump from firework to firework",
+  "App Store Google Play game tap jump rocket to rocket fuse burning timing endless"
+ ],
+ "closest": [
+  {
+   "name": "TIMING JUMP - Endless Rise",
+   "link": "https://play.google.com/store/apps/details?id=com.hayble.timingjump",
+   "core_rule": "One tap to jump onto moving platforms while climbing; centre landings give PERFECT combos",
+   "look": "Zones from dawn to deep space, platforms change as you climb",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "explode me up",
+   "link": "https://davidpulido.itch.io/explode-me-up",
+   "core_rule": "Climb an infinite tower using impulse of timed bombs, with jumps for extra boost",
+   "look": "Minimalist physics game",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Hop Rocket",
+   "link": "https://www.pocketgamer.com/hop-rocket/ios-launch/",
+   "core_rule": "Tap-time a rocket to slingshot from planet to planet; a miss drifts you away",
+   "look": "Minimalist space",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Rocket Rush",
+   "link": "https://two-flying-cats.itch.io/rocket-rush",
+   "core_rule": "Jump as high as possible while New Year fireworks launch from below and destroy your platforms",
+   "look": "Cute jam art",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Hopping upward across platforms that vanish (crumbling platforms in Doodle Jump style jumpers, one-tap timing jumpers like Timing Jump) is a very common mechanic, and bomb/rocket-climbing jam games (explode me up, Bomb Jump, Rocket Rush with fireworks) exist. Our twist, that the platform you stand on explodes on a visible timer so every jump is a race to the next, is close to a reskin of timed-platform jumpers; no exact match was found, but this is the weakest-evidence idea of the three. Search tools returned mostly titles, so unseen games on stores may exist.",
+ "label": "nothing found",
+ "verdict": "keep",
+ "new_at_rule_level": true,
+ "closest_game": {
+  "name": "TIMING JUMP - Endless Rise",
+  "link": "https://play.google.com/store/apps/details?id=com.hayble.timingjump",
+  "how_ours_differs": "Its platforms move and you time the jump for combo scores; in ours the platform you stand on is the clock and expires, so you must choose and reach the next one before it bursts."
+ },
+ "games_found": [
+  {
+   "name": "TIMING JUMP - Endless Rise",
+   "link": "https://play.google.com/store/apps/details?id=com.hayble.timingjump",
+   "one_line_rule": "Tap to jump onto moving platforms, PERFECT combos"
+  },
+  {
+   "name": "explode me up",
+   "link": "https://davidpulido.itch.io/explode-me-up",
+   "one_line_rule": "Climb a tower propelled by timed bombs"
+  },
+  {
+   "name": "Bomb Jump",
+   "link": "https://rodrigo-game-dev.itch.io/bomb-jump",
+   "one_line_rule": "Throw bombs and use explosions to propel yourself upward"
+  },
+  {
+   "name": "Hop Rocket",
+   "link": "https://www.pocketgamer.com/hop-rocket/ios-launch/",
+   "one_line_rule": "Tap-timed rocket slingshot from planet to planet"
+  },
+  {
+   "name": "Rocket Rush",
+   "link": "https://two-flying-cats.itch.io/rocket-rush",
+   "one_line_rule": "Jump upward while New Year fireworks destroy platforms from below"
+  }
+ ]
+}

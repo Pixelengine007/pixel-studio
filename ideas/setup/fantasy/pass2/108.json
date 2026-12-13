@@ -1,0 +1,86 @@
+{
+ "num": 108,
+ "name": "Bone Fetch",
+ "descriptions": {
+  "premise": "Throw a bone for a skeleton dog who collapses on catching it; rebuild him before a cat steals a leg.",
+  "rule": "Throw an item to a runner, then under time pressure drag its scattered parts back together while a thief steals parts.",
+  "genre": "Throw-and-repair arcade / reassemble-under-time-pressure"
+ },
+ "searches": [
+  "[extended] game throw bone fetch skeleton dog falls apart reassemble cat steals bone",
+  "[extended] reassemble scattered pieces under time pressure before thief steals a piece, swipe throw then repair puzzle game",
+  "skeleton dog game fetch throw ball dog bones scatter put back together",
+  "itch.io skeleton dog fetch game assemble bones jam",
+  "Steam skeleton dog game bone puzzle rebuild skeleton",
+  "Google Play fetch game throw ball for dog swipe",
+  "App Store assemble skeleton bones puzzle drag pieces timer",
+  "Poki dog fetch throw game",
+  "CrazyGames skeleton dog bones game",
+  "Ludum Dare skeleton dog fetch bones falls apart",
+  "Global Game Jam skeleton dog fetch game reassemble",
+  "Flashpoint flash game throw bone dog skeleton",
+  "YouTube skeleton dog fetch game falls apart mobile"
+ ],
+ "closest": [
+  {
+   "name": "Fetch 3D (iOS)",
+   "link": "https://apps.apple.com/cg/app/fetch-3d/id1107409735",
+   "core_rule": "Throw balls, sticks, frisbees with your dog to clear targets before time runs out",
+   "look": "3D",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Rest In Pieces",
+   "link": "https://eddie31003.itch.io/rest-in-pieces",
+   "core_rule": "Play a dog that sniffs out scattered body parts and reassembles your master",
+   "look": "surreal park, art style not stated",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Reapair",
+   "link": "https://trineas.itch.io/reapair",
+   "core_rule": "Grim Reaper platformer collecting bones dogs buried to repair his skeleton",
+   "look": "3D platformer",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Fetch-with-dog throwing games exist (Fetch 3D, several Unity/itch fetch toys) and bone-collecting/skeleton-repair themes exist (Rest In Pieces, Reapair, Bone-Fetcher 3000, skeleton assembly puzzle apps), so every ingredient has been done separately. I did not find one combining a throw, an automatic collapse of the catcher, and a timed reassembly against a part thief, and the pieces I found use different rules (platforming, collecting, static anatomy puzzles).",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "new_at_rule_level": true,
+ "closest_game": {
+  "name": "Rest In Pieces",
+  "link": "https://eddie31003.itch.io/rest-in-pieces",
+  "how_ours_differs": "Rest In Pieces has a dog gathering scattered parts to reassemble a person by walking; ours is a throw followed by a timed repair loop against a thief, where the player decides when to throw again versus repair."
+ },
+ "games_found": [
+  {
+   "name": "Fetch 3D",
+   "link": "https://apps.apple.com/cg/app/fetch-3d/id1107409735",
+   "one_line_rule": "Throw items with a dog to clear level targets against time."
+  },
+  {
+   "name": "Rest In Pieces",
+   "link": "https://eddie31003.itch.io/rest-in-pieces",
+   "one_line_rule": "Dog collects scattered body parts to reassemble master."
+  },
+  {
+   "name": "Reapair",
+   "link": "https://trineas.itch.io/reapair",
+   "one_line_rule": "Reaper recovers bones buried by dogs to repair skeleton."
+  },
+  {
+   "name": "Bone-Fetcher 3000",
+   "link": "https://rawg.io/games/bone-fetcher-3000",
+   "one_line_rule": "Top-down dog catches as many bones as possible."
+  },
+  {
+   "name": "Skeleton Sort: Human Body",
+   "link": "https://apps.apple.com/us/app/-/id6654913399",
+   "one_line_rule": "Sort/assemble skeleton bones (not opened)."
+  }
+ ]
+}

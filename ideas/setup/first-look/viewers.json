@@ -1,0 +1,102 @@
+{
+ "18": {
+  "build": "hearsay-v20",
+  "persona": "a dairy farmer"
+ },
+ "13": {
+  "build": "hearsay-v20",
+  "persona": "a nine-year-old at the playground"
+ },
+ "15": {
+  "build": "hearsay-v20",
+  "persona": "a night-shift nurse"
+ },
+ "24": {
+  "build": "hearsay-v20",
+  "persona": "a retired crane operator"
+ },
+ "11": {
+  "build": "hearsay-v20",
+  "persona": "a tram driver"
+ },
+ "17": {
+  "build": "floor13-dec11",
+  "persona": "a school cook"
+ },
+ "14": {
+  "build": "floor13-dec11",
+  "persona": "a beekeeper"
+ },
+ "03": {
+  "build": "floor13-dec11",
+  "persona": "a ferry deckhand"
+ },
+ "07": {
+  "build": "floor13-dec11",
+  "persona": "a florist"
+ },
+ "01": {
+  "build": "floor13-dec11",
+  "persona": "a postal worker"
+ },
+ "16": {
+  "build": "fistfight-v8",
+  "persona": "an amateur goalkeeper"
+ },
+ "12": {
+  "build": "fistfight-v8",
+  "persona": "a grandmother who knits"
+ },
+ "04": {
+  "build": "fistfight-v8",
+  "persona": "a window cleaner"
+ },
+ "25": {
+  "build": "fistfight-v8",
+  "persona": "a baker"
+ },
+ "02": {
+  "build": "fistfight-v8",
+  "persona": "a dog walker"
+ },
+ "19": {
+  "build": "nighttrain-toy2",
+  "persona": "a campsite warden"
+ },
+ "21": {
+  "build": "nighttrain-toy2",
+  "persona": "a plumber"
+ },
+ "20": {
+  "build": "nighttrain-toy2",
+  "persona": "a student bartender"
+ },
+ "05": {
+  "build": "nighttrain-toy2",
+  "persona": "a lock keeper"
+ },
+ "08": {
+  "build": "nighttrain-toy2",
+  "persona": "a market fishmonger"
+ },
+ "06": {
+  "build": "tanglefoot-toy3",
+  "persona": "a hairdresser"
+ },
+ "23": {
+  "build": "tanglefoot-toy3",
+  "persona": "a bus driver on a night route"
+ },
+ "22": {
+  "build": "tanglefoot-toy3",
+  "persona": "a carpenter"
+ },
+ "10": {
+  "build": "tanglefoot-toy3",
+  "persona": "a supermarket cashier"
+ },
+ "09": {
+  "build": "tanglefoot-toy3",
+  "persona": "a librarian"
+ }
+}

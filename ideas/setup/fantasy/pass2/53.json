@@ -1,0 +1,90 @@
+{
+ "num": 53,
+ "name": "Rocket Snail",
+ "descriptions": {
+  "premise": "A snail with a rocket for a shell: slow crawler on the ground, fast flyer in the air, burning slime as fuel.",
+  "rule": "Hold to burn a limited resource for fast flight; on the ground you move slowly (and presumably refill); decide when to spend the resource to cover ground quickly versus conserve it.",
+  "genre": "One-button fuel-limited flight / jetpack arcade game."
+ },
+ "searches": [
+  "[extended] rocket snail game",
+  "snail with rocket shell slow on ground fast flying fuel slime",
+  "[extended] hold to thrust limited fuel crawl slowly on ground fly fast in air one-button game fuel regenerates on ground",
+  "itch.io snail rocket jetpack game jam",
+  "Steam snail rocket flying game",
+  "Google Play snail rocket jetpack fuel game",
+  "App Store snail jetpack fly game hold to boost fuel",
+  "Poki snail rocket game",
+  "Ludum Dare snail rocket flight game limited fuel ground crawl",
+  "Global Game Jam snail jetpack flying slime fuel",
+  "CrazyGames snail rocket flying game",
+  "Flashpoint Flash game snail rocket launch distance upgrades",
+  "YouTube rocket snail game gameplay",
+  "snail jetpack game burn slime fuel to fly, crawl to refill",
+  "slow ground movement versus fast flight with resource drain one-touch mobile game two movement modes walk glide",
+  "[extended] game where flying is fast but burns limited fuel and walking is slow, recharge fuel by walking on ground, side-scroller hold to fly",
+  "jetpack fuel economy game ground movement slow refuel by touching ground hold to boost hyper-casual"
+ ],
+ "closest": [
+  {
+   "name": "Rocket Snail (Pearacidic)",
+   "link": "https://pearacidic.itch.io/rocket-snail",
+   "core_rule": "Snail with jet boosters flies up (boost plus tilt) to collect hearts; no fuel or slime mechanic mentioned.",
+   "look": "Not described in words (GIF and screenshots).",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Slime Fly to the Sky (ScoreSpace Jam 20)",
+   "link": "https://dragonbean.itch.io/slime-fly-to-the-sky",
+   "core_rule": "One-touch jump upward; midair jumps cost jelly (fuel), run out and you explode.",
+   "look": "Pixel art, Kenney tiles.",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Slime Rocket (GMTK 2020)",
+   "link": "https://ultimateprogrammer.itch.io/slime-rocket",
+   "core_rule": "A slime with a rocket tries to get fuel (rule not described on the page).",
+   "look": "Retro pixel art.",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "The premise is already taken: a game called Rocket Snail (itch.io, Pearacidic) has a snail with jet boosters; there is also a Super Rocket Snail Game (Hipstatronic) and Snail (on the moon!) from GMTK 2025. 'Hold to thrust while a limited fuel drains' is the oldest flight rule (Lunar Lander, Space Taxi, countless jetpack games, Slime Fly to the Sky). The crawl-slow versus fly-fast mode switch resembles ground-versus-flight trade-offs in many jetpack runners. No game found combines a slow ground mode with a fast fuel-limited air mode for a snail, but each half exists.",
+ "label": "same rule, new premise, no twist that changes decisions",
+ "verdict": "keep",
+ "new_at_rule_level": false,
+ "closest_game": {
+  "name": "Rocket Snail (Pearacidic)",
+  "link": "https://pearacidic.itch.io/rocket-snail",
+  "how_ours_differs": "Same snail-with-rocket premise (name collision, so rename). Ours adds a slime fuel that burns in flight and a slow ground mode; theirs, as far as the page says, is free boosting and tilting to collect hearts. The ground-slow versus air-fast trade is a modest twist and the closest rule match is generic fuel-limited jetpack play."
+ },
+ "games_found": [
+  {
+   "name": "Rocket Snail (Pearacidic)",
+   "link": "https://pearacidic.itch.io/rocket-snail",
+   "one_line_rule": "Snail with jet boosters flies and tilts to collect hearts."
+  },
+  {
+   "name": "Super Rocket Snail Game",
+   "link": "https://hipstatronic.com/arcadeGames/superRocketSnailGame/index.php",
+   "one_line_rule": "Revenge action game with a rocket snail hero; page does not state the rule."
+  },
+  {
+   "name": "Slime Fly to the Sky",
+   "link": "https://dragonbean.itch.io/slime-fly-to-the-sky",
+   "one_line_rule": "Touch to jump, midair jumps spend jelly, climb as high as possible."
+  },
+  {
+   "name": "Slime Rocket",
+   "link": "https://ultimateprogrammer.itch.io/slime-rocket",
+   "one_line_rule": "Slime with a rocket looks for fuel; rule not described."
+  },
+  {
+   "name": "Snailing Away",
+   "link": "https://threedaystrilogy.itch.io/snailing-away",
+   "one_line_rule": "Snail escapes a slime prison (Brackeys jam); rule not described."
+  }
+ ]
+}

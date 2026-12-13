@@ -1,0 +1,67 @@
+{
+ "num": 58,
+ "name": "Lightning Run",
+ "descriptions": {
+  "premise": "You are a lightning bolt forking from storm cloud to a city below.",
+  "rule": "Swipe to pick which branch of the forking bolt to follow so it strikes lightning rods and avoids houses.",
+  "genre": "Path-choosing swipe arcade / steering"
+ },
+ "searches": [
+  "play as lightning bolt game fork branches hit lightning rods",
+  "lightning strike game swipe to branch bolt cloud to ground avoid houses itch.io",
+  "lightning bolt simulator game control where lightning strikes branching path Poki OR CrazyGames OR Steam",
+  "game you are lightning choose path through branching bolt itch.io jam"
+ ],
+ "closest": [
+  {
+   "name": "THUNDER (ABA Games)",
+   "link": "https://abagames.itch.io/thunder",
+   "core_rule": "One-button browser game: lightning strikes build from stepped leaders; you change direction to avoid them and collect bonuses. You dodge lightning rather than being it.",
+   "look": "Minimal crisp retro (inferred)",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Lighting Bolt (oxintrix)",
+   "link": "https://oxintrix.itch.io/lighting-bolt",
+   "core_rule": "Swipe to launch lightning bolts that bounce, defend an energy core from enemies, perk upgrades",
+   "look": "Neon, tron-like (inferred from tags)",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Crack of Thunder",
+   "link": "https://rocketcat241.itch.io/crack-of-thunder",
+   "core_rule": "Wizard puzzle platformer; lightning flashes reveal the room briefly",
+   "look": "2D pixel art",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Lightning-themed one-button and swipe games are plentiful on itch, and ABA Games' Thunder models stepped-leader strikes. Steering a line through a branching tree with swipes is a standard path-choice mechanic. But none found has the player as the bolt choosing branches toward rods versus houses.",
+ "label": "nothing found",
+ "verdict": "keep",
+ "new_at_rule_level": true,
+ "closest_game": {
+  "name": "THUNDER (ABA Games)",
+  "link": "https://abagames.itch.io/thunder",
+  "how_ours_differs": "Theirs has you dodging strikes; in ours you are the bolt and choose branches to hit good targets and spare houses."
+ },
+ "games_found": [
+  {
+   "name": "THUNDER (ABA Games)",
+   "link": "https://abagames.itch.io/thunder",
+   "one_line_rule": "One-tap direction change to avoid stepped-leader lightning strikes"
+  },
+  {
+   "name": "Lighting Bolt",
+   "link": "https://oxintrix.itch.io/lighting-bolt",
+   "one_line_rule": "Swipe-launched bouncing bolts defend a core"
+  },
+  {
+   "name": "Crack of Thunder",
+   "link": "https://rocketcat241.itch.io/crack-of-thunder",
+   "one_line_rule": "Puzzle platformer lit only by lightning flashes"
+  }
+ ]
+}

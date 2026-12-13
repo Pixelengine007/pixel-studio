@@ -1,0 +1,87 @@
+{
+ "num": 95,
+ "name": "Runaway Wheel",
+ "descriptions": {
+  "premise": "A funfair big wheel breaks loose and rolls through a town toward a river; the player leans its passengers to steer.",
+  "rule": "Steer a large rolling object that cannot be driven directly, only by shifting weight left or right inside it, to avoid hazards along a route.",
+  "genre": "Physics steering / obstacle-avoidance rolling game"
+ },
+ "searches": [
+  "[extended] game runaway ferris wheel rolling through town lean passengers to steer",
+  "[extended] game steer rolling wheel by shifting weight of riders inside, balance to steer rolling object",
+  "[extended] game lean to steer huge rolling ferris wheel passengers weight physics steer down street avoid river",
+  "itch.io rolling ferris wheel runaway game steer tilt",
+  "Steam game rolling ferris wheel destruction steer through town physics",
+  "Google Play App Store runaway ferris wheel game roll through city avoid obstacles",
+  "Poki CrazyGames rolling wheel game steer by leaning weight inside giant wheel",
+  "Ludum Dare Global Game Jam ferris wheel rolling out of control steer by moving passengers",
+  "Flashpoint Flash game giant wheel hamster wheel balance weight shift roll steer levels",
+  "YouTube gameplay runaway ferris wheel rolling game steer passengers",
+  "game tilt weight left right to steer giant rolling wheel downhill rolling-ball steering by shifting load, endless town roll"
+ ],
+ "closest": [
+  {
+   "name": "Very Cool Ferris Wheel Game",
+   "link": "https://taylorhooten.itch.io/very-cool-ferris-wheel-game",
+   "core_rule": "Steer a giant spinning Ferris wheel through a city, dodging cars, trees and buildings, collecting 8 gondolas",
+   "look": "3D low-poly with pixel-art elements",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Wheel to Heaven",
+   "link": "https://aokutor.itch.io/wheel-to-heaven",
+   "core_rule": "Rotate a Ferris wheel with A/D, keep crowd happiness in range, dodge lightning",
+   "look": "Carnival theme",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "People Wheel",
+   "link": "https://apps.apple.com/us/app/people-wheel/id1544301174",
+   "core_rule": "Hold to roll a human wheel collecting people over gaps",
+   "look": "Cartoony 2D",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Perish Wheel",
+   "link": "https://mechanical-duck.itch.io/perish-wheel",
+   "core_rule": "Survive on a spinning Ferris wheel against disasters",
+   "look": "Pixel-art 2D",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Very Cool Ferris Wheel Game already has the same premise and goal (steer a giant Ferris wheel through a town dodging obstacles). Steering a rolling thing through hazards is generic. The page does not explain how it steers (mouse), so I could not confirm whether the lean-the-passengers input exists there; if it is just direct steering, ours differs only in an indirect control.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "new_at_rule_level": true,
+ "closest_game": {
+  "name": "Very Cool Ferris Wheel Game",
+  "link": "https://taylorhooten.itch.io/very-cool-ferris-wheel-game",
+  "how_ours_differs": "Ours steers only indirectly by leaning passengers (weight shift) toward a river hazard, as a mobile stick game; it steers the wheel directly with a mouse and collects gondolas (unconfirmed how)."
+ },
+ "games_found": [
+  {
+   "name": "Very Cool Ferris Wheel Game",
+   "link": "https://taylorhooten.itch.io/very-cool-ferris-wheel-game",
+   "one_line_rule": "Steer a giant Ferris wheel through a city dodging obstacles"
+  },
+  {
+   "name": "Wheel to Heaven",
+   "link": "https://aokutor.itch.io/wheel-to-heaven",
+   "one_line_rule": "Rotate a Ferris wheel with A/D keeping crowd happy"
+  },
+  {
+   "name": "People Wheel",
+   "link": "https://apps.apple.com/us/app/people-wheel/id1544301174",
+   "one_line_rule": "Roll a wheel made of people over gaps"
+  },
+  {
+   "name": "Perish Wheel",
+   "link": "https://mechanical-duck.itch.io/perish-wheel",
+   "one_line_rule": "Survive on a spinning Ferris wheel under disasters"
+  }
+ ]
+}

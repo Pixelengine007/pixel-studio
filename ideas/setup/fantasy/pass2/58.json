@@ -1,0 +1,98 @@
+{
+ "num": 58,
+ "name": "Lightning Run",
+ "descriptions": {
+  "premise": "You are a lightning bolt forking from cloud to ground over a city; you pick branches to strike lightning rods and avoid houses.",
+  "rule": "Steer a descending, splitting line by swiping; at each fork choose which branches survive so that they end on good targets and not on bad ones.",
+  "genre": "Swipe-steered path-choice / avoid-and-collect arcade game."
+ },
+ "searches": [
+  "[extended] lightning bolt game steer fork branch from cloud to ground hit lightning rod",
+  "[extended] you are a lightning bolt game",
+  "game choose branching path of descending line, split into multiple branches, hit targets avoid others swipe",
+  "itch.io lightning strike game control bolt branches game jam",
+  "Steam game play as lightning striking buildings storm god",
+  "Google Play lightning bolt storm game control lightning strike",
+  "App Store lightning bolt game guide the lightning strike swipe",
+  "Pathstorm game lightning",
+  "Poki lightning game thunder bolt strike",
+  "CrazyGames lightning strike storm game control thunder",
+  "Ludum Dare lightning bolt forking branches game you are the lightning",
+  "Global Game Jam you are lightning strike target game",
+  "Flashpoint Flash game lightning bolt storm cloud strike houses",
+  "YouTube mobile game control lightning bolt path split branches",
+  "[extended] steer downward zigzag line that splits into forks, player controls several tips at once, hit goals avoid hazards"
+ ],
+ "closest": [
+  {
+   "name": "Thunder On (Ludum Dare 34)",
+   "link": "https://ludum-dare.foon.uk/games/34/5860",
+   "core_rule": "You fall through the night sky as lightning; each left/right press steps down one step and traces a branching path to the ground; no targets.",
+   "look": "Minimal, artsy, pink and white clouds on a dark night.",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "THUNDER (ABA Games)",
+   "link": "https://abagames.itch.io/thunder",
+   "core_rule": "Avoid lightning strikes (stepped leaders descend, return stroke rises) and collect bonus items; one-button direction change.",
+   "look": "Crisp-game-lib minimalist.",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Lighting Bolt (oxintrix)",
+   "link": "https://oxintrix.itch.io/lighting-bolt",
+   "core_rule": "Swipe to launch a bolt that bounces, defend an energy core; perks on XP.",
+   "look": "Tron-like (unconfirmed).",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "'You are the lightning' exists as Thunder On (LD34), which is a branching descent with left/right choices that traces a bolt to the ground. Avoid-or-hit targets with one-button steering exists in Thunder (ABA Games). Swipe-launched lightning exists in Lighting Bolt. Descending path-choice games where you steer a line past hazards toward targets are a broad family (zigzag/path games). I found no game that lets you choose among forks to hit rods and not houses, but each ingredient is covered.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "new_at_rule_level": true,
+ "closest_game": {
+  "name": "Thunder On (Ludum Dare 34)",
+  "link": "https://ludum-dare.foon.uk/games/34/5860",
+  "how_ours_differs": "Thunder On has no targets or consequences: it only draws the bolt you steer. Ours makes the fork choices decide hits on rods versus houses, with a good/bad target decision and swipe control. Caveat: the Lightning Control iOS app page could not be opened (blocked), and Pathstorm on the App Store was not verified."
+ },
+ "games_found": [
+  {
+   "name": "Thunder On",
+   "link": "https://ludum-dare.foon.uk/games/34/5860",
+   "one_line_rule": "Step a falling lightning path left or right to the ground."
+  },
+  {
+   "name": "THUNDER (ABA Games)",
+   "link": "https://abagames.itch.io/thunder",
+   "one_line_rule": "Avoid lightning strikes and collect bonus items, tap to turn."
+  },
+  {
+   "name": "Lighting Bolt (oxintrix)",
+   "link": "https://oxintrix.itch.io/lighting-bolt",
+   "one_line_rule": "Swipe to launch bouncing lightning to defend a core."
+  },
+  {
+   "name": "Catch The Flash",
+   "link": "https://apps.apple.com/us/app/id1543952986",
+   "one_line_rule": "Tap at the exact moment lightning flashes to photograph it."
+  },
+  {
+   "name": "Strike Them Down",
+   "link": "https://pilottk.itch.io/strike-them-down",
+   "one_line_rule": "Spark bullet hell; hold-and-spin charges a bolt shot."
+  },
+  {
+   "name": "You Are The Storm",
+   "link": "https://smurpy02.itch.io/storm",
+   "one_line_rule": "Be a storm cloud wrecking a city with rain, lightning, floods."
+  },
+  {
+   "name": "From Up A Lightning",
+   "link": "https://itch.io/devlog/1038190/-devlog-making-of-from-up-a-lightning-gbjam-13.amp",
+   "one_line_rule": "Boss rush using lightning rods to trap strikes (GBJam 13)."
+  }
+ ]
+}
