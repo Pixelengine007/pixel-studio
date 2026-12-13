@@ -1572,3 +1572,19 @@ First game: Pie Fight (#150): intended wins 3 of 6, reaching round 5 every run; 
 - **Web check:** no flying rocking chair game was found.
 - **Published:** version `1797181173-f13f`.
 - **Not checked:** sound, a real phone, fun.
+
+## 2026-12-13 18:09 — Invented Worlds: #8 Golden Goose skipped; #7 Frog Spell (#9) built and published
+- **Golden Goose skipped.** Pooby Goody (iOS) is already the game: a bird lays golden eggs, gets heavier, and drops them into nests. #102 Liar's Nose joins the list, recast as a wooden fox puppet whose snout grows (no wooden boy).
+- **Frog Spell: the game.** A palace ball of badgers, foxes, hares and hedgehogs, seen from the gallery. You are Madame Newt, the court magician: tap to throw a bouncing spell and turn only the dancers in green hats into frogs, and never the lion king. Look sheet: `games/frog-spell/look.md`.
+- **Decisions:**
+  - **Aiming is by tap (towards the tapped point), with swipes also taken.** A tap is more exact on a phone.
+  - **A wrong hat costs a spell, time and points, not a life.** At first it cost a life, and test players lost all three on the second dance: a turning couple puts the wrong partner in the way of a tiny timing error.
+  - **Limited spells** (the green hats plus two) keep misses meaningful.
+  - **The king sits at the top centre.** Throws straight up the middle (spam, random) hit him, so mashing loses.
+  - **The test players were made fairer twice.** They first planned for a dance two delays in the past and always hit the partner. They now plan for the moment of the throw, with a misjudged timing and a few degrees of aim error.
+- **Measured:**
+  - Bot test (8 runs): trivial 0 of 8; intended 8 of 8 in about 29 s.
+  - Dances 1 to 4 are cleared by all test players; on the grand ball a 0.6 s person clears 3 of 6.
+- **Web check:** Find the Frog (itch.io) does the reverse. Nothing like it on phones was found.
+- **Published:** version `1797181768-3abd`.
+- **Not checked:** sound, a real phone, fun. It may be easier for the test players than for people.

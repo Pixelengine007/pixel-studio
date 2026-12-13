@@ -5,7 +5,7 @@ Thomas, 13 Dec 2026 15:08: "Create the first 100 ranked games, with the same rul
 - **The list:** `worlds.json`, the top 100 rows of the Sheet "1000 invented-world game ideas" (https://claude.ai/artifact/MU3Y2NK5sqKZNpnuDBC7TM), in rank order. Each entry has the pitch, its non-human cast (`cast`), a one-line description for the hub (`line`, once built) and its status.
 - **Published:** the claude.ai artifact "Invented Worlds", slug `a956d228-8564-4a90-9e05-984eedb0f85e` (https://claude.ai/artifact/MupfJBWp8rxCURvp9Cv9v5).
   - Republish it with publish_files in patch mode: `index.html` from `arcade/worlds/hub.html`, plus each new game's `games/<slug>/index.html`, `game.js` and `thumb.png`, and any changed `shared/*.js` (studio, hd, beasts, stage).
-  - Live version: `1797181173-f13f`.
+  - Live version: `1797181768-3abd`.
 - **Rules (from the first arcade, 13 Dec 00:27):** no approval per idea, no verdict by play, reuse. Bot tests before publishing, original art and sound, and nothing posted to Instagram without Thomas's OK.
 - **No humans:** every character is a creature, an animal, an object or a spirit. Where a pitch names villagers, knights, children or a king, the cast is recast (see `cast` in the list). Witches, wizards and giants that look like people are recast too.
 - **The bar:** `arcade/STANDARD.md` (Floor Thirteen and Outrun the Flock).
@@ -124,8 +124,27 @@ The first arcade's games were put beside Floor Thirteen. Their figures are about
    - **Web check:** no flying rocking chair game was found. "Flying Chairs" on the App Store is a spinning game.
    - **Not checked:** the sound by ear, a real phone, fun. Whether real people find the push timing (as the chair swings back) easy to learn without the meter.
 
+7. **Frog Spell** (rank #9, built seventh, 13 Dec):
+   - **Skipped before it:** #8 Golden Goose. Pooby Goody (iOS, listed on TouchArcade) is already that game: a bird that lays golden eggs, gets heavier, and drops them into nests. #102 Liar's Nose joins the list, its hero recast as a wooden fox puppet.
+   - **The game:** a palace ball seen from the gallery. You are Madame Newt, the court magician. Tap where to throw (or swipe): the spell bounces off the walls and pillars up to three times and turns the first dancer it touches into a frog.
+   - **Rules:** green hats are the targets. A wrong hat croaks for 4 s and turns back, costing a spell, 3 s and 50 points. The lion king costs a life. Each dance has the green hats plus two spells; running out costs a life and the dance starts again.
+   - **The choreography:** couples go round the floor and turn while they go; on the grand ball an inner ring turns the other way.
+   - **Levels:**
+     1. THE FIRST WALTZ.
+     2. THE QUICKSTEP.
+     3. THE PILLARS.
+     4. THE KING DANCES: he is on the floor.
+     5. THE GRAND BALL.
+   - **Look:** night, chandeliers throwing ringed pools of warm light. Frogs keep their hats and keep dancing.
+   - **Planner:** the dance is a function of time, so for every angle (0.7° steps) it flies the spell with its bounces against the dance as it will be, and takes the quickest throw whose first touch is a green hat. A test person plans for the moment they will throw, misjudges the dance's timing by up to 0.6 of their delay, and aims 3° to 6° off.
+   - **Measured:**
+     - Bot test (8 runs): idle, spam, hold and random 0 of 8. Spam and random throw straight up the middle and hit the king. Intended 8 of 8 over all five dances in about 29 s.
+     - Per level (6 runs each): everyone clears dances 1 to 4, losing at most 0.7 lives. The grand ball: 0.25 s 6 of 6, 0.4 s 5 of 6, 0.6 s 3 of 6.
+   - **Web check:** Find the Frog (itch.io) runs the other way (turning frogs back at a party). No game of bouncing frog spells at chosen dancers was found.
+   - **Not checked:** the sound by ear, a real phone, fun. Real players aiming at turning dancers will miss more than the test players, who know the dance.
+
 ## Queue
 
-The rank order is in `worlds.json`. #8 Golden Goose, #9 Frog Spell, #10 Hedgehog Bowling, #11 Sock Monster, ... A skipped idea keeps its row with status `skipped` and a note.
+The rank order is in `worlds.json`. #10 Hedgehog Bowling, #11 Sock Monster, #12 Bone Fetch, #13 Head Hoops, ... A skipped idea keeps its row with status `skipped` and a note.
 
 Of the 100, 22 are throwing games and 16 catching games, so each one needs its own twist and look, or the series will feel like one game reskinned.

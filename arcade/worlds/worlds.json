@@ -132,7 +132,8 @@
   "build": 5,
   "star": false,
   "cast": "creatures only",
-  "status": "todo"
+  "status": "skipped",
+  "note": "Web check 13 Dec: Pooby Goody (iOS, listed on TouchArcade) is already this game: a bird that lays golden eggs, gets heavier, and drops eggs into nests (tap left to drop, right to fly). Skipped; #102 moves up to keep 100."
  },
  {
   "rank": 9,
@@ -148,7 +149,8 @@
   "build": 5,
   "star": true,
   "cast": "the guests: animals at a ball (badgers, foxes, hares) in hats; the king: a lion",
-  "status": "todo"
+  "status": "built",
+  "line": "You are Madame Newt, the court magician, at a ball of badgers, foxes and hares: tap to throw bouncing frog spells at the dancers in green hats, and never at the lion king."
  },
  {
   "rank": 10,
@@ -1620,6 +1622,23 @@
   "build": 5,
   "star": false,
   "cast": "creatures only (the hero is a creature that puffs up, never a person)",
+  "status": "todo",
+  "line": ""
+ },
+ {
+  "rank": 102,
+  "n": 735,
+  "slug": "liars-nose",
+  "name": "Liar's Nose",
+  "pitch": "A wooden boy's nose grows every time he lies; tell lies to grow it into a bridge, a ladder or a fishing rod.",
+  "type": "Shape-shift and merge",
+  "feel": "Funny",
+  "controls": "Tap",
+  "clip": "a nose growing across a river",
+  "reel": 4,
+  "build": 5,
+  "star": false,
+  "cast": "the hero is a carved wooden creature (a wooden fox puppet whose snout grows), never a boy",
   "status": "todo",
   "line": ""
  }
