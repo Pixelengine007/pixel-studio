@@ -21,9 +21,9 @@
   }
   const LV = [
     { name: 'FAIR GATE', par: 11, end: 'fountain', t: track([['flat', 220], ['slope', 900, 220], ['flat', 280], ['mark', 'z0'], ['flat', 230], ['mark', 'z1'], ['flat', 150], ['mark', 'end'], ['flat', 150]]) },
-    { name: 'MARKET STREET', par: 14, end: 'wall', t: track([['flat', 280], ['stall', 300], ['slope', 640, 190], ['stall', 120], ['flat', 160], ['mark', 'hump'], ['up', 200, 70], ['flat', 70], ['stall', 180], ['slope', 300, 130], ['stall', 260], ['slope', 480, 120], ['flat', 200], ['mark', 'z0'], ['flat', 200], ['mark', 'z1'], ['flat', 110], ['mark', 'end'], ['flat', 120]]) },
-    { name: 'THE STEPS', par: 14, end: 'chapel', t: track([['flat', 260], ['slope', 300, 70], ['steps', 14, 60, 22, 235], ['flat', 300], ['mark', 'z0'], ['flat', 200], ['mark', 'z1'], ['flat', 120], ['mark', 'end'], ['flat', 120]]) },
-    { name: 'ROOFTOPS', par: 13, end: 'townwall', t: track([['flat', 260], ['slope', 900, 320], ['mark', 'kick'], ['up', 80, 24], ['pit', 232, 180], ['slope', 140, 90], ['slope', 200, 50], ['flat', 240], ['mark', 'z0'], ['flat', 180], ['mark', 'z1'], ['flat', 110], ['mark', 'end'], ['flat', 120]]) },
+    { name: 'MARKET STREET', par: 14, end: 'wall', t: track([['flat', 280], ['stall', 300], ['slope', 640, 190], ['stall', 120], ['flat', 160], ['mark', 'hump'], ['up', 200, 70], ['flat', 70], ['stall', 180], ['slope', 300, 130], ['stall', 260], ['slope', 480, 120], ['flat', 200], ['mark', 'z0'], ['flat', 170], ['mark', 'z1'], ['flat', 110], ['mark', 'end'], ['flat', 120]]) },
+    { name: 'THE STEPS', par: 14, end: 'chapel', t: track([['flat', 260], ['slope', 300, 70], ['steps', 14, 60, 22, 235], ['flat', 300], ['mark', 'z0'], ['flat', 170], ['mark', 'z1'], ['flat', 120], ['mark', 'end'], ['flat', 120]]) },
+    { name: 'ROOFTOPS', par: 13, end: 'townwall', t: track([['flat', 260], ['slope', 900, 320], ['mark', 'kick'], ['up', 80, 24], ['pit', 232, 180], ['slope', 140, 90], ['slope', 200, 50], ['flat', 240], ['mark', 'z0'], ['flat', 150], ['mark', 'z1'], ['flat', 110], ['mark', 'end'], ['flat', 120]]) },
     { name: 'THE RIVER', par: 17, end: 'river', t: track([['flat', 260], ['stall', 400], ['slope', 600, 190], ['mark', 'hump'], ['up', 160, 56], ['flat', 50], ['slope', 280, 50], ['steps', 9, 58, 20, 245], ['slope', 460, 110], ['mark', 'kick'], ['up', 80, 22], ['pit', 196, 170], ['slope', 140, 70], ['stall', 100], ['slope', 260, 40], ['flat', 180], ['mark', 'z0'], ['flat', 150], ['mark', 'z1'], ['flat', 30], ['mark', 'end']]) },
   ];
   LV.forEach((L) => { L.zone = [L.t.marks.z0, L.t.marks.z1]; L.endX = L.t.marks.end; if (L.end === 'river') { L.t.pts.push([L.endX + 0.5, WH + 300]); } });
@@ -97,6 +97,7 @@
     w.scared = Math.max(0, w.scared - dt);
     for (const p of w.parts) { p.vy += 600 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt; } w.parts = w.parts.filter((p) => p.life > 0);
     if (wh.ground && wh.lean < -0.5 && wh.v > 80 && w.t % 0.06 < dt) w.parts.push({ x: wh.x + R * 0.2, y: wh.y + R - 2, vx: G.rnd(-40, 10), vy: G.rnd(-50, -10), life: 0.5, c: '#e8dcc8', k: 'dust' });
+    if (wh.ground && wh.lean < -0.5 && wh.v > 120) for (let i = 0; i < 2; i++) w.parts.push({ x: wh.x + G.rnd(-4, 6), y: wh.y + R - 1, vx: G.rnd(60, 220), vy: G.rnd(-220, -60), life: G.rnd(0.2, 0.4), c: G.pick(['#fff6a0', '#ffd23a', '#ff9a3a']), k: 'spark' });
     // stopped: inside the zone it is done; anywhere else you just push on
     if (wh.ground && Math.abs(wh.v) < 6) w.stopT += dt; else w.stopT = 0;
     if (w.stopT > 0.5 && !w.ended && wh.x > L.zone[0] && wh.x < L.zone[1]) { w.ended = true; G.sfx('cheer2'); if (G.mode === 'play') { const d = Math.abs(wh.x - (L.zone[0] + L.zone[1]) / 2); w.perfect = d < 30; G.add(Math.round(100 - d), wh.x, wh.y - R - 20); G.callout(d < 30 ? 'PERFECT STOP!' : 'STOPPED!', 'green'); G.gain(1); } else w.demoOver = true; }
@@ -191,6 +192,7 @@
       if (!gap && Math.abs(u - 0.72) < 0.0045) { const cy = base + 8 + 0.44 * 40; g.rect(x, cy - 20, 12, 22, '#9a5a3a', 2, 0); g.rect(x - 2, cy - 22, 16, 4, '#7a3a24', 2, 0); } }
     // the stopping zone: a chequered band on the cobbles, and what waits beyond it
     const [z0, z1] = L.zone; for (let x = z0; x < z1; x += 8) { const y = gY(L, x); for (let r = 0; r < 3; r++) g.rect(x, y - 1 + r * 5, 8, 5, (Math.floor((x - z0) / 8) + r) % 2 ? 'white' : '#3ac85a', 4, 0); }
+    { const zm = (z0 + z1) / 2, y = gY(L, zm); g.rect(zm - 2, y - 2, 4, 17, 'white', 5, 0); g.rect(zm - 30, y + 14, 60, 2, 'white', 4, 0); }
     [z0, z1].forEach((zx, i) => { const y = gY(L, zx); g.rect(zx - 2, y - 74, 4, 74, 'white', (px) => (px < zx ? 5 : 3), 255); g.poly([[zx + 2, y - 74], [zx + 30, y - 66], [zx + 2, y - 58]], '#3ac85a', (px, py) => (py < y - 66 ? 4 : 3), 255); });
     { const zm = (z0 + z1) / 2, y = gY(L, zm); g.rect(zm - 3, y - 236, 6, 236, '#8a8a96', (px) => (px < zm ? 4 : 2), 254); g.rect(zm - 40, y - 280, 80, 44, '#e8402a', (px, py) => (py < y - 276 ? 5 : 4), 254); g.rect(zm - 36, y - 276, 72, 36, '#e8402a', 3, 254); b.outline(254); HD.big(b, 'STOP', g.X(zm), g.Y(y - 271), Math.max(10, Math.round(24 * g.K)), 'white'); }
     b.outline(255);
@@ -237,7 +239,7 @@
       const hx = X - 10 * s, hy = Y - 18 * s, fx = hx - Math.sin(wv) * 20 * s, fy = hy - Math.cos(wv) * 20 * s; NB.line(hx, hy, fx, fy, '#5a4a3a', 2, Math.max(1, Math.round(s * 1.4)), id);
       for (let k = 0; k < 4; k++) for (let j = 0; j < 3; j++) NB.rect(Math.round(fx - (k + 1) * 4 * s), Math.round(fy + j * 4 * s), Math.round(4 * s), Math.round(4 * s), (k + j) % 2 ? 'white' : 'ink', 4, id); }
     // dust, fruit, sparks
-    for (const p of w.parts) NB.rect(Math.round(g.X(p.x)), Math.round(g.Y(p.y)), Math.max(1, Math.round((p.k === 'fruit' ? 3 : 2) * s)), Math.max(1, Math.round((p.k === 'fruit' ? 3 : 2) * s)), p.c, p.k === 'dust' ? (p.life > 0.3 ? 4 : 3) : 4, 0);
+    for (const p of w.parts) NB.rect(Math.round(g.X(p.x)), Math.round(g.Y(p.y)), Math.max(1, Math.round((p.k === 'fruit' ? 3 : 2) * s)), Math.max(1, Math.round((p.k === 'fruit' ? 3 : 2) * s)), p.c, p.k === 'dust' ? (p.life > 0.3 ? 4 : 3) : p.k === 'spark' ? 5 : 4, 0, p.k === 'spark' ? 1 : 0);
     // the wheel's shadow on the street, then the wheel
     const shy = g.Y(gY(L, wh.x) - 1); for (let k = -1; k <= 1; k++) for (let px = Math.round(g.X(wh.x) - 60 * s); px < g.X(wh.x) + 60 * s; px++) { const i = Math.round(shy + k) * NB.W + px; if (i > 0 && i < NB.S.length && NB.ID[i] === 0 && NB.R[i] >= 0) NB.S[i] = Math.max(0, NB.S[i] - 2); }
     wheel(NB, wh, g.X(wh.x), g.Y(wh.y), s, t, G, w);
@@ -262,7 +264,7 @@
     { const x0 = 74, x1 = 290, end = L.endX + 60, X = (x) => Math.round(x0 + clamp(x / end, 0, 1) * (x1 - x0)); ui.px(x0, 11, x1 - x0, 2, '#f4e8d8');
       for (const st of L.t.steps) ui.px(X(st[0]), 10, Math.max(2, X(st[1]) - X(st[0])), 4, '#ff8a3a'); for (const pt of L.t.pits) ui.px(X(pt[0]), 9, Math.max(2, X(pt[1]) - X(pt[0])), 6, '#2a1a2a');
       ['hump', 'kick'].forEach((k) => { const m = L.t.marks[k]; if (m !== undefined) ui.px(X(m) - 1, 8, 3, 8, '#ffd23a'); });
-      ui.px(X(L.zone[0]), 7, Math.max(3, X(L.zone[1]) - X(L.zone[0])), 10, '#3ac85a'); ui.px(X(L.endX), 7, 2, 10, '#e8402a'); const wx = X(wh.x); ui.px(wx - 3, 6, 7, 7, '#ffffff'); ui.px(wx - 2, 7, 5, 5, '#e84a5a'); }
+      ui.px(X(L.zone[0]), 7, Math.max(3, X(L.zone[1]) - X(L.zone[0])), 10, '#3ac85a'); ui.px(X((L.zone[0] + L.zone[1]) / 2), 7, 1, 10, '#ffffff'); ui.px(X(L.endX), 7, 2, 10, '#e8402a'); const wx = X(wh.x); ui.px(wx - 3, 6, 7, 7, '#ffffff'); ui.px(wx - 2, 7, 5, 5, '#e84a5a'); }
     // the speed dial: needle on a half circle; red past the safe speed of the steps ahead, gold below what a jump or hump ahead needs
     const cx = 44, cy = 612, v = Math.abs(wh.v), st = L.t.steps.find((p) => wh.x < p[1] && wh.x > p[0] - 500), vmax = st ? st[2] : 400;
     for (let a = 0; a <= 40; a++) { const u = a / 40, ang = Math.PI + u * Math.PI, sp = u * 400; ui.px(Math.round(cx + Math.cos(ang) * 30), Math.round(cy + Math.sin(ang) * 30), 3, 3, sp > vmax ? '#ff5a4a' : '#7cf08a'); }
