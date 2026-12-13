@@ -5,7 +5,7 @@ Thomas, 13 Dec 2026 15:08: "Create the first 100 ranked games, with the same rul
 - **The list:** `worlds.json`, the top 100 rows of the Sheet "1000 invented-world game ideas" (https://claude.ai/artifact/MU3Y2NK5sqKZNpnuDBC7TM), in rank order. Each entry has the pitch, its non-human cast (`cast`), a one-line description for the hub (`line`, once built) and its status.
 - **Published:** the claude.ai artifact "Invented Worlds", slug `a956d228-8564-4a90-9e05-984eedb0f85e` (https://claude.ai/artifact/MupfJBWp8rxCURvp9Cv9v5).
   - Republish it with publish_files in patch mode: `index.html` from `arcade/worlds/hub.html`, plus each new game's `games/<slug>/index.html`, `game.js` and `thumb.png`, and any changed `shared/*.js` (studio, hd, beasts, stage).
-  - Live version: `1797187128-204c`.
+  - Live version: `1797188722-4f5a`.
 - **Rules (from the first arcade, 13 Dec 00:27):** no approval per idea, no verdict by play, reuse. Bot tests before publishing, original art and sound, and nothing posted to Instagram without Thomas's OK.
 - **No humans:** every character is a creature, an animal, an object or a spirit. Where a pitch names villagers, knights, children or a king, the cast is recast (see `cast` in the list). Witches, wizards and giants that look like people are recast too.
 - **The bar:** `arcade/STANDARD.md` (Floor Thirteen and Outrun the Flock).
@@ -220,6 +220,22 @@ This pass is about feel and push-back: each game's key moment shows more, and th
   - Confetti on a strike.
 - **Bot tests (all 8):** trivial 0%, intended 100%.
 - **Not checked:** the sound by ear, a real phone, fun.
+
+## Improve pass 3 on all 8 games (13 Dec, 20:05, on Thomas's second "again")
+
+- **Rocket Snail and Rocking Chair Pilot:** the view is a quarter closer (scale 1.25), so the snail and the chair are a quarter bigger.
+  - The middle painted scale was dropped, so the phone memory stays about the same as before (about 34 MB for the snail's garden, 29 MB for the chair's flights).
+  - You see a little less ahead: 234 world px instead of 270 for the snail.
+- **China Shop:** no longer the same every time. On half the days of the first four, the piece of the day waits on the table across the aisle, at its mirror place, so the way there changes.
+  - The mirrored dusting day is the harder one: a 0.6 s player fails it 4 times in 6.
+  - Found on the way: the shared random generator's first draws lean high for small seeds, so a game's first `G.rand() < 0.5` nearly always failed. China Shop now uses the third draw.
+- **Firework Hop:** the moon you are climbing to waits in the corner of the sky from the first show, and grows as you climb.
+- **Runaway Wheel:** off the ground at speed, the passengers shout WHEEE!.
+- **Lightning Run:** a bolt dead on a rod's tip is a BULLSEYE (+150 instead of +100).
+- **Frog Spell:** the lion king laughs when a green hat croaks and scowls at a wrong one.
+- **Hedgehog Bowling:** the last balloon of a gang popped right under the window is JUST IN TIME! (+50).
+- **Bot tests (all 8):** trivial 0%, intended 100%.
+- **Not checked:** sound by ear, a real phone (the closer views' memory and painting time included), fun.
 
 ## Queue
 

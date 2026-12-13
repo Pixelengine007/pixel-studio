@@ -1652,3 +1652,20 @@ First game: Pie Fight (#150): intended wins 3 of 6, reaching round 5 every run; 
 - **Not done:**
   - A closer camera on the small heroes (snail, chair, dancers). It needs a larger painted scale per game, which costs a lot of phone memory; it was left out for now.
   - China Shop plays the same every time: its layouts have no randomness. That is open.
+
+## 2026-12-13 20:05 — Invented Worlds: improve pass 3 on all 8 games (Thomas: "again", the second time)
+- **The two weak spots named in pass 2:**
+  - **Closer views:** Rocket Snail and Rocking Chair Pilot now play at scale 1.25 (were 1). Their middle painted scale was dropped, so phone memory stays about level.
+  - **Variety in China Shop:** on half the days of the first four, the piece waits at its mirror place across the aisle. The planner and test players handle both; the mirrored dusting day is the harder one.
+- **One moment more per game for the rest:**
+  - Firework Hop: a moon that grows as you climb.
+  - Runaway Wheel: WHEEE! on a jump.
+  - Lightning Run: BULLSEYE! for a dead-centre strike.
+  - Frog Spell: the king laughs at a croak and scowls at a wrong hat.
+  - Hedgehog Bowling: JUST IN TIME! right under the window.
+- **Found:**
+  - The shared `rng` gives a first draw above 0.5 for seeds 1 to 6, so a first `G.rand() < 0.5` is nearly never true in bot tests.
+  - China Shop now uses the third draw. Left for the other games: none of them depends on a first draw for a rule.
+- **Checked:** bot tests on all 8: trivial 0%, intended 100%.
+- **Published:** version `1797188722-4f5a`.
+- **Not checked:** sound by ear, a real phone (memory and painting time at the closer scale), fun.
