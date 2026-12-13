@@ -50,11 +50,13 @@ Every game is built (or rebuilt) on the new kit:
 
 - Baggage Handler (new 13 Dec: on a sunny apron you throw cases into a jet's hold, in perspective, into the picture; every case's owner watches from a window and is shown close up in a window frame; the belt loader is broken; fragile cases and a cat that must not be missed, heavy trunks and light bags, a crosswind with a windsock, last call with the door closing and the plane pushing back; colourfulness 75–80, luma 179; intended 6/6 in about 44 s, trivial 0).
 
-**Artifact's live version:** `1797165370-a086` (13 Dec 12:36 UTC). Use it as `base_version` for the next republish.
+- Recycling Night (new 13 Dec: midnight on a terraced street, seen through your own eyes from a third-floor balcony; you lob the empties into the bottle banks below by colour; every miss smashes and a neighbour across the street wakes up in a lit window (the first one each night shown close up); four awake and the night starts again; the fox on the lids, the banks across the road with night traffic and car alarms, after the party; night numbers: colourfulness 57–62, luma 121, near-black 1% (colour just under the 65 aim); intended 6/6 in about 40 s, trivial 0).
+
+**Artifact's live version:** `1797166154-bee6` (13 Dec 12:49 UTC). Use it as `base_version` for the next republish.
 
 **Queue:**
 1. All games built under the first kit are rebuilt (13 Dec).
-2. Next, new games in rank order: recycling-night, frisbee-dog, ... (four throwing games in a row: each needs its own twist so the arcade does not feel like one game reskinned)
+2. Next, new games in rank order: frisbee-dog, ... (four throwing games in a row: each needs its own twist so the arcade does not feel like one game reskinned)
 3. Booster Landing stays parked.
 
 ## The first kit (before 13 Dec 01:10), kept for the old builds
