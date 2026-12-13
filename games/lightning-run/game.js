@@ -94,11 +94,11 @@
     for (let i = 0; i < n; i++) { fx += b.d * SX * 10 + G.rnd(-4, 4); fy += SY * 10 + G.rnd(-2, 3); f.pts.push({ x: fx, y: fy }); } w.forks.push(f); b.d = d; if (G.mode === 'play' && w.t - (b.lastF || 0) > 0.09) { G.sfx('fork'); b.lastF = w.t; } }
   function land(G, w, what, q) {
     const b = w.bolt, L = w.L; b.st = 'hit'; b.t = 0; b.pts.push({ x: b.x, y: b.y }); w.flash = 1; w.res = { what, x: b.x, y: b.y, t: 0 }; const play = G.mode === 'play';
-    for (let i = 0; i < 16; i++) { const a = G.rnd(0, TAU), v = G.rnd(40, 160); w.parts.push({ x: b.x, y: b.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, life: 0.6, c: what === 'rod' ? '#fff4a0' : '#e8f4ff', g: 300 }); }
+    for (let i = 0; i < 26; i++) { const a = G.rnd(0, TAU), v = G.rnd(40, 200); w.parts.push({ x: b.x, y: b.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, life: G.rnd(0.4, 0.8), c: what === 'rod' ? G.pick(['#fff4a0', '#ffd23a', '#ffffff']) : G.pick(['#e8f4ff', '#a8d8ff', '#ffffff']), g: 300 }); }
     for (const c of w.cats) if (!c.gone && Math.abs(c.x - b.x) < 70) { c.scared = 1; if (play) G.sfx('meow'); }
     if (what === 'cloud') { G.sfx('fizzle'); w.flash = 0.3; if (play) G.callout('FIZZLE', 'red'); }
     else G.sfx('thunder');
-    if (what === 'rod') { q.glow = 1.6; G.sfx('ground'); if (play) { G.add(100, q.x, q.tip - 20); G.callout('GROUNDED!', 'green'); G.gain(1); } }
+    if (what === 'rod') { q.glow = 1.6; G.sfx('ground'); G.shake(3, 0.25); if (play) { G.add(100, q.x, q.tip - 20); G.callout('GROUNDED!', 'green'); G.gain(1); } }
     else if (what === 'house') { w.dark[q.i] = true; G.sfx('blackout'); G.shake(5, 0.3); if (play) G.hurt('BLACKOUT!'); else w.demoOver = true; }
     else if (what === 'tree') { for (let i = 0; i < 10; i++) w.parts.push({ x: b.x + G.rnd(-8, 8), y: b.y, vx: G.rnd(-10, 10), vy: G.rnd(-40, -20), life: 1.6, c: '#8a8a9a', g: -6 }); if (play) G.callout('ZAP!', 'gold'); }
     else if (what === 'water' || what === 'ship') { for (let i = 0; i < 12; i++) w.parts.push({ x: b.x, y: GROUND, vx: G.rnd(-50, 50), vy: G.rnd(-140, -40), life: 0.7, c: '#8ac8f0', g: 400 }); if (play) G.callout('SPLASH', 'gold'); }
@@ -179,6 +179,7 @@
     if (b.st === 'charge') { const X = g.X(b.x), Y = g.Y(TOP - 30), q = Math.min(1, b.t / 0.6); NB.ell(X, Y, (16 + q * 10) * k, (10 + q * 6) * k, '#c8e8ff', 4, 0, 1); NB.light(X, Y, 90 * k, 1.4 * q);
       [-1, 1].forEach((sd) => { const ex = X + sd * 7 * k; NB.ell(ex, Y, 3.6 * k, 3 * k, 'white', 5, 0, 1); NB.ell(ex + b.d * 1.2 * k, Y + 0.8 * k, 1.6 * k, 1.6 * k, '#2a8ad8', 4, 0, 1); NB.line(ex - 3.6 * k, Y - (4.4 - sd * 1.4 * q) * k, ex + 3.6 * k, Y - (4.4 + sd * 1.4 * q) * k, '#1a2a5a', 2, Math.max(1, Math.round(k)), 0, 1); }); }
     for (const p of w.parts) NB.rect(Math.round(g.X(p.x)), Math.round(g.Y(p.y)), Math.max(1, Math.round(1.6 * k)), Math.max(1, Math.round(1.6 * k)), p.c, 5, 0, 1);
+    if (w.res && w.res.t < 0.35 && w.res.what !== 'cloud') { const u = w.res.t / 0.35, r = (8 + u * 60) * k; NB.ell(g.X(w.res.x), g.Y(w.res.y), r, r * 0.6, w.res.what === 'rod' ? '#fff4a0' : w.res.what === 'house' ? '#ff8a6a' : '#e8f4ff', (px, py, nx, ny) => (Math.hypot(nx, ny) > 0.86 ? (u < 0.5 ? 5 : 4) : -9), 0, 1); }
     if (G.mode === 'title') title(G, w, NB);
   }
 
