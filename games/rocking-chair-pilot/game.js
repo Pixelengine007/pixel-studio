@@ -77,7 +77,7 @@
       if (c.crash <= 0) { w.ch = chair(w.safe); w.ch.th = 0.45; } return; }      // back at the last open ground, already rocking
     if (w.done) { c.vx *= 0.9; c.om *= 0.96; c.th += c.om * dt; return; }
     // the rocking: a spring with a little friction; a tap pushes the chair back
-    if (I.pressed) { const good = c.om > -KICK * 0.5; c.om += KICK; G.sfx(good ? 'push' : 'brake'); c.kickT = 0.25; if (G.mode === 'play' && w.t - (c.creakT || 0) > 0.2) { G.sfx('creak'); c.creakT = w.t; } }
+    if (I.pressed) { const good = c.om > -KICK * 0.5; c.om += KICK; G.sfx(good ? 'push' : 'brake'); c.kickT = 0.25; for (let i = 0; i < 7; i++) w.parts.push({ x: c.x - 22 + G.rnd(-4, 4), y: c.y + 6 + G.rnd(-6, 6), vx: G.rnd(-90, -30) + c.vx * 0.3, vy: G.rnd(-30, 30), life: G.rnd(0.25, 0.45), c: good ? G.pick(['#fff4a8', '#ffd23a', '#ffffff']) : '#a0a0b0', g: 0, puff: 1 }); if (G.mode === 'play' && w.t - (c.creakT || 0) > 0.2) { G.sfx('creak'); c.creakT = w.t; } }
     c.om += (-W0 * W0 * c.th - DAMP * c.om) * dt; c.th += c.om * dt; c.kickT = Math.max(0, c.kickT - dt);
     const A = amp(c); if (A > FLIP) { crash(G, w, 'FLIPPED!'); return; }
     // rocking hard lifts it; flying, it goes on at a speed that grows with the rocking
@@ -175,7 +175,7 @@
     const foot = !c.crash && c.om > 0 && Math.abs(c.th) < 0.14;
     chairPic(c, k * 1.2, G, w, foot); const ang = c.crash > 0 ? (c.umb ? Math.PI * Math.min(1, c.flipA) : c.flipA) : -c.th * 0.9; blitTurned(NB, ang, g.X(c.x), g.Y(c.y) - 8 * k);
     if (c.kickT > 0) for (let j = 0; j < 3; j++) NB.rect(Math.round(g.X(c.x) - (10 + j * 6 + (0.25 - c.kickT) * 40) * k), Math.round(g.Y(c.y) + (8 + j * 3) * k), Math.max(1, Math.round(4 * k)), Math.max(1, Math.round(k)), 'white', 5, 0, 1);
-    for (const p of w.parts) NB.rect(Math.round(g.X(p.x)), Math.round(g.Y(p.y)), Math.max(1, Math.round(2 * k)), Math.max(1, Math.round(2 * k)), p.c, 4, 0);
+    for (const p of w.parts) { if (p.puff) { const r = (1.5 + (0.45 - p.life) * 9) * k; NB.ell(g.X(p.x), g.Y(p.y), r, r, p.c, 5, 0, 1); continue; } NB.rect(Math.round(g.X(p.x)), Math.round(g.Y(p.y)), Math.max(1, Math.round(2 * k)), Math.max(1, Math.round(2 * k)), p.c, 4, 0); }
     if (G.mode === 'title') title(G, w, NB);
   }
   // ---------- the start picture: five teacups ----------
@@ -194,6 +194,7 @@
     // the rock meter: an arc, grey (sinking), green (flying), red (flipping)
     const cx = 180, cy = 40, rr = 30; for (let a = 0; a <= 48; a++) { const u = a / 48, ang = Math.PI + u * Math.PI, v = u * 1.1, col = v > 0.86 ? '#ff5a4a' : v > AH ? '#7cf08a' : '#a0a0b0'; ui.px(Math.round(cx + Math.cos(ang) * rr), Math.round(cy + Math.sin(ang) * rr), 3, 3, col); }
     const ua = Math.PI + clamp(A / 1.1, 0, 1) * Math.PI; for (let j = 0; j < 22; j++) ui.px(Math.round(cx + Math.cos(ua) * j), Math.round(cy + Math.sin(ua) * j), 2, 2, '#ffffff');
+    ui.text('SINK', cx - 46, 34, '#c8c8d8', 'r'); ui.text('FLY', cx, 4, '#7cf08a'); ui.text('FLIP', cx + 46, 34, '#ff7a6a', 'l');
     for (const q of movers(w.L, w.t).circs) { if (!w.L.f.some((f) => f[0] === 'geese')) break; const [sx, sy] = G.toScreen(q[0], q[1]); if (sx > W - 4 && sx < W + 260 && Math.floor(G.t * 4) % 2) { ui.px(W - 12, Math.round(sy) - 6, 4, 9, '#ff5a4a'); ui.px(W - 12, Math.round(sy) + 5, 4, 3, '#ff5a4a'); break; } }      // geese coming: a red mark at the edge, at their height
     const L = w.L, pr = clamp((c.x - 150) / ((w.C.goal ? w.C.goal[0] : L.W) - 150), 0, 1); ui.px(250, 11, 96, 2, '#6a5a4a'); ui.px(250 + Math.round(pr * 92), 8, 5, 7, '#b88ad8'); ui.px(344, 6, 6, 9, '#7cf08a');
     if (w.startT < 2.6 && G.mode === 'play') { ui.box(70, 90, 220, 36, 'rgba(60, 40, 30, 0.86)', '#c88a4a'); ui.text('FLIGHT ' + G.level, 180, 97, '#ffd23a'); ui.text(L.name, 180, 111, '#ffffff'); }
