@@ -5,7 +5,13 @@
 
 Floor Thirteen and Outrun the Flock set the **level** every arcade game must reach. They do not set its look, its story or its mechanics. Each game designs its own characters, setting, palette, mood, camera and screens, as CLAUDE.md already says ("samples show technique only").
 
-Shared across games, because Thomas asked for reuse: only what the player does not see as a style. That means the pixel engine (`shared/hd.js`: buffer, ramps, outlines, light, colour twins, font), the camera and zoom, levels, stars and saves, input, sound, and the test tools.
+**01:24:** "it is alowed to share in the 100 games some visuals, but it should never feel like a copy".
+
+Shared across games, because Thomas asked for reuse:
+- The engine (`shared/hd.js`: buffer, ramps, outlines, light, colour twins, font) and the machinery: camera and zoom, levels, stars and saves, input, sound, and the test tools.
+- Visual parts where they help: figure construction, props, scenery pieces.
+
+Each game still has its own identity: its own characters, setting, palette, mood and screens, so that it never feels like a copy of another game or of the two references. The check: put a new game's start and play frames beside those of the games already built. If it feels like one of them, it is not done.
 
 The references, for the level:
 - **Floor Thirteen**: `games/floor-thirteen/` (`look.md` records how far each look round went).
