@@ -1525,3 +1525,19 @@ First game: Pie Fight (#150): intended wins 3 of 6, reaching round 5 every run; 
   - Per level, 0.25, 0.4 and 0.6 s people clear every level, losing at most one life (a 0.4 s person on levels 2 and 5).
 - **Published:** version `1797177861-8eb6`.
 - **Not checked:** sound, a real phone, fun. The test players follow the planner's paths, so real people will bump more.
+
+## 2026-12-13 17:29 — Invented Worlds #4: Rocket Snail (#5), built and published
+- **The game:** a snail whose shell is a rocket crosses five gardens to the lettuce. She crawls slowly by herself and sticks to anything. Holding burns slime and she flies up and ahead; letting go makes her fall. Slime is fuel and life together: the sun dries it, dew gives it back. Look sheet: `games/rocket-snail/look.md`.
+- **Decisions:**
+  - **Hold-only control:** the nozzle always points up and ahead, so the skill is when to burn and for how long.
+  - **Walls are a slow way round:** she sticks to a wall and crawls up it, or rockets up it with a burn. This keeps a bad jump from being a dead end.
+  - **Greenhouse floor:** hot pipes cover it, because a snail that fell there could never climb back to the shelves. She only moves right, and the first version trapped every test player on the floor.
+  - **Coming back after a death:** she returns to the last wide place she landed on, at least 80 units before its edge. Coming back right at an edge killed test players again before they could react.
+  - **Greenhouse glass and frame are not stickable.** A test player climbed the frame over the roof and "won".
+  - **The first planner burned everything and dried up.** It now counts slime as distance and keeps a reserve.
+- **Measured:**
+  - Bot test: trivial 0 of 6; intended 6 of 6 in 134 s.
+  - People at 0.25 and 0.4 s clear every level. People at 0.6 s lose most at the pond and in the greenhouse (4 of 6 cleared there).
+- **Web check:** a 2017 jam game, Rocket Snail (a snail with boosters collecting hearts), exists. No polished phone version was found.
+- **Published:** version `1797179339-12d6`.
+- **Not checked:** sound, a real phone, fun. The look is simpler than the first three games.

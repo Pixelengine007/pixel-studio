@@ -5,7 +5,7 @@ Thomas, 13 Dec 2026 15:08: "Create the first 100 ranked games, with the same rul
 - **The list:** `worlds.json`, the top 100 rows of the Sheet "1000 invented-world game ideas" (https://claude.ai/artifact/MU3Y2NK5sqKZNpnuDBC7TM), in rank order. Each entry has the pitch, its non-human cast (`cast`), a one-line description for the hub (`line`, once built) and its status.
 - **Published:** the claude.ai artifact "Invented Worlds", slug `a956d228-8564-4a90-9e05-984eedb0f85e` (https://claude.ai/artifact/MupfJBWp8rxCURvp9Cv9v5).
   - Republish it with publish_files in patch mode: `index.html` from `arcade/worlds/hub.html`, plus each new game's `games/<slug>/index.html`, `game.js` and `thumb.png`, and any changed `shared/*.js` (studio, hd, beasts, stage).
-  - Live version: `1797177861-8eb6`.
+  - Live version: `1797179339-12d6`.
 - **Rules (from the first arcade, 13 Dec 00:27):** no approval per idea, no verdict by play, reuse. Bot tests before publishing, original art and sound, and nothing posted to Instagram without Thomas's OK.
 - **No humans:** every character is a creature, an animal, an object or a spirit. Where a pitch names villagers, knights, children or a king, the cast is recast (see `cast` in the list). Witches, wizards and giants that look like people are recast too.
 - **The bar:** `arcade/STANDARD.md` (Floor Thirteen and Outrun the Flock).
@@ -71,8 +71,21 @@ The first arcade's games were put beside Floor Thirteen. Their figures are about
    - **Web check:** Invisible Elephant (Artless Games) is a short, odd jam puzzle. In Elephant in the China Shop (Game Off 2022) the elephant is the hazard, not you. No game of walking an invisible elephant through a china shop was found.
    - **Not checked:** the sound by ear, a real phone, fun. The test players steer with the planner's paths, so real people will bump tables more than they do.
 
+4. **Rocket Snail** (#5, 13 Dec):
+   - **The game:** Shelly's shell is a rocket that burns her own slime. On the ground she crawls (slowly, by herself) and sticks to anything she meets: up a wall, over the top and on. Hold to burn and she flies up and ahead; let go and she falls. A burn on a wall rockets her up it.
+   - **Slime is fuel and life:** the sun takes it slowly, a burn takes a lot, and dew, sprinklers and the bird bath give it back. At zero she dries up.
+   - **Levels:** MORNING LAWN; THE POND (lily pads and a rock, too wide for one burn); THE GREENHOUSE (shelves stepping up to an open window, hot heating pipes on the floor, sprinklers); THE THRUSH (it hunts on the lawn, so you rest on high things); THE VEGETABLE PATCH (a tall fence, cabbages, hot paving stones, a hedgehog, and a snail party on top of the compost heap).
+   - **Look:** the garden from a snail's height. A different hour each garden, from dawn to golden evening. A house and hedges in the far layer; through the greenhouse glass, the garden beyond.
+   - **Rules:** a death sends her back to the last wide place she landed on, never at its very edge, with full slime. The flight is one shared step of the rules, used by the game and the planner alike.
+   - **Planner:** it tries burns of eleven lengths and takes the best landing. It counts slime as distance (a dewdrop is worth a long hop), never lands on the same perch, leaves room for the next burn, and keeps a reserve unless the thrush or the hedgehog is near. The test players' errors now vary by seed, so their runs differ.
+   - **Measured:**
+     - Bot test: idle, spam, hold and random 0 of 6 (idle ends at three time-outs, 270 s); intended 6 of 6 over all five gardens in 134 s.
+     - Per level (6 runs each): the intended player clears all without a loss. People at 0.25 and 0.4 s clear every level, losing at most 0.8 lives on average. People at 0.6 s clear 4 of 6 at the pond and in the greenhouse (1.3 to 1.5 lives lost), and all the rest.
+   - **Web check:** Rocket Snail (Pearacidic Games, a 2017 jam game for the web) is a snail with boosters collecting hearts. No phone game of a snail burning its own slime to fly was found.
+   - **Not checked:** the sound by ear, a real phone, fun. The look is simpler than China Shop's; the far house is the same in every garden.
+
 ## Queue
 
-The rank order is in `worlds.json`. #5 Rocket Snail, #6 Lightning Run, #7 Rocking Chair Pilot, #8 Golden Goose, ... A skipped idea keeps its row with status `skipped` and a note.
+The rank order is in `worlds.json`. #6 Lightning Run, #7 Rocking Chair Pilot, #8 Golden Goose, #9 Frog Spell, ... A skipped idea keeps its row with status `skipped` and a note.
 
 Of the 100, 22 are throwing games and 16 catching games, so each one needs its own twist and look, or the series will feel like one game reskinned.
