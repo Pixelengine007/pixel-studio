@@ -150,6 +150,7 @@
           const span = Math.max(1, m.bot - m.top); for (let yy = 0; yy < m.h; yy++) for (let xx = 0; xx < m.w; xx++) if (on(xx, yy)) { const f = (yy - m.top) / span; x2.fillStyle = f < 0.5 ? c1 : c2; x2.fillRect(xx + 2, yy - m.top + 2, 1, 1); }
           BIG[key] = cvs; }
         const x0 = Math.round(align === 'l' ? x : align === 'r' ? x - cvs.width : x - cvs.width / 2); ctx.imageSmoothingEnabled = false; ctx.drawImage(cvs, x0 * K, Math.round(y) * K, cvs.width * K, cvs.height * K); },
+      image: (cvs, x, y) => { ctx.imageSmoothingEnabled = false; ctx.drawImage(cvs, Math.round(x) * K, Math.round(y) * K, cvs.width * K, cvs.height * K); },      // a picture the game rendered itself (a ride photo, an inset), at the game's pixel size
       heart: (x, y, on) => { const rows = ['0110110', '1111111', '1111111', '0111110', '0011100', '0001000']; rows.forEach((row, j) => [...row].forEach((c, i) => { if (c === '1') ui.px(x + i, y + j, 1, 1, on ? (j < 2 && i > 0 && i < 3 ? '#ff9284' : '#ec5550') : '#3a3450'); })); },
     };
     G.ui = ui; const UC = Object.assign({ edge: '#e29a1c', text: '#ffd23a', panel: 'rgba(10, 8, 20, 0.82)', dim: '#5a5470' }, def.uiColors || {});
