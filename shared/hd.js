@@ -401,7 +401,7 @@
   //       danger: the warm light turns red; vig: true for the vignette; bg: packed colour where nothing is drawn; flash: 0..1 lightning }
   function resolve(nb, fb, o32, M) {
     tables(); const N = nb.W * nb.H, R = nb.R, S = nb.S, EM = nb.EM, L = nb.L, ID = nb.ID, W0 = nb.W, hr = M.hour || hourKeys(0, M.night ? 'night' : 'day');
-    const cold = M.night ? lutCold(hr.cold) : COL32, haze = lutHaze(hr.cold, hr.haze), warm = M.danger ? COLR32 : COLW32, dim = M.dim || 0, V = M.vig ? vig(W0, nb.H) : null, sky = hr.sky, SKY = RIo.sky, bg = M.bg || 0xff1a1010, fl = M.flash || 0;
+    const cold = M.night ? lutCold(hr.cold) : COL32, haze = lutHaze(hr.cold, hr.haze), warm = M.danger ? COLR32 : M.warmLut === 'normal' ? COL32 : COLW32, dim = M.dim || 0, V = M.vig ? vig(W0, nb.H) : null, sky = hr.sky, SKY = RIo.sky, bg = M.bg || 0xff1a1010, fl = M.flash || 0;
     const fR = fb ? fb.R : null, fS = fb ? fb.S : null, fE = fb ? fb.EM : null, fL = fb ? fb.L : null;
     for (let i = 0; i < N; i++) {
       let r = R[i], s, lut, em, lv;
