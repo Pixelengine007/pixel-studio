@@ -39,10 +39,12 @@ Every game is built (or rebuilt) on the new kit:
 
 - Kid Soccer (rebuilt 13 Dec: Saturday morning league in an autumn park, five match days with mud, daisies, big kids and a dog; colourfulness 70, median luma 144; intended 2–4/6, trivial 0).
 
-**Artifact's live version:** `1797123691-e3ff` (13 Dec 01:01 UTC). Use it as `base_version` for the next republish.
+- Dust Bunnies (rebuilt 13 Dec: Theo's house before Mum comes up, five rooms with blocks, a cat and gusts; colourfulness 96, median luma 165; intended 6/6, trivial 0).
+
+**Artifact's live version:** `1797124141-95d3` (13 Dec 01:09 UTC). Use it as `base_version` for the next republish.
 
 **Queue:**
-1. Rebuild the six games still on the first kit, in rank order: dust-bunnies, wasp-jam, lawn-stripes, boomerang, brick-toss, human-cannonball.
+1. Rebuild the five games still on the first kit, in rank order: wasp-jam, lawn-stripes, boomerang, brick-toss, human-cannonball.
 2. Then rank 8 onward (brakeman, swan-pedalo, ...).
 3. Booster Landing stays parked.
 
