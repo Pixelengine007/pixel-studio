@@ -5,7 +5,7 @@ Thomas, 13 Dec 2026 15:08: "Create the first 100 ranked games, with the same rul
 - **The list:** `worlds.json`, the top 100 rows of the Sheet "1000 invented-world game ideas" (https://claude.ai/artifact/MU3Y2NK5sqKZNpnuDBC7TM), in rank order. Each entry has the pitch, its non-human cast (`cast`), a one-line description for the hub (`line`, once built) and its status.
 - **Published:** the claude.ai artifact "Invented Worlds", slug `a956d228-8564-4a90-9e05-984eedb0f85e` (https://claude.ai/artifact/MupfJBWp8rxCURvp9Cv9v5).
   - Republish it with publish_files in patch mode: `index.html` from `arcade/worlds/hub.html`, plus each new game's `games/<slug>/index.html`, `game.js` and `thumb.png`, and any changed `shared/*.js` (studio, hd, beasts, stage).
-  - Live version: `1797175005-c7af`.
+  - Live version: `1797177861-8eb6`.
 - **Rules (from the first arcade, 13 Dec 00:27):** no approval per idea, no verdict by play, reuse. Bot tests before publishing, original art and sound, and nothing posted to Instagram without Thomas's OK.
 - **No humans:** every character is a creature, an animal, an object or a spirit. Where a pitch names villagers, knights, children or a king, the cast is recast (see `cast` in the list). Witches, wizards and giants that look like people are recast too.
 - **The bar:** `arcade/STANDARD.md` (Floor Thirteen and Outrun the Flock).
@@ -53,8 +53,26 @@ The first arcade's games were put beside Floor Thirteen. Their figures are about
      - Per level (6 runs each): people at 0.25 and 0.4 s clear levels 1–5. The steps cost a 0.4 s person 2 lives. A 0.6 s person clears levels 1–4 and fails the river.
    - **Not checked:** the sound by ear, a real phone, fun. Real people overshoot the stopping zone more than these test players do.
 
+3. **China Shop** (rank #4, built third, 13 Dec):
+   - **Why third:** #3 Avalanche Ball was skipped. A web check found steering a growing snowball down a mountain is crowded with polished phone and portal versions: Snowball Evolution (CrazyGames, Nov 2026) even opens with a yeti hurling the snowball. #101 Balloon Body joins the list so it stays 100.
+   - **The game:** you are an elephant nobody can see, come to Madame Hoot's china shop (a barn owl in spectacles) for the piece of the day. You drag to walk (a floating stick; the arrow keys or WASD on a desktop).
+   - **The body:** your big body has weight. It speeds up and slows down gradually and turns toward where it walks. Asked to go straight back, it backs up instead of turning round in an aisle.
+   - **The china:** a bump rattles everything on a table by how hard and how near it was. Scraping along a table edge rattles it too, more the faster you go. A piece that wobbles past its limit falls toward you and shatters around your feet, and it knocks its neighbours as it goes.
+   - **The owl:** every crash brings the owl. A red ring shows where her flour will land. She hovers, listens, and follows footsteps twice at most (tiptoeing is quiet), then throws flour. Floured, the elephant shows up white and dizzy: a life lost, back to the door.
+   - **Carrying:** a hard bump while carrying drops the piece. It breaks (except the gold teapot, which is metal) and a new one is put out.
+   - **Cast:** Biscuit the cat sees what nobody else can and hisses, which brings the owl. On dusting day the owl flies a round with her feather duster, and the dust shows you up.
+   - **The look:** the elephant is glass. The shop shows through it, bent and a step lighter, with a bright rim on the lit side and a dark one below. It is drawn part by part in depth order (body, head with trunk, two ears), so a side view reads as an elephant. The floating eyes and brows carry its feelings. The shop has sunbeams from a bay window and a rug of a different colour each day.
+   - **Levels:** THE TEAPOT (wide aisles), TALL VASES (narrow aisles, floor vases to weave round), THE CAT (she patrols the cross aisle), DUSTING DAY (a maze of tables round two round tables, the owl dusting a loop), THE GRAND DISPLAY (the gold teapot at the back of a round table with a tower of china, the cat circling it).
+   - **Stars:** the third star is "nothing broken".
+   - **Planner:** a room map (6-unit cells, clearance to the nearest solid thing) and Dijkstra fields to the piece and to the door, dearer near tables. It flees the flour ring and the cat, keeps still while the owl listens nearby, and waits for the cat or the duster to pass. The fields need 64-bit costs: with 32-bit ones a rounded-down cost made the search skip cells, and the bot never moved.
+   - **Measured:**
+     - Bot test: idle, spam, hold and random 0 of 6 (each ends by closing time three times, 240 s); intended 6 of 6 over all five days in 186 s.
+     - Per level (6 runs each), everyone clears every level. Lives lost: none on levels 1, 3 and 4; one for a 0.4 s person on level 2 and on level 5.
+   - **Web check:** Invisible Elephant (Artless Games) is a short, odd jam puzzle. In Elephant in the China Shop (Game Off 2022) the elephant is the hazard, not you. No game of walking an invisible elephant through a china shop was found.
+   - **Not checked:** the sound by ear, a real phone, fun. The test players steer with the planner's paths, so real people will bump tables more than they do.
+
 ## Queue
 
-The rank order is in `worlds.json`. #3 Avalanche Ball, #4 China Shop, #5 Rocket Snail, #6 Lightning Run, ...
+The rank order is in `worlds.json`. #5 Rocket Snail, #6 Lightning Run, #7 Rocking Chair Pilot, #8 Golden Goose, ... A skipped idea keeps its row with status `skipped` and a note.
 
 Of the 100, 22 are throwing games and 16 catching games, so each one needs its own twist and look, or the series will feel like one game reskinned.

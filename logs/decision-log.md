@@ -1509,3 +1509,19 @@ First game: Pie Fight (#150): intended wins 3 of 6, reaching round 5 every run; 
 - **Web check:** a runaway Ferris wheel is a cartoon trope (The Simpsons, Family Guy; a Twisted Metal Black level can send one rolling). No game of steering one by leaning its passengers was found. The core loop is the proven gas-and-brake terrain kind (Hill Climb Racing); the stop-in-the-zone finish is ours.
 - **Published:** to "Invented Worlds", version `1797175005-c7af`.
 - **Not checked:** sound, a real phone, fun.
+
+## 2026-12-13 17:04 — Invented Worlds: #3 Avalanche Ball skipped; China Shop (#4) built and published
+- **Avalanche Ball skipped.** The web check (13 Dec) found that steering a growing snowball down a mountain is a crowded genre with polished phone and portal versions. Snowball Evolution (CrazyGames, Nov 2026) even starts with a yeti hurling the snowball; Rolling Snow, SnowHeroes.io and others also exist. That is the series' skip rule: a polished phone version exists. #101 Balloon Body takes its place, so the list stays at 100.
+- **China Shop: the game.** You are an invisible elephant in Madame Hoot's china shop (a barn owl in spectacles). You drag to walk your big body, fetch the piece of the day and carry it out of the door. Look sheet: `games/china-shop/look.md`.
+- **Decisions:**
+  - **The body has weight and length.** It speeds up and slows down gradually and turns toward where it walks. Asked to go straight back, it backs up rather than turning round in an aisle. This is the skill the game is about: getting a big body through narrow places.
+  - **Bumps:** a bump rattles a whole table by how hard and how near it was. Scraping rattles it by speed squared, so slow is safe and fast knocks things off. Pieces fall toward you, so the shards land round the empty space (the clip in the bank).
+  - **The owl:** every crash brings her. A red ring shows where her flour will land, so the danger is readable and you can run. She listens while she hovers and follows footsteps, twice at most; tiptoeing is quiet. Without that limit, a test run ended in an endless chase.
+  - **The target piece never falls off its table**, because a broken target would make the day impossible. A dropped piece in the trunk breaks, and a new one is put out. That costs noise, a star and time, but no life.
+  - **The elephant is drawn as glass,** made of depth-ordered parts with rims. The first, extruded version read as a tall column; the side view now reads as an elephant.
+  - **Levels 4 and 5 were redrawn after measuring.** Level 4 had no gaps between its tables, so nobody could cross it. On level 5, everyone won in 20 s with the cat out of the way. Now the gold teapot sits behind the display, and the cat circles it close.
+- **Measured:**
+  - Bot test: trivial 0 of 6; intended 6 of 6 in 186 s.
+  - Per level, 0.25, 0.4 and 0.6 s people clear every level, losing at most one life (a 0.4 s person on levels 2 and 5).
+- **Published:** version `1797177861-8eb6`.
+- **Not checked:** sound, a real phone, fun. The test players follow the planner's paths, so real people will bump more.

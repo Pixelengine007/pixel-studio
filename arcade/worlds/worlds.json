@@ -47,7 +47,8 @@
   "build": 4,
   "star": false,
   "cast": "the snowball is the yeti's; the camp is goblin bandits'; the village is a mouse village",
-  "status": "todo"
+  "status": "skipped",
+  "note": "Web check 13 Dec: steering a growing snowball down a mountain is a crowded genre with polished phone and portal versions (Snowball Evolution on CrazyGames, Nov 2026, even opens with a yeti hurling the snowball; Rolling Snow, SnowHeroes.io and others). Skipped; #101 moves up to keep 100."
  },
  {
   "rank": 4,
@@ -63,7 +64,8 @@
   "build": 4,
   "star": true,
   "cast": "you: an invisible elephant; the shopkeeper: a nervous owl",
-  "status": "todo"
+  "status": "built",
+  "line": "You are an elephant nobody can see, in an owl's china shop: walk your big glass body between the tables, fetch the piece of the day and carry it out. Every crash brings the owl with her flour."
  },
  {
   "rank": 5,
@@ -1600,5 +1602,22 @@
   "star": false,
   "cast": "creatures only",
   "status": "todo"
+ },
+ {
+  "rank": 101,
+  "n": 714,
+  "slug": "balloon-body",
+  "name": "Balloon Body",
+  "pitch": "Breathe in to puff up and float, breathe out to squeeze through gaps; don't float too high.",
+  "type": "Shape-shift and merge",
+  "feel": "Funny",
+  "controls": "Hold",
+  "clip": "a hero puffing up and floating off",
+  "reel": 4,
+  "build": 5,
+  "star": false,
+  "cast": "creatures only (the hero is a creature that puffs up, never a person)",
+  "status": "todo",
+  "line": ""
  }
 ]
