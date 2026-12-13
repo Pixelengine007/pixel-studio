@@ -81,9 +81,9 @@
         if (vn > HARD * 0.6) { w.scared = 1.4; G.sfx('scream'); if (G.mode === 'play') G.callout('WHUMP!'); } } }
     wh.rot += (wh.ground ? wh.v : wh.vx) / R * dt;
     // too fast on the steps: the passengers are thrown about (a life), at most once a second and a half
-    const st = stepAt(L, wh.x); w.stepHit = Math.max(0, w.stepHit - dt);
+    const st = stepAt(L, wh.x); if (!st) w.stepHit = 0;
     w.overT = st && wh.ground && wh.v > st[2] ? (w.overT || 0) + dt : 0; if (w.overT > 0.25 && wh.v > st[2] - 60 && wh.v > st[2] * 0.9) w.scared = 0.6;
-    if (w.overT > 0.25 && w.stepHit <= 0) { w.stepHit = 1.5; w.overT = 0; w.scared = 1.4; G.shake(5, 0.3); G.sfx('scream'); if (G.mode === 'play') G.hurt('TOO FAST!', wh.x, wh.y - R); }
+    if (w.overT > 0.25 && w.stepHit <= 0) { w.stepHit = 1; w.overT = 0; w.scared = 1.4; G.shake(5, 0.3); G.sfx('scream'); if (G.mode === 'play') G.hurt('TOO FAST!', wh.x, wh.y - R); }
     // pits and the end: falling in, or rolling past the stopping place into what is there
     const pit = L.t.pits.find((p) => wh.x > p[0] && wh.x < p[1] - R * 0.3); if (pit && wh.y + R > pit[3] + 30) crash(G, w, 'CRASH!');      // down in the gap, below the far side's edge
     else if (wh.x > L.endX - R * 0.7) crash(G, w, L.end === 'river' ? 'SPLASH!' : L.end === 'fountain' ? 'SPLOSH!' : 'BONK!');
@@ -190,8 +190,10 @@
         if (ramp) { b.R[i2] = HD.RI[ramp]; b.S[i2] = sh; b.EM[i2] = 0; b.ID[i2] = 0; } }
       if (!gap && Math.abs(u - 0.72) < 0.0045) { const cy = base + 8 + 0.44 * 40; g.rect(x, cy - 20, 12, 22, '#9a5a3a', 2, 0); g.rect(x - 2, cy - 22, 16, 4, '#7a3a24', 2, 0); } }
     // the stopping zone: a chequered band on the cobbles, and what waits beyond it
-    const [z0, z1] = L.zone; for (let x = z0; x < z1; x += 8) { const y = gY(L, x); g.rect(x, y - 1, 8, 4, Math.floor((x - z0) / 8) % 2 ? 'white' : '#3ac85a', 4, 0); }
-    g.rect(z0 - 2, gY(L, z0) - 30, 3, 30, 'white', 4, 255); g.rect(z1 - 1, gY(L, z1) - 30, 3, 30, 'white', 4, 255); b.outline(255);
+    const [z0, z1] = L.zone; for (let x = z0; x < z1; x += 8) { const y = gY(L, x); for (let r = 0; r < 3; r++) g.rect(x, y - 1 + r * 5, 8, 5, (Math.floor((x - z0) / 8) + r) % 2 ? 'white' : '#3ac85a', 4, 0); }
+    [z0, z1].forEach((zx, i) => { const y = gY(L, zx); g.rect(zx - 2, y - 74, 4, 74, 'white', (px) => (px < zx ? 5 : 3), 255); g.poly([[zx + 2, y - 74], [zx + 30, y - 66], [zx + 2, y - 58]], '#3ac85a', (px, py) => (py < y - 66 ? 4 : 3), 255); });
+    { const zm = (z0 + z1) / 2, y = gY(L, zm); g.rect(zm - 3, y - 236, 6, 236, '#8a8a96', (px) => (px < zm ? 4 : 2), 254); g.rect(zm - 40, y - 280, 80, 44, '#e8402a', (px, py) => (py < y - 276 ? 5 : 4), 254); g.rect(zm - 36, y - 276, 72, 36, '#e8402a', 3, 254); b.outline(254); HD.big(b, 'STOP', g.X(zm), g.Y(y - 271), Math.max(10, Math.round(24 * g.K)), 'white'); }
+    b.outline(255);
     const ex = L.endX, ey = gY(L, ex - 1);
     if (L.end === 'fountain') { g.ell(ex + 40, ey - 18, 70, 20, '#c8c0b8', (px, py, nx, ny) => (ny < -0.3 ? 4 : 3), 240); g.ell(ex + 40, ey - 22, 60, 12, '#4a8ad8', (px, py, nx, ny) => (nx > 0.2 ? 4 : 3), 240); g.rect(ex + 34, ey - 90, 12, 70, '#c8c0b8', 3, 240); g.ell(ex + 40, ey - 94, 26, 8, '#c8c0b8', 4, 240); b.outline(240); }
     else if (L.end === 'wall' || L.end === 'townwall' || L.end === 'chapel') { const wc = L.end === 'chapel' ? '#e8dcc8' : L.end === 'wall' ? '#c86a4a' : '#9a9aa8';
@@ -257,6 +259,10 @@
   function hud(G, w, ui) {
     const L = w.L, wh = w.wh; for (let i = 0; i < 3; i++) CABI.forEach((row, j) => [...row].forEach((c, k) => { if (c === '1') ui.px(8 + i * 18 + k * 2, 8 + j * 2, 2, 2, i < G.lives ? CAB[i] : '#3a3450'); }));
     ui.text(String(G.score), 352, 8, '#ffd23a', 'r');
+    { const x0 = 74, x1 = 290, end = L.endX + 60, X = (x) => Math.round(x0 + clamp(x / end, 0, 1) * (x1 - x0)); ui.px(x0, 11, x1 - x0, 2, '#f4e8d8');
+      for (const st of L.t.steps) ui.px(X(st[0]), 10, Math.max(2, X(st[1]) - X(st[0])), 4, '#ff8a3a'); for (const pt of L.t.pits) ui.px(X(pt[0]), 9, Math.max(2, X(pt[1]) - X(pt[0])), 6, '#2a1a2a');
+      ['hump', 'kick'].forEach((k) => { const m = L.t.marks[k]; if (m !== undefined) ui.px(X(m) - 1, 8, 3, 8, '#ffd23a'); });
+      ui.px(X(L.zone[0]), 7, Math.max(3, X(L.zone[1]) - X(L.zone[0])), 10, '#3ac85a'); ui.px(X(L.endX), 7, 2, 10, '#e8402a'); const wx = X(wh.x); ui.px(wx - 3, 6, 7, 7, '#ffffff'); ui.px(wx - 2, 7, 5, 5, '#e84a5a'); }
     // the speed dial: needle on a half circle; red past the safe speed of the steps ahead, gold below what a jump or hump ahead needs
     const cx = 44, cy = 612, v = Math.abs(wh.v), st = L.t.steps.find((p) => wh.x < p[1] && wh.x > p[0] - 500), vmax = st ? st[2] : 400;
     for (let a = 0; a <= 40; a++) { const u = a / 40, ang = Math.PI + u * Math.PI, sp = u * 400; ui.px(Math.round(cx + Math.cos(ang) * 30), Math.round(cy + Math.sin(ang) * 30), 3, 3, sp > vmax ? '#ff5a4a' : '#7cf08a'); }
@@ -284,12 +290,12 @@
   function steer(lean) { return Math.abs(lean) < 0.08 ? { down: false } : { down: true, x: 180 + clamp(lean, -1, 1) * 60, y: 420 }; }
   let pressF = -9;
   const inZone = (o, x, v) => x > o.L.zone[0] + 15 && x < o.L.zone[1] - 15 && Math.abs(v) < 40;      // inside and slow: let go, the wheel settles by itself
-  function intended(o, f) { if (o.stopped || inZone(o, o.x, o.v)) return hold({ down: false }, f); const p = o.plan; let lean = o.v < p.vmin ? 1 : (p.vt - o.v) / 40; if (o.v > p.vt + 2) lean = Math.min((p.vt - o.v) / 12, -0.4); if (p.onSteps) lean = Math.min(lean, 0); return hold(steer(clamp(lean, -1, 1)), f); }
+  function intended(o, f) { if (o.stopped || inZone(o, o.x, o.v)) return hold({ down: false }, f); const p = o.plan; let lean = o.v < p.vmin ? 1 : (p.vt - o.v) / 40; if (o.v > p.vt + 2) lean = Math.min((p.vt - o.v) / 12, -0.4); if (p.onSteps && o.v > 30) lean = Math.min(lean, 0); return hold(steer(clamp(lean, -1, 1)), f); }
   // a press must start where the drag is measured from: hold the thumb down at 180 and slide it
   let held = false;
   function hold(inp, f) { if (f === 0) held = false; if (!inp.down) { held = false; return inp; } if (!held) { held = true; return { down: true, x: 180, y: 420 }; } return inp; }
   function person(delay, brk) { let hd = false; return (o, f) => { if (f === 0) { hd = false; HIST.length = 0; } const h = o.late(Math.round(delay * 60)) || { x: o.x, v: o.v }; if (o.stopped || inZone(o, h.x, h.v)) { hd = false; return { down: false }; } const p = plan(o.L, h.x + h.v * delay, h.v);
-    const zm = (o.L.zone[0] + o.L.zone[1]) / 2, vt = Math.min(p.vt, Math.sqrt(Math.max(0, 2 * BRK * brk * (zm - h.x - h.v * delay)))); let lean = h.v < p.vmin ? 1 : (vt - h.v) / 40; if (h.v > vt + 2) lean = Math.min((vt - h.v) / 12, -0.4); if (p.onSteps) lean = Math.min(lean, 0); lean = clamp(lean, -1, 1);
+    const zm = (o.L.zone[0] + o.L.zone[1]) / 2, vt = Math.min(p.vt, Math.sqrt(Math.max(0, 2 * BRK * brk * (zm - h.x - h.v * delay)))); let lean = h.v < p.vmin ? 1 : (vt - h.v) / 40; if (h.v > vt + 2) lean = Math.min((vt - h.v) / 12, -0.4); if (p.onSteps && h.v > 30) lean = Math.min(lean, 0); lean = clamp(lean, -1, 1);
     if (Math.abs(lean) < 0.08) { hd = false; return { down: false }; } if (!hd) { hd = true; return { down: true, x: 180, y: 420 }; } return { down: true, x: 180 + lean * 60, y: 420 }; }; }
 
   window.Stage.run({
