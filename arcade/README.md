@@ -6,6 +6,42 @@ Thomas, 13 Dec 2026 00:27: "i want you to build 100 full games, without my valid
 
 **Any session can continue this work:** pick the next `todo` in `arcade/games.json`, build it as described below, test it, mark it `built`, run `python3 arcade/build_hub.py`, commit and push.
 
+## Since 13 Dec 01:10: the quality bar (read this first)
+
+Thomas: "use floor 13 and outrun the flock as a game and visual standard", then "as standart i dont mean copy, but the quality standart", then "it is alowed to share in the 100 games some visuals, but it should never feel like a copy". The bar is `arcade/STANDARD.md`.
+
+Every game is built (or rebuilt) on the new kit:
+
+- **`shared/hd.js`:** the pixel engine, taken from Floor Thirteen's renderer. It has the palette (and any colour as a ramp: `HD.RI['#c8644a']`), `Buf` with outlines and rim light, `light` rings, the colour twins (cold, warm, haze, red), the hours (`hourKeys`), `resolve`, `kit` (world units to pixels at a scale), `tube`, `shadow`, `ring`, the 5×7 font (`btext`, `text`), and `big` letters at their own size. F13's `CAST`/`mini` are kept only as a technique reference; no game uses them as its look.
+- **`shared/people.js`:** `People.draw(b, x, y, spec, o)` is the shared figure construction. Each game dresses its own cast: tops, sleeves, bottoms, aprons, hats, hair, build, neck, accent. It supports expressions (calm, smile, hope, worry, fear, angry, splat), arm poses, the walk, breath, blink, a back view, and cream on the face. It returns the head and the hands.
+- **`shared/stage.js`:** `Stage.run(def)` is the machinery.
+  - **Canvas and pixels:** canvas, sharp pixels, the turn-upright notice.
+  - **The still world:** drawn once per scale (`def.paint(G, w, b, g, s)`).
+  - **Camera:** a camera with eased zoom (`def.camera`, `def.establish`) and `G.closeUp(x, y, k, dur)` for moments that matter.
+  - **Levels and saves:** five levels with stars and a save (`def.levels`, `def.level`, `def.stars`).
+  - **Input:** lives, input in screen and world coordinates (`G.in.wx/wy`).
+  - **Interface:** an interface on the canvas at the game's pixel size (`G.ui.text/big/box/px/star/heart`), with hooks for the game's own screens (`hud`, `titlePanel`, `clearPanel`, `endPanel`, `overlay`).
+  - **Shared parts:** sounds, the teaching hand, and the bot and clip hooks.
+- **`arcade/shots.py <slug>`:** frames as a person sees them (start screen, then play after a tap). `tools/dev/look.py frame.png` gives the phone numbers.
+
+**Per game:**
+1. Write `games/<slug>/look.md` first: mood, light, palette, shapes and cast, all its own.
+2. Write `game.js` on `Stage`.
+3. Run `bot_test`.
+4. Look at frames from `shots.py` and `probe.py --clipshot`, full size and at phone size.
+5. Check the `look.py` numbers against STANDARD.md.
+6. Put the frames beside the other built games: if it feels like a copy, change it.
+7. Run `finish.py`, then commit and push.
+
+**Done to this bar:** Pie Fight (rebuilt 13 Dec: a silent-film bakery in five reels; colourfulness 80, median luma 172, near-black 2%; intended 6/6, trivial 0).
+
+**Queue:**
+1. Rebuild the eight games built under the first kit, in rank order: lantern-river, kid-soccer, dust-bunnies, wasp-jam, lawn-stripes, boomerang, brick-toss, human-cannonball.
+2. Then rank 8 onward (brakeman, swan-pedalo, ...).
+3. Booster Landing stays parked.
+
+## The first kit (before 13 Dec 01:10), kept for the old builds
+
 ## What a full game is here
 
 It follows the chapter-one standard of the earlier games, kept small:
