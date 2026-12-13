@@ -79,6 +79,7 @@
     if (q.kind === 'cracker') { w.rings.push({ x: q.x, y: q.y, r: 4, t: 0 }); G.sfx('crackle'); } else G.sfx('boom');
     const f = w.frog;
     if (f && f.state === 'ride' && f.rock === q) blast(G, w, q.kind === 'cracker' ? 'CRACKED!' : 'KABOOM!');
+    else if (f && q === f.left && f.leftT < 0.6 && (f.state === 'air' || f.state === 'ride') && G.mode === 'play') { G.callout('CLOSE ONE!', 'gold'); G.add(50, f.x, f.y - 34); G.shake(3, 0.25); }
   }
   function blast(G, w, msg) {
     const f = w.frog; f.state = 'air'; f.vy = -250; f.vx = G.rnd(-70, 70); f.left = f.rock; f.leftT = 0; f.rock = null; f.spin = 1; w.soot = 2.8; w.chain = 0; f.airT = 0;
@@ -172,7 +173,7 @@
     if (f.state === 'ride') { const q = f.rock; f.x = q.x; f.y = q.y; f.rideT += dt; if (I.pressed && f.rideT > 0.2) hop(G, w, I.wx, I.wy); }
     else if (f.state === 'air') { f.airT += dt; f.vx += w.wind * dt; f.vy += GF * dt; f.x += f.vx * dt; f.y += f.vy * dt; if (f.x < 12) { f.x = 12; f.vx = Math.abs(f.vx) * 0.4; } if (f.x > WW - 12) { f.x = WW - 12; f.vx = -Math.abs(f.vx) * 0.4; }
       const q = catchCheck(f, w.rockets);
-      if (q) { f.state = 'ride'; f.rock = q; f.rideT = 0; w.landT = 0.45; w.chain += 1; f.spin = 0; G.sfx('land'); if (G.mode === 'play') { G.add(10 * Math.min(5, w.chain), f.x, f.y - 30); if (w.blown) G.callout('SAVED!', 'green'); else if (w.chain === 3) G.callout('NICE HOPS!', 'green'); else if (w.chain === 6) G.callout('ON FIRE!'); } w.blown = false; }
+      if (q) { f.state = 'ride'; f.rock = q; f.rideT = 0; w.landT = 0.45; w.landAt = { x: f.x, y: f.y, t: 0 }; w.chain += 1; f.spin = 0; G.sfx('land'); if (G.mode === 'play') { G.add(10 * Math.min(5, w.chain), f.x, f.y - 30); if (w.blown) G.callout('SAVED!', 'green'); else if (w.chain === 3) G.callout('NICE HOPS!', 'green'); else if (w.chain === 6) G.callout('ON FIRE!'); } w.blown = false; }
       else if (L.moon && Math.hypot(f.x - MOON.x, f.y - MOON.y) < MOON.r + 4 && f.y < MOON.y + MOON.r * 0.35) {      // the moon: any touch above its middle is a landing
         f.state = 'moon'; f.ma = clamp(Math.atan2(f.y - MOON.y, f.x - MOON.x), -2.7, -0.4); f.mx = MOON.x + Math.cos(f.ma) * MOON.r; f.my = MOON.y + Math.sin(f.ma) * MOON.r; f.x = f.mx; f.y = f.my; G.sfx('land');
         for (let i = 0; i < 5; i++) { const q2 = { x: G.rnd(60, 500), y: f.y + G.rnd(-60, 160), vx: 0, vy: 0, fc: G.pick(FW), burst: G.pick(['peony', 'chrys', 'willow']), kind: 'rocket', alive: true }; q2.fc = G.pick(FW); w.rockets.push(q2); q2.t = 0; q2.fuse = 0.15 + i * 0.25; q2.puffT = 9; }
@@ -202,6 +203,7 @@
     w.rings = w.rings.filter((r) => r.t < 0.4);
     for (const l of w.lights) l.t += dt; w.lights = w.lights.filter((l) => l.t < l.life);
     w.landT = Math.max(0, w.landT - dt); w.soot = Math.max(0, w.soot - dt);
+    if (f && f.state === 'air' && !f.spin && w.t % 0.04 < dt) (w.trail = w.trail || []).push({ x: f.x - f.face * 4, y: f.y - 10, t: 0 }); if (w.trail) { for (const q of w.trail) q.t += dt; w.trail = w.trail.filter((q) => q.t < 0.45); }
     w.blinkT -= dt; if (w.blinkT <= 0) { w.blink = 0.12; w.blinkT = 2.4 + G.rand() * 2.4; } w.blink = Math.max(0, w.blink - dt);
     w.farT -= dt; if (w.farT <= 0) { w.farT = G.rnd(0.6, 1.6); w.far.push({ x: G.rnd(20, 340), y: G.rnd(40, 300), t: 0, c: G.pick(FW), n: 14 + Math.floor(G.rand() * 8) }); }
     for (const p of w.far) p.t += dt; w.far = w.far.filter((p) => p.t < 1.4);
@@ -412,6 +414,9 @@
       const X = g.X(x), Y = g.Y(y); if (Y < -ry * 2 * s - 10 || Y > H + ry * s + 10) continue; cloud(NB, X, Y, rx * s, ry * s, i, '#8e94c4'); }
     // a cracker's ring
     for (const r of w.rings) { const n = Math.round(r.r * 1.4 * s) + 8; for (let i = 0; i < n; i++) { const a = i / n * TAU; NB.put(g.X(r.x + Math.cos(a) * r.r), g.Y(r.y + Math.sin(a) * r.r), i % 3 ? 'red' : 'white', 5, 0, 1); } }
+    // the sparks of her hop, and the ring where she landed
+    if (w.trail) for (const q of w.trail) { const k = 1 - q.t / 0.45, z = Math.max(1, Math.round((1 + k * 1.6) * s)); NB.rect(Math.round(g.X(q.x)) - (z >> 1), Math.round(g.Y(q.y)) - (z >> 1), z, z, k > 0.6 ? '#fff6c0' : k > 0.3 ? '#ffd23a' : '#ff9a3c', k > 0.5 ? 5 : 4, 0, 1); }
+    if (w.landAt && w.landT > 0.2) { const u = 1 - (w.landT - 0.2) / 0.25, r = (6 + u * 16) * s; NB.ell(g.X(w.landAt.x), g.Y(w.landAt.y) + 4 * s, r, r * 0.45, '#fff6c0', (px, py, nx, ny) => (Math.hypot(nx, ny) > 0.8 ? 5 : -9), 0, 1); }
     // Pip
     if (f) { const left = f.state === 'ride' ? f.rock.fuse - f.rock.t : 9, pose = f.state === 'moon' ? 'cheer' : f.state === 'garland' ? 'hang' : f.state === 'air' ? (f.spin || f.vy > 120 ? 'fall' : 'leap') : 'sit';
       const expr = w.soot > 0 ? 'dizzy' : f.state === 'moon' || f.state === 'garland' ? 'joy' : f.state === 'air' ? (f.vy > 160 ? 'fear' : f.airT < 0.15 ? 'focus' : 'joy') : left < 0.8 ? 'fear' : w.landT > 0 ? 'happy' : 'calm';
