@@ -1557,3 +1557,18 @@ First game: Pie Fight (#150): intended wins 3 of 6, reaching round 5 every run; 
 - **Web check:** jam games exist where a bolt picks left or right on its way down (Thunder On, Ludum Dare 34; Brain Bolt). No polished phone version was found.
 - **Published:** version `1797180128-b37b`.
 - **Not checked:** sound, a real phone, fun.
+
+## 2026-12-13 17:59 — Invented Worlds #6: Rocking Chair Pilot (#7), built and published
+- **The game:** Granny Tortoise's rocking chair flies while it rocks over a village of hedgehogs. A tap pushes the chair back. A push as it swings back through the middle rocks it harder and lifts her; a push going forward calms it. Rock too far and the chair flips. Look sheet: `games/rocking-chair-pilot/look.md`.
+- **Decisions:**
+  - **Rocking modelled as a damped spring:** one push per swing at the right moment climbs, and skipping pushes lets her sink. "Rock in rhythm" is literal, but the rhythm also carries the height. Spam flips the chair at once, so mashing cannot work.
+  - **Each flight starts with a long green,** and a crash puts her back on open ground with 320 units of runway, already rocking. Shorter run-ups made the first house unclimbable.
+  - **The bot looks ahead:** it runs the chair 2.4 s forward with and without a tap at each pass through the middle. A reactive tapper could not keep up with the slow rocking and crashed on every flight.
+  - **Geese come round again ahead of the chair, slower,** with a red warning at the screen's edge. Flocks that wrapped round in front of her were unavoidable.
+  - **The geese come after the windmill.** The windmill measured easy for everyone and the geese hard.
+- **Measured:**
+  - Bot test: trivial 0 of 6; intended 6 of 6 in 215 s.
+  - Everyone clears the first three flights. The geese are the hard one: 0.4 s people clear 2 of 6, 0.6 s 1 of 6. At the fair, 0.25 s people clear 3 of 6, 0.4 s 5 of 6, 0.6 s 1 of 6.
+- **Web check:** no flying rocking chair game was found.
+- **Published:** version `1797181173-f13f`.
+- **Not checked:** sound, a real phone, fun.

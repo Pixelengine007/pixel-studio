@@ -5,7 +5,7 @@ Thomas, 13 Dec 2026 15:08: "Create the first 100 ranked games, with the same rul
 - **The list:** `worlds.json`, the top 100 rows of the Sheet "1000 invented-world game ideas" (https://claude.ai/artifact/MU3Y2NK5sqKZNpnuDBC7TM), in rank order. Each entry has the pitch, its non-human cast (`cast`), a one-line description for the hub (`line`, once built) and its status.
 - **Published:** the claude.ai artifact "Invented Worlds", slug `a956d228-8564-4a90-9e05-984eedb0f85e` (https://claude.ai/artifact/MupfJBWp8rxCURvp9Cv9v5).
   - Republish it with publish_files in patch mode: `index.html` from `arcade/worlds/hub.html`, plus each new game's `games/<slug>/index.html`, `game.js` and `thumb.png`, and any changed `shared/*.js` (studio, hd, beasts, stage).
-  - Live version: `1797180128-b37b`.
+  - Live version: `1797181173-f13f`.
 - **Rules (from the first arcade, 13 Dec 00:27):** no approval per idea, no verdict by play, reuse. Bot tests before publishing, original art and sound, and nothing posted to Instagram without Thomas's OK.
 - **No humans:** every character is a creature, an animal, an object or a spirit. Where a pitch names villagers, knights, children or a king, the cast is recast (see `cast` in the list). Witches, wizards and giants that look like people are recast too.
 - **The bar:** `arcade/STANDARD.md` (Floor Thirteen and Outrun the Flock).
@@ -106,8 +106,26 @@ The first arcade's games were put beside Floor Thirteen. Their figures are about
    - **Web check:** Thunder On (Ludum Dare 34) and Brain Bolt are jam games where a bolt picks left or right on its way down. No phone game with forks, rods against houses, gusts and moving masts was found.
    - **Not checked:** the sound by ear, a real phone, fun.
 
+6. **Rocking Chair Pilot** (#7, 13 Dec):
+   - **The game:** Granny Tortoise's rocking chair flies while it rocks. The rocking is a spring with a little friction. A tap pushes the chair back: as it swings back through the middle, a push rocks it harder; going forward, a push calms it.
+   - **Flight:** a harder rock lifts her and carries her faster; a calmer one lets her sink. Past the red end of the meter the chair flips over and she floats down under her umbrella (a life). Bumping a roof, chimney, tree, washing line, sail, goose or balloon also costs a life; landing on grass is fine. Land in the goal garden to finish.
+   - **Levels:**
+     1. THE VILLAGE GREEN.
+     2. WASHING DAY.
+     3. THE WINDMILL: a clock tower, poplars, turning sails.
+     4. THE GEESE: flocks come round again ahead; a red mark at the edge shows their height.
+     5. THE FAIR at sunset: bunting, a helter-skelter, a Ferris wheel, rising balloons, a tea tent.
+   - **Restarting:** after a crash she starts again at the last open ground with 320 units of runway ahead, already rocking.
+   - **Planner:** a flight path over the still village, worked out by dynamic programming across columns, with margin round everything. At each pass through the middle, it runs the chair's rules 2.4 s ahead with and without a tap and takes the one that does not crash and stays nearer the path.
+   - **How the planner came about:** a first, purely reactive tapper lagged the slow rocking and crashed on every flight. Test people use the same look ahead, but judge her place late and tap a little late.
+   - **Measured:**
+     - Bot test: idle, spam, hold and random 0 of 6 (spam flips the chair at once); intended 6 of 6 over all five flights in 215 s.
+     - Per level (6 runs each): everyone clears the green, the washing and the windmill (at most 0.5 lives lost). The geese are the hard one: 0.25 s 5 of 6, 0.4 s 2 of 6, 0.6 s 1 of 6. At the fair: 0.25 s 3 of 6, 0.4 s 5 of 6, 0.6 s 1 of 6.
+   - **Web check:** no flying rocking chair game was found. "Flying Chairs" on the App Store is a spinning game.
+   - **Not checked:** the sound by ear, a real phone, fun. Whether real people find the push timing (as the chair swings back) easy to learn without the meter.
+
 ## Queue
 
-The rank order is in `worlds.json`. #7 Rocking Chair Pilot, #8 Golden Goose, #9 Frog Spell, #10 Hedgehog Bowling, ... A skipped idea keeps its row with status `skipped` and a note.
+The rank order is in `worlds.json`. #8 Golden Goose, #9 Frog Spell, #10 Hedgehog Bowling, #11 Sock Monster, ... A skipped idea keeps its row with status `skipped` and a note.
 
 Of the 100, 22 are throwing games and 16 catching games, so each one needs its own twist and look, or the series will feel like one game reskinned.

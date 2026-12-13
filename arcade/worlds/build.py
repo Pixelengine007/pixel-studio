@@ -32,7 +32,7 @@ nxt = "".join(f'<li value="{g["rank"]}"><b>{html.escape(g["name"])}</b> · {html
 page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Invented Worlds</title>
-<meta name="claude:search" content="Invented Worlds is a menu of small original pixel-art phone games by Pixel Studio, where nothing is real life and no character is human. Each card shows a frame of the game, its name and its idea; tap one to play it in portrait. Arcade games drawn in HD pixel art: a frog riding fireworks to the moon, a runaway Ferris wheel, an invisible elephant in a china shop, a snail with a rocket for a shell, lightning over a stormy town, and more to come.">
+<meta name="claude:search" content="Invented Worlds is a menu of small original pixel-art phone games by Pixel Studio, where nothing is real life and no character is human. Each card shows a frame of the game, its name and its idea; tap one to play it in portrait. Arcade games drawn in HD pixel art: a frog riding fireworks to the moon, a runaway Ferris wheel, an invisible elephant in a china shop, a snail with a rocket for a shell, lightning over a stormy town, a flying rocking chair, and more to come.">
 <link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>
 <header><h1>INVENTED WORLDS</h1><p>Pixel Studio's second arcade: the top 100 of 1000 ideas where nothing could happen in real life, and every character is a creature, never a person. {len(built)} of {len(live)} built. Tap a game to play; portrait phone first.</p></header>

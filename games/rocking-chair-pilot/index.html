@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Rocking Chair Pilot — Pixel Studio</title>
+<meta name="claude:search" content="Rocking Chair Pilot is a small pixel-art phone game by Pixel Studio: Granny Tortoise&#x27;s rocking chair flies while it rocks: tap as she swings back to rock harder and climb over the hedgehogs&#x27; village, but rock too far and the chair flips. One-touch controls, five levels with stars, played in portrait.">
+<link rel="icon" href="data:,">
+<style>
+html, body { margin: 0; height: 100%; background: #0c0a1c; overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none; }
+#game { display: flex; align-items: center; justify-content: center; height: 100%; color: #cfe8ff; font: 14px monospace; }
+#rotate { display: none; position: fixed; inset: 0; background: #0c0a1c; color: #fff; align-items: center; justify-content: center; font: 16px monospace; z-index: 9; }
+</style>
+</head>
+<body>
+<div id="game">Loading...</div>
+<div id="rotate">Turn your phone upright</div>
+<script src="../../shared/studio.js"></script>
+<script src="../../shared/hd.js"></script>
+<script src="../../shared/beasts.js"></script>
+<script src="../../shared/stage.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
