@@ -320,7 +320,7 @@
   // ---------- the elephant: glass. What is behind it shows through, bent; a bright rim on the lit side, a dark one below ----------
   const MB = HD.Buf(W, H, true), SNR = new Int16Array(W * H), SNS = new Int8Array(W * H), SNE = new Uint8Array(W * H);
   function elShape(e, g, s, carry) {      // the silhouette into the mask, part by part from the back of the room forward: body and legs (1), head and trunk (3), ears (2, 4)
-    const c = Math.cos(e.th), sn = Math.sin(e.th), P = (o, l, h) => [g.X(e.x + c * o - sn * l), g.Y(e.y + (sn * o + c * l) * 0.82 - h)], fy = (o, l) => e.y + sn * o + c * l, parts = [];      // depth drawn a little shorter than it is, so a body walking up the screen is not a column
+    const c = Math.cos(e.th), sn = Math.sin(e.th), P = (o, l, h) => [g.X(e.x + c * o - sn * l), g.Y(e.y + (sn * o + c * l) * 0.66 - h)], fy = (o, l) => e.y + sn * o + c * l, parts = [];      // depth drawn a little shorter than it is, so a body walking up the screen is not a column
     const stad = (o, l, r, h0, h1, id) => { const [x0, y0] = P(o, l, h0), [, y1] = P(o, l, h1); MB.ell(x0, y0, r * s, r * s, 'white', 0, id); MB.ell(x0, y1, r * s, r * s, 'white', 0, id); MB.rect(Math.round(x0 - r * s), Math.round(y1), Math.round(2 * r * s), Math.round(y0 - y1) + 1, 'white', 0, id); };
     parts.push([fy(0, 0), () => {
       for (const [lo, ll, ph] of LEGS) { const sw = Math.sin(e.walk + ph) * 3.4, [fx, fy0] = P(lo + sw, ll, 0), [, ky] = P(lo + sw * 0.5, ll, 14); MB.rect(Math.round(fx - 4.4 * s), Math.round(ky), Math.round(8.8 * s), Math.round(fy0 - ky), 'white', 0, 1); MB.ell(fx, fy0, 4.6 * s, 2 * s, 'white', 0, 1); }
@@ -329,7 +329,7 @@
     const sw = Math.sin(e.walk * 0.7) * 2 + (carry ? 0 : Math.sin(e.ear * 0.8) * 1.5), [k2x, k2y] = P(carry ? 47 : 45, sw * 1.4, carry ? 19 : 2);
     parts.push([fy(27, 0), () => { stad(27, 0, 12, 19, 30, 3); const [k0x, k0y] = P(36, 0, 21), [k1x, k1y] = P(43, sw, carry ? 14 : 9);
       HD.tube(MB, k0x, k0y, k1x, k1y, 4.8 * s, 3.4 * s, 'white', 0, 3); HD.tube(MB, k1x, k1y, k2x, k2y, 3.4 * s, 2.6 * s, 'white', 0, 3); }]);
-    const fl = 0.8 + Math.sin(e.ear) * 0.18; [-1, 1].forEach((sd, k) => parts.push([fy(22, sd * 9), () => { const [ex, ey] = P(22, sd * 9, 27); MB.ell(ex + sd * 0 * s, ey, 10.5 * s * fl, 13 * s, 'white', 0, k ? 4 : 2); }]));
+    const fl = 0.8 + Math.sin(e.ear) * 0.18; [-1, 1].forEach((sd, k) => parts.push([fy(20, sd * 14), () => { const [ex, ey] = P(20, sd * 14, 26); MB.ell(ex, ey, 12 * s * fl, 14.5 * s, 'white', 0, k ? 4 : 2); }]));
     parts.sort((a, b) => a[0] - b[0]).forEach((q) => q[1]());
     const [eyx, eyy] = P(32, 0, 30); return { eye: [eyx, eyy], tip: [k2x, k2y] };
   }
@@ -353,8 +353,8 @@
     const o = w.owl, near = (x, y, r) => Math.hypot(e.x - x, e.y - y) < r, wob = w.tabs.some((tb) => tb.items.some((it) => it.w > 0.35 && near(it.x, it.y, 60)));
     const ex = fl ? 'dizzy' : w.done || e.pickT > 0 ? 'joy' : o && (o.st === 'fly' || o.st === 'search' || o.st === 'throw') && near(o.tx, o.ty, FLOUR + 40) ? 'fear' : (w.cat && w.cat.see > 0.3) ? 'fear' : wob ? 'worry' : w.carry ? 'happy' : Math.hypot(e.vx, e.vy) > 60 ? 'focus' : 'calm';
     const id = G.id(), c = Math.cos(e.th), sn = Math.sin(e.th), gap = (9.5 + 5 * Math.abs(sn)) * s, [x, y] = sh.eye, bob = Math.sin(e.walk) * 0.6 * s;
-    B.eyes(NB, x, y + bob, 4.2 * s, gap, ex, { iris: '#3a2a1e', look: [c * 0.8, sn * 0.6], id, skin: GLASS, skinSh: 4, blink: e.blinkT < 0 && !fl, white: 'white' });
-    B.brows(NB, x, y - 6.2 * s + bob, gap, 4 * s, ex, '#6a6070', 1, id);
+    if (sn > -0.55) { B.eyes(NB, x, y + bob, 4.2 * s, gap, ex, { iris: '#3a2a1e', look: [c * 0.8, sn * 0.6], id, skin: GLASS, skinSh: 4, blink: e.blinkT < 0 && !fl, white: 'white' });
+    B.brows(NB, x, y - 6.2 * s + bob, gap, 4 * s, ex, '#6a6070', 1, id); }
     if (w.carry) { const [tx, ty] = sh.tip, sw = clamp(e.sway || 0, -1, 1) * 3 * s, pid = G.id(); piece(NB, w.carry.k, tx + sw, ty + 11 * s, s, w.carry.p, sw * 0.5, pid); NB.outline(pid); delete NB.box[pid]; }
   }
 
