@@ -1916,3 +1916,6 @@ cycle,id,check,test,result,measure,reason
 2,toy-chipper,gameplay part 1,rounds_differ,warn,move mix 0.17 (need 0.2); 10 of 10 openings distinct,warn-only
 2,toy-chipper,gameplay part 1,risk_pays,pass,greedy survived mean 1241.7 vs safe 1145.6,
 2,toy-chipper,gameplay part 1,verdict,FAIL round 1,,"one fix aimed at skill_shows, then kill on a second fail"
+2,toy-chipper,"gameplay part 1 (round 2, after one fix)",skill_shows,pass,"strong 1021.7, noisy 1017.0, random 340.4 (1.00, 2.99)","fix: feed points unbanked until the yard clears, jam spills 25% of them, a lost round forfeits 60%, feed points scaled by fuel efficiency; verified by me at 200 rounds"
+2,toy-chipper,"gameplay part 1 (round 2, after one fix)",no_simple_plan_wins,pass,"noisy 1017.0; calm 932.9, sameSide 234.8, sameRhythm 49.5, atOnce 309.6",
+2,toy-chipper,"gameplay part 1 (round 2, after one fix)",verdict,PASS,"all gates pass, rounds_differ warn-only (0.17)","bot_test unchanged: trivial 0%, intended 88%"

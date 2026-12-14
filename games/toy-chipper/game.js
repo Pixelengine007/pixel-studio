@@ -1,3 +1,4 @@
+// VERSION 2: feed points count only when the yard is clear (a jam spills 25% of the unbanked, a lost round forfeits 60%); points scale by fuel efficiency (x0.58 for one stick .. x1.2 for a full mouth).
 // Chipper Tangle (toy). Pick-up sticks, but the stick you pull drags every branch hooked to it.
 // Tap a stick: its whole hooked tangle goes into the chipper. Tap a knot: unhook it. Tap a glove or a hedgehog: lift it out.
 // A tangle with more bulk than the mouth holds may jam (the chipper stalls while the truck clock runs, the clump is spat back worse).
@@ -10,6 +11,7 @@
   const TL = 85;                 // seconds until the truck leaves
   const FUEL0 = 210;
   const KIND = { thin: { bulk: 1, t: 3, r: 10, len: [70, 105] }, thick: { bulk: 2, t: 5, r: 11, len: [60, 90] }, thorn: { bulk: 3, t: 5, r: 12, len: [45, 65] } };
+  const JAM_LOSS = 0.25, LOSS_FORFEIT = 0.6;   // v2: feed points are unbanked until the yard is clear; a jam spills a share, a lost round forfeits a share
   const HOOK_P = 0.65;           // chance that two plain sticks lying across each other are hooked
   const WAVES = [
     { at: 0, thin: 12, thick: 9, thorn: 0, name: '' },
@@ -55,7 +57,7 @@
     seed = seed || S.seed || 1;
     rand = S.rng(seed * 7919 + 11); fx = S.rng(seed + 99); parts = []; cl = null;
     st = { seed, t: 0, mode: S.fixed ? 'play' : (st && st.mode === 'play' ? 'play' : 'title'), fuel: FUEL0, C: 7, br: [], hooks: [], items: [], nid: 1, waves: 0, feed: null, banner: null,
-      score: 0, chipped: 0, over: false, won: false, reason: '', step: 0, emptyT: 0, endT: 0, taps: 0, feeds: 0, jams: 0, lifts: 0, cuts: 0, busyFlash: 0, shake: 0, hintI: 0, hintT: 0, truckX: 0, bonus: 0 };
+      score: 0, chipped: 0, over: false, won: false, reason: '', step: 0, emptyT: 0, endT: 0, taps: 0, feeds: 0, jams: 0, lifts: 0, cuts: 0, pend: 0, busyFlash: 0, shake: 0, hintI: 0, hintT: 0, truckX: 0, bonus: 0 };
     spawnWave(0);
     st.banner = null;
   }
@@ -176,6 +178,7 @@
   }
   function endRound(won, reason) {
     st.over = true; st.won = won; st.reason = reason; st.endT = 0; st.feed = st.feed;
+    if (!won) { st.score = Math.max(0, st.score - Math.round(LOSS_FORFEIT * st.pend)); st.pend = 0; }
     if (won) { st.bonus = Math.round((TL - st.t) * 3 + Math.max(0, st.fuel) * 2); st.score += st.bonus; S.sfx('fin'); } else S.sfx('over');
   }
   function removeClump(f) {
@@ -196,11 +199,13 @@
       if ((f.jam || f.hedge) && f.ay - f.oy >= 28) {
         if (f.hedge) { f.oy = f.ay - 28; st.shake = 0.6; S.sfx('jam'); endRound(false, 'A HEDGEHOG WENT IN'); st.feed = null; releaseAll(f); return; }
         f.phase = 'jam'; f.jt = 0; f.oy = f.ay - 28; st.jams += 1; st.shake = 0.5; S.sfx('jam');
-        st.banner = { txt: 'JAMMED!', ramp: 'red', t: Math.min(f.stall, 2.2) }; st.score = Math.max(0, st.score - 30);
+        st.banner = { txt: 'JAMMED!', ramp: 'red', t: Math.min(f.stall, 2.2) }; st.score = Math.max(0, st.score - 30 - Math.round(JAM_LOSS * st.pend)); st.pend = Math.round(st.pend * (1 - JAM_LOSS));
       } else if (u >= 1) {
         S.sfx('chip'); st.chipped += f.B;
-        st.score += Math.round(10 * f.B * (1 + 0.25 * (f.n - 1)));
+        const pts = Math.round(10 * f.B * (1 + 0.25 * (f.n - 1)) * Math.max(0.4, Math.min(1.2, 0.4 + 2.4 * f.B / (6 + 0.5 * f.B) * 0.5)));
+        st.score += pts; st.pend += pts;
         removeClump(f); st.feed = null;
+        if (st.br.length === 0) st.pend = 0;
         if (f.n >= 4) st.banner = { txt: f.n + ' AT ONCE!', ramp: 'sp3', t: 1.1 };
       }
     } else if (f.phase === 'jam') {
