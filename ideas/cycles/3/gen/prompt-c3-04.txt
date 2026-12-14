@@ -1,0 +1,54 @@
+You are a librarian. You are not a game designer.
+Card: kind of play fight and duel; twist move let one rule change during play; source old and forgotten games (Game & Watch, Flash games in Flashpoint, Ludum Dare and Global Game Jam entries); premise impossible.
+Format: a small upright phone game, one screen, one thumb, short rounds.
+
+Step 1. List 15 one-line game ideas drawn from your own life and this card. After each, give the probability (0 to 1) that a typical AI assistant would also suggest it.
+Step 2. Strike the 5 ideas with the highest probability.
+Step 3. Rewrite the other 10 so they differ from each other and from these existing ideas:
+- Telephone game (real-life): Telephone game (real-life): A whispered message passes along a line and changes
+- Flying Library: Books fly around a magic library like birds; catch the right ones for the readers waiting at the desk.
+- Bedtime Bandits: Bedtime Bandits: Educational telling-time game, not opened
+- Lunch Swap (board game): Lunch Swap (board game): Tabletop game of the same name (not opened)
+- Dribble Kings!: Dribble Kings!: mobile dribbling game (not opened)
+- Flocc: Flocc (an existing game; web check of Murmuration)
+- Darkest Fear 2: Darkest Fear 2: Old phone game
+- HAMMEROK: HAMMEROK: Phone game where thrown hammers return
+- Basket Fall: Basket Fall: Casual ball-basket mobile game (not opened).
+- Paper Chase (hare and hounds): Paper Chase (hare and hounds): Children's hare and hounds game
+- Hoop Rush: Hoop Rush: Hoop-themed mobile game (title only seen; rule not opened)
+- Troll Librarian: A troll works in a silent library; every step thumps, so plan your route to shelve the books without waking the readers.
+- Stickman Rope: Stickman Rope: Stickman rope-swinging browser game (title only)
+- Wibble: Wibble: Jam game surfaced by the pendulum search (not opened).
+- Queue Master!: Queue Master!: queue-serving game (unverified)
+- Aquarium Shop: Aquarium Shop: aquarium shop mobile game (not opened)
+- Book Bike: Ride a bicycle library between villages; each reader wants the book you lent to somebody else.
+- Lightrise: Lightrise: light-themed falling-block game (unopened)
+- Halbierung (Playdate): Halbierung (Playdate): halving game on Playdate (unverified)
+- Crossguard Bastion: Rejected as old-school, very simple app minigame.
+- Aphotic Whispers: Aphotic Whispers (an existing game; web check of Candle thief)
+- Steam'd Roller: Steam'd Roller: Steam roller game on Playdate (title only)
+- Teddy Stacker: Teddy Stacker: Stacking game (seen in search results, not opened).
+- Eternal Recurrence: Eternal Recurrence: Free RPG Maker; village destroyed each night; turn-based
+- Book Smuggler: Carry banned books between readers through the city's checkpoints, hidden in loaves, hats and prams.
+- Library Silence: Keep the library silent: shush, take away phones and seat the toddler club far from the reading room.
+- Snow Race!: Snow Race!: Snow racing mobile game (not opened; seen in search results only).
+- Searchlight: Searchlight: searchlight game (not opened)
+- Beneath The City: Beneath The City: Free turn-based stealth game inspired by Thief
+- Sheepdog World: Sheepdog World: Phone sheepdog game
+Step 4. Write up the 8 most different ideas in this exact format, each field at most 20 words:
+Name:
+One line:
+You do:
+You decide:
+It escalates:
+Late vs early:
+Clip moment:
+
+Form rules for Step 4 (the studio's clean-up drops a write-up that breaks one):
+- Every field filled. Name: at most 2 words. One line: at most 15 words. Every other field: at most 20 words.
+- "You decide" names a choice between at least two options with different outcomes, made again and again during play. Pressing at the right moment is timing, not a decision. The choice must not have one always-right answer: a player should sometimes do better picking the other option.
+- "It escalates" adds a new element or rule, not only more speed.
+- "Late vs early" names something the player meets late in play that was not there at the start.
+- Original only: no names, characters or worlds from existing games, films or books.
+
+How to answer: write your whole answer, Steps 1 to 4, in plain text with the headings "## Step 1", "## Step 2", "## Step 3" and "## Step 4". In Step 4, give the 8 write-ups one after another, each starting with its "Name:" line, the seven field labels exactly as above, one field per line, a blank line between write-ups, nothing else in Step 4.

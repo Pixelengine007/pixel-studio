@@ -1,0 +1,140 @@
+{
+ "cycle": 3,
+ "cards": [
+  {
+   "id": "c3-01",
+   "kind": "hunting",
+   "kind_group": "Opie",
+   "twist": "make the score cost something",
+   "source": "the Game Mechanic Explorer (mechanics written in Phaser)",
+   "persona": "a butcher",
+   "premise": "real-world"
+  },
+  {
+   "id": "c3-02",
+   "kind": "racing",
+   "kind_group": "Opie",
+   "twist": "swap who controls what",
+   "source": "the Game Mechanic Explorer (mechanics written in Phaser)",
+   "persona": "a beekeeper",
+   "premise": "real-world"
+  },
+  {
+   "id": "c3-03",
+   "kind": "sort and match",
+   "kind_group": "studio",
+   "twist": "make the score cost something",
+   "source": "board game mechanisms (the BoardGameGeek list)",
+   "persona": "a grandmother who knits",
+   "premise": "real-world"
+  },
+  {
+   "id": "c3-04",
+   "kind": "fight and duel",
+   "kind_group": "studio",
+   "twist": "let one rule change during play",
+   "source": "old and forgotten games (Game & Watch, Flash games in Flashpoint, Ludum Dare and Global Game Jam entries)",
+   "persona": "a librarian",
+   "premise": "impossible"
+  },
+  {
+   "id": "c3-05",
+   "kind": "steer and fly",
+   "kind_group": "studio",
+   "twist": "let one rule change during play",
+   "source": "everyday life and kitchen physics",
+   "persona": "a school crossing guard",
+   "premise": "real-world"
+  },
+  {
+   "id": "c3-06",
+   "kind": "catch and collect",
+   "kind_group": "studio",
+   "twist": "one action does two things",
+   "source": "board game mechanisms (the BoardGameGeek list)",
+   "persona": "a theatre stagehand",
+   "premise": "impossible"
+  },
+  {
+   "id": "c3-07",
+   "kind": "herd and lead",
+   "kind_group": "studio",
+   "twist": "reverse who chases whom",
+   "source": "playground games",
+   "persona": "a tram driver",
+   "premise": "impossible"
+  },
+  {
+   "id": "c3-08",
+   "kind": "stack and balance",
+   "kind_group": "studio",
+   "twist": "reverse who chases whom",
+   "source": "one rule changed in a classic game",
+   "persona": "a twelve-year-old with a paper round",
+   "premise": "real-world"
+  },
+  {
+   "id": "c3-09",
+   "kind": "build and keep alive",
+   "kind_group": "studio",
+   "twist": "swap who controls what",
+   "source": "everyday life and kitchen physics",
+   "persona": "a train conductor",
+   "premise": "impossible"
+  },
+  {
+   "id": "c3-10",
+   "kind": "grow and tend",
+   "kind_group": "studio",
+   "twist": "turn the goal into the danger",
+   "source": "the Game Mechanic Explorer (mechanics written in Phaser)",
+   "persona": "a taxi driver",
+   "premise": "real-world"
+  },
+  {
+   "id": "c3-11",
+   "kind": "pretending",
+   "kind_group": "Opie",
+   "twist": "what helps you also helps the threat",
+   "source": "old and forgotten games (Game & Watch, Flash games in Flashpoint, Ludum Dare and Global Game Jam entries)",
+   "persona": "a launderette owner",
+   "premise": "real-world"
+  },
+  {
+   "id": "c3-12",
+   "kind": "chasing",
+   "kind_group": "Opie",
+   "twist": "limit one resource hard",
+   "source": "one rule changed in a classic game",
+   "persona": "a museum guard",
+   "premise": "impossible"
+  },
+  {
+   "id": "c3-13",
+   "kind": "run and escape",
+   "kind_group": "studio",
+   "twist": "turn the goal into the danger",
+   "source": "trends, for clip hooks only",
+   "persona": "a retired teacher who does jigsaws",
+   "premise": "real-world"
+  },
+  {
+   "id": "c3-14",
+   "kind": "guard and defend",
+   "kind_group": "studio",
+   "twist": "what helps you also helps the threat",
+   "source": "playground games",
+   "persona": "a hospital porter",
+   "premise": "impossible"
+  },
+  {
+   "id": "c3-15",
+   "kind": "duelling",
+   "kind_group": "Opie",
+   "twist": "one action does two things",
+   "source": "trends, for clip hooks only",
+   "persona": "a mushroom picker",
+   "premise": "impossible"
+  }
+ ]
+}

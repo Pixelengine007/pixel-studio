@@ -1,0 +1,54 @@
+You are a retired teacher who does jigsaws. You are not a game designer.
+Card: kind of play run and escape; twist move turn the goal into the danger; source trends, for clip hooks only; premise real-world.
+Format: a small upright phone game, one screen, one thumb, short rounds.
+
+Step 1. List 15 one-line game ideas drawn from your own life and this card. After each, give the probability (0 to 1) that a typical AI assistant would also suggest it.
+Step 2. Strike the 5 ideas with the highest probability.
+Step 3. Rewrite the other 10 so they differ from each other and from these existing ideas:
+- Dropsaw: Dropsaw: phone saw/cutting game
+- Swing it! - Rope jumping: Swing it! - Rope jumping: Rope jumping tap game
+- Bedtime Bandits: Bedtime Bandits: Educational telling-time game, not opened
+- Stickman Rope: Stickman Rope: Stickman rope-swinging browser game (title only)
+- Rope Swing: Rope Swing: Generic rope swing browser game (title only)
+- Missing Piece: The last jigsaw piece is lost somewhere in the house; find it from crumbs and the cat's habits.
+- Seesaw: Keep a playground seesaw level while kids climb on and off both ends at random; you slide along the plank to balance it.
+- Janitor's loop: Janitor's loop: janitor jam game (not opened)
+- Paper Chase (hare and hounds): Paper Chase (hare and hounds): Children's hare and hounds game
+- Logrolling Lumberjack: Logrolling Lumberjack (an existing game; web check of fighter pitches)
+- Rope Jump (Windows Phone): Rope Jump (Windows Phone): Simple one-tap rope jump
+- Rope Turner: Turn the long skipping rope for a line of kids jumping in one by one; too fast and they trip, too slow and they get bored.
+- HAMMEROK: HAMMEROK: Phone game where thrown hammers return
+- Field Trip: Lead a school class through the city on a walking rope; a child lets go whenever something shiny passes, and you only have two hands.
+- Conkers: Swing your conker on a string to smash your friend's, the old playground game.
+- Antarctica 88: Antarctica 88: First-person shooter with monsters (phone)
+- Bounce Rope: Bounce Rope: Rope timing game (listing only)
+- Telephone game (real-life): Telephone game (real-life): A whispered message passes along a line and changes
+- Jumpy Rope: Jumpy Rope: Tap to jump a swinging rope
+- Darkest Fear 2: Darkest Fear 2: Old phone game
+- Lowering Line: A claw machine where the prize is a cut limb swinging on your rope.
+- Roped - Swing and Fly: Roped - Swing and Fly: swing on a rope (title only)
+- Chimney Sweep: Chimney Sweep: Chimney sweep game (listing only, not opened)
+- stuck in the mud (rebeccamayy): stuck in the mud (rebeccamayy): digital stuck-in-the-mud, unverified detail
+- WH Questions Why? Puzzle Game: WH Questions Why? Puzzle Game: educational why-questions for children
+- Strangest things caught while fishing (articles): Strangest things caught while fishing (articles): Not a game; real-world premise of hauling up odd junk.
+- Don't Let the Teacher Know: Don't Let the Teacher Know: Tap to slack off, stop before the teacher turns
+- Timber Takedown: Timber Takedown: Lumber-themed itch game (title only, not opened).
+- Subway Surfers: Subway Surfers (an existing game; popular on Poki mid-2026)
+- Basket Fall: Basket Fall: Casual ball-basket mobile game (not opened).
+Step 4. Write up the 8 most different ideas in this exact format, each field at most 20 words:
+Name:
+One line:
+You do:
+You decide:
+It escalates:
+Late vs early:
+Clip moment:
+
+Form rules for Step 4 (the studio's clean-up drops a write-up that breaks one):
+- Every field filled. Name: at most 2 words. One line: at most 15 words. Every other field: at most 20 words.
+- "You decide" names a choice between at least two options with different outcomes, made again and again during play. Pressing at the right moment is timing, not a decision. The choice must not have one always-right answer: a player should sometimes do better picking the other option.
+- "It escalates" adds a new element or rule, not only more speed.
+- "Late vs early" names something the player meets late in play that was not there at the start.
+- Original only: no names, characters or worlds from existing games, films or books.
+
+How to answer: write your whole answer, Steps 1 to 4, in plain text with the headings "## Step 1", "## Step 2", "## Step 3" and "## Step 4". In Step 4, give the 8 write-ups one after another, each starting with its "Name:" line, the seven field labels exactly as above, one field per line, a blank line between write-ups, nothing else in Step 4.

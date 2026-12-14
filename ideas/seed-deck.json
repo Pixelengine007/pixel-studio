@@ -13,7 +13,7 @@
     {
       "name": "chasing",
       "group": "Opie",
-      "last_used": 1
+      "last_used": 3
     },
     {
       "name": "catching",
@@ -28,17 +28,17 @@
     {
       "name": "hunting",
       "group": "Opie",
-      "last_used": null
+      "last_used": 3
     },
     {
       "name": "racing",
       "group": "Opie",
-      "last_used": 1
+      "last_used": 3
     },
     {
       "name": "duelling",
       "group": "Opie",
-      "last_used": 1
+      "last_used": 3
     },
     {
       "name": "exerting",
@@ -63,17 +63,17 @@
     {
       "name": "pretending",
       "group": "Opie",
-      "last_used": 1
+      "last_used": 3
     },
     {
       "name": "herd and lead",
       "group": "studio",
-      "last_used": 1
+      "last_used": 3
     },
     {
       "name": "steer and fly",
       "group": "studio",
-      "last_used": 1
+      "last_used": 3
     },
     {
       "name": "throw and launch",
@@ -88,7 +88,7 @@
     {
       "name": "stack and balance",
       "group": "studio",
-      "last_used": 1
+      "last_used": 3
     },
     {
       "name": "sneak and hide",
@@ -98,12 +98,12 @@
     {
       "name": "catch and collect",
       "group": "studio",
-      "last_used": 1
+      "last_used": 3
     },
     {
       "name": "run and escape",
       "group": "studio",
-      "last_used": 1
+      "last_used": 3
     },
     {
       "name": "timing and rhythm",
@@ -113,12 +113,12 @@
     {
       "name": "grow and tend",
       "group": "studio",
-      "last_used": 1
+      "last_used": 3
     },
     {
       "name": "guard and defend",
       "group": "studio",
-      "last_used": 1
+      "last_used": 3
     },
     {
       "name": "light and shadow",
@@ -133,7 +133,7 @@
     {
       "name": "fight and duel",
       "group": "studio",
-      "last_used": 1
+      "last_used": 3
     },
     {
       "name": "shape-shift and merge",
@@ -158,60 +158,60 @@
     {
       "name": "sort and match",
       "group": "studio",
-      "last_used": 1
+      "last_used": 3
     },
     {
       "name": "build and keep alive",
       "group": "studio",
-      "last_used": 1
+      "last_used": 3
     }
   ],
   "twist_moves": [
     {
       "name": "swap who controls what",
-      "last_used": 2
+      "last_used": 3
     },
     {
       "name": "turn the goal into the danger",
-      "last_used": 2
+      "last_used": 3
     },
     {
       "name": "let one rule change during play",
-      "last_used": 2
+      "last_used": 3
     },
     {
       "name": "limit one resource hard",
-      "last_used": 2
+      "last_used": 3
     },
     {
       "name": "make the score cost something",
-      "last_used": 2
+      "last_used": 3
     },
     {
       "name": "reverse who chases whom",
-      "last_used": 2
+      "last_used": 3
     },
     {
       "name": "one action does two things",
-      "last_used": 2
+      "last_used": 3
     },
     {
       "name": "what helps you also helps the threat",
-      "last_used": 2
+      "last_used": 3
     }
   ],
   "sources": [
     {
       "name": "playground games",
-      "last_used": 2
+      "last_used": 3
     },
     {
       "name": "everyday life and kitchen physics",
-      "last_used": 2
+      "last_used": 3
     },
     {
       "name": "one rule changed in a classic game",
-      "last_used": 2
+      "last_used": 3
     },
     {
       "name": "old and forgotten games (Game & Watch, Flash games in Flashpoint, Ludum Dare and Global Game Jam entries)",
@@ -220,21 +220,21 @@
         "https://ldjam.com/",
         "https://globalgamejam.org/"
       ],
-      "last_used": 2
+      "last_used": 3
     },
     {
       "name": "board game mechanisms (the BoardGameGeek list)",
       "links": [
         "https://boardgamegeek.com/browse/boardgamemechanic"
       ],
-      "last_used": 2
+      "last_used": 3
     },
     {
       "name": "the Game Mechanic Explorer (mechanics written in Phaser)",
       "links": [
         "https://gamemechanicexplorer.com/"
       ],
-      "last_used": 2
+      "last_used": 3
     },
     {
       "name": "viewer comments, once reels are out",
@@ -245,7 +245,7 @@
     {
       "name": "trends, for clip hooks only",
       "clip_hooks_only": true,
-      "last_used": 2
+      "last_used": 3
     }
   ],
   "personas": [
@@ -267,7 +267,7 @@
     },
     {
       "name": "a tram driver",
-      "last_used": null
+      "last_used": 3
     },
     {
       "name": "a school cook",
@@ -275,7 +275,7 @@
     },
     {
       "name": "a beekeeper",
-      "last_used": null
+      "last_used": 3
     },
     {
       "name": "a ferry deckhand",
@@ -295,7 +295,7 @@
     },
     {
       "name": "a grandmother who knits",
-      "last_used": null
+      "last_used": 3
     },
     {
       "name": "a window cleaner",
@@ -337,7 +337,7 @@
     {
       "name": "a hospital porter",
       "added_in_setup": true,
-      "last_used": null
+      "last_used": 3
     },
     {
       "name": "a street sweeper",
@@ -382,7 +382,7 @@
     {
       "name": "a taxi driver",
       "added_in_setup": true,
-      "last_used": null
+      "last_used": 3
     },
     {
       "name": "a primary-school teacher",
@@ -407,12 +407,12 @@
     {
       "name": "a train conductor",
       "added_in_setup": true,
-      "last_used": null
+      "last_used": 3
     },
     {
       "name": "a school crossing guard",
       "added_in_setup": true,
-      "last_used": null
+      "last_used": 3
     },
     {
       "name": "a snowplough driver",
@@ -442,7 +442,7 @@
     {
       "name": "a twelve-year-old with a paper round",
       "added_in_setup": true,
-      "last_used": null
+      "last_used": 3
     },
     {
       "name": "a teenager at a skate park",
@@ -452,7 +452,7 @@
     {
       "name": "a retired teacher who does jigsaws",
       "added_in_setup": true,
-      "last_used": null
+      "last_used": 3
     },
     {
       "name": "a pharmacist",
@@ -467,17 +467,17 @@
     {
       "name": "a librarian",
       "added_in_setup": true,
-      "last_used": null
+      "last_used": 3
     },
     {
       "name": "a museum guard",
       "added_in_setup": true,
-      "last_used": null
+      "last_used": 3
     },
     {
       "name": "a theatre stagehand",
       "added_in_setup": true,
-      "last_used": null
+      "last_used": 3
     },
     {
       "name": "a farrier",
@@ -507,7 +507,7 @@
     {
       "name": "a mushroom picker",
       "added_in_setup": true,
-      "last_used": null
+      "last_used": 3
     },
     {
       "name": "a stable hand",
@@ -517,12 +517,12 @@
     {
       "name": "a butcher",
       "added_in_setup": true,
-      "last_used": null
+      "last_used": 3
     },
     {
       "name": "a launderette owner",
       "added_in_setup": true,
-      "last_used": null
+      "last_used": 3
     },
     {
       "name": "an ice-cream van driver",

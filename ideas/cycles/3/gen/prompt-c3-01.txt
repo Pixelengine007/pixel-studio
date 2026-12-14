@@ -1,0 +1,54 @@
+You are a butcher. You are not a game designer.
+Card: kind of play hunting; twist move make the score cost something; source the Game Mechanic Explorer (mechanics written in Phaser); premise real-world.
+Format: a small upright phone game, one screen, one thumb, short rounds.
+
+Step 1. List 15 one-line game ideas drawn from your own life and this card. After each, give the probability (0 to 1) that a typical AI assistant would also suggest it.
+Step 2. Strike the 5 ideas with the highest probability.
+Step 3. Rewrite the other 10 so they differ from each other and from these existing ideas:
+- Paper Chase (hare and hounds): Paper Chase (hare and hounds): Children's hare and hounds game
+- Dropsaw: Dropsaw: phone saw/cutting game
+- Sheepdog World: Sheepdog World: Phone sheepdog game
+- Food Cutting - Slicing Game: Food Cutting - Slicing Game: swipe-cut food (unverified)
+- Direct Hit: Direct Hit: Aiming game (listing only)
+- slice it all: slice it all: slicing web game (unverified)
+- Herding Adventures: Herding Adventures: Herding on Steam
+- Eternal Recurrence: Eternal Recurrence: Free RPG Maker; village destroyed each night; turn-based
+- cat herders: cat herders: Cat herding game (seen in search results only, not opened).
+- Sense: Beyond Sight: Sense: Beyond Sight: Small 3D game; same idea of a dog sensing
+- Food Processing: Food Processing: food slicing game, reviewed (unverified)
+- The Thing: The Thing (an existing game; premise tradition of Station Six (false dog among sled dogs))
+- Strangest things caught while fishing (articles): Strangest things caught while fishing (articles): Not a game; real-world premise of hauling up odd junk.
+- Telephone game (real-life): Telephone game (real-life): A whispered message passes along a line and changes
+- Grinder Pro: Grinder Pro: Satisfying grinding app (listing only).
+- Grind It 3D: Grind It 3D: Grinding ASMR game (listing only).
+- HAMMEROK: HAMMEROK: Phone game where thrown hammers return
+- Bedtime Bandits: Bedtime Bandits: Educational telling-time game, not opened
+- Bounce Rope: Bounce Rope: Rope timing game (listing only)
+- Home Invader: Home Invader (an existing game; web check of Trap the house then be the bait)
+- Hermit Hustle: Hermit Hustle: Card game of hermit crabs trading shells
+- Knock-Knock: Knock-Knock (an existing game; web check of Board up the cabin)
+- HERD: HERD: Co-op herding game (2026)
+- Bread Craft: Bread Craft: Bread-making game (not opened).
+- Cinderline Warden: Wildfire game: depth without fun, too specialised.
+- Timber Takedown: Timber Takedown: Lumber-themed itch game (title only, not opened).
+- Chaser (itch.io): Chaser (itch.io): Appeared in search for chaser games; not opened, so rule not verified.
+- Fishing Trawler (RuneScape): Fishing Trawler (RuneScape): crew minigame keeping a trawler afloat while netting fish
+- THE Half - Perfect Slices Game: THE Half - Perfect Slices Game: slice exactly in half (unverified)
+- Rope Swing: Rope Swing: Generic rope swing browser game (title only)
+Step 4. Write up the 8 most different ideas in this exact format, each field at most 20 words:
+Name:
+One line:
+You do:
+You decide:
+It escalates:
+Late vs early:
+Clip moment:
+
+Form rules for Step 4 (the studio's clean-up drops a write-up that breaks one):
+- Every field filled. Name: at most 2 words. One line: at most 15 words. Every other field: at most 20 words.
+- "You decide" names a choice between at least two options with different outcomes, made again and again during play. Pressing at the right moment is timing, not a decision. The choice must not have one always-right answer: a player should sometimes do better picking the other option.
+- "It escalates" adds a new element or rule, not only more speed.
+- "Late vs early" names something the player meets late in play that was not there at the start.
+- Original only: no names, characters or worlds from existing games, films or books.
+
+How to answer: write your whole answer, Steps 1 to 4, in plain text with the headings "## Step 1", "## Step 2", "## Step 3" and "## Step 4". In Step 4, give the 8 write-ups one after another, each starting with its "Name:" line, the seven field labels exactly as above, one field per line, a blank line between write-ups, nothing else in Step 4.

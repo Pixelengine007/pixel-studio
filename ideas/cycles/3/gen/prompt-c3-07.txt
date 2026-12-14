@@ -1,0 +1,54 @@
+You are a tram driver. You are not a game designer.
+Card: kind of play herd and lead; twist move reverse who chases whom; source playground games; premise impossible.
+Format: a small upright phone game, one screen, one thumb, short rounds.
+
+Step 1. List 15 one-line game ideas drawn from your own life and this card. After each, give the probability (0 to 1) that a typical AI assistant would also suggest it.
+Step 2. Strike the 5 ideas with the highest probability.
+Step 3. Rewrite the other 10 so they differ from each other and from these existing ideas:
+- Tram Driver: Your tram runs on rails, so you only control its speed; cyclists, cars and pigeons decide when they cross in front of you.
+- The Trolley Problem (GMTK 2021): The Trolley Problem (GMTK 2021): Push a row of trolleys; chaotic and entertaining
+- Darkest Fear 2: Darkest Fear 2: Old phone game
+- Sheepdog World: Sheepdog World: Phone sheepdog game
+- Paper Chase (hare and hounds): Paper Chase (hare and hounds): Children's hare and hounds game
+- Gravity Invert: Gravity Invert: Gravity inversion mobile game (title only)
+- Seagull Swipe: Seagull Swipe: play a seagull in an endless runner stealing food
+- Ant Shepherd: Ant Shepherd: iOS ant herding game (not opened)
+- city cab rush: city cab rush: Taxi passenger pickup driving game (not opened)
+- Crowd Run!: Crowd Run!: Swipe to steer a crowd, collect people, lose none.
+- Conkers: Swing your conker on a string to smash your friend's, the old playground game.
+- Bounce Rope: Bounce Rope: Rope timing game (listing only)
+- dog chaser: dog chaser: First-person chase of a loose dog.
+- Beneath The City: Beneath The City: Free turn-based stealth game inspired by Thief
+- HAMMEROK: HAMMEROK: Phone game where thrown hammers return
+- Telephone game (real-life): Telephone game (real-life): A whispered message passes along a line and changes
+- Subway Surfers: Subway Surfers (an existing game; popular on Poki mid-2026)
+- cat herders: cat herders: Cat herding game (seen in search results only, not opened).
+- Draw Trampoline: Draw Trampoline: trampoline drawing to bounce (title only)
+- Haunted Swing: A playground swing swings by itself at night; ride it and jump off at the top to reach the rooftops of the ghost town.
+- Spooky Chase (2021): Spooky Chase (2021): Platformer where things follow your path
+- HERD: HERD: Co-op herding game (2026)
+- Very Cool Ferris Wheel Game: Very Cool Ferris Wheel Game: Steer a giant Ferris wheel through a city dodging obstacles
+- Herding Game: Herding Game: itch herding title, rule not read
+- Hoop Rush: Hoop Rush: Hoop-themed mobile game (title only seen; rule not opened)
+- ELEVATOR: AVICI: ELEVATOR: AVICI: First-person trapped-in-a-lift anomaly game
+- Elevator Zero: Elevator Zero: First-person trapped-in-a-lift anomaly game
+- Rolling Downhill: Rolling Downhill: Steer sideways to dodge obstacles rolling downhill.
+- Herding Adventures: Herding Adventures: Herding on Steam
+- Wild Horses: Ride ahead of a wild herd; horses follow the fastest runner, so you must stay in front through the canyons without being trampled.
+Step 4. Write up the 8 most different ideas in this exact format, each field at most 20 words:
+Name:
+One line:
+You do:
+You decide:
+It escalates:
+Late vs early:
+Clip moment:
+
+Form rules for Step 4 (the studio's clean-up drops a write-up that breaks one):
+- Every field filled. Name: at most 2 words. One line: at most 15 words. Every other field: at most 20 words.
+- "You decide" names a choice between at least two options with different outcomes, made again and again during play. Pressing at the right moment is timing, not a decision. The choice must not have one always-right answer: a player should sometimes do better picking the other option.
+- "It escalates" adds a new element or rule, not only more speed.
+- "Late vs early" names something the player meets late in play that was not there at the start.
+- Original only: no names, characters or worlds from existing games, films or books.
+
+How to answer: write your whole answer, Steps 1 to 4, in plain text with the headings "## Step 1", "## Step 2", "## Step 3" and "## Step 4". In Step 4, give the 8 write-ups one after another, each starting with its "Name:" line, the seven field labels exactly as above, one field per line, a blank line between write-ups, nothing else in Step 4.

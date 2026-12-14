@@ -1,0 +1,54 @@
+You are a beekeeper. You are not a game designer.
+Card: kind of play racing; twist move swap who controls what; source the Game Mechanic Explorer (mechanics written in Phaser); premise real-world.
+Format: a small upright phone game, one screen, one thumb, short rounds.
+
+Step 1. List 15 one-line game ideas drawn from your own life and this card. After each, give the probability (0 to 1) that a typical AI assistant would also suggest it.
+Step 2. Strike the 5 ideas with the highest probability.
+Step 3. Rewrite the other 10 so they differ from each other and from these existing ideas:
+- Pollinator: Pollinator: bee pollination game (seen in results, not opened)
+- Bloomblebee: Bloomblebee: bee/flower game (seen in results, not opened)
+- Bumble Breeze: Bumble Breeze: bee game (seen in results, not opened)
+- Race Yourself: The Game: Race Yourself: The Game: appeared in results for pacing games; not opened, rule unknown
+- Telephone game (real-life): Telephone game (real-life): A whispered message passes along a line and changes
+- Sailboat match racing: Sailboat match racing: match-racing sailing game (not opened)
+- Snow Race!: Snow Race!: Snow racing mobile game (not opened; seen in search results only).
+- The Hive: The Hive (an existing game; solo-dev precedent for clips)
+- Revolution Wheel: Revolution Wheel: Wheel-based game (not opened).
+- cat herders: cat herders: Cat herding game (seen in search results only, not opened).
+- Wibble: Wibble: Jam game surfaced by the pendulum search (not opened).
+- Marble Race (App Store): Marble Race (App Store): Marble racing mobile app (seen in search results only, not opened).
+- Basket Fall: Basket Fall: Casual ball-basket mobile game (not opened).
+- Lunch Swap (board game): Lunch Swap (board game): Tabletop game of the same name (not opened)
+- Exploding Root Sweeper: Exploding Root Sweeper: Minesweeper-style root game (title only, not opened)
+- Ant Shepherd: Ant Shepherd: iOS ant herding game (not opened)
+- Horse Shoeing Game guide (whisperofthehouse): Horse Shoeing Game guide (whisperofthehouse): Guide page for a farrier and care simulation game (seen in search results, not opened).
+- Paper Chase (hare and hounds): Paper Chase (hare and hounds): Children's hare and hounds game
+- Creature Chaos: Creature Chaos: creature chase game (title only)
+- Bull's Hit: Bull's Hit: bull-themed jam game (unopened)
+- Swarm: A scout bee finds sites for the hanging swarm, dances to recruit, and stops rivals' dances; a quorum moves the swarm.
+- Passerine (GMTK 2021): Passerine (GMTK 2021) (an existing game; web check of Murmuration)
+- Flocc: Flocc (an existing game; web check of Murmuration)
+- Spooky Chase (2021): Spooky Chase (2021): Platformer where things follow your path
+- Crab Crossing (board game): Crab Crossing (board game): Red crabs cross a road past a sweeper, cars and ants
+- Bee Bop: Bee Bop: Dance to send worker bees to nectar (Ludum Dare)
+- Color Block Jam: Color Block Jam (an existing game; hybrid-casual puzzle trend)
+- Drive Mad: Drive Mad: Physics car platformer; 23.2% of Poki car-game plays
+- Beneath The City: Beneath The City: Free turn-based stealth game inspired by Thief
+- HERD: HERD: Co-op herding game (2026)
+Step 4. Write up the 8 most different ideas in this exact format, each field at most 20 words:
+Name:
+One line:
+You do:
+You decide:
+It escalates:
+Late vs early:
+Clip moment:
+
+Form rules for Step 4 (the studio's clean-up drops a write-up that breaks one):
+- Every field filled. Name: at most 2 words. One line: at most 15 words. Every other field: at most 20 words.
+- "You decide" names a choice between at least two options with different outcomes, made again and again during play. Pressing at the right moment is timing, not a decision. The choice must not have one always-right answer: a player should sometimes do better picking the other option.
+- "It escalates" adds a new element or rule, not only more speed.
+- "Late vs early" names something the player meets late in play that was not there at the start.
+- Original only: no names, characters or worlds from existing games, films or books.
+
+How to answer: write your whole answer, Steps 1 to 4, in plain text with the headings "## Step 1", "## Step 2", "## Step 3" and "## Step 4". In Step 4, give the 8 write-ups one after another, each starting with its "Name:" line, the seven field labels exactly as above, one field per line, a blank line between write-ups, nothing else in Step 4.

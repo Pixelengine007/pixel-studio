@@ -1,0 +1,54 @@
+You are a theatre stagehand. You are not a game designer.
+Card: kind of play catch and collect; twist move one action does two things; source board game mechanisms (the BoardGameGeek list); premise impossible.
+Format: a small upright phone game, one screen, one thumb, short rounds.
+
+Step 1. List 15 one-line game ideas drawn from your own life and this card. After each, give the probability (0 to 1) that a typical AI assistant would also suggest it.
+Step 2. Strike the 5 ideas with the highest probability.
+Step 3. Rewrite the other 10 so they differ from each other and from these existing ideas:
+- Lunch Swap (board game): Lunch Swap (board game): Tabletop game of the same name (not opened)
+- Catcher: Catcher: Generic catch game (not opened).
+- Telephone game (real-life): Telephone game (real-life): A whispered message passes along a line and changes
+- Scratch Catch Game: Scratch Catch Game: Beginner tutorial for catch-falling-objects games; shows how generic the base rule is.
+- itch.io tag: catch the falling objects: itch.io tag: catch the falling objects: generic move-a-catcher games; no cost-to-catch seen
+- Direct Hit: Direct Hit: Aiming game (listing only)
+- Dribble Kings!: Dribble Kings!: mobile dribbling game (not opened)
+- Trapeze: Swing between trapezes at the circus; your partner swings at their own pace, and you must let go at the moment your hands will meet.
+- Stick Sweep: Stick Sweep: Generic sweep/catch game (not opened).
+- Waiter Tray: Waiter Tray: waiter tray game on itch.io (not opened)
+- Bounce Rope: Bounce Rope: Rope timing game (listing only)
+- Musical Sunbeds: Musical Sunbeds: Musical chairs with sunbeds, local party game
+- Hidey Spot: Hidey Spot: Hide-and-seek from the kid's side (Playdate)
+- Bedtime Bandits: Bedtime Bandits: Educational telling-time game, not opened
+- Draw Trampoline: Draw Trampoline: trampoline drawing to bounce (title only)
+- Swing it! - Rope jumping: Swing it! - Rope jumping: Rope jumping tap game
+- Basket Fall: Basket Fall: Casual ball-basket mobile game (not opened).
+- Knock-Knock: Knock-Knock (an existing game; web check of Board up the cabin)
+- Rope Swing: Rope Swing: Generic rope swing browser game (title only)
+- Beach Ball Crowd: Keep a beach ball bouncing over a concert crowd toward the stage; you tap it from below, and so does everyone else.
+- Hoop Rush: Hoop Rush: Hoop-themed mobile game (title only seen; rule not opened)
+- Singing Floor: Lay a ballroom floor where every board sings while a dancer crosses it.
+- Last Chair: Win musical chairs at a birthday party against kids who play dirty.
+- Paddle Spin: Paddle Spin: paddle game (not opened)
+- Dropsaw: Dropsaw: phone saw/cutting game
+- School Cafeteria: School Cafeteria: Cafeteria game (not opened)
+- Human Cannonball: You are the circus cannonball: set the angle and the powder, while clowns carry the net and keep getting distracted.
+- HAMMEROK: HAMMEROK: Phone game where thrown hammers return
+- Wibble: Wibble: Jam game surfaced by the pendulum search (not opened).
+- Timber Takedown: Timber Takedown: Lumber-themed itch game (title only, not opened).
+Step 4. Write up the 8 most different ideas in this exact format, each field at most 20 words:
+Name:
+One line:
+You do:
+You decide:
+It escalates:
+Late vs early:
+Clip moment:
+
+Form rules for Step 4 (the studio's clean-up drops a write-up that breaks one):
+- Every field filled. Name: at most 2 words. One line: at most 15 words. Every other field: at most 20 words.
+- "You decide" names a choice between at least two options with different outcomes, made again and again during play. Pressing at the right moment is timing, not a decision. The choice must not have one always-right answer: a player should sometimes do better picking the other option.
+- "It escalates" adds a new element or rule, not only more speed.
+- "Late vs early" names something the player meets late in play that was not there at the start.
+- Original only: no names, characters or worlds from existing games, films or books.
+
+How to answer: write your whole answer, Steps 1 to 4, in plain text with the headings "## Step 1", "## Step 2", "## Step 3" and "## Step 4". In Step 4, give the 8 write-ups one after another, each starting with its "Name:" line, the seven field labels exactly as above, one field per line, a blank line between write-ups, nothing else in Step 4.

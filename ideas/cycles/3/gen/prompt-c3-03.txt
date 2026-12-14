@@ -1,0 +1,54 @@
+You are a grandmother who knits. You are not a game designer.
+Card: kind of play sort and match; twist move make the score cost something; source board game mechanisms (the BoardGameGeek list); premise real-world.
+Format: a small upright phone game, one screen, one thumb, short rounds.
+
+Step 1. List 15 one-line game ideas drawn from your own life and this card. After each, give the probability (0 to 1) that a typical AI assistant would also suggest it.
+Step 2. Strike the 5 ideas with the highest probability.
+Step 3. Rewrite the other 10 so they differ from each other and from these existing ideas:
+- Lunch Swap (board game): Lunch Swap (board game): Tabletop game of the same name (not opened)
+- Telephone game (real-life): Telephone game (real-life): A whispered message passes along a line and changes
+- Sheepdog World: Sheepdog World: Phone sheepdog game
+- Bedtime Bandits: Bedtime Bandits: Educational telling-time game, not opened
+- Paper Chase (hare and hounds): Paper Chase (hare and hounds): Children's hare and hounds game
+- Bingo Night: Call bingo for a hall of competitive grandmothers; too slow and they riot, too fast and they cheat.
+- Basket Fall: Basket Fall: Casual ball-basket mobile game (not opened).
+- Wibble: Wibble: Jam game surfaced by the pendulum search (not opened).
+- Knock-Knock: Knock-Knock (an existing game; web check of Board up the cabin)
+- Bundle of Joy: Bundle of Joy: New-dad childcare minigames with stress
+- Sailboat match racing: Sailboat match racing: match-racing sailing game (not opened)
+- Mom Life Simulator: Mom Life Simulator: Balance family, housework and own time
+- Crossguard Bastion: Rejected as old-school, very simple app minigame.
+- Darkest Fear 2: Darkest Fear 2: Old phone game
+- Pebble Way: Pebble Way: itch.io pebble game (seen in results, not opened)
+- Bounce Rope: Bounce Rope: Rope timing game (listing only)
+- Rope Swing: Rope Swing: Generic rope swing browser game (title only)
+- Revolution Wheel: Revolution Wheel: Wheel-based game (not opened).
+- Battle Bowls: Battle Bowls: bowls game on iOS (not opened)
+- Bloomblebee: Bloomblebee: bee/flower game (seen in results, not opened)
+- Paddle Spin: Paddle Spin: paddle game (not opened)
+- Singing Floor: Lay a ballroom floor where every board sings while a dancer crosses it.
+- Snow Race!: Snow Race!: Snow racing mobile game (not opened; seen in search results only).
+- Horse Shoeing Game guide (whisperofthehouse): Horse Shoeing Game guide (whisperofthehouse): Guide page for a farrier and care simulation game (seen in search results, not opened).
+- Timber Takedown: Timber Takedown: Lumber-themed itch game (title only, not opened).
+- cat herders: cat herders: Cat herding game (seen in search results only, not opened).
+- Icing on the Cake: Icing on the Cake: Board game: cut a cake grid, cutter takes the best section, candles score
+- Penguins Huddle Up: Penguins Huddle Up: SmartGames board puzzle of a penguin huddle
+- Forest Cabin: Survive: Forest Cabin: Survive (an existing game; web check of Board up the cabin)
+- Swing it! - Rope jumping: Swing it! - Rope jumping: Rope jumping tap game
+Step 4. Write up the 8 most different ideas in this exact format, each field at most 20 words:
+Name:
+One line:
+You do:
+You decide:
+It escalates:
+Late vs early:
+Clip moment:
+
+Form rules for Step 4 (the studio's clean-up drops a write-up that breaks one):
+- Every field filled. Name: at most 2 words. One line: at most 15 words. Every other field: at most 20 words.
+- "You decide" names a choice between at least two options with different outcomes, made again and again during play. Pressing at the right moment is timing, not a decision. The choice must not have one always-right answer: a player should sometimes do better picking the other option.
+- "It escalates" adds a new element or rule, not only more speed.
+- "Late vs early" names something the player meets late in play that was not there at the start.
+- Original only: no names, characters or worlds from existing games, films or books.
+
+How to answer: write your whole answer, Steps 1 to 4, in plain text with the headings "## Step 1", "## Step 2", "## Step 3" and "## Step 4". In Step 4, give the 8 write-ups one after another, each starting with its "Name:" line, the seven field labels exactly as above, one field per line, a blank line between write-ups, nothing else in Step 4.

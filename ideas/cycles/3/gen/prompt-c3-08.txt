@@ -1,0 +1,54 @@
+You are a twelve-year-old with a paper round. You are not a game designer.
+Card: kind of play stack and balance; twist move reverse who chases whom; source one rule changed in a classic game; premise real-world.
+Format: a small upright phone game, one screen, one thumb, short rounds.
+
+Step 1. List 15 one-line game ideas drawn from your own life and this card. After each, give the probability (0 to 1) that a typical AI assistant would also suggest it.
+Step 2. Strike the 5 ideas with the highest probability.
+Step 3. Rewrite the other 10 so they differ from each other and from these existing ideas:
+- Paper Chase (hare and hounds): Paper Chase (hare and hounds): Children's hare and hounds game
+- Darkest Fear 2: Darkest Fear 2: Old phone game
+- Telephone game (real-life): Telephone game (real-life): A whispered message passes along a line and changes
+- HAMMEROK: HAMMEROK: Phone game where thrown hammers return
+- Gravity Invert: Gravity Invert: Gravity inversion mobile game (title only)
+- Crossguard Bastion: Rejected as old-school, very simple app minigame.
+- Lunch Swap (board game): Lunch Swap (board game): Tabletop game of the same name (not opened)
+- Bedtime Bandits: Bedtime Bandits: Educational telling-time game, not opened
+- Stack Jump: Stack Jump: tap-climb stack game
+- The Boy Who Cried Wolf (card game): The Boy Who Cried Wolf (card game): Bluffing card game
+- Balance Stuff: Balance Stuff: iOS casual game of piling random items
+- The Thing: The Thing (an existing game; premise tradition of Station Six (false dog among sled dogs))
+- Basket Fall: Basket Fall: Casual ball-basket mobile game (not opened).
+- Scratch Catch Game: Scratch Catch Game: Beginner tutorial for catch-falling-objects games; shows how generic the base rule is.
+- Eternal Recurrence: Eternal Recurrence: Free RPG Maker; village destroyed each night; turn-based
+- Wibble: Wibble: Jam game surfaced by the pendulum search (not opened).
+- Teddy Stacker: Teddy Stacker: Stacking game (seen in search results, not opened).
+- Sheepdog World: Sheepdog World: Phone sheepdog game
+- School Cafeteria: School Cafeteria: Cafeteria game (not opened)
+- Gravity Stack: Gravity Stack: Stacking game (page not opened)
+- Hoop Rush: Hoop Rush: Hoop-themed mobile game (title only seen; rule not opened)
+- Conkers: Swing your conker on a string to smash your friend's, the old playground game.
+- Halbierung (Playdate): Halbierung (Playdate): halving game on Playdate (unverified)
+- Beneath The City: Beneath The City: Free turn-based stealth game inspired by Thief
+- Push Push Penguin: Push Push Penguin: Board game where pushing others in first wins
+- Paddle Spin: Paddle Spin: paddle game (not opened)
+- Stick Sweep: Stick Sweep: Generic sweep/catch game (not opened).
+- Stylish Stack Jump: Stylish Stack Jump: tap jumping stack game
+- Lightrise: Lightrise: light-themed falling-block game (unopened)
+- Joseph Little Drop: Joseph Little Drop: Little drop game (unopened).
+Step 4. Write up the 8 most different ideas in this exact format, each field at most 20 words:
+Name:
+One line:
+You do:
+You decide:
+It escalates:
+Late vs early:
+Clip moment:
+
+Form rules for Step 4 (the studio's clean-up drops a write-up that breaks one):
+- Every field filled. Name: at most 2 words. One line: at most 15 words. Every other field: at most 20 words.
+- "You decide" names a choice between at least two options with different outcomes, made again and again during play. Pressing at the right moment is timing, not a decision. The choice must not have one always-right answer: a player should sometimes do better picking the other option.
+- "It escalates" adds a new element or rule, not only more speed.
+- "Late vs early" names something the player meets late in play that was not there at the start.
+- Original only: no names, characters or worlds from existing games, films or books.
+
+How to answer: write your whole answer, Steps 1 to 4, in plain text with the headings "## Step 1", "## Step 2", "## Step 3" and "## Step 4". In Step 4, give the 8 write-ups one after another, each starting with its "Name:" line, the seven field labels exactly as above, one field per line, a blank line between write-ups, nothing else in Step 4.

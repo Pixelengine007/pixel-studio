@@ -1,0 +1,2777 @@
+{
+ "c3-01": {
+  "query": "a butcher: a phone game of hunting with a real-world premise; make the score cost something; drawn from the Game Mechanic Explorer (mechanics written in Phaser)",
+  "items": [
+   {
+    "id": "x-paper-chase-hare-and-hounds",
+    "name": "Paper Chase (hare and hounds)",
+    "one_line": "Paper Chase (hare and hounds): Children's hare and hounds game",
+    "sim": 0.476
+   },
+   {
+    "id": "x-dropsaw",
+    "name": "Dropsaw",
+    "one_line": "Dropsaw: phone saw/cutting game",
+    "sim": 0.475
+   },
+   {
+    "id": "x-sheepdog-world",
+    "name": "Sheepdog World",
+    "one_line": "Sheepdog World: Phone sheepdog game",
+    "sim": 0.474
+   },
+   {
+    "id": "x-food-cutting-slicing-game",
+    "name": "Food Cutting - Slicing Game",
+    "one_line": "Food Cutting - Slicing Game: swipe-cut food (unverified)",
+    "sim": 0.47
+   },
+   {
+    "id": "x-direct-hit",
+    "name": "Direct Hit",
+    "one_line": "Direct Hit: Aiming game (listing only)",
+    "sim": 0.451
+   },
+   {
+    "id": "x-slice-it-all",
+    "name": "slice it all",
+    "one_line": "slice it all: slicing web game (unverified)",
+    "sim": 0.432
+   },
+   {
+    "id": "x-herding-adventures",
+    "name": "Herding Adventures",
+    "one_line": "Herding Adventures: Herding on Steam",
+    "sim": 0.427
+   },
+   {
+    "id": "x-eternal-recurrence",
+    "name": "Eternal Recurrence",
+    "one_line": "Eternal Recurrence: Free RPG Maker; village destroyed each night; turn-based",
+    "sim": 0.424
+   },
+   {
+    "id": "x-cat-herders",
+    "name": "cat herders",
+    "one_line": "cat herders: Cat herding game (seen in search results only, not opened).",
+    "sim": 0.423
+   },
+   {
+    "id": "x-sense-beyond-sight",
+    "name": "Sense: Beyond Sight",
+    "one_line": "Sense: Beyond Sight: Small 3D game; same idea of a dog sensing",
+    "sim": 0.411
+   },
+   {
+    "id": "x-food-processing",
+    "name": "Food Processing",
+    "one_line": "Food Processing: food slicing game, reviewed (unverified)",
+    "sim": 0.409
+   },
+   {
+    "id": "x-the-thing",
+    "name": "The Thing",
+    "one_line": "The Thing (an existing game; premise tradition of Station Six (false dog among sled dogs))",
+    "sim": 0.408
+   },
+   {
+    "id": "x-strangest-things-caught-while-fishing-articles",
+    "name": "Strangest things caught while fishing (articles)",
+    "one_line": "Strangest things caught while fishing (articles): Not a game; real-world premise of hauling up odd junk.",
+    "sim": 0.405
+   },
+   {
+    "id": "x-telephone-game-real-life",
+    "name": "Telephone game (real-life)",
+    "one_line": "Telephone game (real-life): A whispered message passes along a line and changes",
+    "sim": 0.405
+   },
+   {
+    "id": "x-grinder-pro",
+    "name": "Grinder Pro",
+    "one_line": "Grinder Pro: Satisfying grinding app (listing only).",
+    "sim": 0.4
+   },
+   {
+    "id": "x-grind-it-3d",
+    "name": "Grind It 3D",
+    "one_line": "Grind It 3D: Grinding ASMR game (listing only).",
+    "sim": 0.399
+   },
+   {
+    "id": "x-hammerok",
+    "name": "HAMMEROK",
+    "one_line": "HAMMEROK: Phone game where thrown hammers return",
+    "sim": 0.396
+   },
+   {
+    "id": "x-bedtime-bandits",
+    "name": "Bedtime Bandits",
+    "one_line": "Bedtime Bandits: Educational telling-time game, not opened",
+    "sim": 0.395
+   },
+   {
+    "id": "x-bounce-rope",
+    "name": "Bounce Rope",
+    "one_line": "Bounce Rope: Rope timing game (listing only)",
+    "sim": 0.392
+   },
+   {
+    "id": "x-home-invader",
+    "name": "Home Invader",
+    "one_line": "Home Invader (an existing game; web check of Trap the house then be the bait)",
+    "sim": 0.391
+   },
+   {
+    "id": "x-hermit-hustle",
+    "name": "Hermit Hustle",
+    "one_line": "Hermit Hustle: Card game of hermit crabs trading shells",
+    "sim": 0.391
+   },
+   {
+    "id": "x-knock-knock",
+    "name": "Knock-Knock",
+    "one_line": "Knock-Knock (an existing game; web check of Board up the cabin)",
+    "sim": 0.39
+   },
+   {
+    "id": "x-herd",
+    "name": "HERD",
+    "one_line": "HERD: Co-op herding game (2026)",
+    "sim": 0.388
+   },
+   {
+    "id": "x-bread-craft",
+    "name": "Bread Craft",
+    "one_line": "Bread Craft: Bread-making game (not opened).",
+    "sim": 0.388
+   },
+   {
+    "id": "p-cinderline-warden",
+    "name": "Cinderline Warden",
+    "one_line": "Wildfire game: depth without fun, too specialised.",
+    "sim": 0.387
+   },
+   {
+    "id": "x-timber-takedown",
+    "name": "Timber Takedown",
+    "one_line": "Timber Takedown: Lumber-themed itch game (title only, not opened).",
+    "sim": 0.386
+   },
+   {
+    "id": "x-chaser-itch-io",
+    "name": "Chaser (itch.io)",
+    "one_line": "Chaser (itch.io): Appeared in search for chaser games; not opened, so rule not verified.",
+    "sim": 0.385
+   },
+   {
+    "id": "x-fishing-trawler-runescape",
+    "name": "Fishing Trawler (RuneScape)",
+    "one_line": "Fishing Trawler (RuneScape): crew minigame keeping a trawler afloat while netting fish",
+    "sim": 0.385
+   },
+   {
+    "id": "x-the-half-perfect-slices-game",
+    "name": "THE Half - Perfect Slices Game",
+    "one_line": "THE Half - Perfect Slices Game: slice exactly in half (unverified)",
+    "sim": 0.383
+   },
+   {
+    "id": "x-rope-swing",
+    "name": "Rope Swing",
+    "one_line": "Rope Swing: Generic rope swing browser game (title only)",
+    "sim": 0.382
+   }
+  ]
+ },
+ "c3-02": {
+  "query": "a beekeeper: a phone game of racing with a real-world premise; swap who controls what; drawn from the Game Mechanic Explorer (mechanics written in Phaser)",
+  "items": [
+   {
+    "id": "x-pollinator",
+    "name": "Pollinator",
+    "one_line": "Pollinator: bee pollination game (seen in results, not opened)",
+    "sim": 0.574
+   },
+   {
+    "id": "x-bloomblebee",
+    "name": "Bloomblebee",
+    "one_line": "Bloomblebee: bee/flower game (seen in results, not opened)",
+    "sim": 0.572
+   },
+   {
+    "id": "x-bumble-breeze",
+    "name": "Bumble Breeze",
+    "one_line": "Bumble Breeze: bee game (seen in results, not opened)",
+    "sim": 0.566
+   },
+   {
+    "id": "x-race-yourself-the-game",
+    "name": "Race Yourself: The Game",
+    "one_line": "Race Yourself: The Game: appeared in results for pacing games; not opened, rule unknown",
+    "sim": 0.523
+   },
+   {
+    "id": "x-telephone-game-real-life",
+    "name": "Telephone game (real-life)",
+    "one_line": "Telephone game (real-life): A whispered message passes along a line and changes",
+    "sim": 0.516
+   },
+   {
+    "id": "x-sailboat-match-racing",
+    "name": "Sailboat match racing",
+    "one_line": "Sailboat match racing: match-racing sailing game (not opened)",
+    "sim": 0.486
+   },
+   {
+    "id": "x-snow-race",
+    "name": "Snow Race!",
+    "one_line": "Snow Race!: Snow racing mobile game (not opened; seen in search results only).",
+    "sim": 0.474
+   },
+   {
+    "id": "x-the-hive",
+    "name": "The Hive",
+    "one_line": "The Hive (an existing game; solo-dev precedent for clips)",
+    "sim": 0.463
+   },
+   {
+    "id": "x-revolution-wheel",
+    "name": "Revolution Wheel",
+    "one_line": "Revolution Wheel: Wheel-based game (not opened).",
+    "sim": 0.456
+   },
+   {
+    "id": "x-cat-herders",
+    "name": "cat herders",
+    "one_line": "cat herders: Cat herding game (seen in search results only, not opened).",
+    "sim": 0.453
+   },
+   {
+    "id": "x-wibble",
+    "name": "Wibble",
+    "one_line": "Wibble: Jam game surfaced by the pendulum search (not opened).",
+    "sim": 0.451
+   },
+   {
+    "id": "x-marble-race-app-store",
+    "name": "Marble Race (App Store)",
+    "one_line": "Marble Race (App Store): Marble racing mobile app (seen in search results only, not opened).",
+    "sim": 0.449
+   },
+   {
+    "id": "x-basket-fall",
+    "name": "Basket Fall",
+    "one_line": "Basket Fall: Casual ball-basket mobile game (not opened).",
+    "sim": 0.448
+   },
+   {
+    "id": "x-lunch-swap-board-game",
+    "name": "Lunch Swap (board game)",
+    "one_line": "Lunch Swap (board game): Tabletop game of the same name (not opened)",
+    "sim": 0.446
+   },
+   {
+    "id": "x-exploding-root-sweeper",
+    "name": "Exploding Root Sweeper",
+    "one_line": "Exploding Root Sweeper: Minesweeper-style root game (title only, not opened)",
+    "sim": 0.443
+   },
+   {
+    "id": "x-ant-shepherd",
+    "name": "Ant Shepherd",
+    "one_line": "Ant Shepherd: iOS ant herding game (not opened)",
+    "sim": 0.442
+   },
+   {
+    "id": "x-horse-shoeing-game-guide-whisperofthehouse",
+    "name": "Horse Shoeing Game guide (whisperofthehouse)",
+    "one_line": "Horse Shoeing Game guide (whisperofthehouse): Guide page for a farrier and care simulation game (seen in search results, not opened).",
+    "sim": 0.437
+   },
+   {
+    "id": "x-paper-chase-hare-and-hounds",
+    "name": "Paper Chase (hare and hounds)",
+    "one_line": "Paper Chase (hare and hounds): Children's hare and hounds game",
+    "sim": 0.437
+   },
+   {
+    "id": "x-creature-chaos",
+    "name": "Creature Chaos",
+    "one_line": "Creature Chaos: creature chase game (title only)",
+    "sim": 0.436
+   },
+   {
+    "id": "x-bull-s-hit",
+    "name": "Bull's Hit",
+    "one_line": "Bull's Hit: bull-themed jam game (unopened)",
+    "sim": 0.434
+   },
+   {
+    "id": "p-swarm",
+    "name": "Swarm",
+    "one_line": "A scout bee finds sites for the hanging swarm, dances to recruit, and stops rivals' dances; a quorum moves the swarm.",
+    "sim": 0.434
+   },
+   {
+    "id": "x-passerine-gmtk-2021",
+    "name": "Passerine (GMTK 2021)",
+    "one_line": "Passerine (GMTK 2021) (an existing game; web check of Murmuration)",
+    "sim": 0.433
+   },
+   {
+    "id": "x-flocc",
+    "name": "Flocc",
+    "one_line": "Flocc (an existing game; web check of Murmuration)",
+    "sim": 0.43
+   },
+   {
+    "id": "x-spooky-chase-2021",
+    "name": "Spooky Chase (2021)",
+    "one_line": "Spooky Chase (2021): Platformer where things follow your path",
+    "sim": 0.43
+   },
+   {
+    "id": "x-crab-crossing-board-game",
+    "name": "Crab Crossing (board game)",
+    "one_line": "Crab Crossing (board game): Red crabs cross a road past a sweeper, cars and ants",
+    "sim": 0.428
+   },
+   {
+    "id": "x-bee-bop",
+    "name": "Bee Bop",
+    "one_line": "Bee Bop: Dance to send worker bees to nectar (Ludum Dare)",
+    "sim": 0.427
+   },
+   {
+    "id": "x-color-block-jam",
+    "name": "Color Block Jam",
+    "one_line": "Color Block Jam (an existing game; hybrid-casual puzzle trend)",
+    "sim": 0.421
+   },
+   {
+    "id": "x-drive-mad",
+    "name": "Drive Mad",
+    "one_line": "Drive Mad: Physics car platformer; 23.2% of Poki car-game plays",
+    "sim": 0.42
+   },
+   {
+    "id": "x-beneath-the-city",
+    "name": "Beneath The City",
+    "one_line": "Beneath The City: Free turn-based stealth game inspired by Thief",
+    "sim": 0.42
+   },
+   {
+    "id": "x-herd",
+    "name": "HERD",
+    "one_line": "HERD: Co-op herding game (2026)",
+    "sim": 0.419
+   }
+  ]
+ },
+ "c3-03": {
+  "query": "a grandmother who knits: a phone game of sort and match with a real-world premise; make the score cost something; drawn from board game mechanisms (the BoardGameGeek list)",
+  "items": [
+   {
+    "id": "x-lunch-swap-board-game",
+    "name": "Lunch Swap (board game)",
+    "one_line": "Lunch Swap (board game): Tabletop game of the same name (not opened)",
+    "sim": 0.519
+   },
+   {
+    "id": "x-telephone-game-real-life",
+    "name": "Telephone game (real-life)",
+    "one_line": "Telephone game (real-life): A whispered message passes along a line and changes",
+    "sim": 0.484
+   },
+   {
+    "id": "x-sheepdog-world",
+    "name": "Sheepdog World",
+    "one_line": "Sheepdog World: Phone sheepdog game",
+    "sim": 0.479
+   },
+   {
+    "id": "x-bedtime-bandits",
+    "name": "Bedtime Bandits",
+    "one_line": "Bedtime Bandits: Educational telling-time game, not opened",
+    "sim": 0.476
+   },
+   {
+    "id": "x-paper-chase-hare-and-hounds",
+    "name": "Paper Chase (hare and hounds)",
+    "one_line": "Paper Chase (hare and hounds): Children's hare and hounds game",
+    "sim": 0.458
+   },
+   {
+    "id": "r789",
+    "name": "Bingo Night",
+    "one_line": "Call bingo for a hall of competitive grandmothers; too slow and they riot, too fast and they cheat.",
+    "sim": 0.457
+   },
+   {
+    "id": "x-basket-fall",
+    "name": "Basket Fall",
+    "one_line": "Basket Fall: Casual ball-basket mobile game (not opened).",
+    "sim": 0.453
+   },
+   {
+    "id": "x-wibble",
+    "name": "Wibble",
+    "one_line": "Wibble: Jam game surfaced by the pendulum search (not opened).",
+    "sim": 0.442
+   },
+   {
+    "id": "x-knock-knock",
+    "name": "Knock-Knock",
+    "one_line": "Knock-Knock (an existing game; web check of Board up the cabin)",
+    "sim": 0.44
+   },
+   {
+    "id": "x-bundle-of-joy",
+    "name": "Bundle of Joy",
+    "one_line": "Bundle of Joy: New-dad childcare minigames with stress",
+    "sim": 0.438
+   },
+   {
+    "id": "x-sailboat-match-racing",
+    "name": "Sailboat match racing",
+    "one_line": "Sailboat match racing: match-racing sailing game (not opened)",
+    "sim": 0.438
+   },
+   {
+    "id": "x-mom-life-simulator",
+    "name": "Mom Life Simulator",
+    "one_line": "Mom Life Simulator: Balance family, housework and own time",
+    "sim": 0.435
+   },
+   {
+    "id": "p-crossguard-bastion",
+    "name": "Crossguard Bastion",
+    "one_line": "Rejected as old-school, very simple app minigame.",
+    "sim": 0.435
+   },
+   {
+    "id": "x-darkest-fear-2",
+    "name": "Darkest Fear 2",
+    "one_line": "Darkest Fear 2: Old phone game",
+    "sim": 0.433
+   },
+   {
+    "id": "x-pebble-way",
+    "name": "Pebble Way",
+    "one_line": "Pebble Way: itch.io pebble game (seen in results, not opened)",
+    "sim": 0.428
+   },
+   {
+    "id": "x-bounce-rope",
+    "name": "Bounce Rope",
+    "one_line": "Bounce Rope: Rope timing game (listing only)",
+    "sim": 0.428
+   },
+   {
+    "id": "x-rope-swing",
+    "name": "Rope Swing",
+    "one_line": "Rope Swing: Generic rope swing browser game (title only)",
+    "sim": 0.426
+   },
+   {
+    "id": "x-revolution-wheel",
+    "name": "Revolution Wheel",
+    "one_line": "Revolution Wheel: Wheel-based game (not opened).",
+    "sim": 0.42
+   },
+   {
+    "id": "x-battle-bowls",
+    "name": "Battle Bowls",
+    "one_line": "Battle Bowls: bowls game on iOS (not opened)",
+    "sim": 0.415
+   },
+   {
+    "id": "x-bloomblebee",
+    "name": "Bloomblebee",
+    "one_line": "Bloomblebee: bee/flower game (seen in results, not opened)",
+    "sim": 0.414
+   },
+   {
+    "id": "x-paddle-spin",
+    "name": "Paddle Spin",
+    "one_line": "Paddle Spin: paddle game (not opened)",
+    "sim": 0.414
+   },
+   {
+    "id": "c2-07-p3",
+    "name": "Singing Floor",
+    "one_line": "Lay a ballroom floor where every board sings while a dancer crosses it.",
+    "sim": 0.412
+   },
+   {
+    "id": "x-snow-race",
+    "name": "Snow Race!",
+    "one_line": "Snow Race!: Snow racing mobile game (not opened; seen in search results only).",
+    "sim": 0.412
+   },
+   {
+    "id": "x-horse-shoeing-game-guide-whisperofthehouse",
+    "name": "Horse Shoeing Game guide (whisperofthehouse)",
+    "one_line": "Horse Shoeing Game guide (whisperofthehouse): Guide page for a farrier and care simulation game (seen in search results, not opened).",
+    "sim": 0.411
+   },
+   {
+    "id": "x-timber-takedown",
+    "name": "Timber Takedown",
+    "one_line": "Timber Takedown: Lumber-themed itch game (title only, not opened).",
+    "sim": 0.408
+   },
+   {
+    "id": "x-cat-herders",
+    "name": "cat herders",
+    "one_line": "cat herders: Cat herding game (seen in search results only, not opened).",
+    "sim": 0.407
+   },
+   {
+    "id": "x-icing-on-the-cake",
+    "name": "Icing on the Cake",
+    "one_line": "Icing on the Cake: Board game: cut a cake grid, cutter takes the best section, candles score",
+    "sim": 0.403
+   },
+   {
+    "id": "x-penguins-huddle-up",
+    "name": "Penguins Huddle Up",
+    "one_line": "Penguins Huddle Up: SmartGames board puzzle of a penguin huddle",
+    "sim": 0.399
+   },
+   {
+    "id": "x-forest-cabin-survive",
+    "name": "Forest Cabin: Survive",
+    "one_line": "Forest Cabin: Survive (an existing game; web check of Board up the cabin)",
+    "sim": 0.399
+   },
+   {
+    "id": "x-swing-it-rope-jumping",
+    "name": "Swing it! - Rope jumping",
+    "one_line": "Swing it! - Rope jumping: Rope jumping tap game",
+    "sim": 0.396
+   }
+  ]
+ },
+ "c3-04": {
+  "query": "a librarian: a phone game of fight and duel with a impossible premise; let one rule change during play; drawn from old and forgotten games (Game & Watch, Flash games in Flashpoint, Ludum Dare and Global Game Jam entries)",
+  "items": [
+   {
+    "id": "x-telephone-game-real-life",
+    "name": "Telephone game (real-life)",
+    "one_line": "Telephone game (real-life): A whispered message passes along a line and changes",
+    "sim": 0.51
+   },
+   {
+    "id": "r913",
+    "name": "Flying Library",
+    "one_line": "Books fly around a magic library like birds; catch the right ones for the readers waiting at the desk.",
+    "sim": 0.489
+   },
+   {
+    "id": "x-bedtime-bandits",
+    "name": "Bedtime Bandits",
+    "one_line": "Bedtime Bandits: Educational telling-time game, not opened",
+    "sim": 0.486
+   },
+   {
+    "id": "x-lunch-swap-board-game",
+    "name": "Lunch Swap (board game)",
+    "one_line": "Lunch Swap (board game): Tabletop game of the same name (not opened)",
+    "sim": 0.476
+   },
+   {
+    "id": "x-dribble-kings",
+    "name": "Dribble Kings!",
+    "one_line": "Dribble Kings!: mobile dribbling game (not opened)",
+    "sim": 0.472
+   },
+   {
+    "id": "x-flocc",
+    "name": "Flocc",
+    "one_line": "Flocc (an existing game; web check of Murmuration)",
+    "sim": 0.467
+   },
+   {
+    "id": "x-darkest-fear-2",
+    "name": "Darkest Fear 2",
+    "one_line": "Darkest Fear 2: Old phone game",
+    "sim": 0.463
+   },
+   {
+    "id": "x-hammerok",
+    "name": "HAMMEROK",
+    "one_line": "HAMMEROK: Phone game where thrown hammers return",
+    "sim": 0.461
+   },
+   {
+    "id": "x-basket-fall",
+    "name": "Basket Fall",
+    "one_line": "Basket Fall: Casual ball-basket mobile game (not opened).",
+    "sim": 0.459
+   },
+   {
+    "id": "x-paper-chase-hare-and-hounds",
+    "name": "Paper Chase (hare and hounds)",
+    "one_line": "Paper Chase (hare and hounds): Children's hare and hounds game",
+    "sim": 0.451
+   },
+   {
+    "id": "x-hoop-rush",
+    "name": "Hoop Rush",
+    "one_line": "Hoop Rush: Hoop-themed mobile game (title only seen; rule not opened)",
+    "sim": 0.447
+   },
+   {
+    "id": "w263",
+    "name": "Troll Librarian",
+    "one_line": "A troll works in a silent library; every step thumps, so plan your route to shelve the books without waking the readers.",
+    "sim": 0.44
+   },
+   {
+    "id": "x-stickman-rope",
+    "name": "Stickman Rope",
+    "one_line": "Stickman Rope: Stickman rope-swinging browser game (title only)",
+    "sim": 0.432
+   },
+   {
+    "id": "x-wibble",
+    "name": "Wibble",
+    "one_line": "Wibble: Jam game surfaced by the pendulum search (not opened).",
+    "sim": 0.43
+   },
+   {
+    "id": "x-queue-master",
+    "name": "Queue Master!",
+    "one_line": "Queue Master!: queue-serving game (unverified)",
+    "sim": 0.422
+   },
+   {
+    "id": "x-aquarium-shop",
+    "name": "Aquarium Shop",
+    "one_line": "Aquarium Shop: aquarium shop mobile game (not opened)",
+    "sim": 0.422
+   },
+   {
+    "id": "r667",
+    "name": "Book Bike",
+    "one_line": "Ride a bicycle library between villages; each reader wants the book you lent to somebody else.",
+    "sim": 0.419
+   },
+   {
+    "id": "x-lightrise",
+    "name": "Lightrise",
+    "one_line": "Lightrise: light-themed falling-block game (unopened)",
+    "sim": 0.419
+   },
+   {
+    "id": "x-halbierung-playdate",
+    "name": "Halbierung (Playdate)",
+    "one_line": "Halbierung (Playdate): halving game on Playdate (unverified)",
+    "sim": 0.416
+   },
+   {
+    "id": "p-crossguard-bastion",
+    "name": "Crossguard Bastion",
+    "one_line": "Rejected as old-school, very simple app minigame.",
+    "sim": 0.413
+   },
+   {
+    "id": "x-aphotic-whispers",
+    "name": "Aphotic Whispers",
+    "one_line": "Aphotic Whispers (an existing game; web check of Candle thief)",
+    "sim": 0.412
+   },
+   {
+    "id": "x-steam-d-roller",
+    "name": "Steam'd Roller",
+    "one_line": "Steam'd Roller: Steam roller game on Playdate (title only)",
+    "sim": 0.409
+   },
+   {
+    "id": "x-teddy-stacker",
+    "name": "Teddy Stacker",
+    "one_line": "Teddy Stacker: Stacking game (seen in search results, not opened).",
+    "sim": 0.408
+   },
+   {
+    "id": "x-eternal-recurrence",
+    "name": "Eternal Recurrence",
+    "one_line": "Eternal Recurrence: Free RPG Maker; village destroyed each night; turn-based",
+    "sim": 0.408
+   },
+   {
+    "id": "r275",
+    "name": "Book Smuggler",
+    "one_line": "Carry banned books between readers through the city's checkpoints, hidden in loaves, hats and prams.",
+    "sim": 0.405
+   },
+   {
+    "id": "r614",
+    "name": "Library Silence",
+    "one_line": "Keep the library silent: shush, take away phones and seat the toddler club far from the reading room.",
+    "sim": 0.404
+   },
+   {
+    "id": "x-snow-race",
+    "name": "Snow Race!",
+    "one_line": "Snow Race!: Snow racing mobile game (not opened; seen in search results only).",
+    "sim": 0.404
+   },
+   {
+    "id": "x-searchlight",
+    "name": "Searchlight",
+    "one_line": "Searchlight: searchlight game (not opened)",
+    "sim": 0.4
+   },
+   {
+    "id": "x-beneath-the-city",
+    "name": "Beneath The City",
+    "one_line": "Beneath The City: Free turn-based stealth game inspired by Thief",
+    "sim": 0.398
+   },
+   {
+    "id": "x-sheepdog-world",
+    "name": "Sheepdog World",
+    "one_line": "Sheepdog World: Phone sheepdog game",
+    "sim": 0.398
+   }
+  ]
+ },
+ "c3-05": {
+  "query": "a school crossing guard: a phone game of steer and fly with a real-world premise; let one rule change during play; drawn from everyday life and kitchen physics",
+  "items": [
+   {
+    "id": "x-crosswalk-quest-school-safety-patrol",
+    "name": "Crosswalk Quest: School Safety Patrol",
+    "one_line": "Crosswalk Quest: School Safety Patrol: Crossing-guard game on Roblox; seen in search results only, not opened.",
+    "sim": 0.566
+   },
+   {
+    "id": "r48",
+    "name": "Field Trip",
+    "one_line": "Lead a school class through the city on a walking rope; a child lets go whenever something shiny passes, and you only have two hands.",
+    "sim": 0.527
+   },
+   {
+    "id": "x-swing-it-rope-jumping",
+    "name": "Swing it! - Rope jumping",
+    "one_line": "Swing it! - Rope jumping: Rope jumping tap game",
+    "sim": 0.499
+   },
+   {
+    "id": "r187",
+    "name": "Rope Turner",
+    "one_line": "Turn the long skipping rope for a line of kids jumping in one by one; too fast and they trip, too slow and they get bored.",
+    "sim": 0.491
+   },
+   {
+    "id": "x-very-cool-ferris-wheel-game",
+    "name": "Very Cool Ferris Wheel Game",
+    "one_line": "Very Cool Ferris Wheel Game: Steer a giant Ferris wheel through a city dodging obstacles",
+    "sim": 0.49
+   },
+   {
+    "id": "x-roped-swing-and-fly",
+    "name": "Roped - Swing and Fly",
+    "one_line": "Roped - Swing and Fly: swing on a rope (title only)",
+    "sim": 0.486
+   },
+   {
+    "id": "x-telephone-game-real-life",
+    "name": "Telephone game (real-life)",
+    "one_line": "Telephone game (real-life): A whispered message passes along a line and changes",
+    "sim": 0.484
+   },
+   {
+    "id": "c1-08-p7",
+    "name": "Crocodile Line",
+    "one_line": "Lead a hand-holding line of schoolkids across the park to the van; the tail whips.",
+    "sim": 0.474
+   },
+   {
+    "id": "x-beneath-the-city",
+    "name": "Beneath The City",
+    "one_line": "Beneath The City: Free turn-based stealth game inspired by Thief",
+    "sim": 0.47
+   },
+   {
+    "id": "x-scratch-catch-game",
+    "name": "Scratch Catch Game",
+    "one_line": "Scratch Catch Game: Beginner tutorial for catch-falling-objects games; shows how generic the base rule is.",
+    "sim": 0.47
+   },
+   {
+    "id": "x-paper-chase-hare-and-hounds",
+    "name": "Paper Chase (hare and hounds)",
+    "one_line": "Paper Chase (hare and hounds): Children's hare and hounds game",
+    "sim": 0.463
+   },
+   {
+    "id": "x-revolution-wheel",
+    "name": "Revolution Wheel",
+    "one_line": "Revolution Wheel: Wheel-based game (not opened).",
+    "sim": 0.457
+   },
+   {
+    "id": "x-rolling-wheel",
+    "name": "Rolling Wheel",
+    "one_line": "Rolling Wheel: Steer a rolling wheel through traffic",
+    "sim": 0.456
+   },
+   {
+    "id": "c2-06-p6",
+    "name": "Noon Shadows",
+    "one_line": "Shadow tag on a playground where the sun crosses the sky in a minute.",
+    "sim": 0.455
+   },
+   {
+    "id": "r539",
+    "name": "Crossing Guard",
+    "one_line": "Stop the traffic for schoolchildren; cars brake late and kids run early.",
+    "sim": 0.455
+   },
+   {
+    "id": "x-rolling-downhill",
+    "name": "Rolling Downhill",
+    "one_line": "Rolling Downhill: Steer sideways to dodge obstacles rolling downhill.",
+    "sim": 0.452
+   },
+   {
+    "id": "x-basket-fall",
+    "name": "Basket Fall",
+    "one_line": "Basket Fall: Casual ball-basket mobile game (not opened).",
+    "sim": 0.452
+   },
+   {
+    "id": "c1-10-p2",
+    "name": "Copy Train",
+    "one_line": "Little kids copy your skate line a beat behind; you score only what they land.",
+    "sim": 0.449
+   },
+   {
+    "id": "x-hoop-rush",
+    "name": "Hoop Rush",
+    "one_line": "Hoop Rush: Hoop-themed mobile game (title only seen; rule not opened)",
+    "sim": 0.447
+   },
+   {
+    "id": "x-untitled-falling-object-game",
+    "name": "Untitled Falling Object Game",
+    "one_line": "Untitled Falling Object Game: dodge/catch falling objects",
+    "sim": 0.446
+   },
+   {
+    "id": "r571",
+    "name": "Leapfrog",
+    "one_line": "Leapfrog down a long line of kids, timing every jump to land before the next one stands up.",
+    "sim": 0.445
+   },
+   {
+    "id": "c1-10-p1",
+    "name": "Last Link",
+    "one_line": "Whip a hand-holding chain of skaters; every kid you launch scores and leaves.",
+    "sim": 0.444
+   },
+   {
+    "id": "x-bounce-rope",
+    "name": "Bounce Rope",
+    "one_line": "Bounce Rope: Rope timing game (listing only)",
+    "sim": 0.441
+   },
+   {
+    "id": "r779",
+    "name": "Conkers",
+    "one_line": "Swing your conker on a string to smash your friend's, the old playground game.",
+    "sim": 0.441
+   },
+   {
+    "id": "r663",
+    "name": "Drone Drop",
+    "one_line": "Fly a delivery drone through gusty streets to balconies; dogs chase it and kids wave it off course.",
+    "sim": 0.44
+   },
+   {
+    "id": "x-lunch-swap-board-game",
+    "name": "Lunch Swap (board game)",
+    "one_line": "Lunch Swap (board game): Tabletop game of the same name (not opened)",
+    "sim": 0.436
+   },
+   {
+    "id": "x-paddle-spin",
+    "name": "Paddle Spin",
+    "one_line": "Paddle Spin: paddle game (not opened)",
+    "sim": 0.436
+   },
+   {
+    "id": "x-rope-swing",
+    "name": "Rope Swing",
+    "one_line": "Rope Swing: Generic rope swing browser game (title only)",
+    "sim": 0.434
+   },
+   {
+    "id": "x-school-cafeteria",
+    "name": "School Cafeteria",
+    "one_line": "School Cafeteria: Cafeteria game (not opened)",
+    "sim": 0.433
+   },
+   {
+    "id": "x-horse-world-show-jumping",
+    "name": "Horse World - Show Jumping",
+    "one_line": "Horse World - Show Jumping: Mobile ride-and-jump courses (not opened).",
+    "sim": 0.43
+   }
+  ]
+ },
+ "c3-06": {
+  "query": "a theatre stagehand: a phone game of catch and collect with a impossible premise; one action does two things; drawn from board game mechanisms (the BoardGameGeek list)",
+  "items": [
+   {
+    "id": "x-lunch-swap-board-game",
+    "name": "Lunch Swap (board game)",
+    "one_line": "Lunch Swap (board game): Tabletop game of the same name (not opened)",
+    "sim": 0.527
+   },
+   {
+    "id": "x-catcher",
+    "name": "Catcher",
+    "one_line": "Catcher: Generic catch game (not opened).",
+    "sim": 0.464
+   },
+   {
+    "id": "x-telephone-game-real-life",
+    "name": "Telephone game (real-life)",
+    "one_line": "Telephone game (real-life): A whispered message passes along a line and changes",
+    "sim": 0.46
+   },
+   {
+    "id": "x-scratch-catch-game",
+    "name": "Scratch Catch Game",
+    "one_line": "Scratch Catch Game: Beginner tutorial for catch-falling-objects games; shows how generic the base rule is.",
+    "sim": 0.454
+   },
+   {
+    "id": "x-itch-io-tag-catch-the-falling-objects",
+    "name": "itch.io tag: catch the falling objects",
+    "one_line": "itch.io tag: catch the falling objects: generic move-a-catcher games; no cost-to-catch seen",
+    "sim": 0.452
+   },
+   {
+    "id": "x-direct-hit",
+    "name": "Direct Hit",
+    "one_line": "Direct Hit: Aiming game (listing only)",
+    "sim": 0.447
+   },
+   {
+    "id": "x-dribble-kings",
+    "name": "Dribble Kings!",
+    "one_line": "Dribble Kings!: mobile dribbling game (not opened)",
+    "sim": 0.444
+   },
+   {
+    "id": "r177",
+    "name": "Trapeze",
+    "one_line": "Swing between trapezes at the circus; your partner swings at their own pace, and you must let go at the moment your hands will meet.",
+    "sim": 0.443
+   },
+   {
+    "id": "x-stick-sweep",
+    "name": "Stick Sweep",
+    "one_line": "Stick Sweep: Generic sweep/catch game (not opened).",
+    "sim": 0.435
+   },
+   {
+    "id": "x-waiter-tray",
+    "name": "Waiter Tray",
+    "one_line": "Waiter Tray: waiter tray game on itch.io (not opened)",
+    "sim": 0.43
+   },
+   {
+    "id": "x-bounce-rope",
+    "name": "Bounce Rope",
+    "one_line": "Bounce Rope: Rope timing game (listing only)",
+    "sim": 0.429
+   },
+   {
+    "id": "x-musical-sunbeds",
+    "name": "Musical Sunbeds",
+    "one_line": "Musical Sunbeds: Musical chairs with sunbeds, local party game",
+    "sim": 0.429
+   },
+   {
+    "id": "x-hidey-spot",
+    "name": "Hidey Spot",
+    "one_line": "Hidey Spot: Hide-and-seek from the kid's side (Playdate)",
+    "sim": 0.428
+   },
+   {
+    "id": "x-bedtime-bandits",
+    "name": "Bedtime Bandits",
+    "one_line": "Bedtime Bandits: Educational telling-time game, not opened",
+    "sim": 0.425
+   },
+   {
+    "id": "x-draw-trampoline",
+    "name": "Draw Trampoline",
+    "one_line": "Draw Trampoline: trampoline drawing to bounce (title only)",
+    "sim": 0.424
+   },
+   {
+    "id": "x-swing-it-rope-jumping",
+    "name": "Swing it! - Rope jumping",
+    "one_line": "Swing it! - Rope jumping: Rope jumping tap game",
+    "sim": 0.422
+   },
+   {
+    "id": "x-basket-fall",
+    "name": "Basket Fall",
+    "one_line": "Basket Fall: Casual ball-basket mobile game (not opened).",
+    "sim": 0.42
+   },
+   {
+    "id": "x-knock-knock",
+    "name": "Knock-Knock",
+    "one_line": "Knock-Knock (an existing game; web check of Board up the cabin)",
+    "sim": 0.419
+   },
+   {
+    "id": "x-rope-swing",
+    "name": "Rope Swing",
+    "one_line": "Rope Swing: Generic rope swing browser game (title only)",
+    "sim": 0.419
+   },
+   {
+    "id": "r129",
+    "name": "Beach Ball Crowd",
+    "one_line": "Keep a beach ball bouncing over a concert crowd toward the stage; you tap it from below, and so does everyone else.",
+    "sim": 0.413
+   },
+   {
+    "id": "x-hoop-rush",
+    "name": "Hoop Rush",
+    "one_line": "Hoop Rush: Hoop-themed mobile game (title only seen; rule not opened)",
+    "sim": 0.408
+   },
+   {
+    "id": "c2-07-p3",
+    "name": "Singing Floor",
+    "one_line": "Lay a ballroom floor where every board sings while a dancer crosses it.",
+    "sim": 0.406
+   },
+   {
+    "id": "r765",
+    "name": "Last Chair",
+    "one_line": "Win musical chairs at a birthday party against kids who play dirty.",
+    "sim": 0.406
+   },
+   {
+    "id": "x-paddle-spin",
+    "name": "Paddle Spin",
+    "one_line": "Paddle Spin: paddle game (not opened)",
+    "sim": 0.406
+   },
+   {
+    "id": "x-dropsaw",
+    "name": "Dropsaw",
+    "one_line": "Dropsaw: phone saw/cutting game",
+    "sim": 0.403
+   },
+   {
+    "id": "x-school-cafeteria",
+    "name": "School Cafeteria",
+    "one_line": "School Cafeteria: Cafeteria game (not opened)",
+    "sim": 0.403
+   },
+   {
+    "id": "r140",
+    "name": "Human Cannonball",
+    "one_line": "You are the circus cannonball: set the angle and the powder, while clowns carry the net and keep getting distracted.",
+    "sim": 0.402
+   },
+   {
+    "id": "x-hammerok",
+    "name": "HAMMEROK",
+    "one_line": "HAMMEROK: Phone game where thrown hammers return",
+    "sim": 0.398
+   },
+   {
+    "id": "x-wibble",
+    "name": "Wibble",
+    "one_line": "Wibble: Jam game surfaced by the pendulum search (not opened).",
+    "sim": 0.397
+   },
+   {
+    "id": "x-timber-takedown",
+    "name": "Timber Takedown",
+    "one_line": "Timber Takedown: Lumber-themed itch game (title only, not opened).",
+    "sim": 0.396
+   }
+  ]
+ },
+ "c3-07": {
+  "query": "a tram driver: a phone game of herd and lead with a impossible premise; reverse who chases whom; drawn from playground games",
+  "items": [
+   {
+    "id": "r66",
+    "name": "Tram Driver",
+    "one_line": "Your tram runs on rails, so you only control its speed; cyclists, cars and pigeons decide when they cross in front of you.",
+    "sim": 0.584
+   },
+   {
+    "id": "x-the-trolley-problem-gmtk-2021",
+    "name": "The Trolley Problem (GMTK 2021)",
+    "one_line": "The Trolley Problem (GMTK 2021): Push a row of trolleys; chaotic and entertaining",
+    "sim": 0.526
+   },
+   {
+    "id": "x-darkest-fear-2",
+    "name": "Darkest Fear 2",
+    "one_line": "Darkest Fear 2: Old phone game",
+    "sim": 0.515
+   },
+   {
+    "id": "x-sheepdog-world",
+    "name": "Sheepdog World",
+    "one_line": "Sheepdog World: Phone sheepdog game",
+    "sim": 0.515
+   },
+   {
+    "id": "x-paper-chase-hare-and-hounds",
+    "name": "Paper Chase (hare and hounds)",
+    "one_line": "Paper Chase (hare and hounds): Children's hare and hounds game",
+    "sim": 0.515
+   },
+   {
+    "id": "x-gravity-invert",
+    "name": "Gravity Invert",
+    "one_line": "Gravity Invert: Gravity inversion mobile game (title only)",
+    "sim": 0.508
+   },
+   {
+    "id": "x-seagull-swipe",
+    "name": "Seagull Swipe",
+    "one_line": "Seagull Swipe: play a seagull in an endless runner stealing food",
+    "sim": 0.501
+   },
+   {
+    "id": "x-ant-shepherd",
+    "name": "Ant Shepherd",
+    "one_line": "Ant Shepherd: iOS ant herding game (not opened)",
+    "sim": 0.492
+   },
+   {
+    "id": "x-city-cab-rush",
+    "name": "city cab rush",
+    "one_line": "city cab rush: Taxi passenger pickup driving game (not opened)",
+    "sim": 0.49
+   },
+   {
+    "id": "x-crowd-run",
+    "name": "Crowd Run!",
+    "one_line": "Crowd Run!: Swipe to steer a crowd, collect people, lose none.",
+    "sim": 0.489
+   },
+   {
+    "id": "r779",
+    "name": "Conkers",
+    "one_line": "Swing your conker on a string to smash your friend's, the old playground game.",
+    "sim": 0.485
+   },
+   {
+    "id": "x-bounce-rope",
+    "name": "Bounce Rope",
+    "one_line": "Bounce Rope: Rope timing game (listing only)",
+    "sim": 0.482
+   },
+   {
+    "id": "x-dog-chaser",
+    "name": "dog chaser",
+    "one_line": "dog chaser: First-person chase of a loose dog.",
+    "sim": 0.48
+   },
+   {
+    "id": "x-beneath-the-city",
+    "name": "Beneath The City",
+    "one_line": "Beneath The City: Free turn-based stealth game inspired by Thief",
+    "sim": 0.476
+   },
+   {
+    "id": "x-hammerok",
+    "name": "HAMMEROK",
+    "one_line": "HAMMEROK: Phone game where thrown hammers return",
+    "sim": 0.475
+   },
+   {
+    "id": "x-telephone-game-real-life",
+    "name": "Telephone game (real-life)",
+    "one_line": "Telephone game (real-life): A whispered message passes along a line and changes",
+    "sim": 0.472
+   },
+   {
+    "id": "x-subway-surfers",
+    "name": "Subway Surfers",
+    "one_line": "Subway Surfers (an existing game; popular on Poki mid-2026)",
+    "sim": 0.47
+   },
+   {
+    "id": "x-cat-herders",
+    "name": "cat herders",
+    "one_line": "cat herders: Cat herding game (seen in search results only, not opened).",
+    "sim": 0.469
+   },
+   {
+    "id": "x-draw-trampoline",
+    "name": "Draw Trampoline",
+    "one_line": "Draw Trampoline: trampoline drawing to bounce (title only)",
+    "sim": 0.468
+   },
+   {
+    "id": "w177",
+    "name": "Haunted Swing",
+    "one_line": "A playground swing swings by itself at night; ride it and jump off at the top to reach the rooftops of the ghost town.",
+    "sim": 0.463
+   },
+   {
+    "id": "x-spooky-chase-2021",
+    "name": "Spooky Chase (2021)",
+    "one_line": "Spooky Chase (2021): Platformer where things follow your path",
+    "sim": 0.463
+   },
+   {
+    "id": "x-herd",
+    "name": "HERD",
+    "one_line": "HERD: Co-op herding game (2026)",
+    "sim": 0.463
+   },
+   {
+    "id": "x-very-cool-ferris-wheel-game",
+    "name": "Very Cool Ferris Wheel Game",
+    "one_line": "Very Cool Ferris Wheel Game: Steer a giant Ferris wheel through a city dodging obstacles",
+    "sim": 0.462
+   },
+   {
+    "id": "x-herding-game",
+    "name": "Herding Game",
+    "one_line": "Herding Game: itch herding title, rule not read",
+    "sim": 0.461
+   },
+   {
+    "id": "x-hoop-rush",
+    "name": "Hoop Rush",
+    "one_line": "Hoop Rush: Hoop-themed mobile game (title only seen; rule not opened)",
+    "sim": 0.46
+   },
+   {
+    "id": "x-elevator-avici",
+    "name": "ELEVATOR: AVICI",
+    "one_line": "ELEVATOR: AVICI: First-person trapped-in-a-lift anomaly game",
+    "sim": 0.459
+   },
+   {
+    "id": "x-elevator-zero",
+    "name": "Elevator Zero",
+    "one_line": "Elevator Zero: First-person trapped-in-a-lift anomaly game",
+    "sim": 0.458
+   },
+   {
+    "id": "x-rolling-downhill",
+    "name": "Rolling Downhill",
+    "one_line": "Rolling Downhill: Steer sideways to dodge obstacles rolling downhill.",
+    "sim": 0.453
+   },
+   {
+    "id": "x-herding-adventures",
+    "name": "Herding Adventures",
+    "one_line": "Herding Adventures: Herding on Steam",
+    "sim": 0.452
+   },
+   {
+    "id": "r19",
+    "name": "Wild Horses",
+    "one_line": "Ride ahead of a wild herd; horses follow the fastest runner, so you must stay in front through the canyons without being trampled.",
+    "sim": 0.451
+   }
+  ]
+ },
+ "c3-08": {
+  "query": "a twelve-year-old with a paper round: a phone game of stack and balance with a real-world premise; reverse who chases whom; drawn from one rule changed in a classic game",
+  "items": [
+   {
+    "id": "x-paper-chase-hare-and-hounds",
+    "name": "Paper Chase (hare and hounds)",
+    "one_line": "Paper Chase (hare and hounds): Children's hare and hounds game",
+    "sim": 0.548
+   },
+   {
+    "id": "x-darkest-fear-2",
+    "name": "Darkest Fear 2",
+    "one_line": "Darkest Fear 2: Old phone game",
+    "sim": 0.533
+   },
+   {
+    "id": "x-telephone-game-real-life",
+    "name": "Telephone game (real-life)",
+    "one_line": "Telephone game (real-life): A whispered message passes along a line and changes",
+    "sim": 0.507
+   },
+   {
+    "id": "x-hammerok",
+    "name": "HAMMEROK",
+    "one_line": "HAMMEROK: Phone game where thrown hammers return",
+    "sim": 0.504
+   },
+   {
+    "id": "x-gravity-invert",
+    "name": "Gravity Invert",
+    "one_line": "Gravity Invert: Gravity inversion mobile game (title only)",
+    "sim": 0.502
+   },
+   {
+    "id": "p-crossguard-bastion",
+    "name": "Crossguard Bastion",
+    "one_line": "Rejected as old-school, very simple app minigame.",
+    "sim": 0.494
+   },
+   {
+    "id": "x-lunch-swap-board-game",
+    "name": "Lunch Swap (board game)",
+    "one_line": "Lunch Swap (board game): Tabletop game of the same name (not opened)",
+    "sim": 0.489
+   },
+   {
+    "id": "x-bedtime-bandits",
+    "name": "Bedtime Bandits",
+    "one_line": "Bedtime Bandits: Educational telling-time game, not opened",
+    "sim": 0.475
+   },
+   {
+    "id": "x-stack-jump",
+    "name": "Stack Jump",
+    "one_line": "Stack Jump: tap-climb stack game",
+    "sim": 0.468
+   },
+   {
+    "id": "x-the-boy-who-cried-wolf-card-game",
+    "name": "The Boy Who Cried Wolf (card game)",
+    "one_line": "The Boy Who Cried Wolf (card game): Bluffing card game",
+    "sim": 0.467
+   },
+   {
+    "id": "x-balance-stuff",
+    "name": "Balance Stuff",
+    "one_line": "Balance Stuff: iOS casual game of piling random items",
+    "sim": 0.451
+   },
+   {
+    "id": "x-the-thing",
+    "name": "The Thing",
+    "one_line": "The Thing (an existing game; premise tradition of Station Six (false dog among sled dogs))",
+    "sim": 0.443
+   },
+   {
+    "id": "x-basket-fall",
+    "name": "Basket Fall",
+    "one_line": "Basket Fall: Casual ball-basket mobile game (not opened).",
+    "sim": 0.441
+   },
+   {
+    "id": "x-scratch-catch-game",
+    "name": "Scratch Catch Game",
+    "one_line": "Scratch Catch Game: Beginner tutorial for catch-falling-objects games; shows how generic the base rule is.",
+    "sim": 0.439
+   },
+   {
+    "id": "x-eternal-recurrence",
+    "name": "Eternal Recurrence",
+    "one_line": "Eternal Recurrence: Free RPG Maker; village destroyed each night; turn-based",
+    "sim": 0.435
+   },
+   {
+    "id": "x-wibble",
+    "name": "Wibble",
+    "one_line": "Wibble: Jam game surfaced by the pendulum search (not opened).",
+    "sim": 0.432
+   },
+   {
+    "id": "x-teddy-stacker",
+    "name": "Teddy Stacker",
+    "one_line": "Teddy Stacker: Stacking game (seen in search results, not opened).",
+    "sim": 0.432
+   },
+   {
+    "id": "x-sheepdog-world",
+    "name": "Sheepdog World",
+    "one_line": "Sheepdog World: Phone sheepdog game",
+    "sim": 0.429
+   },
+   {
+    "id": "x-school-cafeteria",
+    "name": "School Cafeteria",
+    "one_line": "School Cafeteria: Cafeteria game (not opened)",
+    "sim": 0.429
+   },
+   {
+    "id": "x-gravity-stack",
+    "name": "Gravity Stack",
+    "one_line": "Gravity Stack: Stacking game (page not opened)",
+    "sim": 0.427
+   },
+   {
+    "id": "x-hoop-rush",
+    "name": "Hoop Rush",
+    "one_line": "Hoop Rush: Hoop-themed mobile game (title only seen; rule not opened)",
+    "sim": 0.426
+   },
+   {
+    "id": "r779",
+    "name": "Conkers",
+    "one_line": "Swing your conker on a string to smash your friend's, the old playground game.",
+    "sim": 0.423
+   },
+   {
+    "id": "x-halbierung-playdate",
+    "name": "Halbierung (Playdate)",
+    "one_line": "Halbierung (Playdate): halving game on Playdate (unverified)",
+    "sim": 0.422
+   },
+   {
+    "id": "x-beneath-the-city",
+    "name": "Beneath The City",
+    "one_line": "Beneath The City: Free turn-based stealth game inspired by Thief",
+    "sim": 0.419
+   },
+   {
+    "id": "x-push-push-penguin",
+    "name": "Push Push Penguin",
+    "one_line": "Push Push Penguin: Board game where pushing others in first wins",
+    "sim": 0.412
+   },
+   {
+    "id": "x-paddle-spin",
+    "name": "Paddle Spin",
+    "one_line": "Paddle Spin: paddle game (not opened)",
+    "sim": 0.411
+   },
+   {
+    "id": "x-stick-sweep",
+    "name": "Stick Sweep",
+    "one_line": "Stick Sweep: Generic sweep/catch game (not opened).",
+    "sim": 0.408
+   },
+   {
+    "id": "x-stylish-stack-jump",
+    "name": "Stylish Stack Jump",
+    "one_line": "Stylish Stack Jump: tap jumping stack game",
+    "sim": 0.406
+   },
+   {
+    "id": "x-lightrise",
+    "name": "Lightrise",
+    "one_line": "Lightrise: light-themed falling-block game (unopened)",
+    "sim": 0.406
+   },
+   {
+    "id": "x-joseph-little-drop",
+    "name": "Joseph Little Drop",
+    "one_line": "Joseph Little Drop: Little drop game (unopened).",
+    "sim": 0.405
+   }
+  ]
+ },
+ "c3-09": {
+  "query": "a train conductor: a phone game of build and keep alive with a impossible premise; swap who controls what; drawn from everyday life and kitchen physics",
+  "items": [
+   {
+    "id": "x-the-conductor",
+    "name": "The Conductor",
+    "one_line": "The Conductor: Train horror",
+    "sim": 0.664
+   },
+   {
+    "id": "x-push-push-push",
+    "name": "PUSH! PUSH! PUSH!",
+    "one_line": "PUSH! PUSH! PUSH!: Push passengers into trains",
+    "sim": 0.501
+   },
+   {
+    "id": "x-telephone-game-real-life",
+    "name": "Telephone game (real-life)",
+    "one_line": "Telephone game (real-life): A whispered message passes along a line and changes",
+    "sim": 0.5
+   },
+   {
+    "id": "x-train-packer",
+    "name": "Train Packer",
+    "one_line": "Train Packer: Push passengers into a packed train",
+    "sim": 0.476
+   },
+   {
+    "id": "x-nightmare-train",
+    "name": "Nightmare Train",
+    "one_line": "Nightmare Train: Train horror",
+    "sim": 0.469
+   },
+   {
+    "id": "r983",
+    "name": "Platform Changes",
+    "one_line": "Announce platform changes so passengers end up on the right trains; every change sends a crowd running.",
+    "sim": 0.46
+   },
+   {
+    "id": "x-city-cab-rush",
+    "name": "city cab rush",
+    "one_line": "city cab rush: Taxi passenger pickup driving game (not opened)",
+    "sim": 0.454
+   },
+   {
+    "id": "w86",
+    "name": "Phantom Rails",
+    "one_line": "Drive a ghost train over tracks that appear only while its bell rings; ring too long and the boiler bursts.",
+    "sim": 0.448
+   },
+   {
+    "id": "x-the-trolley-problem-gmtk-2021",
+    "name": "The Trolley Problem (GMTK 2021)",
+    "one_line": "The Trolley Problem (GMTK 2021): Push a row of trolleys; chaotic and entertaining",
+    "sim": 0.44
+   },
+   {
+    "id": "r483",
+    "name": "Timetable",
+    "one_line": "Write a train timetable so trains on a single track never meet except at the stations.",
+    "sim": 0.438
+   },
+   {
+    "id": "w421",
+    "name": "Ghost Junction",
+    "one_line": "Ghost trains pass through each other unless they meet at a station; switch the rails so they meet only where they should.",
+    "sim": 0.438
+   },
+   {
+    "id": "x-return",
+    "name": "ReTurn",
+    "one_line": "ReTurn: Train horror",
+    "sim": 0.424
+   },
+   {
+    "id": "r672",
+    "name": "Trolley Aisle",
+    "one_line": "Push the food trolley along a moving train past passengers' legs, bags and sleeping heads.",
+    "sim": 0.424
+   },
+   {
+    "id": "r253",
+    "name": "Stowaway",
+    "one_line": "Ride a train across the country without a ticket, carriage by carriage, while the inspector works his way along.",
+    "sim": 0.424
+   },
+   {
+    "id": "x-subway-midnight",
+    "name": "Subway Midnight",
+    "one_line": "Subway Midnight: Train horror",
+    "sim": 0.422
+   },
+   {
+    "id": "x-leaf-pile-simulator",
+    "name": "Leaf Pile Simulator",
+    "one_line": "Leaf Pile Simulator: Play in a leaf pile (not opened)",
+    "sim": 0.418
+   },
+   {
+    "id": "w839",
+    "name": "Ghost Train Tracks",
+    "one_line": "The ghost train follows any track you draw across the night sky; draw it past the moon and back to its station.",
+    "sim": 0.415
+   },
+   {
+    "id": "x-the-thing",
+    "name": "The Thing",
+    "one_line": "The Thing (an existing game; premise tradition of Station Six (false dog among sled dogs))",
+    "sim": 0.414
+   },
+   {
+    "id": "x-sailshift",
+    "name": "SAILSHIFT",
+    "one_line": "SAILSHIFT: sailing race trainer in wind shifts (not opened)",
+    "sim": 0.411
+   },
+   {
+    "id": "r48",
+    "name": "Field Trip",
+    "one_line": "Lead a school class through the city on a walking rope; a child lets go whenever something shiny passes, and you only have two hands.",
+    "sim": 0.41
+   },
+   {
+    "id": "r549",
+    "name": "Mailbag Hook",
+    "one_line": "Your mail train snatches mailbags from trackside hooks at full speed; swing the arm out too early and you hit the station.",
+    "sim": 0.408
+   },
+   {
+    "id": "x-darkest-fear-2",
+    "name": "Darkest Fear 2",
+    "one_line": "Darkest Fear 2: Old phone game",
+    "sim": 0.399
+   },
+   {
+    "id": "x-ship-mooring",
+    "name": "Ship Mooring",
+    "one_line": "Ship Mooring: Serious paid simulator",
+    "sim": 0.395
+   },
+   {
+    "id": "w982",
+    "name": "Station Between Worlds",
+    "one_line": "Run the station where trains leave for fairyland, the moon and the sea floor; get every passenger on the right train.",
+    "sim": 0.394
+   },
+   {
+    "id": "r471",
+    "name": "Mail Train",
+    "one_line": "Sort letters into pigeon-holes on a moving mail train before each station, where the town's bag is thrown off at speed.",
+    "sim": 0.393
+   },
+   {
+    "id": "p-train-pusher",
+    "name": "Train pusher",
+    "one_line": "Push passengers into a packed train before the doors close.",
+    "sim": 0.389
+   },
+   {
+    "id": "r23",
+    "name": "Trolley Wrangler",
+    "one_line": "Gather runaway shopping trolleys in a windy car park into one long train; the longer the train, the wider it swings into parked cars.",
+    "sim": 0.388
+   },
+   {
+    "id": "r108",
+    "name": "Cable Car",
+    "one_line": "Run a mountain cable car in a storm; braking makes the cabin swing, and the swing at the station decides whether people step off or turn green.",
+    "sim": 0.388
+   },
+   {
+    "id": "x-night-plane",
+    "name": "Night Plane",
+    "one_line": "Night Plane: Job sim; demons among passengers",
+    "sim": 0.386
+   },
+   {
+    "id": "x-rhythm-rebuild",
+    "name": "Rhythm Rebuild",
+    "one_line": "Rhythm Rebuild: tap in rhythm to lock building pieces in place while rebuilding a city",
+    "sim": 0.383
+   }
+  ]
+ },
+ "c3-10": {
+  "query": "a taxi driver: a phone game of grow and tend with a real-world premise; turn the goal into the danger; drawn from the Game Mechanic Explorer (mechanics written in Phaser)",
+  "items": [
+   {
+    "id": "x-city-cab-rush",
+    "name": "city cab rush",
+    "one_line": "city cab rush: Taxi passenger pickup driving game (not opened)",
+    "sim": 0.64
+   },
+   {
+    "id": "r799",
+    "name": "Taxi Dispatch",
+    "one_line": "Send taxis to calls across the city; drivers have moods, and rain triples the calls.",
+    "sim": 0.485
+   },
+   {
+    "id": "x-line-driver-draw-and-ride",
+    "name": "Line Driver - Draw and Ride",
+    "one_line": "Line Driver - Draw and Ride: Draw lines for a vehicle to ride.",
+    "sim": 0.483
+   },
+   {
+    "id": "x-taxi-draw",
+    "name": "Taxi Draw",
+    "one_line": "Taxi Draw: Draw a path for a taxi, not opened.",
+    "sim": 0.482
+   },
+   {
+    "id": "x-night-bus",
+    "name": "Night Bus",
+    "one_line": "Night Bus: Horror sim of driving a bus at night (from search snippet only)",
+    "sim": 0.455
+   },
+   {
+    "id": "x-the-trolley-problem-gmtk-2021",
+    "name": "The Trolley Problem (GMTK 2021)",
+    "one_line": "The Trolley Problem (GMTK 2021): Push a row of trolleys; chaotic and entertaining",
+    "sim": 0.452
+   },
+   {
+    "id": "x-telephone-game-real-life",
+    "name": "Telephone game (real-life)",
+    "one_line": "Telephone game (real-life): A whispered message passes along a line and changes",
+    "sim": 0.451
+   },
+   {
+    "id": "r931",
+    "name": "Dragon Cabs",
+    "one_line": "Run a taxi firm with dragons in a city of tall towers.",
+    "sim": 0.443
+   },
+   {
+    "id": "x-rolling-wheel",
+    "name": "Rolling Wheel",
+    "one_line": "Rolling Wheel: Steer a rolling wheel through traffic",
+    "sim": 0.442
+   },
+   {
+    "id": "x-road-draw-climb-your-own-hill",
+    "name": "Road Draw: Climb Your Own Hill",
+    "one_line": "Road Draw: Climb Your Own Hill: Draw hill roads for a car to climb.",
+    "sim": 0.439
+   },
+   {
+    "id": "x-backseat-drivers",
+    "name": "Backseat Drivers",
+    "one_line": "Backseat Drivers: Co-op navigating a driver (Steam)",
+    "sim": 0.435
+   },
+   {
+    "id": "x-draw-n-road",
+    "name": "Draw n Road",
+    "one_line": "Draw n Road: Draw roads that guide cars to destinations.",
+    "sim": 0.434
+   },
+   {
+    "id": "x-revolution-wheel",
+    "name": "Revolution Wheel",
+    "one_line": "Revolution Wheel: Wheel-based game (not opened).",
+    "sim": 0.428
+   },
+   {
+    "id": "c1-02-p5",
+    "name": "Bus Biter",
+    "one_line": "A car-chasing dog finally catches a bus, and the bus chases him back.",
+    "sim": 0.423
+   },
+   {
+    "id": "x-line-on-the-road",
+    "name": "Line on the Road",
+    "one_line": "Line on the Road: road line game (title only)",
+    "sim": 0.415
+   },
+   {
+    "id": "x-very-cool-ferris-wheel-game",
+    "name": "Very Cool Ferris Wheel Game",
+    "one_line": "Very Cool Ferris Wheel Game: Steer a giant Ferris wheel through a city dodging obstacles",
+    "sim": 0.408
+   },
+   {
+    "id": "p-ferris-wheel-operator",
+    "name": "Ferris wheel operator",
+    "one_line": "Run a Ferris wheel: load and unload riders.",
+    "sim": 0.395
+   },
+   {
+    "id": "w65",
+    "name": "Pencil Racer",
+    "one_line": "Drive a pencil car that draws its road as it goes; it can only drive back along lines it has already drawn.",
+    "sim": 0.393
+   },
+   {
+    "id": "x-darkest-fear-2",
+    "name": "Darkest Fear 2",
+    "one_line": "Darkest Fear 2: Old phone game",
+    "sim": 0.393
+   },
+   {
+    "id": "r107",
+    "name": "Bin Lorry",
+    "one_line": "Drive a bin lorry down a narrow street; the side arm grabs whatever stands at the kerb, bins or garden gnomes, and early joggers get in the way.",
+    "sim": 0.392
+   },
+   {
+    "id": "x-drive-mad",
+    "name": "Drive Mad",
+    "one_line": "Drive Mad: Physics car platformer; 23.2% of Poki car-game plays",
+    "sim": 0.391
+   },
+   {
+    "id": "r119",
+    "name": "Scooter Gran",
+    "one_line": "Race your mobility scooter to the shop before it shuts, through the market and across the bowls green.",
+    "sim": 0.389
+   },
+   {
+    "id": "r82",
+    "name": "Ambulance Corridor",
+    "one_line": "Clear a path through a traffic jam for an ambulance; cars only move when you flash at them, and they move both ways.",
+    "sim": 0.385
+   },
+   {
+    "id": "r108",
+    "name": "Cable Car",
+    "one_line": "Run a mountain cable car in a storm; braking makes the cabin swing, and the swing at the station decides whether people step off or turn green.",
+    "sim": 0.385
+   },
+   {
+    "id": "c2-05-p7",
+    "name": "Hop Route",
+    "one_line": "The street is a hopscotch grid and your bus has to hop it.",
+    "sim": 0.384
+   },
+   {
+    "id": "x-wacky-wharf",
+    "name": "Wacky Wharf",
+    "one_line": "Wacky Wharf: Run a Ferris wheel (GMTK 2025)",
+    "sim": 0.383
+   },
+   {
+    "id": "x-night-plane",
+    "name": "Night Plane",
+    "one_line": "Night Plane: Job sim; demons among passengers",
+    "sim": 0.383
+   },
+   {
+    "id": "r88",
+    "name": "Ladder Truck",
+    "one_line": "Drive a ladder truck down a narrow street, then swing its ladder to a burning window between power lines and trees.",
+    "sim": 0.383
+   },
+   {
+    "id": "x-hill-climb-racing",
+    "name": "Hill Climb Racing",
+    "one_line": "Hill Climb Racing: Gas-and-brake terrain driving",
+    "sim": 0.382
+   },
+   {
+    "id": "x-sleepwalker-s-journey",
+    "name": "Sleepwalker's Journey",
+    "one_line": "Sleepwalker's Journey: Guide one sleepwalker (phone, 2012)",
+    "sim": 0.381
+   }
+  ]
+ },
+ "c3-11": {
+  "query": "a launderette owner: a phone game of pretending with a real-world premise; what helps you also helps the threat; drawn from old and forgotten games (Game & Watch, Flash games in Flashpoint, Ludum Dare and Global Game Jam entries)",
+  "items": [
+   {
+    "id": "x-lunch-swap-board-game",
+    "name": "Lunch Swap (board game)",
+    "one_line": "Lunch Swap (board game): Tabletop game of the same name (not opened)",
+    "sim": 0.427
+   },
+   {
+    "id": "x-imposter-party-word-game",
+    "name": "Imposter Party Word Game",
+    "one_line": "Imposter Party Word Game: Party game: find who does not know the secret word",
+    "sim": 0.419
+   },
+   {
+    "id": "x-night-janitor",
+    "name": "Night Janitor",
+    "one_line": "Night Janitor: Steam night-janitor game (not opened)",
+    "sim": 0.409
+   },
+   {
+    "id": "x-bedtime-bandits",
+    "name": "Bedtime Bandits",
+    "one_line": "Bedtime Bandits: Educational telling-time game, not opened",
+    "sim": 0.389
+   },
+   {
+    "id": "x-horse-shoeing-game-guide-whisperofthehouse",
+    "name": "Horse Shoeing Game guide (whisperofthehouse)",
+    "one_line": "Horse Shoeing Game guide (whisperofthehouse): Guide page for a farrier and care simulation game (seen in search results, not opened).",
+    "sim": 0.386
+   },
+   {
+    "id": "x-flash-jameno-games",
+    "name": "Flash (Jameno Games)",
+    "one_line": "Flash (Jameno Games): First-person; camera flash is the only light",
+    "sim": 0.385
+   },
+   {
+    "id": "x-sunbed-rush",
+    "name": "Sunbed Rush",
+    "one_line": "Sunbed Rush: Card game of claiming sunbeds (also Pool Towels)",
+    "sim": 0.384
+   },
+   {
+    "id": "x-aquarium-shop",
+    "name": "Aquarium Shop",
+    "one_line": "Aquarium Shop: aquarium shop mobile game (not opened)",
+    "sim": 0.38
+   },
+   {
+    "id": "x-janitor-s-loop",
+    "name": "Janitor's loop",
+    "one_line": "Janitor's loop: janitor jam game (not opened)",
+    "sim": 0.379
+   },
+   {
+    "id": "x-sneaky-beak",
+    "name": "sneaky beak",
+    "one_line": "sneaky beak: seagull game on CrazyGames (seen in search only)",
+    "sim": 0.378
+   },
+   {
+    "id": "x-shiver",
+    "name": "Shiver",
+    "one_line": "Shiver (an existing game; web check of Thin Ice)",
+    "sim": 0.377
+   },
+   {
+    "id": "x-subway-surfers",
+    "name": "Subway Surfers",
+    "one_line": "Subway Surfers (an existing game; popular on Poki mid-2026)",
+    "sim": 0.375
+   },
+   {
+    "id": "x-don-t-spill-the-water",
+    "name": "Don't Spill the Water",
+    "one_line": "Don't Spill the Water: don't spill water carrying game (not opened)",
+    "sim": 0.375
+   },
+   {
+    "id": "x-home-invader",
+    "name": "Home Invader",
+    "one_line": "Home Invader (an existing game; web check of Trap the house then be the bait)",
+    "sim": 0.374
+   },
+   {
+    "id": "x-darkest-fear-2",
+    "name": "Darkest Fear 2",
+    "one_line": "Darkest Fear 2: Old phone game",
+    "sim": 0.371
+   },
+   {
+    "id": "x-afwas-ld50",
+    "name": "Afwas (LD50)",
+    "one_line": "Afwas (LD50): Ludum Dare 50 dish-washing game (not opened)",
+    "sim": 0.371
+   },
+   {
+    "id": "c1-10-p4",
+    "name": "Jingle Van",
+    "one_line": "Drive the ice cream van; the jingle draws kids, but selling silences it.",
+    "sim": 0.371
+   },
+   {
+    "id": "x-clean-up",
+    "name": "clean up",
+    "one_line": "clean up: unverified (title only), cleaning jam game",
+    "sim": 0.37
+   },
+   {
+    "id": "x-telephone-game-real-life",
+    "name": "Telephone game (real-life)",
+    "one_line": "Telephone game (real-life): A whispered message passes along a line and changes",
+    "sim": 0.368
+   },
+   {
+    "id": "x-beneath-the-city",
+    "name": "Beneath The City",
+    "one_line": "Beneath The City: Free turn-based stealth game inspired by Thief",
+    "sim": 0.367
+   },
+   {
+    "id": "x-plush-catch",
+    "name": "Plush Catch",
+    "one_line": "Plush Catch: Haunted claw arcade, small jam game",
+    "sim": 0.364
+   },
+   {
+    "id": "x-tap-the-bubble-free-arcade-game",
+    "name": "Tap the Bubble: Free Arcade Game",
+    "one_line": "Tap the Bubble: Free Arcade Game: tap bubbles before they escape",
+    "sim": 0.364
+   },
+   {
+    "id": "x-waiter-tray",
+    "name": "Waiter Tray",
+    "one_line": "Waiter Tray: waiter tray game on itch.io (not opened)",
+    "sim": 0.364
+   },
+   {
+    "id": "x-sneaky-seagull",
+    "name": "Sneaky Seagull",
+    "one_line": "Sneaky Seagull: Seagull food-stealing game; seen in search results only, not opened.",
+    "sim": 0.364
+   },
+   {
+    "id": "x-shadow-puppets",
+    "name": "Shadow Puppets",
+    "one_line": "Shadow Puppets: shadow puppet jam game (not opened)",
+    "sim": 0.359
+   },
+   {
+    "id": "r861",
+    "name": "Candy Floss",
+    "one_line": "Spin candy floss onto a stick in the wind at the fair.",
+    "sim": 0.359
+   },
+   {
+    "id": "x-sneak-out",
+    "name": "Sneak Out",
+    "one_line": "Sneak Out: Online hide and seek, hiders do tasks and ghosts help friends",
+    "sim": 0.358
+   },
+   {
+    "id": "x-pool-party-panic",
+    "name": "Pool Party Panic",
+    "one_line": "Pool Party Panic: unverified, pool-themed game",
+    "sim": 0.357
+   },
+   {
+    "id": "x-wibble",
+    "name": "Wibble",
+    "one_line": "Wibble: Jam game surfaced by the pendulum search (not opened).",
+    "sim": 0.356
+   },
+   {
+    "id": "x-soggy-story",
+    "name": "Soggy Story",
+    "one_line": "Soggy Story: water-themed jam game (not opened)",
+    "sim": 0.354
+   }
+  ]
+ },
+ "c3-12": {
+  "query": "a museum guard: a phone game of chasing with a impossible premise; limit one resource hard; drawn from one rule changed in a classic game",
+  "items": [
+   {
+    "id": "x-darkest-fear-2",
+    "name": "Darkest Fear 2",
+    "one_line": "Darkest Fear 2: Old phone game",
+    "sim": 0.486
+   },
+   {
+    "id": "x-catcher",
+    "name": "Catcher",
+    "one_line": "Catcher: Generic catch game (not opened).",
+    "sim": 0.48
+   },
+   {
+    "id": "x-paper-chase-hare-and-hounds",
+    "name": "Paper Chase (hare and hounds)",
+    "one_line": "Paper Chase (hare and hounds): Children's hare and hounds game",
+    "sim": 0.471
+   },
+   {
+    "id": "x-bedtime-bandits",
+    "name": "Bedtime Bandits",
+    "one_line": "Bedtime Bandits: Educational telling-time game, not opened",
+    "sim": 0.464
+   },
+   {
+    "id": "x-telephone-game-real-life",
+    "name": "Telephone game (real-life)",
+    "one_line": "Telephone game (real-life): A whispered message passes along a line and changes",
+    "sim": 0.454
+   },
+   {
+    "id": "x-hoop-rush",
+    "name": "Hoop Rush",
+    "one_line": "Hoop Rush: Hoop-themed mobile game (title only seen; rule not opened)",
+    "sim": 0.454
+   },
+   {
+    "id": "x-aquarium-shop",
+    "name": "Aquarium Shop",
+    "one_line": "Aquarium Shop: aquarium shop mobile game (not opened)",
+    "sim": 0.452
+   },
+   {
+    "id": "p-crossguard-bastion",
+    "name": "Crossguard Bastion",
+    "one_line": "Rejected as old-school, very simple app minigame.",
+    "sim": 0.45
+   },
+   {
+    "id": "x-halbierung-playdate",
+    "name": "Halbierung (Playdate)",
+    "one_line": "Halbierung (Playdate): halving game on Playdate (unverified)",
+    "sim": 0.44
+   },
+   {
+    "id": "x-beneath-the-city",
+    "name": "Beneath The City",
+    "one_line": "Beneath The City: Free turn-based stealth game inspired by Thief",
+    "sim": 0.438
+   },
+   {
+    "id": "x-queue-master",
+    "name": "Queue Master!",
+    "one_line": "Queue Master!: queue-serving game (unverified)",
+    "sim": 0.433
+   },
+   {
+    "id": "x-scratch-catch-game",
+    "name": "Scratch Catch Game",
+    "one_line": "Scratch Catch Game: Beginner tutorial for catch-falling-objects games; shows how generic the base rule is.",
+    "sim": 0.432
+   },
+   {
+    "id": "x-hammerok",
+    "name": "HAMMEROK",
+    "one_line": "HAMMEROK: Phone game where thrown hammers return",
+    "sim": 0.431
+   },
+   {
+    "id": "x-stick-sweep",
+    "name": "Stick Sweep",
+    "one_line": "Stick Sweep: Generic sweep/catch game (not opened).",
+    "sim": 0.43
+   },
+   {
+    "id": "x-lunch-swap-board-game",
+    "name": "Lunch Swap (board game)",
+    "one_line": "Lunch Swap (board game): Tabletop game of the same name (not opened)",
+    "sim": 0.423
+   },
+   {
+    "id": "x-hide-n-seek",
+    "name": "Hide 'N Seek!",
+    "one_line": "Hide 'N Seek!: mobile hide and seek (not opened)",
+    "sim": 0.422
+   },
+   {
+    "id": "x-bounce-rope",
+    "name": "Bounce Rope",
+    "one_line": "Bounce Rope: Rope timing game (listing only)",
+    "sim": 0.419
+   },
+   {
+    "id": "x-star-catcher-sodagummy",
+    "name": "Star Catcher (sodagummy)",
+    "one_line": "Star Catcher (sodagummy): Star-catching game seen in listing only, not opened.",
+    "sim": 0.417
+   },
+   {
+    "id": "x-tricky-tracks",
+    "name": "Tricky Tracks",
+    "one_line": "Tricky Tracks: Hide and seek multiplayer (not opened)",
+    "sim": 0.416
+   },
+   {
+    "id": "x-color-block-jam",
+    "name": "Color Block Jam",
+    "one_line": "Color Block Jam (an existing game; hybrid-casual puzzle trend)",
+    "sim": 0.414
+   },
+   {
+    "id": "x-stickman-rope",
+    "name": "Stickman Rope",
+    "one_line": "Stickman Rope: Stickman rope-swinging browser game (title only)",
+    "sim": 0.414
+   },
+   {
+    "id": "x-sneaky-beak",
+    "name": "sneaky beak",
+    "one_line": "sneaky beak: seagull game on CrazyGames (seen in search only)",
+    "sim": 0.411
+   },
+   {
+    "id": "x-dropsaw",
+    "name": "Dropsaw",
+    "one_line": "Dropsaw: phone saw/cutting game",
+    "sim": 0.411
+   },
+   {
+    "id": "x-pool-rescue",
+    "name": "Pool Rescue",
+    "one_line": "Pool Rescue: pool rescue browser game (unopened)",
+    "sim": 0.411
+   },
+   {
+    "id": "x-wibble",
+    "name": "Wibble",
+    "one_line": "Wibble: Jam game surfaced by the pendulum search (not opened).",
+    "sim": 0.411
+   },
+   {
+    "id": "x-balance-stuff",
+    "name": "Balance Stuff",
+    "one_line": "Balance Stuff: iOS casual game of piling random items",
+    "sim": 0.409
+   },
+   {
+    "id": "x-pool-party-panic",
+    "name": "Pool Party Panic",
+    "one_line": "Pool Party Panic: unverified, pool-themed game",
+    "sim": 0.407
+   },
+   {
+    "id": "x-dribble-kings",
+    "name": "Dribble Kings!",
+    "one_line": "Dribble Kings!: mobile dribbling game (not opened)",
+    "sim": 0.405
+   },
+   {
+    "id": "x-chimney-sweep",
+    "name": "Chimney Sweep",
+    "one_line": "Chimney Sweep: Chimney sweep game (listing only, not opened)",
+    "sim": 0.404
+   },
+   {
+    "id": "x-the-lift",
+    "name": "The Lift",
+    "one_line": "The Lift: First-person trapped-in-a-lift anomaly game",
+    "sim": 0.404
+   }
+  ]
+ },
+ "c3-13": {
+  "query": "a retired teacher who does jigsaws: a phone game of run and escape with a real-world premise; turn the goal into the danger; drawn from trends, for clip hooks only",
+  "items": [
+   {
+    "id": "x-dropsaw",
+    "name": "Dropsaw",
+    "one_line": "Dropsaw: phone saw/cutting game",
+    "sim": 0.527
+   },
+   {
+    "id": "x-swing-it-rope-jumping",
+    "name": "Swing it! - Rope jumping",
+    "one_line": "Swing it! - Rope jumping: Rope jumping tap game",
+    "sim": 0.451
+   },
+   {
+    "id": "x-bedtime-bandits",
+    "name": "Bedtime Bandits",
+    "one_line": "Bedtime Bandits: Educational telling-time game, not opened",
+    "sim": 0.446
+   },
+   {
+    "id": "x-stickman-rope",
+    "name": "Stickman Rope",
+    "one_line": "Stickman Rope: Stickman rope-swinging browser game (title only)",
+    "sim": 0.436
+   },
+   {
+    "id": "x-rope-swing",
+    "name": "Rope Swing",
+    "one_line": "Rope Swing: Generic rope swing browser game (title only)",
+    "sim": 0.432
+   },
+   {
+    "id": "r419",
+    "name": "Missing Piece",
+    "one_line": "The last jigsaw piece is lost somewhere in the house; find it from crumbs and the cat's habits.",
+    "sim": 0.428
+   },
+   {
+    "id": "r244",
+    "name": "Seesaw",
+    "one_line": "Keep a playground seesaw level while kids climb on and off both ends at random; you slide along the plank to balance it.",
+    "sim": 0.428
+   },
+   {
+    "id": "x-janitor-s-loop",
+    "name": "Janitor's loop",
+    "one_line": "Janitor's loop: janitor jam game (not opened)",
+    "sim": 0.426
+   },
+   {
+    "id": "x-paper-chase-hare-and-hounds",
+    "name": "Paper Chase (hare and hounds)",
+    "one_line": "Paper Chase (hare and hounds): Children's hare and hounds game",
+    "sim": 0.417
+   },
+   {
+    "id": "x-logrolling-lumberjack",
+    "name": "Logrolling Lumberjack",
+    "one_line": "Logrolling Lumberjack (an existing game; web check of fighter pitches)",
+    "sim": 0.417
+   },
+   {
+    "id": "x-rope-jump-windows-phone",
+    "name": "Rope Jump (Windows Phone)",
+    "one_line": "Rope Jump (Windows Phone): Simple one-tap rope jump",
+    "sim": 0.415
+   },
+   {
+    "id": "r187",
+    "name": "Rope Turner",
+    "one_line": "Turn the long skipping rope for a line of kids jumping in one by one; too fast and they trip, too slow and they get bored.",
+    "sim": 0.41
+   },
+   {
+    "id": "x-hammerok",
+    "name": "HAMMEROK",
+    "one_line": "HAMMEROK: Phone game where thrown hammers return",
+    "sim": 0.41
+   },
+   {
+    "id": "r48",
+    "name": "Field Trip",
+    "one_line": "Lead a school class through the city on a walking rope; a child lets go whenever something shiny passes, and you only have two hands.",
+    "sim": 0.41
+   },
+   {
+    "id": "r779",
+    "name": "Conkers",
+    "one_line": "Swing your conker on a string to smash your friend's, the old playground game.",
+    "sim": 0.409
+   },
+   {
+    "id": "x-antarctica-88",
+    "name": "Antarctica 88",
+    "one_line": "Antarctica 88: First-person shooter with monsters (phone)",
+    "sim": 0.407
+   },
+   {
+    "id": "x-bounce-rope",
+    "name": "Bounce Rope",
+    "one_line": "Bounce Rope: Rope timing game (listing only)",
+    "sim": 0.407
+   },
+   {
+    "id": "x-telephone-game-real-life",
+    "name": "Telephone game (real-life)",
+    "one_line": "Telephone game (real-life): A whispered message passes along a line and changes",
+    "sim": 0.401
+   },
+   {
+    "id": "x-jumpy-rope",
+    "name": "Jumpy Rope",
+    "one_line": "Jumpy Rope: Tap to jump a swinging rope",
+    "sim": 0.399
+   },
+   {
+    "id": "x-darkest-fear-2",
+    "name": "Darkest Fear 2",
+    "one_line": "Darkest Fear 2: Old phone game",
+    "sim": 0.398
+   },
+   {
+    "id": "c2-03-p6",
+    "name": "Lowering Line",
+    "one_line": "A claw machine where the prize is a cut limb swinging on your rope.",
+    "sim": 0.394
+   },
+   {
+    "id": "x-roped-swing-and-fly",
+    "name": "Roped - Swing and Fly",
+    "one_line": "Roped - Swing and Fly: swing on a rope (title only)",
+    "sim": 0.389
+   },
+   {
+    "id": "x-chimney-sweep",
+    "name": "Chimney Sweep",
+    "one_line": "Chimney Sweep: Chimney sweep game (listing only, not opened)",
+    "sim": 0.387
+   },
+   {
+    "id": "x-stuck-in-the-mud-rebeccamayy",
+    "name": "stuck in the mud (rebeccamayy)",
+    "one_line": "stuck in the mud (rebeccamayy): digital stuck-in-the-mud, unverified detail",
+    "sim": 0.387
+   },
+   {
+    "id": "x-wh-questions-why-puzzle-game",
+    "name": "WH Questions Why? Puzzle Game",
+    "one_line": "WH Questions Why? Puzzle Game: educational why-questions for children",
+    "sim": 0.383
+   },
+   {
+    "id": "x-strangest-things-caught-while-fishing-articles",
+    "name": "Strangest things caught while fishing (articles)",
+    "one_line": "Strangest things caught while fishing (articles): Not a game; real-world premise of hauling up odd junk.",
+    "sim": 0.382
+   },
+   {
+    "id": "x-don-t-let-the-teacher-know",
+    "name": "Don't Let the Teacher Know",
+    "one_line": "Don't Let the Teacher Know: Tap to slack off, stop before the teacher turns",
+    "sim": 0.38
+   },
+   {
+    "id": "x-timber-takedown",
+    "name": "Timber Takedown",
+    "one_line": "Timber Takedown: Lumber-themed itch game (title only, not opened).",
+    "sim": 0.378
+   },
+   {
+    "id": "x-subway-surfers",
+    "name": "Subway Surfers",
+    "one_line": "Subway Surfers (an existing game; popular on Poki mid-2026)",
+    "sim": 0.377
+   },
+   {
+    "id": "x-basket-fall",
+    "name": "Basket Fall",
+    "one_line": "Basket Fall: Casual ball-basket mobile game (not opened).",
+    "sim": 0.377
+   }
+  ]
+ },
+ "c3-14": {
+  "query": "a hospital porter: a phone game of guard and defend with a impossible premise; what helps you also helps the threat; drawn from playground games",
+  "items": [
+   {
+    "id": "x-darkest-fear-2",
+    "name": "Darkest Fear 2",
+    "one_line": "Darkest Fear 2: Old phone game",
+    "sim": 0.465
+   },
+   {
+    "id": "x-hammerok",
+    "name": "HAMMEROK",
+    "one_line": "HAMMEROK: Phone game where thrown hammers return",
+    "sim": 0.465
+   },
+   {
+    "id": "x-pharmacy-rush",
+    "name": "Pharmacy Rush",
+    "one_line": "Pharmacy Rush: pharmacy serving game (title only)",
+    "sim": 0.445
+   },
+   {
+    "id": "x-school-cafeteria",
+    "name": "School Cafeteria",
+    "one_line": "School Cafeteria: Cafeteria game (not opened)",
+    "sim": 0.432
+   },
+   {
+    "id": "x-basket-fall",
+    "name": "Basket Fall",
+    "one_line": "Basket Fall: Casual ball-basket mobile game (not opened).",
+    "sim": 0.429
+   },
+   {
+    "id": "x-lunch-swap-board-game",
+    "name": "Lunch Swap (board game)",
+    "one_line": "Lunch Swap (board game): Tabletop game of the same name (not opened)",
+    "sim": 0.426
+   },
+   {
+    "id": "x-dribble-kings",
+    "name": "Dribble Kings!",
+    "one_line": "Dribble Kings!: mobile dribbling game (not opened)",
+    "sim": 0.422
+   },
+   {
+    "id": "x-telephone-game-real-life",
+    "name": "Telephone game (real-life)",
+    "one_line": "Telephone game (real-life): A whispered message passes along a line and changes",
+    "sim": 0.42
+   },
+   {
+    "id": "x-bedtime-bandits",
+    "name": "Bedtime Bandits",
+    "one_line": "Bedtime Bandits: Educational telling-time game, not opened",
+    "sim": 0.419
+   },
+   {
+    "id": "x-lifeguard-duty-keep-them-afloat",
+    "name": "Lifeguard Duty - Keep them Afloat",
+    "one_line": "Lifeguard Duty - Keep them Afloat: Keep pool swimmers from drowning as tentacles attack; endless arcade.",
+    "sim": 0.407
+   },
+   {
+    "id": "x-swing-it-rope-jumping",
+    "name": "Swing it! - Rope jumping",
+    "one_line": "Swing it! - Rope jumping: Rope jumping tap game",
+    "sim": 0.406
+   },
+   {
+    "id": "x-digfender",
+    "name": "Digfender",
+    "one_line": "Digfender: Dig the path for tower defence",
+    "sim": 0.402
+   },
+   {
+    "id": "x-waiter-tray",
+    "name": "Waiter Tray",
+    "one_line": "Waiter Tray: waiter tray game on itch.io (not opened)",
+    "sim": 0.401
+   },
+   {
+    "id": "x-don-t-spill-the-water",
+    "name": "Don't Spill the Water",
+    "one_line": "Don't Spill the Water: don't spill water carrying game (not opened)",
+    "sim": 0.399
+   },
+   {
+    "id": "x-sheepdog-world",
+    "name": "Sheepdog World",
+    "one_line": "Sheepdog World: Phone sheepdog game",
+    "sim": 0.398
+   },
+   {
+    "id": "x-janitor-s-loop",
+    "name": "Janitor's loop",
+    "one_line": "Janitor's loop: janitor jam game (not opened)",
+    "sim": 0.394
+   },
+   {
+    "id": "x-final-infection",
+    "name": "Final Infection",
+    "one_line": "Final Infection: Jam game with a turn timer",
+    "sim": 0.394
+   },
+   {
+    "id": "x-hoop-rush",
+    "name": "Hoop Rush",
+    "one_line": "Hoop Rush: Hoop-themed mobile game (title only seen; rule not opened)",
+    "sim": 0.394
+   },
+   {
+    "id": "x-hand-in-hand",
+    "name": "hand in hand",
+    "one_line": "hand in hand: Grow a hand-holding chain while dodging hazards.",
+    "sim": 0.392
+   },
+   {
+    "id": "x-paddle-defender",
+    "name": "Paddle Defender",
+    "one_line": "Paddle Defender: paddle ball game (title only)",
+    "sim": 0.392
+   },
+   {
+    "id": "x-catcher",
+    "name": "Catcher",
+    "one_line": "Catcher: Generic catch game (not opened).",
+    "sim": 0.391
+   },
+   {
+    "id": "r779",
+    "name": "Conkers",
+    "one_line": "Swing your conker on a string to smash your friend's, the old playground game.",
+    "sim": 0.388
+   },
+   {
+    "id": "x-night-janitor",
+    "name": "Night Janitor",
+    "one_line": "Night Janitor: Steam night-janitor game (not opened)",
+    "sim": 0.388
+   },
+   {
+    "id": "x-my-pet-clinic",
+    "name": "My Pet Clinic",
+    "one_line": "My Pet Clinic: HTML5 pet clinic game (not opened)",
+    "sim": 0.387
+   },
+   {
+    "id": "x-wibble",
+    "name": "Wibble",
+    "one_line": "Wibble: Jam game surfaced by the pendulum search (not opened).",
+    "sim": 0.387
+   },
+   {
+    "id": "x-crosswalk-quest-school-safety-patrol",
+    "name": "Crosswalk Quest: School Safety Patrol",
+    "one_line": "Crosswalk Quest: School Safety Patrol: Crossing-guard game on Roblox; seen in search results only, not opened.",
+    "sim": 0.383
+   },
+   {
+    "id": "x-beneath-the-city",
+    "name": "Beneath The City",
+    "one_line": "Beneath The City: Free turn-based stealth game inspired by Thief",
+    "sim": 0.383
+   },
+   {
+    "id": "x-third-shift",
+    "name": "Third Shift",
+    "one_line": "Third Shift: Night pharmacist juggles medication tasks and defenses against beings.",
+    "sim": 0.38
+   },
+   {
+    "id": "x-stick-sweep",
+    "name": "Stick Sweep",
+    "one_line": "Stick Sweep: Generic sweep/catch game (not opened).",
+    "sim": 0.371
+   },
+   {
+    "id": "x-glowkeep",
+    "name": "Glowkeep",
+    "one_line": "Glowkeep (an existing game; web check of lantern tower defence)",
+    "sim": 0.369
+   }
+  ]
+ },
+ "c3-15": {
+  "query": "a mushroom picker: a phone game of duelling with a impossible premise; one action does two things; drawn from trends, for clip hooks only",
+  "items": [
+   {
+    "id": "p-last-plank",
+    "name": "Last Plank",
+    "one_line": "A duel on a breaking bridge (fighter with a twist).",
+    "sim": 0.476
+   },
+   {
+    "id": "x-food-cutting-slicing-game",
+    "name": "Food Cutting - Slicing Game",
+    "one_line": "Food Cutting - Slicing Game: swipe-cut food (unverified)",
+    "sim": 0.447
+   },
+   {
+    "id": "r399",
+    "name": "Mushroom Forager",
+    "one_line": "Pick mushrooms in a misty forest for a family's supper; the poisonous lookalikes differ by a single detail.",
+    "sim": 0.442
+   },
+   {
+    "id": "x-balance-stuff",
+    "name": "Balance Stuff",
+    "one_line": "Balance Stuff: iOS casual game of piling random items",
+    "sim": 0.44
+   },
+   {
+    "id": "x-swing-it-rope-jumping",
+    "name": "Swing it! - Rope jumping",
+    "one_line": "Swing it! - Rope jumping: Rope jumping tap game",
+    "sim": 0.438
+   },
+   {
+    "id": "x-lunch-swap-board-game",
+    "name": "Lunch Swap (board game)",
+    "one_line": "Lunch Swap (board game): Tabletop game of the same name (not opened)",
+    "sim": 0.437
+   },
+   {
+    "id": "x-telephone-game-real-life",
+    "name": "Telephone game (real-life)",
+    "one_line": "Telephone game (real-life): A whispered message passes along a line and changes",
+    "sim": 0.433
+   },
+   {
+    "id": "x-dropsaw",
+    "name": "Dropsaw",
+    "one_line": "Dropsaw: phone saw/cutting game",
+    "sim": 0.432
+   },
+   {
+    "id": "x-rope-swing",
+    "name": "Rope Swing",
+    "one_line": "Rope Swing: Generic rope swing browser game (title only)",
+    "sim": 0.431
+   },
+   {
+    "id": "g-fist-fight",
+    "name": "Fist Fight",
+    "one_line": "A plain 1 vs 1 side-view fist fight against a computer opponent.",
+    "sim": 0.43
+   },
+   {
+    "id": "x-basket-fall",
+    "name": "Basket Fall",
+    "one_line": "Basket Fall: Casual ball-basket mobile game (not opened).",
+    "sim": 0.429
+   },
+   {
+    "id": "x-punch-out",
+    "name": "Punch-Out",
+    "one_line": "Punch-Out: Read tells, block and counter a computer boxer",
+    "sim": 0.421
+   },
+   {
+    "id": "x-paper-chase-hare-and-hounds",
+    "name": "Paper Chase (hare and hounds)",
+    "one_line": "Paper Chase (hare and hounds): Children's hare and hounds game",
+    "sim": 0.421
+   },
+   {
+    "id": "x-scratch-catch-game",
+    "name": "Scratch Catch Game",
+    "one_line": "Scratch Catch Game: Beginner tutorial for catch-falling-objects games; shows how generic the base rule is.",
+    "sim": 0.418
+   },
+   {
+    "id": "w651",
+    "name": "Planet Sumo",
+    "one_line": "Two planets sumo-wrestle round a sun; shove your rival out of the ring of orbit while dodging its moons.",
+    "sim": 0.409
+   },
+   {
+    "id": "x-hammerok",
+    "name": "HAMMEROK",
+    "one_line": "HAMMEROK: Phone game where thrown hammers return",
+    "sim": 0.404
+   },
+   {
+    "id": "x-goat-battles",
+    "name": "Goat Battles",
+    "one_line": "Goat Battles (an existing game; web check of fighter pitches)",
+    "sim": 0.404
+   },
+   {
+    "id": "x-stickman-rope",
+    "name": "Stickman Rope",
+    "one_line": "Stickman Rope: Stickman rope-swinging browser game (title only)",
+    "sim": 0.398
+   },
+   {
+    "id": "x-chimney-sweep",
+    "name": "Chimney Sweep",
+    "one_line": "Chimney Sweep: Chimney sweep game (listing only, not opened)",
+    "sim": 0.398
+   },
+   {
+    "id": "x-stick-sweep",
+    "name": "Stick Sweep",
+    "one_line": "Stick Sweep: Generic sweep/catch game (not opened).",
+    "sim": 0.396
+   },
+   {
+    "id": "w696",
+    "name": "Gear Duel",
+    "one_line": "Duel inside a giant clock, leaping between turning gears as the minute hand sweeps across the fight.",
+    "sim": 0.396
+   },
+   {
+    "id": "x-stack-jump",
+    "name": "Stack Jump",
+    "one_line": "Stack Jump: tap-climb stack game",
+    "sim": 0.394
+   },
+   {
+    "id": "x-hedgehog-launch-2",
+    "name": "Hedgehog Launch 2",
+    "one_line": "Hedgehog Launch 2: slingshot a hedgehog upward collecting coins",
+    "sim": 0.394
+   },
+   {
+    "id": "x-knock-knock",
+    "name": "Knock-Knock",
+    "one_line": "Knock-Knock (an existing game; web check of Board up the cabin)",
+    "sim": 0.393
+   },
+   {
+    "id": "x-stylish-stack-jump",
+    "name": "Stylish Stack Jump",
+    "one_line": "Stylish Stack Jump: tap jumping stack game",
+    "sim": 0.393
+   },
+   {
+    "id": "x-darkest-fear-2",
+    "name": "Darkest Fear 2",
+    "one_line": "Darkest Fear 2: Old phone game",
+    "sim": 0.391
+   },
+   {
+    "id": "x-bullfight-revenge",
+    "name": "bullfight revenge",
+    "one_line": "bullfight revenge: Bullfight themed itch game (not opened).",
+    "sim": 0.39
+   },
+   {
+    "id": "x-rope-jump-windows-phone",
+    "name": "Rope Jump (Windows Phone)",
+    "one_line": "Rope Jump (Windows Phone): Simple one-tap rope jump",
+    "sim": 0.389
+   },
+   {
+    "id": "x-falling-things",
+    "name": "Falling things",
+    "one_line": "Falling things: falling-object game",
+    "sim": 0.389
+   },
+   {
+    "id": "x-joseph-little-drop",
+    "name": "Joseph Little Drop",
+    "one_line": "Joseph Little Drop: Little drop game (unopened).",
+    "sim": 0.384
+   }
+  ]
+ }
+}
