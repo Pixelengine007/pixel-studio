@@ -35,3 +35,13 @@ All five name the control (tap to walk the shepherd, he pokes with the crook) an
 the premise: the sheep are BURIED and you probe the snow to FIND them. All five inverted the breath-holes into
 hazards that swallow sheep — a player with that model avoids exactly the spots the game wants probed. The first
 seconds never show a sheep under the snow, so the freed sheep walking to the fold read as a herding game.
+
+## toy-driftprobe VERSION 2 (viewers v36-v40, after the one fix) — PASS, 5 of 5
+| Viewer | Control | Goal | Notes |
+| --- | --- | --- | --- |
+| v36 | yes | yes (find and dig out buried sheep, pen, 7, timer) | |
+| v37 | yes | yes | read the holes right: "yellow holes show where they breathe" |
+| v38 | yes | yes | |
+| v39 | yes | yes | "probing the spots where the buried sheep are" |
+| v40 | yes | yes | |
+The inversion is gone: no viewer reads the holes as hazards; all five name probing for buried sheep.

@@ -1923,3 +1923,7 @@ cycle,id,check,test,result,measure,reason
 2,toy-chipper,gameplay part 2 (first look),control+goal,pass,"5 of 5 viewers (v21,v26,v27,v32,v35)","four say drag where the game is tap: fix-list note, not a fail"
 2,toy-driftprobe,gameplay part 2 (first look),control+goal,FAIL,"0 of 5 name the goal (v23,v25,v29,v30,v33)",all five inverted the breath-holes into hazards that swallow sheep and read it as herding; the buried-sheep premise never shows in the first seconds
 2,toy-driftprobe,gameplay check,verdict,FAIL round 1 (part 2),,"one fix aimed at first-look readability, then the whole check again"
+2,toy-driftprobe,"gameplay part 2 (round 2, after one fix)",control+goal,pass,5 of 5 viewers (v36-v40),"fix: sinking opener sheep, wool bulges, wool flash, one teaching line; no viewer inverts the holes any more"
+2,toy-chipper,gameplay part 3 (defects),rows D1-D10,pass,"D9 confirmed (end-panel reason and score lines near-unreadable, hint runs into the bin box), D5 borderline (unlabeled bin box)","D9/D5 go on the fix list before any reel (setup rule); reviewer's weak D6 overruled: part 2's five blind viewers all named the goal, which is the stronger test of that row"
+2,toy-foam,gameplay part 3 (defects),rows D1-D10,FAIL,"D2 seams (cross lines in the water holes, ruler-straight foam edge, notch marks) and D4 mixed pixel sizes (sub-pixel foam speckle vs chunky HUD) ",D5 borderline and D9 (smeared dark text) added to the same visual fix; one fix then the whole check again
+2,toy-foam,gameplay check,verdict,FAIL round 1 (part 3),,one fix aimed at the defect rows

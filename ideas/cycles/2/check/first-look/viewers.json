@@ -58,5 +58,25 @@
  "v35": {
   "game": "toy-chipper",
   "persona": "a railway conductor"
+ },
+ "v36": {
+  "game": "toy-driftprobe (VERSION 2)",
+  "persona": "a pharmacist"
+ },
+ "v37": {
+  "game": "toy-driftprobe (VERSION 2)",
+  "persona": "a bricklayer"
+ },
+ "v38": {
+  "game": "toy-driftprobe (VERSION 2)",
+  "persona": "a primary-school teacher"
+ },
+ "v39": {
+  "game": "toy-driftprobe (VERSION 2)",
+  "persona": "a fishmonger"
+ },
+ "v40": {
+  "game": "toy-driftprobe (VERSION 2)",
+  "persona": "a security guard"
  }
 }
