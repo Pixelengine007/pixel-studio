@@ -1685,3 +1685,7 @@ First game: Pie Fight (#150): intended wins 3 of 6, reaching round 5 every run; 
 - Shelf empty, no reels made (rule 13). Kill notes in `ideas/kill-notes.md`; the common disease: the pitched decision had one right answer, exactly the risk the skeptic flagged on all three.
 - The ranking did not beat the wildcard in this cycle (1 of 1 sample); the plan compares properly after cycle 4.
 - Evidence: `ideas/cycles/1/` (results.md, checks, judgments rows), toys at VERSION 2 in `games/toy-{hoses,crocodile,rideout}`.
+
+## 2026-12-14 11:45 — Idea loop: the skeptic now tests the second-best answer
+- Cycle 1's three kills shared one cause: the pitched decision had one right answer, and fixing the named winning move only crowned its neighbour. The skeptic's "one winning move" question now also demands the second-best plan and when it wins; a second-best that never wins is a fail.
+- This changes `ideas/briefs/skeptic.md` only (the idea check); the gameplay check is unchanged. Logged under plan rules 3 and 12 (tighten what passes too easily, say so).

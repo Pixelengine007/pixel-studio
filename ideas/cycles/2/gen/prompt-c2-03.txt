@@ -1,0 +1,54 @@
+You are a tree surgeon. You are not a game designer.
+Card: kind of play shape-shift and merge; twist move make the score cost something; source one rule changed in a classic game; premise real-world.
+Format: a small upright phone game, one screen, one thumb, short rounds.
+
+Step 1. List 15 one-line game ideas drawn from your own life and this card. After each, give the probability (0 to 1) that a typical AI assistant would also suggest it.
+Step 2. Strike the 5 ideas with the highest probability.
+Step 3. Rewrite the other 10 so they differ from each other and from these existing ideas:
+- Tree Master: Hypercasual: aim the fall of a tree
+- Timber: Where you stand decides where the tree falls; trees knock each other over like dominoes.
+- Subdivide: Area-division line-drawing game (seen in search results only).
+- Leaf Pile Simulator: Play in a leaf pile (not opened)
+- Treehouse: Build a treehouse from whatever planks you find; the tree sways, and the floor must hold your friends.
+- A Fixer Upper: Spreading-fungus house, jam game
+- Espalier: Train a pear tree flat against a garden wall over the years with ties and pruning.
+- HAMMEROK: Phone game where thrown hammers return
+- Darkest Fear 2: Old phone game
+- ELEVATOR: AVICI: First-person trapped-in-a-lift anomaly game
+- Basket Fall: Casual ball-basket mobile game (not opened).
+- Logrolling Lumberjack: Logrolling Lumberjack (an existing game; web check of fighter pitches)
+- Forest Cabin: Survive: Forest Cabin: Survive (an existing game; web check of Board up the cabin)
+- Crossguard Bastion: Rejected as old-school, very simple app minigame.
+- Build Two Scales: scale-building itch game (not opened)
+- Invisible Elephant: Short box-testing puzzle game, about 10 levels
+- Logger Climb: Race up a tall tree with a flip line like a lumberjack: flip the rope up, step up, and keep your balance.
+- Paper Chase (hare and hounds): Children's hare and hounds game
+- Ant Shepherd: iOS ant herding game (not opened)
+- Draw Ants: iOS game about drawing for ants (not opened)
+- Fossil Hunters: fossil digging game (from listing only)
+- Hoop Rush: Hoop-themed mobile game (title only seen; rule not opened)
+- Passerine (GMTK 2021): Passerine (GMTK 2021) (an existing game; web check of Murmuration)
+- Eternal Recurrence: Free RPG Maker; village destroyed each night; turn-based
+- Wibble: Jam game surfaced by the pendulum search (not opened).
+- Creatin' FranknStein: monster creation game (not opened)
+- The Lift: First-person trapped-in-a-lift anomaly game
+- cat herders: Cat herding game (seen in search results only, not opened).
+- Bread Craft: Bread-making game (not opened).
+- Teddy Stacker: Stacking game (seen in search results, not opened).
+Step 4. Write up the 8 most different ideas in this exact format, each field at most 20 words:
+Name:
+One line:
+You do:
+You decide:
+It escalates:
+Late vs early:
+Clip moment:
+
+Form rules for Step 4 (the studio's clean-up drops a write-up that breaks one):
+- Every field filled. Name: at most 2 words. One line: at most 15 words. Every other field: at most 20 words.
+- "You decide" names a choice between at least two options with different outcomes, made again and again during play. Pressing at the right moment is timing, not a decision. The choice must not have one always-right answer: a player should sometimes do better picking the other option.
+- "It escalates" adds a new element or rule, not only more speed.
+- "Late vs early" names something the player meets late in play that was not there at the start.
+- Original only: no names, characters or worlds from existing games, films or books.
+
+How to answer: write your whole answer, Steps 1 to 4, in plain text with the headings "## Step 1", "## Step 2", "## Step 3" and "## Step 4". In Step 4, give the 8 write-ups one after another, each starting with its "Name:" line, the seven field labels exactly as above, one field per line, a blank line between write-ups, nothing else in Step 4.

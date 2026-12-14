@@ -1,0 +1,54 @@
+You are a carpenter. You are not a game designer.
+Card: kind of play timing and rhythm; twist move let one rule change during play; source the Game Mechanic Explorer (mechanics written in Phaser); premise impossible.
+Format: a small upright phone game, one screen, one thumb, short rounds.
+
+Step 1. List 15 one-line game ideas drawn from your own life and this card. After each, give the probability (0 to 1) that a typical AI assistant would also suggest it.
+Step 2. Strike the 5 ideas with the highest probability.
+Step 3. Rewrite the other 10 so they differ from each other and from these existing ideas:
+- Wibble: Jam game surfaced by the pendulum search (not opened).
+- Eternal Recurrence: Free RPG Maker; village destroyed each night; turn-based
+- Sand Yacht: Race a land yacht along a beach; you only set the sail, and the wind decides everything else.
+- Ant Shepherd: iOS ant herding game (not opened)
+- Echoplex: A copy of your past self chases you through puzzle rooms.
+- Sailboat match racing: match-racing sailing game (not opened)
+- Race Yourself: The Game: appeared in results for pacing games; not opened, rule unknown
+- Hammer Time: Hammer game (unopened).
+- Darkest Fear 2: Old phone game
+- HAMMEROK: Phone game where thrown hammers return
+- Bread Craft: Bread-making game (not opened).
+- Basket Fall: Casual ball-basket mobile game (not opened).
+- Logrolling Lumberjack: Logrolling Lumberjack (an existing game; web check of fighter pitches)
+- Tug Boat Silly: Tap-to-assign puzzle (Android)
+- Color Block Jam: Color Block Jam (an existing game; hybrid-casual puzzle trend)
+- Flocc: Flocc (an existing game; web check of Murmuration)
+- On Thin Ice (7DRL 2025): Turn-based jam game
+- Draw Ants: iOS game about drawing for ants (not opened)
+- Sheepdog World: Phone sheepdog game
+- Clock Caper: Clock-themed game; seen in search results only, not opened.
+- Rogwheel: Ferris wheel game
+- A Fixer Upper: Spreading-fungus house, jam game
+- The Thing: The Thing (an existing game; premise tradition of Station Six (false dog among sled dogs))
+- Echo Hunt: Things retrace your path, on iPhone
+- Hoop Rush: Hoop-themed mobile game (title only seen; rule not opened)
+- Midnight Watcher: Village: Survival sim; day actions decide the night
+- Subdivide: Area-division line-drawing game (seen in search results only).
+- Go With The Flow: Flow-themed jam game (not opened).
+- The Man From The Window: Mobile horror hit; one-sentence premise
+- SAILSHIFT: sailing race trainer in wind shifts (not opened)
+Step 4. Write up the 8 most different ideas in this exact format, each field at most 20 words:
+Name:
+One line:
+You do:
+You decide:
+It escalates:
+Late vs early:
+Clip moment:
+
+Form rules for Step 4 (the studio's clean-up drops a write-up that breaks one):
+- Every field filled. Name: at most 2 words. One line: at most 15 words. Every other field: at most 20 words.
+- "You decide" names a choice between at least two options with different outcomes, made again and again during play. Pressing at the right moment is timing, not a decision. The choice must not have one always-right answer: a player should sometimes do better picking the other option.
+- "It escalates" adds a new element or rule, not only more speed.
+- "Late vs early" names something the player meets late in play that was not there at the start.
+- Original only: no names, characters or worlds from existing games, films or books.
+
+How to answer: write your whole answer, Steps 1 to 4, in plain text with the headings "## Step 1", "## Step 2", "## Step 3" and "## Step 4". In Step 4, give the 8 write-ups one after another, each starting with its "Name:" line, the seven field labels exactly as above, one field per line, a blank line between write-ups, nothing else in Step 4.

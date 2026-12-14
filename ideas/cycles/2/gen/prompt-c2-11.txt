@@ -1,0 +1,54 @@
+You are a ski-lift operator. You are not a game designer.
+Card: kind of play light and shadow; twist move swap who controls what; source one rule changed in a classic game; premise impossible.
+Format: a small upright phone game, one screen, one thumb, short rounds.
+
+Step 1. List 15 one-line game ideas drawn from your own life and this card. After each, give the probability (0 to 1) that a typical AI assistant would also suggest it.
+Step 2. Strike the 5 ideas with the highest probability.
+Step 3. Rewrite the other 10 so they differ from each other and from these existing ideas:
+- The Lift: First-person trapped-in-a-lift anomaly game
+- ELEVATOR: AVICI: First-person trapped-in-a-lift anomaly game
+- Elevator Zero: First-person trapped-in-a-lift anomaly game
+- Where Shadows Slumber: Polished phone puzzle about a lantern and shadows
+- Stack Jump: tap-climb stack game
+- Darkest Fear 2: Old phone game
+- Sail the Wind: turn-based sailing race with wind shadows and lulls
+- Stylish Stack Jump: tap jumping stack game
+- Flash (Jameno Games): First-person; camera flash is the only light
+- Paddle Spin: paddle game (not opened)
+- Shadow Puppets: shadow puppet jam game (not opened)
+- Snow Race!: Snow racing mobile game (not opened; seen in search results only).
+- Projection: First Light: shadow-puppet adventure platformer (from search listing only)
+- Sledding Game: Cute animals plus physics chaos; top Instagram clip 2.3M views
+- Subway Surfers: Subway Surfers (an existing game; popular on Poki mid-2026)
+- Hoop Rush: Hoop-themed mobile game (title only seen; rule not opened)
+- New Shadow: Draw a new shadow for the man who lost his; draw it wrong and it does its own thing.
+- Virtual Skipper (wind shadow page): sailing sim with wind shadow
+- The Thing: The Thing (an existing game; premise tradition of Station Six (false dog among sled dogs))
+- Cable Car: Run a mountain cable car in a storm; braking makes the cabin swing, and the swing at the station decides whether people step off or turn green.
+- Haunted Swing: A playground swing swings by itself at night; ride it and jump off at the top to reach the rooftops of the ghost town.
+- Shadow (jasonshi-x): Stay in shadow to be safe, step on enemy shadows to hurt them
+- THUNDER (ABA Games): One-tap direction change to avoid stepped-leader lightning strikes
+- Climb With Wheelbarrow: Climb up with a wheelbarrow (movement game)
+- Turtle Game (dinogame.gg): Switch beach lights off so hatchlings reach the sea
+- Shadow Tag: Play tag where you can only tag someone's shadow, as the sun drops and shadows stretch.
+- Virtual Skipper wind shadow: sim sailing with wind shadow effects
+- Horse Shoeing mirrors (watchdocumentariesgames, gitlab mirrors): Mirror copies of the Poki horse shoeing game.
+- Aphotic Whispers: Aphotic Whispers (an existing game; web check of Candle thief)
+- Chairlift: Load skiers onto chairs that never stop; slow down and the queue grows, rush and someone ends up dangling.
+Step 4. Write up the 8 most different ideas in this exact format, each field at most 20 words:
+Name:
+One line:
+You do:
+You decide:
+It escalates:
+Late vs early:
+Clip moment:
+
+Form rules for Step 4 (the studio's clean-up drops a write-up that breaks one):
+- Every field filled. Name: at most 2 words. One line: at most 15 words. Every other field: at most 20 words.
+- "You decide" names a choice between at least two options with different outcomes, made again and again during play. Pressing at the right moment is timing, not a decision. The choice must not have one always-right answer: a player should sometimes do better picking the other option.
+- "It escalates" adds a new element or rule, not only more speed.
+- "Late vs early" names something the player meets late in play that was not there at the start.
+- Original only: no names, characters or worlds from existing games, films or books.
+
+How to answer: write your whole answer, Steps 1 to 4, in plain text with the headings "## Step 1", "## Step 2", "## Step 3" and "## Step 4". In Step 4, give the 8 write-ups one after another, each starting with its "Name:" line, the seven field labels exactly as above, one field per line, a blank line between write-ups, nothing else in Step 4.

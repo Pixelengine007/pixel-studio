@@ -1,0 +1,54 @@
+You are an amateur goalkeeper. You are not a game designer.
+Card: kind of play pour and flow; twist move reverse who chases whom; source one rule changed in a classic game; premise real-world.
+Format: a small upright phone game, one screen, one thumb, short rounds.
+
+Step 1. List 15 one-line game ideas drawn from your own life and this card. After each, give the probability (0 to 1) that a typical AI assistant would also suggest it.
+Step 2. Strike the 5 ideas with the highest probability.
+Step 3. Rewrite the other 10 so they differ from each other and from these existing ideas:
+- Ghost Goalie: You are a ghost goalkeeper; balls pass straight through you unless you concentrate hard at the right moment.
+- Pitch Invader: Catch the pitch invader before he reaches the goal, without crashing into the players.
+- Greenhouse Goal: Stop every shot in a garden football match played next to the greenhouse.
+- Referee: Call real fouls and spot the dives in a football match, with no replays.
+- Kid Soccer: You coach five-year-olds who chase the ball in one big blob; shout positions to pull kids out of the blob before the other team's blob scores.
+- Bubble Bump: Play football inside a giant inflatable bubble and bounce rivals off the pitch.
+- Log Riders: Log Riders (an existing game; web check of fighter pitches)
+- Fist Fight: A plain 1 vs 1 side-view fist fight against a computer opponent.
+- Sailboat match racing: match-racing sailing game (not opened)
+- Basket Fall: Casual ball-basket mobile game (not opened).
+- Ball Boy: Fetch stray balls at a tennis final without crossing the players' line of sight.
+- Water Station: Hand cups of water to marathon runners at full speed; a dropped cup sends a runner swerving into the others.
+- Playbook: Draw the runs for your five players before the whistle; they follow your lines exactly.
+- Face Off: Jam game
+- Race Yourself: The Game: appeared in results for pacing games; not opened, rule unknown
+- Moon Squash: Play squash against the face of the moon while the man in the moon tries to duck every shot.
+- Bog Snorkel: Race through a muddy bog trench in snorkel and flippers, a real Welsh championship.
+- HAMMEROK: Phone game where thrown hammers return
+- Goat Battles: Goat Battles (an existing game; web check of fighter pitches)
+- Backwash: A living sea plays chase with your dog, retreating, then lunging up the sand.
+- Logrolling Lumberjack: Logrolling Lumberjack (an existing game; web check of fighter pitches)
+- Crossguard Bastion: Rejected as old-school, very simple app minigame.
+- Facecards: Card game arranging things into faces
+- Antarctica 88: First-person shooter with monsters (phone)
+- Darkest Fear 2: Old phone game
+- Paper Chase (hare and hounds): Children's hare and hounds game
+- Bowling Defense: knock down advancing pins with balls
+- Breath Duel: Blow your rival off the cliff edge with your breath while he blows back; breathe in at the right time.
+- Joining Hands: Link characters by hand to reach goals (10tons, 2011)
+- Push Push Penguin: Board game where pushing others in first wins
+Step 4. Write up the 8 most different ideas in this exact format, each field at most 20 words:
+Name:
+One line:
+You do:
+You decide:
+It escalates:
+Late vs early:
+Clip moment:
+
+Form rules for Step 4 (the studio's clean-up drops a write-up that breaks one):
+- Every field filled. Name: at most 2 words. One line: at most 15 words. Every other field: at most 20 words.
+- "You decide" names a choice between at least two options with different outcomes, made again and again during play. Pressing at the right moment is timing, not a decision. The choice must not have one always-right answer: a player should sometimes do better picking the other option.
+- "It escalates" adds a new element or rule, not only more speed.
+- "Late vs early" names something the player meets late in play that was not there at the start.
+- Original only: no names, characters or worlds from existing games, films or books.
+
+How to answer: write your whole answer, Steps 1 to 4, in plain text with the headings "## Step 1", "## Step 2", "## Step 3" and "## Step 4". In Step 4, give the 8 write-ups one after another, each starting with its "Name:" line, the seven field labels exactly as above, one field per line, a blank line between write-ups, nothing else in Step 4.

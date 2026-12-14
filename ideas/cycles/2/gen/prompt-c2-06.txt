@@ -1,0 +1,54 @@
+You are a school cook. You are not a game designer.
+Card: kind of play spot and deduce; twist move turn the goal into the danger; source playground games; premise impossible.
+Format: a small upright phone game, one screen, one thumb, short rounds.
+
+Step 1. List 15 one-line game ideas drawn from your own life and this card. After each, give the probability (0 to 1) that a typical AI assistant would also suggest it.
+Step 2. Strike the 5 ideas with the highest probability.
+Step 3. Rewrite the other 10 so they differ from each other and from these existing ideas:
+- Hidey Spot: Hide-and-seek from the kid's side (Playdate)
+- Roof Rally: The school roof plays back fifty years of lost balls, aiming at the windows.
+- Paper Chase (hare and hounds): Children's hare and hounds game
+- Roof Garden: Grow a secret garden on the school roof without the caretaker finding it.
+- Sheepdog World: Phone sheepdog game
+- Conkers: Swing your conker on a string to smash your friend's, the old playground game.
+- Crossguard Bastion: Rejected as old-school, very simple app minigame.
+- Darkest Fear 2: Old phone game
+- Basket Fall: Casual ball-basket mobile game (not opened).
+- The Thing: The Thing (an existing game; premise tradition of Station Six (false dog among sled dogs))
+- Kid Soccer: You coach five-year-olds who chase the ball in one big blob; shout positions to pull kids out of the blob before the other team's blob scores.
+- Haunted Swing: A playground swing swings by itself at night; ride it and jump off at the top to reach the rooftops of the ghost town.
+- Wibble: Jam game surfaced by the pendulum search (not opened).
+- Egg Drop Day: Build a parachute or cushion for an egg from classroom junk, then drop it from the school roof.
+- Field Trip: Lead a school class through the city on a walking rope; a child lets go whenever something shiny passes, and you only have two hands.
+- Blackout: Hide the scene changes at the school play in the blackouts; bring the lights up too soon and the audience sees the stagehands.
+- Kinder Guardin: Herd a class through a school day with candy and chalk
+- Pebble Way: itch.io pebble game (seen in results, not opened)
+- Bread Craft: Bread-making game (not opened).
+- Party Entertainer: Keep twelve five-year-olds happy for an hour; every game bores somebody, and the cake is late.
+- Hoop Rush: Hoop-themed mobile game (title only seen; rule not opened)
+- Bundle of Joy: New-dad childcare minigames with stress
+- Crossing Guard: Stop the traffic for schoolchildren; cars brake late and kids run early.
+- Last Link: Whip a hand-holding chain of skaters; every kid you launch scores and leaves.
+- Hot Pot: Cook at a hot pot table where everyone drops their food in at once and fishes out the wrong things.
+- Hidden Veg: Hide vegetables in the kids' dinner without them noticing.
+- a little tantrum: 3D platformer escaping a kid's tantrum
+- Copy Train: Little kids copy your skate line a beat behind; you score only what they land.
+- Seesaw: Keep a playground seesaw level while kids climb on and off both ends at random; you slide along the plank to balance it.
+- Paddle Spin: paddle game (not opened)
+Step 4. Write up the 8 most different ideas in this exact format, each field at most 20 words:
+Name:
+One line:
+You do:
+You decide:
+It escalates:
+Late vs early:
+Clip moment:
+
+Form rules for Step 4 (the studio's clean-up drops a write-up that breaks one):
+- Every field filled. Name: at most 2 words. One line: at most 15 words. Every other field: at most 20 words.
+- "You decide" names a choice between at least two options with different outcomes, made again and again during play. Pressing at the right moment is timing, not a decision. The choice must not have one always-right answer: a player should sometimes do better picking the other option.
+- "It escalates" adds a new element or rule, not only more speed.
+- "Late vs early" names something the player meets late in play that was not there at the start.
+- Original only: no names, characters or worlds from existing games, films or books.
+
+How to answer: write your whole answer, Steps 1 to 4, in plain text with the headings "## Step 1", "## Step 2", "## Step 3" and "## Step 4". In Step 4, give the 8 write-ups one after another, each starting with its "Name:" line, the seven field labels exactly as above, one field per line, a blank line between write-ups, nothing else in Step 4.

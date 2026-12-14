@@ -1,0 +1,54 @@
+You are a florist. You are not a game designer.
+Card: kind of play gravity and bounce; twist move what helps you also helps the threat; source old and forgotten games (Game & Watch, Flash games in Flashpoint, Ludum Dare and Global Game Jam entries); premise impossible.
+Format: a small upright phone game, one screen, one thumb, short rounds.
+
+Step 1. List 15 one-line game ideas drawn from your own life and this card. After each, give the probability (0 to 1) that a typical AI assistant would also suggest it.
+Step 2. Strike the 5 ideas with the highest probability.
+Step 3. Rewrite the other 10 so they differ from each other and from these existing ideas:
+- Fireflies (Nicky Case): Interactive toy: fireflies synchronise their flashing
+- Flash (Jameno Games): First-person; camera flash is the only light
+- Glowkeep: Glowkeep (an existing game; web check of lantern tower defence)
+- Flocc: Flocc (an existing game; web check of Murmuration)
+- Lure (2020 arcade): Lure (2020 arcade) (an existing game; web check of Trap house)
+- Hoop Rush: Hoop-themed mobile game (title only seen; rule not opened)
+- Darkest Fear 2: Old phone game
+- Basket Fall: Casual ball-basket mobile game (not opened).
+- Planet Walk: Walk a tiny planet on a leash; whatever you pass falls onto it, lampposts and pigeons included.
+- Street Juggler: Keep a street juggling act going while the crowd throws in extra things: a fish, an umbrella, a rubber chicken.
+- Glow Bait: Night Keeper: A firefly whose light is its engine and predator bait
+- Hosing Around: Play a goofy-controlled hose, spray flowers to make them grow.
+- Fairy Pinball: A fairy bounces off flowers like pinball bumpers to collect nectar before the frost.
+- Pointing Scarecrows: Run through a cornfield maze where the scarecrows turn to point at you, and the thing in the corn follows where they point.
+- Lightning Field: Cross an open field in a thunderstorm; stay low, keep away from the lone tree, and count between flash and thunder.
+- Monster Fair: Run a fairground for monsters, where the scariest rides are the most popular and the gentle ones are terrifying.
+- Candy Parade: Throw sweets from a parade float to kids along the route; the greedy ones grab everything, and the shy ones at the back still need some.
+- Toy Garden: Plant broken toys and new ones grow; water them right or you get a robot with teddy-bear legs.
+- Jelly Planet: Bounce across a planet made of jelly; every landing wobbles the whole world and throws its other creatures into the air.
+- Extreme Lawn Bowls: mobile lawn bowls (not opened)
+- Hedgehog Balloon Race: swipe to keep a balloon from popping on hedgehogs
+- Leaf Blower!: Leaf Blower! (an existing game; web check: leaf blower dropped)
+- Recycling Night: Toss bottles from your balcony into the bins below by colour; a miss smashes and wakes the whole street.
+- Go With The Flow: Flow-themed jam game (not opened).
+- Bubble Ride: Ride a soap bubble across a garden; touch anything and it pops.
+- Butterfly Census: Count the meadow's rare butterflies for the survey, netting and releasing each one; a wide swing scares off the rest.
+- Crossguard Bastion: Rejected as old-school, very simple app minigame.
+- Home Invader: Home Invader (an existing game; web check of Trap the house then be the bait)
+- Living Water: Water from the living spring wakes whatever it splashes: statues, scarecrows and the furniture.
+- Fireflies in sync: Get fireflies to flash in sync.
+Step 4. Write up the 8 most different ideas in this exact format, each field at most 20 words:
+Name:
+One line:
+You do:
+You decide:
+It escalates:
+Late vs early:
+Clip moment:
+
+Form rules for Step 4 (the studio's clean-up drops a write-up that breaks one):
+- Every field filled. Name: at most 2 words. One line: at most 15 words. Every other field: at most 20 words.
+- "You decide" names a choice between at least two options with different outcomes, made again and again during play. Pressing at the right moment is timing, not a decision. The choice must not have one always-right answer: a player should sometimes do better picking the other option.
+- "It escalates" adds a new element or rule, not only more speed.
+- "Late vs early" names something the player meets late in play that was not there at the start.
+- Original only: no names, characters or worlds from existing games, films or books.
+
+How to answer: write your whole answer, Steps 1 to 4, in plain text with the headings "## Step 1", "## Step 2", "## Step 3" and "## Step 4". In Step 4, give the 8 write-ups one after another, each starting with its "Name:" line, the seven field labels exactly as above, one field per line, a blank line between write-ups, nothing else in Step 4.

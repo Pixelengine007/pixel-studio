@@ -1,0 +1,54 @@
+You are a lifeguard at a swimming pool. You are not a game designer.
+Card: kind of play exerting; twist move make the score cost something; source everyday life and kitchen physics; premise impossible.
+Format: a small upright phone game, one screen, one thumb, short rounds.
+
+Step 1. List 15 one-line game ideas drawn from your own life and this card. After each, give the probability (0 to 1) that a typical AI assistant would also suggest it.
+Step 2. Strike the 5 ideas with the highest probability.
+Step 3. Rewrite the other 10 so they differ from each other and from these existing ideas:
+- Lifebuoy: Throw lifebuoys to swimmers caught in a rip current; the rope runs out, the current drags them, and you can pull in only one at a time.
+- Lifeguard Tower: Watch a crowded beach and spot the swimmer in trouble before it is too late.
+- Fish Mobile: Balance a mobile hung with living fish in water bubbles; they swim from side to side whenever you look away.
+- Basket Fall: Casual ball-basket mobile game (not opened).
+- Wave Pool: Run the wave machine at the pool; time the waves so surfers get rides and toddlers stay upright.
+- Sunbed Rush: Card game of claiming sunbeds (also Pool Towels)
+- Hoop Rush: Hoop-themed mobile game (title only seen; rule not opened)
+- Backwash: A living sea plays chase with your dog, retreating, then lunging up the sand.
+- Rip Current: Escape a rip current by swimming along the beach instead of fighting it toward the shore.
+- Sand Yacht: Race a land yacht along a beach; you only set the sail, and the wind decides everything else.
+- Ski Boat: Pull a water skier behind your speedboat; the skier swings wide on every turn, and you must swing them past the buoys without hitting swimmers.
+- a day at sea: boat game on the sea (not opened)
+- Paddle Spin: paddle game (not opened)
+- Pool Lanes: Keep the pool lanes flowing: fast swimmers, slow swimmers, and the one doing backstroke in the fast lane.
+- Waterslide: Design a waterslide; too steep and riders fly off, too flat and they get stuck halfway.
+- Rope Turner: Turn the long skipping rope for a line of kids jumping in one by one; too fast and they trip, too slow and they get bored.
+- Antarctica 88: First-person shooter with monsters (phone)
+- Subway Surfers: Subway Surfers (an existing game; popular on Poki mid-2026)
+- Sailboat match racing: match-racing sailing game (not opened)
+- Cardboard Boats: Build a boat from cardboard and tape and race it across the pool before it goes soggy.
+- Figure Skater: Skate figures into a frozen pond; judges score the shape your blades cut, and the ice thins wherever you pass twice.
+- Balance Stuff: iOS casual game of piling random items
+- The Lift: First-person trapped-in-a-lift anomaly game
+- Searchlight: Sweep the coastguard searchlight over the waves to find swimmers before the fog closes in.
+- Drop Alive: Water-drop game on Steam (unopened).
+- Horse World - Show Jumping: Mobile ride-and-jump courses (not opened).
+- Crossguard Bastion: Rejected as old-school, very simple app minigame.
+- Monster Fishing: Fish in a lake where every catch is a monster that fights back; reel when it tires, let go when it bites.
+- Climb With Wheelbarrow: Climb up with a wheelbarrow (movement game)
+- Soggy Story: water-themed jam game (not opened)
+Step 4. Write up the 8 most different ideas in this exact format, each field at most 20 words:
+Name:
+One line:
+You do:
+You decide:
+It escalates:
+Late vs early:
+Clip moment:
+
+Form rules for Step 4 (the studio's clean-up drops a write-up that breaks one):
+- Every field filled. Name: at most 2 words. One line: at most 15 words. Every other field: at most 20 words.
+- "You decide" names a choice between at least two options with different outcomes, made again and again during play. Pressing at the right moment is timing, not a decision. The choice must not have one always-right answer: a player should sometimes do better picking the other option.
+- "It escalates" adds a new element or rule, not only more speed.
+- "Late vs early" names something the player meets late in play that was not there at the start.
+- Original only: no names, characters or worlds from existing games, films or books.
+
+How to answer: write your whole answer, Steps 1 to 4, in plain text with the headings "## Step 1", "## Step 2", "## Step 3" and "## Step 4". In Step 4, give the 8 write-ups one after another, each starting with its "Name:" line, the seven field labels exactly as above, one field per line, a blank line between write-ups, nothing else in Step 4.

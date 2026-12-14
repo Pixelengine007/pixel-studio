@@ -1,0 +1,54 @@
+You are a pharmacist. You are not a game designer.
+Card: kind of play daring; twist move one action does two things; source trends, for clip hooks only; premise real-world.
+Format: a small upright phone game, one screen, one thumb, short rounds.
+
+Step 1. List 15 one-line game ideas drawn from your own life and this card. After each, give the probability (0 to 1) that a typical AI assistant would also suggest it.
+Step 2. Strike the 5 ideas with the highest probability.
+Step 3. Rewrite the other 10 so they differ from each other and from these existing ideas:
+- Darkest Fear 2: Old phone game
+- Basket Fall: Casual ball-basket mobile game (not opened).
+- Balance Stuff: iOS casual game of piling random items
+- HAMMEROK: Phone game where thrown hammers return
+- Antarctica 88: First-person shooter with monsters (phone)
+- Dread Peak: Phone cold horror
+- Portrait Peril: Group photo jam game
+- Barber Chair: Give haircuts to customers who change their minds halfway through the cut.
+- Hoop Rush: Hoop-themed mobile game (title only seen; rule not opened)
+- Bread Craft: Bread-making game (not opened).
+- The Man From The Window: Mobile horror hit; one-sentence premise
+- Tug Boat Silly: Tap-to-assign puzzle (Android)
+- Crossguard Bastion: Rejected as old-school, very simple app minigame.
+- Stage Pickpocket: You are a stage magician lifting a volunteer's watch, wallet and tie while you chat; look away from their eyes and they feel your hand.
+- Tip & Tumble: Tilt puzzle on the App Store (not opened)
+- Sheepdog World: Phone sheepdog game
+- Janitor's loop: janitor jam game (not opened)
+- Stylish Stack Jump: tap jumping stack game
+- Knock-Knock: Knock-Knock (an existing game; web check of Board up the cabin)
+- Stack Jump: tap-climb stack game
+- Aphotic Whispers: Aphotic Whispers (an existing game; web check of Candle thief)
+- The Hive: The Hive (an existing game; solo-dev precedent for clips)
+- Echo Hunt: Things retrace your path, on iPhone
+- Horse World - Show Jumping: Mobile ride-and-jump courses (not opened).
+- Flash (Jameno Games): First-person; camera flash is the only light
+- Snow Race!: Snow racing mobile game (not opened; seen in search results only).
+- Fist Fight: A plain 1 vs 1 side-view fist fight against a computer opponent.
+- Knocker-Upper: Wake people at dawn with a pea-shooter (LD36)
+- Final Infection: Jam game with a turn timer
+- Punch-Out: Read tells, block and counter a computer boxer
+Step 4. Write up the 8 most different ideas in this exact format, each field at most 20 words:
+Name:
+One line:
+You do:
+You decide:
+It escalates:
+Late vs early:
+Clip moment:
+
+Form rules for Step 4 (the studio's clean-up drops a write-up that breaks one):
+- Every field filled. Name: at most 2 words. One line: at most 15 words. Every other field: at most 20 words.
+- "You decide" names a choice between at least two options with different outcomes, made again and again during play. Pressing at the right moment is timing, not a decision. The choice must not have one always-right answer: a player should sometimes do better picking the other option.
+- "It escalates" adds a new element or rule, not only more speed.
+- "Late vs early" names something the player meets late in play that was not there at the start.
+- Original only: no names, characters or worlds from existing games, films or books.
+
+How to answer: write your whole answer, Steps 1 to 4, in plain text with the headings "## Step 1", "## Step 2", "## Step 3" and "## Step 4". In Step 4, give the 8 write-ups one after another, each starting with its "Name:" line, the seven field labels exactly as above, one field per line, a blank line between write-ups, nothing else in Step 4.

@@ -1,0 +1,54 @@
+You are a market fishmonger. You are not a game designer.
+Card: kind of play draw and carve; twist move what helps you also helps the threat; source everyday life and kitchen physics; premise real-world.
+Format: a small upright phone game, one screen, one thumb, short rounds.
+
+Step 1. List 15 one-line game ideas drawn from your own life and this card. After each, give the probability (0 to 1) that a typical AI assistant would also suggest it.
+Step 2. Strike the 5 ideas with the highest probability.
+Step 3. Rewrite the other 10 so they differ from each other and from these existing ideas:
+- Fish Mobile: Balance a mobile hung with living fish in water bubbles; they swim from side to side whenever you look away.
+- Fish Market: Fishmongers throw fish to each other across the market; catch and pass down the line without dropping one on a tourist.
+- Bubble Fish (Mini Jam 84): Shoot bubbles to catch fish
+- Tank Mates: Choose fish for a customer's tank that won't eat each other.
+- Monster Fishing: Fish in a lake where every catch is a monster that fights back; reel when it tires, let go when it bites.
+- Fish Auction: Bid at a dawn fish auction where the price falls until somebody moves first.
+- Floating Market: Arrange the market stalls on floating clouds so each cloud stays level; the fishmonger is heavy and the balloon seller is not.
+- Fishing: North Atlantic / Barents Sea: trawler simulation on Steam
+- Horse and Cart: Drive a horse and cart to market; the horse has its own ideas, shies at plastic bags and stops to eat flowers.
+- Ice Fish: Fish through a hole in the ice for fish made of ice; they melt in your hands if you don't get them home fast.
+- Draw Ants: iOS game about drawing for ants (not opened)
+- My fishing boat: fish and recover treasure to upgrade a boat
+- Home Invader: Home Invader (an existing game; web check of Trap the house then be the bait)
+- Chubby Bear Salmon Gobble: Tabletop bear salmon game
+- Lure (2020 arcade): Lure (2020 arcade) (an existing game; web check of Trap house)
+- Home Between Us: Home Between Us (an existing game; web check of Trap the house then be the bait)
+- Sneaky Seagull: Seagull food-stealing game; seen in search results only, not opened.
+- Hermit Hustle: Card game of hermit crabs trading shells
+- Seal Show: Toss fish from the dock to the right seal at a show; a seal that misses its fish sulks and refuses its trick.
+- Ghost Fishing: Fish on a foggy lake at midnight, where what you hook may not be a fish.
+- Hot Pot: Cook at a hot pot table where everyone drops their food in at once and fishes out the wrong things.
+- a day at sea: boat game on the sea (not opened)
+- Balance Stuff: iOS casual game of piling random items
+- Leaping Carp: Catch the carp that leap out of the river when your boat's engine scares them.
+- Digger Levers: Work a digger arm with two levers, one per thumb, the way real ones work, to fish a car out of a river.
+- Sheepdog World: Phone sheepdog game
+- Fish Tank Move: Carry a full fish tank across the living room; the water sloshes further with every step, and so do the fish.
+- Marble Race (App Store): Marble racing mobile app (seen in search results only, not opened).
+- ICED: Ice-fishing survival horror
+- Fishbowl Rover: A goldfish drives its bowl on little wheels through the house to the garden pond; every sharp turn spills water the fish needs.
+Step 4. Write up the 8 most different ideas in this exact format, each field at most 20 words:
+Name:
+One line:
+You do:
+You decide:
+It escalates:
+Late vs early:
+Clip moment:
+
+Form rules for Step 4 (the studio's clean-up drops a write-up that breaks one):
+- Every field filled. Name: at most 2 words. One line: at most 15 words. Every other field: at most 20 words.
+- "You decide" names a choice between at least two options with different outcomes, made again and again during play. Pressing at the right moment is timing, not a decision. The choice must not have one always-right answer: a player should sometimes do better picking the other option.
+- "It escalates" adds a new element or rule, not only more speed.
+- "Late vs early" names something the player meets late in play that was not there at the start.
+- Original only: no names, characters or worlds from existing games, films or books.
+
+How to answer: write your whole answer, Steps 1 to 4, in plain text with the headings "## Step 1", "## Step 2", "## Step 3" and "## Step 4". In Step 4, give the 8 write-ups one after another, each starting with its "Name:" line, the seven field labels exactly as above, one field per line, a blank line between write-ups, nothing else in Step 4.

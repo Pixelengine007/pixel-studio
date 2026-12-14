@@ -1,0 +1,54 @@
+You are a bus driver on a night route. You are not a game designer.
+Card: kind of play acting; twist move limit one resource hard; source playground games; premise impossible.
+Format: a small upright phone game, one screen, one thumb, short rounds.
+
+Step 1. List 15 one-line game ideas drawn from your own life and this card. After each, give the probability (0 to 1) that a typical AI assistant would also suggest it.
+Step 2. Strike the 5 ideas with the highest probability.
+Step 3. Rewrite the other 10 so they differ from each other and from these existing ideas:
+- Bus Biter: A car-chasing dog finally catches a bus, and the bus chases him back.
+- The Trolley Problem (GMTK 2021): Push a row of trolleys; chaotic and entertaining
+- Haunted Swing: A playground swing swings by itself at night; ride it and jump off at the top to reach the rooftops of the ghost town.
+- Ferris wheel operator: Run a Ferris wheel: load and unload riders.
+- Rolling Wheel: Steer a rolling wheel through traffic
+- Very Cool Ferris Wheel Game: Steer a giant Ferris wheel through a city dodging obstacles
+- Rogwheel: Ferris wheel game
+- Night Janitor: Steam night-janitor game (not opened)
+- Bus Mystery: On a silent bus, work out who broke wind from the faces and the fidgeting.
+- Blizzard Bus: Your bus is stuck in a blizzard; keep the passengers warm through the night with what is on board.
+- Basket Fall: Casual ball-basket mobile game (not opened).
+- Midnight Watcher: Village: Survival sim; day actions decide the night
+- Climb With Wheelbarrow: Climb up with a wheelbarrow (movement game)
+- Darkest Fear 2: Old phone game
+- Mirror Check: Plough the street before the bus; kids roll your ridge into snowmen behind you.
+- Night Bus: Drive the last bus through a sleeping city; passengers ring for stops at the last moment, and latecomers run alongside banging on the door.
+- Crossing Guard: Stop the traffic for schoolchildren; cars brake late and kids run early.
+- Night Plane: Job sim; demons among passengers
+- Hoop Rush: Hoop-themed mobile game (title only seen; rule not opened)
+- Eternal Recurrence: Free RPG Maker; village destroyed each night; turn-based
+- ELEVATOR: AVICI: First-person trapped-in-a-lift anomaly game
+- People Wheel: Build and roll a human wheel through obstacles
+- Sleepwalker's Journey: Guide one sleepwalker (phone, 2012)
+- The Lift: First-person trapped-in-a-lift anomaly game
+- Snow Race!: Snow racing mobile game (not opened; seen in search results only).
+- Dragon Cabs: Run a taxi firm with dragons in a city of tall towers.
+- Elevator Zero: First-person trapped-in-a-lift anomaly game
+- Sleepwalker (1993): Guide a sleepwalker you cannot steer by clearing his path
+- Sheepdog World: Phone sheepdog game
+- Wrong Stop: The last bus stops at a town that isn't on any map; get back aboard before it leaves without you.
+Step 4. Write up the 8 most different ideas in this exact format, each field at most 20 words:
+Name:
+One line:
+You do:
+You decide:
+It escalates:
+Late vs early:
+Clip moment:
+
+Form rules for Step 4 (the studio's clean-up drops a write-up that breaks one):
+- Every field filled. Name: at most 2 words. One line: at most 15 words. Every other field: at most 20 words.
+- "You decide" names a choice between at least two options with different outcomes, made again and again during play. Pressing at the right moment is timing, not a decision. The choice must not have one always-right answer: a player should sometimes do better picking the other option.
+- "It escalates" adds a new element or rule, not only more speed.
+- "Late vs early" names something the player meets late in play that was not there at the start.
+- Original only: no names, characters or worlds from existing games, films or books.
+
+How to answer: write your whole answer, Steps 1 to 4, in plain text with the headings "## Step 1", "## Step 2", "## Step 3" and "## Step 4". In Step 4, give the 8 write-ups one after another, each starting with its "Name:" line, the seven field labels exactly as above, one field per line, a blank line between write-ups, nothing else in Step 4.

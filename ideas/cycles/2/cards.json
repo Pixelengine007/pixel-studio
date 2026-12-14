@@ -1,0 +1,140 @@
+{
+ "cycle": 2,
+ "cards": [
+  {
+   "id": "c2-01",
+   "kind": "throw and launch",
+   "kind_group": "studio",
+   "twist": "let one rule change during play",
+   "source": "old and forgotten games (Game & Watch, Flash games in Flashpoint, Ludum Dare and Global Game Jam entries)",
+   "persona": "a chimney sweep",
+   "premise": "impossible"
+  },
+  {
+   "id": "c2-02",
+   "kind": "guessing",
+   "kind_group": "Opie",
+   "twist": "one action does two things",
+   "source": "board game mechanisms (the BoardGameGeek list)",
+   "persona": "a lock keeper",
+   "premise": "real-world"
+  },
+  {
+   "id": "c2-03",
+   "kind": "shape-shift and merge",
+   "kind_group": "studio",
+   "twist": "make the score cost something",
+   "source": "one rule changed in a classic game",
+   "persona": "a tree surgeon",
+   "premise": "real-world"
+  },
+  {
+   "id": "c2-04",
+   "kind": "catching",
+   "kind_group": "Opie",
+   "twist": "turn the goal into the danger",
+   "source": "trends, for clip hooks only",
+   "persona": "a primary-school teacher",
+   "premise": "impossible"
+  },
+  {
+   "id": "c2-05",
+   "kind": "acting",
+   "kind_group": "Opie",
+   "twist": "limit one resource hard",
+   "source": "playground games",
+   "persona": "a bus driver on a night route",
+   "premise": "impossible"
+  },
+  {
+   "id": "c2-06",
+   "kind": "spot and deduce",
+   "kind_group": "studio",
+   "twist": "turn the goal into the danger",
+   "source": "playground games",
+   "persona": "a school cook",
+   "premise": "impossible"
+  },
+  {
+   "id": "c2-07",
+   "kind": "timing and rhythm",
+   "kind_group": "studio",
+   "twist": "let one rule change during play",
+   "source": "the Game Mechanic Explorer (mechanics written in Phaser)",
+   "persona": "a carpenter",
+   "premise": "impossible"
+  },
+  {
+   "id": "c2-08",
+   "kind": "draw and carve",
+   "kind_group": "studio",
+   "twist": "what helps you also helps the threat",
+   "source": "everyday life and kitchen physics",
+   "persona": "a market fishmonger",
+   "premise": "real-world"
+  },
+  {
+   "id": "c2-09",
+   "kind": "gravity and bounce",
+   "kind_group": "studio",
+   "twist": "what helps you also helps the threat",
+   "source": "old and forgotten games (Game & Watch, Flash games in Flashpoint, Ludum Dare and Global Game Jam entries)",
+   "persona": "a florist",
+   "premise": "impossible"
+  },
+  {
+   "id": "c2-10",
+   "kind": "seeking",
+   "kind_group": "Opie",
+   "twist": "reverse who chases whom",
+   "source": "the Game Mechanic Explorer (mechanics written in Phaser)",
+   "persona": "a shepherd",
+   "premise": "real-world"
+  },
+  {
+   "id": "c2-11",
+   "kind": "light and shadow",
+   "kind_group": "studio",
+   "twist": "swap who controls what",
+   "source": "one rule changed in a classic game",
+   "persona": "a ski-lift operator",
+   "premise": "impossible"
+  },
+  {
+   "id": "c2-12",
+   "kind": "sneak and hide",
+   "kind_group": "studio",
+   "twist": "limit one resource hard",
+   "source": "board game mechanisms (the BoardGameGeek list)",
+   "persona": "a nine-year-old at the playground",
+   "premise": "real-world"
+  },
+  {
+   "id": "c2-13",
+   "kind": "daring",
+   "kind_group": "Opie",
+   "twist": "one action does two things",
+   "source": "trends, for clip hooks only",
+   "persona": "a pharmacist",
+   "premise": "real-world"
+  },
+  {
+   "id": "c2-14",
+   "kind": "pour and flow",
+   "kind_group": "studio",
+   "twist": "reverse who chases whom",
+   "source": "one rule changed in a classic game",
+   "persona": "an amateur goalkeeper",
+   "premise": "real-world"
+  },
+  {
+   "id": "c2-15",
+   "kind": "exerting",
+   "kind_group": "Opie",
+   "twist": "make the score cost something",
+   "source": "everyday life and kitchen physics",
+   "persona": "a lifeguard at a swimming pool",
+   "premise": "impossible"
+  }
+ ]
+}
