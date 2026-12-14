@@ -1,6 +1,10 @@
 # Idea loop: state
 
-**Cycle:** 3. **Current step:** 1 (deal 15 cards: `python3 tools/ideas/deal.py 3 --write`).
+**Cycle:** 3. **Current step:** 4, web checks: wave 1 done (48 of 91, in `cycles/3/checks/`; later wave-1
+batches ran thin, 3-7 searches a pitch, noted inside the files), wave 2 = batches `judges/web/in-17.md` to
+`in-31.md`, waiting for a fresh shared search budget (a scheduled check-in at 15:03 UTC continues the run).
+Done: steps 1-3 (15 cards, no kind/persona repeat within 4 cycles; 120 pitches; clean-up kept 91: 14 form fails,
+9 dupes at 0.70, the clean-up judges' D/E/L drops in cleanup.json; avoid list 3,680).
 - Cycle 2 closed 14 Dec 2026: **Chipper Tangle and Soap Foam (the wildcard) are on the shelf**
   (`ideas/shelf.md`), both reels ready in `clips/ready/` (NOT posted); Drift Probe killed on a second fail
   (part 2 then part 3; kill note in `ideas/kill-notes.md`). Full funnel in `cycles/2/results.md`.
