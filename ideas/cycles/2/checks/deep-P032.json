@@ -1,0 +1,27 @@
+{"id": "P032", "name": "Chipper Tangle",
+"searches": [
+"pick-up sticks game dragging one branch pulls connected branches wood chipper game",
+"wood chipper puzzle game feed branches into chipper mobile",
+"itch.io tangled branches pile pull out without moving others physics game chipper",
+"pick up tangled sticks one by one game hooked thorns brambles puzzle",
+"Steam woodchipper game garden clearance simulator branches",
+"tangled pile removal game tap to pull item connected items follow hooked puzzle android",
+"mikado game physics tangled sticks remove one without disturbing others web game poki crazygames",
+"youtube mobile game wood chipper branches satisfying hyper casual gameplay",
+"brush pile cleanup game tree branches chipper hedgehog hidden tangled thorns"
+],
+"opened": [
+"https://apps.apple.com/app/id497093488",
+"https://apps.apple.com/app/id753621884",
+"https://www.crazygames.com/game/tangle-master",
+"https://www.gamepix.com/play/dead-sticks"
+],
+"closest": [
+{"name": "Pick-up Sticks (iOS, id497093488)", "link": "https://apps.apple.com/app/id497093488", "core_rule": "Remove sticks from a pile one at a time without disturbing the others; scored by stick colour.", "difference": "Avoid disturbing the pile. In the pitch, pulling a stick drags every hooked branch on purpose, and the choice is bulk-feeding for fuel versus freeing branches one by one, with a chipper and a deadline."},
+{"name": "Wood Chipper Truck (iOS, id753621884)", "link": "https://apps.apple.com/app/id753621884", "core_rule": "Toddler sandbox: drag tree limbs to a wood chipper, trim with a chainsaw, drive to the compost site.", "difference": "Same drag-to-chipper action, but it has no puzzle, hooks, fuel trade-off or timer. It is a story-book toy."},
+{"name": "Tangle Master (CrazyGames)", "link": "https://www.crazygames.com/game/tangle-master", "core_rule": "Untangle twisted ropes by dragging, with a limited number of moves.", "difference": "A rope-untangling puzzle. It has no chipper, no hooked-group dragging and no hidden objects."},
+{"name": "Dead Sticks (GamePix / itch.io)", "link": "https://www.gamepix.com/play/dead-sticks", "core_rule": "Click sticks to clear them from the screen using physics; plan how the others fall.", "difference": "Removal driven by gravity. It has no hooked-cluster dragging and no chipper theme."}
+],
+"verdict": "keep",
+"note": "I found no game that combines hooked branches dragging a connected cluster with a feed-all-versus-free-one trade-off at a chipper. The nearest are the classic Pick-up Sticks apps (which avoid disturbing the pile), a toddler wood-chipper toy, and rope or stick puzzles. Similar small jam games may exist on itch.io, but search surfaced none."
+}

@@ -1892,3 +1892,6 @@ cycle,id,check,test,result,measure,reason
 2,c2-03-p8,idea check: pick,rank,pick 2,,"Chipper Tangle: share 0.700 (7 of 10), kind shape-shift and merge, differs in kind from pick 1"
 2,c2-15-p7,idea check: pick,wildcard,pick 3,,"Soap Foam: share 0.429 (3 of 7), drawn random.Random(11002).choice from the 28 other kept pitches"
 2,c2-05-p3,idea check: pick,rank,passed over,,Chalk Road 0.692 ranked third but the plan takes the top 2 by rank
+2,c2-10-p2,idea check: deep web re-check,originality,keep,"9 searches, 6 pages opened","Closest: Snow Search, Saint Bernard, Shovel Master (sense-then-dig); no probing crook, no walls-vs-breath-holes choice, no polished phone version found"
+2,c2-03-p8,idea check: deep web re-check,originality,keep,"9 searches, 4 pages opened","Closest: Pick-up Sticks apps (avoid disturbing; here disturbing is the lever), toddler chipper toy, rope untanglers; the inversion plus bulk-vs-single trade-off not found"
+2,c2-15-p7,idea check: deep web re-check,originality,keep,"10 searches, 7 pages opened","Closest: Foamageddon (tap-pop), Bubble Spy, lifeguard arcades; push-foam-aside with spread cost and hidden swimmers not found"

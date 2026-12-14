@@ -1,0 +1,31 @@
+{"id": "P111", "name": "Soap Foam",
+"searches": [
+"game blow away foam bubbles find hidden swimmers pool",
+"itch.io game swipe to clear foam bubbles reveal hidden people rescue",
+"mobile game wipe soap foam find hidden people hidden object swipe bubbles",
+"lifeguard game rescue swimmers pool foam bubbles Poki CrazyGames",
+"Steam game bubble foam fluid simulation blow away reveal hidden puzzle",
+"youtube mobile game \"foam\" wipe away reveal hidden people lifeguard pool game",
+"game where foam spreads and you push it away to find lost people, foam physics puzzle rescue",
+"\"foam\" game \"find the\" hidden heads swim blow bubbles away trade-off spread bubbles",
+"Google Play game bubble bath foam hide characters swipe to blow bubbles find them",
+"game jam foam covered pool lifeguard rescue swimmers bubbles hide"
+],
+"opened": [
+"https://apps.apple.com/us/app/foamageddon/id6761302946",
+"https://layered-lena.itch.io/bubble-pond-rescue",
+"https://www.crazygames.com/game/pool-rescue",
+"https://apps.apple.com/us/app/bubble-spy/id6739711712",
+"https://www.tover.care/us/game/bubble-bath",
+"https://apps.apple.com/us/app/foam-master/id1617879914",
+"https://abhishta.itch.io/lifeguard-duty"
+],
+"closest": [
+{"name": "Foamageddon (iOS)", "link": "https://apps.apple.com/us/app/foamageddon/id6761302946", "core_rule": "Tap growing bubbles to pop them before they overflow a danger meter; colour-match bath bombs.", "difference": "Bubble-popping survival; nothing hidden under the foam, no swimmers, no blowing foam aside or spreading it."},
+{"name": "Bubble Spy (iOS)", "link": "https://apps.apple.com/us/app/bubble-spy/id6739711712", "core_rule": "Pop bubbles to reveal part of a hidden image, then pick the right answer from four.", "difference": "Reveal-a-picture quiz; no swipe-to-push physics, no rescue, no spreading trade-off, no escalation from rescues."},
+{"name": "Lifeguard Duty - Keep them Afloat (itch.io)", "link": "https://abhishta.itch.io/lifeguard-duty", "core_rule": "Lifeguard keeps non-swimmers from drowning in a tentacle-infested pool; endless arcade.", "difference": "Same pool/lifeguard theme only; no foam, no searching for hidden heads."},
+{"name": "Pool Rescue (CrazyGames)", "link": "https://www.crazygames.com/game/pool-rescue", "core_rule": "First-person pool-cleaning jobs: scoop, drain, pressure-wash, rebalance chemistry.", "difference": "Cleaning sim; no hidden people, no foam-moving decision."},
+{"name": "Bubble Pond Rescue (itch.io)", "link": "https://layered-lena.itch.io/bubble-pond-rescue", "core_rule": "Free animals trapped in soap bubbles by bursting them with a ladybug ball.", "difference": "Bubble-burst rescue; no foam layer to clear, no blow-hard-vs-gentle trade-off."}
+],
+"verdict": "keep",
+"note": "No found game has the rule of pushing foam aside, with spread as the cost, to find and haul out hidden swimmers; only bubble-pop and pool-theme games turned up. Searches were mostly storefront and itch.io; Steam and YouTube turned up nothing relevant."}

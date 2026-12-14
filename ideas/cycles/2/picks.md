@@ -62,3 +62,11 @@ Clip moment: a wall of foam taller than the lifeguard chair, one snorkel poking 
 
 The context that builds a toy never judges it (rule 2); each builder gets `ideas/briefs/toy-builder.md`, its
 pitch block above, and nothing else from this cycle.
+
+## Deep web re-check (carry from cycle 1: the quick check was titles-only)
+
+All three picks re-checked by fresh contexts with 9-10 searches and 4-7 opened pages each
+(`checks/deep-P034.json`, `deep-P032.json`, `deep-P111.json`): all three **keep**. Closest finds: Drift Probe —
+sense-then-dig jam games (Shovel Master, Saint Bernard), none with probing or the walls-vs-breath-holes choice;
+Chipper Tangle — Pick-up Sticks apps where disturbing the pile is the thing to avoid (here it is the lever), a
+toddler chipper toy; Soap Foam — bubble-poppers (Foamageddon) and lifeguard arcades, no push-aside-with-spread-cost.
