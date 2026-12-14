@@ -1,8 +1,9 @@
 # Idea loop: state
 
-**Cycle:** 1. **Current step:** 7, build the 3 toys of `cycles/1/picks.md` (Two Hoses, Crocodile Line, Ride Out the wildcard); builders are fresh contexts with `ideas/briefs/toy-builder.md`. Then step 8, the gameplay check.
-`python3 tools/ideas/judging.py 1 web-in`, checkers per `ideas/briefs/web-check.md`, then `judging.py 1 web-out`.
-Done: step 1 (`cycles/1/cards.json`), step 2 (`cycles/1/raw.jsonl`, 120 pitches), step 3 (115 left).
+**Cycle:** 1 closed (all three toys killed; `cycles/1/results.md`). **Next step:** cycle 2, step 1:
+`python3 tools/ideas/deal.py 2 --write`, then avoid samples and prompts as in cycle 1 (`cycles/1/gen/prompt-*.txt`).
+Before generating, carry cycle 1's lesson into each writer's prompt line-up only through the avoid list (rule 7 bars
+steering by taste, but the kill notes ask the skeptic to test the second-best answer; see below).
 
 How a cycle is run with the scripts (judges are fresh contexts that read `ideas/briefs/*.md`):
 1. `tools/ideas/deal.py N --write`; avoid samples and prompts as in `cycles/1/gen/prompt-*.txt` (the plan's prompt plus
@@ -12,6 +13,17 @@ How a cycle is run with the scripts (judges are fresh contexts that read `ideas/
 4. `judging.py N web-in`, web checkers write `cycles/N/checks/P###.json`, `judging.py N web-out`.
 5. `judging.py N skeptic-in`, one skeptic per pitch, `skeptic-out`; `judging.py N pairs-in`, comparison judges,
    `pairs-out`.
+6. Picks per `cycles/1/picks.md`; builders get `briefs/toy-builder.md` + a build brief; adapters by fresh contexts per
+   `briefs/adapter-writer.md`; part 1 `run.py`/`tests.py`; part 2 `first_look.py` + 5 viewers graded against a truth
+   file written first; part 3 `defect_strips.py` + a reviewer on `setup/defects/rows.md`; part 4 per
+   `setup/gameplay-check/part4-brief.md` with the known-pass rule. One fix, then the whole check again; a second fail
+   is a kill with a note.
+
+Carry from cycle 1 (`cycles/1/results.md`): all three picks died of one-right-answer decisions that the skeptic had
+flagged; in cycle 2 pass the skeptic's exact risk line to the builder (done in cycle 1 too) AND ask the skeptic "what is
+the second-best answer and when does it win?" as part of the one-winning-move question. Web checks must re-run deeper on
+the 3 picks before building if the shared search budget allows. Part 2 has never failed anything (toys print their
+controls); the covered-words variant from calibration.md stays worth trying.
 
 Plan: Claude Project doc `claude/2026-12-13-idea-plan.md` (read it whole at the start of every run).
 

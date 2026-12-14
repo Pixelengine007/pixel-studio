@@ -1172,3 +1172,13 @@ cycle,id,check,test,result,measure,reason
 1,toy-rideout,gameplay part 1,skill shows,fail,"noisy/random 1.55 < 2.0; noisy wins 48/200, a slip unrecoverable",one wrong swipe ends the round
 1,toy-rideout,gameplay part 1,no simple plan wins,fail,"atOnce (block everything) 126 > noisy 88, wins 115/200",blocking nearly free
 1,toy-rideout,gameplay check,verdict round 1,fail,part 1,"one fix: wasted blockers rejoin tired, a car hits at most one rider"
+1,toy-hoses,gameplay part 1 (round 2),skill shows,fail,noisy/random 1.36 < 2.0,"v2, adapter updated for v2 by a fresh context"
+1,toy-hoses,gameplay part 1 (round 2),no simple plan wins,fail,calm 312.7 and sameSide 286.9 above noisy 268.6,a fallible attacker now scores below passive play
+1,toy-hoses,gameplay check,verdict round 2,KILL,"second fail (round 1 part 4, round 2 part 1)",kill note written
+1,toy-crocodile,gameplay part 1 (round 2),skill shows,fail,"noisy/random 1.10 < 2.0 (noisy 428, random 389); random wins 52/200",v2; the farming fix worked (sameRhythm 1198 -> 170) but gap choices still barely separate players
+1,toy-crocodile,gameplay check,verdict round 2,KILL,second fail (part 1 both rounds),kill note written
+1,toy-rideout,gameplay part 1 (round 2),all seven tests,pass,strong 192.6 noisy 134.9 random 62.5; atOnce down to 16 wins; noisy/random 2.16 (thin),v2; risk_pays a warning: greedy survives 0.16 vs safe 0.94
+1,toy-rideout,gameplay part 2 (round 2),first look,pass,5 of 5 viewers (v16-v20) named control and goal,graded against truth.md
+1,toy-rideout,gameplay part 3 (round 2),defects,pass,none found (tap-to-restart gated off only in the tool: a note),"fresh reviewer, v2 strips"
+1,toy-rideout,gameplay part 4 (round 2),case against,fail,"safe wins 0.94 vs greedy 0.16, ratio 5.87 >= 3.0; approved builds 0.00/0.99/1.00 so the measure stands",the risky option is dominated; calm ~ noisy is a note (fails approved builds too)
+1,toy-rideout,gameplay check,verdict round 2,KILL,"second fail (round 1 part 1, round 2 part 4)",kill note written

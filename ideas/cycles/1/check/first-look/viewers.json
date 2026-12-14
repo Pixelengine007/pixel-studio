@@ -58,5 +58,25 @@
  "v09": {
   "game": "toy-rideout",
   "persona": "a tram driver"
+ },
+ "v16": {
+  "game": "toy-rideout v2",
+  "persona": "a librarian"
+ },
+ "v17": {
+  "game": "toy-rideout v2",
+  "persona": "a carpenter"
+ },
+ "v18": {
+  "game": "toy-rideout v2",
+  "persona": "a student bartender"
+ },
+ "v19": {
+  "game": "toy-rideout v2",
+  "persona": "a dog walker"
+ },
+ "v20": {
+  "game": "toy-rideout v2",
+  "persona": "an office cleaner on the night shift"
  }
 }
