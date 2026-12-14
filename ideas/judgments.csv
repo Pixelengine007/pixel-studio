@@ -1888,3 +1888,7 @@ cycle,id,check,test,result,measure,reason
 2,c2-05-p4 vs c2-11-p7,idea check: comparison,both orders,c2-05-p4 wins,an ice-cream van driver,"Headlights waking up frozen people for fares, with one of them running at the windscreen, is spooky and fits a driver. / A bus with headlights thawing people is a vehicle job I know, and the figure running at the windscreen is a good scare."
 2,c2-01-p7 vs c2-10-p8,idea check: comparison,both orders,orders disagree,an ice-cream van driver,Feeding clouds to put out a burning town is easy to follow and the big cloud bursting over the bakery is a good payoff. / Searching hedges at dusk for a ewe and finding a newborn with the fox nearby is a story I would want to see again.
 2,c2-07-p7 vs c2-13-p7,idea check: comparison,both orders,orders disagree,an ice-cream van driver,A clock running backward and a chair falling apart is a daft sight I would want to see again; the mortar sounds fiddly. / Crushing and watching dust drift is something I can picture in my hands; the backward clock sounds like homework.
+2,c2-10-p2,idea check: pick,rank,pick 1,,"Drift Probe: top share 0.818 (9 of 11 agreed comparisons), kind seeking"
+2,c2-03-p8,idea check: pick,rank,pick 2,,"Chipper Tangle: share 0.700 (7 of 10), kind shape-shift and merge, differs in kind from pick 1"
+2,c2-15-p7,idea check: pick,wildcard,pick 3,,"Soap Foam: share 0.429 (3 of 7), drawn random.Random(11002).choice from the 28 other kept pitches"
+2,c2-05-p3,idea check: pick,rank,passed over,,Chalk Road 0.692 ranked third but the plan takes the top 2 by rank

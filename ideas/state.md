@@ -1,23 +1,19 @@
 # Idea loop: state
 
-**PAUSED by Thomas (14 Dec 2026, 12:11, "pause").** Do nothing until he says to continue.
+**Cycle:** 2. **Current step:** 6 done (picks written and logged), next: deep web re-check of the 3 picks
+(carry note from cycle 1: originality evidence was thin), then step 7 (build briefs + 3 builders).
+- Picks (in `cycles/2/picks.md`, logged in judgments.csv): 1. **Drift Probe** c2-10-p2/P034 (seeking, 0.818) →
+  `games/toy-driftprobe`; 2. **Chipper Tangle** c2-03-p8/P032 (shape-shift and merge, 0.700) → `games/toy-chipper`;
+  wildcard **Soap Foam** c2-15-p7/P111 (exerting, 0.429) → `games/toy-foam`.
+- Steps 1-5 done and committed: 120 pitches, 108 clean, all 108 web-checked (719 games on the avoid list),
+  skeptic kept 30 of 108 (the second-best question fails 105 of 108 on one-winning-move; all three picks carry
+  that one fail), 165 blind pairs in both orders, 106 agreed. Avoid list rebuilt: 3,560 items.
+- Pause of 14 Dec 12:11 lifted by Thomas's "contineu" at 14:32.
+- Next after the deep re-check: build briefs in `cycles/2/build/` (pitch block from picks.md + design against the
+  skeptic risk first + closest game + scope notes: status().step real steps, risky play pays, rounds differ by
+  seed), 3 builders (sonnet, `briefs/toy-builder.md`), verify bot tests myself, commit; then step 8 parts 1-4,
+  one fix then kill; reels only for passers; shelf, kill notes, results, state, report.
 
-**Cycle:** 2. **Current step:** 6 (picks chosen, `picks.md` NOT yet written). Resume point:
-- Steps 1-5 done and committed: 15 cards, 120 pitches, 108 clean, all 108 web-checked (719 games added to the
-  avoid list), skeptic kept 30 of 108 (the new second-best question bites hard), 165 blind pairs judged in both
-  orders (28 judge files, all in), pairs-out run: 106 of 165 agreed.
-- Ranking (share of agreed wins): Drift Probe c2-10-p2 0.818, Chipper Tangle c2-03-p8 0.700, Chalk Road c2-05-p3
-  0.692, Sapling Saw 0.538, Gull Scraps 0.500, ... (full table in `cycles/2/idea-check.md`).
-- Picks (decided, not yet logged): 1. **Drift Probe** c2-10-p2/P034 (seeking), 2. **Chipper Tangle** c2-03-p8/P032
-  (shape-shift and merge; Chalk Road skipped only if same kind — it is "acting", but plan takes top 2 by rank that
-  differ in kind, and the top 2 already differ, so Chalk Road is passed over), wildcard **Soap Foam** c2-15-p7/P111
-  (exerting, 0.429), drawn random.Random(11002).choice(sorted 28 rest).
-- Next when resumed: write `cycles/2/picks.md` (cycle-1 format: pitch block + skeptic risk + closest game), log picks
-  in judgments.csv (idea check: pick rows), avoid_build refresh (cycle-picked/cycle-kept), commit; then the deep web
-  re-check of the 3 picks (carry note from cycle 1), then step 7 (build briefs + 3 builders), step 8 (gameplay
-  check), 9-11.
-- Note: all three picks carry a skeptic one-winning-move FAIL (one fail = kept; 2+ = drop). The builder briefs must
-  name that risk first, as cycle 1 did.
 
 
 How a cycle is run with the scripts (judges are fresh contexts that read `ideas/briefs/*.md`):
