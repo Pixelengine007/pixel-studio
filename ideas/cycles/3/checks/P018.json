@@ -1,0 +1,17 @@
+{"id": "P018", "name": "Sleeping Fare",
+ "descriptions": {"premise": "a taxi driver lulls a tired passenger to sleep for a bigger tip", "rule": "choose route turns by swipe; bumps and corners reduce a sleep meter; smooth long route versus fast bumpy shortcut", "genre": "casual driving / route-choice with a fragile-cargo meter"},
+ "searches": ["taxi game passenger asleep don't wake bumps driving game", "itch.io game drive taxi sleeping passenger smooth driving tip", "game drive carefully so baby doesn't wake up sleeping passenger bumps mobile", "(fetched) Snooze Control, Sleepy Drive, Sleepy Taxi, Taximan", "(further planned queries on Steam/App Store/Poki/YouTube/jam pages were NOT run: the shared web search budget was used up mid-check)"],
+ "closest": [
+  {"name": "Sleepy Taxi Car Driving Game", "link": "https://skich.app/games/sleepy-taxi-car-driving-game", "core_rule": "drive a taxi, pick up and drop passengers, stay awake with energy shots", "look": "3D city, realistic", "same_rule": false, "same_look": false},
+  {"name": "Snooze Control", "link": "https://tb-95.itch.io/snoozecontrol", "core_rule": "the driver is drowsy; steer and close eyes for naps without crashing", "look": "3D low-poly first person", "same_rule": false, "same_look": false},
+  {"name": "Sleepy Drive", "link": "https://themarciman.itch.io/ngj-sleepy-drive", "core_rule": "drive at night and stay awake", "look": "Unity 3D", "same_rule": false, "same_look": false},
+  {"name": "Taximan", "link": "https://cosmicdish.itch.io/taximan", "core_rule": "night taxi shift, earn money, avoid picking up a criminal", "look": "3D horror", "same_rule": false, "same_look": false}],
+ "case_against": "Driving gently so cargo or passengers are not disturbed is a known pattern (fragile-cargo delivery games), and several sleep plus driving jam games exist. All found make the DRIVER sleepy, not the passenger; none makes the passenger's sleep depth the thing you manage via route choice. Search was thin and cut short, so a closer fragile-passenger game may exist.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Snooze Control", "link": "https://tb-95.itch.io/snoozecontrol", "how_ours_differs": "There the driver's drowsiness is the hazard and you steer a straight road; ours is the passenger's sleep meter and the decision is route choice (smooth long versus bumpy short). Confidence is moderate: about 3 queries and 4 fetches."},
+ "games_found": [
+  {"name": "Snooze Control", "link": "https://tb-95.itch.io/snoozecontrol", "one_line_rule": "drowsy truck driver, steer and nap without crashing"},
+  {"name": "Sleepy Drive", "link": "https://themarciman.itch.io/ngj-sleepy-drive", "one_line_rule": "drive through the night and stay awake"},
+  {"name": "Sleepy Taxi Car Driving Game", "link": "https://skich.app/games/sleepy-taxi-car-driving-game", "one_line_rule": "taxi missions while staying awake with energy shots"},
+  {"name": "Taximan", "link": "https://cosmicdish.itch.io/taximan", "one_line_rule": "late-night taxi horror, earn $300, avoid a criminal"}]}

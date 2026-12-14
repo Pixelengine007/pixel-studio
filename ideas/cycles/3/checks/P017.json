@@ -1,0 +1,15 @@
+{"id": "P017", "name": "Keep Away",
+ "descriptions": {"premise": "nurses toss patient charts over a growing creature that snatches them", "rule": "flick an object between fixed catchers; lob high (safe, feeds the middle thing) or throw low (risky, starves it)", "genre": "monkey-in-the-middle passing / arcade throw-and-catch"},
+ "searches": ["game toss charts between nurses monster in the middle grows", "keep away game pass ball between players over grabbing monster in the middle itch.io", "game throw object over or under enemy risk reward passing between characters flick catch", "itch.io Monster in the Middle (fetched)", "itch.io games-like keep away prototype (fetched)", "(further planned queries on hospital/ghost passing, Steam co-op passing, mobile monkey-in-the-middle, Poki/CrazyGames, YouTube were NOT run: the shared web search budget was used up mid-check)"],
+ "closest": [
+  {"name": "Pass (jjagg)", "link": "https://jjagg.itch.io/pass", "core_rule": "pass a ball between your own characters to score while avoiding opponents", "look": "2D minimalist", "same_rule": false, "same_look": false},
+  {"name": "Keep Away! (Prototype)", "link": "https://rawg.io/games/keep-away-prototype", "core_rule": "3D local multiplayer, whack balls for points", "look": "3D first person", "same_rule": false, "same_look": false},
+  {"name": "Monster in the Middle (tabletop)", "link": "https://pricilla-tran.itch.io/monster-in-the-middle", "core_rule": "tabletop: humans capture bases to weaken monsters", "look": "printable board game", "same_rule": false, "same_look": false}],
+ "case_against": "Monkey-in-the-middle is a universal playground game, and passing a ball between characters while avoiding opponents exists (Pass). A reader can say it is just keep-away with a theme. No digital game found that has a middle thing that grows from overhead passes with a high-lob versus low-throw decision, but the search was thin and cut short by the search budget, so a closer match may exist.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Pass (jjagg)", "link": "https://jjagg.itch.io/pass", "how_ours_differs": "Pass has you passing between your own characters against opponents for score; ours has a single growing middle creature, a safe-but-feeds versus risky-but-starves throw choice, splitting and a ward board that darkens. Confidence is moderate: only about 5 queries and 3 fetches done."},
+ "games_found": [
+  {"name": "Pass (jjagg)", "link": "https://jjagg.itch.io/pass", "one_line_rule": "pass a ball between your characters, avoid opponents, minimalist football without goal"},
+  {"name": "Keep Away! (Prototype)", "link": "https://rawg.io/games/keep-away-prototype", "one_line_rule": "3D first-person local multiplayer ball whacking"},
+  {"name": "Monster in the Middle", "link": "https://pricilla-tran.itch.io/monster-in-the-middle", "one_line_rule": "tabletop game, humans vs monsters capturing bases"}]}

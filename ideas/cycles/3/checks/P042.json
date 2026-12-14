@@ -1,0 +1,17 @@
+{"id": "P042", "name": "Dust Trail",
+ "descriptions": {"premise": "a dust creature grows along its trail on a polished floor; a guard mops", "rule": "swipe to mop with limited strokes: erase its trail to shrink it, or spend strokes to strike the body; it splits when large", "genre": "swipe-action puzzle / limited-resource cleaning vs growing enemy"},
+ "searches": ["dust bunny creature grows mop game", "game monster grows with its trail you must clean the trail mop itch.io", "Fetch of Spring Cleaning (house-hippos), You Must Mop, Monster Mess (WebFetch)"],
+ "closest": [
+  {"name": "You Must Mop", "link": "https://gamekwng.itch.io/you-must-mop", "core_rule": "Raccoon mops floor with limited water, avoid wetting furniture, reach door", "look": "cozy pixel art", "same_rule": false, "same_look": false},
+  {"name": "Spring Cleaning (Spek)", "link": "https://house-hippos.itch.io/spring-cleaning", "core_rule": "Dust creature grows by collecting dust, gets stuck if too big, must shrink; platformer", "look": "2D pixel art platformer", "same_rule": false, "same_look": false},
+  {"name": "Monster Mess", "link": "https://rosden.itch.io/monster-mess", "core_rule": "PuzzleScript Sokoban: clean monster mess then trap it", "look": "8-bit pixel top-down", "same_rule": false, "same_look": false}],
+ "case_against": "Growing dust creatures and mopping games both exist, and Monster Mess (clean a monster's mess, then trap it) is conceptually close. But found games do not combine the creature's size being tied to its trail length with a swipe-mop that either shrinks it or hunts it, nor splitting on a strike. Search coverage was lighter (about 3 queries plus fetches) so a closer jam entry could exist.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Monster Mess", "link": "https://rosden.itch.io/monster-mess", "how_ours_differs": "Monster Mess is a block-pushing puzzle cleaning a monster's mess then trapping it; Dust Trail is real-time swipe mopping where trail length sets creature size and strokes are the budget."},
+ "games_found": [
+  {"name": "You Must Mop", "link": "https://gamekwng.itch.io/you-must-mop", "one_line_rule": "Mop floor with limited water avoiding furniture"},
+  {"name": "Spring Cleaning (Spek)", "link": "https://house-hippos.itch.io/spring-cleaning", "one_line_rule": "Dust creature grows/shrinks platformer"},
+  {"name": "Monster Mess", "link": "https://rosden.itch.io/monster-mess", "one_line_rule": "Clean monster mess then trap it, PuzzleScript"},
+  {"name": "Monster Mop Up Demo", "link": "https://terahardltd.itch.io/monster-mop-up-demo", "one_line_rule": "Monster cleanup game (not opened)"},
+  {"name": "Dustii Bunnii", "link": "https://the-mattbat999.itch.io/dustii-bunnii", "one_line_rule": "Dust bunny itch game (not opened)"}]}

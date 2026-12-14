@@ -1,0 +1,17 @@
+{"id": "P038", "name": "Sardines",
+ "descriptions": {"premise": "hide patients in a hospital cupboard while a hunter walks the ward", "rule": "drag wandering people into a hiding place; more inside is warmer but louder; the hunter checks the louder cupboard; hush those inside before it passes", "genre": "stealth crowd-hiding / horror management"},
+ "searches": ["game hide patients in cupboard hospital monster hunter stealth drag people hide", "itch.io hide in closet more people inside noisier monster checks closet game jam", "Steam game hide NPCs in wardrobe hunter patrols hospital ward keep them quiet stealth management", "(planned further searches on Poki/Ludum Dare/YouTube/app stores and a sardines query were refused: the shared web search budget ran out after 12 searches for the whole batch)"],
+ "closest": [
+  {"name": "Ward 13", "link": "https://stealthy-08.itch.io/ward-13", "core_rule": "Control an unarmed squad looting an abandoned hospital; order them to hide in lockers or under gurneys when the Hunter approaches; watch heart rates to keep them calm; audio lure", "look": "2D horror, abandoned hospital", "same_rule": false, "same_look": false},
+  {"name": "Sleepers Watch", "link": "https://tarunia-game-hub.itch.io/sleepers-watch", "core_rule": "Night guard watches sleeping patients on camera and spots distress and intruders", "look": "dim hospital ward, Godot HTML5", "same_rule": false, "same_look": false},
+  {"name": "Hospital: Survive the Night", "link": "https://www.crazygames.com/game/hospital-survive-the-night", "core_rule": "Hospital survival game; not opened, rule unknown", "look": "unknown", "same_rule": false, "same_look": false}],
+ "case_against": "Ward 13 is close: a hospital, a Hunter, and ordering a crew to hide in lockers while calming noisy heart rates. A player would see 'hide the group in the hospital from the hunter, keep them calm' as already made. What it lacks (per its page) is the group-size tradeoff in one hiding place, the loudness-attracts-hunter rule, and the second cupboard decision. Search was limited, so the exact packing-versus-noise rule may exist elsewhere unseen.",
+ "label": "same rule, new premise, no twist that changes decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Ward 13", "link": "https://stealthy-08.itch.io/ward-13", "how_ours_differs": "Ward 13 is a looting squad that hides per-person with heart rate stress; Sardines is about stuffing everyone into one shared store where headcount buys warmth but adds noise, and the hunter picks the louder cupboard. The hide-from-the-hunter-in-a-hospital core is shared and the packing/noise twist is only partly found elsewhere, so say plainly the decision layer is the only novelty."},
+ "games_found": [
+  {"name": "Ward 13", "link": "https://stealthy-08.itch.io/ward-13", "one_line_rule": "Unarmed squad loots a hospital, hides in lockers, keeps heart rates calm."},
+  {"name": "Sleepers Watch", "link": "https://tarunia-game-hub.itch.io/sleepers-watch", "one_line_rule": "Camera watch over sleeping patients, spot intruders."},
+  {"name": "Hospital: Survive the Night", "link": "https://www.crazygames.com/game/hospital-survive-the-night", "one_line_rule": "Seen in results only; not opened."},
+  {"name": "It Came From The Closet", "link": "https://blastocytelabs.itch.io/it-came-from-the-closet-jam-version", "one_line_rule": "Seen in results only; closet horror jam game, not opened."},
+  {"name": "The Closet", "link": "https://valax321.itch.io/the-closet", "one_line_rule": "Seen in results only; not opened."}]}

@@ -1,0 +1,17 @@
+{"id": "P028", "name": "Doorway Tag",
+ "descriptions": {"premise": "Chase your runaway shadow through halls", "rule": "Tag where passing a doorway flips pursuer and pursued roles; limited door passes; light and dark rooms change the shadow's size and speed; switches opened by the shadow", "genre": "Top-down chase / role-swap maze action"},
+ "searches": ["game chase your own shadow doors swap chaser and chased", "itch.io tag game roles swap when passing through door shadow chases you", "game you and your shadow swap roles pursuer evader doorway Steam", "shadow chase game swap roles hunter hunted puzzle maze (not run: search budget exhausted)", "game your shadow hunts you light rooms dark rooms (not run)"],
+ "closest": [
+  {"name": "just down the hall", "link": "https://stargalleon.itch.io/just-down-the-hall", "core_rule": "Control both the player and the shadow that follows you in a split-screen runner: jump obstacles yourself, steer the shadow into furniture", "look": "Pixel art, creepy atmospheric", "same_rule": false, "same_look": false},
+  {"name": "Shadow Chaser (rawg)", "link": "https://rawg.io/games/shadow-chaser", "core_rule": "Platformer to the yellow door; ghosts replay your earlier paths in later levels", "look": "Simple blocks platformer", "same_rule": false, "same_look": false},
+  {"name": "Shadows Are Alive", "link": "https://store.steampowered.com/app/2554930/Shadows_Are_Alive", "core_rule": "Co-op escape from randomly generated maps while a hunter targets auras", "look": "Colourful 3D", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Shadow-as-pursuer and ghosts-that-replay-your-path exist (Shadow Chaser, just down the hall), and role-reversing tag is a known party mechanic. None found flips chaser and chased at doorways. Only 3 of the intended 10 to 17 searches returned results before the shared budget ran out, and Flashpoint, Poki, CrazyGames and YouTube were not checked, so confidence that nothing closer exists is moderate.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "just down the hall", "link": "https://stargalleon.itch.io/just-down-the-hall", "how_ours_differs": "That is a split-screen endless runner where you steer a following shadow; ours is a top-down chase where doors swap who hunts whom, with a door-pass budget."},
+ "games_found": [
+  {"name": "just down the hall", "link": "https://stargalleon.itch.io/just-down-the-hall", "one_line_rule": "Control player and following shadow in a split-screen runner"},
+  {"name": "Shadow Chaser", "link": "https://rawg.io/games/shadow-chaser", "one_line_rule": "Platformer where ghosts replay your earlier paths"},
+  {"name": "Shadows Are Alive", "link": "https://store.steampowered.com/app/2554930/Shadows_Are_Alive", "one_line_rule": "Co-op escape from a hunter that targets auras"}
+ ]}

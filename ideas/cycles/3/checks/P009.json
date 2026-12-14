@@ -1,0 +1,17 @@
+{"id": "P009", "name": "Thump Machine",
+ "descriptions": {"premise": "thump a jammed change machine while waiting kids grab the coins it spits", "rule": "tap strength sets coin burst size; swipe coins from tray to customers before rival kids snatch them; kids learn to stand nearer", "genre": "casual tap/swipe resource-contest arcade"},
+ "searches": ["game thump jammed vending machine coins kids grab coins tap", "itch.io game shake slot machine coins fall competing children snatch coins", "game you play as shopkeeper hitting broken change machine, kids steal the coins", "Steam game kick vending machine coins mini game steal rival customers", "Global Game Jam game slam machine coins fall children grab them", "Poki CrazyGames / Google Play variants (not run: search budget exhausted)"],
+ "closest": [
+  {"name": "Coin Pusher (anthonyhead)", "link": "https://anthonyhead.itch.io/coin-pusher", "core_rule": "drop coins onto a pusher table so piles tip over the edge", "look": "3D penny-arcade toy", "same_rule": false, "same_look": false},
+  {"name": "Coins Machine (loganblack13)", "link": "https://loganblack13.itch.io/coins-machine", "core_rule": "fairground coin-pusher with heads-or-tails theme, high score before coins run out", "look": "3D", "same_rule": false, "same_look": false},
+  {"name": "Keep the Change (manbegames)", "link": "https://manbegames.itch.io/ktc", "core_rule": "arcade: buy item, keep the change, get chased", "look": "unknown", "same_rule": false, "same_look": false}],
+ "case_against": "Coin-dispensing machines and coin pushers are everywhere (Coin Pusher, Coin Pusher Reloaded, Carnival Coin Pusher, Coins Machine), and thumping/shaking a machine for payout is a generic tap loop. No result matched thumping a jammed machine while kids contest the coins. Only 5 searches ran and 3 pages opened (search budget ran out), so a less obvious match could exist.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Coin Pusher (anthonyhead)", "link": "https://anthonyhead.itch.io/coin-pusher", "how_ours_differs": "Coin pushers are about positioning coins on a shelf for a push; ours is a tap-force gamble (gush vs trickle) with a contest against grabbing kids and handing coins to customers. Different decisions and controls."},
+ "games_found": [
+  {"name": "Coin Pusher", "link": "https://anthonyhead.itch.io/coin-pusher", "one_line_rule": "drop coins on a pusher table to tip coins over the edge"},
+  {"name": "Coins Machine", "link": "https://loganblack13.itch.io/coins-machine", "one_line_rule": "3D fairground coin pusher, heads-or-tails theme"},
+  {"name": "Keep the Change", "link": "https://manbegames.itch.io/ktc", "one_line_rule": "fetch shopping, keep the change, chased by people"},
+  {"name": "Coin Pusher Reloaded", "link": "https://rawg.io/games/coin-pusher-reloaded", "one_line_rule": "coin pusher arcade (seen in search results only)"},
+  {"name": "Carnival Coin Pusher", "link": "https://apps.apple.com/us/app/id647971166", "one_line_rule": "mobile coin pusher (seen in search results only)"}]}

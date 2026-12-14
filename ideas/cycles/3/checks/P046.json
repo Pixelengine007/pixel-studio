@@ -1,0 +1,19 @@
+{"id": "P046", "name": "Wick War",
+ "descriptions": {"premise": "two candles duel on a windowsill, blowing at each other's flame", "rule": "hold to draw breath, release to blow; blowing flickers your own flame; wind changes; moth smothers brightest flame", "genre": "1v1 breath/charge-and-release duel arcade"},
+ "searches": ["two candles blow at each other's flame duel game", "itch.io candle blowing game wind flame two players windowsill", "candle fight game blow out opponent's candle breath hold release", "Steam candle versus candle flame duel wind moth game", "App Store game blow wax melt candle opponent flame wind direction"],
+ "closest": [
+  {"name": "Moccoletti", "link": "https://www.dekudeals.com/items/moccoletti", "core_rule": "chase friends around a theatre, hide your candle, snuff theirs with fan, blow-dryer or trumpet", "look": "theatre setting, 3D-ish", "same_rule": false, "same_look": false},
+  {"name": "Candle vs Pistol", "link": "https://ythmin.com/candle-vs-pistol", "core_rule": "duel: first to put out the other's candle with a water pistol wins", "look": "helmeted contestants with candles", "same_rule": false, "same_look": false},
+  {"name": "Twin Flames", "link": "https://asgs.itch.io/twin-flames", "core_rule": "two-player co-op candle puzzle-platformer", "look": "candle characters in a tower", "same_rule": false, "same_look": false}],
+ "case_against": "Strongest case: snuffing out rival candles is the whole premise of Moccoletti, and candle duels exist (Candle vs Pistol); Mario Party has Big Blowout and Candlelight Flight blowing minigames. Hold-to-charge, release-to-attack is a very common control. None found has a duel where blowing harms your own flame, with wind direction and a moth. Search was cut short by a search budget limit (5 queries, not 10-17), and the Candle Blower page failed to open.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Moccoletti", "link": "https://www.dekudeals.com/items/moccoletti", "how_ours_differs": "Moccoletti is a multi-player chase and hide game in a theatre. Ours is a fixed 1v1 duel where your breath power is a risk to your own flame, wind rounds change the angle, and a moth punishes the brightest flame."},
+ "games_found": [
+  {"name": "Moccoletti", "link": "https://www.dekudeals.com/items/moccoletti", "one_line_rule": "Snuff friends' candles with fan/blow-dryer/trumpet while hiding yours."},
+  {"name": "Candle vs Pistol", "link": "https://ythmin.com/candle-vs-pistol", "one_line_rule": "Water-pistol duel to put out the other's candle."},
+  {"name": "Twin Flames", "link": "https://asgs.itch.io/twin-flames", "one_line_rule": "Two candles co-op puzzle-platformer."},
+  {"name": "Big Blowout (Mario Party)", "link": "https://mariowiki.com/Big_Blowout", "one_line_rule": "Blowing minigame (seen in search result only)."},
+  {"name": "Candlelight Flight (Mario Party)", "link": "https://mariowiki.com/Candlelight_Flight_(minigame)", "one_line_rule": "Candle minigame (seen in search result only)."},
+  {"name": "Wind's Candle", "link": "https://ranpergames.itch.io/candle", "one_line_rule": "Candle vs wind game (seen in search result only, not opened)."},
+  {"name": "Moth & Candle", "link": "https://www.moddb.com/games/moth-candle", "one_line_rule": "Moth/candle game (seen in search result only, not opened)."}]}

@@ -1,0 +1,19 @@
+{"id": "P005", "name": "Jumble Stall",
+ "descriptions": {"premise": "sort a church jumble sale into priced trays before the doors open", "rule": "swipe each item into one of four price bins (10p, 1 pound, 5 pounds, bin); price high for profit versus low for clearing stock; hidden valuables", "genre": "swipe sorting / pricing game"},
+ "searches": ["sort donated items into price trays charity shop jumble sale game", "swipe items to price them thrift store game antique hidden valuable", "Papers Please style sorting game itch.io jumble sale car boot pricing", "Steam game thrift shop pricing donated items sort and price antique dealer", "charity shop simulator game sorting donations price tag Steam"],
+ "searches_note": "Only 5 searches ran (fewer than the 10-17 asked) because the shared per-turn web search budget ran out. Google Play, App Store sorting-game queries and YouTube were not searched specifically.",
+ "closest": [
+  {"name": "Thrift Shop (Steam demo)", "link": "https://store.steampowered.com/app/2616210", "core_rule": "Buy valuable-looking items in thrift stores, clean and repair, resell for profit.", "look": "stylized cartoony 2.5D/3D", "same_rule": false, "same_look": false},
+  {"name": "Real Deal Thrift Hunter", "link": "https://apps.apple.com/us/app/id6744292862", "core_rule": "Guess prices of real eBay/Poshmark items to earn rewards.", "look": "not described", "same_rule": false, "same_look": false},
+  {"name": "The Charity Shop", "link": "https://store.steampowered.com/app/3548550/The_Charity_Shop?l=dutch", "core_rule": "Photograph donated objects and solve puzzles about their owners' lives.", "look": "first-person 3D, dark, surreal", "same_rule": false, "same_look": false}],
+ "case_against": "Price-guessing and thrift-flipping games exist (Real Deal Thrift Hunter, Thrift Shop, Pawn Shop Master, Antique Pickers), and swipe-to-sort games are a common mobile format (Package Sort on itch). A swipe-into-price-trays game with hidden valuables could be seen as a mix of those. In what I opened none had four fixed price trays swiped against a deadline with a sell-through trade-off, but coverage was thin and the sorting-game genre is large.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Real Deal Thrift Hunter", "link": "https://apps.apple.com/us/app/id6744292862", "how_ours_differs": "That game asks you to guess the true price of an item; ours is a fast swipe-sort into four tiers where the price you pick changes how fast stock sells, with a dealer who exploits underpricing and a personal item that can be sold. The pricing-an-item idea is shared; the sell-speed trade-off and the dealer/teapot twists change decisions."},
+ "games_found": [
+  {"name": "Thrift Shop (Steam demo)", "link": "https://store.steampowered.com/app/2616210", "one_line_rule": "Buy, repair and resell thrift items for profit."},
+  {"name": "Real Deal Thrift Hunter", "link": "https://apps.apple.com/us/app/id6744292862", "one_line_rule": "Guess prices of real resale items."},
+  {"name": "The Charity Shop", "link": "https://store.steampowered.com/app/3548550/The_Charity_Shop?l=dutch", "one_line_rule": "Photograph donated objects, puzzle about their owners."},
+  {"name": "Pawn Shop Master", "link": "https://apps.apple.com/app/id1511472595", "one_line_rule": "Pawn shop haggling/management (not opened)."},
+  {"name": "Package Sort", "link": "https://jeffreymdunn.itch.io/package-sort/donate", "one_line_rule": "Package sorting game on itch (not opened)."},
+  {"name": "Antique Pickers", "link": "https://thegamecrafter.com/games/antique-pickers", "one_line_rule": "Antique picking tabletop game (not opened)."}]}

@@ -1,0 +1,13 @@
+{"id": "P019", "name": "Hourglass Duel",
+ "descriptions": {"premise": "two swordsmen fight inside an hourglass that flips on each hit", "rule": "1v1 melee where each hit inverts the arena, and sand level decides whether you are high or buried", "genre": "1v1 platform fighter with a flipping arena"},
+ "searches": ["two swordsmen fight inside hourglass sand flips game", "game jam duel arena flips upside down gravity each hit fighting game itch.io", "(fetched) Sand Showdown, Hourglass (haocheng)", "(further planned queries on hourglass sword duel, Ludum Dare, Steam, App Store, YouTube were NOT run: the shared web search budget was used up mid-check)"],
+ "closest": [
+  {"name": "Sand Showdown", "link": "https://return0productions.itch.io/sand-showdown", "core_rule": "two genies in giant hourglasses race to bury the other under sand via mini-games; stay above rising dunes", "look": "low-poly 3D cartoon", "same_rule": false, "same_look": false},
+  {"name": "Hourglass (haocheng)", "link": "https://haocheng.itch.io/hourglass", "core_rule": "single-player platformer in a hourglass that flips, reversing time and gravity; avoid your past self", "look": "2D pixel art, browser", "same_rule": false, "same_look": false}],
+ "case_against": "Sand Showdown puts two opponents in hourglasses and makes staying above sand the goal, and a pixel-art jam game flips an hourglass arena. Neither is a sword duel where a hit flips the glass and the winner's position is traded by landing hits, but the combined premise is close enough to be adjacent. Search was thin and cut short.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Sand Showdown", "link": "https://return0productions.itch.io/sand-showdown", "how_ours_differs": "That one is a mini-game race to shift sand between two chambers; ours is a tap-to-strike melee where landing a hit flips the arena and trades high ground for a buried position. Confidence is moderate: about 2 queries and 3 fetches."},
+ "games_found": [
+  {"name": "Sand Showdown", "link": "https://return0productions.itch.io/sand-showdown", "one_line_rule": "two genies bury each other under sand via directional mini-games"},
+  {"name": "Hourglass (haocheng)", "link": "https://haocheng.itch.io/hourglass", "one_line_rule": "pixel platformer in a flipping hourglass, avoid your reversed-time self"}]}

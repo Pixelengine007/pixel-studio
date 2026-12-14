@@ -1,0 +1,18 @@
+{"id": "P045", "name": "Fox Night",
+ "descriptions": {"premise": "chase a rubbish-dragging fox through alleys pushing a trolley of stacked recycling boxes", "rule": "drag-steer a wobbling stack; choose bumpy shortcut or smooth route; picking litter adds boxes to the tower", "genre": "balance-stack chase / physics steering arcade"},
+ "searches": ["chase fox pushing shopping trolley stacked boxes balance game", "itch.io bin night fox raccoon trash chase game", "game push trolley tower of boxes tilts wobble physics chase thief steer", "Poki CrazyGames fox steals trash recycling bins game", "balance stack of boxes while running endless runner stacking carry wobble game", "YouTube game trolley stacked boxes chase fox night streets (not run: search budget exhausted)"],
+ "closest": [
+  {"name": "Dodgy Trolley Shopping", "link": "https://selwes.itch.io/dodgy-trolley-shopping", "core_rule": "race a supermarket collecting list items with a trolley that pulls and lurches, minimising damage", "look": "2D pixel art", "same_rule": false, "same_look": false},
+  {"name": "Wobbly Cargo", "link": "https://www.crazygames.com/ar/game/wobbly-cargo", "core_rule": "drive a truck over terrain without dropping cargo; speed throws boxes", "look": "2D physics, landscape", "same_rule": false, "same_look": false},
+  {"name": "Trash Grab", "link": "https://raccoonnursery.itch.io/trash-grab", "core_rule": "play a raccoon carrying trash to a hideout while avoiding humans", "look": "3D isometric", "same_rule": false, "same_look": false}],
+ "case_against": "Strongest case: balance-the-cargo-while-moving is a well-trodden mobile rule (Wobbly Cargo, Wobble Run, Balance Road, Stack and Run, Box Balance) and trash-raiding animals are common (Trash Grab, Raccoon Rummage). Pitch's stack-grows-as-you-pick-up plus shortcut-versus-smooth-route risk decision is close to those. Chasing a fleeing animal with a wobbling stack was not found. Search was cut short by a search budget limit (6 queries, not 10-17).",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Wobbly Cargo", "link": "https://www.crazygames.com/ar/game/wobbly-cargo", "how_ours_differs": "Wobbly Cargo is a side-view throttle driving game with a fixed load. Ours is top-down free steering after a moving target, the load grows with pickups, and the route choice (kerb shortcut vs long way) trades shake against catching the fox."},
+ "games_found": [
+  {"name": "Wobbly Cargo", "link": "https://www.crazygames.com/ar/game/wobbly-cargo", "one_line_rule": "Drive truck, keep cargo from falling off over 50 levels."},
+  {"name": "Dodgy Trolley Shopping", "link": "https://selwes.itch.io/dodgy-trolley-shopping", "one_line_rule": "Steer a lurching supermarket trolley collecting items with minimal damage."},
+  {"name": "Trash Grab", "link": "https://raccoonnursery.itch.io/trash-grab", "one_line_rule": "Raccoon hauls trash to hideout, avoiding humans."},
+  {"name": "Wobble Run", "link": "https://playgama.com/game/wobble-run", "one_line_rule": "Endless balance runner (seen in search result only)."},
+  {"name": "Box Balance", "link": "https://clickfire-games.itch.io/box-balance", "one_line_rule": "Box balancing game (seen in search result only, not opened)."},
+  {"name": "Foxy Eco Sort", "link": "https://dragames.itch.io/foxy-eco-sort", "one_line_rule": "Fox recycling sort game (seen in search result only, not opened)."}]}

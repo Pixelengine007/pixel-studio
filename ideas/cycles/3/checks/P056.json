@@ -1,0 +1,19 @@
+{"id": "P056", "name": "Queen Cells",
+ "descriptions": {"premise": "Rival queen bees hatch from cells in a hive while nurse bees keep them warm", "rule": "Tap to choose which cell the nurses warm, growing it faster; trade speed against temperament; rivals sting cells", "genre": "real-time hive triage / resource-allocation puzzle"},
+ "searches": ["beekeeping game queen cells hatch nurse bees warm brood game", "itch.io queen bee hatch race rival queen cells game", "\"queen cells\" game steam bee hive management queen emergence virgin queen fight", "Hive Time bee management game Cheeseness rules", "game jam swarm bees choose which larva becomes queen nurse bees tap", "(further planned searches on Poki/CrazyGames, App Store, YouTube, Global Game Jam were blocked: shared web search budget ran out after 6 searches for this batch)"],
+ "closest": [
+  {"name": "Monarchies of Wax and Honey (Monarchies.io)", "link": "https://coreyvh.itch.io/monarchies", "core_rule": "Real-time hive sim: assign workers to forage, nurse brood, build cells, defend; nurses feed brood that hatches into workers", "look": "Cute top-down 2D vector (Illustrator/Phaser)", "same_rule": false, "same_look": false},
+  {"name": "Be Queen Bee", "link": "https://store.steampowered.com/app/4267840/Be_Queen_Bee", "core_rule": "Command a swarm with pheromones, seize flower fields from predators, upgrade with honey", "look": "2D top-down pixel graphics, hex grid, cute", "same_rule": false, "same_look": false},
+  {"name": "Queenright: A Beekeeping Simulator", "link": "https://www.gamespress.com/Queenright-A-Beekeeping-Simulator-announced-for-PC-built-on-real-bee-s", "core_rule": "Realistic beekeeping sim; mentions grafting and raising your own queens but no hatching race described", "look": "Not described (3D-ish PC sim)", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Strongest case it exists: bee colony games are plentiful (Monarchies.io has nurses tending brood, Queenright has queen-raising, Be Queen Bee is pixel-art with a queen). But none found has the pitch's core decision: a few queen cells competing, one thumb choosing which one the nurses warm, trading hatch speed against swarmy temperament, with rival queens stinging cells. I did not find a game with that rule. Caveat: search was thinner than the brief asks (5 queries, 3 pages opened; Queenright page vague on queen cells) because the shared search budget ran out; storefronts like App Store/Google Play, Poki/CrazyGames and YouTube were not searched.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Monarchies of Wax and Honey", "link": "https://coreyvh.itch.io/monarchies", "how_ours_differs": "Theirs is a sprawling real-time colony sim assigning workers to jobs; ours is a single-thumb choice of which queen cell gets warmth, with rival queens racing and a swarm event."},
+ "games_found": [
+  {"name": "Monarchies of Wax and Honey", "link": "https://coreyvh.itch.io/monarchies", "one_line_rule": "Lead a queen, assign workers to forage, nurse, build, defend"},
+  {"name": "Be Queen Bee", "link": "https://store.steampowered.com/app/4267840/Be_Queen_Bee", "one_line_rule": "Command a swarm by pheromones to seize flower fields"},
+  {"name": "Long Live the Queen Bee", "link": "https://elyon.itch.io/long-live-the-queen-bee", "one_line_rule": "3D: expand nest, grow workers, stock honey for winter"},
+  {"name": "Queenright", "link": "https://www.gamespress.com/Queenright-A-Beekeeping-Simulator-announced-for-PC-built-on-real-bee-s", "one_line_rule": "Realistic beekeeping simulator, including raising queens"},
+  {"name": "Hive Time", "link": "https://cheeseness.itch.io/hive-time", "one_line_rule": "Bee management game (not opened; rules unverified)"}
+ ]}

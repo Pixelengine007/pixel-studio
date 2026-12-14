@@ -1,0 +1,20 @@
+{"id": "P057", "name": "Knight Watch",
+ "descriptions": {"premise": "A chess knight museum guard chases a runaway king", "rule": "Tap a square to jump in an L; king flees one square per turn; trap him with pawns/rope obstacles", "genre": "turn-based chess-piece pursuit puzzle"},
+ "searches": ["chess knight chase king puzzle game knight moves capture fleeing king", "itch.io knight moves trap the king one square each turn puzzle", "steam puzzle game chase fleeing king with knight moves roguelike pawns bishop blocks", "mobile puzzle game chess knight pursues king turn-based \"knight\" hunts king app", "(further planned searches on Poki/CrazyGames, Google Play, YouTube, jams were blocked: shared web search budget ran out after 6 searches for this batch)"],
+ "closest": [
+  {"name": "Knight Chase (Alex Randolph) / Runaway Knight app", "link": "https://apps.apple.com/ae/app/runaway-knight/id6758246300", "core_rule": "Knight hunts another knight, both move by knight jumps, markers block squares", "look": "3D chessboard", "same_rule": false, "same_look": false},
+  {"name": "Knight's Path", "link": "https://eldorodo.itch.io/knights-path", "core_rule": "Guide a piece (knight, rook, queen) from start to capture a king in fewest moves; obstacles", "look": "Simple chess-symbol puzzle", "same_rule": false, "same_look": false},
+  {"name": "Steam knight-vs-kings game (app 3359920 / 3753180)", "link": "https://store.steampowered.com/app/3359920", "core_rule": "Knight L-moves across levels to take down pieces and defeat the king, move limits", "look": "2D top-down colourful pixel", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Strongest case it exists: knight-move puzzle games that end by capturing a king are common (Knight's Path on itch, a pixel-art Steam knight-vs-king game with 100+ levels, Knight Chase abstract). In those the king is static or the target is another piece; none found has a king that flees one square per turn while the knight must herd him with L-jumps, plus pawns/bishop helpers and cut-up floors. That pursuit rule is old abstract-game territory (Knight Chase) and the pixel Steam game overlaps in look and knight-vs-king theme, so the novelty is the museum premise and fleeing king, not the knight-movement idea. The pursuit rule is not an exact match, but similarity is high; thin search (4 queries, 4 pages opened) because the shared budget ran out; Poki/CrazyGames, Google Play and YouTube unchecked.",
+ "label": "same rule, new premise, a twist that changes the player's decisions (fleeing king one square/turn; blocking vs threatening); partial overlap on look with a pixel Steam game",
+ "verdict": "keep",
+ "closest_game": {"name": "Knight's Path (and Steam knight-vs-king pixel game)", "link": "https://eldorodo.itch.io/knights-path", "how_ours_differs": "Knight's Path is a static shortest-path puzzle to capture a stationary king; ours has a king who flees each turn, so the player decides between blocking his routes and threatening him toward a corner, with museum obstacles that change."},
+ "games_found": [
+  {"name": "Knight's Path", "link": "https://eldorodo.itch.io/knights-path", "one_line_rule": "Move a chess piece to capture the king in the fewest moves"},
+  {"name": "Knight Chase (chess variant)", "link": "https://chessvariants.com/other.dir/kchase.html", "one_line_rule": "Two knights, one hunts the other, markers block squares"},
+  {"name": "Runaway Knight (App Store)", "link": "https://apps.apple.com/ae/app/runaway-knight/id6758246300", "one_line_rule": "Digital Knight Chase: white knight hunts black knight"},
+  {"name": "Steam: knight defeats kings, chess-inspired levels", "link": "https://store.steampowered.com/app/3359920", "one_line_rule": "Knight L-moves to take pieces and defeat the king, 2D pixel"},
+  {"name": "Steam: same genre (app 3753180)", "link": "https://store.steampowered.com/app/3753180", "one_line_rule": "Knight L-moves, 100+ levels over 7 chapters"},
+  {"name": "Knight Saves Queen", "link": "https://apps.apple.com/us/app/-/id1173353216", "one_line_rule": "Knight puzzle app (not opened)"}
+ ]}

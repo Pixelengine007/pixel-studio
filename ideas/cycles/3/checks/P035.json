@@ -1,0 +1,21 @@
+{"id": "P035", "name": "Coat Tag",
+ "descriptions": {"premise": "you are it in tag; every friend you tag drops their coat onto a stack on your head",
+  "rule": "drag to run; tagging adds weight and wobble to a stack; choose to keep coats for points (slower) or shed them to free friends who then chase you",
+  "genre": "chase/tag arcade with a growing balance burden (stack runner)"},
+ "searches": ["tag game collect coats stack on head wobbling running chase friends mobile game", "itch.io game tag friends they pile on your head stack balance run", "\"stack\" runner game collect people on head stack grows wobble tilt endless run mobile hyper casual", "game rescue friends tag them they join your stack dropped freed chase you back Ludum Dare"],
+ "search_note": "Search budget ran out (the YouTube query was refused) after about 14 queries across the batch, fewer than the brief asks for. Google Play, Steam, Poki, CrazyGames, Flashpoint and jam pages were not specifically searched for this pitch. A rerun is advisable.",
+ "closest": [
+  {"name": "Coat Rack Run (App Store)", "link": "https://apps.apple.com/tr/app/coat-rack-run/id1610501115", "core_rule": "Runner: collect clothing items and stack them, dress everyone up", "look": "not described (iPad app)", "same_rule": false, "same_look": false},
+  {"name": "Stack Run!", "link": "https://apps.apple.com/us/app/stack-run/id1523205917", "core_rule": "Collect people along the way and build a stack tall enough to climb stairs", "look": "3D graphics, coloured environments", "same_rule": false, "same_look": false},
+  {"name": "Crowd Runners", "link": "https://apps.apple.com/gb/app/crowd-runners/id1512206147", "core_rule": "Hyper-casual runner gaining crowd members (listing only; not opened)", "look": "3D", "same_rule": false, "same_look": false}],
+ "case_against": "The hyper-casual 'collect things into a growing stack that you carry' loop is very common (Stack Run!, Coat Rack Run, Stack Rider, Neck Stack Rush). The strongest case: the player makes the same decisions, run toward collectibles and manage a growing burden. Tag as a premise is also widely used (Tag Chase and Run, Tag.io). Differences: in the found stack runners you move along a track and collect passively; here the stack comes from tagging fleeing friends in an open park, a tradeoff between score and speed, and freed friends turn into chasers. I found no game with that tag-and-shed loop, though the search was thin.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Stack Run!", "link": "https://apps.apple.com/us/app/stack-run/id1523205917", "how_ours_differs": "Stack Run! is a track runner that collects people into a stack to climb; ours is open-park tag where each stacked coat costs speed and balance and can be shed to free a friend who then hunts you, so keep-or-drop is the core decision."},
+ "games_found": [
+  {"name": "Stack Run!", "link": "https://apps.apple.com/us/app/stack-run/id1523205917", "one_line_rule": "Collect people into a tall stack and climb stairs"},
+  {"name": "Coat Rack Run", "link": "https://apps.apple.com/tr/app/coat-rack-run/id1610501115", "one_line_rule": "Runner collecting and stacking clothing"},
+  {"name": "Crowd Runners", "link": "https://apps.apple.com/gb/app/crowd-runners/id1512206147", "one_line_rule": "Runner growing a crowd (not opened)"},
+  {"name": "Tag Chase & Run", "link": "https://apps.apple.com/us/app/id6753220544", "one_line_rule": "Tag chase game on iOS (not opened)"},
+  {"name": "Tag: Run or Lose", "link": "https://apps.apple.com/app/apple-store/id1502958308", "one_line_rule": "Tag chase game on iOS (not opened)"},
+  {"name": "Neck Stack Rush", "link": "https://pcgamecheck.com/play/neck-stack-rush", "one_line_rule": "Stack-collecting runner in browser (not opened)"}]}

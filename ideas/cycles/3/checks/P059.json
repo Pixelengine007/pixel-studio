@@ -1,0 +1,20 @@
+{"id": "P059", "name": "Sugar Line",
+ "descriptions": {"premise": "A train on sugar-cube rails that tea rain melts, ants steal and milk turns to fudge", "rule": "Drag to place track tiles just ahead of an unstoppable train; choose durable (slow) or cheap (fragile) pieces under decay pressure", "genre": "real-time track-laying puzzle / endless survival"},
+ "searches": ["game lay sugar cubes as train track rails melting tea rain", "draw track ahead of moving train before it runs out puzzle game mobile", "itch.io train track laying while moving game place rails in front of train", "Unrailed Rail Rush lay tracks in front of train game", "(further queries on bridge-with-dissolving-cubes, Poki/CrazyGames track builders, Steam rail roguelikes were blocked: the web search budget ran out)"],
+ "closest": [
+  {"name": "Off the Rails (GMTK 2020)", "link": "https://katethedragon.itch.io/off-the-rails", "core_rule": "Click and drag tiles to lay track ahead of a train that never stops, get it to the station", "look": "pixel art", "same_rule": true, "same_look": false},
+  {"name": "Infinity Track (App Store)", "link": "https://apps.apple.com/ca/app/infinity-track/id6748239008", "core_rule": "Place track tiles from a hand of three ahead of a never-stopping steam train; tracks break over time and must be repaired", "look": "not described", "same_rule": true, "same_look": false},
+  {"name": "Running off the Rails (PICO-8)", "link": "https://mush101.itch.io/running-off-the-rails", "core_rule": "Place track pieces in front of a runaway train across 10 levels", "look": "pixel art, retro", "same_rule": true, "same_look": false}
+ ],
+ "case_against": "Laying track in front of a train that cannot stop is an established small-game rule: at least Off the Rails (a jam game), Running off the Rails, Three Track Stack and Infinity Track on the App Store (which even adds tracks that break over time) play the same decisions with the same controls. The melting-under-weight idea is a close cousin of Infinity Track's decaying track. The pitch's difference is mostly theme and decay type. The twist (material choice trading durability against train speed and carriage weight, plus ants and milk as changing hazards) does change what the player places each moment, but it is a variation on the repair/decay layer already seen. Search coverage was limited by the search budget.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Infinity Track", "link": "https://apps.apple.com/ca/app/infinity-track/id6748239008", "how_ours_differs": "Same base rule (lay tiles ahead of a train that never stops, tracks decay). Ours lays free-form cube rails by dragging, with a durable-versus-fast material choice that depends on the load of the carriages, and hazards that change the material (tea, ants, milk). A polished phone version of the base rule exists, so the twist must carry the pitch. Tea on Rails (itch) is only a name match: a co-op tea-cooking game on a train."},
+ "games_found": [
+  {"name": "Off the Rails", "link": "https://katethedragon.itch.io/off-the-rails", "one_line_rule": "Drag tiles to lay track ahead of a train that never stops"},
+  {"name": "Running off the Rails", "link": "https://mush101.itch.io/running-off-the-rails", "one_line_rule": "Place track pieces in front of a runaway train, 10 levels, PICO-8"},
+  {"name": "Three Track Stack", "link": "https://loadingremexe.itch.io/three-track-stack", "one_line_rule": "Pick up track from behind and lay it in front of a train that won't stop, only 3 pieces"},
+  {"name": "Infinity Track", "link": "https://apps.apple.com/ca/app/infinity-track/id6748239008", "one_line_rule": "Place track tiles ahead of a steam train, repair breaking tracks"},
+  {"name": "Tea on Rails", "link": "https://neotalon.itch.io/tea-on-rails", "one_line_rule": "Co-op cooking of tea in a locomotive (not a track-laying game)"},
+  {"name": "Unrailed!", "link": "https://unrailed-game.com/unrailed.html", "one_line_rule": "Co-op, gather resources and build track in front of a moving train"}
+ ]}

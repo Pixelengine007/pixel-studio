@@ -1,0 +1,19 @@
+{"id": "P039", "name": "Loose Pig",
+ "descriptions": {"premise": "a butcher chases an escaped sow through a Saturday market", "rule": "steer a chaser by dragging, tap to grab when close; trade speed (wreck stalls, pay for damage) against detour; shrinking lanes", "genre": "top-down chase / pursuit arcade with destruction cost"},
+ "searches": ["game chase escaped pig through market butcher", "itch.io catch the runaway pig game market stalls", "bull in a china shop chase game smash stalls pay for damage mobile", "crazygames poki chase runaway animal market game grab it before it escapes", "Steam game pig escapes slaughterhouse chase", "Google Play game chase pig drag finger tap to catch market obstacles", "Fetch of Piggy Chase / Run Piggy Run / Bull in a china shop pages (WebFetch)"],
+ "closest": [
+  {"name": "Run Piggy Run", "link": "https://mr-walkman.itch.io/run-piggy-run", "core_rule": "You are the pig fleeing farmers, stamina-limited sprint; escape when caught", "look": "top-down pixel art farm", "same_rule": false, "same_look": false},
+  {"name": "Piggy Chase (Steam)", "link": "https://store.steampowered.com/app/965650/Piggy_Chase?l=dutch", "core_rule": "Lead a piggy through mazes in a conga line of animals, dodge hazards", "look": "low-poly 3D", "same_rule": false, "same_look": false},
+  {"name": "Bull in a china shop (itch.io)", "link": "https://torchfire-games.itch.io/bull-in-a-china-shop", "core_rule": "Page could not be fetched; bull-in-china-shop genre means smashing goods in a shop (you are the destroyer, not the chaser)", "look": "unknown", "same_rule": false, "same_look": false}],
+ "case_against": "Chasing an escaped animal and smashing stalls are both common (bull-in-china-shop destruction games, pig-escape games, Tap the Pig style mobile titles). A 'run through scenery and pay for damage' trade-off is a standard risk/reward. But the found games put you as the fleeing pig or in mazes; none found has the player as the pursuer of a pig with a pay-for-damage shortcut choice.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Run Piggy Run", "link": "https://mr-walkman.itch.io/run-piggy-run", "how_ours_differs": "There you are the pig escaping farmers; in Loose Pig you are the chaser and the decision is shortcut-through-stock (cost) vs detour (lost ground), with a warden closing lanes."},
+ "games_found": [
+  {"name": "Run Piggy Run", "link": "https://mr-walkman.itch.io/run-piggy-run", "one_line_rule": "Pig flees farmers on a farm, stamina sprint"},
+  {"name": "Piggy Chase", "link": "https://store.steampowered.com/app/965650/Piggy_Chase?l=dutch", "one_line_rule": "Lead a pig through mazes with a conga line of animals"},
+  {"name": "Bull in a china shop", "link": "https://torchfire-games.itch.io/bull-in-a-china-shop", "one_line_rule": "Bull wrecks a shop (unfetched)"},
+  {"name": "Bull Bros (Bulls In a China Shop)", "link": "https://nettemple.itch.io/bull-bros", "one_line_rule": "Bulls smash through a china shop"},
+  {"name": "Angry Bull Chase", "link": "https://apps.apple.com/us/app/id1517078255", "one_line_rule": "Bull chase mobile game (seen only in search listing)"},
+  {"name": "Tap the Pig", "link": "https://apps.apple.com/us/app/id828887794", "one_line_rule": "Tap pig mobile arcade (listing only)"},
+  {"name": "The Runaway Cats", "link": "https://www.crazygames.com/game/the-runaway-cats", "one_line_rule": "Runaway cats browser game (listing only)"}]}

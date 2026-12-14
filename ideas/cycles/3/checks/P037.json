@@ -1,0 +1,17 @@
+{"id": "P037", "name": "Lamp Duel",
+ "descriptions": {"premise": "two shadows fight on a wall under a hanging lamp", "rule": "your distance to the lamp sets your shadow's size, speed and power; drag to position, release to strike; swinging and extra lamps shift the sizes", "genre": "1v1 duel / light-and-shadow positioning fighter"},
+ "searches": ["itch.io game move closer to lamp shadow bigger fighting shadows duel", "shadow fighting game distance from light source determines shadow size attack", "\"a duel with shadows\" itch.io", "Steam two fighters shadows on wall hanging lamp swinging 2D versus game", "(planned further searches on Ludum Dare/YouTube/app stores were refused: the shared web search budget ran out after 12 searches for the whole batch)"],
+ "closest": [
+  {"name": "Shadow Boxer", "link": "https://sprixle.itch.io/shadow-boxer", "core_rule": "2D melee fighter styled as a shadow-puppet show; colored light filters boost attributes; switch puppets; no light-distance mechanic", "look": "shadow puppet show in a basement, flashlights and curtains", "same_rule": false, "same_look": false},
+  {"name": "Silhouette Showdown", "link": "https://www.gamepix.com/play/silhouette-showdown", "core_rule": "Two-player side-on fighter with silhouetted fighters, parry stuns, arena hazards", "look": "shadowy silhouettes", "same_rule": false, "same_look": false},
+  {"name": "A Duel with Shadows", "link": "https://colorspraygames.itch.io/a-duel-with-shadows", "core_rule": "Tabletop RPG, bidding and dice about inner shadows", "look": "PDF game", "same_rule": false, "same_look": false}],
+ "case_against": "Shadow fighters on a wall exist: Shadow Boxer is literally a shadow-puppet-show fighter with lights, and Silhouette Showdown has silhouetted duelists. A player could say 'shadow duel is done'. But neither uses distance to the lamp as the size/speed/power control, which is the pitch's rule; both are conventional run-and-attack fighters. Search was limited, so a jam game with the distance-to-light scaling could still exist unseen.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Shadow Boxer", "link": "https://sprixle.itch.io/shadow-boxer", "how_ours_differs": "Shadow Boxer is a keyboard/gamepad brawler where lights only tint stats; in Lamp Duel your position relative to the lamp is the only control and trades size, speed, power and evadability."},
+ "games_found": [
+  {"name": "Shadow Boxer", "link": "https://sprixle.itch.io/shadow-boxer", "one_line_rule": "Shadow-puppet fighter; swap puppets, light filters boost stats."},
+  {"name": "Silhouette Showdown", "link": "https://www.gamepix.com/play/silhouette-showdown", "one_line_rule": "Two silhouette fighters, health bars, parry, hazard arenas."},
+  {"name": "A Duel with Shadows", "link": "https://colorspraygames.itch.io/a-duel-with-shadows", "one_line_rule": "Tabletop RPG duel with dice and bidding."},
+  {"name": "Shadow Duel", "link": "https://mibeador.itch.io/shadow-duel", "one_line_rule": "Seen in results only; not opened."},
+  {"name": "Duel of Shadows", "link": "https://dominik-haas.itch.io/duel-of-shadows", "one_line_rule": "Seen in results only; not opened."}]}

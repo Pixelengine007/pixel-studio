@@ -1,0 +1,18 @@
+{"id": "P004", "name": "Mystery Guest",
+ "descriptions": {"premise": "a chain's secret inspector pretends to be a customer in your laundrette and you must guess which one", "rule": "limited attention spent on suspected customers, but extra care slows everyone else; deduce the hidden inspector from behaviour", "genre": "time-management service game with hidden-identity deduction"},
+ "searches": ["secret shopper inspector game guess which customer is the inspector laundromat", "game find the undercover boss mystery shopper among customers time management", "itch.io mystery guest hotel inspector game identify the critic among customers", "Google Play game spot the secret inspector customer restaurant hotel serve customers guess which one", "game jam laundromat shop inspector disguised customer game jam"],
+ "searches_note": "Only 5 searches ran (fewer than the 10-17 asked) because the shared per-turn web search budget ran out; the last two planned queries were refused. Steam and YouTube were not searched by name for this pitch.",
+ "closest": [
+  {"name": "Unmask - Calls, Computers, and Contradictions", "link": "https://gabriel2029.itch.io/unmask", "core_rule": "Match arriving customers against call/email intel, approve or deny, catch the masked traitor at your desk.", "look": "Unity HTML5 office scene", "same_rule": false, "same_look": false},
+  {"name": "Shopn Spree (Big Fish)", "link": "https://bigfishgames.com/games/2862/shopnspree", "core_rule": "Classic time-management shopkeeper game (not opened); serve customers fast.", "look": "casual 2D", "same_rule": false, "same_look": false},
+  {"name": "Lazy Launderette", "link": "https://heckinggoose.github.io/Games/LazyLaunderette/index.html", "core_rule": "Laundrette game (not opened).", "look": "unknown", "same_rule": false, "same_look": false}],
+ "case_against": "Spotting a hidden impostor among arrivals is Papers, Please / That's Not My Neighbor territory, and Unmask does it in an office; time-management service games (Diner Dash, Shopn Spree) are an old genre. The pitch combines them. I found no game where serving speed is traded against guessing a hidden mystery-shopper inspector, but search coverage was thin.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Unmask - Calls, Computers, and Contradictions", "link": "https://gabriel2029.itch.io/unmask", "how_ours_differs": "Unmask is an approve/deny document-checking desk game; ours is real-time service where attention is a limited resource spent on a guess, and the cost falls on everyone else's service. Hidden-identity guessing is shared; the care-versus-throughput decision is not found elsewhere."},
+ "games_found": [
+  {"name": "Unmask", "link": "https://gabriel2029.itch.io/unmask", "one_line_rule": "Desk game: match customers to intel, approve/deny, catch a masked traitor."},
+  {"name": "Shopn Spree", "link": "https://bigfishgames.com/games/2862/shopnspree", "one_line_rule": "Casual time-management shop game (not opened)."},
+  {"name": "Lazy Launderette", "link": "https://heckinggoose.github.io/Games/LazyLaunderette/index.html", "one_line_rule": "Launderette game (not opened)."},
+  {"name": "Laundry Day", "link": "https://omiyagames.itch.io/laundry-day", "one_line_rule": "Laundry-themed itch game (not opened)."},
+  {"name": "No-Tell Motel", "link": "https://bannerlessgames.itch.io/no-tell-motel", "one_line_rule": "Motel-keeping game (not opened)."}]}

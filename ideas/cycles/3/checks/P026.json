@@ -1,0 +1,17 @@
+{"id": "P026", "name": "Storm Home",
+ "descriptions": {"premise": "Bee foragers race a storm back to the hive", "rule": "Drag a lead unit to pull a following stream home; swap to adjusting the entrance width, trading speed of entry against keeping wasps out", "genre": "Swarm-guiding / crowd-herding time-pressure game"},
+ "searches": ["bee game guide foragers home before storm hive entrance width wasps", "itch.io bees return to hive storm game lead the swarm drag", "Poki OR CrazyGames bee game bring bees back to hive before storm", "Ludum Dare game bees storm hive entrance size guard wasps flock", "Honey Home dvdfu bees hive rain Ludum Dare 38 gameplay (not run: search budget exhausted)", "game control bee swarm hive entrance open close door wasps invade tower defense (not run)"],
+ "closest": [
+  {"name": "Honey Home (dvdfu, Ludum Dare 38)", "link": "https://dvdfu.itch.io/honey-home", "core_rule": "Guide your bees back to their hive before the rain hits, bringing back as many as you can while avoiding dangers; flowers add reinforcements", "look": "2D, tiny bee world", "same_rule": false, "same_look": false},
+  {"name": "Swarmkeeper", "link": "https://honeycombcollective.itch.io/swarmkeeper", "core_rule": "Command a cloud of insects to destroy adversaries and grow the colony", "look": "Top-down Victorian fantasy-horror", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Honey Home is nearly the same premise and goal: guide bees to the hive before rain, saving as many as possible. Swarm-leading games are also common on itch. The remaining differences are the entrance-width control and swapping between lead and door, which I did not find in any result, but I could not verify Honey Home's controls in detail and ran only 4 of the intended 10 to 17 searches (budget ran out). If Honey Home already has gate tradeoffs this drops toward same rule.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Honey Home", "link": "https://dvdfu.itch.io/honey-home", "how_ours_differs": "Same race-the-rain-to-the-hive goal; ours adds a second control (entrance width) that trades throughput against wasp intrusion, plus hail, wasps riding the stream and a second hive, so decisions are about the doorway, not only about steering. Needs a confirming look at Honey Home play."},
+ "games_found": [
+  {"name": "Honey Home", "link": "https://dvdfu.itch.io/honey-home", "one_line_rule": "Guide bees home before the rain, avoiding dangers"},
+  {"name": "Swarmkeeper", "link": "https://honeycombcollective.itch.io/swarmkeeper", "one_line_rule": "Command an insect cloud to destroy adversaries"},
+  {"name": "Hive Jacked", "link": "https://jr01games.itch.io/hive-jacked", "one_line_rule": "Bee game on itch (rule not opened)"},
+  {"name": "bee colony", "link": "https://crazygames.com/game/bee-colony", "one_line_rule": "Bee game on CrazyGames (rule not opened)"}
+ ]}

@@ -1,0 +1,17 @@
+{"id": "P011", "name": "Pan Skater",
+ "descriptions": {"premise": "steer a melting ice cube across a hot pan to a cold glass", "rule": "tilt control of a sliding body that shrinks with heat; meltwater lets it skate, hazards of hot oil; pan cools mid-level so it grips", "genre": "tilt/steering survival-race with a shrinking resource"},
+ "searches": ["ice cube melting game slide across hot pan tilt phone", "melting ice cube game shrinking while sliding itch.io", "ice cube frying pan game tilt steer Ludum Dare melt water slide hot oil", "Poki CrazyGames ice cube melting hot pan game (not run: budget exhausted)", "YouTube ice cube meltwater tilt (not run: budget exhausted)"],
+ "closest": [
+  {"name": "Ice Ice Baby (Ludum Dare 46)", "link": "https://ludum-dare.foon.uk/games/46/177979", "core_rule": "tilt the world so a melting ice cube slides; melting only on the ground, smaller means faster and higher jump; reach igloo", "look": "cute ice cube, sunny desert tiles", "same_rule": false, "same_look": false},
+  {"name": "Melting Cube (itsphil)", "link": "https://itsphil.itch.io/melting-cube", "core_rule": "push a cube that loses size per distance travelled to the end of the level", "look": "2D synthwave", "same_rule": false, "same_look": false},
+  {"name": "Ovenheat (notmee12)", "link": "https://notmee12.itch.io/ovenheat", "core_rule": "ice cube platformer, heat speeds you up, toasters restore jump", "look": "pixel art kitchen", "same_rule": false, "same_look": false}],
+ "case_against": "The melting ice cube is a well-worn jam theme: Ice Ice Baby already has tilt-the-world control with a melting cube and size/speed trade-off, Melting Cube shrinks with distance, An Ice Cube in Hell is a race-before-melt, and CubeMelt is a phone endless runner. The shrink-while-sliding core plus a kitchen setting is close. Differences are the thumb-tilted pan, meltwater skating versus gripping, and the burner switching off mid-run. Only 3 searches ran and 3 pages opened (budget ran out), so a closer match may exist.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Ice Ice Baby (Ludum Dare 46)", "link": "https://ludum-dare.foon.uk/games/46/177979", "how_ours_differs": "Ice Ice Baby is a tilt-the-world platformer with jumps and levels; ours is a single hot pan where route choice (hot middle vs cool rim) trades speed for size, with meltwater skating turning to grip when the burner cuts."},
+ "games_found": [
+  {"name": "Ice Ice Baby", "link": "https://ludum-dare.foon.uk/games/46/177979", "one_line_rule": "tilt the world; melting ice cube platforms to an igloo"},
+  {"name": "Melting Cube", "link": "https://itsphil.itch.io/melting-cube", "link_note": "", "one_line_rule": "drag-push a cube that shrinks with distance to the exit"},
+  {"name": "Ovenheat", "link": "https://notmee12.itch.io/ovenheat", "one_line_rule": "speedrun an ice cube platformer through a kitchen to the freezer"},
+  {"name": "An Ice Cube in Hell", "link": "https://apps.microsoft.com/detail/9mt2r24xv5wg?hl=en-US", "one_line_rule": "reach the end of each level before the ice cube melts"},
+  {"name": "CubeMelt", "link": "https://apps.apple.com/ca/app/cubemelt/id1470356618", "one_line_rule": "swipe-dodge endless slider, collect popsicles to stay cold"}]}

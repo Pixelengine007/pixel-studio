@@ -1,0 +1,17 @@
+{"id": "P008", "name": "Umbrella Flock",
+ "descriptions": {"premise": "Lost umbrellas flock after rain and follow whoever holds one open", "rule": "Toggle your umbrella open to attract a flock and closed to release it to wind; steer the group through alleys, tight versus fast-but-scattered", "genre": "flocking / herding arcade"},
+ "searches": ["umbrellas follow you flock game open umbrella", "game lost umbrellas herd wind rain itch.io", "game umbrellas swarm flock boids follow player umbrella crows storm", "umbrella game mobile app umbrellas follow kid crowd rain wind puzzle", "Ludum Dare OR Global Game Jam herding game herd cars OR trucks OR robots OR umbrellas", "itch.io herding game trams"],
+ "closest": [
+  {"name": "Neverending PetriChore", "link": "https://snakemuho.itch.io/petrichor", "core_rule": "Collect four lost umbrellas and deliver each to a friend's tent; avoid ball lightning; 3D platformer", "look": "retro PSX 3D", "same_rule": false, "same_look": false},
+  {"name": "Parasol Patrol", "link": "https://apps.apple.com/us/app/id1563443079", "core_rule": "Use one umbrella to block raindrops before they reach an egg", "look": "arcade", "same_rule": false, "same_look": false},
+  {"name": "Cat'le Herdin'", "link": "https://droei.itch.io/catle-herdin", "core_rule": "Herd self-moving cats by repelling and attracting before the clock runs out", "look": "2D pixel art", "same_rule": true, "same_look": false}],
+ "case_against": "Herding autonomous agents with attract and repel tools is a common jam rule (Cat'le Herdin', Herd 'em Up, Herdling). Umbrellas as the herd looks new; no umbrella-flock game found. The open/close toggle (attract versus wind scatter) is a plausible twist since it changes the decision from where to walk to when to hold the flock. Only 6 searches run (budget exhausted), fewer than asked.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Cat'le Herdin'", "link": "https://droei.itch.io/catle-herdin", "how_ours_differs": "Ours has a single follow-the-leader flock controlled by an open/closed toggle with wind carrying a released flock, versus a repel and lure toolset on cats; weather and crows alter the flock's behavior over time."},
+ "games_found": [
+  {"name": "Cat'le Herdin'", "link": "https://droei.itch.io/catle-herdin", "one_line_rule": "Repel and attract cats to herd them to a plaza"},
+  {"name": "Herd 'em Up", "link": "https://sstewart424.itch.io/herdemup", "one_line_rule": "Herd sheep into pens before traffic hits them"},
+  {"name": "Neverending PetriChore", "link": "https://snakemuho.itch.io/petrichor", "one_line_rule": "3D platformer returning lost umbrellas to friends in a storm"},
+  {"name": "Parasol Patrol", "link": "https://apps.apple.com/us/app/id1563443079", "one_line_rule": "Block rain with an umbrella to protect an egg"},
+  {"name": "Herding these things (LD56)", "link": "https://ludum-dare.foon.uk/games/56/396399", "one_line_rule": "Gather cats that move on their own"}]}

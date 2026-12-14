@@ -1,0 +1,17 @@
+{"id": "P055", "name": "Gutter Leaf",
+ "descriptions": {"premise": "A leaf riding a rainy street gutter stream to a drain", "rule": "Drag to lean/steer a drifting object between flow currents, trading fast risky current for slow safe edge; conditions change as the water thins", "genre": "one-finger drift/dodge arcade with flow-field physics"},
+ "searches": ["leaf floating down stream game steer currents whirlpool drain", "ride a leaf down rain gutter game itch.io", "river current flow field boat steering game drag to lean paper boat stream mobile", "Ludum Dare leaf stream game steer leaf rain puddle currents", "Poki CrazyGames glide game hat wind crowd umbrella bounce"],
+ "closest": [
+  {"name": "Leaf Flow", "link": "https://adumbaj.itch.io/leaf-flow", "core_rule": "Play a leaf riding a fast river, dodge rocks, collect orbs; current speeds up", "look": "Downloadable 3D-ish nature river", "same_rule": true, "same_look": false},
+  {"name": "Leaf Dive", "link": "https://retrospected.itch.io/leaf-dive", "core_rule": "Drag finger to move a leaf in water, wind pushes it, avoid spikes, three lives", "look": "HTML5 browser", "same_rule": true, "same_look": false},
+  {"name": "Paper Ship (Adrift)", "link": "https://austincaskie.itch.io/adrift", "core_rule": "You control the current by dragging, which carries a paper ship away from rocks", "look": "3D Unity, calm, GMTK 2023 jam", "same_rule": false, "same_look": false}],
+ "case_against": "Leaf-in-a-stream dodge games exist on itch (Leaf Flow, Leaf Dive) with drag control, and drift-with-current boat games exist (Paper Ship, My Paper Boat). The base action of steering an object down moving water is not new. The pitch adds a gutter setting, a route choice between fast risky current and slow snag-prone edge, and mid-round change of the stream (rain stopping, sweeper wave), which shifts decisions, but these are modest twists on a crowded genre of small jam games.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Leaf Dive", "link": "https://retrospected.itch.io/leaf-dive", "how_ours_differs": "Leaf Dive is drag-to-move with wind and spike dodging. Ours has authored currents the player leans between, a risk-versus-safety lane choice, a stream that thins mid-run turning dry stones into traps, and a street-scale goal (the school drain). Same family of control; the changing flow is what carries it."},
+ "games_found": [
+  {"name": "Leaf Flow", "link": "https://adumbaj.itch.io/leaf-flow", "one_line_rule": "Ride a leaf down a fast river, dodge rocks, collect orbs"},
+  {"name": "Leaf Dive", "link": "https://retrospected.itch.io/leaf-dive", "one_line_rule": "Drag a leaf in water, wind pushes, avoid spikes"},
+  {"name": "Paper Ship (Adrift)", "link": "https://austincaskie.itch.io/adrift", "one_line_rule": "Drag to make a current that carries a paper ship past rocks"},
+  {"name": "My Paper Boat", "link": "https://store.steampowered.com/app/381850/My Paper Boat", "one_line_rule": "Paper boat drifting down a stream"},
+  {"name": "Loop de l'eau", "link": "https://archgame.itch.io/loop-de-leau", "one_line_rule": "Water cycle themed jam game, rules not checked"}]}

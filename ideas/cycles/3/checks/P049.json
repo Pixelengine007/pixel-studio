@@ -1,0 +1,19 @@
+{"id": "P049", "name": "Lost Echo",
+ "descriptions": {"premise": "A statue's stolen voice roams museum halls as an invisible echo you chase.", "rule": "Tap to whistle: rings bounce off walls and reveal an invisible target; whistling costs you (wakes a cat), so you choose between pinging and listening.", "genre": "Echolocation stealth / sound-based chase on mobile"},
+ "searches": ["game whistle echolocation rings find invisible echo ghost chase museum statue", "itch.io echolocation game ping sound waves reveal walls chase invisible monster", "Steam game sonar pulse reveal environment hunted by sound-based creature whistle", "game jam echo of a voice chase sound ghost whistle reveals position ghost jam game", "Google Play app store game echolocation hide from monster tap sonar ping mobile horror"],
+ "closest": [
+  {"name": "Lost Echo (enalye, itch.io)", "link": "https://enalye.itch.io/lost-echo", "core_rule": "Stay unseen in woods; lantern lights the way but makes you visible; X pings to echolocate the hunter's position.", "look": "Desktop stealth experiment, unspecified visuals", "same_rule": false, "same_look": false},
+  {"name": "Sonar Waves (canbow31)", "link": "https://canbow31.itch.io/sonar-waves", "core_rule": "Pitch-black labyrinth; sonar ping reveals walls and the enemy but alerts it; decoy rocks.", "look": "Black screen with sonar afterglow, red glowing enemy", "same_rule": false, "same_look": false},
+  {"name": "Echo City (Polimi Game Collective)", "link": "https://polimi-game-collective.itch.io/echo-city", "core_rule": "Every sound you make reveals surroundings; creatures hunt you by the same sounds.", "look": "First-person 3D horror", "same_rule": false, "same_look": false},
+  {"name": "Dark Echo", "link": "https://apps.apple.com/us/app/id951177560", "core_rule": "Phone game where sound rings reveal walls and enemies hear you.", "look": "Black and white line rings on mobile", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Whistle/ping to reveal rings, at the cost of being heard, is a well-worn mechanic: Dark Echo (iOS, award-winning), Sonar Waves, Echo City, and the jam toy Lost Echo (same name) all do 'ping reveals hidden hunter, ping also costs you'. A player would make a very similar decision (ping or stay silent) with similar controls. Dark Echo is a polished phone version of the ping-reveals-walls idea.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Lost Echo (enalye, itch.io)", "link": "https://enalye.itch.io/lost-echo", "how_ours_differs": "Same name and a ping-to-locate-the-hunter rule, but there you flee a hunter; here you chase the echo, so the hidden thing is the prey, with a statue-voice premise, doubling domes, a second voice and a cat that wakes on whistles. The ping-versus-silence tradeoff is shared with Sonar Waves and Dark Echo, so the novelty is the chase direction and the room acoustics, not the ping itself. Rename advised (title collision)."},
+ "games_found": [
+  {"name": "Lost Echo (enalye)", "link": "https://enalye.itch.io/lost-echo", "one_line_rule": "Ping to locate the hunter while a lantern makes you visible."},
+  {"name": "Sonar Waves", "link": "https://canbow31.itch.io/sonar-waves", "one_line_rule": "Sonar ping reveals walls and a monster but alerts it."},
+  {"name": "Echo City", "link": "https://polimi-game-collective.itch.io/echo-city", "one_line_rule": "Sounds reveal the dark; creatures hunt by sound."},
+  {"name": "Dark Echo", "link": "https://apps.apple.com/us/app/id951177560", "one_line_rule": "Phone game: sound rings reveal the maze, enemies hear you."}
+ ]}

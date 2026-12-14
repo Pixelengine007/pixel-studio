@@ -1,0 +1,17 @@
+{"id": "P007", "name": "Bone Thief",
+ "descriptions": {"premise": "A butcher serves a queue while the neighbour's dog keeps sneaking in to steal meat and sausages", "rule": "Tap to serve orders; drag to chase an intruding thief out, trading customer wait against lost stock; second thief distracts, gull raids late", "genre": "time-management / shop arcade with a chase interrupt"},
+ "searches": ["dog steals sausages butcher shop game serve customers chase dog", "butcher shop game thief dog steals meat mobile game", "butcher game serve orders dog thief sausages gull itch.io OR crazygames OR poki", "dog thief butcher shop game mobile butcher dog steal sausages chase time management"],
+ "closest": [
+  {"name": "Good Boy... just very hungry", "link": "https://gheja.itch.io/good-boy-just-very-hungry", "core_rule": "Play the dog and grab meat while the human cooks isn't looking, with a timing minigame", "look": "not described", "same_rule": false, "same_look": false},
+  {"name": "Bob Dog's Sausage Fever", "link": "https://bestgames.itch.io/bob-dogs-sausage-fever", "core_rule": "Catch sausages, avoid everything that is not a sausage", "look": "not described", "same_rule": false, "same_look": false},
+  {"name": "Dog Thief - Sneaky", "link": "https://apps.apple.com/app/id1494322162", "core_rule": "Play a dog sneaking to steal; seen in listings only, not opened", "look": "unknown", "same_rule": false, "same_look": false}],
+ "case_against": "Dog-steals-meat is a common theme, but those games are from the dog's side (sneak and grab). Shop time-management (Papa's, Diner Dash style) is huge and serving a queue by tapping is standard; the strongest case is that the interrupt-chase pitch is just Diner Dash plus a pest. I found no game where you serve customers as the shopkeeper while chasing a thief, but only 4 searches plus 3 page opens were run (search budget exhausted), fewer than asked.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Good Boy... just very hungry", "link": "https://gheja.itch.io/good-boy-just-very-hungry", "how_ours_differs": "That one is the dog's stealth timing minigame; ours is the shopkeeper's side, juggling a queue against chasing the thief, so the decision is service versus defense."},
+ "games_found": [
+  {"name": "Good Boy... just very hungry", "link": "https://gheja.itch.io/good-boy-just-very-hungry", "one_line_rule": "As the dog, steal meat while the cook looks away"},
+  {"name": "Bob Dog's Sausage Fever", "link": "https://bestgames.itch.io/bob-dogs-sausage-fever", "one_line_rule": "Catch sausages and avoid everything else"},
+  {"name": "Dog Thief - Sneaky", "link": "https://apps.apple.com/app/id1494322162", "one_line_rule": "Sneaking dog theft game (App Store listing, not opened)"},
+  {"name": "Bad Dog!", "link": "https://apps.apple.com/us/app/bad-dog/id6465248152", "one_line_rule": "Play a mischievous dog (App Store listing, not opened)"},
+  {"name": "Papa's Hotdoggeria", "link": "https://www.crazygames.com/ua/game/papas-hotdoggeria", "one_line_rule": "Time-managed order-serving of hot dogs; the general shop-serving genre"}]}

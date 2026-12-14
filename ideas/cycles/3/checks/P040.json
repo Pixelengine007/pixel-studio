@@ -1,0 +1,20 @@
+{"id": "P040", "name": "Lost Claims",
+ "descriptions": {"premise": "a lost-property clerk faces claimants, some lying", "rule": "swipe to hand over or keep; questions test claimants but teach liars the answers; queue grows", "genre": "Papers-Please-style document/deduction triage with queue pressure"},
+ "searches": ["lost property office game claim items liars Papers Please style", "lost and found game swipe hand over item or keep, spot who is lying", "Steam game lost and found counter customers claim items some lie detective", "\"Lost Item Please\" OR \"Claim No. 13\" lost and found game liars", "Fetch of Lost Item Please, Lost But Found, Lost & Found (Steam 4466940), Is This Yours? (WebFetch)"],
+ "closest": [
+  {"name": "Lost Item Please", "link": "https://emattfolk.itch.io/lost-item-please", "core_rule": "Lost and found department: decide whether each claimant is telling the truth before returning the item; plays like Papers, Please", "look": "stylized, voice lines", "same_rule": true, "same_look": false},
+  {"name": "Lost But Found (Steam)", "link": "https://store.steampowered.com//app/3204250/Lost_But_Found/", "core_rule": "Sort lost items on a table, hand items to passengers who ask, or take a number and call back", "look": "top-down cute hand-drawn", "same_rule": false, "same_look": false},
+  {"name": "Lost & Found (Steam)", "link": "https://store.steampowered.com/app/4466940", "core_rule": "Return townsfolk's belongings to owners; some lie and claim items that are not theirs, wrong choice changes the story", "look": "2.5D mixed styles", "same_rule": true, "same_look": false},
+  {"name": "Is This Yours? (iOS)", "link": "https://apps.apple.com/app/id6744267787", "core_rule": "Match customers with lost items quickly, reputation, hearts, endless mode", "look": "cartoon cute animals", "same_rule": false, "same_look": false}],
+ "case_against": "Two close games share the premise and core decision: Lost Item Please (itch.io) is explicitly Papers-Please-style lie detection at a lost-and-found counter, and Lost & Found on Steam has liars claiming items. A player facing them would do the same thing: judge a claimant and give or withhold the item. Pages were thin so I could not confirm whether they have a question mechanic.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Lost Item Please", "link": "https://emattfolk.itch.io/lost-item-please", "how_ours_differs": "Same premise and same truth-or-lie judgement. Ours adds a swipe queue under time pressure, and questions that leak the answer to later liars (information cost), plus two simultaneous claimants of one item. Whether the existing games have an equivalent leak mechanic was not found, so the twist is plausible but unconfirmed. Premise itself is NOT fresh."},
+ "games_found": [
+  {"name": "Lost Item Please", "link": "https://emattfolk.itch.io/lost-item-please", "one_line_rule": "Papers-Please-like lost and found: decide if claimant is truthful"},
+  {"name": "Lost & Found (Steam)", "link": "https://store.steampowered.com/app/4466940", "one_line_rule": "Return belongings to owners, some lie"},
+  {"name": "Lost But Found", "link": "https://store.steampowered.com//app/3204250/Lost_But_Found/", "one_line_rule": "Sort items and return to passengers, call back"},
+  {"name": "Is This Yours?", "link": "https://apps.apple.com/app/id6744267787", "one_line_rule": "Match customers to items fast, reputation"},
+  {"name": "Claim No. 13", "link": "https://edencompiler.itch.io/claim-no-13", "one_line_rule": "Claims-themed itch game (not opened)"},
+  {"name": "Lost or Found", "link": "https://smashface-games.itch.io/lost-or-found", "one_line_rule": "Lost property itch game (not opened)"},
+  {"name": "Lost & Found: The Boring Game", "link": "https://apps.apple.com/us/app/id6747412520", "one_line_rule": "Lost and found mobile game (listing only)"}]}

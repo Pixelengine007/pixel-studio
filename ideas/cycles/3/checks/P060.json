@@ -1,0 +1,19 @@
+{"id": "P060", "name": "Bee Line",
+ "descriptions": {"premise": "Bee hunting: follow a fed bee to her wild nest", "rule": "Control a bee by drag, swap to a ground chaser and keep sight of her; choose low-and-slow versus high-and-fast flight to avoid losing her", "genre": "tracking / pursuit game with a swap-character mechanic"},
+ "searches": ["follow bee to nest game bee lining fly the bee and chase on foot", "itch.io game track a bee back to hive tracking chasing bee", "(further queries on swap-character bee games, bee hunter Steam games were blocked: the web search budget ran out)"],
+ "closest": [
+  {"name": "Bee Hunting Simulator 2016", "link": "https://littlegrayfieldhouse.itch.io/bee-hunting-simulator-2016", "core_rule": "Track a wild honeybee hive in a random forest by following bee flight lines, the way real bee hunters do", "look": "not described", "same_rule": false, "same_look": false},
+  {"name": "Chasing Bee", "link": "https://spriteless.itch.io/chasing-bee", "core_rule": "2D maze puzzle about chasing and being chased by a bee; barely described, in development", "look": "2D, maze", "same_rule": false, "same_look": false},
+  {"name": "bee line (witchintheshell)", "link": "https://witchintheshell.itch.io/bee-line", "core_rule": "You are a bee finding the right flower for pollen, avoiding wind and enemy bees", "look": "not described", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "The premise (bee lining, following a bee back to her hive) already exists as Bee Hunting Simulator 2016 on itch, where you follow flight lines in a forest to find the nest. Several games are called Bee Line, but they are about flying a bee. The pitch's distinct part is controlling both the bee and a pursuer with a swap and a sight-keeping decision. I did not find that mechanic, but the search was limited by budget.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Bee Hunting Simulator 2016", "link": "https://littlegrayfieldhouse.itch.io/bee-hunting-simulator-2016", "how_ours_differs": "That game is an observation and triangulation hunt (take bearings from bee flight lines in a generated forest). Ours is a real-time chase where you fly the bee yourself, swap, and run after her, with the decision of low-slow versus high-fast flight and the loss of sight. The name Bee Line is shared by unrelated games (flower-collecting bee, nectar orbit) so the title needs changing."},
+ "games_found": [
+  {"name": "Bee Hunting Simulator 2016", "link": "https://littlegrayfieldhouse.itch.io/bee-hunting-simulator-2016", "one_line_rule": "Find a wild hive by following bee flight lines in a random forest"},
+  {"name": "Chasing Bee", "link": "https://spriteless.itch.io/chasing-bee", "one_line_rule": "2D maze puzzle about chasing and being chased, in development"},
+  {"name": "bee line (witchintheshell)", "link": "https://witchintheshell.itch.io/bee-line", "one_line_rule": "Fly a bee to the right flower for pollen, avoid wind and enemy bees"},
+  {"name": "bee line (subzerosquirrel)", "link": "https://subzerosquirrel.itch.io/bee-line", "one_line_rule": "Hold to orbit a flower, release to fly on, collect nectar to fuel flight"},
+  {"name": "Bee Line By Team Sushi", "link": "https://jet-shark.itch.io/beelinebyteamsushi", "one_line_rule": "Found by search; not opened"}
+ ]}

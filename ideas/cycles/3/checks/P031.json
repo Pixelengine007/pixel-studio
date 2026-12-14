@@ -1,0 +1,24 @@
+{"id": "P031", "name": "Warm Bench",
+ "descriptions": {"premise": "a laundromat night shift where you keep a homeless regular warm without drawing the warden", "rule": "toggle machines on/off and a blind: warmth for people vs staying dark to avoid inspection, with more knockers and a sniffing dog", "genre": "stealth-management / moral dilemma shift game"},
+ "searches": [
+  "game laundromat homeless people warmth night shift hide from warden",
+  "itch.io game keep shop lights off hide from inspector while sheltering people at night",
+  "game run laundromat at night shelter homeless from police light attracts attention",
+  "WebFetch: Lights Off, Locks Locked (itch.io)",
+  "WebFetch: Night Shift Laundry comments (itch.io)",
+  "WebFetch: Night Shift (irisekil, itch.io)",
+  "NOTE: the shared web-search budget ran out after 3 searches for this pitch (planned queries for Steam, Papers Please-style shelter games, Global Game Jam and App Store were not run); the finding of nothing close is therefore weaker than the brief asks"],
+ "closest": [
+  {"name": "Lights Off, Locks Locked", "link": "https://cat-in-eight-bytes.itch.io/lights-off-locks-locked", "core_rule": "last person in the office, switch off lights and lock doors before leaving (PICO-8 puzzle adventure)", "look": "PICO-8 retro", "same_rule": false, "same_look": false},
+  {"name": "Night Shift Laundry", "link": "https://bitexstudios.itch.io/night-shift-laundry/comments", "core_rule": "point-and-click tasks in a laundromat with a monster; rules not stated on the page", "look": "not described (only comments read)", "same_rule": false, "same_look": false},
+  {"name": "Night Shift (irisekil)", "link": "https://irisekil.itch.io/nightshift", "core_rule": "late-shift grocery worker restocks shelves and serves odd customers", "look": "2D top-down pixel art, subtle horror", "same_rule": false, "same_look": false}],
+ "case_against": "Night-shift jobs in shops and laundromats are a crowded itch.io theme (Night Shift Laundry, Night Shift, Lights Off Locks Locked, Spin Cycle), and a player could say it is one more of those. None found has the core: switching machines to shelter vulnerable people while a warden is drawn by the light, which is a stealth-versus-care trade. I did not find a game with the warmth-versus-concealment dilemma, but my searches were fewer than the brief asks, so treat nothing found as provisional. Any tapped toggle-and-hide-from-a-sweep game (searchlight, window blinds) would share the mechanics of hiding, which I did not search for properly.",
+ "label": "nothing found",
+ "verdict": "keep",
+ "closest_game": {"name": "Night Shift Laundry", "link": "https://bitexstudios.itch.io/night-shift-laundry/comments", "how_ours_differs": "Shares only the laundromat night-shift setting (horror point-and-click tasks as far as the comments show); Warm Bench's whole decision is dryers on for warmth versus off to look closed while a warden hunts lit shops."},
+ "games_found": [
+  {"name": "Night Shift Laundry", "link": "https://bitexstudios.itch.io/night-shift-laundry/comments", "one_line_rule": "click tasks in a laundromat with a monster and a twist ending"},
+  {"name": "Lights Off, Locks Locked", "link": "https://cat-in-eight-bytes.itch.io/lights-off-locks-locked", "one_line_rule": "switch off lights and lock doors in a PICO-8 office"},
+  {"name": "Night Shift (irisekil)", "link": "https://irisekil.itch.io/nightshift", "one_line_rule": "restock shelves and serve customers on a late grocery shift"},
+  {"name": "Spin Cycle", "link": "https://quinn45.itch.io/spin-cycle", "one_line_rule": "laundromat-titled game seen in search results, not opened"},
+  {"name": "A Pet Shop After Dark", "link": "https://www.tvtropes.org/pmwiki/pmwiki.php/VideoGame/APetShopAfterDark", "one_line_rule": "night-shop horror seen in search results, not opened"}]}

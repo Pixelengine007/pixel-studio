@@ -1,0 +1,20 @@
+{"id": "P052", "name": "Breath Window",
+ "descriptions": {"premise": "Your train goes wherever its one clear frosted window looks; breathe frost clear to choose the route.", "rule": "Swipe to clear one of several windows; the track bends to the station that window shows; weigh passenger demand against coal; frost regrows and passengers contest windows.", "genre": "Route-choosing train management / swipe puzzle"},
+ "searches": ["game train steered by frosted window breathe to clear frost choose destination", "itch.io train game switch track passengers want station swipe window frost", "game steer train by looking out window, track bends toward what window shows, passengers destinations", "wipe fog off window game mechanic steam breath window puzzle game"],
+ "closest": [
+  {"name": "Frostrain 2 (Steam)", "link": "https://store.steampowered.com/app/3690490", "core_rule": "Roguelike deckbuilder; you choose the train's route through a frozen world and manage passengers' happiness.", "look": "Card/management UI", "same_rule": false, "same_look": false},
+  {"name": "Passenger Pickup (itch.io)", "link": "https://adumbpineapple.itch.io/passenger-pickup", "core_rule": "Lay track to reach every stranded passenger and return within budget.", "look": "2D top-down pixel art", "same_rule": false, "same_look": false},
+  {"name": "GMTK21 train (viri-renard)", "link": "https://viri-renard.itch.io/gmtk21", "core_rule": "Connect stations with rails so trains carry colour-matched passengers; switches toggle paths.", "look": "Top-down Mini Metro-style board", "same_rule": false, "same_look": false},
+  {"name": "Switch the Track", "link": "https://fercraft64.itch.io/switch-the-track", "core_rule": "Use switches and signals to route trains to correct destinations.", "look": "2D pixel art", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Choosing which station a train goes to for passenger demand is classic track-switching and Mini Metro-style routing (Switch the Track, the GMTK21 train game, Frostrain's route choosing). Wiping fog or frost off glass is a known gesture in casual games (Window Cleaner and similar). The strongest case is that this is track-switching with a different input. However, the input is the rule: the destination is chosen by what the window shows and frost regrowth, and I found no game that uses a cleared window as the routing control.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Switch the Track", "link": "https://fercraft64.itch.io/switch-the-track", "how_ours_differs": "Switch the Track routes trains by toggling switches and signals; ours routes by which frosted window you clear, with competing frosts, contested windows and a stale yesterday-station window. Decisions are about attention and scarcity of clear view, not about track layout."},
+ "games_found": [
+  {"name": "Frostrain 2", "link": "https://store.steampowered.com/app/3690490", "one_line_rule": "Deckbuilder choosing a frozen train's route and keeping passengers happy."},
+  {"name": "Passenger Pickup", "link": "https://adumbpineapple.itch.io/passenger-pickup", "one_line_rule": "Place tracks to collect stranded passengers within budget."},
+  {"name": "GMTK21 train game", "link": "https://viri-renard.itch.io/gmtk21", "one_line_rule": "Rails and switches to carry colour-matched passengers."},
+  {"name": "Switch the Track", "link": "https://fercraft64.itch.io/switch-the-track", "one_line_rule": "Switches and signals route trains to destinations."},
+  {"name": "Window Cleaner", "link": "https://flunch1314.itch.io/window-cleaner", "one_line_rule": "Wipe a window clean (seen in search results, not opened)."}
+ ]}

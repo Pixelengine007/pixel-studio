@@ -1,0 +1,20 @@
+{"id": "P032", "name": "Roof Light",
+ "descriptions": {"premise": "a taxi driver whose lit roof sign draws hailing crowds; passed-by hailers turn angry; a rival cab steals fares; pub closing time",
+  "rule": "tap to toggle a lure (roof light) on or off while auto-driving along a kerb; more light = more choices but more angry rejects",
+  "genre": "one-tap arcade driving / taxi fare-collecting"},
+ "searches": ["taxi game roof light on off hailing passengers angry if passed", "itch.io taxi driver game toggle taxi sign pick up fares crowd hailing", "cab driver mobile game rival taxi steals passengers closing time pubs", "Poki CrazyGames taxi game pick up passengers street hailing", "game where taxi light toggles to attract customers risk angry crowd arcade driving"],
+ "search_note": "Search budget ran out after about 14 queries (fewer than the 10-17 per pitch the brief asks for; the fifth query here was the last one for this pitch). YouTube, Google Play and Flashpoint were not searched specifically. Result is less thorough than the brief wants; a rerun is advisable.",
+ "closest": [
+  {"name": "Crazy Taxi", "link": "https://Wikipedia.com/wiki/Crazy_Taxi", "core_rule": "Steer a cab to hailing customers in a city, deliver fast for tips; you choose which customer to grab", "look": "3D arcade, bright", "same_rule": false, "same_look": false},
+  {"name": "City Cab Rush (Poki)", "link": "https://poki.com/en/g/city-cab-rush", "core_rule": "Pick up passengers and drop off before time runs out; upgrade capacity; steer with arrows", "look": "colourful low-poly city", "same_rule": false, "same_look": false},
+  {"name": "Whiplash Taxi Co+", "link": "https://tommulgrew.itch.io/whiplash-taxi-co-plus", "core_rule": "Steer to passengers marked by arrows, drive to destination and stop, as many as possible in 5 minutes", "look": "3D with pixel art, retro (Pico-8 port)", "same_rule": false, "same_look": false}],
+ "case_against": "Taxi hailing and picking fares from a crowd is a very well-worn premise (Crazy Taxi, many Poki/CrazyGames taxi games, itch taxi jam games). A player already knows 'taxi + hailers + choose which fare'. The strongest case it exists: any taxi pick-up game already has the decision of which hailers to take. But in those games the player steers and the choice is by where you drive; none found uses a single toggle of the lure itself where the sign both draws and angers the crowd, and none found with passed hailers turning hostile. No search hit matched the toggle rule.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Crazy Taxi", "link": "https://Wikipedia.com/wiki/Crazy_Taxi", "how_ours_differs": "Crazy Taxi is steering to picked customers for speed; ours is one tap toggling a lure that draws a crowd and risks anger from those passed by, so the decision is when to be visible, not where to steer."},
+ "games_found": [
+  {"name": "Crazy Taxi", "link": "https://Wikipedia.com/wiki/Crazy_Taxi", "one_line_rule": "Arcade cab driving: grab customers and deliver them fast"},
+  {"name": "City Cab Rush", "link": "https://poki.com/en/g/city-cab-rush", "one_line_rule": "Pick up passengers, drop off before time ends, upgrade capacity"},
+  {"name": "Whiplash Taxi Co+", "link": "https://tommulgrew.itch.io/whiplash-taxi-co-plus", "one_line_rule": "Pixel-look 3D taxi: pick up marked passengers and deliver in 5 minutes"},
+  {"name": "Taxi night shift (itch)", "link": "https://a-normal-mate.itch.io/taxi-night-shift", "one_line_rule": "Taxi game on itch.io (not opened; rule not checked)"},
+  {"name": "Taxi Driver (Steam, Taxi)", "link": "https://store.steampowered.com/app/315550/Taxi", "one_line_rule": "Taxi driving game on Steam (not opened; rule not checked)"}]}

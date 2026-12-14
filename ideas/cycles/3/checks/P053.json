@@ -1,0 +1,17 @@
+{"id": "P053", "name": "Seed Envelopes",
+ "descriptions": {"premise": "A gardener saving seed in labelled envelopes and sowing an allotment, with cross-pollinated mixed seeds", "rule": "Sort items by look into labelled bins; spend a resource now for score or hold it for a bigger payoff next round; neighbours mix traits", "genre": "cozy sorting puzzle crossed with a garden resource-management game"},
+ "searches": ["seed saving game sort seeds into envelopes plant or keep for next year", "gardening game cross-pollination seeds mixed parents sorting allotment itch.io", "seed packet sorting puzzle game mobile garden save seeds next season", "game plant seeds or save seeds trade-off score now versus bigger harvest later heirloom cross-pollination sorting", "Steam game seed saving breeding plants cross-pollination hybrids cozy garden"],
+ "closest": [
+  {"name": "Inheritopia", "link": "https://vincentwilliamrodriguez.itch.io/inheritopia", "core_rule": "Turn-based: breed sunflowers by Mendelian inheritance, choosing which plants to cross or self-pollinate to survive events", "look": "Krita-drawn magical garden, desktop, keyboard and mouse", "same_rule": false, "same_look": false},
+  {"name": "Seed Shop Tidy Up", "link": "https://www.keengamer.com/games/seed-shop-tidy-up/", "core_rule": "Return scattered seed packets and plants to the right shelf by name, illustration and colour", "look": "First-person 3D cozy shop", "same_rule": false, "same_look": false},
+  {"name": "Seed Scramble", "link": "https://ros-dev.itch.io/seed-scramble", "core_rule": "Match rows and columns of plants for points before a bird steals the seeds", "look": "Cute pixel art, mouse puzzle", "same_rule": false, "same_look": false}],
+ "case_against": "Sorting seeds into bins exists (Seed Shop Tidy Up, Garden Sort apps), and cross-pollination as a player decision exists in Inheritopia and EvoSprout-type breeding games. A reviewer could say it is a seed sorter plus a breeding sim. But none found combine a plant-now-for-score versus keep-for-bigger-crop-later saving dilemma with sorting hybrids by look under a drag-to-envelope control, and none are portrait phone pixel games with that loop.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Inheritopia", "link": "https://vincentwilliamrodriguez.itch.io/inheritopia", "how_ours_differs": "Inheritopia is genetics-puzzle breeding with Punnett squares, turn based, to survive calamities. Ours is a drag-sort by appearance with a spend-now versus save-for-next-year tension and pest pressure on stored envelopes; no genetics reasoning, different controls and decisions."},
+ "games_found": [
+  {"name": "Inheritopia", "link": "https://vincentwilliamrodriguez.itch.io/inheritopia", "one_line_rule": "Breed sunflowers by cross or self pollination to survive events"},
+  {"name": "Seed Shop Tidy Up", "link": "https://www.keengamer.com/games/seed-shop-tidy-up/", "one_line_rule": "Sort seed packets and plants onto the correct shelves"},
+  {"name": "Seed Scramble", "link": "https://ros-dev.itch.io/seed-scramble", "one_line_rule": "Match rows of plants for score before a bird steals seeds"},
+  {"name": "EvoSprout", "link": "https://store.steampowered.com/app/4193840/EvoSprout", "one_line_rule": "Relaxed top-down farm with crop cross-breeding and yield analysis"},
+  {"name": "Garden Sort", "link": "https://apps.apple.com/us/app/-/id1670343288", "one_line_rule": "Mobile sorting puzzle with garden theme"}]}

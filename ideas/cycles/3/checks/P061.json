@@ -1,0 +1,18 @@
+{"id": "P061", "name": "No Running",
+ "descriptions": {"premise": "A museum guard returns an escaped painted child to his canvas", "rule": "Drag to walk after a fleeing target, with three hurried strides as a limited speed boost; cut him off by route choice", "genre": "top-down pursuit / chase with a limited sprint resource"},
+ "searches": ["game guards cannot run chase painted child museum painting escaped", "museum night guard game chase escaped painting character walk only limited sprint", "(further queries on walk-don't-run chase rules and Global Game Jam museum games were blocked: the web search budget ran out)"],
+ "closest": [
+  {"name": "Art of Stealth", "link": "https://tdtnguyen.itch.io/art-of-stealth", "core_rule": "You are a sentient painting escaping a museum by stealth, evading guards", "look": "not described", "same_rule": false, "same_look": false},
+  {"name": "Art Guard", "link": "https://maidnmate.itch.io/art-guard", "core_rule": "Two-player museum chase: a robber steals paintings, a guard tracks and stops them, with abilities", "look": "top-down minimalist, Unity", "same_rule": false, "same_look": false},
+  {"name": "art thief (CalArts)", "link": "https://calarts-gamemakers.itch.io/art-thief", "core_rule": "Found by search, not opened: art theft in a museum", "look": "unknown", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Museum games where paintings come alive, or where a guard chases a thief, exist (Art of Stealth reverses the roles, Art Guard is a guard-chaser duel). A chase with a limited sprint resource is a very general rule. Nothing found combines a guard who may not run, three limited hurried strides, a painted child and drying paint. Search coverage was limited by the search budget.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Art Guard", "link": "https://maidnmate.itch.io/art-guard", "how_ours_differs": "Art Guard is a two-player competitive hunt for a robber in a random museum with gadget abilities. Ours is a solo pursuit of a painted child under a self-imposed no-running rule, with route-cutting and three strides. Art of Stealth has the painting as the player fleeing guards, the reverse of ours."},
+ "games_found": [
+  {"name": "Art Guard", "link": "https://maidnmate.itch.io/art-guard", "one_line_rule": "1-2 player museum chase between a robber and a guard with abilities"},
+  {"name": "Art of Stealth", "link": "https://tdtnguyen.itch.io/art-of-stealth", "one_line_rule": "A painting sneaks past guards to escape a museum"},
+  {"name": "art thief", "link": "https://calarts-gamemakers.itch.io/art-thief", "one_line_rule": "Found by search, not opened: art theft in a museum"},
+  {"name": "mad rush museum", "link": "https://purplotl.itch.io/mad-rush-museum", "one_line_rule": "Found by search, not opened"}
+ ]}

@@ -1,0 +1,17 @@
+{"id": "P010", "name": "Cold Room",
+ "descriptions": {"premise": "swat one fat fly among hanging beef carcasses in a cold store", "rule": "tap to swat a moving fly; trade door-open light against rising temperature, or hunt by sound in the dark; later torch beam aimed by thumb", "genre": "fly-swatting reflex game with light/stealth trade-off"},
+ "searches": ["swat fly game cold storage meat locker dark flashlight", "itch.io fly swatter game hunt by sound in the dark", "fly swatting game butcher hanging beef carcasses fly", "kill the fly in the dark game audio only swat mobile app buzzing", "Steam game swat the fly in the dark room open door light heat jam (not run: budget exhausted)"],
+ "closest": [
+  {"name": "fly swatter (ibbmakesgames)", "link": "https://ibbmakesgames.itch.io/fly-swatter", "core_rule": "whack flies with mouse before they get past you, high score", "look": "pixel art bedroom", "same_rule": false, "same_look": false},
+  {"name": "Swatted (foulstack)", "link": "https://foulstack.itch.io/swatted", "core_rule": "flies head for a cupcake; strike at timed audio cues", "look": "unclear", "same_rule": false, "same_look": false},
+  {"name": "FlySwat (App Store)", "link": "https://apps.apple.com/bb/app/flyswat/id1434239694", "core_rule": "swat all flies, avoid same-colour flies and wasps, night setting", "look": "unclear", "same_rule": false, "same_look": false}],
+ "case_against": "Tap-to-swat fly games are extremely common (many App Store and itch titles: Whack A Fly, Fly Smash, Buzz Slayer, Where's that Fly?), and Swatted even uses audio cues to time swats. The core swat tap is the same. But no result combined one fly, a cold-store setting with a door/temperature/light trade-off, and hunting by sound in the dark. Only 4 searches ran and 3 pages opened (budget ran out).",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Swatted (foulstack)", "link": "https://foulstack.itch.io/swatted", "how_ours_differs": "Swatted is timed striking at audio cues to protect cupcakes; ours is one roaming fly, with a door/light versus temperature decision, a sound-only dark mode and a late torch-aiming phase."},
+ "games_found": [
+  {"name": "fly swatter", "link": "https://ibbmakesgames.itch.io/fly-swatter", "one_line_rule": "whack flies and wasps defending a bedroom for high score"},
+  {"name": "Swatted", "link": "https://foulstack.itch.io/swatted", "one_line_rule": "swat flies at audio-cued moments to save cupcakes"},
+  {"name": "FlySwat", "link": "https://apps.apple.com/bb/app/flyswat/id1434239694", "one_line_rule": "swat flies at night, avoid wasps and same-colour flies"},
+  {"name": "Where's that Fly?", "link": "https://apps.apple.com/vg/app/wheres-that-fly/id880559710", "one_line_rule": "AR game: tilt device and squash bugs by sound and marker"},
+  {"name": "Dark Echo", "link": "https://apps.apple.com/us/app/id951177560", "one_line_rule": "sound-based navigation in the dark (seen in search results only)"}]}

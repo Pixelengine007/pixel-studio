@@ -1,0 +1,21 @@
+{"id": "P016", "name": "Mist Duel",
+ "descriptions": {"premise": "Two mushroom pickers whose breath is mist that hides them and uncovers the rival's patch",
+  "rule": "Hold to exhale mist that rolls toward the rival, hiding you and clearing his side; breath is limited; an owl punishes whoever is exposed longest",
+  "genre": "1v1 fog-of-war foraging duel"},
+ "searches": ["breath mist hides you reveals opponent 2 player mushroom picking game owl",
+  "itch.io fog of war duel game mist spreads toward opponent forage mushrooms",
+  "game where you exhale smoke or mist as cover versus rival mushroom hunters, Google Play",
+  "itch.io 2 player game mist fog spreads hides player reveals other hold to breathe"],
+ "closest": [
+  {"name": "The fog is coming", "link": "https://connery0.itch.io/the-fog-is-coming", "core_rule": "You are the fog: click to expand it, but soldiers' vision destroys it", "look": "Kenney assets, tile grid, purple darkness", "same_rule": false, "same_look": false},
+  {"name": "Fogged Up", "link": "https://joeni.itch.io/fogged-up", "core_rule": "Breath fogs goggles; work only while holding breath", "look": "Worker in oversized suit, eerie", "same_rule": false, "same_look": false},
+  {"name": "Shroom (bene-labs)", "link": "https://bene-labs.itch.io/shroom", "core_rule": "Appeared in a mushroom search; not opened", "look": "unknown", "same_rule": false, "same_look": false}],
+ "case_against": "Fog as a mechanic is common (The fog is coming, Fogged Up) and mushroom foraging games and board games exist (Fungi, Morels). No game found has breath-mist as a two-sided cover/reveal tool in a versus pick-up race. Only 4 queries were run (budget ran out; brief expects 10 to 17) and no page for a direct match was opened, so a closer fog-of-war duel may exist unseen.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "The fog is coming", "link": "https://connery0.itch.io/the-fog-is-coming", "how_ours_differs": "That game is a single-player fog-expansion puzzle against vision; ours is a symmetric duel where one breath both shields you and strips your rival's cover, under owl pressure."},
+ "games_found": [
+  {"name": "The fog is coming", "link": "https://connery0.itch.io/the-fog-is-coming", "one_line_rule": "Expand fog on a grid while soldiers' vision destroys it."},
+  {"name": "Fogged Up", "link": "https://joeni.itch.io/fogged-up", "one_line_rule": "Hold breath to work while goggles fog."},
+  {"name": "Fungi (board game)", "link": "https://www.board-game.co.uk/fungi-review/", "one_line_rule": "Mushroom-collecting card game."},
+  {"name": "Shroom", "link": "https://bene-labs.itch.io/shroom", "one_line_rule": "Mushroom game seen in results, not opened."}]}

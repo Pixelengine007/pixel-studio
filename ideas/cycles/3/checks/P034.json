@@ -1,0 +1,21 @@
+{"id": "P034", "name": "Still Tray",
+ "descriptions": {"premise": "a delivery person walks a wobbling stack of parcels up a path to a customer who keeps turning round",
+  "rule": "hold to walk, release to freeze when the watcher turns; steer a swaying balance with thumb tilt; choose noisy gravel or a quiet but wobblier verge",
+  "genre": "stealth-balance / red-light-green-light carrying game"},
+ "searches": ["game carry stack of parcels walk freeze when customer turns around red light green light balance", "itch.io delivery balancing tower of boxes sneak behind watcher stack wobbles", "Squid Game red light green light style game balancing stack of items on tray while moving", "waiter balance tray mobile game tilt hold to walk release to stop stack of plates", "Steam game sneak carry tower of boxes while shopkeeper watches stop moving when he turns"],
+ "search_note": "Search budget ran out after about 14 queries across the batch (fewer than the 10-17 per pitch the brief asks for). YouTube, Google Play, Flashpoint, Ludum Dare and Global Game Jam were not searched specifically. A rerun with more searches is advisable.",
+ "closest": [
+  {"name": "Waiter Rush (App Store)", "link": "https://apps.apple.com/us/app/waiter-rush-free-run-faster-keep-the-balance-dont/id1071329447", "core_rule": "Carry a tray of bottles while running and keep balance by pressing parts of the screen; speed rewarded", "look": "not described", "same_rule": false, "same_look": false},
+  {"name": "Parcel Panic (itch)", "link": "https://polar8e2.itch.io/parcel-panic", "core_rule": "Collect parcels from a conveyor and deliver to matching customers", "look": "not described", "same_rule": false, "same_look": false},
+  {"name": "Red Light Green Light (Squid Game, many versions)", "link": "https://play.unity.com/es/games/a8e99bf5-54a2-4f23-931e-b2721b2b9bd1/squid-game-red-light-green-light", "core_rule": "Move while the watcher faces away, stop when he turns", "look": "3D", "same_rule": false, "same_look": false}],
+ "case_against": "Each half exists: the freeze-when-watched rule (Statues/Red Light Green Light, many Roblox and Unity versions) and tray-balancing while walking (Waiter Rush, Balanced Diets, Waiter Tray, Woozy Waiter, Hold the Plates). The strongest case: a player who knows both would see 'red light green light with a wobbling tray' as a mashup. I did not find a single game that combines them with a surface-dependent sway choice (noisy gravel vs quiet wobblier grass) and a second watcher, but the search was thin.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Waiter Rush", "link": "https://apps.apple.com/us/app/waiter-rush-free-run-faster-keep-the-balance-dont/id1071329447", "how_ours_differs": "Waiter Rush is a runner where you balance a tray against terrain; ours is a stop-and-go stealth walk where the decisions are when to freeze for the watcher and which surface trades noise against sway."},
+ "games_found": [
+  {"name": "Waiter Rush", "link": "https://apps.apple.com/us/app/waiter-rush-free-run-faster-keep-the-balance-dont/id1071329447", "one_line_rule": "Run with a tray of bottles, balance by tapping screen parts"},
+  {"name": "Balanced Diets", "link": "https://kevinmcenroe.itch.io/balanced-diets", "one_line_rule": "Itch balancing game (not opened; rule not checked)"},
+  {"name": "Waiter Tray", "link": "https://chastri-games.itch.io/waiter-tray", "one_line_rule": "Itch tray-carrying game (not opened; rule not checked)"},
+  {"name": "Woozy Waiter", "link": "https://kiz10.com/woozy-waiter", "one_line_rule": "Browser waiter balancing game (not opened)"},
+  {"name": "Parcel Panic", "link": "https://polar8e2.itch.io/parcel-panic", "one_line_rule": "Match parcels to numbered customers"},
+  {"name": "Statues (game)", "link": "https://www.Wikipedia.com/wiki/Statues_(game)", "one_line_rule": "Children's game: move while the watcher faces away, freeze when he turns"}]}

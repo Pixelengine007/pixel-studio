@@ -1,0 +1,18 @@
+{"id": "P025", "name": "Bad Carcass",
+ "descriptions": {"premise": "Find the one spoiled side of beef hanging on a market rail before opening time", "rule": "Probe a hidden-target with a proximity (hot/cold) smell gauge; pay time to probe or destroy a good item to confirm; drifting draughts distort the gauge", "genre": "Hidden-object / proximity-search deduction puzzle"},
+ "searches": ["game find the spoiled meat carcass butcher sniff smell gauge", "itch.io game find the rotten one among hanging meat smell hot cold", "\"mystery meat\" jarednovy itch.io game", "Steam game butcher shop inspector find spoiled meat deduction", "mobile game smell detective sniff hot-cold find the rotten item flies hint", "Steam Meat Market game inspect carcasses cold storage find tainted (not run: search budget exhausted)"],
+ "closest": [
+  {"name": "mystery meat (jarednovy)", "link": "https://jarednovy.itch.io/mystery-meat", "core_rule": "Walk a meat factory and photograph suspicious activity to build a case", "look": "First-person dark gritty 3D", "same_rule": false, "same_look": false},
+  {"name": "Food Inspector Simulator", "link": "https://gg.deals/game/food-inspector-simulator/", "core_rule": "Search kitchens and fridges for health violations, then decide fines or bribes", "look": "First-person 3D sim", "same_rule": false, "same_look": false},
+  {"name": "What's That Smell (card game app)", "link": "https://apps.apple.com/us/app/-/id1383653441", "core_rule": "Guess scents on cards; party game", "look": "Card game with companion app", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Meat-inspection themes exist (Food Inspector Simulator, mystery meat) and generic hot/cold hidden-object searches are common, so the proximity-gauge search is not new in principle. But none found pairs a smell gauge on a row of carcasses with a destroy-to-confirm cost and drifting-draught distortion. Only 6 of the intended 10 to 17 searches were run because the shared search budget ran out; thoroughness is limited (no Poki/CrazyGames/Flashpoint/YouTube hits checked).",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Food Inspector Simulator", "link": "https://gg.deals/game/food-inspector-simulator/", "how_ours_differs": "That is a first-person 3D inspection sim with tools and bribes; ours is a tap-to-sniff gradient search with a costly confirm action and a drifting signal."},
+ "games_found": [
+  {"name": "mystery meat (jarednovy)", "link": "https://jarednovy.itch.io/mystery-meat", "one_line_rule": "Photograph suspicious activity in a meat factory to build a case"},
+  {"name": "Food Inspector Simulator", "link": "https://gg.deals/game/food-inspector-simulator/", "one_line_rule": "Search premises for health violations and decide their fate"},
+  {"name": "Meat Market", "link": "https://store.steampowered.com/app/3609610/Meat_Market/", "one_line_rule": "Run a butcher shop for zombie customers, butchering bodies into products"},
+  {"name": "What's That Smell", "link": "https://apps.apple.com/us/app/-/id1383653441", "one_line_rule": "Party card game: guess the scent on each card"}
+ ]}

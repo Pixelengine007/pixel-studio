@@ -1,0 +1,16 @@
+{"id": "P022", "name": "Button Tin",
+ "descriptions": {"premise": "A grandmother's cardigan-mending table with a button tin that is never refilled, grandchildren ordering and a magpie stealing buttons", "rule": "Drag matching buttons from a finite shared supply onto empty buttonholes; settle for odd match for half points or wait for a match", "genre": "Casual drag-and-match / supply-management puzzle"},
+ "searches": ["sew matching buttons onto cardigans game", "itch.io button sorting game drag buttons onto clothes limited supply matching", "[blocked: search budget exhausted] knitting game cardigan buttons deadline grandmother customers", "[blocked] tailor shop game sew buttons drag buttons tin Steam", "[blocked] game jam sewing buttons magpie steals shiny button"],
+ "closest": [
+  {"name": "Button Sort: Merge Color Match", "link": "https://apps.apple.com/us/app/-/id6761171009", "core_rule": "Tap a button, place it elsewhere to sort by color and clear space before running out of room", "look": "Bright, colorful buttons forming pictures", "same_rule": false, "same_look": false},
+  {"name": "Button Dragger", "link": "https://rawg.io/games/button-dragger", "core_rule": "Drag falling buttons to keep them from touching the ground", "look": "Not described", "same_rule": false, "same_look": false},
+  {"name": "Coats & Hats", "link": "https://weheartgames.itch.io/coats-and-hats", "core_rule": "Tiny card game: group three same-colour coats or hats on a rack", "look": "Hand-drawn, colourful", "same_rule": false, "same_look": false}],
+ "case_against": "Colour-matching and sorting with limited space is a crowded mobile genre (Button Sort, the sort-puzzle family), and drag-to-match is generic. The strongest case is that this is a themed sort puzzle. I did not find a game with sewing buttons onto garments from a finite shared tin, deadlines from relatives and a stealing magpie. Search was limited: the shared search budget ran out after 2 queries for this pitch, so Steam, Google Play, Poki, CrazyGames, jams and YouTube were not covered and this is not an exhaustive check.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Button Sort: Merge Color Match", "link": "https://apps.apple.com/us/app/-/id6761171009", "how_ours_differs": "Button Sort is colour sorting for space with pictures as reward; Button Tin adds a never-refilled shared supply, half-point odd-button compromises, deadlines and a thief, so the player decides what to waste."},
+ "games_found": [
+  {"name": "Button Sort: Merge Color Match", "link": "https://apps.apple.com/us/app/-/id6761171009", "one_line_rule": "Sort buttons by colour without running out of space."},
+  {"name": "Button Dragger", "link": "https://rawg.io/games/button-dragger", "one_line_rule": "Drag falling buttons so none hits the ground."},
+  {"name": "Coats & Hats", "link": "https://weheartgames.itch.io/coats-and-hats", "one_line_rule": "Two-player card game of grouping same-colour coats and hats."},
+  {"name": "Shelf Sorting Game", "link": "https://iamtehcrispy.itch.io/shelf-sorting-game", "one_line_rule": "Sorting items onto shelves (seen in results, not opened)."}]}

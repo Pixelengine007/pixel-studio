@@ -1,0 +1,21 @@
+{"id": "P003", "name": "Sledge Drop",
+ "descriptions": {"premise": "sledge downhill delivering parcels to houses while kids throw snowballs", "rule": "steer a sledge, tap a house to toss the top parcel of an unstable stack, brake or keep speed for jumps", "genre": "Paperboy-style delivery / downhill arcade"},
+ "searches": ["sledge downhill delivering parcels game throw packages to houses", "sled delivery game snowballs throw presents to houses while sledding mobile", "itch.io sledge delivery game throw gifts at houses downhill", "Paperboy style game sled Christmas delivery steer downhill toss presents", "Poki CrazyGames sled game deliver presents snowball kids", "YouTube sledding delivery game throw newspapers parcels houses downhill snow", "sledding game stack of parcels on sled tilt steer toss snowball hit stack falls (NOT RUN: web search budget used up)"],
+ "searches_note": "Only 6 searches ran for this pitch (fewer than the 10-17 asked) because the shared per-turn web search budget ran out; Steam, Google Play and App Store were not searched by name for this pitch.",
+ "closest": [
+  {"name": "Package Toss", "link": "https://kettemakesgames.itch.io/package-toss", "core_rule": "Drive a delivery truck on an endless course and toss limited packages at houses beside the road; hold mouse to aim, release to drop.", "look": "2D pixel art, minimal", "same_rule": false, "same_look": false},
+  {"name": "Downhill Delivery", "link": "https://extrastrawberryfrog.itch.io/downhill-delivery", "core_rule": "Ski courier delivers a pile of packages in the alps against the clock; WASD move/rotate/jump.", "look": "3D models and 2D sprites", "same_rule": false, "same_look": false},
+  {"name": "Gift Run", "link": "https://radiant-realms.itch.io/gift-run", "core_rule": "Paperboy-style: Santa on a horse throws gifts on doorsteps of Nice houses, dodging obstacles.", "look": "retro isometric 3D", "same_rule": false, "same_look": false}],
+ "case_against": "Throwing items at houses from a moving vehicle is the Paperboy rule, and Package Toss already does it with pixel art and limited parcels; Downhill Delivery has a snow-slope courier with a pile of packages. Many itch Santa-delivery games exist. What I did not find in any page I opened: a loose stack on your lap that snowballs knock sideways, a brake-or-speed trade between careful drops and jumps, or a pond that cracks under heavy stacks.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Package Toss", "link": "https://kettemakesgames.itch.io/package-toss", "how_ours_differs": "Package Toss is a truck with a fixed aim-and-drop throw at roadside houses. Ours is a downhill sledge with a physical, shiftable stack, snowball hits, speed-versus-careful-drop choices and jumps; the core throw-at-houses idea is shared, so the twist (the unstable stack and brake/speed trade) carries the originality."},
+ "games_found": [
+  {"name": "Package Toss", "link": "https://kettemakesgames.itch.io/package-toss", "one_line_rule": "Truck on endless road, aim and toss limited packages at houses."},
+  {"name": "Downhill Delivery", "link": "https://extrastrawberryfrog.itch.io/downhill-delivery", "one_line_rule": "Ski courier delivers a pile of packages in the alps against the clock."},
+  {"name": "Gift Run", "link": "https://radiant-realms.itch.io/gift-run", "one_line_rule": "Santa on horse, Paperboy-style gift throwing at Nice houses."},
+  {"name": "Christmas Delivery", "link": "https://mattabulous.itch.io/christmas-delivery", "one_line_rule": "Christmas gift delivery game (not opened)."},
+  {"name": "Santa Rush", "link": "https://ally-maraza.itch.io/santa-rush", "one_line_rule": "Santa delivery rush (not opened)."},
+  {"name": "Sleigh Surfer", "link": "https://mav-dev.itch.io/sleigh-surfer", "one_line_rule": "Sleigh downhill game (not opened)."},
+  {"name": "Santa Dash", "link": "https://skaterdee.itch.io/santa-dash", "one_line_rule": "Santa running/delivery (not opened)."},
+  {"name": "Winter Is Present", "link": "https://danieltoillion.itch.io/winter-is-present", "one_line_rule": "Winter gift game (not opened)."}]}

@@ -1,0 +1,16 @@
+{"id": "P054", "name": "Hat Hop",
+ "descriptions": {"premise": "A windblown woolly hat gliding from head to head through a crowd back to its owner", "rule": "Tilt to glide, landing on a head gives a new launch; pick which head (height versus safety) under changing conditions (wet, umbrellas)", "genre": "one-thumb glide/bounce arcade launcher"},
+ "searches": ["hat blown off glide from head to head game", "bounce on heads of crowd glide game tilt hat landing on people's heads itch.io", "glider launcher game bounce off characters gain height physics mobile hop between heads", "Poki CrazyGames glide game hat wind crowd umbrella bounce", "Chapeau game hat head jumping Ludum Dare hat flying from person to person"],
+ "closest": [
+  {"name": "Chapeau", "link": "https://indiegamesplus.com/chapeau-review/", "core_rule": "You are a hat dashing and gliding through the air to land on as many heads as possible; each landing gives momentum toward the next; hitting the ground ends the run", "look": "Silly hats, parks and streets inspired by Austrian city centres, multiplayer", "same_rule": true, "same_look": false},
+  {"name": "Like a Hat in the Wind", "link": "https://denzel27.itch.io/the-hat", "core_rule": "Hold to blow the hat upward, release to drop, keep it up away from funfair dangers", "look": "2D side-scroller", "same_rule": false, "same_look": false},
+  {"name": "Bop n' Bounce", "link": "https://skeeeth.itch.io/bop-and-bounce", "core_rule": "Fast-fall onto platforms to bounce higher, endless runner", "look": "2D candy palette", "same_rule": false, "same_look": false}],
+ "case_against": "Chapeau already is a hat gliding and landing on heads for momentum to the next head, a very close core loop. Ours differs in single-thumb tilt control, a rescue goal back to one owner, the choice between tall and short heads, and wet-wool and umbrella conditions, but the base action is the same. Chapeau is a multiplayer PC/Switch score-chaser, not a one-thumb phone game with a destination.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Chapeau", "link": "https://indiegamesplus.com/chapeau-review/", "how_ours_differs": "Chapeau is an endless multiplayer score run on PC/Switch. Ours has a rescue destination, one thumb tilt, per-head risk choice (tall dad versus child), and state changes (wet hat cannot glide upward, umbrellas bounce it away) that change route decisions. The core land-on-heads glide is shared, so the twist must carry it."},
+ "games_found": [
+  {"name": "Chapeau", "link": "https://indiegamesplus.com/chapeau-review/", "one_line_rule": "A hat glides and lands on heads for score and momentum"},
+  {"name": "Like a Hat in the Wind", "link": "https://denzel27.itch.io/the-hat", "one_line_rule": "Hold to blow a hat upward, avoid funfair dangers"},
+  {"name": "Bop n' Bounce", "link": "https://skeeeth.itch.io/bop-and-bounce", "one_line_rule": "Fast-fall onto platforms to bounce higher"},
+  {"name": "Cool Hat Mr. Hat (LD40)", "link": "https://ludum-dare.foon.uk/games/40/57812", "one_line_rule": "Ludum Dare 40 hat-themed jam entry, rules not checked"}]}

@@ -1,0 +1,19 @@
+{"id": "P058", "name": "Runaway Stops",
+ "descriptions": {"premise": "Tram stops with legs run off; you drive and shepherd them back to waiting passengers", "rule": "Ring bell to scare stops away, stay silent to make them follow; drive past to drag a stop or halt to board and lose it", "genre": "herding/steering arcade (vehicle drives and herds animal-like objects)"},
+ "searches": ["game tram stops run away herd bus stops following vehicle", "itch.io bus stop creatures with legs game passengers waiting drive", "game lure bus stops follow tram bell scare stops away passengers", "(further planned searches on Poki/CrazyGames, App Store, YouTube, Ludum Dare, Global Game Jam were blocked: shared web search budget ran out after 6 searches for this batch)"],
+ "closest": [
+  {"name": "Tramway (greatascabbage)", "link": "https://greatascabbage.itch.io/tramway", "core_rule": "Ticket-inspector document-checking on a tram", "look": "3D Unity", "same_rule": false, "same_look": false},
+  {"name": "Autumn Express (jaredn)", "link": "https://jaredn.itch.io/autumnexpress/comments", "core_rule": "Tram door opens only when stopped at a stop; passengers board", "look": "Not described", "same_rule": false, "same_look": false},
+  {"name": "bus (boogs)", "link": "https://boogs.itch.io/bus", "core_rule": "Walk around bus stops and talk to waiting people; no real gameplay", "look": "Minimal 3D/low-fi", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Strongest case it exists: tram/bus themed games and bus-stop waiting games exist (Autumn Express, Tramway, Desert Bus-likes), and herding games (sheep/animals) are common, so a generic 'drive and herd' rule is familiar. I did not find any game where bus or tram stops themselves are animate creatures that flee or follow the vehicle. The tram/bus games found have different rules (inspection, boarding, waiting). Search was thin (3 queries, 3 pages opened) as the shared budget ran out; Poki/CrazyGames, App Store and YouTube unchecked, so 'nothing found' is a moderate confidence result.",
+ "label": "same premise, different core rule (nothing found with living stops)",
+ "verdict": "keep",
+ "closest_game": {"name": "Autumn Express", "link": "https://jaredn.itch.io/autumnexpress/comments", "how_ours_differs": "Theirs is a tram driving/boarding game where the stop is fixed scenery; ours makes the stops mobile creatures you herd with bell and driving, deciding between dragging a stop and boarding its crowd."},
+ "games_found": [
+  {"name": "Autumn Express", "link": "https://jaredn.itch.io/autumnexpress/comments", "one_line_rule": "Tram doors open only when stopped at a stop"},
+  {"name": "Tramway", "link": "https://greatascabbage.itch.io/tramway", "one_line_rule": "Inspect tickets, eject wrong passengers"},
+  {"name": "bus", "link": "https://boogs.itch.io/bus", "one_line_rule": "Walk around bus stops chatting with waiters"},
+  {"name": "Tram Simulator", "link": "https://milkmushrooms.itch.io/tram-simulator", "one_line_rule": "Drive a tram (not opened)"},
+  {"name": "How Am I Still Waiting For The Bus?", "link": "https://thegrumpygamedev.itch.io/how-am-i-still-waiting-for-the-bus", "one_line_rule": "Waiting-for-bus game (not opened)"}
+ ]}

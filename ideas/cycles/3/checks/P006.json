@@ -1,0 +1,17 @@
+{"id": "P006", "name": "Night Depot",
+ "descriptions": {"premise": "Trams leave their rails at night to graze; round them up on foot with a lantern and whistle", "rule": "Walk near a herd: they back away from the lantern and follow a whistle; steer the group through streets, avoid trapping them in alleys", "genre": "top-down herding / flocking arcade"},
+ "searches": ["game herd trams at night lantern whistle round up", "herding game vehicles instead of sheep cars buses herd shepherd", "itch.io herding game trams", "Steam game herd cars like sheep sheepdog traffic herd buses trains", "game where you herd runaway trains OR trams OR buses with a whistle", "Ludum Dare OR Global Game Jam herding game herd cars OR trucks OR robots OR umbrellas", "Steam herding game nontraditional herd animals vehicles lantern night herd", "Herdling Herding Hounds Sheepherds vehicles (not run: search budget used up)"],
+ "closest": [
+  {"name": "Cat'le Herdin'", "link": "https://droei.itch.io/catle-herdin", "core_rule": "Mouse-driven water gun repels cats, catnip bomb attracts them; herd to a plaza before the clock runs out", "look": "2D pixel art, cowboy theme", "same_rule": true, "same_look": false},
+  {"name": "Herd 'em Up", "link": "https://sstewart424.itch.io/herdemup", "core_rule": "Herd sheep into pens before traffic runs them over; gathering more at once raises multiplier", "look": "2D top-down, jam prototype", "same_rule": true, "same_look": false},
+  {"name": "Herding these things (LD56)", "link": "https://ludum-dare.foon.uk/games/56/396399", "core_rule": "Gather self-moving cats that block your path; more cats make it harder", "look": "jam game", "same_rule": true, "same_look": false}],
+ "case_against": "Push/pull herding of autonomous agents is a well-worn jam genre (Cat'le Herdin', Herd 'em Up, Herdling, many sheep games). A repel-with-lantern plus attract-with-whistle herd is the same decision set as Cat'le Herdin' repel/attract. No game found herding trams or other vehicles, so the premise appears fresh, but only 8 searches were run (search budget ran out), fewer than the 10-17 asked.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Cat'le Herdin'", "link": "https://droei.itch.io/catle-herdin", "how_ours_differs": "Ours has heavy rail-bound vehicles with momentum, a fixed street map where route choice (fast main street vs slow alleys) matters, rails that wake late and drag trams onto wrong lines, a charging tram, and mixed buses; Cat'le Herdin' is open-plaza cats on a timer."},
+ "games_found": [
+  {"name": "Cat'le Herdin'", "link": "https://droei.itch.io/catle-herdin", "one_line_rule": "Repel cats with water gun, attract with catnip, herd to the plaza before time runs out"},
+  {"name": "Herd 'em Up", "link": "https://sstewart424.itch.io/herdemup", "one_line_rule": "Steer a dog to herd sheep into pens before traffic hits them"},
+  {"name": "Herding these things (LD56)", "link": "https://ludum-dare.foon.uk/games/56/396399", "one_line_rule": "Collect cats that move on their own and block you"},
+  {"name": "Herding Adventures", "link": "https://store.steampowered.com/app/4950380/", "one_line_rule": "Realistic sheep herding by positioning and pressure, with a dog (alpha, 3D)"},
+  {"name": "Farm Tidy Up", "link": "https://store.steampowered.com/app/5449850/", "one_line_rule": "Sort mixed animal herds and lead each species home with lasso, staff and dog"}]}

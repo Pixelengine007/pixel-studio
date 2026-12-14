@@ -1,0 +1,17 @@
+{"id": "P050", "name": "Ring Swap",
+ "descriptions": {"premise": "Step into a fairy ring to trade places and baskets with your rival.", "rule": "Tap a ring to swap position and carried score with the opponent; used rings close and trap; swap timing against his fuller basket.", "genre": "Two-player swap-and-steal arcade race"},
+ "searches": ["game swap places with rival teleport swap positions collect baskets fairy ring", "itch.io game swap positions with opponent tap portal collect fruit 1v1 mobile", "game where you swap places with the other player to steal their score, swap mechanic two-player collecting race browser", "Poki CrazyGames game swap positions with enemy teleport swap steal", "Global Game Jam swap places with rival game swap competitive collect itch.io jam"],
+ "closest": [
+  {"name": "Reverse Rivals (GMTK 2023)", "link": "https://wentingsun.itch.io/reverse-rivals", "core_rule": "Local 2P: collect capsules for your HQ, steal from rival's HQ; roles reverse during play.", "look": "Unity browser game, unspecified", "same_rule": false, "same_look": false},
+  {"name": "Duael (Ludum Dare 30)", "link": "https://elanti.itch.io/duael", "core_rule": "Two-player arena shooter; player two right-clicks to swap places with player one and steal powerups.", "look": "Abstract", "same_rule": false, "same_look": false},
+  {"name": "Swap Master!", "link": "https://apps.apple.com/nl/app/swap-master/id1620521955", "core_rule": "Hero teleports and swaps places with whatever object or enemy he lands on.", "look": "3D mobile", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Swapping places with an opponent exists as a mechanic (Duael's swap-and-steal, Swap Master's swap-with-enemy, Reverse Rivals' stealing from the rival). But I found no game where one tap swaps both position and collected score with a rival over a basket-race, and the closure/chain decisions seem new. A drift-and-chain late game could not be found elsewhere. Search was thinner here (generic results), so confidence is moderate.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Duael", "link": "https://elanti.itch.io/duael", "how_ours_differs": "Duael has a swap that steals powerups in a shooter; ours makes the swap the only action in a collect race, with swap-chains, closing rings and trap timing. No found game has a swap-of-baskets race as its core."},
+ "games_found": [
+  {"name": "Duael", "link": "https://elanti.itch.io/duael", "one_line_rule": "Right-click swaps places with the other player and steals powerups."},
+  {"name": "Reverse Rivals", "link": "https://wentingsun.itch.io/reverse-rivals", "one_line_rule": "Collect capsules, steal from rival HQ, roles reverse."},
+  {"name": "Swap Master!", "link": "https://apps.apple.com/nl/app/swap-master/id1620521955", "one_line_rule": "Teleport and swap places with objects or enemies."}
+ ]}

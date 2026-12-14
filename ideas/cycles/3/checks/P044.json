@@ -1,0 +1,17 @@
+{"id": "P044", "name": "Wet Floor",
+ "descriptions": {"premise": "mop a night hospital/hotel corridor so a rolling bed glides while crawling followers slide", "rule": "swipe to wet lanes; wet lane gives sliding speed to the bed and to followers; steer who slides into walls; foam sticks and traps", "genre": "swipe lane-painting arcade / slippery-floor physics"},
+ "searches": ["mop floor to make wet slippery sliding game rolling bed hospital corridor", "game draw wet floor lanes friction slide enemies into walls puzzle", "itch.io mop game slippery floor swipe", "hospital bed racing game steer bed corridor slippery floor", "Steam game janitor mop wet floor slide monsters ice physics corridor", "wet floor mobile game mop slippery trap enemies Google Play", "Ludum Dare slippery floor mop jam game slide enemies (not run: search budget exhausted)"],
+ "closest": [
+  {"name": "You Must Mop", "link": "https://gamekwng.itch.io/you-must-mop", "core_rule": "move and mop floor in an apartment, cover enough floor to reach the door without wetting furniture", "look": "cozy pixel art", "same_rule": false, "same_look": false},
+  {"name": "SLIP MASTER", "link": "https://mizuki-game.itch.io/slip-master", "core_rule": "slippery floor maze: you slide until you hit something, use obstacles to steer", "look": "Kenney platformer tiles", "same_rule": false, "same_look": false},
+  {"name": "Hospital Racer", "link": "https://silentbenjininja.itch.io/hospital-racer", "core_rule": "wheelchair/hospital driving sim jam game; page gives no detail", "look": "unknown", "same_rule": false, "same_look": false}],
+ "case_against": "Strongest case: the sub-mechanics exist separately. Mopping as a verb is a known jam theme (You Must Mop, Mop Master on App Store), and slide-until-you-hit-a-wall is a classic ice-puzzle rule (Slip Master, Slippery Icy Floor Puzzle). Nothing found combines them: no game where you paint wet lanes in real time to speed a rolling object and slide pursuers. Search was cut short by a search budget limit (7 queries, not 10-17), so a lane-painting game could still exist unseen.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "You Must Mop", "link": "https://gamekwng.itch.io/you-must-mop", "how_ours_differs": "There mopping is the goal (cover floor, avoid furniture). Here the wet floor is a tool that changes speed and sends followers sliding; the swipe lane choice decides pursuit and turns at junctions."},
+ "games_found": [
+  {"name": "You Must Mop", "link": "https://gamekwng.itch.io/you-must-mop", "one_line_rule": "Raccoon mops apartment floor to reach the door without wetting furniture."},
+  {"name": "SLIP MASTER", "link": "https://mizuki-game.itch.io/slip-master", "one_line_rule": "Slide on slippery floor maze until you crash; use obstacles to stop."},
+  {"name": "Slippery Icy Floor Puzzle", "link": "https://mogu-game-creator.itch.io/slipperyicyfloorpuzzle", "one_line_rule": "Ice-slide puzzle (seen in search result only, not opened)."},
+  {"name": "Hospital Racer", "link": "https://silentbenjininja.itch.io/hospital-racer", "one_line_rule": "Hospital/wheelchair driving jam game, details unclear."},
+  {"name": "Mop Master", "link": "https://apps.apple.com/us/app/mop-master/id1514357298?uo=4", "one_line_rule": "App Store mopping game (seen in search result only, not opened)."}]}

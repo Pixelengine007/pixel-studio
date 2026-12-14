@@ -1,0 +1,17 @@
+{"id": "P036", "name": "Rain Call",
+ "descriptions": {"premise": "a rain god calls clouds so mushrooms grow in a valley while two pickers race for them", "rule": "swipe a cloud to place rain; the sprouts go to whoever reaches them first; heavy rain brings lightning that hits pickers in the open; late flood makes the mushrooms drift", "genre": "cozy weather-placement puzzle / indirect-control race"},
+ "searches": ["game rain clouds grow mushrooms two pickers race to collect lightning", "itch.io drag cloud rain make plants grow race opponent collect mushrooms", "Mushroom Rain game", "two player competitive game control weather rain sun to grow crops for yourself opponent steals", "Poki CrazyGames cloud rain game grow mushrooms drag cloud", "(planned further searches on Steam/Play Store/Ludum Dare/YouTube/Mushroom Rain Steam page were refused: the shared web search budget ran out after 12 searches for the whole batch)"],
+ "closest": [
+  {"name": "Cloud Shepherd", "link": "https://foosel.itch.io/cloud-shepherd", "core_rule": "Drag rain clouds over fields so crops grow; cozy cloud-placement puzzle levels; works on mobile by touch", "look": "pixel art, ENDESGA 64 palette, cozy", "same_rule": false, "same_look": false},
+  {"name": "Bolt from the Blue", "link": "https://skyemakesart.itch.io/bolt-from-the-blue", "core_rule": "You are a cloud; rain on ground to grow flowers, merge clouds to grow, lightning is dangerous to plants", "look": "2D Unity platformer, Ghibli-tagged", "same_rule": false, "same_look": false},
+  {"name": "Mushroom Rain", "link": "https://store.steampowered.com/app/930480", "core_rule": "Title only seen in search results; not opened, rule unknown", "look": "unknown", "same_rule": false, "same_look": false}],
+ "case_against": "Dragging a rain cloud over a valley so plants grow is the whole premise of Cloud Shepherd (swipe/drag clouds on mobile), and Bolt from the Blue adds rain-grows-flowers plus lightning that harms plants. A player who has played Cloud Shepherd would know the placement action. What I did not find is a rival picker, the shared-contested sprouts, or the choice of raining on your side versus the contested middle. That decision is the pitch's twist. Search was limited, so the Mushroom Rain Steam page and app stores were not checked in depth.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Cloud Shepherd", "link": "https://foosel.itch.io/cloud-shepherd", "how_ours_differs": "Cloud Shepherd is a solo puzzle about watering fixed fields; Rain Call is a live race where where you rain decides who gets the mushrooms, with a risk (lightning in the middle) and a late-game flood that drifts the prize."},
+ "games_found": [
+  {"name": "Cloud Shepherd", "link": "https://foosel.itch.io/cloud-shepherd", "one_line_rule": "Drag and rotate rain clouds over fields so crops grow."},
+  {"name": "Bolt from the Blue", "link": "https://skyemakesart.itch.io/bolt-from-the-blue", "one_line_rule": "Be a cloud, rain to grow flowers, merge with clouds, lightning hurts plants."},
+  {"name": "Mushroom Rain", "link": "https://store.steampowered.com/app/930480", "one_line_rule": "Unopened; title match only."},
+  {"name": "Thundercloud Racing", "link": "https://rawg.io/games/thundercloud-racing", "one_line_rule": "Seen in results only; rule not checked."},
+  {"name": "be cloud", "link": "https://alekaim.itch.io/be-cloud", "one_line_rule": "Seen in results only; cloud game, rule not checked."}]}
