@@ -1,0 +1,3332 @@
+{
+ "c3-01-p1": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.471 (c1-13-p5 Hobnail)",
+   "avoid_max": 0.471,
+   "avoid_nearest": "c1-13-p5 Hobnail"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Escalation is partly a second pig, which is more of the same.",
+   "D": {
+    "pass": true,
+    "reason": "Through a stall (fast, costly) vs round it (slow, free) differ in outcome and recur at every stall."
+   },
+   "E": {
+    "pass": true,
+    "reason": "A warden closing lanes with crates is a new element."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Rain on the cobbles late changes sliding."
+   }
+  }
+ },
+ "c3-01-p2": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.685 (r307 Rat Patrol)",
+   "avoid_max": 0.685,
+   "avoid_nearest": "r307 Rat Patrol",
+   "cycle_max": 0.433,
+   "cycle_nearest": "c3-01-p1 Loose Pig"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Cheap vs prime bait may be solved by always using prime bait when affordable.",
+   "D": {
+    "pass": true,
+    "reason": "Cheap scrap that is often ignored or prime sausage that always works but costs takings: different outcomes, repeated per trap."
+   },
+   "E": {
+    "pass": true,
+    "reason": "An old grey rat that licks bait and springs traps is a new element."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Late nights rats chew hanging hams."
+   }
+  }
+ },
+ "c3-01-p3": {
+  "form": {
+   "pass": false,
+   "reason": "You decide 22 words > 20"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.662 (r651 Hive Door)",
+   "avoid_max": 0.662,
+   "avoid_nearest": "r651 Hive Door",
+   "cycle_max": 0.337,
+   "cycle_nearest": "c3-01-p2 Cellar Rats"
+  }
+ },
+ "c3-01-p4": {
+  "form": {
+   "pass": false,
+   "reason": "One line 16 words > 15"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.582 (r875 Fish Auction)",
+   "avoid_max": 0.582,
+   "avoid_nearest": "r875 Fish Auction",
+   "cycle_max": 0.424,
+   "cycle_nearest": "c3-01-p1 Loose Pig"
+  }
+ },
+ "c3-01-p5": {
+  "form": {
+   "pass": false,
+   "reason": "You decide 21 words > 20"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.638 (r602 Truffle Pig)",
+   "avoid_max": 0.638,
+   "avoid_nearest": "r602 Truffle Pig",
+   "cycle_max": 0.344,
+   "cycle_nearest": "c3-01-p1 Loose Pig"
+  }
+ },
+ "c3-01-p6": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.501 (c1-14-p4 Fly Season)",
+   "avoid_max": 0.501,
+   "avoid_nearest": "c1-14-p4 Fly Season",
+   "cycle_max": 0.449,
+   "cycle_nearest": "c3-01-p3 Wasp Counter"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Escalation (van needs door open) mostly forces the door choice already in the decision field.",
+   "D": {
+    "pass": true,
+    "reason": "Door open for light and heat vs shut and hunt in the dark: different outcomes."
+   },
+   "E": {
+    "pass": true,
+    "reason": "A delivery van with a driver forcing the door open is a new element."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Late the power cuts out leaving only a torch beam, new."
+   }
+  }
+ },
+ "c3-01-p7": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.572 (r312 Shy Stray)",
+   "avoid_max": 0.572,
+   "avoid_nearest": "r312 Shy Stray",
+   "cycle_max": 0.521,
+   "cycle_nearest": "c3-01-p1 Loose Pig"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "A second dog is more of the same thing.",
+   "D": {
+    "pass": true,
+    "reason": "Chase the dog and leave customers waiting, or keep serving and lose the bone: different outcomes."
+   },
+   "E": {
+    "pass": true,
+    "reason": "The second dog has a new behaviour (barking to pull you away), more than extra speed or count."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A gull lands late in the day and goes for sausages, new."
+   }
+  }
+ },
+ "c3-01-p8": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.423 (x-bull-in-a-china-shop Bull in a China Shop)",
+   "avoid_max": 0.423,
+   "avoid_nearest": "x-bull-in-a-china-shop Bull in a China Shop",
+   "cycle_max": 0.577,
+   "cycle_nearest": "c3-01-p6 Cold Room"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Sniffing is a repeated tap and the decision may be a single final guess.",
+   "D": {
+    "pass": true,
+    "reason": "Cut to be sure (ruins a good one) vs sniff more and lose time, per carcass, different costs."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Draughts drifting the smell is a new rule misleading the gauge."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Two bad sides and flies as a hint appear late."
+   }
+  }
+ },
+ "c3-02-p1": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.498 (w389 Box Field)",
+   "avoid_max": 0.498,
+   "avoid_nearest": "w389 Box Field",
+   "cycle_max": 0.262,
+   "cycle_nearest": "c3-01-p5 Truffle Sow"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Swap-and-drag could be mostly execution rather than choice.",
+   "D": {
+    "pass": true,
+    "reason": "Steer queen to open ground (slower) vs steer yourself the short way through hedges."
+   },
+   "E": {
+    "pass": true,
+    "reason": "A dog and a second swarm whose queen can be grabbed by mistake."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Late orchards have power lines the swarm settles on."
+   }
+  }
+ },
+ "c3-02-p2": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.435 (r1 Smoke Keeper)",
+   "avoid_max": 0.435,
+   "avoid_nearest": "r1 Smoke Keeper",
+   "cycle_max": 0.377,
+   "cycle_nearest": "c3-02-p1 Swarm Box"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "The drag/tap swap is a control mechanic and the escalation partly lists heavier hives (bigger numbers).",
+   "D": {
+    "pass": true,
+    "reason": "Back the truck up the bumpy field versus carry on foot have different costs, repeated per hive."
+   },
+   "E": {
+    "pass": true,
+    "reason": "A gate to open and guard bees are new elements beyond heavier hives."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Jolted hives leaking bees that follow the carrier appear late and are new."
+   }
+  }
+ },
+ "c3-02-p3": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.428 (x-haunting-hour Haunting Hour)",
+   "avoid_max": 0.428,
+   "avoid_nearest": "x-haunting-hour Haunting Hour",
+   "cycle_max": 0.346,
+   "cycle_nearest": "c3-02-p2 Night Move"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Spin timing might be only about when to press.",
+   "D": {
+    "pass": true,
+    "reason": "Spin a half-full load now (fast, wobbling) vs wait for a balanced one: different outcomes."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Crystallised frames, a walking extractor and dropped frames are new elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Heather honey, too thick to spin, arrives in late rounds."
+   }
+  }
+ },
+ "c3-02-p4": {
+  "form": {
+   "pass": false,
+   "reason": "One line 16 words > 15"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.547 (r651 Hive Door)",
+   "avoid_max": 0.547,
+   "avoid_nearest": "r651 Hive Door",
+   "cycle_max": 0.514,
+   "cycle_nearest": "c3-02-p2 Night Move"
+  }
+ },
+ "c3-02-p5": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.474 (c2-09-p5 Frost Float)",
+   "avoid_max": 0.474,
+   "avoid_nearest": "c2-09-p5 Frost Float",
+   "cycle_max": 0.538,
+   "cycle_nearest": "c3-02-p1 Swarm Box"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Which cell to warm is chosen by tapping, and the fast-vs-calm choice might be a one-off at the start.",
+   "D": {
+    "pass": true,
+    "reason": "Tap to move nurses between cells; fastest cell vs calmest larva lead to different outcomes (quick queen vs no swarm), repeated as cells compete."
+   },
+   "E": {
+    "pass": true,
+    "reason": "The old queen leaves with half the nurses, then workers tear open a cell: new events and rules."
+   },
+   "L": {
+    "pass": true,
+    "reason": "The first queen hatching and racing to sting other cells is a late-round element."
+   }
+  }
+ },
+ "c3-02-p6": {
+  "form": {
+   "pass": false,
+   "reason": "One line 16 words > 15"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.631 (r1 Smoke Keeper)",
+   "avoid_max": 0.631,
+   "avoid_nearest": "r1 Smoke Keeper",
+   "cycle_max": 0.5,
+   "cycle_nearest": "c3-02-p2 Night Move"
+  }
+ },
+ "c3-02-p7": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.535 (c1-15-p2 Keep Wild)",
+   "avoid_max": 0.535,
+   "avoid_nearest": "c1-15-p2 Keep Wild",
+   "cycle_max": 0.551,
+   "cycle_nearest": "c3-02-p1 Swarm Box"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Fly low/slow vs high/straight could be seen as speed tuning only.",
+   "D": {
+    "pass": true,
+    "reason": "Low and slow keeps sight, high and straight is fast but easily lost: different outcomes, chosen repeatedly."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Other foragers, a stream and a rival bee hunter are added."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Swallows and fading light arrive late in the evening."
+   }
+  }
+ },
+ "c3-02-p8": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.545 (r651 Hive Door)",
+   "avoid_max": 0.545,
+   "avoid_nearest": "r651 Hive Door",
+   "cycle_max": 0.495,
+   "cycle_nearest": "c3-02-p1 Swarm Box"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Two-mode swapping might be just juggling two controls rather than a choice.",
+   "D": {
+    "pass": true,
+    "reason": "Wide entrance (fast in) vs narrow (keeps wasps out), a repeated trade-off."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Hail, wasps in the stream and a second hive are new elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Gusts that blow the stream toward the wrong hive come late."
+   }
+  }
+ },
+ "c3-03-p1": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.456 (c1-01-p6 Ring Marks)",
+   "avoid_max": 0.456,
+   "avoid_nearest": "c1-01-p6 Ring Marks",
+   "cycle_max": 0.238,
+   "cycle_nearest": "c3-02-p3 Spin Off"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "The odd-button choice might be one-off and the later orders could be only more of the same.",
+   "D": {
+    "pass": true,
+    "reason": "Odd button for half points vs waiting for a match while the tin dwindles, repeated per cardigan."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Granddaughters with deadlines and a rejection rule add new elements and a rule."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A magpie grandchild stealing buttons appears late."
+   }
+  }
+ },
+ "c3-03-p2": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.527 (w744 Knitted Cat)",
+   "avoid_max": 0.527,
+   "avoid_nearest": "w744 Knitted Cat",
+   "cycle_max": 0.422,
+   "cycle_nearest": "c3-03-p1 Button Tin"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Escalation could be read as just bigger orders.",
+   "D": {
+    "pass": true,
+    "reason": "Deliver a jumper now for points vs unravel it to fund two later orders."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Two-colour striped orders need both colours held: a new requirement."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Twice-unravelled wool returns crinkled and only fits chunky orders, late."
+   }
+  }
+ },
+ "c3-03-p3": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.584 (w905 Witch's Pantry)",
+   "avoid_max": 0.584,
+   "avoid_nearest": "w905 Witch's Pantry",
+   "cycle_max": 0.298,
+   "cycle_nearest": "c3-03-p1 Button Tin"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Seal vs leave open might be a forced choice with an obvious best answer.",
+   "D": {
+    "pass": true,
+    "reason": "Loose lid that may pop vs open jar that may spoil, with different outcomes, each jar."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Neighbours return jars with odd lids: new elements in the drawer."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A wasp nest wakes late and settles on open jars."
+   }
+  }
+ },
+ "c3-03-p4": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.446 (r480 Charity Bags)",
+   "avoid_max": 0.446,
+   "avoid_nearest": "r480 Charity Bags",
+   "cycle_max": 0.359,
+   "cycle_nearest": "c3-01-p4 Auction Floor"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Pricing high or low might be a plain tray-sorting speed trade rather than a repeated decision.",
+   "D": {
+    "pass": true,
+    "reason": "Price high for money but slower sales, or low to clear the table: different outcomes, each item."
+   },
+   "E": {
+    "pass": true,
+    "reason": "The player's own good teapot appearing among donations is a new element and temptation."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Late a dealer arrives buying underpriced trays, new."
+   }
+  }
+ },
+ "c3-03-p5": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.559 (x-seed-yeet seed yeet)",
+   "avoid_max": 0.559,
+   "avoid_nearest": "x-seed-yeet seed yeet",
+   "cycle_max": 0.262,
+   "cycle_nearest": "c3-03-p2 Frog It"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "None strong; 'keep seeds' could be a slow resource choice, but outcomes differ.",
+   "D": {
+    "pass": true,
+    "reason": "Plant now for score vs keep for bigger next-year crop differ in outcome."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Cross-pollination producing mixed seeds is a new rule."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Mice raiding overfull envelopes arrive late."
+   }
+  }
+ },
+ "c3-03-p6": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.484 (p-hide-the-presents Hide the presents)",
+   "avoid_max": 0.484,
+   "avoid_nearest": "p-hide-the-presents Hide the presents",
+   "cycle_max": 0.347,
+   "cycle_nearest": "c3-03-p1 Button Tin"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Choice is partly a resource-spend that could shrink to a simple budget.",
+   "D": {
+    "pass": true,
+    "reason": "First class perfect card vs second class so-so card that may be late: different outcomes."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Returned cards, resending and relatives remembering add new rules."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A feud between cousins appears late, adding a constraint."
+   }
+  }
+ },
+ "c3-03-p7": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.493 (r535 Swing Night)",
+   "avoid_max": 0.493,
+   "avoid_nearest": "r535 Swing Night",
+   "cycle_max": 0.315,
+   "cycle_nearest": "c3-03-p2 Frog It"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Pairing could become a simple matching chore.",
+   "D": {
+    "pass": true,
+    "reason": "Pair two great dancers for big score vs split them to lift weaker pairs and keep the floor full."
+   },
+   "E": {
+    "pass": true,
+    "reason": "New dances with new pairing rules (tango, conga) are called."
+   },
+   "L": {
+    "pass": true,
+    "reason": "The widower with his own pairing condition arrives late."
+   }
+  }
+ },
+ "c3-03-p8": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.541 (c1-01-p4 Biscuit Break)",
+   "avoid_max": 0.541,
+   "avoid_nearest": "c1-01-p4 Biscuit Break",
+   "cycle_max": 0.357,
+   "cycle_nearest": "c3-03-p6 Card List"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Give vs keep could be a one-sided choice since keeping always risks a tantrum.",
+   "D": {
+    "pass": true,
+    "reason": "Give the last biscuit vs keep it for points and risk a tantrum: different outcomes, recurring."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Hidden under-layer biscuits and broken halves that match only as pairs."
+   },
+   "L": {
+    "pass": true,
+    "reason": "The dog under the table eats dropped biscuits, late."
+   }
+  }
+ },
+ "c3-04-p1": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.61 (w557 Giant Shadow)",
+   "avoid_max": 0.61,
+   "avoid_nearest": "w557 Giant Shadow",
+   "cycle_max": 0.246,
+   "cycle_nearest": "c3-02-p7 Bee Line"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "The second lamp could be seen as more of the same, but it changes control.",
+   "D": {
+    "pass": true,
+    "reason": "Close (big, slow, hard) vs far (small, quick, evasive) have different outcomes, repeated every round."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Swinging lamp and a second lamp with two shadows are new elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A moth and a third shadow appear in late rounds."
+   }
+  }
+ },
+ "c3-04-p2": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": false,
+   "reason": "0.743 against w671 Mirror Fencing",
+   "avoid_max": 0.743,
+   "avoid_nearest": "w671 Mirror Fencing",
+   "cycle_max": 0.322,
+   "cycle_nearest": "c3-04-p1 Lamp Duel"
+  }
+ },
+ "c3-04-p3": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.536 (w311 Monster Fishing)",
+   "avoid_max": 0.536,
+   "avoid_nearest": "w311 Monster Fishing",
+   "cycle_max": 0.338,
+   "cycle_nearest": "c3-01-p1 Loose Pig"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Lean choice may collapse into always leaning in at the right time, i.e. timing, but the field states a trade-off.",
+   "D": {
+    "pass": true,
+    "reason": "Lean back for safety versus lean in for force with tipping risk are distinct outcomes, made repeatedly."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Frogs landing and the sliding pivot rock add new elements and a new rule mid-bout."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Pond freezing late, changing what a fall does, is new."
+   }
+  }
+ },
+ "c3-04-p4": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": false,
+   "reason": "0.702 against r776 Snowball Duel",
+   "avoid_max": 0.702,
+   "avoid_nearest": "r776 Snowball Duel",
+   "cycle_max": 0.364,
+   "cycle_nearest": "c3-04-p1 Lamp Duel"
+  }
+ },
+ "c3-04-p5": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.624 (x-patchwork-weave Patchwork Weave)",
+   "avoid_max": 0.624,
+   "avoid_nearest": "x-patchwork-weave Patchwork Weave",
+   "cycle_max": 0.572,
+   "cycle_nearest": "c3-03-p2 Frog It"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Long vs short lines may reduce to a numeric resource trade-off.",
+   "D": {
+    "pass": true,
+    "reason": "Long lines pin far but tangle you vs short tacks that hold briefly: different outcomes, chosen on every swipe."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Scissors appear, then thread colour changes which side it binds."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Mannequins waking and walking is a late element."
+   }
+  }
+ },
+ "c3-04-p6": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.667 (r209 Kite Rescue)",
+   "avoid_max": 0.667,
+   "avoid_nearest": "r209 Kite Rescue",
+   "cycle_max": 0.457,
+   "cycle_nearest": "c3-04-p5 Stitch Duel"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "The 'decision' may be undercut by 'the wind decides which wins', making the choice look like no real choice.",
+   "D": {
+    "pass": true,
+    "reason": "Climb above or dive under are repeated positional choices with different outcomes."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Shifting gusts and then birds that snag strings are new elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Dusk with strings vanishing until lantern light is a new condition absent at the start."
+   }
+  }
+ },
+ "c3-04-p7": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.589 (w672 One-Leg Skeleton)",
+   "avoid_max": 0.589,
+   "avoid_nearest": "w672 One-Leg Skeleton",
+   "cycle_max": 0.458,
+   "cycle_nearest": "c3-04-p1 Lamp Duel"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Hit-or-hold may collapse into timing of strikes, since hits are the only way to score.",
+   "D": {
+    "pass": true,
+    "reason": "Flip into the buried half by hitting vs hold back for the high ground are different positional outcomes, made repeatedly."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Cracks leaking sand and a second inner glass are new elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Sand turning to water and swimming replaces climbing late."
+   }
+  }
+ },
+ "c3-04-p8": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.627 (w506 Last Candle)",
+   "avoid_max": 0.627,
+   "avoid_nearest": "w506 Last Candle",
+   "cycle_max": 0.395,
+   "cycle_nearest": "c3-04-p6 Kite Cut"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Hold/release blowing might be mostly timing.",
+   "D": {
+    "pass": true,
+    "reason": "Hard blow (snuff, risk own wick) vs soft puff (melt wax) differ in outcome."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Wind that changes direction and a door draught are new elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A moth arriving late is new."
+   }
+  }
+ },
+ "c3-05-p1": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.532 (r208 Flag Raise)",
+   "avoid_max": 0.532,
+   "avoid_nearest": "r208 Flag Raise",
+   "cycle_max": 0.373,
+   "cycle_nearest": "c3-04-p3 Pond Seesaw"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Turning the sign continuously reads as steering skill, not a discrete decision.",
+   "D": {
+    "pass": true,
+    "reason": "Flat for speed but wild drops vs edge-on for control but lost height, repeated, different outcomes."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Drizzle makes the sign heavy, a new rule mid-round."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A gust reversing direction appears late."
+   }
+  }
+ },
+ "c3-05-p2": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.639 (r716 Leaf Boats)",
+   "avoid_max": 0.639,
+   "avoid_nearest": "r716 Leaf Boats",
+   "cycle_max": 0.338,
+   "cycle_nearest": "c3-02-p1 Swarm Box"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Rain stopping could be read as just an environment change that makes the same stream harder.",
+   "D": {
+    "pass": true,
+    "reason": "Fast middle current vs slow edge, with different outcomes (whirlpools vs snags), chosen repeatedly while steering."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Rain stops and dry stones and still puddles become new traps."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A sweeper truck's brush wave appears late in the street."
+   }
+  }
+ },
+ "c3-05-p3": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.537 (r720 Waffle Syrup)",
+   "avoid_max": 0.537,
+   "avoid_nearest": "r720 Waffle Syrup",
+   "cycle_max": 0.462,
+   "cycle_nearest": "c3-03-p8 Biscuit Tin"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Escalation could be read as just the syrup slowing as it cools.",
+   "D": {
+    "pass": true,
+    "reason": "Butter route (faster, thinner) vs dry pancake (thicker) gives different outcomes, chosen repeatedly."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Past halfway the syrup turns sticky and steering changes from tilting to rocking: a new rule."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Later stacks get a hot pancake dropped mid-run that re-melts the drop."
+   }
+  }
+ },
+ "c3-05-p4": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.523 (w75 Teapot Balloon)",
+   "avoid_max": 0.523,
+   "avoid_nearest": "w75 Teapot Balloon",
+   "cycle_max": 0.38,
+   "cycle_nearest": "c3-02-p5 Queen Cells"
+  },
+  "rules": {
+   "pass": false,
+   "reason": "E: Nothing is said to be added during play; cooling and frost are standing rules, not a new element or rule arriving.",
+   "case_against": "Escalation is only cooling with distance and frost from walls, which are the base physics rather than something added mid-play.",
+   "D": {
+    "pass": true,
+    "reason": "Warm one child fully or split the puff to half-warm two: different outcomes, repeated."
+   },
+   "E": {
+    "pass": false,
+    "reason": "Nothing is said to be added during play; cooling and frost are standing rules, not a new element or rule arriving."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Late in the morning the sun comes out and lifts steam from sunlit patches, new at that point."
+   }
+  }
+ },
+ "c3-05-p5": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.638 (r23 Trolley Wrangler)",
+   "avoid_max": 0.638,
+   "avoid_nearest": "r23 Trolley Wrangler",
+   "cycle_max": 0.418,
+   "cycle_nearest": "c3-05-p2 Gutter Leaf"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Steering by drag may make the shortcut vs lane choice just a path line.",
+   "D": {
+    "pass": true,
+    "reason": "Icy shortcut sliding blind or the gritted lane near cars: different outcomes, chosen repeatedly as the surface changes."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Rising sun moves shade lines so ice and grip swap: a new rule during play."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A gritting lorry appears in late car parks."
+   }
+  }
+ },
+ "c3-05-p6": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.545 (w269 Hat Thief)",
+   "avoid_max": 0.545,
+   "avoid_nearest": "w269 Hat Thief",
+   "cycle_max": 0.523,
+   "cycle_nearest": "c3-05-p1 Sign Sail"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Puddle splash is a hazard that could be seen as just a difficulty penalty.",
+   "D": {
+    "pass": true,
+    "reason": "Tall dad (height, long glide) vs nearby child (safe hop) differ in outcome."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Wet wool that cannot glide upward is a new rule."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Umbrellas that bounce the hat appear later."
+   }
+  }
+ },
+ "c3-05-p7": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.602 (x-ice-melting Ice Melting)",
+   "avoid_max": 0.602,
+   "avoid_nearest": "x-ice-melting Ice Melting",
+   "cycle_max": 0.428,
+   "cycle_nearest": "c3-05-p3 Syrup Run"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Hot middle vs cool rim is one route choice that the cooling burner may remove.",
+   "D": {
+    "pass": true,
+    "reason": "Fast but shrinking vs slow but keeping size: different outcomes, repeated."
+   },
+   "E": {
+    "pass": true,
+    "reason": "The burner switching off changes the pan's rules (grip instead of skate)."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Later pans have chopped onions that push the cube and soak water, new."
+   }
+  }
+ },
+ "c3-05-p8": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.635 (w75 Teapot Balloon)",
+   "avoid_max": 0.635,
+   "avoid_nearest": "w75 Teapot Balloon",
+   "cycle_max": 0.409,
+   "cycle_nearest": "c3-04-p8 Wick War"
+  },
+  "rules": {
+   "pass": false,
+   "reason": "E: Describes what steam does to the cloud; steam is already in play from the start and no new element or rule is said to be added.",
+   "case_against": "The escalation field describes steam, which the You decide field already has from the start, so nothing new arrives during play.",
+   "D": {
+    "pass": true,
+    "reason": "Through steam (heavy, drops straight) vs staying dry (light, wandering), different outcomes, repeated per kitchen."
+   },
+   "E": {
+    "pass": false,
+    "reason": "Describes what steam does to the cloud; steam is already in play from the start and no new element or rule is said to be added."
+   },
+   "L": {
+    "pass": true,
+    "reason": "The oven door's hot blast appears in late kitchens."
+   }
+  }
+ },
+ "c3-06-p1": {
+  "form": {
+   "pass": false,
+   "reason": "Clip moment empty"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.562 (c2-04-p8 Falling Letters)",
+   "avoid_max": 0.562,
+   "avoid_nearest": "c2-04-p8 Falling Letters",
+   "cycle_max": 0.302,
+   "cycle_nearest": "c3-04-p7 Hourglass Duel"
+  }
+ },
+ "c3-06-p2": {
+  "form": {
+   "pass": false,
+   "reason": "Clip moment empty"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.55 (r210 Spinning Plates)",
+   "avoid_max": 0.55,
+   "avoid_nearest": "r210 Spinning Plates",
+   "cycle_max": 0.387,
+   "cycle_nearest": "c3-06-p1 Spilled Lines"
+  }
+ },
+ "c3-06-p3": {
+  "form": {
+   "pass": false,
+   "reason": "Clip moment empty"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.629 (r703 Blackout)",
+   "avoid_max": 0.629,
+   "avoid_nearest": "r703 Blackout",
+   "cycle_max": 0.33,
+   "cycle_nearest": "c3-04-p1 Lamp Duel"
+  }
+ },
+ "c3-06-p4": {
+  "form": {
+   "pass": false,
+   "reason": "Clip moment empty"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.579 (w224 Star Web)",
+   "avoid_max": 0.579,
+   "avoid_nearest": "w224 Star Web",
+   "cycle_max": 0.586,
+   "cycle_nearest": "c3-04-p6 Kite Cut"
+  }
+ },
+ "c3-06-p5": {
+  "form": {
+   "pass": false,
+   "reason": "Clip moment empty"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.534 (w600 No Shadow)",
+   "avoid_max": 0.534,
+   "avoid_nearest": "w600 No Shadow",
+   "cycle_max": 0.367,
+   "cycle_nearest": "c3-06-p3 Moon Drip"
+  }
+ },
+ "c3-06-p6": {
+  "form": {
+   "pass": false,
+   "reason": "Clip moment empty"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.459 (w850 Last Page)",
+   "avoid_max": 0.459,
+   "avoid_nearest": "w850 Last Page",
+   "cycle_max": 0.431,
+   "cycle_nearest": "c3-06-p1 Spilled Lines"
+  }
+ },
+ "c3-06-p7": {
+  "form": {
+   "pass": false,
+   "reason": "Clip moment empty"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.503 (x-project-rocket-chair Project Rocket Chair)",
+   "avoid_max": 0.503,
+   "avoid_nearest": "x-project-rocket-chair Project Rocket Chair",
+   "cycle_max": 0.486,
+   "cycle_nearest": "c3-06-p5 Ghost Wardrobe"
+  }
+ },
+ "c3-06-p8": {
+  "form": {
+   "pass": false,
+   "reason": "Clip moment empty"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.621 (c1-13-p2 Shadow Stamp)",
+   "avoid_max": 0.621,
+   "avoid_nearest": "c1-13-p2 Shadow Stamp",
+   "cycle_max": 0.517,
+   "cycle_nearest": "c3-04-p1 Lamp Duel"
+  }
+ },
+ "c3-07-p1": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.61 (r66 Tram Driver)",
+   "avoid_max": 0.61,
+   "avoid_nearest": "r66 Tram Driver",
+   "cycle_max": 0.381,
+   "cycle_nearest": "c3-05-p5 Black Ice"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Drive past vs halt may be mostly timing of when to stop.",
+   "D": {
+    "pass": true,
+    "reason": "Drag a stop along vs board its crowd and lose it: different outcomes, chosen at each stop."
+   },
+   "E": {
+    "pass": true,
+    "reason": "A rival night bus that steals stops and stops that split in two."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Grumpy crowds who walk away appear late."
+   }
+  }
+ },
+ "c3-07-p2": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.617 (w631 Puddle Merge)",
+   "avoid_max": 0.617,
+   "avoid_nearest": "w631 Puddle Merge",
+   "cycle_max": 0.558,
+   "cycle_nearest": "c3-05-p2 Gutter Leaf"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "The late lake merge is a consequence of the same puddle mechanic, not a new thing.",
+   "D": {
+    "pass": true,
+    "reason": "One big puddle for the far drain vs several small for nearby drains, different outcomes, repeated."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Frost with frozen sliding puddles and drains that spit water back."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Puddles merging into one lake chasing across the square is not there at the start."
+   }
+  }
+ },
+ "c3-07-p3": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": false,
+   "reason": "0.726 against w686 Shadow Fencing",
+   "avoid_max": 0.726,
+   "avoid_nearest": "w686 Shadow Fencing",
+   "cycle_max": 0.605,
+   "cycle_nearest": "c3-06-p8 Shadow Pins"
+  }
+ },
+ "c3-07-p4": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.533 (r765 Last Chair)",
+   "avoid_max": 0.533,
+   "avoid_nearest": "r765 Last Chair",
+   "cycle_max": 0.541,
+   "cycle_nearest": "c3-06-p7 Rising Stage"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Late rounds are mostly more children than chairs, which is more of the same.",
+   "D": {
+    "pass": true,
+    "reason": "Stop early to trap one child vs play on to gather chairs, different outcomes, repeated each round."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Cushion child knocking chairs and off-beat chairs are new elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Seated children leaping out to steal are new late behaviour, beyond just more children."
+   }
+  }
+ },
+ "c3-07-p5": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.623 (c2-05-p8 Wire Skip)",
+   "avoid_max": 0.623,
+   "avoid_nearest": "c2-05-p8 Wire Skip",
+   "cycle_max": 0.546,
+   "cycle_nearest": "c3-07-p1 Runaway Stops"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Brake-to-feed could be only a timing choice.",
+   "D": {
+    "pass": true,
+    "reason": "Feed a small lamp now or save sparks for a bigger lamp: different outcomes, recurring."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Junctions split sparks and rain makes them jump to umbrellas: new elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A dark district where unlit lamps steal sparks back appears late."
+   }
+  }
+ },
+ "c3-07-p6": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.684 (p-rain-protection Rain protection)",
+   "avoid_max": 0.684,
+   "avoid_nearest": "p-rain-protection Rain protection",
+   "cycle_max": 0.444,
+   "cycle_nearest": "c3-02-p8 Storm Home"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Tight vs scattered flock may be one steady trade-off, not a repeated decision.",
+   "D": {
+    "pass": true,
+    "reason": "Keep the flock tight or let gusts carry it faster but scattered: different outcomes."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Sun folding umbrellas and diving crows are new elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Late a storm front inverts umbrellas, new."
+   }
+  }
+ },
+ "c3-07-p7": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": false,
+   "reason": "0.741 against c2-06-p2 Stone Hop",
+   "avoid_max": 0.741,
+   "avoid_nearest": "c2-06-p2 Stone Hop",
+   "cycle_max": 0.464,
+   "cycle_nearest": "c3-06-p7 Rising Stage"
+  }
+ },
+ "c3-07-p8": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.577 (c2-05-p8 Wire Skip)",
+   "avoid_max": 0.577,
+   "avoid_nearest": "c2-05-p8 Wire Skip",
+   "cycle_max": 0.588,
+   "cycle_nearest": "c3-07-p1 Runaway Stops"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Fast main street vs slow alleys is mainly a speed choice.",
+   "D": {
+    "pass": true,
+    "reason": "Route choice with different outcomes (wake sleepers vs trapped herd), repeated while herding."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Buses join and an old tram charges: new elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Late the rails wake and pull trams onto wrong lines, new."
+   }
+  }
+ },
+ "c3-08-p1": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.525 (r243 Hay Cart)",
+   "avoid_max": 0.525,
+   "avoid_nearest": "r243 Hay Cart",
+   "cycle_max": 0.464,
+   "cycle_nearest": "c3-05-p5 Black Ice"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Hold-release walking is timing, and the path choice may be a minor one-off.",
+   "D": {
+    "pass": true,
+    "reason": "Short noisy gravel vs long quiet grass edge where the pile sways more, different outcomes."
+   },
+   "E": {
+    "pass": true,
+    "reason": "A cat that sways the pile is a new element."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A second watcher on a different rhythm appears in late houses."
+   }
+  }
+ },
+ "c3-08-p2": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.474 (w269 Hat Thief)",
+   "avoid_max": 0.474,
+   "avoid_nearest": "w269 Hat Thief",
+   "cycle_max": 0.371,
+   "cycle_nearest": "c3-05-p6 Hat Hop"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Running and tagging is mostly steering; the keep-or-shake choice might be rare.",
+   "D": {
+    "pass": true,
+    "reason": "Keep a coat for points but run slower vs shake it off and free the friend, different outcomes."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Freed friends chasing back and pulling coats is a new behaviour."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A puddle field where coats get soaked and heavier arrives late."
+   }
+  }
+ },
+ "c3-08-p3": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.57 (w174 Wind Ties)",
+   "avoid_max": 0.57,
+   "avoid_nearest": "w174 Wind Ties",
+   "cycle_max": 0.466,
+   "cycle_nearest": "c3-07-p6 Umbrella Flock"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "The pin-now-or-chase choice could be read as a plain risk/greed timing call rather than distinct outcomes.",
+   "D": {
+    "pass": true,
+    "reason": "Pin a small pile now or chase more and risk the stack lifting: two options with different outcomes, repeated each pile."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Gust direction changes with a vane, then a dog steals bricks: new elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Late mornings bring rain that glues pages to cars and windows, absent at the start."
+   }
+  }
+ },
+ "c3-08-p4": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.555 (r135 Bin Run)",
+   "avoid_max": 0.555,
+   "avoid_nearest": "r135 Bin Run",
+   "cycle_max": 0.492,
+   "cycle_nearest": "c3-08-p1 Still Tray"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Picking up litter could be just more boxes, i.e. more of the same.",
+   "D": {
+    "pass": true,
+    "reason": "Bumpy shortcut vs smooth long route have different risk/time outcomes."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Dropped litter that adds boxes to the tower is a new element."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A second fox that doubles back appears in later streets."
+   }
+  }
+ },
+ "c3-08-p5": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.537 (r978 Typesetter)",
+   "avoid_max": 0.537,
+   "avoid_nearest": "r978 Typesetter",
+   "cycle_max": 0.469,
+   "cycle_nearest": "c3-08-p3 Gust Pages"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Closest vs angriest may reduce to a fixed priority rule once learned.",
+   "D": {
+    "pass": true,
+    "reason": "Serve closest or reorder the stack to serve the angriest first: different outcomes, made per customer."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Customers wanting two papers and wrong-paper road blocking add new rules."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A man in slippers appearing ahead through gardens is met in late streets."
+   }
+  }
+ },
+ "c3-08-p6": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.575 (c2-06-p2 Stone Hop)",
+   "avoid_max": 0.575,
+   "avoid_nearest": "c2-06-p2 Stone Hop",
+   "cycle_max": 0.629,
+   "cycle_nearest": "c3-08-p1 Still Tray"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "One foot vs two feet may be a rote per-square tradeoff with a fixed best answer.",
+   "D": {
+    "pass": true,
+    "reason": "One foot for gentle sway but slipping, or two for grip but jolt: different outcomes, repeated each hop."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Salted squares and hot water making glassy patches are new elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Late pavements have out-of-order squares needing backward hops."
+   }
+  }
+ },
+ "c3-08-p7": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.586 (x-british-bulldog-game British bulldog (game))",
+   "avoid_max": 0.586,
+   "avoid_nearest": "x-british-bulldog-game British bulldog (game)",
+   "cycle_max": 0.44,
+   "cycle_nearest": "c3-01-p7 Bone Thief"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Caught runners joining the bulldog side is only more of the same bulldog.",
+   "D": {
+    "pass": true,
+    "reason": "Safe wall route versus brushing close to knock a cushion are different outcomes, chosen per run."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Caught runners become bulldogs with their own smaller towers, a new element and role change."
+   },
+   "L": {
+    "pass": true,
+    "reason": "One huge bulldog whose tower needs three cushions to drop together is not there at the start."
+   }
+  }
+ },
+ "c3-08-p8": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.665 (c1-03-p4 Sledge Stop)",
+   "avoid_max": 0.665,
+   "avoid_nearest": "c1-03-p4 Sledge Stop",
+   "cycle_max": 0.624,
+   "cycle_nearest": "c3-08-p6 Ice Hop"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Brake or skip may reduce to a speed and timing call at each house.",
+   "D": {
+    "pass": true,
+    "reason": "Careful drop at a house vs skipping to keep speed for the jump lead to different outcomes, repeated per house."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Snowball-throwing kids are a new element that knocks the stack."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Late hills have a frozen pond that cracks under a heavy stack, not present early."
+   }
+  }
+ },
+ "c3-09-p1": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.604 (r589 Sourdough)",
+   "avoid_max": 0.604,
+   "avoid_nearest": "r589 Sourdough",
+   "cycle_max": 0.355,
+   "cycle_nearest": "c3-05-p8 Flour Puff"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Feed vs starve may collapse into a single tuning of one meter, i.e. when to tap.",
+   "D": {
+    "pass": true,
+    "reason": "Feed for power or starve to keep dough out of carriages: two options, different outcomes, repeated."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Mountain cold puts it to sleep; passengers' rye jars change it: new rules/elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A second starter in the rear van appears late and competes for scoops."
+   }
+  }
+ },
+ "c3-09-p2": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.574 (w982 Station Between Worlds)",
+   "avoid_max": 0.574,
+   "avoid_nearest": "w982 Station Between Worlds",
+   "cycle_max": 0.41,
+   "cycle_nearest": "c3-05-p5 Black Ice"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Choice is between two stated passengers, which may be a one-off pick per station rather than varied.",
+   "D": {
+    "pass": true,
+    "reason": "Pick a reckless child or careful grandmother at every station: different outcomes, repeated."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Pets, a dog grabbing the throttle, and fighting passengers are new elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Late, the train joins the queue and drives to unnamed stations."
+   }
+  }
+ },
+ "c3-09-p3": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.601 (r242 Train Tea)",
+   "avoid_max": 0.601,
+   "avoid_nearest": "r242 Train Tea",
+   "cycle_max": 0.475,
+   "cycle_nearest": "c3-05-p2 Gutter Leaf"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Double vs single cubes might collapse to one dominant option once heavy carriages are rare.",
+   "D": {
+    "pass": true,
+    "reason": "Double cubes (durable, slow) vs single (fast, dissolve) have different outcomes, chosen repeatedly while laying track."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Ants and milk clouds are new hazards with new rules."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Brown cubes appear late."
+   }
+  }
+ },
+ "c3-09-p4": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.569 (r242 Train Tea)",
+   "avoid_max": 0.569,
+   "avoid_nearest": "r242 Train Tea",
+   "cycle_max": 0.525,
+   "cycle_nearest": "c3-09-p3 Sugar Line"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Chill/warm taps might be reactive timing only.",
+   "D": {
+    "pass": true,
+    "reason": "Chill (safe bends, frozen passengers leave) vs warm (happy but splits): different outcomes."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Desert melting and a custard carriage that never sets are new elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Passengers jumping between carriages appear late."
+   }
+  }
+ },
+ "c3-09-p5": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.543 (x-soup-de-journey Soup de Journey)",
+   "avoid_max": 0.543,
+   "avoid_nearest": "x-soup-de-journey Soup de Journey",
+   "cycle_max": 0.451,
+   "cycle_nearest": "c3-09-p4 Jelly Express"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Hold/release steam is timing; the ingredient choice may be thin.",
+   "D": {
+    "pass": true,
+    "reason": "Take or leave each boarding passenger's ingredient, potatoes vs chillies: different outcomes, repeated."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Passengers stirring on their own and an ice-throwing cook are new elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Late, the soup asks for ingredients nobody carries."
+   }
+  }
+ },
+ "c3-09-p6": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.553 (w86 Phantom Rails)",
+   "avoid_max": 0.553,
+   "avoid_nearest": "w86 Phantom Rails",
+   "cycle_max": 0.601,
+   "cycle_nearest": "c3-09-p3 Sugar Line"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Faster frost is only more speed, though the passengers' pull is separate.",
+   "D": {
+    "pass": true,
+    "reason": "Which window to clear (passengers vs coal) leads to different outcomes."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Passengers breathing on windows and pulling the train is a new element."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A window showing yesterday's station is a late new thing."
+   }
+  }
+ },
+ "c3-09-p7": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.575 (r534 Signal Box)",
+   "avoid_max": 0.575,
+   "avoid_nearest": "r534 Signal Box",
+   "cycle_max": 0.594,
+   "cycle_nearest": "c3-09-p2 Guest Driver"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Fast vs slow watch might be one tuned speed slider.",
+   "D": {
+    "pass": true,
+    "reason": "Fast watch for the timetable or slow to protect old carriages: different outcomes, repeated per swap."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Winding down and a backwards watch are new rules."
+   },
+   "L": {
+    "pass": true,
+    "reason": "The stationmaster's watch appears late."
+   }
+  }
+ },
+ "c3-09-p8": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": false,
+   "reason": "0.721 against x-breadcrumbs Breadcrumbs",
+   "avoid_max": 0.721,
+   "avoid_nearest": "x-breadcrumbs Breadcrumbs",
+   "cycle_max": 0.486,
+   "cycle_nearest": "c3-07-p8 Night Depot",
+   "same_name": "c1-10-p5 Crumb Trail"
+  }
+ },
+ "c3-10-p1": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.487 (p-plant-to-the-light Plant to the light)",
+   "avoid_max": 0.487,
+   "avoid_nearest": "p-plant-to-the-light Plant to the light",
+   "cycle_max": 0.359,
+   "cycle_nearest": "c3-02-p1 Swarm Box"
+  },
+  "rules": {
+   "pass": false,
+   "reason": "L: The field never says the chef is met late; it describes a bonus, not something absent at the start that appears later.",
+   "case_against": "Late vs early gives no timing: the chef passenger is not said to arrive late, and the field only describes a payout.",
+   "D": {
+    "pass": true,
+    "reason": "Snip now for a small tip vs wait for a bigger bunch: different outcomes, repeated."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Aphids appear and require a bumpy road: new element and rule."
+   },
+   "L": {
+    "pass": false,
+    "reason": "The field never says the chef is met late; it describes a bonus, not something absent at the start that appears later."
+   }
+  }
+ },
+ "c3-10-p2": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.513 (c2-05-p3 Chalk Road)",
+   "avoid_max": 0.513,
+   "avoid_nearest": "c2-05-p3 Chalk Road",
+   "cycle_max": 0.434,
+   "cycle_nearest": "c3-07-p8 Night Depot"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Choosing a turn at a junction could be read as steering rather than a decision, but the two routes are described with different outcomes.",
+   "D": {
+    "pass": true,
+    "reason": "Ring road (deeper sleep, costs time) vs short cut (fast, wakes them) at each junction, repeated."
+   },
+   "E": {
+    "pass": true,
+    "reason": "A second sleeper and a snoring interaction are a new element."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Night fares with a crying baby are a new element met late."
+   }
+  }
+ },
+ "c3-10-p3": {
+  "form": {
+   "pass": false,
+   "reason": "One line 16 words > 15"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.548 (r799 Taxi Dispatch)",
+   "avoid_max": 0.548,
+   "avoid_nearest": "r799 Taxi Dispatch",
+   "cycle_max": 0.416,
+   "cycle_nearest": "c3-09-p2 Guest Driver"
+  }
+ },
+ "c3-10-p4": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.521 (c2-05-p1 Wolf Hour)",
+   "avoid_max": 0.521,
+   "avoid_nearest": "c2-05-p1 Wolf Hour",
+   "cycle_max": 0.528,
+   "cycle_nearest": "c3-10-p3 Rank Queue"
+  },
+  "rules": {
+   "pass": false,
+   "reason": "E: Regulars sending friends who expect the same favours is more of the same thing, with no new element or rule.",
+   "case_against": "Escalation is only more passengers arriving with the same favours, which is more of the same.",
+   "D": {
+    "pass": true,
+    "reason": "Yes to a favour for trust and fares or no to keep shift moving yields different outcomes, repeated."
+   },
+   "E": {
+    "pass": false,
+    "reason": "Regulars sending friends who expect the same favours is more of the same thing, with no new element or rule."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A hospital rush call at shift end is a new event not present at the start."
+   }
+  }
+ },
+ "c3-10-p5": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.476 (r918 Straw into Gold)",
+   "avoid_max": 0.476,
+   "avoid_nearest": "r918 Straw into Gold",
+   "cycle_max": 0.458,
+   "cycle_nearest": "c3-03-p3 Pantry Lids"
+  },
+  "rules": {
+   "pass": false,
+   "reason": "L: Field never says it appears late; 'forces the windows open' reads as a condition, not something met late that was absent at the start.",
+   "case_against": "Late vs early names no late arrival: a hot summer night is a setting, not stated to come later in play.",
+   "D": {
+    "pass": true,
+    "reason": "Stop to bank coins (lose fare time) vs keep filling for bonus differ in outcome."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Paper notes that blow out are a new element."
+   },
+   "L": {
+    "pass": false,
+    "reason": "Field never says it appears late; 'forces the windows open' reads as a condition, not something met late that was absent at the start."
+   }
+  }
+ },
+ "c3-10-p6": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.54 (w556 Sundial Time)",
+   "avoid_max": 0.54,
+   "avoid_nearest": "w556 Sundial Time",
+   "cycle_max": 0.477,
+   "cycle_nearest": "c3-10-p3 Rank Queue"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "The escalation items (cake, dress) could be read as just more load, but they are distinct new objects.",
+   "D": {
+    "pass": true,
+    "reason": "Take one more guest for the fare or leave them for a second run leads to different outcomes, repeated per guest."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Cake and long dress are new seat-taking elements with a new rule (cannot be bumped)."
+   },
+   "L": {
+    "pass": true,
+    "reason": "The grandmother with a wheelchair that only fits in the boot arrives late and is new."
+   }
+  }
+ },
+ "c3-10-p7": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.679 (c1-04-p6 Candle Carry)",
+   "avoid_max": 0.679,
+   "avoid_nearest": "c1-04-p6 Candle Carry",
+   "cycle_max": 0.508,
+   "cycle_nearest": "c3-04-p8 Wick War"
+  },
+  "rules": {
+   "pass": false,
+   "reason": "L: Names a sparkling candle but gives no sign it comes late; the trigger is braking, not time in play.",
+   "case_against": "The Late vs early field never says when the sparkling candle appears, so it is not shown to be a late arrival.",
+   "D": {
+    "pass": true,
+    "reason": "Heater on or window open gives different outcomes (melted icing vs snuffed flames), chosen each stretch."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Tunnels with fumes that dim candles are a new element beyond more candles."
+   },
+   "L": {
+    "pass": false,
+    "reason": "Names a sparkling candle but gives no sign it comes late; the trigger is braking, not time in play."
+   }
+  }
+ },
+ "c3-10-p8": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.54 (c2-01-p3 Draft Rider)",
+   "avoid_max": 0.54,
+   "avoid_nearest": "c2-01-p3 Draft Rider",
+   "cycle_max": 0.395,
+   "cycle_nearest": "c3-05-p1 Sign Sail"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "A single on/off toggle could be called timing of a tap.",
+   "D": {
+    "pass": true,
+    "reason": "Light on for more hailers vs off to avoid angry ones, different outcomes, repeated."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Passed hailers step into the road and a rival cab appears."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Closing time with the whole street hailing is met late."
+   }
+  }
+ },
+ "c3-11-p1": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.494 (w974 Lost Things Museum)",
+   "avoid_max": 0.494,
+   "avoid_nearest": "w974 Lost Things Museum",
+   "cycle_max": 0.344,
+   "cycle_nearest": "c3-01-p4 Auction Floor"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "'Real owners forget details' is a tweak to existing difficulty rather than a new element.",
+   "D": {
+    "pass": true,
+    "reason": "Question vs hand over fast have different outcomes (info leak vs queue growth), per claimant."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Forgetful real owners and a returning liar in disguise are new elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Two people claiming the same scarf is a late situation not there at the start."
+   }
+  }
+ },
+ "c3-11-p2": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.505 (w795 Rain Thief)",
+   "avoid_max": 0.505,
+   "avoid_nearest": "w795 Rain Thief",
+   "cycle_max": 0.37,
+   "cycle_nearest": "c3-02-p4 Robber's Run"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "A second window is more of the same thing and an ajar door is vague.",
+   "D": {
+    "pass": true,
+    "reason": "Steam to hide from the bailiff or clear glass to catch the thief: different outcomes."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Customers leaving the door ajar is a new disturbance beyond a second window."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Late the bailiff brings a torch that cuts through thin steam, new."
+   }
+  }
+ },
+ "c3-11-p3": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.443 (r527 Sign Painter)",
+   "avoid_max": 0.443,
+   "avoid_nearest": "r527 Sign Painter",
+   "cycle_max": 0.416,
+   "cycle_nearest": "c3-08-p5 Late Round"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Signing machines may reduce to a fixed best strategy.",
+   "D": {
+    "pass": true,
+    "reason": "Sign a machine to keep it free vs leave it; signed idle ones attract the thief: different outcomes."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Customers peel signs and a repairman bills you: new elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Late, one machine really breaks and its sign is not believed."
+   }
+  }
+ },
+ "c3-11-p4": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.523 (w289 Clock Thief)",
+   "avoid_max": 0.523,
+   "avoid_nearest": "w289 Clock Thief",
+   "cycle_max": 0.524,
+   "cycle_nearest": "c3-11-p2 Steam Cover"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Peek vs stay shut is largely a when-to-lift-the-thumb timing action.",
+   "D": {
+    "pass": true,
+    "reason": "Peek to see him (risking detection) or stay shut and listen: two options with different outcomes, repeated."
+   },
+   "E": {
+    "pass": true,
+    "reason": "A second thief and real customers are new elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Late, the lookout leans over your face to check breathing."
+   }
+  }
+ },
+ "c3-11-p5": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.519 (w147 Mimic Toss)",
+   "avoid_max": 0.519,
+   "avoid_nearest": "w147 Mimic Toss",
+   "cycle_max": 0.56,
+   "cycle_nearest": "c3-10-p5 Tip Jar"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Thump hard or soft could be a single repeated magnitude pick with no lasting difference.",
+   "D": {
+    "pass": true,
+    "reason": "Gush kids snatch vs trickle you can guard: clearly different outcomes, repeated."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Kids learn to stand nearer and foreign coins jam it: new behaviour and element."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Late the eldest kid distracts you asking for change, new."
+   }
+  }
+ },
+ "c3-11-p6": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.483 (c2-06-p7 Whisper Queue)",
+   "avoid_max": 0.483,
+   "avoid_nearest": "c2-06-p7 Whisper Queue",
+   "cycle_max": 0.43,
+   "cycle_nearest": "c3-11-p2 Steam Cover"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Volume dial could be a single continuous slider, not a discrete choice.",
+   "D": {
+    "pass": true,
+    "reason": "Loud (calm queue, masked footsteps) vs quiet (hear thief, tempers flare): different outcomes."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Thief humming and adverts causing silences are new elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A loud regular demanding a drums-only station arrives late."
+   }
+  }
+ },
+ "c3-11-p7": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.457 (c2-06-p7 Whisper Queue)",
+   "avoid_max": 0.457,
+   "avoid_nearest": "c2-06-p7 Whisper Queue",
+   "cycle_max": 0.452,
+   "cycle_nearest": "c3-11-p6 Radio Hush"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Escalation is arguably just more fake inspectors, a variation of the same thing.",
+   "D": {
+    "pass": true,
+    "reason": "Spend care on a guess or spread it evenly, with a stated cost of slowing others."
+   },
+   "E": {
+    "pass": true,
+    "reason": "A rival's fake inspector and the real one swapping coats are new elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Late, two customers write in notebooks, a new cue not present at the start."
+   }
+  }
+ },
+ "c3-11-p8": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.507 (c1-03-p2 Orange Sweep)",
+   "avoid_max": 0.507,
+   "avoid_nearest": "c1-03-p2 Orange Sweep",
+   "cycle_max": 0.428,
+   "cycle_nearest": "c3-11-p2 Steam Cover"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Dryers on/off may be mostly timing against the warden's sweeps.",
+   "D": {
+    "pass": true,
+    "reason": "Run dryers for warmth vs switch off to look closed, different outcomes (cold vs fine), repeated."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Snow, more cold people and dryer hum carrying are new elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "The warden's dog sniffing at the door comes late."
+   }
+  }
+ },
+ "c3-12-p1": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.53 (w725 Chess Hero)",
+   "avoid_max": 0.53,
+   "avoid_nearest": "w725 Chess Hero",
+   "cycle_max": 0.389,
+   "cycle_nearest": "c3-02-p1 Swarm Box"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Both options are jumps toward the king; the block-vs-threaten distinction could be seen as one pursuit move.",
+   "D": {
+    "pass": true,
+    "reason": "Block escape route vs force him toward a corner are distinct choices with different outcomes, made every jump."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Pawns block squares and a bishop helps the king: new elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Roped-off exhibits splitting the floor appear on late nights, not at the start."
+   }
+  }
+ },
+ "c3-12-p2": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.522 (w276 Painting Hop)",
+   "avoid_max": 0.522,
+   "avoid_nearest": "w276 Painting Hop",
+   "cycle_max": 0.432,
+   "cycle_nearest": "c3-12-p1 Knight Watch"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Spending a stride might be just a timing call on when to hurry.",
+   "D": {
+    "pass": true,
+    "reason": "Spend a limited stride to close the gap vs walk around a bench to cut him off: different outcomes, repeated."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Slippery footprints and a painted dog that leads him away."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Visitors who block corridors and frown appear in late rounds."
+   }
+  }
+ },
+ "c3-12-p3": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.549 (w17 Reflection Roundup)",
+   "avoid_max": 0.549,
+   "avoid_nearest": "w17 Reflection Roundup",
+   "cycle_max": 0.351,
+   "cycle_nearest": "c3-02-p3 Spin Off"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Walking is mostly navigation; the pin-vs-swap choice could be seen as movement, not decision.",
+   "D": {
+    "pass": true,
+    "reason": "Pin the twin at an edge vs step back to swap which glass holds it, different outcomes, repeated."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Curved cases bending the mirror and broken panes are new rules."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Facing cases producing a doubled twin is new late."
+   }
+  }
+ },
+ "c3-12-p4": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.56 (w569 Shadow Climber)",
+   "avoid_max": 0.56,
+   "avoid_nearest": "w569 Shadow Climber",
+   "cycle_max": 0.483,
+   "cycle_nearest": "c3-04-p1 Lamp Duel"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Passing doorways may be unavoidable movement, so the save-a-pass choice could be hollow.",
+   "D": {
+    "pass": true,
+    "reason": "Pass a door now to chase vs hold and save a limited pass, different outcomes."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Revolving doors and lit/dark room rules are new elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Locked doors opened by the shadow on a switch are new late."
+   }
+  }
+ },
+ "c3-12-p5": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.553 (r229 Museum Night)",
+   "avoid_max": 0.553,
+   "avoid_nearest": "r229 Museum Night",
+   "cycle_max": 0.373,
+   "cycle_nearest": "c3-06-p4 Twin Nets"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Throwing a lasso is mainly aim and timing.",
+   "D": {
+    "pass": true,
+    "reason": "Catch the skull to slow it vs a leg to stop turning: different outcomes."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Caught bones break loose and run off alone: new behaviour."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Late nights add a flying reptile skeleton tugging the rope upward."
+   }
+  }
+ },
+ "c3-12-p6": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.568 (r8 Dust Bunnies)",
+   "avoid_max": 0.568,
+   "avoid_nearest": "r8 Dust Bunnies",
+   "cycle_max": 0.398,
+   "cycle_nearest": "c3-08-p1 Still Tray"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Splitting when large might just be more creatures, not a new rule.",
+   "D": {
+    "pass": true,
+    "reason": "Wipe the trail vs strike the body spend strokes differently with different results."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Splitting rule and tracks-hiding carpets are new."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Open windows and breeze-born small creatures arrive late."
+   }
+  }
+ },
+ "c3-12-p7": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.539 (w831 Drawn Mouth)",
+   "avoid_max": 0.539,
+   "avoid_nearest": "w831 Drawn Mouth",
+   "cycle_max": 0.394,
+   "cycle_nearest": "c3-11-p4 Fake Nap"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Saving whistles could be seen as resource timing only.",
+   "D": {
+    "pass": true,
+    "reason": "Whistle for sight vs stay silent and follow sound differ in information and risk."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Domed rooms and a second voice add new elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A sleeping cat on late floors is new."
+   }
+  }
+ },
+ "c3-12-p8": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.535 (w276 Painting Hop)",
+   "avoid_max": 0.535,
+   "avoid_nearest": "w276 Painting Hop",
+   "cycle_max": 0.443,
+   "cycle_nearest": "c3-12-p2 No Running"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Ring now vs wait is arguably timing of a single action.",
+   "D": {
+    "pass": true,
+    "reason": "Borderline, but ringing now (closer runaway) vs waiting (lands reachable) are stated with different outcomes and recur each bell."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Empty frames that swallow you are a new element."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A second runaway that swaps places arrives in late rounds."
+   }
+  }
+ },
+ "c3-13-p1": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.633 (r651 Hive Door)",
+   "avoid_max": 0.633,
+   "avoid_nearest": "r651 Hive Door",
+   "cycle_max": 0.658,
+   "cycle_nearest": "c3-01-p3 Wasp Counter"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Sun climbing and shade shrinking is only more pressure, so escalation may be thin.",
+   "D": {
+    "pass": true,
+    "reason": "Lick to stop drips but shrink score vs run and draw wasps: different outcomes."
+   },
+   "E": {
+    "pass": true,
+    "reason": "A dog that follows drips and knocks you over appears later: a new element."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Late the scoop is half liquid and topples on sharp turns."
+   }
+  }
+ },
+ "c3-13-p2": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.571 (p-note-in-class Note in class)",
+   "avoid_max": 0.571,
+   "avoid_nearest": "p-note-in-class Note in class",
+   "cycle_max": 0.469,
+   "cycle_nearest": "c3-05-p2 Gutter Leaf"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Running to catch papers is mostly movement skill.",
+   "D": {
+    "pass": true,
+    "reason": "Keep carrying the growing stack for a bonus vs bank it and see again."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Gust changes, mower and puddles are new hazards."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Children on bikes appear late, hidden behind the stack."
+   }
+  }
+ },
+ "c3-13-p3": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": false,
+   "reason": "0.708 against r776 Snowball Duel",
+   "avoid_max": 0.708,
+   "avoid_nearest": "r776 Snowball Duel",
+   "cycle_max": 0.481,
+   "cycle_nearest": "c3-05-p4 Thermos Steam"
+  }
+ },
+ "c3-13-p4": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": false,
+   "reason": "0.737 against c2-06-p8 Goose Circle",
+   "avoid_max": 0.737,
+   "avoid_nearest": "c2-06-p8 Goose Circle",
+   "cycle_max": 0.508,
+   "cycle_nearest": "c3-07-p8 Night Depot"
+  }
+ },
+ "c3-13-p5": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.615 (r934 Mudskipper)",
+   "avoid_max": 0.615,
+   "avoid_nearest": "r934 Mudskipper",
+   "cycle_max": 0.404,
+   "cycle_nearest": "c3-08-p1 Still Tray"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Fog and gullies might be seen as environmental difficulty only, but they are new elements.",
+   "D": {
+    "pass": true,
+    "reason": "Keep the heavy bucket slowly or tip some out to run faster gives different outcomes, repeated."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Filling gullies cutting paths and fog hiding the dyke are new elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Soft mud patches that hold boots appear late and are new."
+   }
+  }
+ },
+ "c3-13-p6": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.662 (c1-04-p6 Candle Carry)",
+   "avoid_max": 0.662,
+   "avoid_nearest": "c1-04-p6 Candle Carry",
+   "cycle_max": 0.642,
+   "cycle_nearest": "c3-10-p7 Candle Cake"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Cup vs hurry may be only a speed/safety trade-off.",
+   "D": {
+    "pass": true,
+    "reason": "Cup flames safe but slow, or hurry risking blowouts and bunting: different outcomes, repeated."
+   },
+   "E": {
+    "pass": true,
+    "reason": "New gust directions and balloon children are new elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Self-relighting trick candles that spit sparks arrive late."
+   }
+  }
+ },
+ "c3-13-p7": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": false,
+   "reason": "0.786 against r209 Kite Rescue",
+   "avoid_max": 0.786,
+   "avoid_nearest": "r209 Kite Rescue",
+   "cycle_max": 0.66,
+   "cycle_nearest": "c3-04-p6 Kite Cut"
+  }
+ },
+ "c3-13-p8": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": false,
+   "reason": "0.701 against r23 Trolley Wrangler; 0.733 against c3-05-p5 Black Ice of this cycle",
+   "avoid_max": 0.701,
+   "avoid_nearest": "r23 Trolley Wrangler",
+   "cycle_max": 0.733,
+   "cycle_nearest": "c3-05-p5 Black Ice"
+  }
+ },
+ "c3-14-p1": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.522 (c2-13-p1 Night Hatch)",
+   "avoid_max": 0.522,
+   "avoid_nearest": "c2-13-p1 Night Hatch",
+   "cycle_max": 0.449,
+   "cycle_nearest": "c3-05-p5 Black Ice"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Holding and releasing the doors could be pure timing.",
+   "D": {
+    "pass": true,
+    "reason": "Open for the trolley, letting dark in, or stay shut and keep patients waiting: different outcomes, repeated."
+   },
+   "E": {
+    "pass": true,
+    "reason": "A second set of doors appears with dark pushing from inside."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Late trolleys carry bed lamps that push dark back."
+   }
+  }
+ },
+ "c3-14-p2": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.686 (c1-01-p2 Mopped In)",
+   "avoid_max": 0.686,
+   "avoid_nearest": "c1-01-p2 Mopped In",
+   "cycle_max": 0.459,
+   "cycle_nearest": "c3-12-p6 Dust Trail"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "None strong; foam could be seen as a minor variant of wet floor.",
+   "D": {
+    "pass": true,
+    "reason": "Own lane for speed vs side lane for crashing sliders yield different outcomes."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Soap foam is a new element with its own rule."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Forking corridors appear late."
+   }
+  }
+ },
+ "c3-14-p3": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.499 (c2-05-p4 Frozen City)",
+   "avoid_max": 0.499,
+   "avoid_nearest": "c2-05-p4 Frozen City",
+   "cycle_max": 0.504,
+   "cycle_nearest": "c3-05-p4 Thermos Steam"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Thawing is the only action and may be a simple tap queue.",
+   "D": {
+    "pass": true,
+    "reason": "Thaw now vs warm hands first while frost spreads has different outcomes, recurring."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Creeping frost trail and a moving broken radiator are new elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Thawed patients holding your hands and then freezing is new late."
+   }
+  }
+ },
+ "c3-14-p4": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.617 (w356 Long Corridor)",
+   "avoid_max": 0.617,
+   "avoid_nearest": "w356 Long Corridor",
+   "cycle_max": 0.489,
+   "cycle_nearest": "c3-12-p4 Doorway Tag",
+   "same_name": "w356 Long Corridor"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Sprint vs walk may just be speed control.",
+   "D": {
+    "pass": true,
+    "reason": "Sprint for distance with a big snap risk vs walk with small safe gaps: different outcomes, chosen throughout."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Side doors that open only while you stand still, with patients behind them."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A second figure coming from the exit appears late."
+   }
+  }
+ },
+ "c3-14-p5": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.617 (c2-05-p3 Chalk Road)",
+   "avoid_max": 0.617,
+   "avoid_nearest": "c2-05-p3 Chalk Road",
+   "cycle_max": 0.483,
+   "cycle_nearest": "c3-14-p2 Wet Floor"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Drawing lines might be only drawing skill.",
+   "D": {
+    "pass": true,
+    "reason": "Seal the thing in a small box vs leave gaps for your own passage: different outcomes."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Night cleaners who mop lines away are a new element."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Late the thing draws its own lines, closing your paths."
+   }
+  }
+ },
+ "c3-14-p6": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.436 (r889 Bed Race)",
+   "avoid_max": 0.436,
+   "avoid_nearest": "r889 Bed Race",
+   "cycle_max": 0.4,
+   "cycle_nearest": "c3-08-p5 Late Round"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Escalation includes a third nurse, which is more of the same.",
+   "D": {
+    "pass": true,
+    "reason": "Lob high (safe, it grows) vs throw low (risky, stays small): different outcomes, repeated."
+   },
+   "E": {
+    "pass": true,
+    "reason": "The thing splitting in two is a new element."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Late each snatched chart darkens a patient name on the board, new."
+   }
+  }
+ },
+ "c3-14-p7": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.507 (c1-15-p2 Keep Wild)",
+   "avoid_max": 0.507,
+   "avoid_nearest": "c1-15-p2 Keep Wild",
+   "cycle_max": 0.544,
+   "cycle_nearest": "c3-14-p1 Swing Doors",
+   "same_name": "c2-12-p4 Sardines"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "'Hush those inside' may be a timing action, not a real alternative.",
+   "D": {
+    "pass": true,
+    "reason": "Bringing another patient vs quieting those inside lead to different warmth/noise outcomes."
+   },
+   "E": {
+    "pass": true,
+    "reason": "A second cupboard and a new hunter rule are added."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Sneezing and light outages arrive late."
+   }
+  }
+ },
+ "c3-14-p8": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.464 (r446 Where Are You)",
+   "avoid_max": 0.464,
+   "avoid_nearest": "r446 Where Are You",
+   "cycle_max": 0.575,
+   "cycle_nearest": "c3-14-p1 Swing Doors"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Calling is a tap, so the choice could be only how often.",
+   "D": {
+    "pass": true,
+    "reason": "Call loud (reveal all, draw the thing) vs whisper (see only nearby)."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Some answers come from the thing mimicking patients: new element."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Late, unanswered patients wander, sometimes toward the thing."
+   }
+  }
+ },
+ "c3-15-p1": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.682 (w731 Wonder Mushrooms)",
+   "avoid_max": 0.682,
+   "avoid_nearest": "w731 Wonder Mushrooms",
+   "cycle_max": 0.357,
+   "cycle_nearest": "c3-03-p5 Seed Envelopes"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Big cap for points vs small may be an obvious greedy ordering.",
+   "D": {
+    "pass": true,
+    "reason": "Cut a big cap (many points, many seeds) or a small one: different outcomes, repeated."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Poisonous caps sprout with a cost to cutting or leaving them."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Late, the log rots and spores land anywhere."
+   }
+  }
+ },
+ "c3-15-p2": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.503 (w706 Body Swap Day)",
+   "avoid_max": 0.503,
+   "avoid_nearest": "w706 Body Swap Day",
+   "cycle_max": 0.408,
+   "cycle_nearest": "c3-02-p1 Swarm Box"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Swap decision could be read as just when to tap.",
+   "D": {
+    "pass": true,
+    "reason": "Swap now vs wait gives different basket/position outcomes, repeated."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Closing rings that trap are a new rule."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Drifting, overlapping rings with chain swaps come late."
+   }
+  }
+ },
+ "c3-15-p3": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.524 (r594 Green Again)",
+   "avoid_max": 0.524,
+   "avoid_nearest": "r594 Green Again",
+   "cycle_max": 0.528,
+   "cycle_nearest": "c3-15-p1 Spore Duel"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Escalation (lightning) could be read as just more danger on the same rain mechanic.",
+   "D": {
+    "pass": true,
+    "reason": "Own slope (slow, safe) vs middle (big, contested) are different outcomes, chosen on each cloud."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Lightning that scorches pickers is a new element."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A flood with drifting mushrooms comes late and is new."
+   }
+  }
+ },
+ "c3-15-p4": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.557 (c1-14-p4 Fly Season)",
+   "avoid_max": 0.557,
+   "avoid_nearest": "c1-14-p4 Fly Season",
+   "cycle_max": 0.41,
+   "cycle_nearest": "c3-08-p6 Ice Hop"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Stamp now or hold is essentially a timing decision.",
+   "D": {
+    "pass": true,
+    "reason": "Escape his reach now vs hold for wind to carry the cloud onto him: different outcomes, not just when to tap."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Wind turning mid-round with self-blinding is a new rule."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Late caps rot and sink after one landing, new."
+   }
+  }
+ },
+ "c3-15-p5": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.61 (w486 Glow Nightlight)",
+   "avoid_max": 0.61,
+   "avoid_nearest": "w486 Glow Nightlight",
+   "cycle_max": 0.572,
+   "cycle_nearest": "c3-15-p1 Spore Duel"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Picking location near eyes vs roots could reduce to a risk-reward ladder with one right answer.",
+   "D": {
+    "pass": true,
+    "reason": "Rare fast-waking caps near eyes vs slow safe ones near roots, a repeated where choice with different outcomes."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Awake tree swings branches and knotholes become hiding spots: new rules."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Rare caps on moving branches appear late."
+   }
+  }
+ },
+ "c3-15-p6": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.549 (r707 Marbling)",
+   "avoid_max": 0.549,
+   "avoid_nearest": "r707 Marbling",
+   "cycle_max": 0.455,
+   "cycle_nearest": "c3-08-p5 Late Round"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Long vs short route could be a one-time route pick, not recurring.",
+   "D": {
+    "pass": true,
+    "reason": "Take the long route for caps and wall or short to cut him off: different outcomes, repeated through the field."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Walls dry and crack, letting either picker through: a new rule."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Late rain washes walls into slowing puddles."
+   }
+  }
+ },
+ "c3-15-p7": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.606 (w693 Breath Duel)",
+   "avoid_max": 0.606,
+   "avoid_nearest": "w693 Breath Duel",
+   "cycle_max": 0.459,
+   "cycle_nearest": "c3-15-p4 Puffball Duel"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Blow long or short is mostly a resource-amount choice.",
+   "D": {
+    "pass": true,
+    "reason": "Long blow to stay hidden vs short to save breath and raid his patch: different outcomes."
+   },
+   "E": {
+    "pass": true,
+    "reason": "An owl hunting the uncovered picker is a new element."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Late the moon sets and glowing mushrooms light carriers, new."
+   }
+  }
+ },
+ "c3-15-p8": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.52 (w731 Wonder Mushrooms)",
+   "avoid_max": 0.52,
+   "avoid_nearest": "w731 Wonder Mushrooms",
+   "cycle_max": 0.543,
+   "cycle_nearest": "c3-15-p5 Waking Wood"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Keep vs swap hat may be a fixed best answer for each duel situation.",
+   "D": {
+    "pass": true,
+    "reason": "Keep the heavy hat or swap to a light one: different outcomes, repeated with each mushroom."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Knockable hats and rooting dropped hats the rival can pick are new rules."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Poison hats appear late."
+   }
+  }
+ }
+}
