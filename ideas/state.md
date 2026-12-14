@@ -1,23 +1,17 @@
 # Idea loop: state
 
-**Cycle:** 2. **Current step:** 8 (gameplay check running).
-- **toy-chipper: PASSED THE CHECKS** (part 1 failed skill_shows round 1, one fix: unbanked feed points + jam
-  spill + loss forfeit + fuel-efficiency scaling; round 2 all parts pass; part 4: no measure confirms). A polish
-  pass for the recorded fix-list flaws (D9 end-panel text, hint overlap, D5 bin label) is in flight; then step 9,
-  its reel (clips/ready/, NEVER posted).
-- **toy-driftprobe: KILLED** (round 1 failed part 2, 0 of 5 viewers understood the buried-sheep premise; one fix
-  made it 5 of 5; round 2 failed part 3 on D2 art past the wall, D3 minor — second fail, plan rule 11, applied as
-  in cycle 1). Kill note to write at close: parts 1-2 were strong, the kill is on picture polish, not the idea.
-- **toy-foam:** parts 1-2 passed (part 2: 5 of 5), part 3 FAILED (D2 seams, D4 mixed pixel sizes; D5/D9 on the
-  same visual fix); the one fix is in flight. After it: re-run everything (part 1 at 200 by me, part 2 with NEW
-  viewers v41-v45 against the same truth.md, part 3 fresh strips + fresh reviewer, part 4). Any fail = KILL.
-- Viewer ids used so far: v21-v40 (next: v41). Rounds files in cycles/2/check/. Defect reviews in
-  cycles/2/check/defects/. Part-4 write-up: check/toy-chipper-part4.md.
-- Pause of 14 Dec 12:11 lifted by Thomas's "contineu" at 14:32.
-- Next after the deep re-check: build briefs in `cycles/2/build/` (pitch block from picks.md + design against the
-  skeptic risk first + closest game + scope notes: status().step real steps, risky play pays, rounds differ by
-  seed), 3 builders (sonnet, `briefs/toy-builder.md`), verify bot tests myself, commit; then step 8 parts 1-4,
-  one fix then kill; reels only for passers; shelf, kill notes, results, state, report.
+**Cycle:** 3. **Current step:** 1 (deal 15 cards: `python3 tools/ideas/deal.py 3 --write`).
+- Cycle 2 closed 14 Dec 2026: **Chipper Tangle and Soap Foam (the wildcard) are on the shelf**
+  (`ideas/shelf.md`), both reels ready in `clips/ready/` (NOT posted); Drift Probe killed on a second fail
+  (part 2 then part 3; kill note in `ideas/kill-notes.md`). Full funnel in `cycles/2/results.md`.
+- Loop changes made at close: toy-builder brief now orders all playfield drawing clipped to the field rectangle
+  (the driftprobe kill); the skeptic's second-best question (added after cycle 1) stays — it cut 108 to 30 and
+  the three picks' risks were all fixable in the build.
+- Carry notes: after cycle 4 close, read all kill notes for patterns and compare wildcards vs ranked picks
+  (sample so far: c1 wildcard outlived the ranked picks, c2 wildcard shelved while the top pick died of art,
+  ranking not yet shown to beat chance). Viewer ids used: v21-v45 (next v46). Budget: wave web checks across
+  turns via send_later when >54 pitches need checking.
+
 
 
 

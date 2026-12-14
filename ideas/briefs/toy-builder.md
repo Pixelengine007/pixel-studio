@@ -34,6 +34,9 @@ test it later; you do not judge it, and you never write "fun" about it.
 
 ## Check your own build before you hand it back
 - `node --check` every script; run the bot test.
+- Clip all playfield drawing to the field rectangle: nothing (terrain, water, snow, effects) may spill past the
+  walls or edges into the margin. Check the margins in your enlarged screenshots. (A cycle-2 toy was killed for
+  exactly this.)
 - Take screenshots at 390 x 844 and 360 x 640 (Playwright, as `tools/bot_test.py` and `tools/gameplay_check/first_look.py`
   do) of the start, the middle and the end of a round, and look at them enlarged. Fix seams, sliding, mixed pixel sizes and
   overlapping text.

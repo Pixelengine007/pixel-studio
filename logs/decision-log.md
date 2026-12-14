@@ -1689,3 +1689,15 @@ First game: Pie Fight (#150): intended wins 3 of 6, reaching round 5 every run; 
 ## 2026-12-14 11:45 — Idea loop: the skeptic now tests the second-best answer
 - Cycle 1's three kills shared one cause: the pitched decision had one right answer, and fixing the named winning move only crowned its neighbour. The skeptic's "one winning move" question now also demands the second-best plan and when it wins; a second-best that never wins is a fail.
 - This changes `ideas/briefs/skeptic.md` only (the idea check); the gameplay check is unchanged. Logged under plan rules 3 and 12 (tighten what passes too easily, say so).
+
+## 2026-12-14 (evening) — Idea loop, cycle 2 closed: first two toys on the shelf
+- Funnel: 120 pitches -> 108 clean -> 108 web-checked (719 games to the avoid list) -> 30 past the skeptic ->
+  165 blind pairs (106 agreed) -> picks Drift Probe, Chipper Tangle, wildcard Soap Foam; deep re-check: all keep.
+- Verdicts: Chipper Tangle SHELF (part-1 fail round 1: random scored 62% of strong; one fix: unbanked feed
+  points, jam spill, loss forfeit, fuel-efficiency scaling). Soap Foam SHELF (part-3 fail round 1: D2 seams, D4
+  mixed pixels; one visual fix). Drift Probe KILLED (part-2 fail 0/5 fixed to 5/5, then part-3 D2 art past the
+  wall = second fail; rule 11 as applied in cycle 1). Reels for both passers in clips/ready/, NOT posted.
+- Loop change, with reason: toy-builder brief now requires all playfield drawing clipped to the field rectangle
+  and a margin check in the builder's own screenshots — the driftprobe kill was this exact, mechanically
+  checkable flaw. Sources: ideas/cycles/2/results.md, ideas/judgments.csv, kill note.
+- Thomas's messages today: "pause" (12:11, honoured and logged) and "contineu" (14:32).

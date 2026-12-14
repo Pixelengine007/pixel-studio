@@ -17,3 +17,16 @@ Try next: a route-choice game needs many choices per round with visible, immedia
 **Ride Out (c1-10-p7, the wildcard, games/toy-rideout, killed 14 Dec 2026 after 2 fails).**
 Learned: the fix made blanket blocking costly and slips recoverable, and part 1 passed, but the case-against judge showed the risk never became a choice: crossing a junction unguarded loses 5 of 6 tries (safe wins 5.9x greedy, far past the 3x line), and holding alone wins as much as blocking, so the one named decision has one right answer.
 Try next: price risk so it pays off about half the time it is taken (a close call must usually succeed), or the "risky" option is just a trap; and when a fix tunes costs, re-check that the opposite plan (pure patience) has not become dominant instead.
+
+## Cycle 2 — Drift Probe (c2-10-p2, games/toy-driftprobe, killed 14 Dec 2026)
+- Round 1: failed part 2 (first look): 0 of 5 viewers understood that the sheep are buried; all five read the
+  breath-holes as hazards and the game as herding. One fix (opening beat of a sheep sinking into a drift, wool
+  bulges under holes, one teaching line) took it to 5 of 5.
+- Round 2: failed part 3 (defects): D2, the stream band and snow patches spill past the left wall into the
+  margin; D3 minor, the stream reads as a barrier but is walked over. Second fail = kill (rule 11).
+- **Learned:** the play was never the problem: part 1 passed twice with the widest skill spread of the cycle
+  (noisy/random 4.9) and the fixed first look was clean. The kill is on edge-of-playfield art discipline, a
+  class of flaw a builder can check mechanically (does anything draw outside the walls?).
+- **Try next:** add one line to the toy-builder brief: clip all playfield drawing to the field rectangle and
+  check the margins in the self-screenshots. A rebuilt Drift Probe would likely pass; the pitch stays strong
+  by every measured part and could be re-pitched in a later cycle as its own card.

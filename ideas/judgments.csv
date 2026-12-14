@@ -1940,3 +1940,4 @@ cycle,id,check,test,result,measure,reason
 2,toy-foam,gameplay part 4 (case against),M2 nothing to do,pass,median longest action gap 5.03 s (confirms if >8),
 2,toy-foam,gameplay part 4 (case against),M3 abrupt first loss,pass,4.5% of rounds lost before 20 s (confirms if >20%),
 2,toy-foam,gameplay check,verdict,PASSED THE CHECKS,parts 1-4 all pass (round 2 after one fix),D9 wording fixed before the reel
+2,cycle-2,cycle close,shelf,Chipper Tangle + Soap Foam,2 of 3 toys passed the whole check,"first shelf entries of the loop; reels ready, NOT posted"
