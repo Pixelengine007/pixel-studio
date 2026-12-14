@@ -1,19 +1,18 @@
 # Idea loop: state
 
-**Cycle:** 2. **Current step:** 8 part 1 (adapter writers launched, 14 Dec ~15:20). Step 7 done: all three toys
-built and verified by me (bot_test, folder name without games/ prefix): toy-driftprobe (intended 75%),
-toy-chipper (88%), toy-foam (100%); trivial strategies 0% everywhere; committed. Deep web re-check: all 3 keep.
-When adapters land: run part 1 (`python3 tools/gameplay_check/run.py <adapter> --rounds 200` then `tests.py`),
-part 2 (first_look.py, 5 fresh viewers per toy, truth.md BEFORE answers, viewer ids continue from v20), part 3
-(defect_strips.py + reviewer on setup/defects/rows.md), part 4 (part4-brief.md, judge gets rounds file + part 1
-summary; a measure may fail a toy only if it passes every known-pass build in setup/gameplay-check/results/).
-One fix aimed at the failed test, then kill on a second fail. Log every verdict in judgments.csv.
-- Picks (in `cycles/2/picks.md`, logged in judgments.csv): 1. **Drift Probe** c2-10-p2/P034 (seeking, 0.818) →
-  `games/toy-driftprobe`; 2. **Chipper Tangle** c2-03-p8/P032 (shape-shift and merge, 0.700) → `games/toy-chipper`;
-  wildcard **Soap Foam** c2-15-p7/P111 (exerting, 0.429) → `games/toy-foam`.
-- Steps 1-5 done and committed: 120 pitches, 108 clean, all 108 web-checked (719 games on the avoid list),
-  skeptic kept 30 of 108 (the second-best question fails 105 of 108 on one-winning-move; all three picks carry
-  that one fail), 165 blind pairs in both orders, 106 agreed. Avoid list rebuilt: 3,560 items.
+**Cycle:** 2. **Current step:** 8 (gameplay check running).
+- **toy-chipper: PASSED THE CHECKS** (part 1 failed skill_shows round 1, one fix: unbanked feed points + jam
+  spill + loss forfeit + fuel-efficiency scaling; round 2 all parts pass; part 4: no measure confirms). A polish
+  pass for the recorded fix-list flaws (D9 end-panel text, hint overlap, D5 bin label) is in flight; then step 9,
+  its reel (clips/ready/, NEVER posted).
+- **toy-driftprobe: KILLED** (round 1 failed part 2, 0 of 5 viewers understood the buried-sheep premise; one fix
+  made it 5 of 5; round 2 failed part 3 on D2 art past the wall, D3 minor — second fail, plan rule 11, applied as
+  in cycle 1). Kill note to write at close: parts 1-2 were strong, the kill is on picture polish, not the idea.
+- **toy-foam:** parts 1-2 passed (part 2: 5 of 5), part 3 FAILED (D2 seams, D4 mixed pixel sizes; D5/D9 on the
+  same visual fix); the one fix is in flight. After it: re-run everything (part 1 at 200 by me, part 2 with NEW
+  viewers v41-v45 against the same truth.md, part 3 fresh strips + fresh reviewer, part 4). Any fail = KILL.
+- Viewer ids used so far: v21-v40 (next: v41). Rounds files in cycles/2/check/. Defect reviews in
+  cycles/2/check/defects/. Part-4 write-up: check/toy-chipper-part4.md.
 - Pause of 14 Dec 12:11 lifted by Thomas's "contineu" at 14:32.
 - Next after the deep re-check: build briefs in `cycles/2/build/` (pitch block from picks.md + design against the
   skeptic risk first + closest game + scope notes: status().step real steps, risky play pays, rounds differ by
