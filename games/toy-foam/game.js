@@ -429,7 +429,7 @@
     if (g.over && g.endT > 0.7) {
       const px = 40, py = 200, pw = 280, ph = 190;
       b.rect(px, py, pw, ph, 'ink', 1, 0, 1); b.rect(px + 4, py + 4, pw - 8, ph - 8, 'ink', 2, 0, 1); b.rect(px, py, pw, 4, g.won ? 'gold' : 'red', 4, 0, 1); b.rect(px, py + ph - 4, pw, 4, g.won ? 'gold' : 'red', 4, 0, 1);
-      tx(b, g.won ? 'ALL ACCOUNTED FOR!' : 'TOO MANY WENT UNDER', 180, py + 16, g.won ? 'gold' : 'red', 'c');
+      tx(b, g.won ? (g.lost === 0 ? 'ALL ACCOUNTED FOR!' : 'THE POOL IS CLEAR') : 'TOO MANY WENT UNDER', 180, py + 16, g.won ? 'gold' : 'red', 'c');
       tx(b, 'SCORE ' + g.score, 180, py + 44, 'white', 'c');
       tx(b, 'HAULED OUT ' + g.rescued + ' OF ' + TOTAL, 180, py + 72, 'cream', 'c');
       tx(b, 'LOST ' + g.lost, 180, py + 92, g.lost ? 'red' : 'white', 'c');
