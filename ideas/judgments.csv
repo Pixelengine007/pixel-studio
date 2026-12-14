@@ -1895,3 +1895,24 @@ cycle,id,check,test,result,measure,reason
 2,c2-10-p2,idea check: deep web re-check,originality,keep,"9 searches, 6 pages opened","Closest: Snow Search, Saint Bernard, Shovel Master (sense-then-dig); no probing crook, no walls-vs-breath-holes choice, no polished phone version found"
 2,c2-03-p8,idea check: deep web re-check,originality,keep,"9 searches, 4 pages opened","Closest: Pick-up Sticks apps (avoid disturbing; here disturbing is the lever), toddler chipper toy, rope untanglers; the inversion plus bulk-vs-single trade-off not found"
 2,c2-15-p7,idea check: deep web re-check,originality,keep,"10 searches, 7 pages opened","Closest: Foamageddon (tap-pop), Bubble Spy, lifeguard arcades; push-foam-aside with spread cost and hidden swimmers not found"
+2,toy-driftprobe,gameplay part 1,skill_shows,pass,"strong 1432.9, noisy 1328.2, random 269.2 (1.08, 4.93)","200 seeded rounds a bot, 0 crashed"
+2,toy-driftprobe,gameplay part 1,no_simple_plan_wins,pass,"noisy 1328.2; calm 209.4, sameSide 104.0, sameRhythm 4.4, atOnce 879.9, alwaysWait 0",
+2,toy-driftprobe,gameplay part 1,it_gets_harder,pass,"noisy lost 0.225; earlier half 0.000, later 0.113; fails at step 3",
+2,toy-driftprobe,gameplay part 1,start_is_fair,pass,noisy reached step 1 in 1.00,
+2,toy-driftprobe,gameplay part 1,rounds_differ,pass,move mix 0.48; 10 of 10 openings distinct,"warn-only test, passed anyway"
+2,toy-driftprobe,gameplay part 1,risk_pays,warn,greedy 1527.7 vs safe 1113 in survived rounds; survived 0.98 vs 0.01,warn-only; risky search pays and safe-only play cannot reach 7 sheep
+2,toy-driftprobe,gameplay part 1,verdict,PASS,,parts 2-4 follow
+2,toy-foam,gameplay part 1,skill_shows,pass,"strong 1120.3, noisy 513.2, random 2.4 (2.18, 213.8)","200 seeded rounds a bot, 0 crashed"
+2,toy-foam,gameplay part 1,no_simple_plan_wins,pass,"noisy 513.2; calm 0, sameSide 62.7, sameRhythm 0, atOnce 69.3, alwaysWait 0",
+2,toy-foam,gameplay part 1,it_gets_harder,pass,"noisy lost 0.850; earlier 0.120, later 0.635",
+2,toy-foam,gameplay part 1,start_is_fair,pass,noisy reached step 1 in 0.88,
+2,toy-foam,gameplay part 1,rounds_differ,pass,move mix 0.20; 9 of 10 openings distinct,"warn-only test, passed anyway"
+2,toy-foam,gameplay part 1,risk_pays,warn,greedy survived 0.61 vs safe 0.00; safe never survives,warn-only; adapter note: greedy equals strong because strong already takes hard whenever thresholds allow
+2,toy-foam,gameplay part 1,verdict,PASS,,"noisy loses 85% of rounds: hard game, noted for part 4"
+2,toy-chipper,gameplay part 1,skill_shows,FAIL,"strong 1081.1, noisy 1078.7, random 674.7 (strong/noisy 1.00, noisy/random 1.60; need 2.0)",random tapping still scores 62% of strong: feeds score no matter how carelessly they are chosen
+2,toy-chipper,gameplay part 1,no_simple_plan_wins,pass,noisy 1078.7; calm 1032.2 close behind,"calm within 5% of noisy, noted"
+2,toy-chipper,gameplay part 1,it_gets_harder,pass,"noisy lost 0.275; earlier 0.000, later 0.138",
+2,toy-chipper,gameplay part 1,start_is_fair,pass,noisy reached step 1 in 1.00,
+2,toy-chipper,gameplay part 1,rounds_differ,warn,move mix 0.17 (need 0.2); 10 of 10 openings distinct,warn-only
+2,toy-chipper,gameplay part 1,risk_pays,pass,greedy survived mean 1241.7 vs safe 1145.6,
+2,toy-chipper,gameplay part 1,verdict,FAIL round 1,,"one fix aimed at skill_shows, then kill on a second fail"
