@@ -1,9 +1,13 @@
 # Idea loop: state
 
-**Cycle:** 2. **Current step:** 7 (three builders launched in the background, 14 Dec ~14:40). Deep web re-check
-done: all 3 picks keep (`checks/deep-P*.json`, logged). Build briefs in `cycles/2/build/`. When the builders hand
-back: verify each bot test myself (`python3 tools/bot_test.py games/<folder> --runs 8`), look at screenshots,
-commit the toys, then step 8 (adapters by fresh contexts, parts 1-4, one fix then kill).
+**Cycle:** 2. **Current step:** 8 part 1 (adapter writers launched, 14 Dec ~15:20). Step 7 done: all three toys
+built and verified by me (bot_test, folder name without games/ prefix): toy-driftprobe (intended 75%),
+toy-chipper (88%), toy-foam (100%); trivial strategies 0% everywhere; committed. Deep web re-check: all 3 keep.
+When adapters land: run part 1 (`python3 tools/gameplay_check/run.py <adapter> --rounds 200` then `tests.py`),
+part 2 (first_look.py, 5 fresh viewers per toy, truth.md BEFORE answers, viewer ids continue from v20), part 3
+(defect_strips.py + reviewer on setup/defects/rows.md), part 4 (part4-brief.md, judge gets rounds file + part 1
+summary; a measure may fail a toy only if it passes every known-pass build in setup/gameplay-check/results/).
+One fix aimed at the failed test, then kill on a second fail. Log every verdict in judgments.csv.
 - Picks (in `cycles/2/picks.md`, logged in judgments.csv): 1. **Drift Probe** c2-10-p2/P034 (seeking, 0.818) →
   `games/toy-driftprobe`; 2. **Chipper Tangle** c2-03-p8/P032 (shape-shift and merge, 0.700) → `games/toy-chipper`;
   wildcard **Soap Foam** c2-15-p7/P111 (exerting, 0.429) → `games/toy-foam`.
