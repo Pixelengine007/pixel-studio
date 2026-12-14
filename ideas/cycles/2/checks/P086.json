@@ -1,0 +1,18 @@
+{"id": "P086", "name": "Mole Roller",
+ "descriptions": {"premise": "A groundskeeper's heavy roller flattens a sports pitch while moles follow its rumble underground", "rule": "Steer a slow roller with wide turns; flattening a hill makes a mole pop up nearby, leaving it draws moles away; sprinklers make the roller sink", "genre": "steering / area-coverage arcade with pursuing hazard"},
+ "searches": ["game roller flatten molehills moles groundskeeper pitch", "steer heavy roller flatten hills while moles follow underground browser game", "NOT RUN (budget): itch.io mole lawn game jam; Steam groundskeeper simulator mole; YouTube whack-a-mole roller game; Poki/CrazyGames mole lawn; App Store lawn mowing steering game"],
+ "closest": [
+  {"name": "Digging Moles", "link": "https://www.gamepix.com/play/digging-moles", "core_rule": "Mole digging game (title only, not opened)", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "Rolls And Moles", "link": "https://bellcon-games.itch.io/rolls-and-moles", "core_rule": "Play as a mole rolling through five places on planet Rollmole; no roller or flattening described", "look": "not described on the page", "same_rule": false, "same_look": false},
+  {"name": "Steam'd Roller", "link": "https://play.date/games/steamd-roller", "core_rule": "Steam roller game for Playdate (title only, not opened)", "look": "unknown", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "A player could say it is a lawn-care or whack-a-mole variant, and mole games are plentiful. Searches turned up mole-as-player games and a steam roller game, not a roller-versus-moles pursuit puzzle. The opened page (Rolls And Moles) has the mole as the player, so it does not match. Coverage is thin: three searches and one opened result.",
+ "label": "nothing found",
+ "verdict": "keep",
+ "closest_game": {"name": "Rolls And Moles", "link": "https://bellcon-games.itch.io/rolls-and-moles", "how_ours_differs": "There you are the mole; in ours you steer the roller, and the moles react to where you roll."},
+ "games_found": [
+  {"name": "Rolls And Moles", "link": "https://bellcon-games.itch.io/rolls-and-moles", "one_line_rule": "Play a mole rolling through five places (prototype)"},
+  {"name": "Digging Moles", "link": "https://www.gamepix.com/play/digging-moles", "one_line_rule": "Mole digging browser game (title only)"},
+  {"name": "Steam'd Roller", "link": "https://play.date/games/steamd-roller", "one_line_rule": "Steam roller game on Playdate (title only)"},
+  {"name": "Mole in the Hole", "link": "https://zadzi.itch.io/moleinthehole", "one_line_rule": "Mole game on itch.io (title only)"}
+ ]}

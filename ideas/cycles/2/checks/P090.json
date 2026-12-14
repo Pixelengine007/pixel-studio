@@ -1,0 +1,15 @@
+{"id": "P090", "name": "Chalk Break",
+ "descriptions": {"premise": "Playground chalk drawings walk at break; wash away the ones that moved", "rule": "Compare the scene to your last look, spot which figure shifted, and splash it, with a cost for acting wrongly or late", "genre": "anomaly-spotting / observation game"},
+ "searches": ["game chalk drawings come alive at night playground", "spot the difference anomaly game find what moved since last look, observation horror", "Statues movement detection game things move when you look away spot which moved", "not run: itch.io/Steam-specific searches for 'chalk' plus anomaly", "not run: Ludum Dare / GGJ chalk-themed searches", "not run: YouTube searches"],
+ "closest": [
+  {"name": "Anomaly Watch", "link": "https://needoriginalname.itch.io/anomaly-watch", "core_rule": "Spot what changed in the environment and mark it; a wrong mark reverts progress", "look": "Spot-the-difference, inspired by Exist 8 and I am on Observation Duty", "same_rule": true, "same_look": false},
+  {"name": "Drawings Have Lives Too", "link": "https://toffeetrish.itch.io/drawings-have-lives-too", "core_rule": "Not opened; title suggests drawings that come alive", "look": "unknown", "same_rule": false, "same_look": false}],
+ "case_against": "The anomaly-spotting genre is large (Exist 8, I Am on Observation Duty, That's Not My Neighbor style, dozens of Steam titles), so the core rule of finding what changed and acting on it already exists. The chalk setting is new, but a player would make similar decisions.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Anomaly Watch", "link": "https://needoriginalname.itch.io/anomaly-watch", "how_ours_differs": "Anomaly Watch is a spot-the-difference find and mark. Here the figures keep moving while you wait, the wrong splash draws a new figure from the runoff, the dog moves only while you refill, and rain breaks the model, so deciding when to act is part of the play. The twist is only partly verified from the page."},
+ "games_found": [
+  {"name": "Anomaly Watch", "link": "https://needoriginalname.itch.io/anomaly-watch", "one_line_rule": "Find what changed in the environment and mark it."},
+  {"name": "Anomalous Areas", "link": "https://tetron-games.itch.io/anomalous-areas", "one_line_rule": "Anomaly-spotting game (listing only)."},
+  {"name": "Presence Lookout", "link": "https://rawg.io/games/presence-lookout", "one_line_rule": "Anomaly-spotting lookout game (listing only)."},
+  {"name": "Drawings Have Lives Too", "link": "https://toffeetrish.itch.io/drawings-have-lives-too", "one_line_rule": "Drawings coming alive (not opened)."}]}

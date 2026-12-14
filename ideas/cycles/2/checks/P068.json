@@ -1,0 +1,17 @@
+{"id": "P068", "name": "Why Balloons",
+ "descriptions": {"premise": "a child's endless why questions drawn as rising balloons; answering one makes two more", "rule": "tap rising objects before they reach the ceiling; each tap either splits the object into two smaller ones or banks it for later, where banked ones return bigger; chained objects drag each other down", "genre": "tap-to-pop arcade / splitting-bubble survival"},
+ "searches": ["game child asks why questions balloons rise tap to answer before ceiling", "game tap balloon splits into two smaller balloons before reaching top chain tied balloons", "bubble popping arcade game balloons split into two when popped mobile", "not run: itch.io why questions kids game jam", "not run: Poki/CrazyGames balloon splitting", "not run: Steam parenting conversation game", "not run: YouTube Pang / Bubble Trouble splitting balloons"],
+ "closest": [
+  {"name": "Balloon Pop / Tap the Bubble style tap-to-pop games (many)", "link": "https://apps.apple.com/us/app/-/id496568715", "core_rule": "tap rising or falling balloons or bubbles to pop them before they escape", "look": "bright cartoon, no why-question theme", "same_rule": false, "same_look": false},
+  {"name": "Dont let them escape (itch.io)", "link": "https://astrodream.itch.io/dont-let-them-escape", "core_rule": "title only seen in results; not opened, likely stop escaping balloons or objects", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "WH Questions Why? Puzzle Game", "link": "https://apps.apple.com/app/id994495858", "core_rule": "educational why-question matching for children; not an arcade game (seen in result list only)", "look": "kids educational", "same_rule": false, "same_look": false}],
+ "case_against": "Tapping rising balloons before they leave the screen is a very common genre, and splitting-into-two-smaller is the classic Pang / Bubble Trouble rule. A player with plain balloon-pop controls makes much the same moments of tapping the fastest-rising one first. Not opened in depth because of the tight search budget, so only titles were seen.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Tap the Bubble: Free Arcade Game", "link": "https://apps.apple.com/us/app/-/id496568715", "how_ours_differs": "Plain tap-to-pop has no choice per target. Ours adds answer-and-split versus defer-to-box with a return-bigger delayed cost, plus string chains. The premise (a child's why questions) was not found in any arcade game, only in educational apps. Based on search titles only, not opened."},
+ "games_found": [
+  {"name": "Tap the Bubble: Free Arcade Game", "link": "https://apps.apple.com/us/app/-/id496568715", "one_line_rule": "tap bubbles before they escape"},
+  {"name": "Balloons Pop Mania", "link": "https://apps.apple.com/us/app/-/id1113957773", "one_line_rule": "tap to pop balloons"},
+  {"name": "Bubble Pop Balloons", "link": "https://www.bubbleshooter.net/game/bubble-pop-balloons/", "one_line_rule": "bubble-shooter style balloon popping (title only)"},
+  {"name": "Dont let them escape", "link": "https://astrodream.itch.io/dont-let-them-escape", "one_line_rule": "unopened; seen in results"},
+  {"name": "WH Questions Why? Puzzle Game", "link": "https://apps.apple.com/app/id994495858", "one_line_rule": "educational why-questions for children"}]}

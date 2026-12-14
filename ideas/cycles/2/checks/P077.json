@@ -1,0 +1,9 @@
+{"id": "P077", "name": "Low Water",
+ "descriptions": {"premise": "canal lockkeeper in a drought, conserving water while draining the lock for boats", "rule": "hold to drain, release where the keel just clears the sill; trade reservoir water against margin", "genre": "one-button timing / resource management"},
+ "searches": ["canal lock game drain water level boat clear sill drought puzzle", "hold to release stop at right moment timing game water level lock boat itch.io", "NOT RUN (budget): Steam canal lock keeper game", "NOT RUN: Poki/CrazyGames lock water level game", "NOT RUN: Ludum Dare / Global Game Jam lock keeper", "NOT RUN: YouTube lock keeper game water conservation"],
+ "closest": [{"name": "Lock 44", "link": "https://mdawg74.itch.io/lock-44", "core_rule": "Work gates and paddles to pass boats through a C&O canal lock; gates only move when water is level; meet a daily quota", "look": "Historical 1876 canal simulation with mule teams, lanterns, constellations", "same_rule": false, "same_look": false}],
+ "case_against": "Lock keeping as a game premise exists (Lock 44), so the setting is not new. Hold-and-release timing games are a very common one-button genre. But Lock 44 is a procedural simulation about sequencing gates and paddles, with no stop-where-the-keel-clears timing and no scarce reservoir to ration. No game found combines the two in the pitch.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Lock 44", "link": "https://mdawg74.itch.io/lock-44", "how_ours_differs": "Lock 44 is a gate and paddle sequencing sim for a daily quota. Ours is a single hold-and-release timing decision with a drought reservoir budget, hidden-load boats, silt and a leaking sill."},
+ "games_found": [{"name": "Lock 44", "link": "https://mdawg74.itch.io/lock-44", "one_line_rule": "Operate gates and paddles of a canal lock to pass boats and meet a quota"}]}

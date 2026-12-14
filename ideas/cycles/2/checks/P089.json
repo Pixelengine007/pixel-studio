@@ -1,0 +1,15 @@
+{"id": "P089", "name": "Mortar",
+ "descriptions": {"premise": "A pharmacist crushes tablets for a patient who cannot swallow without dusting the counter", "rule": "Swipe circles to grind; harder strokes finish faster but throw dust out of the bowl", "genre": "tactile grinding / ASMR satisfying game with a speed-vs-mess trade-off"},
+ "searches": ["game pharmacy crush pills mortar and pestle patient", "game swipe circles grind in bowl dust escapes ASMR mortar pestle", "pharmacy simulator mobile game casual dispensing", "not run: itch.io/Steam/Poki-specific searches", "not run: apothecary/potion mortar game searches", "not run: YouTube searches"],
+ "closest": [
+  {"name": "Grinder Pro", "link": "https://apps.apple.com/us/app/grinder-pro/id1569555783", "core_rule": "Satisfying grinding app; judged from search listing only", "look": "3D ASMR", "same_rule": false, "same_look": false},
+  {"name": "Pharmacy Simulator", "link": "https://apps.apple.com/app/id1443439079", "core_rule": "Casual pharmacy dispensing; judged from listing only", "look": "unknown", "same_rule": false, "same_look": false}],
+ "case_against": "The ASMR grinding/crushing genre is crowded on mobile (Grinder Pro, Grind It 3D, Smash Stuff), and pharmacy sims exist. A generic 'swipe to grind' is the same rule as many of them. Nothing opened, so the dust-trade-off twist is unverified either way.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Grinder Pro", "link": "https://apps.apple.com/us/app/grinder-pro/id1569555783", "how_ours_differs": "Grinding ASMR apps reward continuous satisfying grinding. Here the stroke force trades speed against dust that spills, with tablets that must stay whole and a patient waiting, which changes decisions. Unconfirmed since the listing was not opened."},
+ "games_found": [
+  {"name": "Grinder Pro", "link": "https://apps.apple.com/us/app/grinder-pro/id1569555783", "one_line_rule": "Satisfying grinding app (listing only)."},
+  {"name": "Grind It 3D", "link": "https://apps.apple.com/ae/app/grind-it-3d/id1671170797", "one_line_rule": "Grinding ASMR game (listing only)."},
+  {"name": "Smash Stuff", "link": "https://apps.apple.com/mw/app/smash-stuff/id1588036858", "one_line_rule": "Smash objects satisfyingly (listing only)."},
+  {"name": "Pharmacy Simulator", "link": "https://apps.apple.com/app/id1443439079", "one_line_rule": "Pharmacy dispensing sim (listing only)."}]}

@@ -1,0 +1,17 @@
+{"id": "P069", "name": "Bulb Bounce",
+ "descriptions": {"premise": "throw rubber bulbs that sprout springy tulips; a slug climbs your tulips too", "rule": "tap to place a bounce pad at a chosen spot, then bounce on it; pads can also be used by a chasing enemy; frost makes dead pads", "genre": "one-tap bounce platformer / pad-placing endless climber"},
+ "searches": ["game throw bulb bounce tulip pad slug chases platformer", "game tap to throw seed where it lands a bouncy plant springs up you bounce on it", "endless bouncing game place trampoline pads by tapping, one-tap bounce platformer mobile", "not run: Doodle Jump-style draw platform games", "not run: itch.io plant seed bounce jam", "not run: Poki/CrazyGames trampoline", "not run: YouTube placing trampolines game"],
+ "closest": [
+  {"name": "Slug Bounce", "link": "https://thepowerplayer.itch.io/slug-bounce", "core_rule": "keyboard platformer: guide a slug through 15 levels, jump, slam with beans", "look": "checkered land, hand-drawn", "same_rule": false, "same_look": false},
+  {"name": "Draw Trampoline", "link": "https://apps.apple.com/us/app/id1562298775", "core_rule": "title suggests drawing trampolines for a character to bounce on (not opened)", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "seed yeet", "link": "https://seakernel.itch.io/seed-yeet", "core_rule": "title suggests throwing seeds (not opened)", "look": "unknown", "same_rule": false, "same_look": false}],
+ "case_against": "Draw-a-platform-and-bounce games exist (Draw Trampoline, many draw-line physics games), so placing a pad where the ball falls is a known rule. Seed-throwing growth games also exist. Only titles were seen for these, and pad-sharing with an enemy was not searched deeper.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Draw Trampoline", "link": "https://apps.apple.com/us/app/id1562298775", "how_ours_differs": "Ours has you stand on the pad and a pursuer climbs it too, so near versus far placement is a risk trade-off; frost and mid-air vines change it later. Draw Trampoline unopened, judged from title only."},
+ "games_found": [
+  {"name": "Draw Trampoline", "link": "https://apps.apple.com/us/app/id1562298775", "one_line_rule": "trampoline drawing to bounce (title only)"},
+  {"name": "Slug Bounce", "link": "https://thepowerplayer.itch.io/slug-bounce", "one_line_rule": "keyboard slug platformer with slam"},
+  {"name": "Tap Bounce", "link": "https://jeremy-hoarau.itch.io/tap-bounce", "one_line_rule": "tap to bounce (title only)"},
+  {"name": "seed yeet", "link": "https://seakernel.itch.io/seed-yeet", "one_line_rule": "throw seeds (title only)"},
+  {"name": "Bouncy Tower", "link": "https://apps.apple.com/us/app/id1107742773?l=en-us", "one_line_rule": "bouncing tower climb (title only)"}]}

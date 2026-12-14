@@ -1,0 +1,16 @@
+{"id": "P095", "name": "Cast Ewe",
+ "descriptions": {"premise": "rescue sheep stuck on their backs (cast sheep) before crows reach them", "rule": "walk a hillside, tap stuck sheep to roll them upright and steady them; follow crows or bleats to find them under mist", "genre": "top-down rescue / search-and-save time-pressure game"},
+ "searches": ["game rescue sheep stuck on their back roll upright before crows", "game tap sheep cast sheep flip upright hillside mobile", "itch.io rescue game find and save animals before predators top-down mobile", "NOT RUN (budget): itch.io cast sheep game; Steam sheep rescue hillside; Google Play / App Store sheep upright; Poki / CrazyGames sheep rescue; Ludum Dare / Global Game Jam sheep on back; YouTube cast sheep game"],
+ "closest": [
+  {"name": "Save The Sheep - Rescue Game", "link": "https://apps.apple.com/us/app/id1527976702", "core_rule": "sheep rescue game on the App Store; page not opened, so rule unconfirmed", "look": "not checked", "same_rule": false, "same_look": false},
+  {"name": "Sheep Rescue (thephenomn)", "link": "https://thephenomn.itch.io/sheep-rescue", "core_rule": "dog gathers the flock to the fold before sunset; bark recalls strays and drives off wolves", "look": "low-poly minimalist", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "A sheep-rescue game exists, and rescue-from-predator games are common, so the broad idea of saving sheep from predators is not new. But no game found has the stuck-on-its-back premise (it appeared only in real-world countryside advice and news stories, not in any game result), and no game found uses tap-to-roll plus a steadying hold or a search by crows and bleats. Only the closest results were opened; a hit on the exact rule may exist in the unrun searches.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Sheep Rescue (thephenomn)", "link": "https://thephenomn.itch.io/sheep-rescue", "how_ours_differs": "That game is gathering and herding a flock with a dog before dusk; ours is searching a hillside for individual stuck sheep and righting them by tap and hold, with cue-reading (crows, bleats) as the decision."},
+ "games_found": [
+  {"name": "Save The Sheep - Rescue Game", "link": "https://apps.apple.com/us/app/id1527976702", "one_line_rule": "App Store sheep rescue game, rule not confirmed"},
+  {"name": "Sheep Rescue (thephenomn)", "link": "https://thephenomn.itch.io/sheep-rescue", "one_line_rule": "dog gathers flock to fold before sunset, barks off wolves"},
+  {"name": "Madow - Sheep Happens", "link": "https://www.pocketgamer.com/madow-sheep-happens/out-at-midnight-guide-clumsy-sheep-down-a-mountain-in-madow-sheep-happens", "one_line_rule": "guide clumsy sheep down a mountain (seen in search snippet only)"}
+ ]}

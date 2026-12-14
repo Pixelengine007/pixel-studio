@@ -1,0 +1,16 @@
+{"id": "P111", "name": "Soap Foam",
+ "descriptions": {"premise": "find swimmers hidden in soap foam in a pool and haul them out", "rule": "swipe to push foam aside (force trades clearing speed for spreading), tap revealed heads to rescue", "genre": "hidden-object / reveal-by-clearing casual rescue game"},
+ "searches": ["game blow foam away to find hidden swimmers in pool rescue", "game swipe to clear foam bubbles reveal hidden objects tap to rescue", "hidden object game clearing foam or fog with swipe casual mobile", "NOT RUN (budget): itch.io/Steam/CrazyGames/Poki/YouTube site searches, push-foam physics, lifeguard game, bubble bath hidden object"],
+ "closest": [
+  {"name": "Foamageddon", "link": "https://apps.apple.com/us/app/foamageddon/id6761302946", "core_rule": "tap growing bubbles before they overflow a danger meter; bath-bomb and power-ups", "look": "bright cartoon bubble-popping mobile", "same_rule": false, "same_look": false},
+  {"name": "Hidden Objects: In the Fog", "link": "https://apps.apple.com/app/id6740878638", "core_rule": "find hidden objects in fog scenes (listing only, not opened)", "look": "illustrated hidden-object", "same_rule": false, "same_look": false},
+  {"name": "Pool Rescue (CrazyGames)", "link": "https://www.crazygames.com/game/pool-rescue", "core_rule": "pool rescue title; not opened, rule unknown", "look": "unknown", "same_rule": false, "same_look": false}],
+ "case_against": "Hidden-object games with fog or cover you wipe away are a crowded mobile genre, and foam or bubble clearing apps are common; a polished phone version of swipe-to-reveal then tap-to-find could exist. Not found in three searches, but search was shallow.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Foamageddon", "link": "https://apps.apple.com/us/app/foamageddon/id6761302946", "how_ours_differs": "Foamageddon is tap-to-pop bubbles against an overflow meter; Soap Foam has you push foam around (shifting it elsewhere) to reveal and rescue hidden swimmers, with force as the decision."},
+ "games_found": [
+  {"name": "Foamageddon", "link": "https://apps.apple.com/us/app/foamageddon/id6761302946", "one_line_rule": "tap growing bubbles before they overflow"},
+  {"name": "Hidden Objects: In the Fog", "link": "https://apps.apple.com/app/id6740878638", "one_line_rule": "find hidden objects in fog (unopened)"},
+  {"name": "Treasure in the Fog", "link": "https://apps.apple.com/app/id6822562235", "one_line_rule": "fog-themed hidden object (unopened)"},
+  {"name": "Pool Rescue", "link": "https://www.crazygames.com/game/pool-rescue", "one_line_rule": "pool rescue browser game (unopened)"}]}

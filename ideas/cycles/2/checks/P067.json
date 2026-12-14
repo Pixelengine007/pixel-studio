@@ -1,0 +1,20 @@
+{"id": "P067", "name": "Puff Ring",
+ "descriptions": {"premise": "blowing up swim rings with your own breath for a queue of kids", "rule": "tap-to-inflate with a size/score vs. breath-budget decision, then flick to a waiting customer; items leak or swell on their own", "genre": "tap-inflate time-management casual"},
+ "searches": ["game inflate swim rings blow up pool floats kids queue", "tap fast to inflate balloon until size stop before pop game serve customers", "tap to inflate time management casual game customer queue mobile", "NOT RUN: itch.io 'inflatable' jam pages", "NOT RUN: Poki/CrazyGames 'inflate' games", "NOT RUN: YouTube 'inflate pool toy game'", "NOT RUN: Steam 'balloon shop inflate'", "NOT RUN: Google Play 'pool float inflate'"],
+ "closest": [
+  {"name": "Inflate Master", "link": "https://apps.apple.com/hk/app/inflate-master/id1530796986?l=en-GB", "core_rule": "snippet only (not opened): inflate objects; details unverified", "look": "unverified", "same_rule": false, "same_look": false},
+  {"name": "Balloon Pop - Pump Challenge", "link": "https://apps.apple.com/us/app/-/id6474818067", "core_rule": "snippet only (not opened): pump a balloon, stop before it bursts; details unverified", "look": "unverified", "same_rule": false, "same_look": false},
+  {"name": "The Balloon Shop", "link": "https://apps.apple.com/us/app/id1525183694", "core_rule": "snippet only (not opened): balloon shop game; details unverified", "look": "unverified", "same_rule": false, "same_look": false}],
+ "case_against": "Inflate-until-just-before-burst is a well-worn mobile mechanic (Blow Up Balloon, Balloon Pop Pump Challenge, Inflate Master, balloons that inflate and do not pop). The pitch's size-for-score versus saving-breath-for-the-queue decision is close to that, and the queue is a generic time-management frame. No pool-ring premise surfaced, but nothing was opened.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Balloon Pop - Pump Challenge", "link": "https://apps.apple.com/us/app/-/id6474818067", "how_ours_differs": "Unopened; probably tap-pump to a size. Ours adds a shared breath budget across a queue, flicking to kids, and leaking/self-swelling rings, which change when to stop. Moderate twist, unverified against existing games."},
+ "games_found": [
+  {"name": "Blow Up Balloon", "link": "https://apps.apple.com/us/app/id1499992953", "one_line_rule": "inflate a balloon (unverified)"},
+  {"name": "Balloon Pop - Pump Challenge", "link": "https://apps.apple.com/us/app/-/id6474818067", "one_line_rule": "pump balloon, stop before pop (unverified)"},
+  {"name": "Inflation Balloon Game IBG", "link": "https://fran-pogoric.itch.io/inflation-balloon-game-ibg", "one_line_rule": "balloon inflation game on itch.io (unverified)"},
+  {"name": "The Balloon Shop", "link": "https://apps.apple.com/us/app/id1525183694", "one_line_rule": "balloon shop (unverified)"},
+  {"name": "iInflateOrWait", "link": "https://apps.apple.com/us/app/iinflateorwait/id450866704", "one_line_rule": "inflate or wait decision (unverified)"},
+  {"name": "balloons inflate and do not pop", "link": "https://playgama.com/game/balloons-inflate-and-do-not-pop", "one_line_rule": "inflate without popping (unverified)"},
+  {"name": "Inflate Master", "link": "https://apps.apple.com/hk/app/inflate-master/id1530796986?l=en-GB", "one_line_rule": "inflate objects (unverified)"},
+  {"name": "Queue Master!", "link": "https://apps.apple.com/gb/app/queue-master/id1627298382", "one_line_rule": "queue-serving game (unverified)"}]}

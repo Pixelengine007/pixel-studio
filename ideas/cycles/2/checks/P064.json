@@ -1,0 +1,19 @@
+{"id": "P064", "name": "Whisper Queue",
+ "descriptions": {"premise": "a dinner queue of children passing whispered orders that become real, distorted", "rule": "watch a chain of characters, deduce who altered a message, remove the culprit before the error grows", "genre": "observation / spot-the-impostor deduction"},
+ "searches": ["game whisper telephone game children queue spot who changed the word", "spot the impostor in a line of characters game lip reading find the liar", "not run: itch.io telephone game chinese whispers game jam", "not run: Steam lip reading deduction game", "not run: Poki/CrazyGames who is lying", "not run: YouTube whispers come true game"],
+ "closest": [
+  {"name": "Who is lying", "link": "https://www.producthunt.com/products/who-is-lying/makers", "core_rule": "find the liar among characters (listing only, not opened)", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "Poki: who is", "link": "https://poki.com/en/g/who-is", "core_rule": "pick the person who matches a clue (listing only, not opened)", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "Imposter Party Word Game", "link": "https://www.producthunt.com/products/imposter-party-word-game/reviews", "core_rule": "party game: find who does not know the word", "look": "app UI", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Telephone/Chinese whispers is a well-known real-life game, and spot-the-impostor and find-the-liar games are plentiful (Who is lying, Imposter word games, Papers Please-style checks). A deduction game where you spot the odd character is familiar. The searches returned no video game built on a whispered message chain, but only listings and general pages were seen, nothing was opened.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Who is lying", "link": "https://www.producthunt.com/products/who-is-lying/makers", "how_ours_differs": "Find-the-liar games choose a suspect from statements or clues. Here the suspect is found by watching a transmission chain over time, with a word that mutates visibly and a time cost for waiting versus a wrong pull. Not verified by opening pages."},
+ "games_found": [
+  {"name": "Who is lying", "link": "https://www.producthunt.com/products/who-is-lying/makers", "one_line_rule": "Find the liar among players or characters"},
+  {"name": "Who is (Poki)", "link": "https://poki.com/en/g/who-is", "one_line_rule": "Guess who from clues"},
+  {"name": "Imposter Party Word Game", "link": "https://www.producthunt.com/products/imposter-party-word-game/reviews", "one_line_rule": "Party game: find who does not know the secret word"},
+  {"name": "Guess The Impostor", "link": "https://www.producthunt.com/products/guess-the-impostor/makers", "one_line_rule": "Pick the impostor among players"},
+  {"name": "Telephone game (real-life)", "link": "https://www.wikipedia.org/wiki/Telephone_game", "one_line_rule": "A whispered message passes along a line and changes"}
+ ]}

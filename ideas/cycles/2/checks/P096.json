@@ -1,0 +1,18 @@
+{"id": "P096", "name": "Fog Horns",
+ "descriptions": {"premise": "lock or bridge keeper in thick fog finding boats by their horns", "rule": "locate unseen boats by sound and echo, tap to light a lamp where you think one is, open or keep shut a gate", "genre": "audio-driven traffic control / sound-localisation puzzle"},
+ "searches": ["game fog boats horn sound locate ship open gate bridge canal", "game listen to echo locate by sound tap lamp where you think boat is fog", "itch.io audio-based traffic control game fog lock keeper ships", "NOT RUN (budget): Steam fog harbour traffic; Google Play / App Store foghorn game; Poki / CrazyGames boat gate; Ludum Dare / Global Game Jam foghorn; YouTube fog lock keeper game; bridge keeper canal game"],
+ "closest": [
+  {"name": "HORN IN THE MIST", "link": "https://navigate-all-yet-none.itch.io/horn-in-the-mist", "core_rule": "you steer a repair ship through misty waters and honk the horn to locate lost boats while avoiding icebergs", "look": "not described on the page", "same_rule": false, "same_look": false},
+  {"name": "Signal tower", "link": "https://tinygamesstudio.itch.io/signal-tower", "core_rule": "seen in search results only; page not opened", "look": "not checked", "same_rule": false, "same_look": false},
+  {"name": "Crossing the Shipping Lanes", "link": "https://luke0004.itch.io/crossing", "core_rule": "seen in search results only; page not opened", "look": "not checked", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Fog, horns and finding boats by sound already exist: Horn in the Mist has the same fog-and-horn premise and locating by sound. There are also several itch audio-traffic and echo-location titles in the results (Echo Locator, Baywatcher, Airwave) that suggest the sound-localisation genre is crowded. Against that, Horn in the Mist has you steering the searcher and honking, while here you are a fixed gate keeper deciding which unseen boat to let through. Only one close game was opened.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "HORN IN THE MIST", "link": "https://navigate-all-yet-none.itch.io/horn-in-the-mist", "how_ours_differs": "There you pilot a ship and honk to find lost boats; here you are stationary and listen to boats' horns and echoes to decide gate openings, with lookalike horns and a silent towed butty as the decision pressure."},
+ "games_found": [
+  {"name": "HORN IN THE MIST", "link": "https://navigate-all-yet-none.itch.io/horn-in-the-mist", "one_line_rule": "steer a repair ship in mist, honk to locate lost boats"},
+  {"name": "Signal tower", "link": "https://tinygamesstudio.itch.io/signal-tower", "one_line_rule": "itch title from search results, rule not read"},
+  {"name": "Crossing the Shipping Lanes", "link": "https://luke0004.itch.io/crossing", "one_line_rule": "itch title from search results, rule not read"},
+  {"name": "Echo Locator", "link": "https://csaf.itch.io/echo-locator", "one_line_rule": "echo-location itch title, rule not read"}
+ ]}

@@ -1,0 +1,19 @@
+{"id": "P105", "name": "Sand Bucket",
+ "descriptions": {"premise": "repairing a football pitch goalmouth by pouring sand into ruts and potholes", "rule": "tilt to pour, granular sand flows downhill and settles in hollows, limited sand, wind and rain disturb", "genre": "sand physics / fill puzzle"},
+ "searches": ["game pour sand fill holes pitch, sand flows downhill physics puzzle", "falling sand game tilt pour sand fill gaps casual mobile game", "not run: groundskeeper / pitch repair game premise", "not run: itch.io and Poki sand-fill phrasing, YouTube"],
+ "closest": [
+  {"name": "Sand Pour (FRVR)", "link": "https://frvr.com/play/sandpourfrvr/", "core_rule": "tap beach pails onto a belt; each scoops its colour of sand grain by grain to clear a pixel picture", "look": "sunny beach, coloured pixel sand pictures", "same_rule": false, "same_look": false},
+  {"name": "Sand Bottles", "link": "https://apps.apple.com/us/app/id1506513068", "core_rule": "sand-pouring puzzle on the App Store (not opened)", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "Falling Sand", "link": "https://fatihboz.itch.io/falling-sand", "core_rule": "falling-sand sandbox (not opened)", "look": "pixel sandbox", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Sand-sim puzzles are a crowded App Store niche (Sand Pour Puzzle, Sandy Blocks, Sand Blocks, Sand Out), and falling-sand sandboxes let you pour sand into holes freely. A player could say this is a sand sim with a filling goal. Pouring sand into a terrain to level it was not seen in the results, but the check was shallow.",
+ "label": "same rule family loosely (pour granular sand) but different goal and decisions; new premise: levelling a pitch by terrain depth. Nearest games sort/remove sand rather than fill terrain",
+ "verdict": "keep",
+ "closest_game": {"name": "Sand Pour (FRVR)", "link": "https://frvr.com/play/sandpourfrvr/", "how_ours_differs": "It removes coloured sand from a picture using pails on a belt; ours pours a limited supply onto terrain and decides between deep holes and shallow ruts, with wind and rain acting on the fill."},
+ "games_found": [
+  {"name": "Sand Pour (FRVR)", "link": "https://frvr.com/play/sandpourfrvr/", "one_line_rule": "pails scoop coloured sand to melt a pixel picture"},
+  {"name": "Sand Bottles", "link": "https://apps.apple.com/us/app/id1506513068", "one_line_rule": "sand pouring puzzle (not opened)"},
+  {"name": "Sandy Blocks", "link": "https://apps.apple.com/us/app/id6450483763", "one_line_rule": "falling sand block puzzle (not opened)"},
+  {"name": "Sand Trace - Pixel Physics Sim", "link": "https://apps.apple.com/app/id6759260956", "one_line_rule": "pixel sand physics sim (not opened)"},
+  {"name": "Falling Sand", "link": "https://fatihboz.itch.io/falling-sand", "one_line_rule": "falling-sand sandbox"}
+ ]}

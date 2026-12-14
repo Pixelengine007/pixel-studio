@@ -1,0 +1,19 @@
+{"id": "P104", "name": "Sapling Saw",
+ "descriptions": {"premise": "sawing a log into planks while the wound heals shut like a living tree", "rule": "rhythmic stroke timing, cut closes between strokes, choose plank length vs risk", "genre": "rhythm / timing skill game"},
+ "searches": ["game saw logs into planks, cut heals back, sawing rhythm game", "sawing rhythm timing game mobile cut wood planks itch.io", "not run: log healing / regrowing cut game premise on Steam and Poki", "not run: YouTube and Ludum Dare phrasings of sawing mechanic"],
+ "closest": [
+  {"name": "Summer Sawing", "link": "https://akiva.itch.io/summer-sawing", "core_rule": "mouse woodworking puzzle: arrange cut lumber to match a drawing", "look": "sunny workshop 2D", "same_rule": false, "same_look": false},
+  {"name": "Wood cutter - saw", "link": "https://crazygames.com/game/wood-cutter---saw", "core_rule": "web game of sawing wood (details not opened)", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "Dropsaw", "link": "https://apps.apple.com/cd/app/dropsaw/id6747369513", "core_rule": "phone sawing/cutting game (not opened)", "look": "unknown", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Sawing and wood-cutting casual games are plentiful (CrazyGames, itch jam toys, App Store) and a thumb-rhythm saw is an obvious input. None seen has the cut healing back as an opposing force, but only one result was opened and the others were judged from titles only.",
+ "label": "same premise (sawing wood), different core rule: the healing wound that forces a speed/length-risk choice was not found",
+ "verdict": "keep",
+ "closest_game": {"name": "Wood cutter - saw", "link": "https://crazygames.com/game/wood-cutter---saw", "how_ours_differs": "Plain sawing games have a passive log; here the wood actively heals shut between strokes, so tempo and plank length become the decision. Not opened, so confidence is moderate."},
+ "games_found": [
+  {"name": "Summer Sawing", "link": "https://akiva.itch.io/summer-sawing", "one_line_rule": "woodworking puzzle matching cut lumber to a drawing"},
+  {"name": "Wood cutter - saw", "link": "https://crazygames.com/game/wood-cutter---saw", "one_line_rule": "browser wood-sawing game"},
+  {"name": "Dropsaw", "link": "https://apps.apple.com/cd/app/dropsaw/id6747369513", "one_line_rule": "phone saw/cutting game"},
+  {"name": "Timber Takedown", "link": "https://codercody.itch.io/timber-takedown", "one_line_rule": "timber cutting game (not opened)"},
+  {"name": "hurry cut it", "link": "https://limekamibear.itch.io/hurry-cut-it", "one_line_rule": "timed cutting jam game (not opened)"}
+ ]}

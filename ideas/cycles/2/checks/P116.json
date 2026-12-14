@@ -1,0 +1,17 @@
+{"id": "P116", "name": "Cloud Baker",
+ "descriptions": {"premise": "make rain clouds from chimney soot to put out a burning town", "rule": "tap chimneys to launch puffs that drift up and merge into clouds; wind shifts; feed one big cloud or several small ones; overfed clouds turn to lightning storms", "genre": "weather-control firefighting arcade/puzzle"},
+ "searches": ["game puff smoke from chimneys build rain clouds put out fires town", "game tap launch puffs gather into clouds wind drift rain extinguish fires", "cloud rain weather control puzzle game extinguish fires wind mobile", "NOT RUN: itch.io 'rain cloud' 'fire' jam pages", "NOT RUN: Poki/CrazyGames cloud rain fire", "NOT RUN: Google Play cloud rain fire town", "NOT RUN: YouTube cloud-building firefighting game"],
+ "closest": [
+  {"name": "Cloudytown", "link": "https://www.pocketgamer.com/cloudytown/cloudytown-is-a-free-ios-game-about-floating-around-and-putting-out-fires", "core_rule": "Steer a single cloud left or right over a town and hover above fires so rain puts them out", "look": "Colourful cars and buildings, tinkly audio; not pixel art as described", "same_rule": false, "same_look": false},
+  {"name": "Save Nature: Wildfire! Edition", "link": "https://mango-power.itch.io/wildfire", "core_rule": "Wildfire-fighting itch.io game; not opened, rule unknown", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "Cumulus", "link": "https://lowcase.itch.io/cumulus", "core_rule": "Cloud-themed itch.io game; not opened, rule unknown", "look": "unknown", "same_rule": false, "same_look": false}],
+ "case_against": "Playing a rain cloud that puts out town fires exists on phones (Cloudytown), and weather-control jam games with clouds and wildfires are plentiful. The premise is therefore not fresh. Not found: building clouds indirectly by puffing soot from chimneys and deciding how to concentrate them under shifting wind. Limited search depth.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Cloudytown", "link": "https://www.pocketgamer.com/cloudytown/cloudytown-is-a-free-ios-game-about-floating-around-and-putting-out-fires", "how_ours_differs": "Same fantasy (cloud rains on a town's fires), but there you steer one cloud directly; ours is indirect: tap chimneys to launch puffs, merge them, and manage wind and overfeeding, so decisions are about concentration and timing, not steering."},
+ "games_found": [
+  {"name": "Cloudytown", "link": "https://www.pocketgamer.com/cloudytown/cloudytown-is-a-free-ios-game-about-floating-around-and-putting-out-fires", "one_line_rule": "Steer a cloud sideways and hover over fires to rain them out."},
+  {"name": "Save Nature: Wildfire! Edition", "link": "https://mango-power.itch.io/wildfire", "one_line_rule": "Wildfire-fighting jam game, rule not checked."},
+  {"name": "Cumulus", "link": "https://lowcase.itch.io/cumulus", "one_line_rule": "Cloud game on itch.io, rule not checked."},
+  {"name": "Weather Or Not!", "link": "https://apps.apple.com/us/app/id6502817748", "one_line_rule": "iOS weather game, rule not checked."},
+  {"name": "Forest Fire Simulator", "link": "https://bacaar.itch.io/forest-fire-simulator", "one_line_rule": "Fire simulation on itch.io, rule not checked."}]}

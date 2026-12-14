@@ -1,0 +1,18 @@
+{"id": "P117", "name": "Chalk Road",
+ "descriptions": {"premise": "a night bus driving on roads drawn in chalk from one shrinking stick", "rule": "draw a line ahead with your thumb, the vehicle follows it, drawing consumes a limited resource; detour to pick up passengers who refill it; weather and sweepers erase lines", "genre": "draw-the-path driving game with limited ink"},
+ "searches": ["game draw road with chalk bus follows line ink runs out night bus", "draw line vehicle follows limited ink game pick up passengers rain erases line", "draw the path limited ink drive car mobile game Draw Climber Scribble Rider road drawing", "NOT RUN: itch.io 'draw the road' jam pages", "NOT RUN: Poki/CrazyGames limited-ink road drawing", "NOT RUN: Google Play chalk drawing bus", "NOT RUN: YouTube chalk road drawing game"],
+ "closest": [
+  {"name": "Draw n Road", "link": "https://apps.apple.com/us/app/draw-n-road/id1485528157", "core_rule": "Tap and drag to draw a road guiding cars to destinations while avoiding dangers", "look": "not described in text", "same_rule": false, "same_look": false},
+  {"name": "Line Driver - Draw and Ride", "link": "https://apps.apple.com/us/app/line-drive/id1286379159", "core_rule": "Draw lines for a vehicle to ride; not opened", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "Draw the Road (Poki)", "link": "https://poki.com/en/g/draw-the-road", "core_rule": "Road drawing on Poki; not opened, limited-ink version likely", "look": "unknown", "same_rule": false, "same_look": false}],
+ "case_against": "Drawing a road or line for a vehicle with a limited ink budget is a well-worn genre (Draw n Road, Line Driver, Draw the Road, Taxi Draw, Road Draw and many more). The rule 'draw ahead, vehicle follows, ink runs out' is likely the same decision set. What differs is the passenger-for-chalk refuel detour, erasers (rain, sweepers) and coloured-chalk speed boosts; those add real decisions but I did not verify the genre members for similar refuel or erase mechanics.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Draw n Road", "link": "https://apps.apple.com/us/app/draw-n-road/id1485528157", "how_ours_differs": "Same draw-a-road input; ours adds a shrinking chalk budget refilled by passengers, lines erased by rain and sweepers, and coloured chalk speed trade-offs, so routes are chosen against a resource and decay. Genre is crowded, so the premise and pixel look carry much of the difference."},
+ "games_found": [
+  {"name": "Draw n Road", "link": "https://apps.apple.com/us/app/draw-n-road/id1485528157", "one_line_rule": "Draw roads that guide cars to destinations."},
+  {"name": "Line Driver - Draw and Ride", "link": "https://apps.apple.com/us/app/line-drive/id1286379159", "one_line_rule": "Draw lines for a vehicle to ride."},
+  {"name": "Draw the Road", "link": "https://poki.com/en/g/draw-the-road", "one_line_rule": "Road drawing browser game, rule not checked."},
+  {"name": "Taxi Draw", "link": "https://apps.apple.com/us/app/taxi-draw/id1516159957", "one_line_rule": "Draw a path for a taxi, not opened."},
+  {"name": "Road Draw: Climb Your Own Hill", "link": "https://apps.apple.com/us/app/id1244436262", "one_line_rule": "Draw hill roads for a car to climb."},
+  {"name": "Scribble Rider", "link": "https://apps.apple.com/us/app/id1518267642", "one_line_rule": "Draw vehicle shapes and ride, not opened."}]}

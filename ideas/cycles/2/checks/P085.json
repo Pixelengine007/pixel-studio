@@ -1,0 +1,16 @@
+{"id": "P085", "name": "Lowering Line",
+ "descriptions": {"premise": "An arborist lowers a cut tree limb on a rope past windows to a ground crew", "rule": "Hold to brake a rope and control a swinging load; braking strains an anchor that cracks over time", "genre": "one-input physics pendulum / rope-control arcade"},
+ "searches": ["game lower cut tree limb on rope brake swing arborist rope friction", "hold to brake rope swinging load pendulum game anchor strain", "NOT RUN (budget): itch.io tree felling rigging game; Steam tree surgeon rigging game; YouTube arborist rope lowering game; Poki/CrazyGames rope swing load; App Store crane swinging load game"],
+ "closest": [
+  {"name": "Rope Swing", "link": "https://gamestudiohub.pages.dev/play/rope-swing", "core_rule": "Generic rope swing game (title only, not opened)", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "hold the rope", "link": "https://www.mobygames.com/game/hold-the-rope", "core_rule": "Title match only, not opened", "look": "unknown", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Swinging-load and crane-pendulum games are a known arcade type, and rope-physics games exist in quantity. Results for the premise were all real arborist rigging articles (Petzl, TCIA), with no game found. I opened nothing relevant, so the closest labels are unverified; a tree-limb rigging game may exist on itch.io or Steam that my three searches did not surface.",
+ "label": "nothing found",
+ "verdict": "keep",
+ "closest_game": {"name": "Rope Swing", "link": "https://gamestudiohub.pages.dev/play/rope-swing", "how_ours_differs": "Unverified, title-level match only; ours is a braking-and-anchor-strain trade-off on a lowered cut limb, not a player swinging on a rope."},
+ "games_found": [
+  {"name": "Rope Swing", "link": "https://gamestudiohub.pages.dev/play/rope-swing", "one_line_rule": "Generic rope swing browser game (title only)"},
+  {"name": "hold the rope", "link": "https://www.mobygames.com/game/hold-the-rope", "one_line_rule": "Title match only, not opened"},
+  {"name": "Stickman Rope", "link": "https://kiz10.com/stickman-rope", "one_line_rule": "Stickman rope-swinging browser game (title only)"}
+ ]}

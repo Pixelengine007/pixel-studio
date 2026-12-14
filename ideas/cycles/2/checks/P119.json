@@ -1,0 +1,19 @@
+{"id": "P119", "name": "Custard Mud",
+ "descriptions": {"premise": "stuck-in-the-mud playground tag in a yard flooded with warm custard", "rule": "free frozen classmates by crawling to them while reading ripples to dodge a hidden tagger; rescuing leaves ripples and trails", "genre": "top-down freeze-tag stealth rescue"},
+ "searches": ["game stuck in the mud tag flooded playground rescue frozen friends", "game free frozen players avoid hidden tagger watch ripples", "stealth rescue game freeze tag top-down mobile browser", "NOT RUN (budget): Steam, Poki, CrazyGames, Google Play, App Store, Ludum Dare, YouTube, Flashpoint site searches", "NOT RUN (budget): 'hidden enemy shown only by water ripples game', 'rescue prisoners sneak past hunter game'"],
+ "closest": [
+  {"name": "Freeze Tag (spore-games, itch.io)", "link": "https://spore-games.itch.io/freeze-tag", "core_rule": "not opened; freeze-tag game, probably chase and unfreeze", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "stuck in the mud (rebeccamayy, itch.io)", "link": "https://rebeccamayy.itch.io/stuck-in-the-mud", "core_rule": "not opened; likely a take on the playground game", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "Dont Get Tagged (Steam)", "link": "https://store.steampowered.com/app/1736730/Dont_Get_Tagged?l=english", "core_rule": "not opened; tag-themed, rule unknown", "look": "unknown", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Stuck in the mud / freeze tag with rescues is a well-known playground game and several digital versions exist (itch.io, Roblox). A player there also frees frozen friends while avoiding a tagger, so the base rule is shared. What was not found: ripples as the only sign of the tagger, or rescue ripples and trails giving you away. I did not open the results, so nothing here confirms how close they are.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions (ripple reading, noisy near rescue versus deep far rescue); provisional, results not opened",
+ "verdict": "keep",
+ "closest_game": {"name": "Freeze Tag (spore-games)", "link": "https://spore-games.itch.io/freeze-tag", "how_ours_differs": "Ours hides the tagger under custard and reads it from ripples, and makes the rescue itself leave a trail that the tagger follows; plain freeze tag has no such trade-off (unverified)."},
+ "games_found": [
+  {"name": "Freeze Tag (spore-games)", "link": "https://spore-games.itch.io/freeze-tag", "one_line_rule": "freeze tag, unverified detail"},
+  {"name": "stuck in the mud (rebeccamayy)", "link": "https://rebeccamayy.itch.io/stuck-in-the-mud", "one_line_rule": "digital stuck-in-the-mud, unverified detail"},
+  {"name": "Dont Get Tagged", "link": "https://store.steampowered.com/app/1736730/Dont_Get_Tagged?l=english", "one_line_rule": "tag game on Steam, unverified detail"},
+  {"name": "Tag (Fraser Curry)", "link": "https://rawg.io/games/tag-fraser-curry", "one_line_rule": "tag game, unverified detail"},
+  {"name": "0 tag", "link": "https://www.coolmathgames.com/0-tag", "one_line_rule": "tag-themed browser game, unverified detail"}
+ ]}

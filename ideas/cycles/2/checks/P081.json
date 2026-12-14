@@ -1,0 +1,17 @@
+{"id": "P081", "name": "Held Sun",
+ "descriptions": {"premise": "you hold the sun over a mountain so skiers can cross", "rule": "drag a light source around: light melts, shadow freezes terrain that skiers ride", "genre": "light-and-shadow puzzle / indirect control"},
+ "searches": ["puzzle game control the sun position melt snow shadows freeze skiers path", "light and shadow puzzle game hold the sun move sun melts ice casts shadows", "NOT RUN (budget): drag the sun god game melt ice premise", "NOT RUN: Steam / Poki / CrazyGames / app store site searches", "NOT RUN: YouTube and Global Game Jam searches", "NOT RUN: second sun / opposite shadows phrasing"],
+ "closest": [
+  {"name": "Melting Point", "link": "https://dexlambon.itch.io/melting-point", "core_rule": "Push a snowman head through an obstacle course while staying in shadow so it does not melt; right-click changes time of day, which shifts shadows.", "look": "Top-down, 3D model credit; style unclear.", "same_rule": false, "same_look": false},
+  {"name": "Sunshy", "link": "https://bazooh.itch.io/sunshy", "core_rule": "Seen in search results only, not opened; appears to be a sun-avoiding light game (unverified).", "look": "Unknown.", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Shadow and light puzzles are numerous on itch, and Melting Point has snow melting under a sun you shift by time of day. Games where you move a light to melt or freeze things exist, but in the opened result you act through time of day, not by holding the sun, and nothing found has skiers riding the melt.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Melting Point", "link": "https://dexlambon.itch.io/melting-point", "how_ours_differs": "In Melting Point you steer the snowman and only nudge time of day to move shadows. In ours you drag the sun directly and it reshapes the ground that autonomous skiers ride, with a second sun and clouds later. Closest on theme only; the decisions differ."},
+ "games_found": [
+  {"name": "Melting Point", "link": "https://dexlambon.itch.io/melting-point", "one_line_rule": "Keep a snowman in shadow through a course; change time of day to move shadows."},
+  {"name": "Sunshy", "link": "https://bazooh.itch.io/sunshy", "one_line_rule": "Not opened; light-themed puzzle from results."},
+  {"name": "Light from a star", "link": "https://munmungames.itch.io/light-from-a-star", "one_line_rule": "Not opened; light-themed game from results."},
+  {"name": "Snow Problem", "link": "https://store.steampowered.com/app/2097090/Snow_Problem/", "one_line_rule": "Snow-themed Steam title from results; not opened."}
+ ]}

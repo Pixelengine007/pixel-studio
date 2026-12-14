@@ -1,0 +1,16 @@
+{"id": "P070", "name": "Sun Pong",
+ "descriptions": {"premise": "move the sun so a tower's shadow bats a snowball", "rule": "you move a light source, not the paddle; the shadow length and position are the paddle; sun height trades paddle size against ball melt", "genre": "pong / paddle game with indirect control"},
+ "searches": ["pong game move the sun shadow is the paddle", "game shadow as paddle bat ball by moving light source drag sun casts shadow", "pong breakout variant mobile game rolling snowball paddle itch.io", "not run: itch.io shadow pong jam", "not run: Steam shadow puzzle games", "not run: YouTube shadow paddle", "not run: Poki pong variants"],
+ "closest": [
+  {"name": "Dont let the sun set (Code in Place project)", "link": "https://compedu.stanford.edu/codeinplace/public/projects/1650.html", "core_rule": "move a bounce board with the mouse to hit the sun and keep it above the mountains", "look": "sun and mountains, basic student project", "same_rule": false, "same_look": false},
+  {"name": "Paddle Spin", "link": "https://jaco-van-hemert.itch.io/paddle-spin", "core_rule": "paddle game variant (title only, not opened)", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "Breakout/paddle jam games (Paddle Defender etc.)", "link": "https://nbd2.itch.io/paddle-defender", "core_rule": "paddle bats ball (title only)", "look": "unknown", "same_rule": false, "same_look": false}],
+ "case_against": "Pong with a twist on how the paddle is controlled is a well-worn jam theme, and a pong where the sun is the ball exists. An indirect shadow paddle would still be played as a normal paddle once the player learns the mapping, but the sun-height trade is a real decision. Only a few searches were possible, so a shadow-puppet pong may exist unseen.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Dont let the sun set", "link": "https://compedu.stanford.edu/codeinplace/public/projects/1650.html", "how_ours_differs": "There the sun is the ball and the board is moved directly. Ours moves the sun to move a shadow paddle whose size depends on its height, with melting snowball and second shadows. No shadow-as-paddle game was found in three searches."},
+ "games_found": [
+  {"name": "Dont let the sun set", "link": "https://compedu.stanford.edu/codeinplace/public/projects/1650.html", "one_line_rule": "bounce the sun with a board so it does not set"},
+  {"name": "Paddle Spin", "link": "https://jaco-van-hemert.itch.io/paddle-spin", "one_line_rule": "paddle game variant (title only)"},
+  {"name": "Paddle Defender", "link": "https://nbd2.itch.io/paddle-defender", "one_line_rule": "paddle ball game (title only)"},
+  {"name": "Paddle Balls", "link": "https://mms-gaming-co.itch.io/paddle-balls", "one_line_rule": "paddle ball game (title only)"}]}

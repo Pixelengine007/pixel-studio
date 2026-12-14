@@ -1,0 +1,9 @@
+{"id": "P092", "name": "Stone Hop",
+ "descriptions": {"premise": "hopscotch where the landed square falls into a cellar", "rule": "throw a stone far or near for points, tap-hop squares, holes persist between turns, numbers swap", "genre": "tap-timing arcade / risk-reward hopscotch"},
+ "searches": ["hopscotch game squares fall away stone throw chalk mobile game", "game throw stone distance trade-off tap hop squares collapse holes remain between turns", "NOT RUN (budget): itch.io hopscotch game jam", "NOT RUN (budget): Poki / CrazyGames hopscotch", "NOT RUN (budget): Steam / Google Play hopscotch collapsing tiles", "NOT RUN (budget): YouTube hopscotch horror cellar hand"],
+ "closest": [{"name": "Hopscotch - Rayuela (iPad)", "link": "https://apps.apple.com/us/app/id1315662741?l=en-us", "core_rule": "Throw stone into the indicated box, hop the course, pick the stone up at 10, never step on the stone's box.", "look": "Plain app, not pixel art as far as the page says", "same_rule": false, "same_look": false}],
+ "case_against": "Hopscotch apps exist, so the premise is not new. Only a plain faithful version was found in the three searches; no game where the landing square collapses, holes persist, and a cellar hand grabs ankles. Collapsing-tile platformers exist generally but were not found for this premise (search budget limited).",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Hopscotch - Rayuela", "link": "https://apps.apple.com/us/app/id1315662741?l=en-us", "how_ours_differs": "Ours makes the thrown stone destroy its square and leave permanent holes, so throw distance becomes a risk-versus-points decision, plus a grabbing hand and swapping numbers; the app is plain hopscotch rules."},
+ "games_found": [{"name": "Hopscotch - Rayuela", "link": "https://apps.apple.com/us/app/id1315662741?l=en-us", "one_line_rule": "Throw stone, hop the 1-10 course, pick it up on the way back."}]}

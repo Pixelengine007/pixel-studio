@@ -1,0 +1,21 @@
+{"id": "P062", "name": "Wire Skip",
+ "descriptions": {"premise": "drive a trolley bus under a trolley wire that two lampposts swing like a skipping rope", "rule": "tap to hop a swinging rope at the right moment, with a limited resource and pickups on the way", "genre": "one-tap timing / rhythm obstacle runner"},
+ "searches": ["game swinging rope jump rope timing bus tram tap to hop wire", "rhythm timing jump rope obstacle game tap to jump swinging rope mobile", "not run: itch.io trolley bus wire game", "not run: itch.io jam jump rope two turners", "not run: Poki/CrazyGames jump rope", "not run: Steam bus driver rhythm timing"],
+ "closest": [
+  {"name": "Jumpy Rope", "link": "https://betodev.itch.io/jumpy-rope", "core_rule": "tap to jump a swinging rope (from listing, not opened)", "look": "unknown, not opened", "same_rule": true, "same_look": false},
+  {"name": "Jump Rope 3D!", "link": "https://apps.apple.com/us/app/jump-rope-3d/id1473484624?uo=4", "core_rule": "tap to jump a turning rope (listing only)", "look": "3D casual", "same_rule": true, "same_look": false},
+  {"name": "Jump Rope Challenge (Nintendo)", "link": "https://nintendo.com/au/games/nintendo-switch/jump-rope-challenge", "core_rule": "jump a swinging rope, count jumps", "look": "3D console", "same_rule": true, "same_look": false}
+ ],
+ "case_against": "Tap-to-hop-a-swinging-rope is an established mobile and web mini-genre (Jumpy Rope, Jump Rope 3D, Bounce Rope, Swing it!, Rope Jump, Mario's Jumpin' Rope). The core rule, timing one tap against a swinging rope, is the same whatever drives. Only listings were seen, so the lampposts, spring supply and waiting passengers were not searched specifically.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Jumpy Rope", "link": "https://betodev.itch.io/jumpy-rope", "how_ours_differs": "Plain rope jumping has one decision: when to tap. Here a hop costs a limited spring, and skipping it loses passengers, so you choose whether to spend. Several ropes at different speeds and stops placed between them add routing. Based on listings only; the twist is modest and could be absent in a clone I did not open."},
+ "games_found": [
+  {"name": "Jumpy Rope", "link": "https://betodev.itch.io/jumpy-rope", "one_line_rule": "Tap to jump a swinging rope"},
+  {"name": "Jump Rope 3D!", "link": "https://apps.apple.com/us/app/jump-rope-3d/id1473484624?uo=4", "one_line_rule": "Time jumps over a turning rope"},
+  {"name": "Bounce Rope", "link": "https://apps.apple.com/ky/app/bounce-rope/id1478173504", "one_line_rule": "Rope timing game (listing only)"},
+  {"name": "Swing it! - Rope jumping", "link": "https://apps.apple.com/us/app/id1642543665", "one_line_rule": "Rope jumping tap game"},
+  {"name": "Jump Rope Challenge", "link": "https://nintendo.com/au/games/nintendo-switch/jump-rope-challenge", "one_line_rule": "Switch jump-rope minigame"},
+  {"name": "Rope Jump (Windows Phone)", "link": "https://windowscentral.com/rope-jump-simple-windows-phone-8-game-may-drive-you-nuts", "one_line_rule": "Simple one-tap rope jump"},
+  {"name": "Jump Step", "link": "https://www.gamepix.com/play/jump-step", "one_line_rule": "Web jumping timing game (listing only)"}
+ ]}

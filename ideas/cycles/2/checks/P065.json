@@ -1,0 +1,20 @@
+{"id": "P065", "name": "Puppy Smuggle",
+ "descriptions": {"premise": "sneak a puppy home past nosy neighbours' windows", "rule": "drag a character between cover spots while avoiding watchers; a noisy carried thing needs a resource (food) to stay quiet", "genre": "casual stealth / hide-and-sneak"},
+ "searches": ["game sneak puppy home past windows neighbours stealth smuggle dog", "stealth game carry noisy baby dog keep quiet drag between hiding spots mobile", "hide and sneak casual stealth mobile game avoid line of sight cones itch.io", "NOT RUN: itch.io jam pages for 'smuggle pet'", "NOT RUN: Poki/CrazyGames 'sneak' premise", "NOT RUN: YouTube 'sneak dog past neighbour game'", "NOT RUN: Steam 'carry noisy companion stealth'", "NOT RUN: App Store/Google Play 'sneak pet home'"],
+ "closest": [
+  {"name": "Mission Squeak", "link": "https://snuti.itch.io/mission-squeak", "core_rule": "snippet only (not opened): small-creature sneaking game; details unverified", "look": "unverified", "same_rule": false, "same_look": false},
+  {"name": "Sneaky paws", "link": "https://willjess.itch.io/sneaky-paws", "core_rule": "snippet only (not opened): sneaking as an animal; details unverified", "look": "unverified", "same_rule": false, "same_look": false},
+  {"name": "Dog Escape: Hide N Seek", "link": "https://apps.apple.com/us/app/-/id6499408783", "core_rule": "snippet only (not opened): dog hides/escapes; details unverified", "look": "unverified", "same_rule": false, "same_look": false},
+  {"name": "Hide n' Sneak", "link": "https://ansel-games.itch.io/hide-n-sneak", "core_rule": "snippet only (not opened): hide and sneak past watchers; details unverified", "look": "unverified", "same_rule": false, "same_look": false}],
+ "case_against": "Window-to-window sneaking past watchers is a very common stealth shape, and several pet-sneak and dog-escape games turned up. None was opened, so whether any has the carried-noisy-puppy plus feed-to-quiet resource is unverified. Weak evidence either way.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Hide n' Sneak", "link": "https://ansel-games.itch.io/hide-n-sneak", "how_ours_differs": "Unopened; the generic cover-to-cover stealth rule probably matches. Ours adds a carried noisy puppy whose bark meter is managed by spending sandwich bites against rushing, which changes route and pacing decisions."},
+ "games_found": [
+  {"name": "Mission Squeak", "link": "https://snuti.itch.io/mission-squeak", "one_line_rule": "small-animal sneaking (unverified, snippet only)"},
+  {"name": "Sneaky paws", "link": "https://willjess.itch.io/sneaky-paws", "one_line_rule": "sneaking as an animal (unverified, snippet only)"},
+  {"name": "Sneaky Kitten", "link": "https://store.steampowered.com/app/1408480/Sneaky Kitten", "one_line_rule": "sneaking kitten game on Steam (unverified, snippet only)"},
+  {"name": "Dog Escape: Hide N Seek", "link": "https://apps.apple.com/us/app/-/id6499408783", "one_line_rule": "dog hide and seek on iOS (unverified)"},
+  {"name": "Puppy Escape - Save Dog Rescue", "link": "https://apps.apple.com/us/app/id6761812103", "one_line_rule": "dog rescue puzzle on iOS (unverified)"},
+  {"name": "Hide n' Sneak", "link": "https://ansel-games.itch.io/hide-n-sneak", "one_line_rule": "hide and sneak (unverified)"},
+  {"name": "Baby Escape 3D - Hide And Run", "link": "https://apps.apple.com/id/app/id6461211230", "one_line_rule": "baby hide and run on iOS (unverified)"}]}

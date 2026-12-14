@@ -1,0 +1,15 @@
+{"id": "P087", "name": "Shadow Riders",
+ "descriptions": {"premise": "A ski lift's shadow on snow carries its own shadow passengers", "rule": "Rotate the sun angle so shadow chairs stay on a shadow cable until shadow riders reach their station", "genre": "light-and-shadow management puzzle / lift operator"},
+ "searches": ["game ski lift shadow passengers on snow", "game rotate sun angle to move shadows keep shadow objects on path puzzle", "cable car lift management game ski resort passengers casual itch.io", "not run: itch.io/Steam/Poki-specific searches with premise and rule", "not run: Game Jam (Ludum Dare / GGJ) shadow-themed searches", "not run: YouTube searches"],
+ "closest": [
+  {"name": "Wandering Shadows", "link": "https://pythonxyz.itch.io/wandering-shadows", "core_rule": "Rotate the sun to create shadow paths and bridges so a vampire reaches the goal without stepping into sunlight", "look": "Cute low-poly 3D", "same_rule": false, "same_look": false},
+  {"name": "Lift Operator Simulator", "link": "https://chair1studios.itch.io/lift-operator-simulator", "core_rule": "Run a ski lift (operator sim); not opened, judged from search listing", "look": "unknown", "same_rule": false, "same_look": false}],
+ "case_against": "Sun-rotation shadow puzzles exist (Wandering Shadows, Shadowmatic family), and ski-lift operator games exist, so both halves are known. But no game found has the shadow as the thing carrying cargo along a cable with sun angle as the only control.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Wandering Shadows", "link": "https://pythonxyz.itch.io/wandering-shadows", "how_ours_differs": "There, rotating the sun makes walkable shadow paths for one vampire. Here the sun angle keeps a moving shadow cable and chairs aligned over time, with a real-skier hazard and a trade-off between saving one rider and keeping the line steady."},
+ "games_found": [
+  {"name": "Wandering Shadows", "link": "https://pythonxyz.itch.io/wandering-shadows", "one_line_rule": "Rotate the sun to make shadow paths for a vampire."},
+  {"name": "Lift Operator Simulator", "link": "https://chair1studios.itch.io/lift-operator-simulator", "one_line_rule": "Operate a ski lift (not opened)."},
+  {"name": "When Ski Lifts Go Wrong", "link": "https://store.steampowered.com/app/638000/When_Ski_Lifts_Go_Wrong", "one_line_rule": "Ski lift mishap physics game (from search listing only)."},
+  {"name": "Shadowmatic", "link": "https://apple.co/3rMKR6c", "one_line_rule": "Rotate objects so their shadow forms a recognisable shape."}]}

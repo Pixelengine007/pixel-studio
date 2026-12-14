@@ -1,0 +1,19 @@
+{"id": "P066", "name": "Score Line",
+ "descriptions": {"premise": "pharmacist splitting scored tablets into half doses", "rule": "swipe to cut along a line; cut force trades off tray straightness against crumbling; later items must not be cut", "genre": "swipe-slicing precision casual"},
+ "searches": ["game split pills tablets along score line pharmacy slicing game", "swipe to cut items conveyor belt tray next slides under slicing game pharmacist", "swipe slicing precision casual game cut clean halves mobile", "NOT RUN: itch.io 'pill cutting' / 'pharmacy' jam pages", "NOT RUN: Steam 'pharmacy simulator' pill split", "NOT RUN: Poki/CrazyGames 'cut in half' variants", "NOT RUN: YouTube 'pill splitting game'", "NOT RUN: Google Play 'pill cutter'"],
+ "closest": [
+  {"name": "cut in half please", "link": "https://www.crazygames.com/game/cut-in-half-please", "core_rule": "snippet only (not opened): cut objects into equal halves; details unverified", "look": "unverified", "same_rule": false, "same_look": false},
+  {"name": "THE Half - Perfect Slices Game", "link": "https://apps.apple.com/py/app/the-%E5%8D%8A%E5%88%86-%E6%AD%A3%E7%A2%BA%E3%81%AB%E5%8D%8A%E5%88%86%E3%81%AB%E5%88%87%E3%82%8B%E3%82%B2%E3%83%BC%E3%83%A0/id6741621972?l=en-GB", "core_rule": "snippet only (not opened): slice exactly in half; details unverified", "look": "unverified", "same_rule": false, "same_look": false},
+  {"name": "Food Cutting - Slicing Game", "link": "https://apps.apple.com/mx/app/id1564468425", "core_rule": "snippet only (not opened): swipe-cut food items; details unverified", "look": "unverified", "same_rule": false, "same_look": false}],
+ "case_against": "Swipe-cut halving games are plentiful (cut in half, Slice It, food cutting) and likely share the controls. No pill/pharmacy premise was found in the web results, but nothing was opened. The force trade-off (hard knocks next tablet, soft crumbles) and flick-aside capsules are the possible decision twist; unverified against existing games.",
+ "label": "same rule, new premise, no twist that changes decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "cut in half please", "link": "https://www.crazygames.com/game/cut-in-half-please", "how_ours_differs": "Unopened. Likely same swipe-to-halve control; ours adds the hard/soft cut trade-off, tray feed and do-not-cut capsules. Whether that is enough of a twist is not established by this check."},
+ "games_found": [
+  {"name": "cut in half please", "link": "https://www.crazygames.com/game/cut-in-half-please", "one_line_rule": "cut things in half (unverified)"},
+  {"name": "slice it all", "link": "https://www.crazygames.com/slice-it-all", "one_line_rule": "slicing web game (unverified)"},
+  {"name": "THE Half - Perfect Slices Game", "link": "https://apps.apple.com/py/app/the-%E5%8D%8A%E5%88%86-%E6%AD%A3%E7%A2%BA%E3%81%AB%E5%8D%8A%E5%88%86%E3%81%AB%E5%88%87%E3%82%8B%E3%82%B2%E3%83%BC%E3%83%A0/id6741621972?l=en-GB", "one_line_rule": "slice exactly in half (unverified)"},
+  {"name": "Slice in Half 3D", "link": "https://apps.apple.com/us/app/id6756534275", "one_line_rule": "slice in half (unverified)"},
+  {"name": "Halbierung (Playdate)", "link": "https://play.date/games/halbierung/", "one_line_rule": "halving game on Playdate (unverified)"},
+  {"name": "Food Cutting - Slicing Game", "link": "https://apps.apple.com/mx/app/id1564468425", "one_line_rule": "swipe-cut food (unverified)"},
+  {"name": "Food Processing", "link": "https://www.gamezebo.com/reviews/food-processing-review/", "one_line_rule": "food slicing game, reviewed (unverified)"}]}

@@ -1,0 +1,9 @@
+{"id": "P082", "name": "Penny Bets",
+ "descriptions": {"premise": "onlookers bet on whether each boat scrapes a gate; you call it", "rule": "tap clean or scrape before the boat reaches the gate; early calls pay longer odds, late calls shorter; you also open paddles", "genre": "prediction / risk-reward timing game"},
+ "searches": ["game bet on whether boat scrapes gate tap clean or scrape odds prediction", "game predict outcome of canoe kayak passing gate betting crowd odds early call higher payout", "NOT RUN (budget): itch.io predict the outcome tap before it happens odds game", "NOT RUN: Steam / Poki / CrazyGames / app store searches", "NOT RUN: YouTube and jam searches", "NOT RUN: bookie/tout opponent who watches hands phrasing"],
+ "closest": [],
+ "case_against": "Both searches returned only real-world betting rules, gambling pages and papers, no games. Predict-the-outcome-with-odds mechanics are common in casino and horse-racing games, and timing-based early-call-for-bigger-payout exists generically, so the rule is probably not new in the abstract. No game with boats and gates was found, but only two searches were run and no store pages were opened.",
+ "label": "nothing found",
+ "verdict": "keep",
+ "closest_game": {"name": "none found", "link": "", "how_ours_differs": "No existing game matched in the two searches run. Search was shallow (budget cut), so the generic early-call-for-longer-odds mechanic may exist unseen in casino or racing-bet games."},
+ "games_found": []}

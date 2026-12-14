@@ -1,0 +1,19 @@
+{"id": "P097", "name": "Bellwether",
+ "descriptions": {"premise": "carry a bell and lead a flock of sheep home through a village", "rule": "hold to ring the bell and the flock follows; release to go silent and they stop; hazards pull them away", "genre": "flock-herding / follow-the-leader arcade game"},
+ "searches": ["game lead flock of sheep home with bell shepherd", "game hold to ring bell flock follows release flock stops cars village", "itch.io shepherd game sheep follow you flocking mobile herding", "NOT RUN (budget): Steam sheep follow bell; Google Play / App Store shepherd bell flock; Poki / CrazyGames shepherd; Ludum Dare / Global Game Jam sheep bell; YouTube sheep bell game; whistle-to-gather game phrasings"],
+ "closest": [
+  {"name": "Call the Flock", "link": "https://haniyehsam.itch.io/call-the-flock", "core_rule": "keep the flock alive through freezing nights; sheep wander by day, a whistle gathers them before sunset or they freeze", "look": "open fields with two dogs following the shepherd; no further detail on the page", "same_rule": false, "same_look": false},
+  {"name": "Sheep Rescue (thephenomn)", "link": "https://thephenomn.itch.io/sheep-rescue", "core_rule": "dog gathers flock to the fold before sunset; bark recalls strays and drives off wolves", "look": "low-poly minimalist", "same_rule": false, "same_look": false},
+  {"name": "Sheep Keep", "link": "https://wefiends.itch.io/sheep-keep", "core_rule": "seen in search results only; page not opened", "look": "not checked", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Leading and herding sheep is a very crowded space, and Call the Flock already has a shepherd who calls the flock with a sound (a whistle) to gather them. Several other itch herding games turned up (Sheepherds, Herding Game, Sheep Dog Sim, Shepard and Bonk). The mechanic of the flock following a sound the player controls is close to Call the Flock's whistle. But no game found has a held bell that the flock follows and halts without, in motion through a village with traffic, nor a rival bell. Only the closest results were opened.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Call the Flock", "link": "https://haniyehsam.itch.io/call-the-flock", "how_ours_differs": "There a whistle gathers sheep before a deadline; here the sound is a held bell that sets whether the flock moves or freezes in real time, so you manage silence against hazards (car, dog, church bells, rival bell) while travelling a route."},
+ "games_found": [
+  {"name": "Call the Flock", "link": "https://haniyehsam.itch.io/call-the-flock", "one_line_rule": "whistle gathers wandering sheep before sunset"},
+  {"name": "Sheep Rescue (thephenomn)", "link": "https://thephenomn.itch.io/sheep-rescue", "one_line_rule": "dog herds flock to fold, barks to recall and repel wolves"},
+  {"name": "Shepard and Bonk", "link": "https://a-ops.itch.io/shepard-and-bonk", "one_line_rule": "itch title from search results, rule not read"},
+  {"name": "Sheep Keep", "link": "https://wefiends.itch.io/sheep-keep", "one_line_rule": "itch title from search results, rule not read"},
+  {"name": "Herding Game", "link": "https://obleynix.itch.io/herding-game", "one_line_rule": "itch herding title, rule not read"}
+ ]}

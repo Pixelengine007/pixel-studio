@@ -1,0 +1,20 @@
+{"id": "P061", "name": "Crab Roads",
+ "descriptions": {"premise": "fish-market stall: escaped crabs march along channels you carve in the ice bed while meltwater spoils the fish", "rule": "draw drainage grooves so liquid runs off a surface to a gutter; creatures follow the grooves; sun melts new corners", "genre": "draw-a-line water-flow puzzle / light tower-defence-style path drawing"},
+ "searches": ["game draw grooves in ice to drain meltwater crabs escape fish market", "draw path line puzzle game water flow drain channel physics draw lines", "not run: itch.io fish market crab game", "not run: itch.io jam draw channel water drain creatures follow path", "not run: Poki/CrazyGames draw lines water", "not run: Steam crab fishmonger game"],
+ "closest": [
+  {"name": "Water (Draw My Path)", "link": "https://hartfa13.itch.io/waterdraw-my-path", "core_rule": "draw a path so water flows to a goal (not opened; label from search listing only)", "look": "unknown, not opened", "same_rule": false, "same_look": false},
+  {"name": "Doodle River", "link": "https://playgama.com/game/doodle-river", "core_rule": "draw channels to guide water (not opened; from listing only)", "look": "unknown, not opened", "same_rule": false, "same_look": false},
+  {"name": "Happy Glass / Fill The Water: Line Draw", "link": "https://playgama.com/game/water-flow-happy-glass", "core_rule": "draw a line to steer water into a glass", "look": "flat casual cartoon", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Drawing lines to steer water is a very crowded genre (Happy Glass clones, Draw Physics Line, Doodle River, Drainworks). A player drawing a groove so liquid flows to a drain makes the same decisions with the same controls. No search found crabs that walk the grooves, a melting ice bed or a lobster that breaks grooves, but only listings were seen, no pages opened, so overlap with the draw-water genre is likely.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Happy Glass / Water (Draw My Path) family", "link": "https://playgama.com/game/water-flow-happy-glass", "how_ours_differs": "Those steer water to a goal with a drawn line. Here the drawn groove is also a road for escaping crabs, so a fast drain costs you crabs off the table, and the lobster breaks grooves. The draw-to-flow rule is shared; the second user of the line is the twist. Not verified by opening pages."},
+ "games_found": [
+  {"name": "Water (Draw My Path)", "link": "https://hartfa13.itch.io/waterdraw-my-path", "one_line_rule": "Draw a path for water (listing only)"},
+  {"name": "Doodle River", "link": "https://playgama.com/game/doodle-river", "one_line_rule": "Draw river channels (listing only)"},
+  {"name": "Water Flow Happy Glass", "link": "https://playgama.com/game/water-flow-happy-glass", "one_line_rule": "Draw a line to guide water into a glass"},
+  {"name": "Fill The Water: Line Draw", "link": "https://h5games-8xw.pages.dev/game/fill-the-water/", "one_line_rule": "Line-draw water-filling puzzle"},
+  {"name": "Drainworks", "link": "https://apps.apple.com/us/app/drainworks/id401437090", "one_line_rule": "Drain-themed puzzle (listing only)"},
+  {"name": "Hydro Hustle", "link": "https://campfire-games.itch.io/hydro-hustle", "one_line_rule": "Water-themed itch.io game (listing only)"}
+ ]}

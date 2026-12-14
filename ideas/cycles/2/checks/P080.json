@@ -1,0 +1,17 @@
+{"id": "P080", "name": "Tilt Mountain",
+ "descriptions": {"premise": "you are the mountain under skiers on a ski lift", "rule": "drag to raise and lower ground so coasting skiers follow it into gates, jumps onto chairs", "genre": "terrain-shaping indirect-control physics toy"},
+ "searches": ["game you shape the snow terrain mountain so skiers follow your ground jumps gates", "terrain drawing game skiers snowboarders drag to build ramps slopes itch.io", "NOT RUN (budget): ski lift chair landing game premise", "NOT RUN: Steam / Google Play / App Store / Poki / CrazyGames site searches", "NOT RUN: YouTube, Ludum Dare, Global Game Jam searches", "NOT RUN: collapsing terrain / cracked ground late-game phrasing"],
+ "closest": [
+  {"name": "Snow Shapers", "link": "https://rcorre.itch.io/weekly-game-jam-204", "core_rule": "You control the terrain, not the snowboarders: left-click raises ground, right-click lowers; collect coins, lose when all snowboarders are knocked out.", "look": "Not described on page.", "same_rule": true, "same_look": false},
+  {"name": "Solipskier", "link": "https://Www.giantbomb.com/solipskier/3030-41118/", "core_rule": "Draw the slope for an auto-moving skier (seen in search results only, not opened; rule from title/known genre, unverified).", "look": "Unknown, not opened.", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Snow Shapers is a jam game with the same core action: indirect control by raising and lowering ground under autonomous snowboarders. A player makes the same decisions (shape a bump or dip, watch them ride it). The mountain-as-player premise and drawn ground-shaping toys (Solipskier, draw-a-slope games) are common.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Snow Shapers", "link": "https://rcorre.itch.io/weekly-game-jam-204", "how_ours_differs": "Snow Shapers is a coin-collecting jam game. Ours aims skiers at gates and chairs on a lift, adds backward-riding snowboarders, skiers who move the towers, and ground that cracks and slides where over-pushed, so shaping has a lasting cost. Plain terrain-shaping itself exists, so the pitch's novelty rests on the lift and the cracking ground."},
+ "games_found": [
+  {"name": "Snow Shapers", "link": "https://rcorre.itch.io/weekly-game-jam-204", "one_line_rule": "Raise or lower ground to keep snowboarders alive and collect coins."},
+  {"name": "Solipskier", "link": "https://Www.giantbomb.com/solipskier/3030-41118/", "one_line_rule": "Skier-routing game from the search results; not opened, rule unverified."},
+  {"name": "draw a mountain", "link": "https://dplate.itch.io/draw-a-mountain", "one_line_rule": "Title only seen in search results; not opened."},
+  {"name": "when ski lifts go wrong", "link": "https://greenmangaming.com/games/when-ski-lifts-go-wrong-pc", "one_line_rule": "Ski-lift-themed PC game seen in search results; not opened."}
+ ]}

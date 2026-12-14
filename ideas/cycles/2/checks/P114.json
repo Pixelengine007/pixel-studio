@@ -1,0 +1,17 @@
+{"id": "P114", "name": "Shadow Stack",
+ "descriptions": {"premise": "Tetris where a lamp is moved and only the falling block's shadow stacks", "rule": "slide a light source to change where and how large a block's shadow lands; stack shadows to clear rows", "genre": "falling-block puzzle with indirect control"},
+ "searches": ["tetris game where shadow of block lands, move the lamp light source puzzle", "falling block puzzle shadow stacking light position tetris-like game", "falling block puzzle game variant unusual control tetris twist itch.io shadow", "NOT RUN (budget): Steam/App Store/CrazyGames/Ludum Dare site searches, shadow projection puzzle games, Lightrise and Lightris details"],
+ "closest": [
+  {"name": "Shadow Tetris", "link": "https://nchatz314.itch.io/shadow-tetris", "core_rule": "Tetris clone with broken mechanics; page mentions no lamp or shadow mechanic, ends in seconds", "look": "plain jam prototype", "same_rule": false, "same_look": false},
+  {"name": "Lightrise", "link": "https://schir.itch.io/lightrise", "core_rule": "unknown, title suggests light and falling-block (listing only, not opened)", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "Lightris", "link": "https://rawg.io/games/lightris", "core_rule": "unknown (not opened)", "look": "unknown", "same_rule": false, "same_look": false}],
+ "case_against": "Several itch titles (Shadow Tetris, Lightrise, Lights Down, Light on the Bulb) pair Tetris-like play with light or shadow, so a small jam game with a lamp-and-shadow twist may well exist; I opened only one page and it did not show that mechanic. The shadow-projection puzzle genre (shadow as the object) is established in other forms.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Shadow Tetris", "link": "https://nchatz314.itch.io/shadow-tetris", "how_ours_differs": "Opened page describes a plain Tetris clone with broken mechanics and no lamp; Shadow Stack makes the lamp position the only control and the shadow the stacked piece. Lightrise and Lightris were not opened and could be closer."},
+ "games_found": [
+  {"name": "Shadow Tetris", "link": "https://nchatz314.itch.io/shadow-tetris", "one_line_rule": "Tetris clone with broken mechanics"},
+  {"name": "Lightrise", "link": "https://schir.itch.io/lightrise", "one_line_rule": "light-themed falling-block game (unopened)"},
+  {"name": "Lightris", "link": "https://rawg.io/games/lightris", "one_line_rule": "unopened"},
+  {"name": "Lights Down", "link": "https://rosden.itch.io/lights-down", "one_line_rule": "unopened, appeared in falling-block search"},
+  {"name": "Light on the Bulb", "link": "https://myrtenasty.itch.io/light-on-the-bulb", "one_line_rule": "unopened light puzzle"}]}

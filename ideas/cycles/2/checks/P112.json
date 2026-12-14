@@ -1,0 +1,16 @@
+{"id": "P112", "name": "Ram Lure",
+ "descriptions": {"premise": "lead an angry ram back into his pen by letting him chase you", "rule": "drag to move; enemy charges at where you stand; sidestep so it overshoots, kite it through a gate", "genre": "top-down kiting / chaser-AI herding puzzle"},
+ "searches": ["game lure angry ram into pen by letting it chase you sidestep charge", "game lead charging enemy through gate by dodging its charge, bull matador herding puzzle", "top-down kiting chaser AI lead monster to goal casual game itch.io", "NOT RUN (budget): Poki/CrazyGames/Steam/App Store site searches, bull in a pen game, sheep herding with dog games, YouTube"],
+ "closest": [
+  {"name": "Victorian Matador", "link": "https://nedmakesgames.itch.io/victorian-matador", "core_rule": "dodge charging bull matador-style (listing only, not opened)", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "Bull's Hit", "link": "https://atoastedcrumpet.itch.io/bulls-hit", "core_rule": "bull-themed jam game (not opened)", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "99 Nights in the Forest (Ram)", "link": "https://www.pcgamesn.com/99-nights-in-the-forest/ram", "core_rule": "a ram enemy that charges and must be survived/dodged", "look": "Roblox 3D", "same_rule": false, "same_look": false}],
+ "case_against": "Dodge-the-charge bull/matador games are many, and luring an enemy with chase AI to a goal is a familiar jam mechanic; Outrun the Flock-like herding also overlaps. Search found no game that leads a charger into a pen, but I opened none.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Victorian Matador", "link": "https://nedmakesgames.itch.io/victorian-matador", "how_ours_differs": "Matador games are about dodging and defeating the bull; here the goal is steering the charger to a gate, with provoke-versus-keep-moving as the decision (not verified by opening the page)."},
+ "games_found": [
+  {"name": "Victorian Matador", "link": "https://nedmakesgames.itch.io/victorian-matador", "one_line_rule": "bull/matador dodging (unopened)"},
+  {"name": "Bull's Hit", "link": "https://atoastedcrumpet.itch.io/bulls-hit", "one_line_rule": "bull-themed jam game (unopened)"},
+  {"name": "Bullfight Boss trope", "link": "https://tvtropes.org/pmwiki/pmwiki.php/Main/BullfightBoss", "one_line_rule": "boss that charges and is dodged so it hits a wall"},
+  {"name": "99 Nights in the Forest Ram", "link": "https://www.pcgamesn.com/99-nights-in-the-forest/ram", "one_line_rule": "charging ram enemy to avoid"}]}

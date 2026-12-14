@@ -140,6 +140,8 @@ def main():
                     item["rule"] = ""
             add(item, key=f"p:{n}")
 
+    taken_ids = set()
+
     def add_game(name, rule, link, named_in, why):
         if not name:
             return
@@ -150,7 +152,14 @@ def main():
                 it["link"] = link
             return
         line = f"{name}: {rule}" if rule else f"{name} (an existing game; {why})"
-        add({"id": f"x-{slug(name)}", "name": name, "one_line": line, "rule": rule or "",
+        xid = f"x-{slug(name)}"
+        if xid in taken_ids:                       # two different names can slug alike (Duck Duck Goose (Steam) / !)
+            n2 = 2
+            while f"{xid}-{n2}" in taken_ids:
+                n2 += 1
+            xid = f"{xid}-{n2}"
+        taken_ids.add(xid)
+        add({"id": xid, "name": name, "one_line": line, "rule": rule or "",
              "source": f"{named_in} ({why})" if why else named_in, "status": "existing", "link": link}, key=key)
 
     for fname in ("existing-games.jsonl", "project-doc-games.jsonl"):

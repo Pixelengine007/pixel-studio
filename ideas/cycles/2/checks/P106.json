@@ -1,0 +1,19 @@
+{"id": "P106", "name": "Ice Lead",
+ "descriptions": {"premise": "winter dawn ice-boat channel: sounding the ice with a pole to open a path for boats", "rule": "tap to probe thickness by sound, each probe weakens the ice you stand on; decide when to wave the boat on", "genre": "push-your-luck / audio-cue risk game"},
+ "searches": ["icebreaker game tap ice sound thickness clear channel for boats", "ice breaking boat game crack ice thickness risk falling through casual game", "not run: ice cutter / ice harvesting game premise on Steam", "not run: itch.io, Poki, YouTube phrasings of probing ice by sound"],
+ "closest": [
+  {"name": "Wandering Ice Breaker", "link": "https://an2343.itch.io/wandering-ice-breaker", "core_rule": "move across cracking ice to a goal avoiding obstacles and enemies; arrows/WASD", "look": "tundra, cracking ice", "same_rule": false, "same_look": false},
+  {"name": "Ice Breaker (Nitrome)", "link": "https://nitrome.wiki.gg/wiki/Icebreaker_Gathering", "core_rule": "slice ice blocks to guide Vikings (not opened)", "look": "cartoon pixel", "same_rule": false, "same_look": false},
+  {"name": "thin ice", "link": "https://caioguedes.itch.io/thin-ice", "core_rule": "walking on thin ice that breaks (not opened)", "look": "unknown", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Thin-ice and cracking-ice games are common (Wandering Ice Breaker, several itch Thin Ice entries, Nitrome's Ice Breaker), so the weakening-ice-underfoot tension is familiar. None seen uses sounding by tap or clearing a channel for passing boats, but the search was shallow and several candidates were not opened.",
+ "label": "same premise area (cracking ice), different core rule: probe-by-sound and channel for boats not found",
+ "verdict": "keep",
+ "closest_game": {"name": "Wandering Ice Breaker", "link": "https://an2343.itch.io/wandering-ice-breaker", "how_ours_differs": "It is a movement-to-goal game on cracking ice; ours is a stationary tap-and-listen risk game where repeated probing weakens your own footing and you choose when to let boats through."},
+ "games_found": [
+  {"name": "Wandering Ice Breaker", "link": "https://an2343.itch.io/wandering-ice-breaker", "one_line_rule": "cross cracking ice to a goal"},
+  {"name": "Icebreaker Gathering / Ice Breaker (Nitrome)", "link": "https://nitrome.wiki.gg/wiki/Icebreaker_Gathering", "one_line_rule": "slice ice to guide Vikings"},
+  {"name": "thin ice (caioguedes)", "link": "https://caioguedes.itch.io/thin-ice", "one_line_rule": "thin-ice survival game (not opened)"},
+  {"name": "thin ice (outofplay)", "link": "https://outofplay.itch.io/thin-ice", "one_line_rule": "thin-ice game (not opened)"},
+  {"name": "Icebreaker (LD46)", "link": "https://ludum-dare.foon.uk/games/46/177504", "one_line_rule": "Ludum Dare 46 icebreaker entry (not opened)"}
+ ]}

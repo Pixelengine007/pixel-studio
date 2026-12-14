@@ -1,0 +1,15 @@
+{"id": "P115", "name": "Stockpot Pool",
+ "descriptions": {"premise": "a swimming pool on a giant stove, swimmers stirred with an oar before they boil", "rule": "circular stirring gesture with a fatigue meter; shape a heat hot spot, trade crowding for points against danger", "genre": "arcade crowd/hazard management, endless survival"},
+ "searches": ["game stir giant pot swimmers boil oar stirring pool on stove", "game circle thumb stir tires arm manage hot spot crowd points", "mobile crowd management arcade game heat zone swimmers itch.io", "NOT RUN: itch.io 'stir' 'soup' jam games", "NOT RUN: Poki/CrazyGames cooking pot people", "NOT RUN: Steam/App Store 'stir the pot' arcade", "NOT RUN: YouTube 'stirring game swimmers boiling'"],
+ "closest": [
+  {"name": "Lifeguard Duty - Keep them Afloat", "link": "https://abhishta.itch.io/lifeguard-duty", "core_rule": "Keep pool swimmers from drowning while tentacles threaten; endless fast-paced arcade, mouse or touch", "look": "2D, not described in detail", "same_rule": false, "same_look": false},
+  {"name": "Pool Party Panic", "link": "https://rawg.io/games/pool-party-panic", "core_rule": "Pool-themed game; not opened, rule unknown", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "Watched Pots (Mario wiki)", "link": "https://mariowiki.com/Watched_Pots", "core_rule": "Unrelated cooking-pot reference surfaced by the premise search", "look": "n/a", "same_rule": false, "same_look": false}],
+ "case_against": "A pool with swimmers kept safe from a hazard exists (Lifeguard Duty), and 'stirring' as a circular gesture is a common mobile input. Nothing found combines a pool-as-stockpot, an oar stir with an arm-fatigue meter and a crowd-vs-boil risk decision. Search depth was limited (three searches, one page opened), so absence is not proof.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Lifeguard Duty - Keep them Afloat", "link": "https://abhishta.itch.io/lifeguard-duty", "how_ours_differs": "Same pool-swimmers-in-danger setting, but there the player protects swimmers from tentacles; ours is a circular stir gesture on a fatigue budget that moves heat, with a greed decision (crowd the hot spot for double points)."},
+ "games_found": [
+  {"name": "Lifeguard Duty - Keep them Afloat", "link": "https://abhishta.itch.io/lifeguard-duty", "one_line_rule": "Keep pool swimmers from drowning as tentacles attack; endless arcade."},
+  {"name": "Pool Party Panic", "link": "https://rawg.io/games/pool-party-panic", "one_line_rule": "Pool-themed game, rule not checked."},
+  {"name": "Heat Panic", "link": "https://tomasz-piasecki.itch.io/heat-panic", "one_line_rule": "Heat-themed itch.io game, not opened, rule unknown."}]}

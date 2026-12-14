@@ -1,0 +1,19 @@
+{"id": "P118", "name": "Hall Echo",
+ "descriptions": {"premise": "catch shouts bouncing round a school gym in a sack", "rule": "move a catcher under bouncing objects; holding a catch grows it heavier until the sack bursts; let it bounce for a lighter but dangerous catch", "genre": "arcade catcher with a risk-reward hold"},
+ "searches": ["game catch bouncing echoes in a sack gym sound waves", "game catch bouncing projectiles that grow bigger the longer held, risk bursting", "sound bounce catcher arcade game itch.io echo", "NOT RUN (budget): site searches on Steam, Poki, CrazyGames, Google Play, App Store, Ludum Dare, YouTube", "NOT RUN (budget): 'falling object catcher with pressure meter', 'sound echo ricochet puzzle game'"],
+ "closest": [
+  {"name": "Bouncer Bucket (MakeCode Arcade tutorial)", "link": "https://arcade.makecode.com/javascript-games/bouncer-bucket", "core_rule": "move a bucket to catch bouncing items; no growth or burst", "look": "tutorial pixel sprites", "same_rule": false, "same_look": false},
+  {"name": "Echo Ball (App Store)", "link": "https://apps.apple.com/cd/app/echo-ball/id6755126532", "core_rule": "not opened; title suggests a ball/echo game, rule unknown", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "Echo (Tone No Tone, itch.io)", "link": "https://tonenotone.itch.io/echo", "core_rule": "not opened; echo-themed itch game, rule unknown", "look": "unknown", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Catching bouncing things with a paddle or bucket is a very old arcade rule (Kaboom-style, plus many catch tutorials and jam games). Only the hold-to-grow-then-burst decision is a twist, and I did not open a result that confirms or rules out an exact match. Results were titles only, with no rule text read.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions (catch-now versus let-bounce, with burst risk); provisional, results not opened",
+ "verdict": "keep",
+ "closest_game": {"name": "Bouncer Bucket", "link": "https://arcade.makecode.com/javascript-games/bouncer-bucket", "how_ours_differs": "Plain catcher with no hold-to-swell risk, no bounce-splitting echoes, and no sound-as-object premise."},
+ "games_found": [
+  {"name": "Bouncer Bucket", "link": "https://arcade.makecode.com/javascript-games/bouncer-bucket", "one_line_rule": "move a bucket to catch bouncing items"},
+  {"name": "Echo Ball", "link": "https://apps.apple.com/cd/app/echo-ball/id6755126532", "one_line_rule": "unverified, title only"},
+  {"name": "Echo (Tone No Tone)", "link": "https://tonenotone.itch.io/echo", "one_line_rule": "unverified, title only"},
+  {"name": "Bucket-a-roo", "link": "https://play.unity.com/mg/other/bucket-a-roo", "one_line_rule": "catch falling balls in a bucket"},
+  {"name": "Balloon Catch", "link": "https://xorpheous.itch.io/balloon-catch", "one_line_rule": "catch balloons, unverified detail"}
+ ]}

@@ -1,0 +1,19 @@
+{"id": "P084", "name": "Upside Shop",
+ "descriptions": {"premise": "A flower shop where you flip gravity so petals and cactus pots fall up or down", "rule": "Tap to invert gravity; slide a basket along the floor to catch falling petals and dodge spikes; hanging baskets swing after each flip", "genre": "one-tap gravity-flip catcher / arcade dodger"},
+ "searches": ["flower shop gravity flip game catch petals basket avoid cactus", "tap to flip gravity catch falling items in basket avoid spikes mobile game", "NOT RUN (budget): itch.io gravity flip catch game; Poki/CrazyGames gravity switch catcher; YouTube gravity flip flower shop game; Steam gravity flip basket"],
+ "closest": [
+  {"name": "Bloomfall", "link": "https://altusunlimited.itch.io/bloomfall", "core_rule": "Move a flower stem left and right to catch falling petals of one colour to complete a bloom; bugs reset progress, wind shifts lanes", "look": "2D cozy flower theme", "same_rule": false, "same_look": false},
+  {"name": "Gravity Spikes", "link": "https://apps.apple.com/app/id1046884093", "core_rule": "Gravity-flip arcade around spikes (from title and store listing only, not opened)", "look": "unknown, not opened", "same_rule": false, "same_look": false},
+  {"name": "Flip Survival", "link": "https://carldupuy.itch.io/flip", "core_rule": "Gravity-flip survival (from title only, not opened)", "look": "unknown, not opened", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Gravity flip is a very common one-tap mechanic (Gravity Spikes, Flip Survival, Gravity Invert, VVVVVV-style runners) and falling-petal catching exists in flower games like Bloomfall and Flower Catch. A player could say it is just a gravity flipper with a catcher skin. Only the pairing with a ground-bound basket you steer while gravity flips, plus swinging baskets and slippery floor, is not seen in the results, and I did not open the gravity-flip games to confirm.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Bloomfall", "link": "https://altusunlimited.itch.io/bloomfall", "how_ours_differs": "Bloomfall is a left/right petal-catcher with colour matching and no gravity flip or hazards like cactus; ours has flip timing as the one input, a floor-bound basket, and cactus as the thing to avoid."},
+ "games_found": [
+  {"name": "Bloomfall", "link": "https://altusunlimited.itch.io/bloomfall", "one_line_rule": "Slide a flower stem to catch same-colour falling petals and complete blooms"},
+  {"name": "Flower Catch (Unity)", "link": "https://play.unity.com/mg/other/flower-catch", "one_line_rule": "Flower catching mini game (title only, not opened)"},
+  {"name": "Gravity Spikes", "link": "https://apps.apple.com/app/id1046884093", "one_line_rule": "Gravity-flip arcade around spikes (title only)"},
+  {"name": "Flip Survival", "link": "https://carldupuy.itch.io/flip", "one_line_rule": "Gravity flip survival (title only)"},
+  {"name": "Gravity Invert", "link": "https://apps.apple.com/us/app/gravity-invert/id6742483280", "one_line_rule": "Gravity inversion mobile game (title only)"}
+ ]}

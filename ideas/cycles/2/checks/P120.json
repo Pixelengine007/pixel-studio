@@ -1,0 +1,19 @@
+{"id": "P120", "name": "Frost Float",
+ "descriptions": {"premise": "a petal rising on heater warmth in a cold room where the heater hatches greenfly", "rule": "hold to rise, release to sink, and holding longer spawns more pests; draughts push you sideways", "genre": "one-button hold-to-rise vertical flyer / hot-air balloon style"},
+ "searches": ["hold to heat rise release to sink game petal greenhouse", "one-button hold to rise release to fall game heat creates pests trade-off", "hot air balloon one tap burner rise endless avoid obstacles browser game", "NOT RUN (budget): Steam, Poki, CrazyGames, Google Play, App Store, Ludum Dare, YouTube site searches", "NOT RUN (budget): 'jetpack hold to rise fuel creates enemies', 'balloon heat management game'"],
+ "closest": [
+  {"name": "Blazing Balloon (itch.io)", "link": "https://igavriel.itch.io/blazing-balloon", "core_rule": "not opened; balloon with a burner, presumably burn to rise and avoid hazards", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "Balloon Ride (itch.io)", "link": "https://jepalmer.itch.io/balloon-ride", "core_rule": "not opened; balloon ride game, rule unknown", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "Chill Balloon (itch.io)", "link": "https://jason-indie.itch.io/chill-balloon", "core_rule": "not opened; balloon game, rule unknown", "look": "unknown", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Hold to rise, release to fall is the Jetpack Joyride / Flappy-family control and many hot-air balloon variants exist (the search returned many on itch.io, App Store and portals). So the control is not new. The part not found is the hold itself being the cost: more heat hatches more greenfly. I did not open results, so overlaps in that twist are not ruled out.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions (heat length trades height against pests); provisional, results not opened",
+ "verdict": "keep",
+ "closest_game": {"name": "Blazing Balloon", "link": "https://igavriel.itch.io/blazing-balloon", "how_ours_differs": "Ours makes holding itself spawn the threat, so rising has a cost; balloon games usually only have fuel or obstacles (unverified)."},
+ "games_found": [
+  {"name": "Blazing Balloon", "link": "https://igavriel.itch.io/blazing-balloon", "one_line_rule": "balloon burner game, unverified detail"},
+  {"name": "Balloon Ride", "link": "https://jepalmer.itch.io/balloon-ride", "one_line_rule": "balloon flight game, unverified detail"},
+  {"name": "Chill Balloon", "link": "https://jason-indie.itch.io/chill-balloon", "one_line_rule": "balloon game, unverified detail"},
+  {"name": "Balloon Bound", "link": "https://mrdaljama.itch.io/balloon-bound", "one_line_rule": "balloon game, unverified detail"},
+  {"name": "Rise In Air", "link": "https://naman-jain.itch.io/rise-in-air", "one_line_rule": "rising game, unverified detail"}
+ ]}
