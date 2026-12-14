@@ -1,3 +1,4 @@
+// VERSION 2: first-seconds readability only (picture and staging, rules untouched): a sheep is seen sinking into the snow as the round starts, then a wool tuft and a kicking hoof show where it lies; every breath-hole sits on a faint warm bulge that swells with the breath; a wool flash when the crook is near a hole; one opening line.
 // Drift Probe (grey-box toy, cycle 2): after a blizzard, find buried sheep by probing the snow with your crook, then dig them out.
 // The decision, again and again: walk the cold field to a drift by the walls (sheep there only sometimes, but they last) or to a yellow
 // breath-hole (something breathes there, sheep or hare, and snow is filling it). Rules in one place below; look drawn with shared/hd.js.
@@ -83,6 +84,7 @@
       const p = place(0, 40);
       G.holes.push({ id: G.nextId++, x: p.x, y: p.y, sheep: null, open: k === 0 ? 0.5 : rnd(2, 72), age: 0, closed: false, period: rnd(0.6, 1.7), r: rnd(3, 5.5) });
     }
+    G.opener = G.sheep.find((q) => q.kind === 'hole'); G.banner = 'THE FLOCK IS BURIED - PROBE THE SNOW'; G.bannerT = 5;
     press = null; queued = null;
   }
 
@@ -394,12 +396,26 @@
     for (const d of G.digs) { b.ell(d.x, d.y, 11, 5, 'snow', 1); b.ell(d.x, d.y - 1, 8, 3, 'snow', 2); }
     for (const d of G.dimples) { b.ell(d.x, d.y, 4, 2, 'snow', 3); }
     for (const d of G.sunkAt) { b.ell(d.x, d.y, 5, 2.5, 'snow', 3); }
+    // the opening beat: the nearest sheep is seen sinking into the drift, then only a wool tuft, a kicking hoof and its breath show
+    const op = G.opener;
+    if (op && op.state === 'buried' && op.hole && !op.hole.closed) {
+      const ox = Math.round(op.x), oy = Math.round(op.y), sink = clamp(t / 2.8, 0, 1), d = Math.round(sink * 10), fc = ox < G.shep.x ? 1 : -1;
+      if (sink < 1) drawSheep(b, ox, oy + d, 8, { face: fc, bob: 0 });
+      b.ell(ox, oy + 1, 14, 5.4, 'snow', 3); b.ell(ox, oy, 13, 4.6, 'snow', 4); b.ell(ox - 2, oy - 1, 9, 2.8, 'snow', 5);
+      if (sink >= 1 || d > 3) { b.ell(ox - 2, oy - 3, 5, 2.4, 'cream', 4); b.ell(ox - 3, oy - 4, 2.6, 1.3, 'cream', 5); }
+      const kick = t > 0.3 && Math.floor(t * 3) % 2 === 0; b.rect(ox + 6, oy - (kick ? 6 : 4), 1, kick ? 4 : 2, 'ink', 2); if (kick) b.rect(ox + 7, oy - 7, 2, 1, 'ink', 3);
+      if (!holeVisible(op.hole)) for (let i = 0; i < 3; i++) { const ph = ((t / op.hole.period) + i / 3) % 1; b.ell(ox - 2 + Math.sin(ph * 5 + i * 2) * 1.5, oy - 6 - ph * 14, 1.4 + ph * 2.4, (1.4 + ph * 2.4) * 0.8, 'white', ph < 0.6 ? 5 : 4, 0, 1); }
+    }
     // breath-holes: a melted ring, a dark pit, steam at the sheep's or the hare's own rhythm
     for (const h of G.holes) if (holeVisible(h)) {
       const k = h.age / HOLE_LIFE, r = Math.max(2, h.r * (1 - k * 0.55));
+      const sw = 1 + 0.12 * Math.sin(t / h.period * TAU), bw = (r + 7) * sw * (1 - k * 0.3);      // something alive under the snow: a warm bulge that swells with each breath
+      b.ell(h.x, h.y + 2, bw, bw * 0.5, 'cream', 3); b.ell(h.x - 1, h.y + 1, bw * 0.72, bw * 0.36, 'cream', 4); b.ell(h.x - 2, h.y, bw * 0.4, bw * 0.2, 'snow', 5);
       b.ell(h.x, h.y, r + 2.2, (r + 2.2) * 0.6, 'fire', 4, 0, 1); b.ell(h.x, h.y, r, r * 0.6, 'ink', 1);
       for (let i = 0; i < 3; i++) { const ph = ((t / h.period) + i / 3) % 1, py = h.y - 3 - ph * 16, pr = 1.4 + ph * 2.6; if (k < 0.95) b.ell(h.x + Math.sin(ph * 5 + i * 2) * 1.5, py, pr, pr * 0.8, 'white', ph < 0.6 ? 5 : 4, 0, 1); }
     }
+    // the crook near a breath-hole: a flash of wool
+    if (G.shep.state === 'probe' && G.shep.act && G.shep.timer / G.shep.dur > 0.4) for (const h of G.holes) if (holeVisible(h) && dist(G.shep.act.x, G.shep.act.y, h.x, h.y) < HIT_R + 6) { const fl = 1 + Math.floor(G.shep.timer * 12) % 2; b.ell(h.x, h.y - 2, 4 + fl, 2.6 + fl * 0.5, 'cream', 5, 0, 1); for (let i = 0; i < 6; i++) { const a = i / 6 * TAU + G.shep.timer * 4; b.rect(h.x + Math.cos(a) * (7 + fl), h.y - 2 + Math.sin(a) * (4 + fl), 1, 1, 'cream', 5, 0, 1); } }
     // marks of the crook
     for (const m of G.marks) {
       if (m.gone) continue;
