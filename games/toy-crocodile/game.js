@@ -1,3 +1,4 @@
+// VERSION 2: close-shave bonus paid once per obstacle and only while the teacher has made progress toward the van (no farming); careless gap choices now cost.
 // Crocodile Line (toy, cycle 1): lead a hand-holding line of schoolkids through the park to the school van before the bell.
 // You drag the teacher at the front; the kids follow hand in hand, the line stretching on straights and swinging on turns.
 // The decision at every turn: cut it tight (the tail clips hedge ends, benches and lamp posts, and a kid who is bumped lets go)
@@ -10,7 +11,7 @@
   const S = window.Studio, HD = window.HD, TAU = Math.PI * 2;
   const W = 360, H = 640, DT = 1 / 60;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  const CUT = 0.35, NK = 8, LL = 17, VL = 42, VK = 54, GAIN = 6, NEED = 6, BELL = 62, KR = 5, LR = 6, HT = 7;
+  const CUT = 0.35, NK = 8, LL = 17, VL = 42, VK = 54, GAIN = 6, NEED = 6, BELL = 56, KR = 5, LR = 6, HT = 7;
   const WALLY = [500, 400, 300, 200];
   const LANEC = [573, 450, 350, 250, 140];
   const DOOR = { x: 180, y: 94, r: 28 };
@@ -52,8 +53,8 @@
       const xin = s > 0 ? W - gw : gw, xedge = s > 0 ? W : 0;
       g.hedges.push(s > 0 ? { x0: 0, y0: y - HT, x1: xin, y1: y + HT, k } : { x0: xin, y0: y - HT, x1: W, y1: y + HT, k });
       g.gaps.push({ k, y, s, gw, xin, xedge });
-      g.ponds.push({ x: xedge - s * 15, y: y + 31, r: 11, lure: 30, edge: true });       // the duck pond in the outer corner: the wide way is its way
-      g.benches.push({ x0: Math.min(xin + s * 5, xin - s * 28), y0: y - HT - 10, x1: Math.max(xin + s * 5, xin - s * 28), y1: y - HT - 1 });    // a bench at the inner corner: the tight way is its way
+      g.ponds.push({ x: xedge - s * 15, y: y + 31, r: 11, lure: 40, edge: true });       // the duck pond in the outer corner: the wide way is its way
+      g.benches.push({ x0: Math.min(xin + s * 5, xin - s * 34), y0: y - HT - 10, x1: Math.max(xin + s * 5, xin - s * 34), y1: y - HT - 1 });    // a bench at the inner corner: the tight way is its way
     }
     for (let lane = 1; lane <= 3; lane++) {
       const cy = LANEC[lane], gs = g.gaps[lane - 1].s;       // the bench of the gap below stands on the gap's side, so the lamp stands on the other
@@ -70,7 +71,7 @@
     S.seed = seed;
     const L = makeLevel(seed), r = L.r, rnd = L.rnd, s0 = L.gaps[0].s;
     G = Object.assign(L, {
-      t: 0, frame: 0, bell: BELL, over: false, won: false, why: '', score: 0, bonus: 0, step: 0, crossed: 0, mode: fixed ? 'play' : (G && G.mode === 'end' ? 'play' : 'title'), modeT: 0, msg: '', msgT: 0,
+      t: 0, frame: 0, bell: BELL, over: false, won: false, why: '', score: 0, bonus: 0, shaved: new Set(), bonusY: 1e9, step: 0, crossed: 0, mode: fixed ? 'play' : (G && G.mode === 'end' ? 'play' : 'title'), modeT: 0, msg: '', msgT: 0,
       lead: { x: s0 > 0 ? 150 : 210, y: 580, vx: 0, vy: 0, fd: 0, ph: 0, slow: 0 },
       kids: [], chain: [], dog: null, dogLane: -1, other: null, sitAt: -1, bellRang: false, parts: [], finger: null, lastLane: 0, aboard: 0, wrong: 0, quacks: 0, lossBy: {}, lossLog: [], intro: 0,
     });
@@ -101,11 +102,11 @@
   }
   // distance from a point to the surface of the nearest solid, and what it is
   function nearest(p) {
-    let best = 1e9, what = null;
-    const rect = (b, nm) => { const d = Math.hypot(p.x - clamp(p.x, b.x0, b.x1), p.y - clamp(p.y, b.y0, b.y1)); if (d < best) { best = d; what = nm; } };
-    const circ = (c, nm) => { const d = Math.hypot(p.x - c.x, p.y - c.y) - c.r; if (d < best) { best = d; what = nm; } };
+    let best = 1e9, what = null, obj = null;
+    const rect = (b, nm) => { const d = Math.hypot(p.x - clamp(p.x, b.x0, b.x1), p.y - clamp(p.y, b.y0, b.y1)); if (d < best) { best = d; what = nm; obj = b; } };
+    const circ = (c, nm) => { const d = Math.hypot(p.x - c.x, p.y - c.y) - c.r; if (d < best) { best = d; what = nm; obj = c; } };
     G.hedges.forEach((b) => rect(b, 'hedge')); G.benches.forEach((b) => rect(b, 'bench')); G.lamps.forEach((c) => circ(c, 'lamp')); G.ponds.forEach((c) => circ(c, 'pond'));
-    return { d: best, what };
+    return { d: best, what, obj };
   }
   function slideAll(p, rad) {      // hedges, benches, lamps, ponds are all solid for the leader, the dog and strays
     for (let i = 0; i < 2; i++) { G.hedges.forEach((b) => pushRect(p, rad, b)); G.benches.forEach((b) => pushRect(p, rad, b)); G.lamps.forEach((c) => pushCirc(p, rad, c)); G.ponds.forEach((c) => pushCirc(p, rad, c)); }
@@ -118,9 +119,9 @@
   function letGo(k, why, from) {
     const i = G.chain.indexOf(k); if (i < 0) return;
     G.chain.splice(i, 1); k.strain = 0; k.distract = 0; k.v = 0; k.vx = 0; k.vy = 0; k.wt = 0; k.ax = k.x; k.ay = k.y;
-    if (why === 'bump') { k.st = 'sit'; k.t = 2.6; say('BUMP! HANDS OFF'); S.sfx('bump'); burst(k.x, k.y - 6, 6, 'sand'); }
+    if (why === 'bump') { k.st = 'sit'; k.t = 4.2; say('BUMP! HANDS OFF'); S.sfx('bump'); burst(k.x, k.y - 6, 6, 'sand'); }
     else if (why === 'wet') { k.st = 'sit'; k.t = 3.2; k.wet = 1; say('SPLASH! SOAKED'); S.sfx('splash'); burst(k.x, k.y - 4, 10, 'water'); }
-    else if (why === 'lure') { k.st = 'run'; k.t = 3; k.tx = from.x; k.ty = from.y; say('THE DUCKS! OFF HE GOES'); S.sfx('quack'); G.quacks++; }
+    else if (why === 'lure') { k.st = 'run'; k.t = 5; k.tx = from.x; k.ty = from.y; say('THE DUCKS! OFF HE GOES'); S.sfx('quack'); G.quacks++; }
     else { k.st = 'sit'; k.t = 1.6; say('HANDS SLIPPED'); S.sfx('pop'); }
     k.lost = (k.lost || 0) + 1; k.noCatch = why === 'bump' ? 1.6 : 0.9; (G.lossBy[why] = (G.lossBy[why] || 0) + 1); G.lossLog.push([why, Math.round(G.t * 10) / 10, Math.round(k.x), Math.round(k.y), G.crossed, i, G.dog ? Math.round(Math.hypot(G.dog.x - k.x, G.dog.y - k.y)) : -1, Math.round(nearest(k).d), nearest(k).what, k.pin > 0 ? 'pin' : '', (function(){ const pv = i > 0 ? G.chain[i - 1] : G.lead; return [Math.round(Math.hypot(pv.x - k.x, pv.y - k.y)), pv.pin > 0 ? 'ppin' : '', pv.st || 'lead', Math.round(Math.hypot(pv.vx || 0, pv.vy || 0)), Math.round(Math.hypot(k.vx, k.vy))]; })()]);
   }
@@ -261,13 +262,13 @@
       if (k.cool > 0) k.cool -= dt;
       // ducks: a kid near a pond starts to look, and goes
       let lure = null, lr = 0; G.ponds.forEach((c2) => { const dd = Math.hypot(k.x - c2.x, k.y - c2.y); if (dd < c2.lure && dd < (lure ? lr : 1e9)) { lure = c2; lr = dd; } });
-      if (lure && k.st === 'chain') { k.distract += dt * 2.2 * (1 - lr / lure.lure); if (k.distract >= 1) { letGo(k, 'lure', lure); i--; continue; } } else k.distract = Math.max(0, k.distract - dt * 0.6);
+      if (lure && k.st === 'chain') { k.distract += dt * (lure.edge ? 5.5 : 3.5) * (1 - lr / lure.lure); if (k.distract >= 1) { letGo(k, 'lure', lure); i--; continue; } } else k.distract = Math.max(0, k.distract - dt * 0.6);
       // the strain on the hands
       const nd = Math.hypot(prev.x - k.x, prev.y - k.y);
-      if (nd > LL * 2.7 && k.st !== 'sit' && prev.st !== 'sit') k.strain += dt / 0.6; else k.strain = Math.max(0, k.strain - dt * 2.2);
+      if (nd > LL * 2.7 && k.st !== 'sit' && prev.st !== 'sit') k.strain += dt / 0.9; else k.strain = Math.max(0, k.strain - dt * 2.2);
       if (k.strain >= 1) { letGo(k, 'strain'); i--; continue; }
       // a close shave is worth points: past a hedge end, bench or post without touching it
-      if (k.near > 0) k.near -= dt; else if (sp3 > 30) { const nr = nearest(k); if (nr.d >= KR + 0.4 && nr.d < KR + 3.4 && nr.what !== 'pond' && (nr.what !== 'hedge' || k.y < 520)) { k.near = 1.5; if (G.chain.length > 2) { G.bonus += 10; if (!fixed) G.parts.push({ txt: '+10', x: k.x, y: k.y - 20, vx: 0, vy: -16, life: 0.8 }); } } }
+      if (k.near > 0) k.near -= dt; else if (sp3 > 30) { const nr = nearest(k); if (nr.d >= KR + 0.4 && nr.d < KR + 3.4 && nr.what !== 'pond' && (nr.what !== 'hedge' || k.y < 520)) { k.near = 1.5; if (G.chain.length > 2 && !G.shaved.has(nr.obj) && ld.y < G.bonusY - 25) { G.shaved.add(nr.obj); G.bonusY = ld.y; G.bonus += 10; if (!fixed) G.parts.push({ txt: '+10', x: k.x, y: k.y - 20, vx: 0, vy: -16, life: 0.8 }); } } }
     }
 
     leaveTrail(ld); for (const k of G.chain) leaveTrail(k);
@@ -275,16 +276,16 @@
     for (const k of G.kids) {
       if (G.chain.indexOf(k) >= 0) continue;
       if (k.st === 'sit') { k.t -= dt; if (k.t <= 0) { k.st = 'wander'; k.ax = k.x; k.ay = k.y; k.wt = 0; } }
-      else if (k.st === 'run') { const dx = k.tx - k.x, dy = k.ty - k.y, d = Math.hypot(dx, dy); k.t -= dt; if (d > 14 && k.t > 0) { k.x += dx / d * 44 * dt; k.y += dy / d * 44 * dt; k.fd = Math.sign(dx) || k.fd; k.ph += dt * 6; } else { k.st = 'wander'; k.ax = k.tx; k.ay = k.ty; k.wt = 0; } }
+      else if (k.st === 'run') { const dx = k.tx - k.x, dy = k.ty - k.y, d = Math.hypot(dx, dy); k.t -= dt; if (d > 14 && k.t > 0) { k.x += dx / d * 60 * dt; k.y += dy / d * 60 * dt; k.fd = Math.sign(dx) || k.fd; k.ph += dt * 6; } else { k.st = 'wander'; k.ax = k.tx; k.ay = k.ty; k.wt = 0; } }
       else if (k.st === 'wander') {
         k.wt -= dt; if (k.wt <= 0) { k.wt = 1.2 + r() * 2.2; const a2 = r() * TAU, rr = 10 + r() * 28; k.tx = k.ax + Math.cos(a2) * rr; k.ty = k.ay + Math.sin(a2) * rr * 0.7; if (r() < 0.3) { k.tx = k.x; k.ty = k.y; } }
-        const dx = k.tx - k.x, dy = k.ty - k.y, d = Math.hypot(dx, dy); if (d > 2) { k.x += dx / d * 18 * dt; k.y += dy / d * 18 * dt; k.fd = Math.sign(dx) || k.fd; k.ph += dt * 4; }
+        const dx = k.tx - k.x, dy = k.ty - k.y, d = Math.hypot(dx, dy); if (d > 2) { k.x += dx / d * 28 * dt; k.y += dy / d * 28 * dt; k.fd = Math.sign(dx) || k.fd; k.ph += dt * 4; }
       }
       if (dg) { const ex = k.x - dg.x, ey = k.y - dg.y, ed = Math.hypot(ex, ey); if (ed < 30 && ed > 0.1) { k.x += ex / ed * 40 * dt; k.y += ey / ed * 40 * dt; } }
       slideAll(k, KR);
       if (k.wet > 0 && k.st !== 'sit') k.wet = Math.max(0.4, k.wet - dt * 0.05);
       if (k.noCatch > 0) k.noCatch -= dt;
-      if (live && k.noCatch <= 0 && Math.hypot(ld.x - k.x, ld.y - k.y) < 20) { k.st = 'chain'; k.strain = 0; k.distract = 0; k.vx = 0; k.vy = 0; k.catchUp = 2.5; k.tr = [[k.x, k.y]]; k.cool = 1; G.chain.push(k); S.sfx('pick'); say('GOT ' + (G.chain.filter((q) => q.own).length) + ' OF ' + NK); if (G.chain.length >= NK) G.msg = 'ALL TOGETHER AGAIN'; }
+      if (live && k.noCatch <= 0 && Math.hypot(ld.x - k.x, ld.y - k.y) < 14) { k.st = 'chain'; k.strain = 0; k.distract = 0; k.vx = 0; k.vy = 0; k.catchUp = 2.5; k.tr = [[k.x, k.y]]; k.cool = 1; G.chain.push(k); S.sfx('pick'); say('GOT ' + (G.chain.filter((q) => q.own).length) + ' OF ' + NK); if (G.chain.length >= NK) G.msg = 'ALL TOGETHER AGAIN'; }
     }
     if (ld.slow <= 0 && G.step >= 2) G.puddles.forEach((p) => { if (p.live && p.on > 0.7 && Math.hypot(ld.x - p.x, ld.y - p.y) < p.r) ld.slow = 0.5; });
     // particles

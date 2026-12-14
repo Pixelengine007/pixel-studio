@@ -1,3 +1,4 @@
+// VERSION 2: blocking everything is no longer free (a blocker that stopped no car rejoins tired: 3 s stall, slower catch-up) and a slip is recoverable (a car hurts at most one rider, then the rest ride round it).
 // RIDE OUT (toy 1, cycle 1). You lead a Sunday bike ride-out across town to the park. Swipe to turn at junctions, tap a road to leave a rider
 // standing across it (cars stop for them, buses need two), hold to ride slowly so the riders left behind can catch up. Every rider you leave
 // is one fewer in the pack; every junction you cross unguarded risks a car through the middle of it.
@@ -11,6 +12,8 @@
   const DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0];              // N E S W
   const CRUISE = 54, SLOWF = 0.38, ACC = 170, RT = 14;
   const START_RIDERS = 26, MIN_WIN = 10, MIN_ALIVE = 6, TIME_LIMIT = 120, PAR = 78;
+  const TIRED_STALL = 3.0, TIRED_SPEED = 1.1;   // a blocker that stopped nothing rejoins tired
+  const MAXHIT = 1;   // a car that has hit two riders is stopped dead and the rest ride round it
   const RR = 62, ISL = 40, TAU = Math.PI * 2;
   const RING_ARMS = [0, Math.PI / 2, Math.PI, Math.PI * 1.5, Math.PI * 1.75];       // E S W N NE, in the order a car goes round the ring
   const ARM_OF_DIR = [3, 0, 1, 2];                           // the ring arm that a road going N, E, S, W leaves from
@@ -190,7 +193,7 @@
     // riders coming back from a blocking job ride up the trail faster than the pack
     for (let i = 0; i < g.backs.length; i++) {
       const r = g.backs[i], target = U - (1 + ((g.pack.length + i) >> 1)) * GAPU;
-      if (r.stall > 0) r.stall -= dt; else r.u += CRUISE * 1.5 / 2 * dt;
+      if (r.stall > 0) r.stall -= dt; else r.u += CRUISE * (r.tired ? TIRED_SPEED : 1.5) / 2 * dt;
       trailAt(r.u, tmp); r.x = tmp.x; r.y = tmp.y; r.dx = tmp.dx; r.dy = tmp.dy; r.gap = target - r.u;
       if (r.gap <= 0.3 && i === 0) { g.backs.shift(); r.u = target; g.pack.push(r); i--; S.sfx('ro_bell'); }
       else if (r.gap * 2 > 340) { g.backs.splice(i, 1); i--; g.stats.lost++; floatText('LOST', r.x, r.y, '#ff9a8a'); }
@@ -233,7 +236,7 @@
     if (best.ring) way.push({ x: jx(g.gc) + Math.cos(RING_ARMS[best.i]) * RR, y: jy(g.gr) + Math.sin(RING_ARMS[best.i]) * RR });
     else way.push({ x: jx(best.c), y: jy(best.r) });
     way.push(best.spot);
-    who.state = 'go'; who.way = way; who.wi = 1; who.armKey = best.key; who.arm = best; who.wait = 0; who.dir = best.ring ? { x: -Math.sin(RING_ARMS[best.i]), y: Math.cos(RING_ARMS[best.i]) } : { x: -DY[best.d], y: DX[best.d] };
+    who.state = 'go'; who.served = false; who.tired = false; who.way = way; who.wi = 1; who.armKey = best.key; who.arm = best; who.wait = 0; who.dir = best.ring ? { x: -Math.sin(RING_ARMS[best.i]), y: Math.cos(RING_ARMS[best.i]) } : { x: -DY[best.d], y: DX[best.d] };
     who.fx = best.ring ? -Math.cos(RING_ARMS[best.i]) : -DX[best.d]; who.fy = best.ring ? -Math.sin(RING_ARMS[best.i]) : -DY[best.d];
     g.blockers.push(who); g.stats.blocks++; S.sfx('ro_bell'); return true;
   }
@@ -253,11 +256,11 @@
         if (free) {
           const pa = g.passAt[a.c + ',' + a.r];
           if (pa === undefined) { g.blockers.splice(i, 1); g.stats.lost++; continue; }
-          b.state = 'home'; b.u = pa; trailAt(pa, tmp); b.way = [{ x: tmp.x, y: tmp.y }]; b.wi = 0;
+          b.state = 'home'; b.tired = !b.served; b.u = pa; trailAt(pa, tmp); b.way = [{ x: tmp.x, y: tmp.y }]; b.wi = 0;
         }
       } else if (b.state === 'home') {
         const t = b.way[0], d = Math.hypot(t.x - b.x, t.y - b.y), mv = 200 * dt;
-        if (d <= mv) { b.x = t.x; b.y = t.y; g.blockers.splice(i, 1); b.state = 'back'; b.stall = 0; g.backs.push(b); } else { b.dx = (t.x - b.x) / d; b.dy = (t.y - b.y) / d; b.x += b.dx * mv; b.y += b.dy * mv; }
+        if (d <= mv) { b.x = t.x; b.y = t.y; g.blockers.splice(i, 1); b.state = 'back'; b.stall = b.tired ? TIRED_STALL : 0; g.backs.push(b); } else { b.dx = (t.x - b.x) / d; b.dy = (t.y - b.y) / d; b.x += b.dx * mv; b.y += b.dy * mv; }
       }
     }
   }
@@ -265,7 +268,7 @@
   // ---------- traffic ----------
   function addCar(path, armKey, type, k) {
     const bus = type === 'bus';
-    g.cars.push({ path, s: 0, v: 0, vc: bus ? 44 : 58 + g.rand() * 14, type, l: bus ? 46 : 26, w: bus ? 17 : 14, col: CARCOL[Math.floor(g.rand() * CARCOL.length)], armKey, need: bus ? 2 : 1, stop: 0, minD: 99, near: false, hit: false, x: 0, y: 0, dx: 0, dy: 1, id: 201 + (g.nextCid = ((g.nextCid || 0) + 1) % 28), honked: false });
+    g.cars.push({ path, s: 0, v: 0, vc: bus ? 44 : 58 + g.rand() * 14, type, l: bus ? 46 : 26, w: bus ? 17 : 14, col: CARCOL[Math.floor(g.rand() * CARCOL.length)], armKey, need: bus ? 2 : 1, stop: 0, hits: 0, minD: 99, near: false, hit: false, x: 0, y: 0, dx: 0, dy: 1, id: 201 + (g.nextCid = ((g.nextCid || 0) + 1) % 28), honked: false });
     const c = g.cars[g.cars.length - 1]; pathAt(path, 0, c); c.v = c.vc * 0.8;
   }
   function spawnCars(dt) {
@@ -299,7 +302,8 @@
       // what is in the way: a blocker standing across the lane, or the car in front
       let vt = c.vc;
       const hl = holders(c.armKey);
-      if (hl >= c.need && c.s < p.sb) { const gap = p.sb - 14 - c.l / 2 - c.s; vt = gap <= 0 ? 0 : Math.min(vt, Math.sqrt(2 * 220 * gap)); if (gap < 60 && !c.honked && c.v < 30) { c.honked = true; S.sfx('ro_horn'); } }
+      if (hl >= c.need && c.s < p.sb) { const gap = p.sb - 14 - c.l / 2 - c.s; vt = gap <= 0 ? 0 : Math.min(vt, Math.sqrt(2 * 220 * gap)); g.blockers.forEach((b) => { if (b.armKey === c.armKey && gap < 90) b.served = true; });
+        if (gap < 60 && !c.honked && c.v < 30) { c.honked = true; S.sfx('ro_horn'); } }
       for (let q = 0; q < g.cars.length; q++) { const o = g.cars[q]; if (o !== c && o.armKey === c.armKey && o.s > c.s) { const gap = o.s - c.s - (o.l + c.l) / 2 - 8; vt = Math.min(vt, gap <= 0 ? 0 : Math.sqrt(2 * 220 * gap)); } }
       if (c.stop > 0) { c.stop -= dt; vt = 0; } if (c.cool > 0) c.cool -= dt;
       c.v += clamp(vt - c.v, -220 * dt, 90 * dt); c.s += c.v * dt; pathAt(p, c.s, c);
@@ -308,7 +312,7 @@
       const hx = c.dx, hy = c.dy; let md = 99;
       for (let q = riders.length - 1; q >= 0; q--) {
         const r = riders[q], ax = (r.x - c.x) * hx + (r.y - c.y) * hy, ac = (r.x - c.x) * -hy + (r.y - c.y) * hx;
-        if (Math.abs(ax) <= c.l / 2 + 3 && Math.abs(ac) <= c.w / 2 + 3) { if (c.v > 12 && !(c.cool > 0) && !(r.state === 'leader' && g.L.inv > 0)) { hitRider(r, c); c.cool = 0.3; } riders.splice(q, 1); }
+        if (Math.abs(ax) <= c.l / 2 + 3 && Math.abs(ac) <= c.w / 2 + 3) { if (c.v > 12 && !(c.cool > 0) && c.hits < MAXHIT && !(r.state === 'leader' && g.L.inv > 0)) { c.hits++; hitRider(r, c); c.cool = 0.3; } riders.splice(q, 1); }
         else if (r.state !== 'hold') md = Math.min(md, Math.hypot(Math.max(0, Math.abs(ax) - c.l / 2), Math.max(0, Math.abs(ac) - c.w / 2)));
       }
       if (Math.abs(c.s - p.sc) < 40) c.minD = Math.min(c.minD, md);

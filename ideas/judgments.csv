@@ -1163,3 +1163,12 @@ cycle,id,check,test,result,measure,reason
 1,toy-crocodile,gameplay part 3,defects,pass,D9 only (small text at phone size): on the fix list,"one fresh reviewer per toy; D5 absent, no other row found"
 1,toy-rideout,gameplay part 2,first look,pass,5 of 5 viewers (v03 v04 v08 v09 v13) named control and goal,"graded against truth.md, written first"
 1,toy-rideout,gameplay part 3,defects,pass,D9 only (small text at phone size): on the fix list,"one fresh reviewer per toy; D5 absent, no other row found"
+1,toy-hoses,gameplay part 1,all seven tests,pass,strong 620 noisy 604 random 190; noisy lost 0.005; sameSide 581.6 close under noisy,"200 rounds a bot, noise 0.125; margins thin"
+1,toy-hoses,gameplay part 4,case against,fail,sameSide (stand forever) wins 0.99 >= 0.50; median longest input gap 47.6 s > 20 s; both pass the known-pass check,noisy-loss<0.05 also confirmed but fails approved builds: note only
+1,toy-hoses,gameplay check,verdict round 1,fail,part 4,"one fix: no re-tap buck reset, bucks and blasts cost time, idle costs fill"
+1,toy-crocodile,gameplay part 1,skill shows,fail,noisy/random 1.00 (random wins 110/200); need 2.0,gap choice barely matters
+1,toy-crocodile,gameplay part 1,no simple plan wins,fail,sameRhythm 1198 > noisy 851 by farming the close-shave bonus in place,score exploit
+1,toy-crocodile,gameplay check,verdict round 1,fail,part 1,"one fix: unfarmable bonus, careless gap choices cost"
+1,toy-rideout,gameplay part 1,skill shows,fail,"noisy/random 1.55 < 2.0; noisy wins 48/200, a slip unrecoverable",one wrong swipe ends the round
+1,toy-rideout,gameplay part 1,no simple plan wins,fail,"atOnce (block everything) 126 > noisy 88, wins 115/200",blocking nearly free
+1,toy-rideout,gameplay check,verdict round 1,fail,part 1,"one fix: wasted blockers rejoin tired, a car hits at most one rider"

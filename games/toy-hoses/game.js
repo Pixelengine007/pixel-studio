@@ -1,3 +1,4 @@
+// VERSION 2: camping her hose no longer resets the buck timer; buck stun 0.9->3.5 s, hose lock 3->5 s, loose nozzle 0.4->0.3, blast stun 1.8->3.0 s / no flow 1.3->2.5 s / blast score cost 10->25; your nozzle drifts off the pool over 7 s (re-aim by tapping your pool).
 // TWO HOSES (toy, cycle 1): race your sister to fill a paddling pool; both hoses run off one tap.
 // Tap a hose to stand on it: that hose stops, the other gushes. A loose nozzle whips and wastes most of its water, so every stand costs you.
 // Rules in fixed steps, all randomness from Studio.rng (logic) and a second stream for looks only, so bots play the same game without drawing.
@@ -5,7 +6,7 @@
   'use strict';
   const S = window.Studio, P = window.Paint, TAU = Math.PI * 2;
   const W = 360, H = 640, DT = 1 / 60;
-  const SUPPLY = 6.5, CAP = 100, LOOSE = 0.4, REACH = 11, SPEED = 165, LIMIT = 120, BUCK = 4.0, LOCK = 3.0, STEPS = [18, 36, 54];
+  const SUPPLY = 6.5, CAP = 100, LOOSE = 0.3, REACH = 11, SPEED = 165, LIMIT = 120, BUCK = 4.0, LOCK = 5.0, STEPS = [18, 36, 54];
   const SPLIT = { x: 180, y: 96 };
   const POOLS = [{ cx: 86, cy: 560, rx: 58, ry: 34 }, { cx: 274, cy: 560, rx: 58, ry: 34 }];
   const HOLD = [{ x: 86, y: 520 }, { x: 274, y: 520 }];
@@ -76,7 +77,7 @@
 
   // ---------- the world ----------
   let w = null, mode = 'play', modeT = 0, best = 0;
-  function newKid(id) { const s = HOLD[id]; return { id, x: s.x, y: s.y, state: 'hold', tgt: null, after: 'hold', dir: id === 0 ? 1 : -1, ph: 0, standT: 0, stunT: 0, blink: 0 }; }
+  function newKid(id) { const s = HOLD[id]; return { id, x: s.x, y: s.y, state: 'hold', tgt: null, after: 'hold', dir: id === 0 ? 1 : -1, ph: 0, standT: 0, stunT: 0, blink: 0, aim: 0 }; }
   function mkHose(id, r, vr) {
     const S0 = { x: SPLIT.x + (id - 1) * 7, y: SPLIT.y + 8 };
     const L = id === 0 ? { x: 112 + r(-22, 22), y: 290 + r(-30, 30) } : id === 1 ? { x: 248 + r(-22, 22), y: 290 + r(-30, 30) } : { x: 300 + r(-12, 12), y: 210 + r(-20, 20) };
@@ -101,8 +102,8 @@
 
   function sendKid(k, tgt, kind) {
     if (k.state === 'stun' || w.over) return;
-    if (kind === 'pool' && k.state === 'hold') return;
-    const was = k.state;
+    if (kind === 'pool' && k.state === 'hold') { k.aim = 0; return; }      // a tap on your pool while you hold the nozzle re-aims it
+    const was = k.state; if (was === 'hold') k.standT = 0;
     if (was === 'stand' && k.id === 0) sfx('h_free');
     k.state = 'walk'; k.tgt = tgt; k.after = kind === 'pool' ? 'hold' : 'stand';
   }
@@ -179,8 +180,8 @@
 
   // ---------- one fixed step of the rules ----------
   function blast() {
-    w.blastT = 1.3; w.blasts++; w.pressure = 0.1; w.mumWet = 6; w.flash = 0.35; w.shake = 0.6;
-    w.kids.forEach((k) => { k.state = 'stun'; k.stunT = 1.8; k.tgt = null; });
+    w.blastT = 2.5; w.blasts++; w.pressure = 0.1; w.mumWet = 6; w.flash = 0.35; w.shake = 0.6;
+    w.kids.forEach((k) => { k.state = 'stun'; k.stunT = 3.0; k.tgt = null; });
     say('THE SPLITTER BLEW! MUM IS SOAKED!', '#8ad0ff'); sfx('h_blast');
     for (let i = 0; i < 40; i++) { const a = -Math.PI / 2 + (w.vr() - 0.5) * 1.6, v = 90 + w.vr() * 180; w.parts.push({ x: SPLIT.x, y: SPLIT.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0.7 + w.vr() * 0.6, c: w.vr() < 0.4 ? '#ffffff' : '#7cc8ff', s: 2, g: 320 }); }
   }
@@ -189,7 +190,7 @@
     if (w.score > best) { best = w.score; w.newBest = true; try { localStorage.setItem('toyhoses-best', String(best)); } catch (e) { /* storage blocked */ } }
     sfx(won ? 'h_win' : 'h_lose');
   }
-  function scoreOf() { return Math.round(w.fill[0]) + 2 * Math.round(w.gush[0]) + Math.round(5 * w.denied[0]) + (w.won ? 100 + Math.max(0, Math.round(LIMIT - w.t)) : 0) - 10 * w.blasts; }
+  function scoreOf() { return Math.round(w.fill[0]) + 2 * Math.round(w.gush[0]) + Math.round(5 * w.denied[0]) + (w.won ? 100 + Math.max(0, Math.round(LIMIT - w.t)) : 0) - 25 * w.blasts; }
 
   function update(dt) {
     w.t += dt;
@@ -198,18 +199,19 @@
     dadTick(dt); dogTick(dt);
     aiTick(dt);
     w.kids.forEach((k) => {
-      if (k.state === 'stun') { k.stunT -= dt; if (k.stunT <= 0) { k.state = 'stand'; k.standT = 0; } }
+      if (k.state === 'stun') { k.stunT -= dt; if (k.stunT <= 0) { k.state = 'stand'; } }
       else if (k.state === 'walk') {
         const dx = k.tgt.x - k.x, dy = k.tgt.y - k.y, d = Math.hypot(dx, dy), st = SPEED * dt;
-        if (d <= st) { k.x = k.tgt.x; k.y = k.tgt.y; k.state = k.after; k.standT = 0; k.dir = k.after === 'hold' ? (k.id === 0 ? 1 : -1) : k.dir; if (k.after === 'stand') sfx('h_kink', k.id === 0 ? 1 : 0.8); else if (k.id === 0) sfx('h_pool'); }
+        if (d <= st) { k.x = k.tgt.x; k.y = k.tgt.y; k.state = k.after; if (k.after === 'hold') { k.standT = 0; k.aim = 0; } k.dir = k.after === 'hold' ? (k.id === 0 ? 1 : -1) : k.dir; if (k.after === 'stand') sfx('h_kink', k.id === 0 ? 1 : 0.8); else if (k.id === 0) sfx('h_pool'); }
         else { k.x += dx / d * st; k.y += dy / d * st; if (Math.abs(dx) > 1) k.dir = dx > 0 ? 1 : -1; k.ph += dt * 14; }
+      } else if (k.state === 'hold') { k.aim = Math.min(1, k.aim + dt / 7);
       } else if (k.state === 'stand') {
         k.standT += dt;
         if (k.standT > BUCK) {      // a kinked hose bucks you off: you tumble clear of it, and it is too jumpy to stand on again for a while
           let kicked = null; w.hoses.forEach((h) => { if (h.on) { const c = nearest(h.pts, k.x, k.y); if (c.d <= REACH) { h.lock[k.id] = LOCK; if (!kicked || c.d < kicked.d) kicked = c; } } });
           if (kicked) {
             let dx = k.x - kicked.x, dy = k.y - kicked.y; const d = Math.hypot(dx, dy); if (d < 0.5) { dx = k.id === 0 ? 1 : -1; dy = 0.3; } else { dx /= d; dy /= d; }
-            k.x = Math.max(16, Math.min(344, k.x + dx * 30)); k.y = Math.max(130, Math.min(596, k.y + dy * 30)); k.state = 'stun'; k.stunT = 0.9; k.tgt = null; k.bucked = true; sfx('h_free', 1.3);
+            k.x = Math.max(16, Math.min(344, k.x + dx * 30)); k.y = Math.max(130, Math.min(596, k.y + dy * 30)); k.state = 'stun'; k.stunT = 3.5; k.tgt = null; k.bucked = true; sfx('h_free', 1.3);
           }
           k.standT = 0;
         }
@@ -225,7 +227,7 @@
     const act = w.hoses.filter((h) => h.on && !h.kinked), share = w.blastT > 0 ? 0 : SUPPLY / Math.max(1, act.length);
     w.hoses.forEach((h) => { h.flow = h.on && !h.kinked ? share : 0; });
     for (let i = 0; i < 2; i++) {
-      const gain = w.hoses[i].flow * (w.kids[i].state === 'hold' ? 1 : LOOSE) * dt;
+      const gain = w.hoses[i].flow * (w.kids[i].state === 'hold' ? 1 - (1 - LOOSE) * w.kids[i].aim : LOOSE) * dt;
       w.fill[i] = Math.min(CAP, w.fill[i] + gain); if (w.hoses[i].flow > SUPPLY / 2 + 0.01) w.gush[i] += gain;
       if (w.hoses[1 - i].kinkBy[i]) w.denied[i] += dt;
     }
@@ -256,7 +258,8 @@
     }
   }
   function nozzlePos(i) {
-    const h = w.hoses[i]; if (i === 2 || w.kids[i].state === 'hold') return h.N;
+    const h = w.hoses[i]; if (i === 2) return h.N;
+    if (w.kids[i].state === 'hold') { const q = w.kids[i].aim; return { x: h.N.x + Math.sin(w.anim * 5 + i) * q * 6, y: h.N.y }; }
     const a = w.anim * 13 + i * 2.1, m = h.flow > 0 ? 13 : 3;      // a loose nozzle thrashes about in proportion to the flow
     return { x: h.N.x + (i === 0 ? 8 : -8) + Math.cos(a) * m, y: h.N.y + 22 + Math.sin(a * 1.3) * m * 0.7 };
   }
@@ -434,12 +437,12 @@
   }
 
   // ---------- the tools' view of the game, and the test player ----------
-  const pol = { lastDown: false, cool: 0, standStart: null };
+  const pol = { lastDown: false, cool: 0, standStart: null, lastTap: -9 };
   function observe() {
     const k0 = w.kids[0], k1 = w.kids[1];
     return {
       t: w.t, step: w.step, over: w.over, fill: [w.fill[0], w.fill[1]], pressure: w.pressure, blast: w.blastT > 0,
-      me: { x: k0.x, y: k0.y, state: k0.state }, her: { x: k1.x, y: k1.y, state: k1.state },
+      me: { x: k0.x, y: k0.y, state: k0.state, aim: k0.aim }, her: { x: k1.x, y: k1.y, state: k1.state },
       hoses: w.hoses.filter((h) => h.on).map((h) => ({ id: h.id, on: true, pts: h.pts.filter((p, i) => i % 2 === 0 || i === h.pts.length - 1).map((p) => ({ x: p.x, y: p.y })), kinked: h.kinked, kinkBy: h.kinkBy.slice(), flow: h.flow, lock: h.lock[0] })),
       dog: w.dog.on ? { x: w.dog.x, y: w.dog.y, state: w.dog.state } : null,
     };
@@ -456,6 +459,7 @@
       if (me.state === 'hold') {
         const blocked = mine && mine.kinkBy[1];
         if ((o.t >= pol.cool && (!smart || o.her.state === 'hold')) || blocked) { const b = bestStand(o.hoses, 0, me, null); if (b && o.pressure < 0.4) { pol.standStart = null; return tap(b.x, b.y); } }
+        if (me.aim > 0.45 && (!smart || o.t - pol.lastTap > 2)) { pol.lastTap = o.t; return tap(pool.x, pool.y); }
         return { down: false };
       }
       if (pol.standStart === null) pol.standStart = o.t;
