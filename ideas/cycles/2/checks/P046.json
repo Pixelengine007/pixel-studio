@@ -1,0 +1,17 @@
+{"id": "P046", "name": "Frozen City",
+ "descriptions": {"premise": "a bus driver in a town frozen mid-step; headlights thaw people who board", "rule": "aim a light beam to thaw people for fares, limited battery, some thawed ones are hostile and thaw others", "genre": "driving / light-aiming resource management horror"},
+ "searches": ["frozen town bus driver headlights thaw people game", "light beam unfreezes people, some are hostile, battery drain top-down driving game", "bus driver night game pick up passengers monsters among them headlights", "NOT RUN: Steam / Google Play / App Store / Poki / CrazyGames / itch jam pages / Ludum Dare / Global Game Jam / Flashpoint / YouTube site-specific searches"],
+ "closest": [
+  {"name": "The Midnight Bus", "link": "https://store.steampowered.com/app/3101670", "core_rule": "Narrative first-person horror, you wake alone on a bus in a snowstorm; no light-thaw or passenger-pickup rule described", "look": "3D first-person, realistic", "same_rule": false, "same_look": false},
+  {"name": "Night Bus", "link": "https://store.steampowered.com/app/2820800/Night_Bus/?l=english", "core_rule": "not opened; search snippets describe a horror sim of driving a bus at night with bad vibes", "look": "low-poly 3D", "same_rule": false, "same_look": false}],
+ "case_against": "Night-bus horror with odd passengers is a crowded niche (Night Bus, The Midnight Bus, Nightbus, The Night Bus), and 'driver judges which passengers to pick up' is the Night Shift / Papers Please pattern. A frozen-town setting is also generic. But none of the results showed a rule where a light beam thaws people, light is a draining battery, and thawed people can be hostile and thaw others. Nothing found for that core rule in three searches; the search budget was cut, so this is a weaker 'nothing found' than usual.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Night Bus", "link": "https://store.steampowered.com/app/2820800/Night_Bus/?l=english", "how_ours_differs": "Night Bus (only seen in search results, not opened) is a first-person low-poly horror sim of driving a bus; ours is a light-aiming, battery-limited choice about whom to thaw, with hostile thawed people. Same night-bus theme, different decisions. The Midnight Bus is a short narrative walk, not a systems game."},
+ "games_found": [
+  {"name": "The Midnight Bus", "link": "https://store.steampowered.com/app/3101670", "one_line_rule": "Short first-person narrative horror on a stranded bus in a snowstorm"},
+  {"name": "Night Bus", "link": "https://store.steampowered.com/app/2820800/Night_Bus/?l=english", "one_line_rule": "Horror sim of driving a bus at night (from search snippet only)"},
+  {"name": "Nightbus", "link": "https://jiuduan27.itch.io/nightbus", "one_line_rule": "Title only seen in search; not opened"},
+  {"name": "The Night Bus", "link": "https://meirachasman.itch.io/the-night-bus", "one_line_rule": "Title only seen in search; not opened"},
+  {"name": "Frostpunk Delivery", "link": "https://gaminggoron.itch.io/frostpunk-delivery", "one_line_rule": "Title only seen in search; not opened"},
+  {"name": "Lucis", "link": "https://kristiandvd.itch.io/lucis", "one_line_rule": "Title only seen in search; not opened"}]}

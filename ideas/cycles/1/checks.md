@@ -1,6 +1,6 @@
 # Cycle 1: web checks
 
-One entry per pitch that passed clean-up (plan step 4). Label and verdict by the checker; every game found is added to the avoid list.
+One entry per pitch that was checked. NOTE: only 60 of the 115 clean pitches were checked (20 of 39 batches ran before the shared search budget was spent); the other 55 never advanced and were never judged. Label and verdict by the checker; every game found is added to the avoid list.
 
 | Pitch | Name | Searches | Label | Verdict | Closest game found | How ours differs |
 | --- | --- | --- | --- | --- | --- | --- |

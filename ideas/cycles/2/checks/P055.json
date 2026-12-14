@@ -1,0 +1,18 @@
+{"id": "P055", "name": "Muddy Socks",
+ "descriptions": {"premise": "kid crosses mum's clean kitchen in muddy shoes and wipes every print before she is back",
+  "rule": "walk leaving prints, wipe them with a limited number of cloths, choose short path vs rug that hides prints, dog and sister add prints/telling",
+  "genre": "top-down stealth/cleanup puzzle against a timer"},
+ "searches": ["game sneak across kitchen muddy footprints wipe prints before mum comes home", "game leave footprints then clean them up before parent returns stealth puzzle", "stealth game itch.io avoid detection cross room leave trail cleanup mechanic", "NOT RUN (budget): muddy footprints itch.io", "NOT RUN: Poki/CrazyGames clean footprints mum", "NOT RUN: Steam cover your tracks cleanup stealth", "NOT RUN: Global Game Jam / Ludum Dare footprints trail game", "NOT RUN: YouTube muddy shoes kitchen game"],
+ "closest": [
+  {"name": "Tricky Tracks", "link": "https://store.steampowered.com/app/2310820/Tricky Tracks", "core_rule": "multiplayer hide and seek; runners leave footprints that seekers follow, can lay fake tracks", "look": "3D cartoony, includes a kitchen map", "same_rule": false, "same_look": false},
+  {"name": "wipe it", "link": "https://zyang439.itch.io/wipe-it", "core_rule": "not opened (title only in results); unknown", "look": "unknown", "same_rule": false, "same_look": false}],
+ "case_against": "Footprints-as-evidence exists (Tricky Tracks) and the itch.io result pages show small cleaning/hiding jam games (clean up, Tidy Hidey, wipe it, Sneaky Steps, paw prints), only some seen by title. Nothing opened does the 'walk, leave prints, wipe them with a few cloths before a timer' loop. The pitch also resembles generic mess-hiding minigames.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Tricky Tracks", "link": "https://store.steampowered.com/app/2310820/Tricky Tracks", "how_ours_differs": "Ours is single-player and about erasing your own trail with a few cloths against Mum's return; Tricky Tracks is team hide-and-seek where tracks are used by seekers. Small cleanup jam games (clean up, Tidy Hidey, wipe it) were seen in results by title only and not verified."},
+ "games_found": [
+  {"name": "Tricky Tracks", "link": "https://store.steampowered.com/app/2310820/Tricky Tracks", "one_line_rule": "Runners leave footprints, seekers track them; team hide and seek."},
+  {"name": "clean up", "link": "https://kermit420.itch.io/clean-up", "one_line_rule": "unverified (title only), cleaning jam game"},
+  {"name": "Tidy Hidey", "link": "https://kenoafallasdlsu.itch.io/tidy-hidey", "one_line_rule": "unverified (title only), hiding/tidying"},
+  {"name": "Sneaky Steps", "link": "https://phantom-pigeon-production.itch.io/tread-carefully", "one_line_rule": "unverified (title only), sneaking"},
+  {"name": "wipe it", "link": "https://zyang439.itch.io/wipe-it", "one_line_rule": "unverified (title only), wiping"}]}

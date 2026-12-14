@@ -1,9 +1,11 @@
 # Idea loop: state
 
-**Cycle:** 1 closed (all three toys killed; `cycles/1/results.md`). **Next step:** cycle 2, step 1:
-`python3 tools/ideas/deal.py 2 --write`, then avoid samples and prompts as in cycle 1 (`cycles/1/gen/prompt-*.txt`).
-Before generating, carry cycle 1's lesson into each writer's prompt line-up only through the avoid list (rule 7 bars
-steering by taste, but the kill notes ask the skeptic to test the second-best answer; see below).
+**Cycle:** 2. **Current step:** 4, web checks: wave 1 done (54 of 108, blind ids P001-P060 minus gaps, in
+`cycles/2/checks/`), wave 2 = the 54 pitches of `cycles/2/judges/web/in-19.md` to `in-36.md`, waiting for a fresh
+shared search budget (one turn's 200 searches cover ~54 pitches at 3-4 each). A scheduled check-in continues the run.
+Done: steps 1-3 (15 cards; 120 pitches in `cycles/2/raw.jsonl`; clean-up kept 108: 1 form, 4 near-duplicates at 0.70,
+7 rule fails; 3 same-name renames flagged in cleanup.json). Cycle 1 is closed: all three toys killed
+(`cycles/1/results.md`); its web checks covered only 60 of 115 (corrected in the record).
 
 How a cycle is run with the scripts (judges are fresh contexts that read `ideas/briefs/*.md`):
 1. `tools/ideas/deal.py N --write`; avoid samples and prompts as in `cycles/1/gen/prompt-*.txt` (the plan's prompt plus

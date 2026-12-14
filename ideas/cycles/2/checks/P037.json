@@ -1,0 +1,20 @@
+{"id": "P037", "name": "Rope Wrap",
+ "descriptions": {"premise": "chimney sweep throws a weighted rope that wraps chimneys into rooftop bridges", "rule": "whirl, release; the rope wraps the target and becomes a walkable span whose length and sag depend on the pot chosen", "genre": "physics rope-throw traversal"},
+ "searches": ["chimney sweep game throw weight rope wraps around chimney bridge rooftops", "game throw rope loop around post swing release rope wrap physics mobile", "not run: itch.io rooftop rope bridge game; Steam rope throw traversal; Poki/CrazyGames; Google Play rope swing; YouTube chimney sweep rope game"],
+ "closest": [
+  {"name": "Roped - Swing and Fly", "link": "https://apps.apple.com/app/id871860515", "core_rule": "swing on a rope between anchors (listing title only, not opened)", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "Rope Throw", "link": "https://apps.apple.com/us/app/rope-throw/id1522361428?uo=4", "core_rule": "throw a rope (title only, not opened)", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "Rope and Demolish", "link": "https://www.gamezebo.com/walkthroughs/rope-and-demolish-strategy-guide-pull-everything-down-with-these-hints-and-tips/", "core_rule": "rope pulls things down (guide title only)", "look": "unknown", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Rope-swing and grappling games are very common, so a rope thrown to a fixed point is a known verb. Chimney games exist (Chimney Sweep, Chimney Fall, Steeplejack), but no result clearly showed a throw that wraps a pot and then becomes a bridge you walk across. Pages were not opened.",
+ "label": "same rule, new premise, no twist that changes decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Roped - Swing and Fly", "link": "https://apps.apple.com/app/id871860515", "how_ours_differs": "Unverified (title only): ours walks across a wrapped taut or sagging rope and picks near versus far pots, rather than swinging from it. Label is cautious because rope-anchor physics games are common."},
+ "games_found": [
+  {"name": "Roped - Swing and Fly", "link": "https://apps.apple.com/app/id871860515", "one_line_rule": "swing on a rope (title only)"},
+  {"name": "Rope Throw", "link": "https://apps.apple.com/us/app/rope-throw/id1522361428?uo=4", "one_line_rule": "rope throw (title only)"},
+  {"name": "Rope and Demolish", "link": "https://www.gamezebo.com/walkthroughs/rope-and-demolish-strategy-guide-pull-everything-down-with-these-hints-and-tips/", "one_line_rule": "rope pulls objects down (guide title only)"},
+  {"name": "Chimney Sweep", "link": "https://rawg.io/games/chimney-sweep", "one_line_rule": "chimney sweep game (title only)"},
+  {"name": "Chimney Fall", "link": "https://souporworm.itch.io/chimney-fall", "one_line_rule": "chimney game (title only)"},
+  {"name": "Steeplejack", "link": "https://www.adventuregamestudio.co.uk/site/games/game/2755-steeplejack/", "one_line_rule": "AGS game (title only)"}
+ ]}

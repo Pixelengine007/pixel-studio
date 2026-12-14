@@ -1,0 +1,17 @@
+{"id": "P028", "name": "Wandering Knots",
+ "descriptions": {"premise": "sawing planks whose knots crawl around like beetles", "rule": "tap in rhythm to saw; knots move only between strokes and freeze while the blade moves; pause to let them clear", "genre": "rhythm / timing cutting game with moving hazards"},
+ "searches": ["game sawing wood planks knots move like beetles rhythm tap saw", "move only when player stops, freeze while moving, enemies move only when you act, turn-based timing mobile game woodworking carpentry", "rhythm tap timing game actions only on beat tick, enemies move only between beats, rhythm puzzle (shared with P027)", "not run: itch.io / Poki / CrazyGames living-wood or crawling knot premise", "not run: Steam / App Store saw rhythm game", "not run: YouTube / jam pages for freeze-when-you-move hazards"],
+ "closest": [
+  {"name": "Wood Cutter - Saw", "link": "https://www.crazygames.com/game/wood-cutter---saw", "core_rule": "Drag the saw's dots to line up with a target shape on wooden blocks, earn gold for upgrades", "look": "little described", "same_rule": false, "same_look": false},
+  {"name": "Beat Sneak Bandit", "link": "https://metacritic.com/game/beat-sneak-bandit/details/", "core_rule": "Tap on the beat; guards move in fixed rhythmic loops", "look": "cartoon", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Saw and woodcutting games are common (Wood Cutter - Saw, Timber Takedown, Looney Lumberjacks), and rhythm-gated movement with obstacles that move only between beats exists in Beat Sneak Bandit and the 'move only when you act' genre. Nothing found has hazards that crawl on the material you cut and freeze under the blade.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Wood Cutter - Saw", "link": "https://www.crazygames.com/game/wood-cutter---saw", "how_ours_differs": "That game is tracing a fixed target shape with a saw. Here the cut is a rhythm of strokes against moving knots, and the player decides to cut through or wait. The 'world moves only when you pause' rule echoes Superhot-style and beat-locked games, which were only skimmed."},
+ "games_found": [
+  {"name": "Wood Cutter - Saw", "link": "https://www.crazygames.com/game/wood-cutter---saw", "one_line_rule": "Drag saw dots to match shapes on wooden blocks."},
+  {"name": "Timber Takedown", "link": "https://codercody.itch.io/timber-takedown", "one_line_rule": "Lumber-themed itch game (title only, not opened)."},
+  {"name": "Beat Sneak Bandit", "link": "https://metacritic.com/game/beat-sneak-bandit/details/", "one_line_rule": "Tap on the beat past guards on rhythmic patrols."},
+  {"name": "Woodwork Simulator", "link": "https://www.pcgamer.com/woodwork-simulator-is-the-dark-souls-of-making-birdhouses", "one_line_rule": "Hard woodworking sim (title only)."}
+ ]}

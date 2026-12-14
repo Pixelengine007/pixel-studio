@@ -1,0 +1,12 @@
+{"id": "P048", "name": "Night Hatch",
+ "descriptions": {"premise": "night pharmacy hatch where you serve strangers through a sliding drawer at 3 a.m.", "rule": "hold to keep a drawer open: longer open shows the face but lets hands reach in; close fast and serve blind", "genre": "night-shift horror inspection / hold-timing risk game"},
+ "searches": ["game night pharmacy hatch serve strangers through drawer horror", "itch.io night window shift game inspect face open window risk grab hand", "NOT RUN (budget): Steam night shift window serving customers inspect", "NOT RUN: Poki/CrazyGames hatch drawer serve", "NOT RUN: YouTube night pharmacy hatch game", "NOT RUN: Papers Please like window game phone", "NOT RUN: itch.io jam hand reaches into drawer"],
+ "closest": [{"name": "Third Shift", "link": "https://johluhn.itch.io/third-shift-alpha-10", "core_rule": "pharmacist overnight juggling medication tasks while activating defenses against waves of beings (point and click)", "look": "first-person, Blender/video-based, not pixel art", "same_rule": false, "same_look": false},
+  {"name": "Pharma Noctis", "link": "https://www.dekudeals.com/items/pharma-noctis", "core_rule": "night-pharmacy game; only the title and listing were seen, rule not opened", "look": "unknown", "same_rule": false, "same_look": false}],
+ "case_against": "Night pharmacy horror exists (Third Shift, Pharma Noctis), and inspecting callers at a window is a well-trodden genre (Papers Please style, That's Not My Neighbor). The premise is therefore not fresh. But no game found has a hold-timed drawer where open time trades readability against grabs.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Third Shift", "link": "https://johluhn.itch.io/third-shift-alpha-10", "how_ours_differs": "Third Shift is first-person task juggling plus defenses against waves; ours is one thumb hold on a drawer that trades face-reading against hand grabs. Different decisions and look."},
+ "games_found": [{"name": "Third Shift", "link": "https://johluhn.itch.io/third-shift-alpha-10", "one_line_rule": "Night pharmacist juggles medication tasks and defenses against beings."},
+  {"name": "Pharma Noctis", "link": "https://www.dekudeals.com/items/pharma-noctis", "one_line_rule": "Night pharmacy title seen in results; rule not checked."},
+  {"name": "Night Shift (spicynoodle-1)", "link": "https://spicynoodle-1.itch.io/night-shift", "one_line_rule": "Night shift itch.io game seen in results; not opened."}]}

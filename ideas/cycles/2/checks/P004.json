@@ -1,0 +1,18 @@
+{"id": "P004", "name": "Pool Tray",
+ "descriptions": {"premise": "carry a whole swimming pool with bathers across a kitchen on a waiter's tray", "rule": "tilt a tray with a thumb while walking to keep sloshing water in; trade points from splashing bathers against wave risk", "genre": "physics balance / carry-liquid obstacle game"},
+ "searches": ["game carry swimming pool on a tray tilt to keep water from sloshing", "tilt tray balance water slosh game waiter carry full glass mobile", "physics balance carry liquid game itch.io slosh water spill obstacles", "NOT RUN (budget): itch.io/Steam/Poki/CrazyGames/App Store/YouTube site searches with premise and rule", "NOT RUN: 'don't spill' tray balance mobile game phrasings", "NOT RUN: pool-on-tray / swimmers on tray premise variants"],
+ "closest": [
+  {"name": "Slosh", "link": "https://www.crazygames.com/game/slosh", "core_rule": "Carry water in a fishbowl with legs across 96 levels; movement and jumps slosh simulated water, each lost drop costs stars", "look": "2D physics platformer, themed worlds incl. Kitchen", "same_rule": false, "same_look": false},
+  {"name": "Woozy Waiter", "link": "https://kiz10.com/woozy-waiter", "core_rule": "First-person waiter carries a wobbling tray of food to tables without dropping it", "look": "3D cartoonish restaurant", "same_rule": false, "same_look": false},
+  {"name": "Hydro Hustle", "link": "https://campfire-games.itch.io/hydro-hustle", "core_rule": "Draw lines to guide water from a pipe to a bucket past hazards", "look": "pixel art 2D", "same_rule": false, "same_look": false}],
+ "case_against": "Carrying sloshing water through hazards without spilling is exactly Slosh, which even has a Kitchen world and touch controls; carrying a wobbling tray through a restaurant is Woozy Waiter and the Waiter Rush / Waiter Run apps. A player tilting to keep liquid in makes much the same decisions. The strongest case is a close match on the rule family, but Slosh uses a walking-and-jumping character, not tilting a tray, and none found has bathers who can be provoked for points.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Slosh", "link": "https://www.crazygames.com/game/slosh", "how_ours_differs": "Slosh is a platformer where you walk and jump with a water-carrying body; ours tilts a tray and you choose to provoke bathers for points at wave risk, which Slosh has no equivalent of. Tilt-to-balance tray carrying exists (Woozy Waiter) but with food, not a pool. Limited search budget: one or two pages opened only."},
+ "games_found": [
+  {"name": "Slosh", "link": "https://www.crazygames.com/game/slosh", "one_line_rule": "carry sloshing water through platformer levels, losing drops costs stars"},
+  {"name": "Woozy Waiter", "link": "https://kiz10.com/woozy-waiter", "one_line_rule": "carry a wobbling tray of food to tables in first person"},
+  {"name": "Waiter Rush (App Store)", "link": "https://apps.apple.com/us/app/waiter-rush-free-run-faster-keep-the-balance-dont/id1071329447", "one_line_rule": "run and keep the balance of a tray (from result title only)"},
+  {"name": "Waiter Tray", "link": "https://chastri-games.itch.io/waiter-tray", "one_line_rule": "waiter tray game on itch.io (not opened)"},
+  {"name": "Your Order, Sir", "link": "https://hexdiff.itch.io/your-order-sir", "one_line_rule": "waiter game on itch.io (not opened)"},
+  {"name": "Don't Spill the Water", "link": "https://dishgames.itch.io/dont-spill-the-water/devlog/284189/dont-spill-the-water-is-out", "one_line_rule": "don't spill water carrying game (not opened)"}]}

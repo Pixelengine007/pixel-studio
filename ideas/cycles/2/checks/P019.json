@@ -1,0 +1,13 @@
+{"id": "P019", "name": "Shadow Net",
+ "descriptions": {"premise": "A teacher nets children's runaway shadows at recess and sews them back.", "rule": "Drag a character around a yard to catch darting targets, carry each back to its owner while caught ones weigh you down.", "genre": "top-down chase-and-collect arcade"},
+ "searches": ["game catch loose shadows with butterfly net return to children schoolyard", "top-down game drag character chase and capture roaming creatures carry back to owner while they slow you", "not run: Peter Pan shadow game itch.io", "not run: Steam butterfly net catching game", "not run: App Store/Google Play catch escaped creatures", "not run: Poki/CrazyGames net catching"],
+ "closest": [
+  {"name": "Creature Chaos", "link": "https://saiproton.itch.io/creature-chaos", "core_rule": "Top-down creature chasing/catching (title only; not opened)", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "Hide and Seek (and Tag)", "link": "https://drakonkinst.itch.io/hide-and-seek-and-tag", "core_rule": "Chase/tag top-down (title only; not opened)", "look": "unknown", "same_rule": false, "same_look": false}],
+ "case_against": "Catch-the-escaped-things-and-return-them arcade games are common (net-catching, animal-roundup, ghost-catching), and the search surfaced generic chase games. Searches found only real-world shadow-tag and butterfly-net kids' activities, nothing with shadows detached from children as a video game. Coverage is thin with this budget, so the premise is only weakly checked.",
+ "label": "same rule, new premise, no twist that changes decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Creature Chaos", "link": "https://saiproton.itch.io/creature-chaos", "how_ours_differs": "Premise (loose shadows, teacher, sewing back) was not found as a game; the carry-heavy-catch-versus-net-another tradeoff may be a twist but the rule looks like a known catch-and-deliver chase. Page not opened."},
+ "games_found": [
+  {"name": "Creature Chaos", "link": "https://saiproton.itch.io/creature-chaos", "one_line_rule": "creature chase game (title only)"},
+  {"name": "Hide and Seek (and Tag)", "link": "https://drakonkinst.itch.io/hide-and-seek-and-tag", "one_line_rule": "tag/chase (title only)"}]}

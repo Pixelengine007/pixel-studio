@@ -1,0 +1,16 @@
+{"id": "P006", "name": "Eel Bucket",
+ "descriptions": {"premise": "market seller keeps live eels lively in a bucket while a too-full bucket lets them escape", "rule": "draw a pour from a jug to set a water level: high sells better but eels can reach the rim, low is safe", "genre": "resource/level-management with escaping creatures"},
+ "searches": ["game keep eels in bucket water level eels escape fishmonger", "pour water from jug into bucket draw line water level creatures climb out game", "fish tank water level management game keep fish alive sell to customers mobile", "NOT RUN (budget): itch.io/Steam/Poki/CrazyGames/App Store/YouTube site searches", "NOT RUN: Ludum Dare / Global Game Jam 'eel' and 'bucket' jam entries", "NOT RUN: market stall seller sell live animals game"],
+ "closest": [
+  {"name": "Hydro Hustle", "link": "https://campfire-games.itch.io/hydro-hustle", "core_rule": "Draw lines to guide poured water into a bucket", "look": "pixel art 2D", "same_rule": false, "same_look": false},
+  {"name": "Fill Up Bucket", "link": "https://www.gamepix.com/play/fill-up-bucket", "core_rule": "fill a bucket with water (title only, not opened)", "look": "unknown", "same_rule": false, "same_look": false}],
+ "case_against": "Pouring water into a bucket by drawing is common (Hydro Hustle, Fill Up Bucket), and aquarium/fish shop management games are plentiful (Fish Tycoon, Aquarium Shop). A player would make a water-fill decision. But the searches found no game where the fill level trades sale value against creatures climbing out, with a sale lifting out an eel and thrashing eels raising slop; the eel premise returned only real-world fishing and aquarium pages.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Hydro Hustle", "link": "https://campfire-games.itch.io/hydro-hustle", "how_ours_differs": "Hydro Hustle is a path-drawing puzzle to fill a bucket; ours is a live level-management balance against escaping eels. No eel-in-bucket game was found. Limited budget: only one related page opened, and searches on eel premise were weak, so this is a thin check."},
+ "games_found": [
+  {"name": "Hydro Hustle", "link": "https://campfire-games.itch.io/hydro-hustle", "one_line_rule": "draw lines to fill a bucket past hazards"},
+  {"name": "Fill Up Bucket", "link": "https://www.gamepix.com/play/fill-up-bucket", "one_line_rule": "fill a bucket game (not opened)"},
+  {"name": "Water Balance Master", "link": "https://www.construct.net/en/free-online-games/water-balance-master-64411/play", "one_line_rule": "water balance game (not opened)"},
+  {"name": "Fish Tycoon", "link": "https://www.mobygames.com/game/fish-tycoon?s=platform", "one_line_rule": "aquarium keeping and selling sim (not opened)"},
+  {"name": "Aquarium Shop", "link": "https://apps.apple.com/us/app/aquarium-shop/id1565815845?uo=4", "one_line_rule": "aquarium shop mobile game (not opened)"}]}

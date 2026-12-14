@@ -1,0 +1,17 @@
+{"id": "P036", "name": "Line Marker",
+ "descriptions": {"premise": "groundskeeper painting football pitch lines", "rule": "steer a wheeled marker that always paints; stopping leaves a blob; paint runs out", "genre": "steering / line-tracing with a finite resource"},
+ "searches": ["game paint sports pitch lines line marker leaking paint steer", "line marking game never stop painting paint blob when stopped drive along line", "not run: itch.io groundskeeper line marking game; Steam pitch marking simulator; Google Play/App Store line painting; Poki/CrazyGames; YouTube line marking game"],
+ "closest": [
+  {"name": "Line on the Road", "link": "https://lukedevelop.itch.io/line-on-the-road", "core_rule": "road line game (title only, not opened)", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "never stop drawing", "link": "https://casiwashere.itch.io/never-stop-drawing", "core_rule": "keep a line moving without stopping (title only, not opened)", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "Park Marks (Gamezebo guide)", "link": "https://www.gamezebo.com/walkthroughs/park-marks-strategy-guide-draw-perfect-lines-with-these-hints-tips-and-cheats/", "core_rule": "draw perfect lines (guide title only, not opened)", "look": "unknown", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Driving along a line or drawing a trail you cannot stop is a common mechanic, and line-tracing games are plentiful. The first search returned only real marking-equipment shops and no game, which suggests the pitch is rare. Result pages were not opened, so a close match could be hidden.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "never stop drawing", "link": "https://casiwashere.itch.io/never-stop-drawing", "how_ours_differs": "Unverified (title only): ours is a groundskeeper job on a faint pitch with a stop-leaves-a-blob penalty, a finite paint supply and shortcuts that cost the line quality."},
+ "games_found": [
+  {"name": "Line on the Road", "link": "https://lukedevelop.itch.io/line-on-the-road", "one_line_rule": "road line game (title only)"},
+  {"name": "never stop drawing", "link": "https://casiwashere.itch.io/never-stop-drawing", "one_line_rule": "keep drawing without stopping (title only)"},
+  {"name": "Park Marks", "link": "https://www.gamezebo.com/walkthroughs/park-marks-strategy-guide-draw-perfect-lines-with-these-hints-tips-and-cheats/", "one_line_rule": "draw lines in a park (guide title only)"}
+ ]}

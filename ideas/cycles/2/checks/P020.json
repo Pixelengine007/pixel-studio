@@ -1,0 +1,16 @@
+{"id": "P020", "name": "Sardine Tin",
+ "descriptions": {"premise": "Tiny pupils play sardines inside lunch dishes; the fullest dish is served first.", "rule": "Drag arriving characters into containers, packing one for a big bonus versus spreading, with hidden risk events.", "genre": "drag-and-sort queue puzzle"},
+ "searches": ["game tiny people drag into dishes sardines hide and seek lunch tray puzzle", "drag arriving characters into groups sorting game queue orders bonus for packed group mobile puzzle", "not run: itch.io sardines game jam", "not run: Steam tiny people hiding in food", "not run: Poki/CrazyGames crowd sort", "not run: YouTube sort people into containers"],
+ "closest": [
+  {"name": "Crowd Sort! / Crowd Sort - Color Puzzle Game", "link": "https://apps.apple.com/us/app/id6446932006", "core_rule": "Sort crowds of people into groups (title only)", "look": "mobile 3D casual", "same_rule": false, "same_look": false},
+  {"name": "Park Match: Sorting People", "link": "https://playgama.com/game/park-match-sorting-people", "core_rule": "Sort people into matching spots (title only)", "look": "casual", "same_rule": false, "same_look": false},
+  {"name": "Crazy Lunch", "link": "https://apps.apple.com/app/id828897208", "core_rule": "Lunch-themed puzzle (title only; not opened)", "look": "casual 2D", "same_rule": false, "same_look": false}],
+ "case_against": "Sorting people into containers is a crowded mobile genre (Crowd Sort, Sort Them All, Park Match). Drag-into-the-right-bin is the same basic control. The pitch differs by packing bonus and by hidden-in-dish risk (lids lifted, tasting), which are decision changes, but the search did not open any page to confirm.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Crowd Sort", "link": "https://apps.apple.com/us/app/id6446932006", "how_ours_differs": "Crowd Sort matches by colour; ours rewards packing one dish but risks being caught by random lid lifts and tasting, a hide-and-seek tension. Based on titles only."},
+ "games_found": [
+  {"name": "Crowd Sort", "link": "https://apps.apple.com/us/app/id6446932006", "one_line_rule": "sort crowd into groups (title only)"},
+  {"name": "Sort Them All!", "link": "https://apps.apple.com/af/app/sort-them-all/id6469030714", "one_line_rule": "sorting puzzle (title only)"},
+  {"name": "Park Match: Sorting People", "link": "https://playgama.com/game/park-match-sorting-people", "one_line_rule": "sort people (title only)"},
+  {"name": "Crazy Lunch", "link": "https://apps.apple.com/app/id828897208", "one_line_rule": "lunch-themed puzzle (title only)"}]}

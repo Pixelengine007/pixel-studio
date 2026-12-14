@@ -1,0 +1,15 @@
+{"id": "P039", "name": "Frost Kettle",
+ "descriptions": {"premise": "groundskeeper thaws a frozen football goalmouth with a kettle before kickoff", "rule": "hold to pour hot water; meltwater runs downhill and refreezes; choose deep-in-one-spot or thin spread", "genre": "fluid / thaw physics puzzle-sim"},
+ "searches": ["game melt ice with kettle hot water refreezes football pitch thaw", "pour water fluid simulation game freezes ice physics puzzle hold to pour thaw", "groundskeeper pitch preparation game frozen pitch thaw simulation", "not run: itch.io / Steam / Poki site searches for 'melt ice' and 'groundskeeper'", "not run: YouTube, Ludum Dare, Global Game Jam, Flashpoint", "not run: 'heat diffusion sandbox game', 'falling sand melt ice' phrasings"],
+ "closest": [
+  {"name": "Pour & Freeze: Ice Puzzle", "link": "https://apps.apple.com/app/id6825825802", "core_rule": "open taps so liquid flows, tap the stream to freeze it into ice (limited freezes) to plug, bridge or dam and fill glasses by colour", "look": "bright daylight colours, liquid physics", "same_rule": false, "same_look": false},
+  {"name": "Fill The Cup 3: Frost", "link": "https://store.playstation.com/en-gb/concept/10018229", "core_rule": "liquid-filling puzzle with frost theme (seen in search only)", "look": "unknown", "same_rule": false, "same_look": false}],
+ "case_against": "Liquid-and-ice physics puzzles exist (Pour & Freeze, Fill The Cup 3: Frost, Fluidity), and falling-sand sandboxes cover melt/freeze. But those are about routing liquid to a target, not thawing a surface where runoff refreezes downhill, and no football groundskeeper game appeared. Only three queries were run, so a niche jam game could be missed.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Pour & Freeze: Ice Puzzle", "link": "https://apps.apple.com/app/id6825825802", "how_ours_differs": "There you pour liquid and freeze it on purpose as a building tool; here the player wants to remove ice and the water's refreezing is the enemy, with a spread-versus-deep decision."},
+ "games_found": [
+  {"name": "Pour & Freeze: Ice Puzzle", "link": "https://apps.apple.com/app/id6825825802", "one_line_rule": "pour coloured liquid and freeze streams into ice to route it into glasses"},
+  {"name": "Fill The Cup 3: Frost", "link": "https://store.playstation.com/en-gb/concept/10018229", "one_line_rule": "liquid filling puzzle, frost theme (seen in search only)"},
+  {"name": "Fluidity", "link": "https://store.steampowered.com/app/222140", "one_line_rule": "guide water through levels by tilting the world (seen in search only)"},
+  {"name": "Pouring Master 3D", "link": "https://apps.apple.com/gm/app/id1617861822?l=en-gb", "one_line_rule": "pouring liquid game (seen in search only)"}]}

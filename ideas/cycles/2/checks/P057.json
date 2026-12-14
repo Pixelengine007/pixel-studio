@@ -1,0 +1,19 @@
+{"id": "P057", "name": "Depot Bulldog",
+ "descriptions": {"premise": "parked buses wake after closing and play bulldog against a small bus",
+  "rule": "steer through lurching blockers, each catcher stays a hunter, others wake on headlight proximity, one battery sprint, tow truck hooks late",
+  "genre": "top-down stealth/evade arcade, British bulldog / tag"},
+ "searches": ["buses come alive at night depot game bulldog tag chase evade", "bulldog red rover style game cross yard between chasers who become chasers when caught top-down vehicle", "stealth vehicle game parked cars wake up hunters evade top-down arcade", "NOT RUN (budget): itch.io living vehicles chase game", "NOT RUN: Steam sentient cars stealth", "NOT RUN: Poki/CrazyGames bus parking chase", "NOT RUN: Global Game Jam bulldog", "NOT RUN: YouTube buses come alive game"],
+ "closest": [
+  {"name": "Curfew", "link": "https://patrity.itch.io/curfew", "core_rule": "drive a car through a night city, avoid police detection by line of sight and sound, hit checkpoints; heat grows with more units", "look": "3D low-poly night city", "same_rule": false, "same_look": false},
+  {"name": "British bulldog", "link": "https://www.wikipedia.org/wiki/Pom_Pom_Pull_Away", "core_rule": "playground game: runners cross between catchers; caught players join the catchers", "look": "n/a, real-world game", "same_rule": false, "same_look": false},
+  {"name": "Stealthy Car", "link": "https://prokischd.itch.io/stealthy-car", "core_rule": "not opened; stealth driving per title", "look": "unknown", "same_rule": false, "same_look": false}],
+ "case_against": "Caught-become-catchers is the real British bulldog / Sharks and Minnows rule, and stealth driving against hunters exists (Curfew, Stealthy Car, Volt Patrol, Escape Road). A top-down crossing game with living vehicles is a thin variation of avoid-the-chasers arcade, and no opened result showed this exact setup either way.",
+ "label": "same rule, new premise, no twist that changes decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Curfew", "link": "https://patrity.itch.io/curfew", "how_ours_differs": "Curfew is detection-meter stealth driving against police in 3D; ours is a bulldog crossing where caught buses become hunters and wake by headlight proximity. The wake-by-headlights and recruit-on-catch loop were not found in anything opened. The bulldog rule itself is a known playground game, so the novelty rests on the theme and the escalation, not a new rule."},
+ "games_found": [
+  {"name": "Curfew", "link": "https://patrity.itch.io/curfew", "one_line_rule": "Night-city stealth driving, evade police sight and sound, hit checkpoints."},
+  {"name": "Stealthy Car", "link": "https://prokischd.itch.io/stealthy-car", "one_line_rule": "unverified stealth driving"},
+  {"name": "Volt Patrol", "link": "https://www.moddb.com/games/volt-patrol", "one_line_rule": "stealth driving per review title, unverified"},
+  {"name": "British bulldog (game)", "link": "https://www.wikipedia.org/wiki/Pom_Pom_Pull_Away", "one_line_rule": "Runners cross between catchers; caught runners become catchers."},
+  {"name": "Sharks and minnows", "link": "https://www.wikiwand.com/en/articles/Sharks_and_minnows", "one_line_rule": "Same family as British bulldog."}]}

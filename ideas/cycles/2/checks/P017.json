@@ -1,0 +1,14 @@
+{"id": "P017", "name": "Hop Route",
+ "descriptions": {"premise": "A bus hops a street-chalked hopscotch grid, landing only on allowed squares", "rule": "Throw a marker onto a square (far for bigger fare, harder hops), then step through a grid landing only on allowed squares; limited springs, double squares, cracking squares", "genre": "Grid hop puzzle / hopscotch route puzzle"},
+ "searches": ["bus hopscotch game hop bus on squares", "puzzle game land only on allowed squares, cracked tiles break after one landing, limited jumps, throw to set target tile", "grid hopping puzzle game vehicle jumps hopscotch chalk grid mobile", "NOT RUN: itch.io jam pages for hopscotch", "NOT RUN: Steam / Google Play / App Store / Poki / CrazyGames name searches", "NOT RUN: YouTube gameplay search", "NOT RUN: extra phrasings (bus parking puzzle, jumping vehicle puzzle)"],
+ "closest": [
+  {"name": "Hoppyscotchy", "link": "https://mehwishtariq.itch.io/hoppyscotchy", "core_rule": "Toss a stone onto a numbered tile, hop the course skipping that tile, 1 to 10 and back; wrong jumps add time; versus opponent", "look": "Unity HTML5; art not described", "same_rule": false, "same_look": false},
+  {"name": "Hopscotch (silreth)", "link": "https://silreth.itch.io/hopscotch", "core_rule": "Floor is lava: cross a room without touching the ground, each crossing leaves fewer tiles and you choose which to keep", "look": "3D dreamlike, Unreal Engine", "same_rule": false, "same_look": false}],
+ "case_against": "Hoppyscotchy already has the throw-a-marker-then-hop-the-course loop with a skipped tile. Tile-hopping puzzles with crumbling tiles are common (many unopened results). But the vehicle premise, fare-versus-difficulty throw choice, limited springs and spiral-chalk grids were not found. Search was thin, so a bus-on-grid puzzle could still exist.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Hoppyscotchy", "link": "https://mehwishtariq.itch.io/hoppyscotchy", "how_ours_differs": "Hoppyscotchy is a timed race of real hopscotch; ours is a route puzzle where the throw sets risk and reward, with limited springs, double and cracking squares and turning chalk grids."},
+ "games_found": [
+  {"name": "Hoppyscotchy", "link": "https://mehwishtariq.itch.io/hoppyscotchy", "one_line_rule": "Toss a stone, hop the numbered course skipping its tile, timed"},
+  {"name": "Hopscotch (silreth)", "link": "https://silreth.itch.io/hopscotch", "one_line_rule": "Floor-is-lava 3D tile crossing, choose which tiles to keep"},
+  {"name": "Tricky Tiles", "link": "https://jacktaylorexe.itch.io/trickytiles", "one_line_rule": "Tile puzzle seen in search results only, not opened"}]}

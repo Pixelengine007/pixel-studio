@@ -1,0 +1,16 @@
+{"id": "P027", "name": "Backward Glue",
+ "descriptions": {"premise": "gluing a chair in a workshop whose clock sometimes runs backward and unsets joints", "rule": "tap joints to clamp them on the clock's tick; glue sets only on ticks; reversed clock unsets; choose nearly set vs freshly slipping joints", "genre": "tempo-timed tapping / triage management puzzle"},
+ "searches": ["itch.io game clock runs backward time rewinds glue furniture woodworking tap on tick", "rhythm tap timing game actions only on beat tick, enemies move only between beats, rhythm puzzle", "not run: itch.io / jam pages for furniture assembly with time reversal", "not run: Steam / App Store for glue-and-clamp carpentry", "not run: YouTube for backward clock workshop game"],
+ "closest": [
+  {"name": "Beat Sneak Bandit", "link": "https://metacritic.com/game/beat-sneak-bandit/details/", "core_rule": "Tap in time with the beat; off-beat taps ruin collected clocks; guards patrol in fixed rhythmic loops", "look": "cartoon", "same_rule": false, "same_look": false},
+  {"name": "Clockwork Cycles", "link": "https://aizome.itch.io/clockwork-cycles", "core_rule": "unknown, clock-themed itch game (title only, not opened)", "look": "unknown", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Tapping on ticks is a standard rhythm mechanic (Beat Sneak Bandit), and time-rewind exists in many puzzle games. But no search found a game where progress is lost by a clock reversing while you triage which joint to clamp, and the searches were few.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Beat Sneak Bandit", "link": "https://metacritic.com/game/beat-sneak-bandit/details/", "how_ours_differs": "Tap-on-beat is shared, but there the beat is a fixed loop and tapping is movement. Here the tick-only setting and reversing progress make a triage decision between joints, with no evasion of guards."},
+ "games_found": [
+  {"name": "Beat Sneak Bandit", "link": "https://metacritic.com/game/beat-sneak-bandit/details/", "one_line_rule": "Move by tapping to the beat past rhythmically patrolling guards."},
+  {"name": "Clockwork Cycles", "link": "https://aizome.itch.io/clockwork-cycles", "one_line_rule": "Clock-themed itch game (title only)."},
+  {"name": "Clickity Clock", "link": "https://vibe-and-syntax.itch.io/clickity-clock", "one_line_rule": "Clock-themed itch game (title only)."}
+ ]}

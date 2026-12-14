@@ -1,0 +1,16 @@
+{"id": "P026", "name": "Thorn Rain",
+ "descriptions": {"premise": "stripping thorns off a giant rose in a flower shop while balloons hang nearby", "rule": "swipe to strip thorns, flick each thorn to bounce off walls into a bin, avoiding balloons; hard vs soft flick", "genre": "flick-and-bounce physics aiming game"},
+ "searches": ["game stripping thorns from rose flick thorns bounce balloons florist shop", "flick projectile bounce off walls into bin ricochet mobile game avoid balloons", "not run: itch.io / Poki / CrazyGames searches for rose-thorn and florist premise", "not run: YouTube / Steam / Google Play for bounce-flick-into-bin", "not run: Ludum Dare / Global Game Jam flick ricochet"],
+ "closest": [
+  {"name": "Thorn And Balloons", "link": "https://rawg.io/games/thorn-and-balloons", "core_rule": "Swipe back for power and angle, release a thorn ball that bounces off walls and pops balloons", "look": "abstract", "same_rule": false, "same_look": false},
+  {"name": "Bouncy Bullet - Physics Puzzles", "link": "https://gamepix.com/play/bouncy-bullet", "core_rule": "Ricochet shots to hit targets (from title and search snippet only, not opened)", "look": "unknown", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "A bounce-off-walls thorn launcher that pops balloons already exists (Thorn And Balloons), and flick-ricochet aiming games are plentiful. Thorns, walls, bounces and balloons are all present. But there the balloons are the goal; here they are the hazard and the bin is the goal, and thorns are supplied by a stripping action on a regrowing stem.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Thorn And Balloons", "link": "https://rawg.io/games/thorn-and-balloons", "how_ours_differs": "There you aim a single thorn ball to pop balloons. Here balloons are to be avoided, thorns are a continuous supply from a regrowing stem, they split on bounces, and the bin is the target, so flick strength trades speed against pile-up and ricochet risk. The shared launch-and-bounce control is close, so the twist carries the pitch."},
+ "games_found": [
+  {"name": "Thorn And Balloons", "link": "https://rawg.io/games/thorn-and-balloons", "one_line_rule": "Launch a bouncing thorn ball to pop all balloons."},
+  {"name": "Bouncy Bullet - Physics Puzzles", "link": "https://gamepix.com/play/bouncy-bullet", "one_line_rule": "Ricochet shots at targets (title only)."},
+  {"name": "Drop Thorns", "link": "https://apps.apple.com/us/app/id1621096088", "one_line_rule": "Thorn-themed mobile game (title only, not opened)."}
+ ]}

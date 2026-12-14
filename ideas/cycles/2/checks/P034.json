@@ -1,0 +1,16 @@
+{"id": "P034", "name": "Drift Probe",
+ "descriptions": {"premise": "finding sheep buried under snowdrifts after a blizzard with a shepherd's crook", "rule": "probe tiles to find buried targets by touch feedback, then dig; limited information, risk of collapse", "genre": "minesweeper-like search and rescue puzzle"},
+ "searches": ["game dig sheep out of snowdrifts probe with crook after blizzard avalanche probe (run)", "rescue buried search mobile game probe pole find buried victims snow minesweeper-like (run)", "shepherd snow sheep rescue game itch.io (not run)", "avalanche rescue game Steam / Google Play (not run)", "Poki / CrazyGames snow rescue (not run)"],
+ "closest": [
+  {"name": "Mountain Sweeper", "link": "https://tollgnoll.itch.io/mountain-sweeper", "core_rule": "Minesweeper-style: reveal fog tiles next to explored ones; numbers count nearby bears; rescue all survivors", "look": "Dark navy, illustrated mountain tiles (not pixel-specific)", "same_rule": false, "same_look": false},
+  {"name": "Ruins Rescue", "link": "https://apps.apple.com/pk/app/ruins-rescue/id1641680325", "core_rule": "Not opened; rescue puzzle", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "Mine Rescue!", "link": "https://apps.apple.com/hk/app/id1557234141", "core_rule": "Not opened; mine rescue puzzle", "look": "unknown", "same_rule": false, "same_look": false}],
+ "case_against": "Mountain Sweeper is a jam minesweeper about rescuing people lost on a mountain, and minesweeper-like deduction is a crowded genre. The pitch's probing-for-hidden-targets rule could be read as a reskin of that. It differs through tactile probing (deep drifts vs breath-holes that may be hares), snow refilling holes, freed sheep wandering back and collapse risk to lambs, but I did not find or open any snow-and-sheep game, only a nearby rescue-minesweeper.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Mountain Sweeper", "link": "https://tollgnoll.itch.io/mountain-sweeper", "how_ours_differs": "That is pure numeric deduction with bears as mines and a static board. Ours is real-time-ish probing with noisy clues (hares vs sheep), a changing field (snow refills, sheep wander) and a dig-carefully risk."},
+ "games_found": [
+  {"name": "Mountain Sweeper", "link": "https://tollgnoll.itch.io/mountain-sweeper", "one_line_rule": "Minesweeper where numbers count bears and you rescue lost survivors in fog"},
+  {"name": "Ruins Rescue", "link": "https://apps.apple.com/pk/app/ruins-rescue/id1641680325", "one_line_rule": "Rescue puzzle (not opened)"},
+  {"name": "Mine Rescue!", "link": "https://apps.apple.com/hk/app/id1557234141", "one_line_rule": "Mine rescue puzzle (not opened)"},
+  {"name": "Minesweeper: Endless Dungeon", "link": "https://apps.apple.com/us/app/minesweeper-endless-dungeon/id1460213558", "one_line_rule": "Minesweeper dungeon variant (not opened)"}]}

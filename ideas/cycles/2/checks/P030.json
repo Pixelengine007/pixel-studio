@@ -1,0 +1,18 @@
+{"id": "P030", "name": "Upward Workshop",
+ "descriptions": {"premise": "a carpenter's workshop where wood falls up and you build furniture against the ceiling", "rule": "release pieces in time with a swinging lamp, nail them where they stop, then survive a gravity flip by bracing", "genre": "physics building / stacking puzzle with timing"},
+ "searches": ["game gravity falls upward ceiling build furniture workshop gravity flips back", "physics building game release pieces timing swinging pendulum drop and stack, gravity reversal", "carpenter physics stacking game gravity flip structure must survive itch.io", "not run: itch.io / Steam / Poki / CrazyGames / App Store site-specific searches", "not run: YouTube and jam page searches (GMTK, Ludum Dare)", "not run: extra phrasings (inverted gravity builder, ceiling construction game, gravity-flip tower stability)"],
+ "closest": [
+  {"name": "Meta Swing Blocks", "link": "https://www.pocketgamer.com/off-the-appstore/meta-swing-blocks", "core_rule": "Use physics and mechanics (ropes, springs, belts) to keep blocks safely in the level before the timer ends", "look": "not described in the article", "same_rule": false, "same_look": false},
+  {"name": "Gravity Stack", "link": "https://bpieres.itch.io/gravity-stack", "core_rule": "Stacking with gravity theme; page not opened", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "Tower Chaos / Master Stacker / physicsstack (itch.io)", "link": "https://stalolympus.itch.io/tower-chaos", "core_rule": "Physics stacking; pages not opened", "look": "unknown", "same_rule": false, "same_look": false}],
+ "case_against": "Physics tower stackers are common, and gravity-flip platformers are common. A player who drops timed pieces to build something that must stay standing makes familiar decisions. Gravity-flip stackers may exist among the many itch.io results I did not open.",
+ "label": "same rule, new premise, no twist that changes decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Meta Swing Blocks", "link": "https://www.pocketgamer.com/off-the-appstore/meta-swing-blocks", "how_ours_differs": "Meta Swing Blocks keeps blocks in a level with ropes and belts under a timer. Ours builds a cabinet on the ceiling and tests it at a scheduled gravity flip, so the choice is speed against bracing. Only a partial twist, and the search was narrow, so I could not confirm that no gravity-flip builder exists."},
+ "games_found": [
+  {"name": "Meta Swing Blocks", "link": "https://www.pocketgamer.com/off-the-appstore/meta-swing-blocks", "one_line_rule": "Physics puzzle with swinging, belts and chainsaws to keep blocks in the level under a timer"},
+  {"name": "Gravity Stack", "link": "https://bpieres.itch.io/gravity-stack", "one_line_rule": "Stacking game (page not opened)"},
+  {"name": "Gravity Stack: Break the Shape", "link": "https://windrock4477.itch.io/gravity-stack-break-the-shape", "one_line_rule": "Stacking game (page not opened)"},
+  {"name": "Tower Chaos", "link": "https://stalolympus.itch.io/tower-chaos", "one_line_rule": "Physics tower stacker (page not opened)"},
+  {"name": "Physics Tower Build", "link": "https://h5games-8xw.pages.dev/game/build-tower/", "one_line_rule": "Browser tower building (page not opened)"},
+  {"name": "Gravity Switcher 3D", "link": "https://joudacasa.itch.io/gravity-switcher-3d", "one_line_rule": "Gravity switching game (page not opened)"}]}

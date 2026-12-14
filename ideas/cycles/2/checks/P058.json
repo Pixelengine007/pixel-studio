@@ -1,0 +1,16 @@
+{"id": "P058", "name": "Shower Flood",
+ "descriptions": {"premise": "a blocked drain floods a football changing room; save the kit", "rule": "drag towels as dams so spreading water flows around them toward drain or door", "genre": "fluid-flow / barrier-placement puzzle"},
+ "searches": ["game flooding changing room drag towels as dams water flows around them", "water flow puzzle game place barriers to redirect flood fluid simulation mobile", "NOT RUN (budget): itch.io flood changing room game", "NOT RUN: Poki/CrazyGames water dam physics", "NOT RUN: Steam dam water redirect game", "NOT RUN: Ludum Dare / GGJ flood room jam", "NOT RUN: YouTube dam the water mobile game"],
+ "closest": [
+  {"name": "Drain It", "link": "https://sabinayo.itch.io/drain-it", "core_rule": "rotate pipes so water reaches its destination without overflowing", "look": "small itch.io pipe puzzle", "same_rule": false, "same_look": false},
+  {"name": "Drainsim", "link": "https://codepeas.itch.io/drainsim", "core_rule": "unblock drains (UE5 sim); only seen in search results, not opened", "look": "3D realistic", "same_rule": false, "same_look": false},
+  {"name": "Briquid / water puzzle apps", "link": "https://appadvice.com/review/let-the-water-flow-through-briquid", "core_rule": "route water through a level (seen in results, not opened)", "look": "puzzle", "same_rule": false, "same_look": false}],
+ "case_against": "Water-routing puzzles are common (Drain It, Briquid, Splash Canyon, Timberborn-style dams), and flood-and-block games exist. No hit placed a towel dam under live spreading water with enemies breaking dams in a changing room, but the barrier-vs-flowing-fluid idea itself is well covered.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Drain It", "link": "https://sabinayo.itch.io/drain-it", "how_ours_differs": "Drain It rotates fixed pipes; ours drags free-form dams onto open tiles with spreading water, a trade-off between slow drain and fast door, and teammates who break dams."},
+ "games_found": [
+  {"name": "Drain It", "link": "https://sabinayo.itch.io/drain-it", "one_line_rule": "rotate pipes so water reaches its target without overflowing"},
+  {"name": "Drainsim", "link": "https://codepeas.itch.io/drainsim", "one_line_rule": "3D drain-unblocking simulation"},
+  {"name": "Splash Canyon - Water Puzzles", "link": "https://apps.apple.com/us/app/splash-canyons/id865685473", "one_line_rule": "water puzzle app (seen in results, not opened)"},
+  {"name": "Briquid", "link": "https://appadvice.com/review/let-the-water-flow-through-briquid", "one_line_rule": "water-routing puzzle (seen in results, not opened)"}]}

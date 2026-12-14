@@ -1,0 +1,13 @@
+{"id": "P047", "name": "Foster Lamb",
+ "descriptions": {"premise": "get a grieving ewe to adopt an orphan lamb before night falls", "rule": "push the lamb to her side, rub it in her straw to fool her nose, or keep her head turned; a learning ewe, several ewes, two orphans", "genre": "animal-handling puzzle / lambing farm sim"},
+ "searches": ["game get ewe to accept orphan lamb smell rub scent farm simulator", "shepherd lambing game orphan lamb adoption puzzle itch.io", "NOT RUN: ewe adoption game on Steam / Google Play / App Store / Poki / CrazyGames; Ludum Dare / Global Game Jam; YouTube; premise search with other phrasings (skinning-the-dead-lamb, sheep farm sim lambing season)"],
+ "closest": [
+  {"name": "Lamb Out Loud", "link": "https://untitled-gamedev.itch.io/lamb-out-loud", "core_rule": "Herd a stubborn lamb back to its pen, alone or with a friend, avoiding obstacles", "look": "2D whimsical", "same_rule": false, "same_look": false}],
+ "case_against": "Lambing and shepherding are common game themes, and farm sims often have a birthing and rearing loop. Results for the adoption search were only real-world farming advice (Oregon State extension, Farmers Weekly), which confirms the real technique (rubbing with the ewe's fluids or the dead lamb's skin) but showed no game that makes ewe adoption the core rule. Lamb Out Loud is a herding game, not a smell-fooling game. Nothing found for the ewe-adoption rule in two searches; the search budget was cut, so this is a weaker 'nothing found'.",
+ "label": "nothing found",
+ "verdict": "keep",
+ "closest_game": {"name": "Lamb Out Loud", "link": "https://untitled-gamedev.itch.io/lamb-out-loud", "how_ours_differs": "Lamb Out Loud has you herd a lamb to a pen; ours is about fooling a ewe's sense of smell to accept a lamb, with a ewe that learns. The only overlap is a lamb and a farm."},
+ "games_found": [
+  {"name": "Lamb Out Loud", "link": "https://untitled-gamedev.itch.io/lamb-out-loud", "one_line_rule": "Herd a stubborn lamb back to its pen"},
+  {"name": "Shepherd", "link": "https://olivierguillaume.itch.io/shepherd", "one_line_rule": "Title only seen in search; not opened"},
+  {"name": "Stellar Shepherd", "link": "https://patbug.itch.io/stellar-shepherd", "one_line_rule": "Title only seen in search; not opened"}]}

@@ -1,0 +1,18 @@
+{"id": "P008", "name": "Puddle Pitch",
+ "descriptions": {"premise": "drain a flooded football pitch before the referee abandons the match", "rule": "drag a thumb to dig channels so water flows to a drain; choose a slow safe drain or a fast one that overflows back; dog and hail disrupt channels", "genre": "dig-a-channel water-flow puzzle"},
+ "searches": ["drain flooded football pitch game dig channels water flow puzzle", "draw channels with finger water flows downhill drain puzzle mobile game", "not run: Steam/itch.io 'groundsman' 'waterlogged pitch' premise searches", "not run: Google Play/App Store 'dig water' title-by-title comparison", "not run: YouTube 'dig this water' gameplay to compare real-time pressure"],
+ "closest": [
+  {"name": "Dig This Water", "link": "https://naptechgames.com/game/dig-this-water", "core_rule": "Dig a channel through soil with mouse or touch so water flows from source to destination, avoiding rocks and trees.", "look": "Soil cutaway, relaxing casual style.", "same_rule": true, "same_look": false},
+  {"name": "Dig & Flow - Save Water", "link": "https://playgama.com/game/dig--flow--save-water", "core_rule": "Dig and direct water flow (listing only, not opened).", "look": "unknown", "same_rule": true, "same_look": false},
+  {"name": "Water Dig Rescue", "link": "https://say.games/en/puzzle/water-dig-rescue", "core_rule": "Dig-and-flow puzzle (listing only).", "look": "unknown", "same_rule": true, "same_look": false}],
+ "case_against": "Finger-dig-a-channel-and-water-flows is a well-established casual genre with many portal and phone titles (Dig This Water, Dig & Flow, Water Dig Rescue, Where's My Water). The core control and goal of Puddle Pitch (cut a channel, water reaches the drain) match them. No football-pitch version appeared in the searches.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Dig This Water", "link": "https://naptechgames.com/game/dig-this-water", "how_ours_differs": "Dig This Water is a static puzzle with fixed obstacles and one solution path. Ours runs against a referee clock, offers a choice of slow safe drain against fast drain that backs up, and has live disruptors (dog breaking banks, leaves blocking a ditch, melting hail adding water). The decisions are about risk and timing, not finding the path. Control and basic water behaviour are the same, so the twist must carry the game."},
+ "games_found": [
+  {"name": "Dig This Water", "link": "https://naptechgames.com/game/dig-this-water", "one_line_rule": "Dig a soil channel so water reaches the destination."},
+  {"name": "Dig & Flow - Save Water", "link": "https://playgama.com/game/dig--flow--save-water", "one_line_rule": "Dig and guide water, listing only."},
+  {"name": "Water Dig Rescue", "link": "https://say.games/en/puzzle/water-dig-rescue", "one_line_rule": "Dig puzzle, listing only."},
+  {"name": "Drain It (sabinayo)", "link": "https://sabinayo.itch.io/drain-it", "one_line_rule": "Rotate pipes to guide water without overflow; pipe puzzle, different control."},
+  {"name": "Where's My Water", "link": "https://www.pocketgamer.com/wheres-my-water/review/", "one_line_rule": "Dig dirt so water reaches a character; the best-known polished version of the mechanic."},
+  {"name": "Drainsim", "link": "https://codepeas.itch.io/drainsim", "one_line_rule": "Drain simulation jam toy, listing only."}]}

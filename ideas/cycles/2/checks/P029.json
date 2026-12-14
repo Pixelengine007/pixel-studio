@@ -1,0 +1,17 @@
+{"id": "P029", "name": "Sounding",
+ "descriptions": {"premise": "tapping a living tree trunk with a mallet to find rot and a bat roost, then keep or fell it", "rule": "Minesweeper-style deduction where each probe gives a hollowness reading of the surrounding area, and hidden pockets spread and merge between visits", "genre": "logic puzzle / Minesweeper variant with audio clues"},
+ "searches": ["game tap tree trunk with mallet listen for hollow rot minesweeper", "minesweeper-like puzzle game sound clues deduce hidden cavities number of neighbours audio", "arborist tree inspection puzzle game deduction hollow tree bats", "not run: itch.io / Steam / Poki / CrazyGames / App Store site-specific searches with premise and rule", "not run: YouTube / Ludum Dare / Global Game Jam searches", "not run: extra phrasings (tree doctor, sounding hammer, woodpecker puzzle)"],
+ "closest": [
+  {"name": "Treesweeper", "link": "https://kikibyte.itch.io/treesweeper", "core_rule": "Minesweeper with numeric clues; brambles instead of mines, in a forest setting", "look": "2D retro forest board", "same_rule": false, "same_look": false},
+  {"name": "A MineSweepEars Island (Ludum Dare 32)", "link": "https://dhmmasson.github.io/projects/LudumDare/LudumDare32.html", "core_rule": "Hex island sweep paths with spatialized audio hinting nearby danger; numbers show counts", "look": "hex island, jam game", "same_rule": false, "same_look": false},
+  {"name": "Tree Whisperer", "link": "https://midcode.itch.io/tree-whisperer", "core_rule": "Page does not say; first-person raycaster, no sign of tapping or rot", "look": "first-person raycaster", "same_rule": false, "same_look": false}],
+ "case_against": "Minesweeper with a forest skin already exists (Treesweeper, Pinesweeper) and audio Minesweeper exists as a jam game (MineSweepEars). A player probing cells for counts of hidden hazards makes the same decisions. The pitch's sound-as-clue idea is not new in jam games.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Treesweeper", "link": "https://kikibyte.itch.io/treesweeper", "how_ours_differs": "Treesweeper is plain Minesweeper with brambles and no sound clue. Ours reads a graded sound over a trunk, hazards that spread and merge between visits (so old readings go stale), a keep-or-fell decision with a safe option, and a bat roost that ends the visit."},
+ "games_found": [
+  {"name": "Treesweeper", "link": "https://kikibyte.itch.io/treesweeper", "one_line_rule": "Minesweeper with brambles in a forest, shield item"},
+  {"name": "A MineSweepEars Island", "link": "https://dhmmasson.github.io/projects/LudumDare/LudumDare32.html", "one_line_rule": "Hex island sweep paths with audio direction cues, Ludum Dare 32"},
+  {"name": "PineSweeper", "link": "https://apps.apple.com/pe/app/pinesweeper/id572200964?l=en-GB", "one_line_rule": "iOS Minesweeper variant (listing only seen in search, not opened)"},
+  {"name": "Exploding Root Sweeper", "link": "https://languard.itch.io/exploding-root-sweeper", "one_line_rule": "Minesweeper-style root game (title only, not opened)"},
+  {"name": "Tree Whisperer", "link": "https://midcode.itch.io/tree-whisperer", "one_line_rule": "First-person raycaster; rule not stated on page"}]}

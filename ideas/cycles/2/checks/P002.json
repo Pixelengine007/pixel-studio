@@ -1,0 +1,18 @@
+{"id": "P002", "name": "Low End",
+ "descriptions": {"premise": "a goalkeeper at the bottom of a sloping village pitch where every ball rolls down", "rule": "slide along a goal line and dive at streams of balls; hold (slowed) or punt uphill (may return)", "genre": "arcade goalkeeper / catch-and-dodge"},
+ "searches": ["goalkeeper game sloping pitch balls roll down slide along goal line dive catch", "goalkeeper saving penalty arcade mobile game swipe to dive endless saves", "not run: itch.io 'goalkeeper' jam games; Steam goalkeeper arcade; Poki/CrazyGames goalkeeper; YouTube 'slope football game'; Ludum Dare 'goalie'; Google Play 'goalie endless'"],
+ "closest": [
+  {"name": "Tiny Goalie", "link": "https://apps.apple.com/gb/app/tiny-goalie/id812379894", "core_rule": "Slide finger to move a goalie and dive to save oncoming balls while avoiding bottles; coin frenzy; medals", "look": "3D-ish, not pixel art", "same_rule": false, "same_look": false},
+  {"name": "Super Goalkeeper / Flick Kick Goalkeeper / Penalty Hero", "link": "https://apps.apple.com/app/id577345570", "core_rule": "save shots at goal (swipe/flick); not opened in detail", "look": "various, not pixel", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Tiny Goalie is a polished phone game where you slide a goalie sideways and dive at a stream of oncoming balls, which is the base action of the pitch. There are many goalkeeper arcade games. Our core move (slide along a line, dive at incoming balls) is the same.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Tiny Goalie", "link": "https://apps.apple.com/gb/app/tiny-goalie/id812379894", "how_ours_differs": "Tiny Goalie is pure dodge/save with coins; ours adds the slope, the hold-versus-punt choice (slowed vs ball returns), puddles that hold and release balls together, and a dog, and uses HD pixel art. The base slide-and-dive is the same, so the twist must carry it."},
+ "games_found": [
+  {"name": "Tiny Goalie", "link": "https://apps.apple.com/gb/app/tiny-goalie/id812379894", "one_line_rule": "Slide finger to dive a goalie at oncoming balls, avoid bottles."},
+  {"name": "Super Goalkeeper", "link": "https://apps.apple.com/app/id577345570", "one_line_rule": "Save shots as a goalkeeper (not opened)."},
+  {"name": "Flick Kick Goalkeeper", "link": "https://apps.apple.com/us/app/id483242959", "one_line_rule": "Flick-controlled goalkeeping (not opened)."},
+  {"name": "Penalty Hero", "link": "https://nigirigames.itch.io/penalty-hero", "one_line_rule": "Penalty saves/shots (not opened)."},
+  {"name": "Penalty Clash", "link": "https://www.crazygames.com/game/penalty-clash-mdg", "one_line_rule": "Penalty shootout web game (not opened)."}
+ ]}

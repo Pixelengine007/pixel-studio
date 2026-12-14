@@ -1,0 +1,18 @@
+{"id": "P035", "name": "Cold Door",
+ "descriptions": {"premise": "pharmacy fridge: fetch insulin before the cold spills", "rule": "hold door open to grab items; open time warms contents, shut time cools", "genre": "time-pressure fetch / resource management"},
+ "searches": ["game pharmacy fridge door open cold escapes fetch insulin orders", "game hold to open fridge door temperature rises grab items before warming", "not run: itch.io fridge door game; Steam pharmacy simulator; Poki/CrazyGames fridge raid; YouTube fridge door open game; Google Play fridge rush"],
+ "closest": [
+  {"name": "Frantic Pharmacy (Beta)", "link": "https://rhydonal.itch.io/frantic-pharmacy", "core_rule": "pharmacy order rush (judged from title/listing only, page not opened)", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "Pharmageddon: Survive The Shift", "link": "https://prismstudiosgames.itch.io/pharmageddon", "core_rule": "pharmacy shift survival (title only, not opened)", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "Pharmacy Rush", "link": "https://www.coddykit.com/games/pharmacy-rush", "core_rule": "pharmacy serving game (title only, not opened)", "look": "unknown", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Pharmacy order-rush games exist, so the setting is not new, and fridge-raiding time-pressure is a familiar trope. But no result showed a game where the door's open time is the shared resource that warms the stock, with a spoil rate, a locking alarm and a stalled compressor. Only listing snippets were seen; no page was opened.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Frantic Pharmacy (Beta)", "link": "https://rhydonal.itch.io/frantic-pharmacy", "how_ours_differs": "Pharmacy order games are about serving a queue; ours turns the door-open time into the cost of every grab, so the decision is how many items per opening. Not verified by opening the page."},
+ "games_found": [
+  {"name": "Frantic Pharmacy (Beta)", "link": "https://rhydonal.itch.io/frantic-pharmacy", "one_line_rule": "pharmacy order rush (title only)"},
+  {"name": "Pharmageddon: Survive The Shift", "link": "https://prismstudiosgames.itch.io/pharmageddon", "one_line_rule": "pharmacy shift survival (title only)"},
+  {"name": "Pharmacy Rush", "link": "https://www.coddykit.com/games/pharmacy-rush", "one_line_rule": "pharmacy serving game (title only)"},
+  {"name": "Pharmacy Phrenzy", "link": "https://cwru-eecs290.itch.io/pharmacy-phrenzy", "one_line_rule": "pharmacy rush student game (title only)"}
+ ]}

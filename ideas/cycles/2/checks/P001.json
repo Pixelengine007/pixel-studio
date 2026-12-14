@@ -1,0 +1,16 @@
+{"id": "P001", "name": "Yawn Jar",
+ "descriptions": {"premise": "a contagious yawn drifts round a classroom like a moth and you trap it in a jam jar", "rule": "swing a catcher to intercept drifting hazards before they land on people; store or dump the catch at a cost", "genre": "arcade catch / containment defence"},
+ "searches": ["game catch yawns jar classroom yawn spreads", "swing net to catch drifting things before they land on people, containment arcade mobile game itch.io", "not run: itch.io 'yawn' game jam; Steam 'contagious yawn'; Poki/CrazyGames 'net catch'; YouTube 'yawn game'; Ludum Dare 'yawn'; App Store 'jar catch'"],
+ "closest": [
+  {"name": "Yawn Cascade", "link": "https://oddur.itch.io/yawn-cascade", "core_rule": "Click the right character so it yawns near others and yawns chain; maximise people yawning (you cause the spread)", "look": "Unity scene of wandering characters, not pixel-specific", "same_rule": false, "same_look": false},
+  {"name": "Catcher (itch.io)", "link": "https://blackleon13.itch.io/catcher", "core_rule": "generic catch game; not opened", "look": "unknown", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Contagious yawning as a game theme exists (Yawn Cascade), and catch-falling-things arcade games are everywhere, so a net/jar catcher is a very common mechanic. But Yawn Cascade has the opposite goal (spread yawns) and no catching; no game found combines yawn-as-moth with a swung jar, storing/leaking or the inspector ending.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Yawn Cascade", "link": "https://oddur.itch.io/yawn-cascade", "how_ours_differs": "Yawn Cascade rewards causing yawns to chain; ours is containment: you intercept yawns with a swung jar and manage a leaking store, with an inspector fail state."},
+ "games_found": [
+  {"name": "Yawn Cascade", "link": "https://oddur.itch.io/yawn-cascade", "one_line_rule": "Trigger yawns that chain through wandering characters."},
+  {"name": "Catcher", "link": "https://blackleon13.itch.io/catcher", "one_line_rule": "Generic catch game (not opened)."},
+  {"name": "Stick Sweep", "link": "https://jroxic-studios.itch.io/stick-sweep", "one_line_rule": "Generic sweep/catch game (not opened)."}
+ ]}

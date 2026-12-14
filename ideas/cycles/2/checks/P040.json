@@ -1,0 +1,17 @@
+{"id": "P040", "name": "Breathing House",
+ "descriptions": {"premise": "carpenter fits doors and shutters to a house that breathes", "rule": "tap to drive nails timed to a swelling and shrinking frame; nail on in-breath for tightness or out-breath for flexibility; rhythms drift and conflict", "genre": "rhythm-timing tap game with build/repair theme"},
+ "searches": ["game house that breathes swells shrinks hammer nails timing doors shutters", "tap timing rhythm game build repair house expanding contracting rhythm nail itch.io", "living house breathing game carpentry horror cozy builder house alive", "not run: Steam / Poki / CrazyGames site searches for 'hammer nail timing'", "not run: YouTube, Ludum Dare, Global Game Jam, Flashpoint", "not run: 'house is alive game' and 'woodworking rhythm' phrasings"],
+ "closest": [
+  {"name": "Rhythm Rebuild", "link": "https://jazzdgames.itch.io/rhythm-rebuild", "core_rule": "press any key to lock a building piece in place timed to the rhythm while rebuilding a city", "look": "pixel art, dark navy", "same_rule": false, "same_look": false},
+  {"name": "Where the Walls Breathe", "link": "https://store.steampowered.com/app/3456350/Where_the_Walls_Breathe", "core_rule": "horror game with a breathing-walls premise (seen in search only, not opened)", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "Nailed It", "link": "https://rachenite.itch.io/nailedit", "core_rule": "nail-themed game on itch.io (seen in search only, not opened)", "look": "unknown", "same_rule": false, "same_look": false}],
+ "case_against": "Timing taps to a beat to place building pieces is already done (Rhythm Rebuild, same pixel-art browser format), and a breathing-house premise exists in horror (Where the Walls Breathe). Strongest case: rhythm builder with a spooky house theme. Differences: the beat is the object's physical state and when you nail changes the outcome, and rhythms fight. Only three queries and two pages opened.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Rhythm Rebuild", "link": "https://jazzdgames.itch.io/rhythm-rebuild", "how_ours_differs": "There you tap on a fixed musical beat for accuracy; here the beat is a moving frame size and the choice of in- or out-breath changes whether the door holds or the house can breathe, with conflicting rhythms."},
+ "games_found": [
+  {"name": "Rhythm Rebuild", "link": "https://jazzdgames.itch.io/rhythm-rebuild", "one_line_rule": "tap in rhythm to lock building pieces in place while rebuilding a city"},
+  {"name": "Where the Walls Breathe", "link": "https://store.steampowered.com/app/3456350/Where_the_Walls_Breathe", "one_line_rule": "horror game with breathing walls (seen in search only)"},
+  {"name": "Nailed It", "link": "https://rachenite.itch.io/nailedit", "one_line_rule": "nail-themed game (seen in search only)"},
+  {"name": "Tap2Build", "link": "https://franticfrenzygames.itch.io/tap2build", "one_line_rule": "tap to build (seen in search only)"},
+  {"name": "Floors of Timing", "link": "https://mahad-dareshani.itch.io/floors-of-timing", "one_line_rule": "timing-based floor stacking (seen in search only)"}]}

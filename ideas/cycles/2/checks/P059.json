@@ -1,0 +1,17 @@
+{"id": "P059", "name": "Sneeze Lift",
+ "descriptions": {"premise": "a pollen puff and a wasp ride a giant florist customer's sneezes upward", "rule": "tap to bounce a puff onto the next flower; it blooms, he sneezes, lift scales with distance to his nose", "genre": "bounce-and-climb arcade / vertical bouncer"},
+ "searches": ["game bounce pollen puff onto flowers sneeze lifts you wasp", "tap to bounce ball onto next platform rising upward game combo launch bounce mobile", "NOT RUN (budget): itch.io pollen flower bounce game jam", "NOT RUN: Poki/CrazyGames bee flower bounce", "NOT RUN: Steam sneeze game", "NOT RUN: YouTube sneeze physics game"],
+ "closest": [
+  {"name": "Tumblebees", "link": "https://chimeralc.itch.io/tumblebees", "core_rule": "aim and click to shoot pollen that blooms buds into flowers which bounce and boost you; wasps hunt you", "look": "retro two-colour 2D pixel style", "same_rule": false, "same_look": false},
+  {"name": "Pollinator", "link": "https://notonlybutalso.itch.io/pollinator", "core_rule": "pollination game seen in results, not opened", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "Combo Jumper", "link": "https://apps.apple.com/gy/app/combo-jumper/id1493047246", "core_rule": "tap-to-bounce combo jumper (seen in results, not opened)", "look": "mobile arcade", "same_rule": false, "same_look": false}],
+ "case_against": "Tumblebees is startlingly close: pollen shot blooms flowers that bounce you upward while wasps hunt you, in pixel style. A player would make similar decisions (which flower to bloom next for height). The sneezing customer as the lift engine and the tissue sweep are new, but the base loop exists.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Tumblebees", "link": "https://chimeralc.itch.io/tumblebees", "how_ours_differs": "Tumblebees is aim-and-shoot with wasps as hunters; ours makes each bloom trigger a sneeze whose lift depends on flower distance to his nose, he holds sneezes in and a tissue sweeps the air, so the choice is near-big-lift vs far-small."},
+ "games_found": [
+  {"name": "Tumblebees", "link": "https://chimeralc.itch.io/tumblebees", "one_line_rule": "shoot pollen to bloom bouncing flowers that boost you while wasps hunt"},
+  {"name": "Pollinator", "link": "https://notonlybutalso.itch.io/pollinator", "one_line_rule": "bee pollination game (seen in results, not opened)"},
+  {"name": "Bumble Breeze", "link": "https://robin-schmitz.itch.io/bumble-breeze", "one_line_rule": "bee game (seen in results, not opened)"},
+  {"name": "Bloomblebee", "link": "https://antomelon.itch.io/bloomblebee", "one_line_rule": "bee/flower game (seen in results, not opened)"},
+  {"name": "Combo Jumper", "link": "https://apps.apple.com/gy/app/combo-jumper/id1493047246", "one_line_rule": "tap-bounce combo climber (seen in results, not opened)"}]}

@@ -1,0 +1,15 @@
+{"id": "P007", "name": "Star Chart",
+ "descriptions": {"premise": "classroom gold stars make children float up to the ceiling", "rule": "catch falling good items and drop them on chosen characters; bad items fall too; choose safe-low-value vs risky-high-value target", "genre": "arcade catcher with target allocation"},
+ "searches": ["game catch falling gold stars to make children float teacher classroom", "catch falling items drop on characters to lift them up avoid bad items arcade game", "not run: itch.io/Steam/Poki/CrazyGames site searches with premise 'floating children classroom'", "not run: itch.io jam pages 'gold star' 'float' ", "not run: YouTube 'floating kids game'"],
+ "closest": [
+  {"name": "Catch a Falling Star (danvox)", "link": "https://danvox.itch.io/catch-a-falling-star", "core_rule": "Catch falling stars in a basket, avoid falling ice, deposit the basket at the screen sides to score.", "look": "Themed illustrated worlds, basket skins.", "same_rule": false, "same_look": false},
+  {"name": "Falling Stars (GamePix)", "link": "https://www.gamepix.com/play/falling-stars", "core_rule": "Generic falling-stars catcher (only seen in the search listing, not opened).", "look": "unknown", "same_rule": false, "same_look": false}],
+ "case_against": "Catch-the-falling-good-items-and-dodge-the-bad-ones is one of the most common arcade forms (Scratch catch game, countless itch and portal catchers), and a star-catcher with hazards exists. A cynic says this is just a catcher with a reskin. But in those games the catch itself is the score; here the item is delivered to one of several people, so the player allocates each catch, and the result (floating, sulking, drifting toward the window) is a state of the targets. No game with the classroom-children-lifted-by-stars premise turned up in the three searches.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Catch a Falling Star", "link": "https://danvox.itch.io/catch-a-falling-star", "how_ours_differs": "Theirs is a basket catcher where the player scores by catching and banking stars. Ours asks who receives each star (quiet child vs star pupil), with floating risk, black marks that cause sulking, and a window that pulls floaters: the decision is where to give, not just whether to catch. Only the opening catch gesture is shared."},
+ "games_found": [
+  {"name": "Catch a Falling Star", "link": "https://danvox.itch.io/catch-a-falling-star", "one_line_rule": "Catch stars in a basket, avoid ice, bank at the sides."},
+  {"name": "Star Catcher (sodagummy)", "link": "https://sodagummy.itch.io/star-catcher", "one_line_rule": "Star-catching game seen in listing only, not opened."},
+  {"name": "Falling Stars (GamePix)", "link": "https://www.gamepix.com/play/falling-stars", "one_line_rule": "Falling-stars catcher, listing only."},
+  {"name": "Scratch Catch Game", "link": "https://scratch.mit.edu/help/studio/tips/howto/catch-intro", "one_line_rule": "Beginner tutorial for catch-falling-objects games; shows how generic the base rule is."}]}

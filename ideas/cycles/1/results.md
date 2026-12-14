@@ -1,6 +1,6 @@
 # Cycle 1: result (closed 14 Dec 2026)
 
-15 cards -> 120 pitches -> clean-up 115 -> web checks 60 (thin; see below) -> skeptics 44 -> 203 blind comparisons -> 3
+15 cards -> 120 pitches -> clean-up 115 -> web checks 60 (thin; see below; the other 55 were never checked) -> skeptics 44 -> 203 blind comparisons -> 3
 built: Two Hoses (rank 1), Crocodile Line (rank 2), Ride Out (wildcard). **All three toys were killed by the gameplay
 check** (one fix each, then the whole check again; a second fail is a kill, plan rule 11). The shelf stays empty and no
 reel was made (rule 13: never pad).
@@ -29,6 +29,10 @@ published.
 ## Caveats
 - The web checks ran at ~4 searches per pitch (the shared search budget ran out), against the brief's 10-17; every
   checks/P*.json says so. The three built pitches got no deeper re-check: originality evidence for them is thin.
+- **Correction (14 Dec):** only 60 of the 115 clean pitches were ever web-checked: 20 checker batches of the 39 were run
+  before the search budget was spent, and the remaining 55 pitches (the later blind ids) silently never advanced. They
+  were not judged and not dropped: they are unexamined, and stay on the avoid list as plain cycle pitches. Cycle 2 checks
+  every pitch, in waves.
 - Part 2 keeps passing because every toy writes its controls on screen (15/15 and 5/5 viewers right); it has still never
   failed anything.
 - The hoses adapter was rewritten for VERSION 2 by a fresh context; its strong bot is likely weaker than a practised

@@ -1,0 +1,11 @@
+{"id": "P050", "name": "Pinch Scale",
+ "descriptions": {"premise": "pharmacist weighing a child's dose of powder with a spatula on a trembling balance", "rule": "tap to drop powder; each tap shakes the pan and swings the needle; settle on the line", "genre": "one-thumb precision timing / steady-hands game"},
+ "searches": ["game weigh powder spatula tap balance needle pharmacist", "itch.io precision tap weighing scale game dose steady hands", "NOT RUN (budget): Steam pharmacy weighing simulator", "NOT RUN: App Store scale balance powder game", "NOT RUN: Poki/CrazyGames weigh ingredients", "NOT RUN: YouTube apothecary scale minigame", "NOT RUN: itch.io jam balance needle settle"],
+ "closest": [{"name": "Pharmascale", "link": "https://binkey.itch.io/pharmascale", "core_rule": "mix chemicals on a scale to hit a prescription total weight (+-50g) and ingredient ratio; estimating proportions with the mouse", "look": "2D pixel art", "same_rule": false, "same_look": false}],
+ "case_against": "Pharmascale is a pixel-art pharmacy weighing game with a scale and prescriptions, and weighing/pouring minigames are common in cooking and potion games. Its premise and look are close.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Pharmascale", "link": "https://binkey.itch.io/pharmascale", "how_ours_differs": "Pharmascale is about estimating amounts and ratios by mouse; ours is dexterity: each tap shakes the pan and swings the needle, so the decision is big tap versus small settling taps. Different core rule."},
+ "games_found": [{"name": "Pharmascale", "link": "https://binkey.itch.io/pharmascale", "one_line_rule": "Mix chemicals on a scale to hit prescription weight and ratio."},
+  {"name": "Scale Mail", "link": "https://zircus.itch.io/scale-mail", "one_line_rule": "Scale-themed itch.io game seen in results; not opened."},
+  {"name": "Scalin' Scale", "link": "https://myticalcat.itch.io/scalin-scale", "one_line_rule": "Scale-themed itch.io game seen in results; not opened."}]}

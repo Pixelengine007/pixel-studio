@@ -1,0 +1,14 @@
+{"id": "P015", "name": "Pollard",
+ "descriptions": {"premise": "Cut shoots from a pollarded willow for firewood; each cut regrows as two", "rule": "Tap sprouting targets; cutting young gives quick points and twin regrowth, waiting gives a valuable thick pole; neighbours merge and can split the trunk", "genre": "Whack-a-mole with growth / pruning tap arcade"},
+ "searches": ["whack-a-mole game willow pollard shoots cut regrow two", "tap game cut branch grows back as two branches, let thicken for more value, pruning game", "tree pruning whack-a-mole tapping casual game itch.io", "NOT RUN: Steam / Google Play / App Store / Poki / CrazyGames name searches", "NOT RUN: itch.io jam pages for coppice/pruning", "NOT RUN: YouTube gameplay search", "NOT RUN: extra phrasings (hydra heads regrow, coppicing game)"],
+ "closest": [
+  {"name": "Infinite Pruning", "link": "https://devdragonindie.itch.io/infinite-pruning", "core_rule": "Cut as many branches as possible from an endless tree before time runs out or you make a mistake; speeds up", "look": "small automatic saw, skins; art not described", "same_rule": false, "same_look": false},
+  {"name": "Speedy Bonsai", "link": "https://cobrajs.itch.io/speedybonsai", "core_rule": "Accelerate time to grow a bonsai; prune branches to stop them growing, swat flies to sprout new ones; no goal", "look": "sun and moon cycle window; praised aesthetics", "same_rule": false, "same_look": false}],
+ "case_against": "Whack-a-mole is a huge genre and tree-cutting tap games exist (Infinite Pruning). Cut-and-it-multiplies is the hydra/regrow trope, and Speedy Bonsai has prune-versus-grow. The ripe-versus-young decision, merging shoots and trunk-splitting were not found, but the core tapping rule is close to Infinite Pruning's with a new risk layer.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Infinite Pruning", "link": "https://devdragonindie.itch.io/infinite-pruning", "how_ours_differs": "Infinite Pruning is cut-the-branch reflex with mistakes ending the run; ours makes timing of each cut a value and growth trade-off (twins versus thick pole, merging, trunk splitting)."},
+ "games_found": [
+  {"name": "Infinite Pruning", "link": "https://devdragonindie.itch.io/infinite-pruning", "one_line_rule": "Saw branches off an endless tree, speeding up, one mistake ends it"},
+  {"name": "Speedy Bonsai", "link": "https://cobrajs.itch.io/speedybonsai", "one_line_rule": "Prune and swat flies to shape a time-accelerated bonsai, no goal"},
+  {"name": "Hit Tree", "link": "https://apps.apple.com/us/app/hit-tree/id1500799672", "one_line_rule": "iOS tree-hitting app seen in search results only, not opened"}]}

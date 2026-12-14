@@ -1,0 +1,16 @@
+{"id": "P032", "name": "Chipper Tangle",
+ "descriptions": {"premise": "feeding a brash pile of hooked branches into a wood chipper before the truck leaves", "rule": "tap a stick to pull it; everything hooked to it comes along; choose bulk feed vs one-by-one to avoid jams", "genre": "pick-up sticks / tangle-removal puzzle"},
+ "searches": ["game pull branch out of tangled pile into wood chipper pick-up sticks puzzle (run)", "pick-up sticks puzzle game pulling one stick moves connected sticks hooked physics (run)", "wood chipper game branches (not run)", "itch.io / Poki / CrazyGames tangled sticks puzzle (not run)", "Steam / Google Play yard-work or brush-clearing sim (not run)", "YouTube chipper clip games (not run)"],
+ "closest": [
+  {"name": "Sticks HD (Pick-up Sticks / Mikado, iOS)", "link": "https://apps.apple.com/app/id497093488", "core_rule": "Remove sticks one at a time without disturbing the others; points per colour", "look": "Warm wooden board and sticks, minimal UI", "same_rule": false, "same_look": false},
+  {"name": "Pull Sticks (iOS)", "link": "https://apps.apple.com/lr/app/pull-sticks/id893791642", "core_rule": "Not opened; listed in search for pulling sticks from a pile", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "Picking Sticks (itch.io)", "link": "https://henryarkenberg.itch.io/picking-sticks", "core_rule": "Not opened; pick-up-sticks style game", "look": "unknown", "same_rule": false, "same_look": false}],
+ "case_against": "Digital pick-up-sticks and Mikado apps are plentiful, and tangle/pile-removal puzzles exist on phones, so the pile-of-sticks core is well covered. The pitch's drag-everything-hooked mechanic is not the classic rule (classic punishes disturbing neighbours; here the disturbance is the tool), but I only opened one result and did not run the targeted searches for hooked-stick or chipper games, so a closer match may exist.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Sticks HD (Pick-up Sticks)", "link": "https://apps.apple.com/app/id497093488", "how_ours_differs": "Classic rule penalises disturbing other sticks; ours makes the hooked chain the thing you exploit or avoid (fuel vs jams), with a chipper goal, a timer and thorny escalation. Different decisions."},
+ "games_found": [
+  {"name": "Sticks HD", "link": "https://apps.apple.com/app/id497093488", "one_line_rule": "Classic pick-up sticks, remove one without disturbing the rest"},
+  {"name": "Pull Sticks", "link": "https://apps.apple.com/lr/app/pull-sticks/id893791642", "one_line_rule": "Pull sticks from a pile (not opened)"},
+  {"name": "Picking Sticks", "link": "https://henryarkenberg.itch.io/picking-sticks", "one_line_rule": "Pick-up sticks on itch.io (not opened)"},
+  {"name": "Pick-Up All", "link": "https://apps.apple.com/nl/app/pick-up-all/id1004929434", "one_line_rule": "Pick up items (not opened)"}]}

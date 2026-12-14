@@ -1,0 +1,18 @@
+{"id": "P031", "name": "Wedding Soot",
+ "descriptions": {"premise": "a chimney sweep on a rooftop flicking lucky soot at a wedding procession, bride's dress must stay white", "rule": "flick aimed projectiles at moving targets for pay, avoid one protected target, with rain and a deflecting uncle", "genre": "aim and flick / projectile arcade with a do-not-hit target"},
+ "searches": ["game flick soot at wedding procession bride white dress rooftop chimney sweep luck", "flick projectile at passing crowd from rooftop aim wind rain game mobile coins hit targets avoid one character", "chimney sweep game itch.io soot throw guests wedding", "not run: Steam / Poki / CrazyGames / App Store / Google Play site searches", "not run: YouTube and jam page searches", "not run: extra phrasings (water balloon rooftop, prank throwing game, bride groom throwing mobile)"],
+ "closest": [
+  {"name": "Lucky Charm", "link": "https://bee-and-frog.itch.io/lucky-charm", "core_rule": "Chimney sweep day-in-the-life visual novel with short vertical scroller levels; no weddings or soot throwing", "look": "2D, cozy, wholesome", "same_rule": false, "same_look": false},
+  {"name": "Shoot the Crowd", "link": "https://www.gamezebo.com/walkthroughs/shoot-the-crowd-strategy-guide-make-your-arrows-count/", "core_rule": "Aim and shoot at a crowd (guide only, page not opened)", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "Bowmasters-style aim games", "link": "https://toucharcade.com/2018/03/01/bowmasters-cheats-and-hacks-guide-how-to-hit-the-target-every-time/", "core_rule": "Angle and power aiming with wind (guide only)", "look": "unknown", "same_rule": false, "same_look": false}],
+ "case_against": "Aim-and-flick games with wind and moving targets are an old genre (Bowmasters, Wind Archer, arrow and rock slinger games), and a protect-one-target rule is the familiar do-not-hit-the-civilian pattern. A player flicking at a passing crowd makes familiar decisions. The pitch is a theme on that genre, not a new rule.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Lucky Charm", "link": "https://bee-and-frog.itch.io/lucky-charm", "how_ours_differs": "Lucky Charm shares only the chimney-sweep luck theme and is a cozy visual novel. No game was found that throws soot at a wedding. In the aim-and-flick genre the pitch differs by a double-pay-near-the-bride risk choice, soot running through puddles, and an uncle who bats shots back. The twist is modest and the genre search was shallow."},
+ "games_found": [
+  {"name": "Lucky Charm", "link": "https://bee-and-frog.itch.io/lucky-charm", "one_line_rule": "Cozy chimney sweep visual novel with vertical scroller levels, ends at a garden party"},
+  {"name": "Chimney Sweep", "link": "https://rawg.io/games/chimney-sweep", "one_line_rule": "Chimney sweep game (listing only, not opened)"},
+  {"name": "Shoot the Crowd", "link": "https://www.gamezebo.com/walkthroughs/shoot-the-crowd-strategy-guide-make-your-arrows-count/", "one_line_rule": "Aim shots at a crowd (guide only)"},
+  {"name": "Wind Archer", "link": "https://apps.apple.com/tr/app/wind-archer/id6458346877", "one_line_rule": "Archery with wind (listing only)"},
+  {"name": "Rock Slinger", "link": "https://logan-baker.itch.io/rock-slinger", "one_line_rule": "Sling rocks at targets (listing only)"},
+  {"name": "Direct Hit", "link": "https://www.gamepix.com/play/direct-hit", "one_line_rule": "Aiming game (listing only)"}]}

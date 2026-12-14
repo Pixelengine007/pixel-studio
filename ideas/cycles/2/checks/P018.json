@@ -1,0 +1,20 @@
+{"id": "P018", "name": "Sky Stair",
+ "descriptions": {"premise": "Build a staircase into the sky from planks that turn back into branches.", "rule": "Tap on the beat to place each step and climb it; or re-nail an old step before it sprouts; wind drifts the beat.", "genre": "rhythm tap-to-stack climber"},
+ "searches": ["game build staircase into sky planks turn back into branches rhythm tap", "rhythm game tap on beat place platforms climb tower stack steps game", "not run: itch.io 'staircase' 'sprouting' jam search", "not run: Poki/CrazyGames stacker climb", "not run: YouTube rhythm tower builder", "not run: Steam/App Store rhythm platform builder"],
+ "closest": [
+  {"name": "Tap2Build (Frantic Frenzy Games)", "link": "https://franticfrenzygames.itch.io/tap2build", "core_rule": "Tap to place building pieces (title only; page not opened)", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "Staircase of Song", "link": "https://obna.itch.io/staircase-of-song", "core_rule": "Unknown from search title; not opened", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "stair tap", "link": "https://novinity.itch.io/stair-tap", "core_rule": "Tap to climb stairs (title only; not opened)", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "Tower Stacker", "link": "https://onewhisper.itch.io/tower-stacker", "core_rule": "Stack-timing tap (title only; not opened)", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "Music Tower: Tap Tiles", "link": "https://apps.apple.com/app/id1510739277", "core_rule": "Tap tiles to the music, tower theme (title only)", "look": "mobile 3D", "same_rule": false, "same_look": false}],
+ "case_against": "Tap-timed stacking is a huge genre (Tower Stacker, Stack, stair-tap climbers), and rhythm variants with a tower exist (Music Tower). A player tapping on the beat to place a platform makes the same basic decision as these. Pages were not opened, so the match is by title only.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Tower Stacker / stair tap", "link": "https://onewhisper.itch.io/tower-stacker", "how_ours_differs": "Ours adds a decaying structure: old steps sprout and vanish, so the player chooses between going up and going back to re-nail, plus wind-drifting beat. Not verified by opening the pages."},
+ "games_found": [
+  {"name": "Tap2Build", "link": "https://franticfrenzygames.itch.io/tap2build", "one_line_rule": "tap to build (title only)"},
+  {"name": "Staircase of Song", "link": "https://obna.itch.io/staircase-of-song", "one_line_rule": "unknown, not opened"},
+  {"name": "stair tap", "link": "https://novinity.itch.io/stair-tap", "one_line_rule": "tap to climb stairs (title only)"},
+  {"name": "Tower Stacker", "link": "https://onewhisper.itch.io/tower-stacker", "one_line_rule": "stacking timing (title only)"},
+  {"name": "Mountain Climber Stack", "link": "https://callmeconor.itch.io/mountain-climber-stack", "one_line_rule": "stack blocks to climb (title only)"},
+  {"name": "Music Tower: Tap Tiles", "link": "https://apps.apple.com/app/id1510739277", "one_line_rule": "rhythm tap tower (title only)"}]}

@@ -1,0 +1,16 @@
+{"id": "P033", "name": "Dew Steps",
+ "descriptions": {"premise": "sneaking to home base in a dewy garden while a seeker follows your footprints", "rule": "grid-step stealth; prints last three turns; seeker follows fresh prints; water hides prints but slows you", "genre": "turn-based stealth puzzle"},
+ "searches": ["stealth game footprints fade seeker follows your tracks grid turn-based hide and seek garden (run)", "turn-based stealth puzzle footprints trail enemies track you leave tracks that fade (run)", "footprints mechanic game on itch.io / Steam (not run)", "hide and seek tag game phone (not run)", "Ludum Dare / Global Game Jam tracks stealth (not run)"],
+ "closest": [
+  {"name": "Deadly Footprints", "link": "https://rawg.io/games/deadly-footprints", "core_rule": "Every step leaves a trail that leads a killer to you; make false trails, snowshoes hide tracks, cut paths through a hedge maze", "look": "Top-down pixel art, snowy night hedge maze, horror", "same_rule": false, "same_look": false},
+  {"name": "Tricky Tracks", "link": "https://store.steampowered.com/app/2310820/Tricky Tracks", "core_rule": "Not opened; multiplayer hide and seek around tracks", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "NinjaGrid", "link": "https://therycer.itch.io/ninjagrid", "core_rule": "Not opened; grid stealth", "look": "unknown", "same_rule": false, "same_look": false}],
+ "case_against": "Deadly Footprints already builds a whole game on your tracks leading a pursuer to you, with false trails and track-hiding gear, in top-down pixel art. Grid-based turn stealth is also common. The pitch differs by being turn-based on squares with prints that expire in three turns, a trade-off of water (hides prints, slows) and a cheerful garden/hide-and-seek theme rather than horror, but the central idea of a trail-following pursuer is not new.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Deadly Footprints", "link": "https://rawg.io/games/deadly-footprints", "how_ours_differs": "That is real-time horror in a hedge maze; ours is a turn-based grid puzzle with expiring prints (3 turns), sprinkler water as a hide-vs-slow choice, and a seeker that only follows fresh prints. Similar trail-chase idea, different decisions and tone."},
+ "games_found": [
+  {"name": "Deadly Footprints", "link": "https://rawg.io/games/deadly-footprints", "one_line_rule": "Your footprints lead a killer through a snowy hedge maze; lay false trails"},
+  {"name": "Tricky Tracks", "link": "https://store.steampowered.com/app/2310820/Tricky Tracks", "one_line_rule": "Hide and seek multiplayer (not opened)"},
+  {"name": "NinjaGrid", "link": "https://therycer.itch.io/ninjagrid", "one_line_rule": "Grid-based stealth (not opened)"},
+  {"name": "Beneath The City", "link": "https://pcgamer.com/beneath-the-city-a-free-turn-based-stealth-game-inspired-by-thief", "one_line_rule": "Free turn-based stealth game inspired by Thief"}]}

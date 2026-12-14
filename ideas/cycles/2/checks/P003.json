@@ -1,0 +1,19 @@
+{"id": "P003", "name": "Wreath Wheel",
+ "descriptions": {"premise": "a funeral wreath rolls itself downhill through a town chased by crows eating its flowers", "rule": "one-tap hop over obstacles while trading height against shedding flowers; skid on wet cobbles", "genre": "auto-running one-tap obstacle runner"},
+ "searches": ["game rolling wreath downhill hop over obstacles crows funeral", "tap to jump endless runner rolling downhill chased web game itch.io", "not run: itch.io 'wreath'; Steam rolling object runner; Poki/CrazyGames rolling runner; YouTube 'rolling downhill game'; Ludum Dare 'rolling'; App Store 'rolling ball chase'"],
+ "closest": [
+  {"name": "Rolling Downhill", "link": "https://sealdev.itch.io/rolling-downhill", "core_rule": "Avoid obstacles by moving sideways only on a downhill roll; 5 short levels", "look": "low-poly 3D", "same_rule": false, "same_look": false},
+  {"name": "Tire Guy (Demo)", "link": "https://trajan-hickman.itch.io/tire-guy", "core_rule": "rolling tire runner; not opened", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "Downhill to Infinity", "link": "https://rawg.io/games/downhill-to-infinity", "core_rule": "downhill runner; not opened", "look": "unknown", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "One-tap jump runners with a rolling downhill object are very common, and Rolling Downhill shares the downhill-roll-and-avoid premise. The funeral-wreath theme did not turn up as a game, though, and none of the found games has a resource that is lost by jumping and eaten by chasers.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Rolling Downhill", "link": "https://sealdev.itch.io/rolling-downhill", "how_ours_differs": "Rolling Downhill steers sideways to avoid obstacles in low-poly 3D; ours is a side-view one-tap hop where hopping high sheds flowers that feed pursuing crows, bumping costs speed, with a hearse behind. The tap-to-jump runner base is generic; the shed-to-feed-chasers trade carries the twist."},
+ "games_found": [
+  {"name": "Rolling Downhill", "link": "https://sealdev.itch.io/rolling-downhill", "one_line_rule": "Steer sideways to dodge obstacles rolling downhill."},
+  {"name": "Tire Guy (Demo)", "link": "https://trajan-hickman.itch.io/tire-guy", "one_line_rule": "Rolling tire runner (not opened)."},
+  {"name": "Downhill to Infinity", "link": "https://rawg.io/games/downhill-to-infinity", "one_line_rule": "Downhill runner (not opened)."},
+  {"name": "Revolution Wheel", "link": "https://rawg.io/games/revolution-wheel", "one_line_rule": "Wheel-based game (not opened)."},
+  {"name": "A Crow Funeral", "link": "https://timhutchings.itch.io/a-crow-funeral", "one_line_rule": "Crow funeral themed tabletop-style game; unrelated rule (not opened)."}
+ ]}

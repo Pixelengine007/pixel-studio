@@ -1182,3 +1182,4 @@ cycle,id,check,test,result,measure,reason
 1,toy-rideout,gameplay part 3 (round 2),defects,pass,none found (tap-to-restart gated off only in the tool: a note),"fresh reviewer, v2 strips"
 1,toy-rideout,gameplay part 4 (round 2),case against,fail,"safe wins 0.94 vs greedy 0.16, ratio 5.87 >= 3.0; approved builds 0.00/0.99/1.00 so the measure stands",the risky option is dominated; calm ~ noisy is a note (fails approved builds too)
 1,toy-rideout,gameplay check,verdict round 2,KILL,"second fail (round 1 part 1, round 2 part 4)",kill note written
+1,"(55 pitches, batches 21-39)",web check,coverage,not run,the shared search budget was spent after 20 of 39 batches,unexamined: neither kept nor dropped; recorded 14 Dec

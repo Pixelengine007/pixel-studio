@@ -1,0 +1,14 @@
+{"id": "P014", "name": "Torn Awning",
+ "descriptions": {"premise": "Slit a market stall's canvas awning in a gale so it does not blow away while rain pours through", "rule": "Draw cuts into a billowing cloth to vent wind pressure; each cut has a cost (ice melts or customers get wet); gusts change direction", "genre": "Real-time cloth-cutting survival / triage arcade"},
+ "searches": ["game cut slits in canvas awning storm wind rain stall", "game slice cloth sail to release wind pressure before it tears, drag to cut", "arcade game survive storm protect market stall cutting tarp mobile", "NOT RUN: itch.io jam pages for storm/awning", "NOT RUN: Steam / Google Play / App Store / Poki / CrazyGames name searches", "NOT RUN: YouTube gameplay search", "NOT RUN: extra phrasings (venting a sail, tarp in a storm, fish stall)"],
+ "closest": [
+  {"name": "Tear the Cloth", "link": "https://apps.apple.com/us/app/tear-the-cloth/id1481976776", "core_rule": "Cloth physics toy where you tear cloth by dragging (page could not be opened; only the search listing seen)", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "Hurricane Watch", "link": "https://michaeljared.itch.io/hurricane-watch", "core_rule": "5 minutes to build connected barriers on a grid and herd cows into the protected area before a hurricane", "look": "2D top-down browser game", "same_rule": false, "same_look": false}],
+ "case_against": "Cloth-cutting by dragging exists as a toy (Tear the Cloth), and storm-protection games exist (Hurricane Watch). But neither combines cutting a cloth to vent wind with a trade-off over what the rain then ruins. No game found where cutting is the defensive act. Searches were thin: results were mostly real-world awning advice, so absence is weak evidence.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Hurricane Watch", "link": "https://michaeljared.itch.io/hurricane-watch", "how_ours_differs": "Hurricane Watch is grid building and herding against a storm; ours is real-time cutting of one billowing cloth with a where-to-cut trade-off."},
+ "games_found": [
+  {"name": "Tear the Cloth", "link": "https://apps.apple.com/us/app/tear-the-cloth/id1481976776", "one_line_rule": "Tear a cloth by dragging; physics toy (not opened)"},
+  {"name": "Hurricane Watch", "link": "https://michaeljared.itch.io/hurricane-watch", "one_line_rule": "Build barriers and herd cows before a hurricane hits"},
+  {"name": "Tornado Rush", "link": "https://waysneighborgo2.itch.io/tornado-rush", "one_line_rule": "Storm-themed itch game seen in search results only, not opened"}]}

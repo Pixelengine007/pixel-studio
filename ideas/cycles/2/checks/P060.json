@@ -1,0 +1,16 @@
+{"id": "P060", "name": "Salt Line",
+ "descriptions": {"premise": "a frosty market square: salt a safe path for customers to your stall", "rule": "draw lines on icy ground; salt makes a walkable path but slush melts your crates; limited salt refilled by sales", "genre": "path-drawing / shop management puzzle"},
+ "searches": ["game draw salt lines on icy square customers walk to stall slipping", "draw path for customers to walk game shop path drawing pedestrians pathing puzzle mobile", "NOT RUN (budget): itch.io gritting ice path game", "NOT RUN: Poki/CrazyGames draw path to shop", "NOT RUN: Steam winter market salt game", "NOT RUN: YouTube draw path customers mobile"],
+ "closest": [
+  {"name": "Help The Shop", "link": "https://apps.apple.com/ca/app/help-the-shop/id1636879239", "core_rule": "draw a path that guides customers to the shop; more customers, more money", "look": "casual mobile cartoon", "same_rule": true, "same_look": false},
+  {"name": "Shop Flow!", "link": "https://apps.apple.com/cg/app/shop-flow/id1671835790", "core_rule": "shop path/flow app seen in results, not opened", "look": "mobile casual", "same_rule": false, "same_look": false},
+  {"name": "Draw Route.", "link": "https://apps.apple.com/mz/app/draw-route/id1562112736", "core_rule": "draw a route (seen in results, not opened)", "look": "mobile casual", "same_rule": false, "same_look": false}],
+ "case_against": "Help The Shop is the same base action: draw a path so customers reach the shop. The draw-path-for-walkers loop is a mobile staple. Ours adds limited salt, melting crates and a trolley smearing lines, which make drawing a trade-off, but the basic controls and decision (route length vs risk) are close.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Help The Shop", "link": "https://apps.apple.com/ca/app/help-the-shop/id1636879239", "how_ours_differs": "Help The Shop draws a plain path to a shop; ours spends a limited salt sack refilled only by sales, the salt damages your own crates uphill, and a trolley erases lines, so path choice is a resource and risk trade-off."},
+ "games_found": [
+  {"name": "Help The Shop", "link": "https://apps.apple.com/ca/app/help-the-shop/id1636879239", "one_line_rule": "draw a path that guides customers to the shop"},
+  {"name": "Shop Flow!", "link": "https://apps.apple.com/cg/app/shop-flow/id1671835790", "one_line_rule": "shop flow app (seen in results, not opened)"},
+  {"name": "Draw Route.", "link": "https://apps.apple.com/mz/app/draw-route/id1562112736", "one_line_rule": "draw a route (seen in results, not opened)"},
+  {"name": "Draw to Home", "link": "https://www.gamepix.com/play/draw-to-home-draw-the-line", "one_line_rule": "draw the line to get to home (seen in results, not opened)"}]}

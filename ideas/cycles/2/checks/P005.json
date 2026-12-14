@@ -1,0 +1,17 @@
+{"id": "P005", "name": "Gutter Cat",
+ "descriptions": {"premise": "fishmonger hoses blood and scales off the cobbles while a harbour cat follows the scent to the stall", "rule": "draw where hose water runs to steer a scent trail; old puddles dry into scent spots the pursuer follows", "genre": "line-drawing water-flow puzzle with a stealth/lure pursuer"},
+ "searches": ["game draw water flow with hose wash blood away cat follows scent trail", "draw path water flows puzzle game guide water line to drain avoid enemy", "fishmonger stall cat steals fish game itch.io", "NOT RUN (budget): itch.io/Steam/Poki/CrazyGames/App Store/YouTube site searches", "NOT RUN: scent trail stealth game where enemy follows smell", "NOT RUN: hose / pressure washing game with a creature that tracks"],
+ "closest": [
+  {"name": "Hydro Hustle", "link": "https://campfire-games.itch.io/hydro-hustle", "core_rule": "Draw lines to guide water from a pipe into a bucket past fans, flames, snowflakes", "look": "pixel art 2D, Pixel Game Jam 2024", "same_rule": false, "same_look": false},
+  {"name": "Drawing Water (App Store)", "link": "https://apps.apple.com/us/app/drawing-water/id1530877407", "core_rule": "draw to route water (from result title only, not opened)", "look": "unknown", "same_rule": false, "same_look": false}],
+ "case_against": "Drawing a path for water to flow to a goal is a big genre (Hydro Hustle, Doodle River, Fill The Water, Water Draw My Path). A player drawing a line to route water makes the same hand motions. The pitch's difference is that the water is a lure for a pursuing cat and leaves persistent scent spots; no game with a pursuer tracking drawn water trails was found in the three searches. Fishmonger-vs-cat games found are about stealing fish, not drawing water.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Hydro Hustle", "link": "https://campfire-games.itch.io/hydro-hustle", "how_ours_differs": "Hydro Hustle: draw lines to carry water to a bucket past static hazards. Ours uses the water trail as a scent a pursuing cat follows, with old puddles lingering and a second cat later; the decision is where not to send the water. Limited budget: only this page opened for this pitch."},
+ "games_found": [
+  {"name": "Hydro Hustle", "link": "https://campfire-games.itch.io/hydro-hustle", "one_line_rule": "draw lines to guide water into a bucket past hazards"},
+  {"name": "Drawing Water", "link": "https://apps.apple.com/us/app/drawing-water/id1530877407", "one_line_rule": "water-drawing app (not opened)"},
+  {"name": "Doodle River", "link": "https://playgama.com/game/doodle-river", "one_line_rule": "draw rivers for water (not opened)"},
+  {"name": "Drain It", "link": "https://sabinayo.itch.io/drain-it", "one_line_rule": "water drain game on itch.io (not opened)"},
+  {"name": "Fishmonger", "link": "https://alantir333.itch.io/fishmonger", "one_line_rule": "fishmonger game on itch.io (not opened)"},
+  {"name": "Don't Touch My Fish", "link": "https://ritttsu.itch.io/donttouchmyfish", "one_line_rule": "protect fish from a cat-type thief, title only (not opened)"}]}

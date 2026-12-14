@@ -1,0 +1,18 @@
+{"id": "P038", "name": "Gull Scraps",
+ "descriptions": {"premise": "fishmonger on a quay distracts seagulls with fish scraps", "rule": "draw knife line to trim fish, flick scraps as lures to pull gulls off the counter; trade fish value against lure supply", "genre": "casual swipe action / lure-and-defend"},
+ "searches": ["game trim fish flick scraps to distract seagulls stealing fish market stall", "seagull game throw food to lure gulls away steal fish flick distraction mobile", "fishmonger cutting game slice fish swipe customers casual game", "not run: itch.io / Steam / Poki / CrazyGames site searches by premise and rule", "not run: YouTube, Ludum Dare, Global Game Jam, Flashpoint", "not run: 'defend food from birds tower defense' and 'fish stall simulator' phrasings"],
+ "closest": [
+  {"name": "Seagull Swipe", "link": "https://apps.apple.com/ie/app/seagull-swipe/id951817568", "core_rule": "you are the seagull, flying endless-runner style, stealing food and avoiding dangers", "look": "cartoon mobile", "same_rule": false, "same_look": false},
+  {"name": "Fish Cutting!", "link": "https://apps.apple.com/us/app/fish-cutting/id1604744776?l=en", "core_rule": "swipe to cut fish (listing only seen in search; not opened)", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "SushiChop", "link": "https://apps.apple.com/app/id443957324", "core_rule": "chop sushi ingredients by swiping (listing only seen in search; not opened)", "look": "unknown", "same_rule": false, "same_look": false}],
+ "case_against": "Many seagull games exist (Seagull Swipe, Sneaky Seagull, sneaky beak, Raging Gull) and many food-cutting swipe games exist (SushiChop, Fish Cutting!), so both halves of the pitch are familiar. No result seen combines trimming a stock to make lures with defending a counter from gulls. Search was limited to three queries, so a niche itch.io jam game could be missed.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Seagull Swipe", "link": "https://apps.apple.com/ie/app/seagull-swipe/id951817568", "how_ours_differs": "There you are the gull stealing food in a runner; here you are the vendor, and the trim-versus-lure trade-off and flicking scraps to steer gulls is a different decision set."},
+ "games_found": [
+  {"name": "Seagull Swipe", "link": "https://apps.apple.com/ie/app/seagull-swipe/id951817568", "one_line_rule": "play a seagull in an endless runner stealing food"},
+  {"name": "Sneaky Seagull", "link": "https://apps.apple.com/us/app/sneaky-seagull/id6502964719", "one_line_rule": "seagull game (listing seen in search only)"},
+  {"name": "sneaky beak", "link": "https://www.crazygames.com/game/sneaky-beak", "one_line_rule": "seagull game on CrazyGames (seen in search only)"},
+  {"name": "Raging Gull", "link": "https://seva-moodley.itch.io/raging-gull", "one_line_rule": "gull game on itch.io (seen in search only)"},
+  {"name": "SushiChop", "link": "https://apps.apple.com/app/id443957324", "one_line_rule": "swipe to chop sushi food (seen in search only)"},
+  {"name": "Fish Cutting!", "link": "https://apps.apple.com/us/app/fish-cutting/id1604744776?l=en", "one_line_rule": "swipe to cut fish (seen in search only)"}]}

@@ -1,0 +1,19 @@
+{"id": "P056", "name": "Lantern Sweep",
+ "descriptions": {"premise": "night slope in snow, crevasses, lantern reveals counts",
+  "rule": "minesweeper where numbers are only readable inside a movable light; holding light longer reads clearly but weakens snow; drift hides numbers",
+  "genre": "minesweeper variant / logic puzzle"},
+ "searches": ["minesweeper lantern light reveals numbers night snow crevasse game", "minesweeper variant limited visibility numbers only visible in light radius", "minesweeper puzzle game flashlight fog of war mobile", "NOT RUN (budget): itch.io minesweeper light radius jam", "NOT RUN: Steam minesweeper roguelike fog", "NOT RUN: Poki/CrazyGames minesweeper darkness", "NOT RUN: Google Play minesweeper lantern", "NOT RUN: YouTube minesweeper flashlight"],
+ "closest": [
+  {"name": "Minesight", "link": "https://hyphesus.itch.io/minesight", "core_rule": "move a goblin top-down; numbers count nearby mines and detonators; reach the coin", "look": "pixel art, top-down", "same_rule": false, "same_look": false},
+  {"name": "Trapsweeper", "link": "https://celia14.itch.io/trapsweeper", "core_rule": "not opened; minesweeper variant per title and results", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "Cavern Sweeper", "link": "https://hempuli.itch.io/cavern-sweeper/comments", "core_rule": "not opened; minesweeper variant per title", "look": "unknown", "same_rule": false, "same_look": false}],
+ "case_against": "Minesweeper variants are plentiful on itch.io (Minesight, Trapsweeper, Cavern Sweeper, Deminer, Stillwell, Minesweeper: ESCAPE) and one or more may already limit visibility; only Minesight was opened and it adds movement but not a light-gated number reveal. A light-radius reveal is a small twist that someone has likely tried in a jam, unverified.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Minesight", "link": "https://hyphesus.itch.io/minesight", "how_ours_differs": "Minesight lets you walk a hero through a minesweeper field; ours keeps flag/safe taps but gates reading numbers behind a movable light that has a cost (weakened snow) and drifting snow. The light-reading tradeoff was not found in anything opened."},
+ "games_found": [
+  {"name": "Minesight", "link": "https://hyphesus.itch.io/minesight", "one_line_rule": "Walk a goblin on a top-down minesweeper island to the coin."},
+  {"name": "Trapsweeper", "link": "https://celia14.itch.io/trapsweeper", "one_line_rule": "unverified minesweeper variant"},
+  {"name": "Cavern Sweeper", "link": "https://hempuli.itch.io/cavern-sweeper/comments", "one_line_rule": "unverified minesweeper variant"},
+  {"name": "Deminer - Minesweeper Variant", "link": "https://cupc4kez.itch.io/deminer-minesweeper", "one_line_rule": "unverified minesweeper variant"},
+  {"name": "Minesweeper: ESCAPE", "link": "https://dv-gamedev.itch.io/minesweeper-escape", "one_line_rule": "unverified minesweeper variant"}]}
