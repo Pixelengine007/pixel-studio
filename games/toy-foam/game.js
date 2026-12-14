@@ -1,3 +1,4 @@
+// VERSION 2: picture only (no seams in the water, organic foam edge, one 2 px pixel grid for foam, water and every line of text, readable text on plates, no stray gauge marks).
 // Soap Foam (toy, cycle 2): someone poured washing-up liquid in the pool. Swimmers are hidden in the foam and tire on their own.
 // You swipe to blow foam aside (fast swipe = hard: wide and strong but it burns breath, throws spray and startles swimmers;
 // slow swipe = gentle: narrow, cheap, contained) and tap a head to haul that swimmer out (which sheds soap into the foam).
@@ -311,17 +312,13 @@
   function buildBG() {
     const b = HD.Buf(W, H, true);
     b.rect(0, 0, W, H, DECK, 3);
-    for (let y = 0; y < H; y += 24) for (let x = 0; x < W; x += 24) b.rect(x, y, 23, 23, DECK, ((x / 24 + y / 24) & 1) ? 3 : 4);
+    for (let y = 0; y < H; y += 24) for (let x = 0; x < W; x += 24) b.rect(x, y, 24, 24, DECK, ((x / 24 + y / 24) & 1) ? 3 : 4);
     // coping and the pool
     b.rect(PX - 9, PY - 9, PW + 18, PH + 18, 'white', 4); b.rect(PX - 9, PY - 9, PW + 18, 1, 'white', 5); b.rect(PX - 9, PY - 9, 1, PH + 18, 'white', 5); b.rect(PX - 9, PY + PH + 8, PW + 18, 1, 'white', 2); b.rect(PX + PW + 8, PY - 9, 1, PH + 18, 'white', 2);
     b.rect(PX - 2, PY - 2, PW + 4, PH + 4, 'ink', 2);
     b.rect(PX, PY, PW, PH, WATER, 3);
-    for (let x = PX + 54; x < PX + PW; x += 54) b.rect(x, PY, 1, PH, WATER, 2);
-    for (let y = PY + 54; y < PY + PH; y += 54) b.rect(PX, y, PW, 1, WATER, 2);
-    const r = S.rng(7); for (let i = 0; i < 90; i++) { const x = PX + 6 + r() * (PW - 28), y = PY + 4 + r() * (PH - 8); b.rect(Math.round(x), Math.round(y), 8 + Math.round(r() * 8), 1, WATER, 4); }
-    b.rect(PX + PW / 2 - 1, PY + 20, 2, PH - 40, FLOOR, 1);
-    // ladders at the left wall
-    [PY + 60, PY + PH - 90].forEach((ly) => { b.rect(PX - 8, ly, 3, 22, 'rock', 4); b.rect(PX - 2, ly, 3, 22, 'rock', 4); [3, 9, 15].forEach((o2) => b.rect(PX - 8, ly + o2, 9, 2, 'rock', 5)); });
+    // open water: plain, with a few 2 px glints (no grid lines, no centre line)
+    const r = S.rng(7); for (let i = 0; i < 70; i++) { const x = PX + 6 + r() * (PW - 28), y = PY + 4 + r() * (PH - 8); b.rect(Math.round(x / 2) * 2, Math.round(y / 2) * 2, 8 + 2 * Math.round(r() * 4), 2, WATER, 4); }
     // the lifeguard chair on the deck, top left
     const kt = HD.kit(b, 0, 0, 1), id = 1;
     b.line(30, 56, 22, 118, 'white', 3, 3, id); b.line(56, 56, 64, 118, 'white', 3, 3, id); b.line(27, 90, 59, 90, 'white', 3, 2, id); b.line(25, 104, 61, 104, 'white', 3, 2, id);
@@ -331,20 +328,25 @@
     HD.tube(b, 40, 44, 40, 50, 4, 4, 'red', 3, id); b.ell(44, 40, 5, 5.2, 'skin', undefined, id); b.rect(40, 39, 9, 2, 'ink', 1, id); b.rect(46, 45, 1, 5, 'white', 5, 0, 1);
     b.rect(38, 36, 12, 3, 'wood', 2, id); b.line(46, 46, 52, 56, 'gold', 4, 1, id);
     b.outline(id);
-    b.rect(PX - 9, 126, 1, 1, 'white', 5);
     return b;
   }
-  const foamShade = (v) => (px, py, nx, ny) => clamp(HD.lit3(nx, ny) + (v > 0.95 ? 1 : 0), 1, 5);
+  // the foam on a 2 px grid: every blob is built of 2 x 2 blocks, so foam, water glints, text and the rest share one pixel size
+  function blob2(b, cx, cy, rx, ry, ramp, shadeFn, x0, y0, x1, y1, em) {
+    const ri = HD.RI[ramp], R = b.R, S = b.S, E = b.EM, D = b.ID, bcx = Math.round(cx / 2), bcy = Math.round(cy / 2), rbx = Math.max(1, rx / 2), rby = Math.max(1, ry / 2);
+    for (let j = Math.floor(bcy - rby); j <= Math.ceil(bcy + rby); j++) { const ny = (j - bcy) / rby; for (let i = Math.floor(bcx - rbx); i <= Math.ceil(bcx + rbx); i++) {
+      const nx = (i - bcx) / rbx; if (nx * nx + ny * ny > 1) continue; const X = i * 2, Y = j * 2; if (X < x0 || Y < y0 || X + 2 > x1 || Y + 2 > y1) continue;
+      const sh = shadeFn(nx, ny), k = Y * W + X; R[k] = ri; R[k + 1] = ri; R[k + W] = ri; R[k + W + 1] = ri; S[k] = sh; S[k + 1] = sh; S[k + W] = sh; S[k + W + 1] = sh; E[k] = em; E[k + 1] = em; E[k + W] = em; E[k + W + 1] = em; D[k] = 0; D[k + 1] = 0; D[k + W] = 0; D[k + W + 1] = 0; } }
+  }
   function drawFoam(b) {
-    const f = g.foam, hh = HD.hash;
+    const f = g.foam, hh = HD.hash, x0 = PX, y0 = PY, x1 = PX + PW, y1 = PY + PH;
     for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) {
       const v = f[y * GW + x]; if (v < 0.06) continue;
-      const h1 = hh(x * 7.1 + y * 3.3, 5), h2 = hh(y * 5.7 + x * 1.3, 9);
-      const cx = PX + x * C + C / 2 + (h1 - 0.5) * 3, cy = PY + y * C + C / 2 + (h2 - 0.5) * 3 - Math.min(v, 1.7) * 4;
-      if (v < 0.22) { b.ell(cx, cy, 1.4 + v * 7, 1.2 + v * 6, WATER, 4, 0, 1); continue; }
-      const r = 3.3 + Math.min(v, 1.6) * 2.9 + h2 * 1.1;
-      b.ell(cx, cy, r, r * 0.92, FOAM, foamShade(v));
-      if (v > 0.5 && h1 > 0.55) b.rect(Math.round(cx + r * 0.25), Math.round(cy - r * 0.55), 2, 2, FOAM, 5, 0, 1);
+      const h1 = hh(x * 7.1 + y * 3.3, 5), h2 = hh(y * 5.7 + x * 1.3, 9), h3 = hh(x * 2.9 + y * 8.1, 13);
+      const cx = PX + x * C + C / 2 + (h1 - 0.5) * 3, cy = PY + y * C + C / 2 + (h2 - 0.5) * 3 - (Math.min(v, 1.7) * 4 - 3);
+      if (v < 0.22) { blob2(b, cx, cy, 2 + v * 7, 2 + v * 6, WATER, () => 4, x0, y0, x1, y1, 1); continue; }
+      const r = 3.3 + Math.min(v, 1.6) * 2.9 + h2 * 1.1, bonus = (v + (h3 - 0.5) * 0.7) > 0.95 ? 1 : 0;      // the bright step comes and goes cell by cell, so no band has a ruler edge
+      blob2(b, cx, cy, r, r * 0.92, FOAM, (nx, ny) => clamp(HD.lit3(nx, ny) + bonus + 1, 2, 5), x0, y0, x1, y1, 0);
+      if (v > 0.5 && h1 > 0.55) { const hx = Math.round((cx + r * 0.25) / 2) * 2, hy = Math.round((cy - r * 0.55) / 2) * 2; if (hx >= x0 && hy >= y0 && hx + 2 <= x1 && hy + 2 <= y1) b.rect(hx, hy, 2, 2, FOAM, 5, 0, 1); }
     }
   }
   function drawHead(b, s, px, py) {
@@ -375,7 +377,7 @@
     drawFoam(b);
     // jet: nozzle on the left wall and streaks in the lane
     if (g.jet) { const ly = PY + g.jet.lane * C + C / 2, fl = g.jet.flash > 0 && Math.floor(g.t * 8) % 2 === 0;
-      b.rect(PX - 10, ly - 8, 9, 16, 'rock', 4); b.rect(PX - 10, ly - 8, 9, 2, 'rock', 5); b.rect(PX - 3, ly - 4, 3, 8, fl ? 'gold' : 'sp1', 4, 0, 1);
+      b.rect(PX - 10, ly - 8, 10, 16, 'ink', 2); b.rect(PX - 9, ly - 7, 8, 14, 'gold', 3); b.rect(PX - 9, ly - 7, 8, 2, 'gold', 5); b.rect(PX - 3, ly - 4, 3, 8, fl ? 'gold' : 'sp1', 4, 0, 1);
       for (let i = 0; i < 6; i++) { const x = PX + 4 + (((g.t * 130 + i * 56) % (PW - 8))), yy = ly + Math.sin(i * 2.1) * 8; b.rect(Math.round(x), Math.round(yy), 9, 1, 'sp1', 5, 0, 1); } }
     // swimmers
     g.swimmers.forEach((s) => { if (s.state !== 'in') return; if (s.head) drawHead(b, s, s.x, s.y); else if (s.tip) drawTip(b, s); });
@@ -400,33 +402,39 @@
     ctx.imageSmoothingEnabled = false; let dx = 0, dy = 0; if (g.shake > 0) { dx = Math.round((g.rand() - 0.5) * 4) * K; dy = Math.round((g.rand() - 0.5) * 4) * K; }
     ctx.fillStyle = '#0e2a3a'; ctx.fillRect(0, 0, cv.width, cv.height); ctx.drawImage(off, dx, dy, W * K, H * K);
   }
+  // text: the 5 x 7 house font at one size only (2 px a cell), light on a dark plate, aligned to the 2 px grid
+  function tx(b, str, x, y, ramp, align, plate) {
+    str = String(str).toUpperCase(); const w = str.length * 12 - 2; x = Math.round(x / 2) * 2; y = Math.round(y / 2) * 2;
+    const x0 = Math.round((align === 'l' ? x : align === 'r' ? x - w : x - w / 2) / 2) * 2;
+    if (plate) { b.rect(x0 - 4, y - 2, w + 8, 18, 'ink', 1, 0, 1); b.rect(x0 - 4, y - 2, w + 8, 2, 'ink', 3, 0, 1); }
+    HD.btext(b, str, x0, y, ramp, 5, 'l', 2);
+  }
   function drawHud(b) {
-    const T = HD.btext;
-    T(b, String(g.score), 350, 10, 'gold', 5, 'r', 2);
-    T(b, 'IN POOL ' + g.swimmers.filter((s) => s.state === 'in').length + (g.pending.length ? '+' + g.pending.length : ''), 350, 30, 'white', 5, 'r', 1);
+    tx(b, String(g.score), 350, 4, 'gold', 'r', true);
+    tx(b, 'IN POOL ' + g.swimmers.filter((s) => s.state === 'in').length + (g.pending.length ? '+' + g.pending.length : ''), 350, 22, 'white', 'r', true);
     // ten pips: saved, lost, in the pool, not yet in
-    for (let i = 0; i < TOTAL; i++) { const x = 100 + i * 12, y = 52, s = g.swimmers[i];
+    for (let i = 0; i < TOTAL; i++) { const x = 100 + i * 12, y = 14, s = g.swimmers[i];
       const st = s ? s.state : 'later', ramp = st === 'saved' ? 'sp3' : st === 'under' ? 'red' : st === 'in' ? 'sp1' : 'stone';
       b.ell(x, y, 4, 4, ramp, st === 'later' ? 2 : 4, 0, 1); if (st === 'under') { b.line(x - 2, y - 2, x + 2, y + 2, 'white', 5, 1, 0, 1); b.line(x - 2, y + 2, x + 2, y - 2, 'white', 5, 1, 0, 1); } }
-    T(b, 'LOST ' + g.lost + '/' + MAXLOST, 350, 44, g.lost ? 'red' : 'white', g.lost ? 5 : 4, 'r', 1);
-    if (g.t < 9 && !g.over) { T(b, 'SOAP FOAM', 215, 66, 'sp1', 5, 'c', 2); T(b, 'SWIPE: BLOW THE FOAM ASIDE', 215, 84, 'ink', 5, 'c', 1); T(b, 'TAP A HEAD: HAUL IT OUT', 215, 94, 'ink', 5, 'c', 1); }
-    // the breath bar under the pool
-    const bx = 28, by = 586, bw = 304;
-    b.rect(bx - 2, by - 2, bw + 4, 16, 'ink', 1, 0, 1); b.rect(bx, by, bw, 12, 'ink', 3, 0, 1);
-    const fw = Math.round(bw * g.breath / 100); if (fw > 0) b.rect(bx, by, fw, 12, g.lock ? 'red' : 'sp1', 4, 0, 1); if (fw > 0) b.rect(bx, by, fw, 3, g.lock ? 'red' : 'sp1', 5, 0, 1);
-    T(b, g.lock ? 'OUT OF BREATH' : 'BREATH', 180, 590, 'white', 5, 'c', 1);
-    if (g.t < 9 && !g.over) T(b, 'FAST SWIPE: WIDE, COSTS BREATH', 180, 608, 'cream', 5, 'c', 1);
+    tx(b, 'LOST ' + g.lost + '/' + MAXLOST, 350, 40, g.lost ? 'red' : 'white', 'r', true);
+    if (g.t < 9 && !g.over) { tx(b, 'SOAP FOAM', 154, 30, 'sp1', 'c', true); tx(b, 'SWIPE TO BLOW FOAM', 215, 60, 'white', 'c', true); tx(b, 'TAP A HEAD TO HAUL IT', 215, 80, 'white', 'c', true); }
+    // the breath bar under the pool, its label under the bar
+    const bx = 28, by = 576, bw = 304;
+    b.rect(bx - 2, by - 2, bw + 4, 18, 'ink', 1, 0, 1); b.rect(bx, by, bw, 14, 'ink', 3, 0, 1);
+    const fw = Math.round(bw * g.breath / 100); if (fw > 0) b.rect(bx, by, fw, 14, g.lock ? 'red' : 'sp1', 4, 0, 1); if (fw > 0) b.rect(bx, by, fw, 4, g.lock ? 'red' : 'sp1', 5, 0, 1);
+    tx(b, g.lock ? 'OUT OF BREATH' : 'BREATH', 180, 596, g.lock ? 'red' : 'white', 'c', true);
+    if (g.t < 9 && !g.over) tx(b, 'FAST SWIPE COSTS BREATH', 180, 616, 'white', 'c', true);
     // call-out
-    if (g.callT > 0 && g.call && !g.over) T(b, g.call, 180, 150, g.callRamp, 5, 'c', g.call.length > 16 ? 1 : 2);
+    if (g.callT > 0 && g.call && !g.over) tx(b, g.call, 180, 150, g.callRamp, 'c', true);
     if (g.over && g.endT > 0.7) {
       const px = 40, py = 200, pw = 280, ph = 190;
-      b.rect(px, py, pw, ph, 'ink', 1, 0, 1); b.rect(px + 3, py + 3, pw - 6, ph - 6, 'ink', 2, 0, 1); b.rect(px, py, pw, 2, g.won ? 'gold' : 'red', 4, 0, 1); b.rect(px, py + ph - 2, pw, 2, g.won ? 'gold' : 'red', 4, 0, 1);
-      T(b, g.won ? 'ALL ACCOUNTED FOR!' : 'TOO MANY WENT UNDER', 180, py + 16, g.won ? 'gold' : 'red', 5, 'c', 2);
-      T(b, 'SCORE ' + g.score, 180, py + 58, 'white', 5, 'c', 2);
-      T(b, 'HAULED OUT ' + g.rescued + ' OF ' + TOTAL, 180, py + 92, 'sp3', 5, 'c', 1);
-      T(b, 'LOST ' + g.lost, 180, py + 108, g.lost ? 'red' : 'white', 5, 'c', 1);
-      T(b, 'FOAM LEVEL ' + (g.step + 1), 180, py + 124, 'sp1', 5, 'c', 1);
-      if (Math.floor(g.t * 2 + g.endT * 2) % 2 === 0 || true) T(b, 'TAP TO TRY AGAIN', 180, py + 156, 'white', 5, 'c', 2);
+      b.rect(px, py, pw, ph, 'ink', 1, 0, 1); b.rect(px + 4, py + 4, pw - 8, ph - 8, 'ink', 2, 0, 1); b.rect(px, py, pw, 4, g.won ? 'gold' : 'red', 4, 0, 1); b.rect(px, py + ph - 4, pw, 4, g.won ? 'gold' : 'red', 4, 0, 1);
+      tx(b, g.won ? 'ALL ACCOUNTED FOR!' : 'TOO MANY WENT UNDER', 180, py + 16, g.won ? 'gold' : 'red', 'c');
+      tx(b, 'SCORE ' + g.score, 180, py + 44, 'white', 'c');
+      tx(b, 'HAULED OUT ' + g.rescued + ' OF ' + TOTAL, 180, py + 72, 'cream', 'c');
+      tx(b, 'LOST ' + g.lost, 180, py + 92, g.lost ? 'red' : 'white', 'c');
+      tx(b, 'FOAM LEVEL ' + (g.step + 1), 180, py + 112, 'sp1', 'c');
+      tx(b, 'TAP TO TRY AGAIN', 180, py + 154, 'gold', 'c');
     }
   }
 

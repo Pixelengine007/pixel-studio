@@ -78,5 +78,25 @@
  "v40": {
   "game": "toy-driftprobe (VERSION 2)",
   "persona": "a security guard"
+ },
+ "v41": {
+  "game": "toy-foam (VERSION 2)",
+  "persona": "a butcher"
+ },
+ "v42": {
+  "game": "toy-foam (VERSION 2)",
+  "persona": "a hotel receptionist"
+ },
+ "v43": {
+  "game": "toy-foam (VERSION 2)",
+  "persona": "a van mechanic"
+ },
+ "v44": {
+  "game": "toy-foam (VERSION 2)",
+  "persona": "a librarian"
+ },
+ "v45": {
+  "game": "toy-foam (VERSION 2)",
+  "persona": "a scaffolder"
  }
 }

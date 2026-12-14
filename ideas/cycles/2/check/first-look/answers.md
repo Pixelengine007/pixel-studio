@@ -45,3 +45,8 @@ seconds never show a sheep under the snow, so the freed sheep walking to the fol
 | v39 | yes | yes | "probing the spots where the buried sheep are" |
 | v40 | yes | yes | |
 The inversion is gone: no viewer reads the holes as hazards; all five name probing for buried sheep.
+
+## toy-foam VERSION 2 (viewers v41-v45, after the defect fix; part 2 re-run as part of the whole-check re-run) — PASS, 5 of 5
+All five name the control (swipe to blow foam aside, tap a head to haul) and the goal (find the swimmers hidden
+under the foam, haul them out; breath and the 0/2 lost counter read right). v45 briefly calls the foam "snowy
+white field" but still reads the game right.

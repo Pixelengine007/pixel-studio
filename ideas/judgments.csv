@@ -1933,3 +1933,6 @@ cycle,id,check,test,result,measure,reason
 2,toy-chipper,gameplay part 4 (case against),M2 losing common,pass,lost 0.275 (confirms if >0.5); note-only anyway: fistfight-v8 would also confirm,
 2,toy-chipper,gameplay part 4 (case against),M3 one move kind,pass,"top kind share 0.801 (confirms if >0.90); feed 5514, cut 761, lift rest",closest to its line: play is mostly feeding
 2,toy-chipper,gameplay check,verdict,PASSED THE CHECKS,parts 1-4 all pass (part 1 after one fix),"fix list before the reel: D9 end-panel text, hint overlap, D5 bin box label"
+2,toy-foam,"gameplay part 1 (round 2, after one fix)",all gates,pass,"identical numbers to round 1 (strong 1120.3, noisy 513.2, random 2.4): the fix was picture-only","verified by me at 200 rounds, 0 crashed"
+2,toy-foam,gameplay part 2 (round 2),control+goal,pass,5 of 5 viewers (v41-v45),
+2,toy-foam,gameplay part 3 (round 2),rows D1-D10,pass,1 defect: D9 (end headline ALL ACCOUNTED FOR! contradicts HAULED OUT 9 OF 10 / LOST 1),"D9 is a fix-list row (setup rule): fixed before the reel, does not fail the toy; D2/D4/D5 confirmed gone"
