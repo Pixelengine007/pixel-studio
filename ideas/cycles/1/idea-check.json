@@ -22,7 +22,21 @@
    }
   },
   "fails": [],
-  "verdict": "keep"
+  "verdict": "keep",
+  "comparison": {
+   "comparisons": 9,
+   "wins": 3,
+   "agreed": 4,
+   "personas": [
+    "a forklift driver in a warehouse",
+    "a librarian",
+    "a night-shift nurse",
+    "a retired teacher who does jigsaws",
+    "a roofer",
+    "a theatre stagehand"
+   ],
+   "share": 0.333
+  }
  },
  "c1-11-p6": {
   "blind": "P003",
@@ -49,7 +63,23 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 10,
+   "wins": 4,
+   "agreed": 8,
+   "personas": [
+    "a chimney sweep",
+    "a dairy farmer",
+    "a forklift driver in a warehouse",
+    "a librarian",
+    "a retired teacher who does jigsaws",
+    "a school crossing guard",
+    "a teenager at a skate park",
+    "an amateur goalkeeper"
+   ],
+   "share": 0.4
+  }
  },
  "c1-11-p5": {
   "blind": "P004",
@@ -104,7 +134,21 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 10,
+   "wins": 4,
+   "agreed": 6,
+   "personas": [
+    "a butcher",
+    "a chimney sweep",
+    "a librarian",
+    "a retired teacher who does jigsaws",
+    "a roofer",
+    "a theatre stagehand"
+   ],
+   "share": 0.4
+  }
  },
  "c1-10-p5": {
   "blind": "P006",
@@ -131,7 +175,21 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 9,
+   "wins": 3,
+   "agreed": 7,
+   "personas": [
+    "a dairy farmer",
+    "a forklift driver in a warehouse",
+    "a school crossing guard",
+    "a teenager at a skate park",
+    "a theatre stagehand",
+    "an amateur goalkeeper"
+   ],
+   "share": 0.333
+  }
  },
  "c1-06-p1": {
   "blind": "P007",
@@ -158,7 +216,20 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 10,
+   "wins": 3,
+   "agreed": 6,
+   "personas": [
+    "a chimney sweep",
+    "a dairy farmer",
+    "a forklift driver in a warehouse",
+    "a theatre stagehand",
+    "an amateur goalkeeper"
+   ],
+   "share": 0.3
+  }
  },
  "c1-06-p6": {
   "blind": "P008",
@@ -213,7 +284,22 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 10,
+   "wins": 5,
+   "agreed": 5,
+   "personas": [
+    "a butcher",
+    "a dairy farmer",
+    "a forklift driver in a warehouse",
+    "a librarian",
+    "a retired teacher who does jigsaws",
+    "a roofer",
+    "a theatre stagehand"
+   ],
+   "share": 0.5
+  }
  },
  "c1-12-p2": {
   "blind": "P010",
@@ -240,7 +326,21 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 9,
+   "wins": 2,
+   "agreed": 5,
+   "personas": [
+    "a beekeeper",
+    "a forklift driver in a warehouse",
+    "a librarian",
+    "a teenager at a skate park",
+    "a theatre stagehand",
+    "an amateur goalkeeper"
+   ],
+   "share": 0.222
+  }
  },
  "c1-10-p8": {
   "blind": "P011",
@@ -267,7 +367,22 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 10,
+   "wins": 2,
+   "agreed": 9,
+   "personas": [
+    "a butcher",
+    "a chimney sweep",
+    "a forklift driver in a warehouse",
+    "a night-shift nurse",
+    "a roofer",
+    "a teenager at a skate park",
+    "a theatre stagehand"
+   ],
+   "share": 0.2
+  }
  },
  "c1-03-p5": {
   "blind": "P013",
@@ -294,7 +409,20 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 8,
+   "wins": 5,
+   "agreed": 8,
+   "personas": [
+    "a beekeeper",
+    "a chimney sweep",
+    "a night-shift nurse",
+    "a school crossing guard",
+    "an amateur goalkeeper"
+   ],
+   "share": 0.625
+  }
  },
  "c1-07-p8": {
   "blind": "P014",
@@ -349,7 +477,20 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 10,
+   "wins": 4,
+   "agreed": 5,
+   "personas": [
+    "a dairy farmer",
+    "a librarian",
+    "a school crossing guard",
+    "a theatre stagehand",
+    "an amateur goalkeeper"
+   ],
+   "share": 0.4
+  }
  },
  "c1-15-p8": {
   "blind": "P016",
@@ -376,7 +517,22 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 10,
+   "wins": 4,
+   "agreed": 7,
+   "personas": [
+    "a forklift driver in a warehouse",
+    "a librarian",
+    "a retired teacher who does jigsaws",
+    "a roofer",
+    "a school crossing guard",
+    "a theatre stagehand",
+    "an amateur goalkeeper"
+   ],
+   "share": 0.4
+  }
  },
  "c1-12-p1": {
   "blind": "P017",
@@ -429,7 +585,23 @@
    }
   },
   "fails": [],
-  "verdict": "keep"
+  "verdict": "keep",
+  "comparison": {
+   "comparisons": 10,
+   "wins": 5,
+   "agreed": 7,
+   "personas": [
+    "a butcher",
+    "a dairy farmer",
+    "a librarian",
+    "a night-shift nurse",
+    "a roofer",
+    "a school crossing guard",
+    "a teenager at a skate park",
+    "an amateur goalkeeper"
+   ],
+   "share": 0.5
+  }
  },
  "c1-13-p5": {
   "blind": "P019",
@@ -456,7 +628,19 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 9,
+   "wins": 3,
+   "agreed": 6,
+   "personas": [
+    "a beekeeper",
+    "a retired teacher who does jigsaws",
+    "a theatre stagehand",
+    "an amateur goalkeeper"
+   ],
+   "share": 0.333
+  }
  },
  "c1-07-p3": {
   "blind": "P020",
@@ -483,7 +667,21 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 10,
+   "wins": 0,
+   "agreed": 6,
+   "personas": [
+    "a beekeeper",
+    "a chimney sweep",
+    "a retired teacher who does jigsaws",
+    "a roofer",
+    "a theatre stagehand",
+    "an amateur goalkeeper"
+   ],
+   "share": 0.0
+  }
  },
  "c1-05-p1": {
   "blind": "P021",
@@ -510,7 +708,20 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 10,
+   "wins": 1,
+   "agreed": 6,
+   "personas": [
+    "a beekeeper",
+    "a night-shift nurse",
+    "a roofer",
+    "a school crossing guard",
+    "a theatre stagehand"
+   ],
+   "share": 0.1
+  }
  },
  "c1-05-p4": {
   "blind": "P022",
@@ -537,7 +748,21 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 10,
+   "wins": 4,
+   "agreed": 6,
+   "personas": [
+    "a butcher",
+    "a dairy farmer",
+    "a forklift driver in a warehouse",
+    "a night-shift nurse",
+    "a retired teacher who does jigsaws",
+    "a theatre stagehand"
+   ],
+   "share": 0.4
+  }
  },
  "c1-03-p6": {
   "blind": "P023",
@@ -564,7 +789,19 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 8,
+   "wins": 0,
+   "agreed": 3,
+   "personas": [
+    "a beekeeper",
+    "a butcher",
+    "a librarian",
+    "a theatre stagehand"
+   ],
+   "share": 0.0
+  }
  },
  "c1-05-p2": {
   "blind": "P024",
@@ -591,7 +828,22 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 10,
+   "wins": 10,
+   "agreed": 10,
+   "personas": [
+    "a dairy farmer",
+    "a night-shift nurse",
+    "a roofer",
+    "a school crossing guard",
+    "a teenager at a skate park",
+    "a theatre stagehand",
+    "an amateur goalkeeper"
+   ],
+   "share": 1.0
+  }
  },
  "c1-14-p2": {
   "blind": "P025",
@@ -618,7 +870,21 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 7,
+   "wins": 3,
+   "agreed": 4,
+   "personas": [
+    "a beekeeper",
+    "a butcher",
+    "a librarian",
+    "a roofer",
+    "a teenager at a skate park",
+    "an amateur goalkeeper"
+   ],
+   "share": 0.429
+  }
  },
  "c1-06-p5": {
   "blind": "P026",
@@ -673,7 +939,22 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 10,
+   "wins": 3,
+   "agreed": 8,
+   "personas": [
+    "a beekeeper",
+    "a butcher",
+    "a chimney sweep",
+    "a librarian",
+    "a school crossing guard",
+    "a theatre stagehand",
+    "an amateur goalkeeper"
+   ],
+   "share": 0.3
+  }
  },
  "c1-07-p7": {
   "blind": "P028",
@@ -728,7 +1009,23 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 8,
+   "wins": 2,
+   "agreed": 4,
+   "personas": [
+    "a dairy farmer",
+    "a forklift driver in a warehouse",
+    "a retired teacher who does jigsaws",
+    "a roofer",
+    "a school crossing guard",
+    "a teenager at a skate park",
+    "a theatre stagehand",
+    "an amateur goalkeeper"
+   ],
+   "share": 0.25
+  }
  },
  "c1-13-p7": {
   "blind": "P030",
@@ -783,7 +1080,20 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 10,
+   "wins": 5,
+   "agreed": 8,
+   "personas": [
+    "a beekeeper",
+    "a butcher",
+    "a teenager at a skate park",
+    "a theatre stagehand",
+    "an amateur goalkeeper"
+   ],
+   "share": 0.5
+  }
  },
  "c1-08-p6": {
   "blind": "P032",
@@ -838,7 +1148,22 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 7,
+   "wins": 2,
+   "agreed": 5,
+   "personas": [
+    "a dairy farmer",
+    "a librarian",
+    "a night-shift nurse",
+    "a retired teacher who does jigsaws",
+    "a roofer",
+    "a theatre stagehand",
+    "an amateur goalkeeper"
+   ],
+   "share": 0.286
+  }
  },
  "c1-06-p4": {
   "blind": "P034",
@@ -893,7 +1218,20 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 8,
+   "wins": 2,
+   "agreed": 5,
+   "personas": [
+    "a beekeeper",
+    "a dairy farmer",
+    "a librarian",
+    "a theatre stagehand",
+    "an amateur goalkeeper"
+   ],
+   "share": 0.25
+  }
  },
  "c1-01-p4": {
   "blind": "P036",
@@ -918,7 +1256,22 @@
    }
   },
   "fails": [],
-  "verdict": "keep"
+  "verdict": "keep",
+  "comparison": {
+   "comparisons": 9,
+   "wins": 5,
+   "agreed": 9,
+   "personas": [
+    "a butcher",
+    "a chimney sweep",
+    "a night-shift nurse",
+    "a school crossing guard",
+    "a teenager at a skate park",
+    "a theatre stagehand",
+    "an amateur goalkeeper"
+   ],
+   "share": 0.556
+  }
  },
  "c1-09-p2": {
   "blind": "P037",
@@ -945,7 +1298,23 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 10,
+   "wins": 5,
+   "agreed": 8,
+   "personas": [
+    "a beekeeper",
+    "a butcher",
+    "a chimney sweep",
+    "a dairy farmer",
+    "a roofer",
+    "a school crossing guard",
+    "a theatre stagehand",
+    "an amateur goalkeeper"
+   ],
+   "share": 0.5
+  }
  },
  "c1-13-p4": {
   "blind": "P038",
@@ -972,7 +1341,21 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 9,
+   "wins": 1,
+   "agreed": 6,
+   "personas": [
+    "a chimney sweep",
+    "a forklift driver in a warehouse",
+    "a retired teacher who does jigsaws",
+    "a school crossing guard",
+    "a theatre stagehand",
+    "an amateur goalkeeper"
+   ],
+   "share": 0.111
+  }
  },
  "c1-13-p2": {
   "blind": "P039",
@@ -1027,7 +1410,22 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 8,
+   "wins": 7,
+   "agreed": 7,
+   "personas": [
+    "a chimney sweep",
+    "a dairy farmer",
+    "a forklift driver in a warehouse",
+    "a school crossing guard",
+    "a teenager at a skate park",
+    "a theatre stagehand",
+    "an amateur goalkeeper"
+   ],
+   "share": 0.875
+  }
  },
  "c1-05-p5": {
   "blind": "P041",
@@ -1110,7 +1508,22 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 10,
+   "wins": 5,
+   "agreed": 8,
+   "personas": [
+    "a beekeeper",
+    "a butcher",
+    "a chimney sweep",
+    "a dairy farmer",
+    "a teenager at a skate park",
+    "a theatre stagehand",
+    "an amateur goalkeeper"
+   ],
+   "share": 0.5
+  }
  },
  "c1-02-p7": {
   "blind": "P044",
@@ -1137,7 +1550,21 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 7,
+   "wins": 5,
+   "agreed": 6,
+   "personas": [
+    "a dairy farmer",
+    "a librarian",
+    "a retired teacher who does jigsaws",
+    "a school crossing guard",
+    "a theatre stagehand",
+    "an amateur goalkeeper"
+   ],
+   "share": 0.714
+  }
  },
  "c1-04-p2": {
   "blind": "P045",
@@ -1164,7 +1591,21 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 10,
+   "wins": 2,
+   "agreed": 5,
+   "personas": [
+    "a butcher",
+    "a roofer",
+    "a school crossing guard",
+    "a teenager at a skate park",
+    "a theatre stagehand",
+    "an amateur goalkeeper"
+   ],
+   "share": 0.2
+  }
  },
  "c1-14-p3": {
   "blind": "P046",
@@ -1191,7 +1632,22 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 10,
+   "wins": 6,
+   "agreed": 8,
+   "personas": [
+    "a beekeeper",
+    "a butcher",
+    "a dairy farmer",
+    "a librarian",
+    "a night-shift nurse",
+    "a roofer",
+    "a theatre stagehand"
+   ],
+   "share": 0.6
+  }
  },
  "c1-08-p1": {
   "blind": "P047",
@@ -1218,7 +1674,21 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 9,
+   "wins": 4,
+   "agreed": 7,
+   "personas": [
+    "a dairy farmer",
+    "a forklift driver in a warehouse",
+    "a night-shift nurse",
+    "a roofer",
+    "a teenager at a skate park",
+    "a theatre stagehand"
+   ],
+   "share": 0.444
+  }
  },
  "c1-15-p3": {
   "blind": "P048",
@@ -1245,7 +1715,22 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 9,
+   "wins": 0,
+   "agreed": 5,
+   "personas": [
+    "a beekeeper",
+    "a chimney sweep",
+    "a forklift driver in a warehouse",
+    "a retired teacher who does jigsaws",
+    "a roofer",
+    "a theatre stagehand",
+    "an amateur goalkeeper"
+   ],
+   "share": 0.0
+  }
  },
  "c1-07-p5": {
   "blind": "P049",
@@ -1272,7 +1757,22 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 9,
+   "wins": 1,
+   "agreed": 7,
+   "personas": [
+    "a chimney sweep",
+    "a forklift driver in a warehouse",
+    "a night-shift nurse",
+    "a retired teacher who does jigsaws",
+    "a school crossing guard",
+    "a teenager at a skate park",
+    "a theatre stagehand"
+   ],
+   "share": 0.111
+  }
  },
  "c1-01-p7": {
   "blind": "P050",
@@ -1299,7 +1799,18 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 8,
+   "wins": 3,
+   "agreed": 4,
+   "personas": [
+    "a teenager at a skate park",
+    "a theatre stagehand",
+    "an amateur goalkeeper"
+   ],
+   "share": 0.375
+  }
  },
  "c1-01-p8": {
   "blind": "P051",
@@ -1354,7 +1865,22 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 10,
+   "wins": 2,
+   "agreed": 7,
+   "personas": [
+    "a chimney sweep",
+    "a forklift driver in a warehouse",
+    "a librarian",
+    "a night-shift nurse",
+    "a teenager at a skate park",
+    "a theatre stagehand",
+    "an amateur goalkeeper"
+   ],
+   "share": 0.2
+  }
  },
  "c1-08-p4": {
   "blind": "P053",
@@ -1409,7 +1935,21 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 10,
+   "wins": 0,
+   "agreed": 7,
+   "personas": [
+    "a butcher",
+    "a chimney sweep",
+    "a dairy farmer",
+    "a forklift driver in a warehouse",
+    "a theatre stagehand",
+    "an amateur goalkeeper"
+   ],
+   "share": 0.0
+  }
  },
  "c1-02-p5": {
   "blind": "P055",
@@ -1436,7 +1976,18 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 7,
+   "wins": 3,
+   "agreed": 5,
+   "personas": [
+    "a retired teacher who does jigsaws",
+    "a school crossing guard",
+    "a theatre stagehand"
+   ],
+   "share": 0.429
+  }
  },
  "c1-07-p1": {
   "blind": "P056",
@@ -1491,7 +2042,23 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 10,
+   "wins": 1,
+   "agreed": 4,
+   "personas": [
+    "a butcher",
+    "a chimney sweep",
+    "a forklift driver in a warehouse",
+    "a librarian",
+    "a night-shift nurse",
+    "a retired teacher who does jigsaws",
+    "a theatre stagehand",
+    "an amateur goalkeeper"
+   ],
+   "share": 0.1
+  }
  },
  "c1-04-p3": {
   "blind": "P058",
@@ -1546,7 +2113,21 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 10,
+   "wins": 3,
+   "agreed": 5,
+   "personas": [
+    "a chimney sweep",
+    "a forklift driver in a warehouse",
+    "a night-shift nurse",
+    "a school crossing guard",
+    "a theatre stagehand",
+    "an amateur goalkeeper"
+   ],
+   "share": 0.3
+  }
  },
  "c1-02-p6": {
   "blind": "P061",
@@ -1573,7 +2154,21 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 10,
+   "wins": 5,
+   "agreed": 8,
+   "personas": [
+    "a butcher",
+    "a dairy farmer",
+    "a retired teacher who does jigsaws",
+    "a teenager at a skate park",
+    "a theatre stagehand",
+    "an amateur goalkeeper"
+   ],
+   "share": 0.5
+  }
  },
  "c1-03-p2": {
   "blind": "P062",
@@ -1598,7 +2193,23 @@
    }
   },
   "fails": [],
-  "verdict": "keep"
+  "verdict": "keep",
+  "comparison": {
+   "comparisons": 10,
+   "wins": 1,
+   "agreed": 7,
+   "personas": [
+    "a beekeeper",
+    "a dairy farmer",
+    "a forklift driver in a warehouse",
+    "a librarian",
+    "a retired teacher who does jigsaws",
+    "a roofer",
+    "a theatre stagehand",
+    "an amateur goalkeeper"
+   ],
+   "share": 0.1
+  }
  },
  "c1-13-p8": {
   "blind": "P063",
@@ -1625,6 +2236,22 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 9,
+   "wins": 0,
+   "agreed": 5,
+   "personas": [
+    "a butcher",
+    "a chimney sweep",
+    "a dairy farmer",
+    "a forklift driver in a warehouse",
+    "a school crossing guard",
+    "a teenager at a skate park",
+    "a theatre stagehand",
+    "an amateur goalkeeper"
+   ],
+   "share": 0.0
+  }
  }
 }

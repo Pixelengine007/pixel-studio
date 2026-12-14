@@ -1,6 +1,6 @@
 # Idea loop: state
 
-**Cycle:** 1. **Current step:** 4, web check of the 115 pitches left after clean-up (`cycles/1/cleanup.md`). Next:
+**Cycle:** 1. **Current step:** 7, build the 3 toys of `cycles/1/picks.md` (Two Hoses, Crocodile Line, Ride Out the wildcard); builders are fresh contexts with `ideas/briefs/toy-builder.md`. Then step 8, the gameplay check.
 `python3 tools/ideas/judging.py 1 web-in`, checkers per `ideas/briefs/web-check.md`, then `judging.py 1 web-out`.
 Done: step 1 (`cycles/1/cards.json`), step 2 (`cycles/1/raw.jsonl`, 120 pitches), step 3 (115 left).
 
