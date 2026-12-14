@@ -1157,3 +1157,9 @@ cycle,id,check,test,result,measure,reason
 1,c1-05-p2,idea check: pick,rank 1,picked,7/7 comparisons won,highest share; kind racing
 1,c1-08-p7,idea check: pick,rank 2,picked,7/8 comparisons won,"next share with a different kind (swing, pull and stretch)"
 1,c1-10-p7,idea check: pick,wildcard,picked,2/5 comparisons won,drawn at random (seed 11001) from the 42 kept
+1,toy-hoses,gameplay part 2,first look,pass,5 of 5 viewers (v01 v05 v06 v10 v11) named control and goal,"graded against truth.md, written first"
+1,toy-hoses,gameplay part 3,defects,pass,D9 only (small text at phone size): on the fix list,"one fresh reviewer per toy; D5 absent, no other row found"
+1,toy-crocodile,gameplay part 2,first look,pass,5 of 5 viewers (v02 v07 v12 v14 v15) named control and goal,"graded against truth.md, written first"
+1,toy-crocodile,gameplay part 3,defects,pass,D9 only (small text at phone size): on the fix list,"one fresh reviewer per toy; D5 absent, no other row found"
+1,toy-rideout,gameplay part 2,first look,pass,5 of 5 viewers (v03 v04 v08 v09 v13) named control and goal,"graded against truth.md, written first"
+1,toy-rideout,gameplay part 3,defects,pass,D9 only (small text at phone size): on the fix list,"one fresh reviewer per toy; D5 absent, no other row found"
