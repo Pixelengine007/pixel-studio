@@ -1,0 +1,17 @@
+{"id": "P035", "name": "Loose Lane",
+ "descriptions": {"premise": "building fences for a young horse cantering loose round a lane", "rule": "while a horse circles, drag poles onto cups to build a fence of the right height; too big too soon and he refuses; direction reversal flips your setup", "genre": "real-time build-the-obstacle management / horse training sim"},
+ "searches": ["game build jumps for a loose horse lunging jump training build fence poles", "itch.io horse loose jumping game place poles cavaletti young horse", "game train a young horse to jump build the course while horse canters free jump game app", "game place jump poles for horse running free in round pen, horse confidence trust height, indie (not run: search budget exhausted)"],
+ "searches_note": "Only 3 searches ran plus 2 page fetches; the shared web search budget ran out before the 10 to 17 the brief asks for. Treat as thinner than required; Steam, Poki, CrazyGames, YouTube not searched.",
+ "closest": [
+  {"name": "Show Jump (bomi)", "link": "https://bomi.itch.io/show-jump", "core_rule": "Ride a course; speed and angle decide refusals and knockdowns.", "look": "arena, 3D-ish, unclear", "same_rule": false, "same_look": false},
+  {"name": "pony jump", "link": "https://pixelopal.itch.io/pony-jump", "core_rule": "Ride a pony, charge jumps, time release over a marker.", "look": "3D prototype", "same_rule": false, "same_look": false},
+  {"name": "Horse World - Show Jumping", "link": "https://apps.apple.com/app/id1162693632", "core_rule": "Ride and jump courses (app store listing, not opened).", "look": "3D mobile", "same_rule": false, "same_look": false}],
+ "case_against": "Many horse jumping games exist, and the page results are all about riding the horse. Real loose-jumping training is common offline. Strongest case: a horse-jump game already covers refusals from a bad approach. But in all found games the player is the rider; none puts the player in the position of building the fence while the horse circles.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Show Jump (bomi)", "link": "https://bomi.itch.io/show-jump", "how_ours_differs": "There you ride and steer the approach. In ours the horse runs itself and you decide what fence to build, how high, and where, against his trust."},
+ "games_found": [
+  {"name": "Show Jump (bomi)", "link": "https://bomi.itch.io/show-jump", "one_line_rule": "Clear courses; speed and angle cause refusals."},
+  {"name": "pony jump", "link": "https://pixelopal.itch.io/pony-jump", "one_line_rule": "Charge and time jumps on a pony."},
+  {"name": "Jumpy Horse", "link": "https://litz13.itch.io/jumpy-horse", "one_line_rule": "Horse jump game (not opened)."},
+  {"name": "Horse World - Show Jumping", "link": "https://apps.apple.com/app/id1162693632", "one_line_rule": "Mobile ride-and-jump courses (not opened)."}]}

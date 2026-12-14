@@ -1,0 +1,17 @@
+{"id": "P056", "name": "Soup Breath",
+ "descriptions": {"premise": "a crouton sailing across a bowl of soup on a giant's breath while his spoon dips", "rule": "steer by dragging, ride visible gust ripples toward a goal while avoiding where a spoon will dip; strong gust middle is fast but risky, edge slow but safe", "genre": "top-down avoidance / wind-riding navigation"},
+ "searches": ["game steer tiny boat on soup ripples giant breath spoon", "itch.io crouton soup boat game wind gusts avoid spoon", "game player blows wind sail leaf or boat across bowl of soup giant eater", "(planned but not run, search budget used up) game tiny boat ride wave pattern on bowl of soup avoid giant spoon Poki CrazyGames", "(planned but not run, search budget used up) Ludum Dare game you are a crouton in soup"],
+ "closest": [
+  {"name": "Blowboat", "link": "https://illogicalapple.itch.io/blowboat", "core_rule": "drag mouse to blow wind that pushes a boat, avoiding sharks and lightning", "look": "pixel art", "same_rule": false, "same_look": false},
+  {"name": "Soup de Journey", "link": "https://patran.itch.io/slicechopsteer", "core_rule": "steer a boat to a destination while cooking soup", "look": "mixed 2D and 3D", "same_rule": false, "same_look": false},
+  {"name": "Sooup", "link": "https://adjacent.itch.io/sooup", "core_rule": "sandbox: poke soup, merge oil bubbles with chopsticks", "look": "cozy Godot", "same_rule": false, "same_look": false}],
+ "case_against": "Wind-driven boat avoidance exists (Blowboat) and soup-themed jam games exist, so both halves are known. In Blowboat the player is the wind; here the player steers a passenger of someone else's wind and reads telegraphed ripples against a spoon-dip threat, which changes decisions. Only three searches ran before the budget ran out; results gave few snippets.",
+ "label": "same rule family, new premise, with a twist that changes decisions (gust strength versus spoon risk, soup skin); evidence limited",
+ "verdict": "keep",
+ "closest_game": {"name": "Blowboat", "link": "https://illogicalapple.itch.io/blowboat", "how_ours_differs": "Wind pushes a boat but the player generates the wind and dodges sharks; ours has the player steer within a giant's breath gusts and a telegraphed spoon hazard in a soup bowl."},
+ "games_found": [
+  {"name": "Blowboat", "link": "https://illogicalapple.itch.io/blowboat", "one_line_rule": "Blow wind with the mouse to push a boat, avoid sharks and lightning."},
+  {"name": "Soup de Journey", "link": "https://patran.itch.io/slicechopsteer", "one_line_rule": "Steer a chef's boat while cooking tomato soup."},
+  {"name": "Sooup", "link": "https://adjacent.itch.io/sooup", "one_line_rule": "Poke and stir leftover soup in a cozy sandbox."},
+  {"name": "Go With The Flow", "link": "https://diffthought.itch.io/go-with-the-flow", "one_line_rule": "Flow-themed jam game (not opened)."},
+  {"name": "Against the Wind", "link": "https://thetruemeccs.itch.io/against-the-wind", "one_line_rule": "Wind-themed game (not opened)."}]}

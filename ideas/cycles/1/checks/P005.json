@@ -1,0 +1,17 @@
+{"id": "P005", "name": "Ride Out",
+ "descriptions": {"premise": "lead a Sunday group bike ride through town, leaving riders to block junctions", "rule": "steer a following pack by swipe, drop followers as blockers at junctions against car traffic, slow to let stragglers catch up", "genre": "crowd-runner / follow-the-leader traffic management"},
+ "searches": ["game lead group bike ride through town block junctions riders follow", "itch.io game bike gang leader traffic blocking junctions pack of kids", "Steam game lead cyclists group ride traffic escort convoy blockers corking", "mobile game escort crowd across traffic leave blockers behind to hold cars, follow the leader swipe"],
+ "closest": [
+  {"name": "Crowd Run!", "link": "https://apps.apple.com/us/app/crowd-run/id1452183037", "core_rule": "Swipe to steer a crowd, gather people, avoid obstacles, lose nobody.", "look": "casual 3D mobile crowd runner (page text gives no visual detail)", "same_rule": false, "same_look": false},
+  {"name": "Dutch Bicycle Mafia", "link": "https://constanze3.itch.io/bicycle-mafia", "core_rule": "Reclaim illegally parked bikes for points; avoid legal ones.", "look": "not described on page", "same_rule": false, "same_look": false},
+  {"name": "Crosswalk Quest: School Safety Patrol", "link": "https://www.roblox.com/games/18220570594", "core_rule": "Roblox crossing-guard game; only seen as a search title, not opened.", "look": "Roblox", "same_rule": false, "same_look": false}],
+ "case_against": "The swipe-steer-a-following-crowd, keep-your-numbers loop is the standard hyper-casual crowd runner (Crowd Run!, Crowd Runners, You are Leader), so the base controls and fantasy of leading many followers exist many times over. Followers who stay behind as a blocking tool are not in those games, and I found no bike-ride or junction-corking game. Only 4 of the planned 10 to 17 searches were run for this pitch because the shared search budget ran out, and Ludum Dare, Global Game Jam, YouTube and Poki or CrazyGames were not searched for it. Treat the result as incomplete.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Crowd Run!", "link": "https://apps.apple.com/us/app/crowd-run/id1452183037", "how_ours_differs": "Crowd Run! has you steer one swarm and collect more people, with nobody left behind. Ride Out spends followers on purpose as traffic blockers, so every junction is a trade between pack size and safe passage. That choice does not exist in the crowd runners."},
+ "games_found": [
+  {"name": "Crowd Run!", "link": "https://apps.apple.com/us/app/crowd-run/id1452183037", "one_line_rule": "Swipe to steer a crowd, collect people, lose none."},
+  {"name": "Crowd Runners", "link": "https://apps.apple.com/gb/app/crowd-runners/id1512206147", "one_line_rule": "Crowd runner; seen in search results only, not opened."},
+  {"name": "You are Leader", "link": "https://apps.apple.com/cg/app/you-are-leader/id1479075209", "one_line_rule": "Lead a following group; seen in search results only, not opened."},
+  {"name": "Dutch Bicycle Mafia", "link": "https://constanze3.itch.io/bicycle-mafia", "one_line_rule": "Pick up illegally parked bikes; avoid legal ones."},
+  {"name": "Crosswalk Quest: School Safety Patrol", "link": "https://www.roblox.com/games/18220570594", "one_line_rule": "Crossing-guard game on Roblox; seen in search results only, not opened."}]}

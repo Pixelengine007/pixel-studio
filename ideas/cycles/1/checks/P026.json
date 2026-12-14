@@ -1,0 +1,19 @@
+{"id": "P026", "name": "Hairline",
+ "descriptions": {"premise": "a living crack in a hall wall racing for the windows, trapped with filler", "rule": "draw lines from edge to edge to enclose and seal the side without the roaming enemy, shrinking its room; unfinished lines are vulnerable", "genre": "Qix / Xonix territory-capture arcade"},
+ "searches": ["game living crack trap it with filler drag line seal area", "Qix style game itch.io crack wall plaster repair fill territory"],
+ "closest": [
+  {"name": "Aquaclaim", "link": "https://runningfox.itch.io/aquaclaim", "core_rule": "capture area by drawing lines out from the border while avoiding enemies; 50 levels", "look": "Xonix/Qix with a modern touch, 2D retro arcade", "same_rule": true, "same_look": false},
+  {"name": "Spectrix", "link": "https://leogames2026.itch.io/spectrix", "core_rule": "draw lines to enclose empty space and claim a required percentage; enemy touching your line loses", "look": "neon on black", "same_rule": true, "same_look": false},
+  {"name": "CuteQix Free", "link": "https://imperfectlinesgames.itch.io/cuteqix", "core_rule": "Qix-style area capture (seen only in search results, not opened)", "look": "cute", "same_rule": true, "same_look": false}
+ ],
+ "case_against": "This is the Qix/Xonix core: draw edge to edge, seal off the side without the enemy, enemy kills your unfinished line. Many itch.io clones exist (Aquaclaim, Spectrix, CuteQix, Spherical Qix, Subdivide and more). The pitch's premise (a living crack, filler) is new. The twists are the long-stroke-stays-wet tradeoff (the crack races along wet filler), forking, pipe-diving and creeping through dry filler. These do change decisions, though Qix already has a slow-vs-fast draw risk tradeoff. CAVEAT: the web search budget ran out after 6 searches in total (2 for this pitch), far below the 10-17 required; Steam, app stores, Poki, YouTube were not searched and a crack-and-filler premise search returned nothing relevant.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Spectrix", "link": "https://leogames2026.itch.io/spectrix", "how_ours_differs": "Spectrix is plain Qix with neon looks; ours has a crack fantasy, wet filler that the enemy travels along, forking, pipe-diving and old seals that stop being safe."},
+ "games_found": [
+  {"name": "Aquaclaim", "link": "https://runningfox.itch.io/aquaclaim", "one_line_rule": "Xonix/Qix-style line drawing to capture area, 50 levels."},
+  {"name": "Spectrix", "link": "https://leogames2026.itch.io/spectrix", "one_line_rule": "Enclose empty space with lines to claim a percentage; touch on your line loses."},
+  {"name": "CuteQix Free", "link": "https://imperfectlinesgames.itch.io/cuteqix", "one_line_rule": "Qix clone (seen in search results only)."},
+  {"name": "Spherical Qix", "link": "https://ilbarbogio.itch.io/spherical-qix", "one_line_rule": "Qix on a sphere (seen in search results only)."},
+  {"name": "Subdivide", "link": "https://itchypaone.itch.io/subdivide", "one_line_rule": "Area-division line-drawing game (seen in search results only)."}
+ ]}

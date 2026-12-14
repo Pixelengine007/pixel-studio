@@ -1,0 +1,23 @@
+{"id": "P046", "name": "Eight Nails",
+ "descriptions": {"premise": "A farrier re-shoeing a horse's hoof that already has old nail holes", "rule": "Drag from a hole to aim the nail's exit angle, release to drive; limited nails, choose placement between strong-but-risky and safe-but-weak, with cracks", "genre": "precision aiming / risk-reward mini-sim"},
+ "searches": [
+  "farrier horseshoe nailing game simulator",
+  "drag aim nail hoof wall game itch.io horse shoeing",
+  "Steam farrier game horse hoof trimming shoeing nails",
+  "Poki OR CrazyGames horse shoeing nail hammer game",
+  "(more searches planned: Google Play farrier, nail-driving precision games, jam pages; not run because the web search budget ran out)"
+ ],
+ "closest": [
+  {"name": "Horse Shoeing (Poki)", "link": "https://poki.com/en/g/horse-shoeing", "core_rule": "Barn sim of mini-games: clean and shoe hooves, brush, ride; hold mouse/touch and follow on-screen instructions", "look": "Cartoon kids' horse-care game", "same_rule": false, "same_look": false},
+  {"name": "Horses of Hoofprint Bay (Demo)", "link": "https://store.steampowered.com/app/4335510", "core_rule": "Barn management and horse care; hoofpick only a grooming tool, no farrier mechanic", "look": "Hand-drawn 2D point-and-click", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Horse shoeing exists as a premise in browser kids' games (Poki Horse Shoeing and many mirrors), so someone could say the idea is taken. But those are shallow follow-the-prompt mini-games inside horse-care sims, not a nail-placement risk game with limited nails, old holes, a quick, and cracks. I found no game with the drag-to-aim-exit-angle rule. Search coverage was limited (4 searches plus 2 page opens) because the web search budget ran out; I did not check farrier sims on Google Play or Steam thoroughly.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Horse Shoeing (Poki)", "link": "https://poki.com/en/g/horse-shoeing", "how_ours_differs": "Poki's is a horse-care mini-game collection driven by on-screen prompts. Ours is a single precision-risk game: choose where each of eight nails exits the hoof wall around old holes, near the quick, with cracks and a twitching horse, and six must hold."},
+ "games_found": [
+  {"name": "Horse Shoeing (Poki)", "link": "https://poki.com/en/g/horse-shoeing", "one_line_rule": "Hold and follow prompts through horse-care mini-games including shoeing."},
+  {"name": "Horses of Hoofprint Bay Demo", "link": "https://store.steampowered.com/app/4335510", "one_line_rule": "Barn management and horse care with grooming, no farrier mechanic."},
+  {"name": "Horse Shoeing mirrors (watchdocumentariesgames, gitlab mirrors)", "link": "https://watchdocumentariesgames.github.io/horse-shoeing.html", "one_line_rule": "Mirror copies of the Poki horse shoeing game."},
+  {"name": "Horse Shoeing Game guide (whisperofthehouse)", "link": "https://www.whisperofthehouse.com/play-online/horseshoeing", "one_line_rule": "Guide page for a farrier and care simulation game (seen in search results, not opened)."}
+ ]}

@@ -1,0 +1,18 @@
+{"id": "P058", "name": "Panettone Rack",
+ "descriptions": {"premise": "Hanging hot panettone upside down on a cooling rack with too few skewers", "rule": "Drag items into limited slots, choose 1 or 2 supports per item with stability trade-off, drafts swing hanging items", "genre": "slot-allocation time management with light physics"},
+ "searches": ["game hang panettone upside down rack skewers", "itch.io bakery game hang cakes rack physics swinging drag from oven", "panettone game itch.io OR steam OR poki baking Christmas", "NOTE: web search budget ran out after these three for this pitch; YouTube, Poki, CrazyGames, Google Play, App Store, jam-page and Flashpoint searches were not run, so this check is thin"],
+ "closest": [
+  {"name": "Baker Simulator", "link": "https://itch.io/games/html5/tag-baking", "core_rule": "Bake a loaf of country bread by hand, judging each stage yourself (from the itch baking tag listing; not opened separately)", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "Bake a cake", "link": "https://krandris.itch.io/bake-a-cake", "core_rule": "Baking game from search results; not opened", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "Seu Antonio's Bakery", "link": "https://barilli.itch.io/seu-antonios-bakery", "core_rule": "Bakery game from search results; not opened", "look": "unknown", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Generic bakery time-management games (take items from an oven, place on counters or racks) are plentiful, and the slot-allocation decision (few slots, more items than space) is a standard management rule. Panettone-specific results were only real-world baking pages (hanging racks and skewers), no game. The rule-level overlap is plausible but I could not confirm any specific game with limited hanging slots, two-skewer stability trade-offs and drafts. Coverage was limited by a tool search budget.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Baker Simulator", "link": "https://itch.io/games/html5/tag-baking", "how_ours_differs": "Baker-themed games found are about making the bread or cake; none found about hanging hot bakes on a scarce rack with a one-or-two-skewer stability choice."},
+ "games_found": [
+  {"name": "Baker Simulator", "link": "https://itch.io/games/html5/tag-baking", "one_line_rule": "Bake a loaf of country bread by hand, stage by stage."},
+  {"name": "Patisserie Studio: Super Custom Cozy Cake Simulator", "link": "https://itch.io/games/html5/tag-baking", "one_line_rule": "Mix, bake, frost and slice custom cakes."},
+  {"name": "Bake a cake", "link": "https://krandris.itch.io/bake-a-cake", "one_line_rule": "Baking game; rules not opened."},
+  {"name": "Seu Antonio's Bakery", "link": "https://barilli.itch.io/seu-antonios-bakery", "one_line_rule": "Bakery game; rules not opened."}
+ ]}

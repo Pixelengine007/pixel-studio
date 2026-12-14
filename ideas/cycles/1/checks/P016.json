@@ -1,0 +1,16 @@
+{"id": "P016", "name": "Open Skylight",
+ "descriptions": {"premise": "animal clinic where healing makes animals weightless so cured patients float off through a skylight", "rule": "triage queue: treat patients (which raises buoyancy), tether floaters to heavy patients, order by pickup time vs. severity", "genre": "time-management / triage puzzle"},
+ "searches": ["game animals float when healed vet clinic ceiling tether patients", "game low gravity animal hospital patients float away tie down balloons veterinary", "game anti-gravity pets healing makes them float up animal clinic management puzzle", "game where cured patients float away zero gravity hospital tie them down itch.io (not run: search budget exhausted)"],
+ "closest": [
+  {"name": "Pet Healer - Vet Hospital", "link": "https://www.crazygames.com/game/pet-healer---vet-hospital", "core_rule": "Treat animals as a vet, earn coins, buy equipment, cure diseases", "look": "cute, landscape; art not described", "same_rule": false, "same_look": false},
+  {"name": "Capsa (not relevant rule)", "link": "https://scamblepixel.itch.io/capsa", "core_rule": "unrelated; shown only as pixel-art itch comparison", "look": "pixel art", "same_rule": false, "same_look": false},
+  {"name": "Up in the Air", "link": "https://store.steampowered.com/app/969220/Up in the Air", "core_rule": "Balloon dog in a carnival uses power-ups against kids; unrelated", "look": "3D student game", "same_rule": false, "same_look": false}],
+ "case_against": "Vet-clinic management games are plentiful (Pet Healer, Grand Animal Hospital, My Pet Clinic), and a vet-clinic triage queue is the base genre. Nothing found has patients that float as they heal, or a tethering mechanic. Only 3 searches ran before the shared search budget ran out, so a niche jam game could be missed.",
+ "label": "same premise class (vet clinic), different core rule: keep (search shortfall)",
+ "verdict": "keep",
+ "closest_game": {"name": "Pet Healer - Vet Hospital", "link": "https://www.crazygames.com/game/pet-healer---vet-hospital", "how_ours_differs": "Pet Healer is a walk-around treat-and-earn clinic sim; Open Skylight has the cure itself cause the loss, with tethering and pickup timing as decisions."},
+ "games_found": [
+  {"name": "Pet Healer - Vet Hospital", "link": "https://www.crazygames.com/game/pet-healer---vet-hospital", "one_line_rule": "Treat pets, buy equipment, cure diseases"},
+  {"name": "Grand Animal Hospital", "link": "https://digitourney.itch.io/vet-simulator", "one_line_rule": "Vet clinic simulator (title only; rule not opened)"},
+  {"name": "My Pet Clinic", "link": "https://www.marketjs.com/item/my-pet-clinic", "one_line_rule": "HTML5 pet clinic game (not opened)"},
+  {"name": "Gravity Animals", "link": "https://apps.apple.com/app/gravity-animals/id451450289", "one_line_rule": "Title only seen; rule not opened"}]}

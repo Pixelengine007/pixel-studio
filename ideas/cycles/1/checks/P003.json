@@ -1,0 +1,20 @@
+{"id": "P003", "name": "The Leaner",
+ "descriptions": {"premise": "picking out a horse's hooves while he leans his weight on you", "rule": "drag the held hoof to keep the horse's weight over his standing legs while cleaning; trade speed against steadiness", "genre": "balance / dexterity animal-care sim"},
+ "searches": ["farrier game pick out horse hooves simulator", "horse hoof cleaning game balance horse leaning weight mobile", "itch.io stable horse care game hoof pick", "horse leaning on you hoof trimming game weight shift Steam"],
+ "closest": [
+  {"name": "Fix The Hoof (CrazyGames / App Store)", "link": "https://www.crazygames.com/game/fix-the-hoof-hkv", "core_rule": "clean, polish and paint hooves of horses, cows and goats, earn money to upgrade farm; mouse", "look": "3D, ASMR style", "same_rule": false, "same_look": false},
+  {"name": "Horse Shoeing (Poki)", "link": "https://poki.com/en/g/horse-shoeing", "core_rule": "run a stable: clean hooves, replace shoes, brush, mini-games, hold-and-follow instructions", "look": "not described", "same_rule": false, "same_look": false},
+  {"name": "Horses of Hoofprint Bay (Steam)", "link": "https://store.steampowered.com/app/4335510", "core_rule": "point-and-click barn buildup; hoofpick is a care tool", "look": "hand-drawn cute 2D", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Strongest case it exists: hoof-cleaning is already a premise (Fix The Hoof, Horse Shoeing, Horse Cleaner, Horse Shoeing 3D). But those are clean-and-polish or tap-through tasks; none found has the horse leaning and a weight-balance decision (reach under vs walk round). Caveat: only 4 searches ran (web search budget ran out), below the brief's 10 to 17; no Ludum Dare / jam / YouTube searches, so a jam toy could be missed.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Fix The Hoof", "link": "https://www.crazygames.com/game/fix-the-hoof-hkv", "how_ours_differs": "Fix The Hoof is a mouse-driven clean/polish/paint upgrade game; ours is a physical balance puzzle where the horse's leaning weight and your choice of side to reach decide success."},
+ "games_found": [
+  {"name": "Fix The Hoof", "link": "https://www.crazygames.com/game/fix-the-hoof-hkv", "one_line_rule": "clean, polish and paint animal hooves for money"},
+  {"name": "Horse Shoeing (Poki)", "link": "https://poki.com/en/g/horse-shoeing", "one_line_rule": "stable management: clean hooves, replace shoes, minigames"},
+  {"name": "Horse Shoeing 3D", "link": "https://apps.apple.com/app/id1517450645", "one_line_rule": "iOS horse shoeing (not opened)"},
+  {"name": "Horse Cleaner", "link": "https://apps.apple.com/us/app/horse-cleaner/id6448337555", "one_line_rule": "iOS horse cleaning (not opened)"},
+  {"name": "Horses of Hoofprint Bay", "link": "https://store.steampowered.com/app/4335510", "one_line_rule": "point-and-click horse barn buildup"},
+  {"name": "StableCare (kyraltre, itch.io)", "link": "https://kyraltre.itch.io/stablecare", "one_line_rule": "pony grooming/tack alpha, hoof picking not described"}
+ ]}

@@ -1,0 +1,16 @@
+{"id": "P052", "name": "Muck Heap",
+ "descriptions": {"premise": "tipping wheelbarrow loads to build a farm muck heap", "rule": "choose where to drop each load so a slumping granular pile grows tall and square", "genre": "physics pile-building / stacking"},
+ "searches": ["game tip wheelbarrow load build muck heap manure pile physics", "game dump loads build tall stable pile slump granular physics itch.io"],
+ "closest": [
+  {"name": "Tower of Rubble", "link": "https://huetimes3.itch.io/tower-of-rubble", "core_rule": "Stack random discarded objects as tall as possible without toppling", "look": "3D low-poly cute", "same_rule": false, "same_look": false},
+  {"name": "Unstable Piles", "link": "https://nulldreams.itch.io/unstable-piles", "core_rule": "Drop crates of random sizes to build physics piles", "look": "Godot, Aseprite pixel art", "same_rule": false, "same_look": false},
+  {"name": "Climb With Wheelbarrow", "link": "https://store.steampowered.com/app/1108090", "core_rule": "Climb using a wheelbarrow (not a pile game)", "look": "3D", "same_rule": false, "same_look": false}],
+ "case_against": "Stacking-for-height physics games are plentiful, and a pile that slumps is a physics-sandbox staple. Only 2 searches ran before the web search budget ran out (brief expects 10 to 17), so no search of Steam, app stores, Poki, CrazyGames or YouTube for sand/heap-tipping games was done; a dumper-truck or sand-pile game may exist unseen.",
+ "label": "nothing found",
+ "verdict": "keep",
+ "closest_game": {"name": "Tower of Rubble", "link": "https://huetimes3.itch.io/tower-of-rubble", "how_ours_differs": "That stacks rigid objects for height; ours pours wet loads that slump toward an open front, with a barrow run along the top and changing material (straw to shavings). No muck-heap game found, but search was thin."},
+ "games_found": [
+  {"name": "Tower of Rubble", "link": "https://huetimes3.itch.io/tower-of-rubble", "one_line_rule": "Stack discarded objects as high as possible"},
+  {"name": "Unstable Piles", "link": "https://nulldreams.itch.io/unstable-piles", "one_line_rule": "Drop random crates to build piles"},
+  {"name": "Block Loader", "link": "https://bravebunny.itch.io/block-loader", "one_line_rule": "Block loading game (listed in results, not opened)"},
+  {"name": "Climb With Wheelbarrow", "link": "https://store.steampowered.com/app/1108090", "one_line_rule": "Climb up with a wheelbarrow (movement game)"}]}

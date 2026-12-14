@@ -651,3 +651,303 @@ cycle,id,check,test,result,measure,reason
 1,c1-15-p8,clean-up judge,you decide,pass,,"Due owner goes straight home, sickest heals but floats long before pickup: different outcomes."
 1,c1-15-p8,clean-up judge,it escalates,pass,,"Hamsters, bulldogs and swatting cats add new patient rules."
 1,c1-15-p8,clean-up judge,late vs early,pass,,The ceiling fan starting late is new.
+1,c1-12-p5,idea check: skeptic,one_winning_move,pass,,"Close versus wide is a real tradeoff, because rolling close pushes the mouse away from your own bowls. The pitch also adds the cat and the hole as changing constraints, so no single stopping spot is obviously always best, though a stop-just-behind-the-mouse shot may come close to one."
+1,c1-12-p5,idea check: skeptic,sameness,pass,,"From the third end the cat blocks part of the carpet, and later the hole makes the mouse's escape a risk. Both change where a bowl can safely stop, so late play asks for things early play did not."
+1,c1-12-p5,idea check: skeptic,costume,pass,,"Kitty Curling slides a cat to a fixed snack bowl. Here the target flees from each stopping bowl, there are several bowls per end against a champion, and there is an escape hole. Those differences are in the rules, not only the look."
+1,c1-12-p5,idea check: skeptic,clip,pass,,"A mouse bolting from a bowl into a ring of other bowls can be read from the picture alone. Understanding who scores may take a moment of knowing bowls, but the startled-mouse beat does not need text or sound."
+1,c1-12-p5,idea check: skeptic,verdict,keep,0 of 4 fail,
+1,c1-11-p6,idea check: skeptic,one_winning_move,fail,,"Walking round is described as slow but steady, so always walking round is a reliable choice; nothing says a clock or a cost makes the quick reach necessary."
+1,c1-11-p6,idea check: skeptic,sameness,pass,,"Late play adds a sore leg that cannot bear weight, hidden stones under feathered feet and a heavier lean, which change what you must watch and where you stand."
+1,c1-11-p6,idea check: skeptic,costume,pass,,"The rules differ: Fix The Hoof is a clean/polish/paint upgrade game, while this one is a weight-balance drag with a side-to-reach choice."
+1,c1-11-p6,idea check: skeptic,clip,pass,,A big horse leaning and sliding down a wall with a person under him reads without words or sound.
+1,c1-11-p6,idea check: skeptic,verdict,"keep, risk passed on",1 of 4 fail,one_winning_move
+1,c1-11-p5,idea check: skeptic,one_winning_move,fail,,"Drop a whole flake, pause until the needle settles, then tease small handfuls up to the line works on every net, since the pony's theft only adds a top-up step."
+1,c1-11-p5,idea check: skeptic,sameness,pass,,"Late play adds a pony that steals from the net and wet hay with double weight, so the player must watch the pony and re-dose, which early play did not ask for."
+1,c1-11-p5,idea check: skeptic,costume,fail,,"Both games are a scale needle with a target weight, and the pitch's own difference is continuous dosing against choosing items. Wet hay is a weight multiplier, and the stealing pony is the only part that changes the rules in a real way."
+1,c1-11-p5,idea check: skeptic,clip,pass,,A pony yanking a full net off the hook and dragging it into his stable is a physical action that reads with no text and no sound.
+1,c1-11-p5,idea check: skeptic,verdict,drop,2 of 4 fail,one_winning_move; costume
+1,c1-10-p7,idea check: skeptic,one_winning_move,fail,,"Hold to slow so the pack catches up costs only time, so always wait, drop the minimum blockers and go slow is a safe answer at every junction unless the pitch limits waiting, which it does not say."
+1,c1-10-p7,idea check: skeptic,sameness,pass,,"Late play adds a five-exit roundabout needing blockers on every exit at once, plus pursuing police and a luring rival crew, which ask for simultaneous allocation and defence that early single junctions do not."
+1,c1-10-p7,idea check: skeptic,costume,pass,,"Deliberately spending followers as blockers to buy passage is a rule Crowd Run does not have, though the swarm-count core and steering input remain close to it."
+1,c1-10-p7,idea check: skeptic,clip,pass,,Many riders wheelieing past a stopped tram while a few blockers hold traffic is a visual image that reads without words or sound.
+1,c1-10-p7,idea check: skeptic,verdict,"keep, risk passed on",1 of 4 fail,one_winning_move
+1,c1-10-p5,idea check: skeptic,one_winning_move,fail,,"Throw one big chunk as far as possible each time and hoard the rest of the lunch for the multiplier; the pitch gives no cost that makes this fail until gulls, and even then gulls only take the chunks, which suggests small near crumbs or a bigger throw as the single fix."
+1,c1-10-p5,idea check: skeptic,sameness,pass,,"Late play adds gulls that ignore small crumbs and steal chunks from your hand, plus the toddler, birdseed man and wind, which change what throws work and so ask for different choices than early play."
+1,c1-10-p5,idea check: skeptic,costume,pass,,"The rules differ from Breadcrumbs: bait size against distance steers a flock's position to protect a spot, rather than aim-and-feed with a hit penalty, though the lure-a-crowd loop itself is not new."
+1,c1-10-p5,idea check: skeptic,clip,pass,,A ledge trick landing as a huge flock of pigeons lifts off is a plain visual that reads without words or sound.
+1,c1-10-p5,idea check: skeptic,verdict,"keep, risk passed on",1 of 4 fail,one_winning_move
+1,c1-06-p1,idea check: skeptic,one_winning_move,fail,,"Parry always blocks and always pushes time on, with no stated cost, so tapping every hand is a dominant move; duck is strictly worse and grab's risk is unspecified."
+1,c1-06-p1,idea check: skeptic,sameness,pass,,"Late play adds new demands: numbers flying at you, and ducks that wind time back, plus the second hand, pendulum and chimes over early hand-only play."
+1,c1-06-p1,idea check: skeptic,costume,pass,,"The closest game is a spin-the-hand delivery puzzle on a timer; this is defensive parry/duck/grab timing, so the rules differ, not just the look."
+1,c1-06-p1,idea check: skeptic,clip,pass,,Riding the minute hand round while every clock jumps forward is visible with no text or sound.
+1,c1-06-p1,idea check: skeptic,verdict,"keep, risk passed on",1 of 4 fail,one_winning_move
+1,c1-06-p6,idea check: skeptic,one_winning_move,fail,,"Aiming every return down the chimney removes a ball each time and only looks costly. The pitch gives no cost to the chimney route until the late refill, so it is a strong default with no reason to ever pick stuck balls."
+1,c1-06-p6,idea check: skeptic,sameness,pass,,"Late play adds a chimney that fills and fires balls back, plus a gull that steals and drops balls and new ball types. These ask for dodging and a changed aiming choice that early play did not."
+1,c1-06-p6,idea check: skeptic,costume,fail,,"The pitch itself and the checker both say the base is Breakout paddle play. The rule differences are real but narrow (more balls from every hit, a chimney that removes balls), and they sit on the same bounce and paddle core."
+1,c1-06-p6,idea check: skeptic,clip,pass,,"Balls pouring off a roof while a figure dives with a stick is readable as a picture alone, with no words or sound."
+1,c1-06-p6,idea check: skeptic,verdict,drop,2 of 4 fail,one_winning_move; costume
+1,c1-08-p5,idea check: skeptic,one_winning_move,fail,,"A steady rhythm of pull, flop, pull to keep both meters even looks like it always works, and the pitch names no pressure that breaks that rhythm."
+1,c1-08-p5,idea check: skeptic,sameness,pass,,"Late play adds Grandma, who pulls lightly but steers to the shop, plus Mum and the moving van, so the player must handle direction and a second hand, not only the first toggle."
+1,c1-08-p5,idea check: skeptic,costume,pass,,"The only game found has you play the Devil and shares no hold-to-pull or flop stamina rules, so the difference is in the rules and role, not only the look."
+1,c1-08-p5,idea check: skeptic,clip,pass,,A child going limp and being dragged like a sack past the van is clear in the picture alone with no text or sound.
+1,c1-08-p5,idea check: skeptic,verdict,"keep, risk passed on",1 of 4 fail,one_winning_move
+1,c1-12-p2,idea check: skeptic,one_winning_move,fail,,"Cutting so both pieces carry equal years is always safe against a picking rival, and with a predictable picker the bait cut is a fixed exploit; no pitch text says the rival varies."
+1,c1-12-p2,idea check: skeptic,sameness,pass,,Curved cuts from tier three and the giant candle in the last tier add new cuts and a new stake that early play does not have.
+1,c1-12-p2,idea check: skeptic,costume,pass,,"The roles are reversed (rival picks, you eat the rest) and grey candles add years, which are rule changes, not look changes."
+1,c1-12-p2,idea check: skeptic,clip,pass,,A visible bite that ages the twin from old to a child mid-chew reads with no text or sound.
+1,c1-12-p2,idea check: skeptic,verdict,"keep, risk passed on",1 of 4 fail,one_winning_move
+1,c1-10-p8,idea check: skeptic,one_winning_move,fail,,"Holding a steady slightly-conservative pace and towing only the first fading runner is likely to work on every course, since the time target and fade rates are knowable and repeatable."
+1,c1-10-p8,idea check: skeptic,sameness,pass,,"Late play adds a rival pacer whose faster balloon pulls some runners away, a new pull-against-you decision that early play lacks."
+1,c1-10-p8,idea check: skeptic,costume,pass,,"The pitch's differences from pace (zzox) are in the rules: leading a pack to a time target, towing at a time cost, shelter and a rival balloon, not a solo run to a box."
+1,c1-10-p8,idea check: skeptic,clip,pass,,"A pack crossing the line together with one runner crawling over can be read visually with no text or sound, though the one-second margin itself needs the clock shown."
+1,c1-10-p8,idea check: skeptic,verdict,"keep, risk passed on",1 of 4 fail,one_winning_move
+1,c1-03-p5,idea check: skeptic,one_winning_move,fail,,"Fencing far out and spacing panels away from the road is safe against both the early catch and the late blow-back, so it is a near-dominant way of playing; the near option only buys speed."
+1,c1-03-p5,idea check: skeptic,sameness,pass,,"Late play adds full fences that spill, stuck cars needing digging and changing wind directions, plus the swing that returns stored snow, none of which early play asks for."
+1,c1-03-p5,idea check: skeptic,costume,pass,,"Fences placed against a changing wind with storage, spill and blow-back is a different rule set from steering falling snow with drawn terrain to a collector."
+1,c1-03-p5,idea check: skeptic,clip,pass,,A drift lifting off the fence line and pouring over the road is a visible cause and effect with no text or sound needed.
+1,c1-03-p5,idea check: skeptic,verdict,"keep, risk passed on",1 of 4 fail,one_winning_move
+1,c1-07-p8,idea check: skeptic,one_winning_move,fail,,"Spiral in from the rim, sweeping fruit as you go, keeps the bowl open and avoids self-walling; nothing in the pitch punishes it except a shrinking rim, which the spiral already follows."
+1,c1-07-p8,idea check: skeptic,sameness,pass,,"The finger that cracks walls and swamps you when close is a new demand late, and it changes whether sealing yourself in is a trap or a plan."
+1,c1-07-p8,idea check: skeptic,costume,fail,,"Core loop is Tailwall's: steer, collect, leave a frozen tail you must avoid; free steering and a rim are variations, while the finger is the only truly new rule and the choice it adds is thin."
+1,c1-07-p8,idea check: skeptic,clip,pass,,"A cherry behind a thick wall, a fingertip pressing in and cracking it, and the boat bursting through reads visually with no words or sound."
+1,c1-07-p8,idea check: skeptic,verdict,drop,2 of 4 fail,one_winning_move; costume
+1,c1-05-p8,idea check: skeptic,one_winning_move,fail,,"Always stopping to straighten every kink, or never rolling on past a sharp turn, is a likely fixed best answer unless the stop cost varies; the pitch does not show it varies."
+1,c1-05-p8,idea check: skeptic,sameness,pass,,"Late play changes the body: a small, light, wild coil that hops out of the trench, plus the dog and the car lane, which ask for different handling than early play."
+1,c1-05-p8,idea check: skeptic,costume,pass,,"Tap-struck hoop that lays kinking pipe and the stop-to-fix choice are rule differences from a 3D survival roller with a draining meter, though the shared roll-and-steer core is close."
+1,c1-05-p8,idea check: skeptic,clip,pass,,"A coil leaping the trench, bouncing down a hill and laying pipe through a hedge is a visible, self-explanatory moment with no text or sound needed."
+1,c1-05-p8,idea check: skeptic,verdict,"keep, risk passed on",1 of 4 fail,one_winning_move
+1,c1-15-p8,idea check: skeptic,one_winning_move,fail,,"Tether every patient first and treat only the one whose owner is due, so nobody floats before pickup. The pitch gives no cost to tethering or limit on tethers, so that routine always works."
+1,c1-15-p8,idea check: skeptic,sameness,pass,,"Late play adds the ceiling fan, a draught that pushes every floater toward the skylight, plus tether-swatting cats and mixed patient weights that early play did not ask for."
+1,c1-15-p8,idea check: skeptic,costume,pass,,"The cure itself removes the patient (loss by healing), with tethering and pickup timing as decisions. Pet Healer has no such rule, so the difference is in the rules."
+1,c1-15-p8,idea check: skeptic,clip,pass,,A corgi in a cone drifting up through the skylight with paddling legs reads at once with no text or sound.
+1,c1-15-p8,idea check: skeptic,verdict,"keep, risk passed on",1 of 4 fail,one_winning_move
+1,c1-12-p1,idea check: skeptic,one_winning_move,fail,,"Always sacrificing two boxes to take control of the long chain is the known Dots and Boxes winning strategy, and nothing in the pitch stops it from working every round."
+1,c1-12-p1,idea check: skeptic,sameness,pass,,"Late play adds dripping condensation that wipes lines, on top of the line expiry that starts at three, so late rounds ask for reading drop paths that early rounds did not."
+1,c1-12-p1,idea check: skeptic,costume,fail,,"Expiring and wiped lines are a rule difference, but the main decision is still the Dots and Boxes chain sacrifice, and the couple and view picture are only look; it reads as a variant of the same game."
+1,c1-12-p1,idea check: skeptic,clip,pass,,A nine-square chain closing and his grey harbour flooding with tulip fields is a clear picture-swap that needs no words or sound.
+1,c1-12-p1,idea check: skeptic,verdict,drop,2 of 4 fail,one_winning_move; costume
+1,c1-14-p8,idea check: skeptic,one_winning_move,pass,,"Feeding the barker teaches barking and feeding the patient one makes the barker louder, so neither always works. Fakes run out after two per dog, which blocks a fake-only strategy. A rotation could come close, but the puppy's stealing and the spaniel make a fixed order fail."
+1,c1-14-p8,idea check: skeptic,sameness,pass,,"Late play adds a puppy that steals from other dogs and a spaniel who must get nothing while acting starving. That means ignoring a dog that looks like it needs feeding, which early play never asks for."
+1,c1-14-p8,idea check: skeptic,costume,pass,,"The difference from lazy fetch is in the rules: splitting one scarce item among several dogs, dogs that learn from what you feed, fakes that stop working, and a must-starve dog. Lazy fetch is a one-button throw to a single dog."
+1,c1-14-p8,idea check: skeptic,clip,pass,,Two dogs sprinting off after a fake throw while the old dog quietly takes the real piece is visible action and reads without text or sound.
+1,c1-14-p8,idea check: skeptic,verdict,keep,0 of 4 fail,
+1,c1-13-p5,idea check: skeptic,one_winning_move,fail,,"A hammer that strikes where you are heading invites a fake-out: stop or reverse at the last moment, or sit beside a nail; the pitch gives no reason this does not always work."
+1,c1-13-p5,idea check: skeptic,sameness,pass,,"Late play adds glue patches that slow you and a hammer filling the edge row, which changes the shelter-versus-run choice."
+1,c1-13-p5,idea check: skeptic,costume,pass,,"Rules differ from Whammer: you are the dodged one and misses leave nails that serve as both cover and fence, which Whammer lacks."
+1,c1-13-p5,idea check: skeptic,clip,pass,,"A tiny figure, hammer blows landing just behind it and a growing trail of nails reads visually without text or sound."
+1,c1-13-p5,idea check: skeptic,verdict,"keep, risk passed on",1 of 4 fail,one_winning_move
+1,c1-07-p3,idea check: skeptic,one_winning_move,fail,,Greedy nearest-drop merging then dashing to the sink once the ring is thin looks like one routine that always works; the pitch gives no counter-pressure that punishes it.
+1,c1-07-p3,idea check: skeptic,sameness,pass,,"Late play adds oil pools that burst drops on touch and a shrinking safe ring, which early play (thin line, no oil) did not ask for."
+1,c1-07-p3,idea check: skeptic,costume,pass,,"Droplet is a tilt-box physics puzzle; this has free steering, merge-versus-speed trade and a shrinking safe ring, which are rule differences, not only looks."
+1,c1-07-p3,idea check: skeptic,clip,pass,,A drop hissing down to a bead and just clearing the lip into the sink is readable as a near miss with no text or sound.
+1,c1-07-p3,idea check: skeptic,verdict,"keep, risk passed on",1 of 4 fail,one_winning_move
+1,c1-05-p1,idea check: skeptic,one_winning_move,fail,,"Pour slow and keep everything dry always works, since a splash-made slide is only described as helping the rival; the pitch names no gain from splashing fast."
+1,c1-05-p1,idea check: skeptic,sameness,pass,,"Late play adds hidden slides under snow, a gritter that cleans pavements, and a burst main that makes the whole road one slide, so the player must reason about things early play never had."
+1,c1-05-p1,idea check: skeptic,costume,pass,,"The differences are in the rules: real-time race against a rival, walking and pouring instead of sliding yourself, and a trail that is a hazard rather than a help."
+1,c1-05-p1,idea check: skeptic,clip,pass,,A rival stepping onto a slide and shooting past every house with the kettle spinning is a visible reversal that needs no words or sound.
+1,c1-05-p1,idea check: skeptic,verdict,"keep, risk passed on",1 of 4 fail,one_winning_move
+1,c1-05-p4,idea check: skeptic,one_winning_move,fail,,"Linked flatten/steepen on one slope invites a single best setting, steepest slope that stays just under the jump limit, repeated each run; nothing in the pitch says the safe limit shifts."
+1,c1-05-p4,idea check: skeptic,sameness,pass,,"Late play adds a branch choice, rain-filled dips and two marbles in one gutter where a help for one hurts the other, which is a new kind of conflict."
+1,c1-05-p4,idea check: skeptic,costume,pass,,"The rules differ: you reshape a shared slope with a linked action and trade speed for joint-jump risk, instead of triggering fixed obstacles against rivals."
+1,c1-05-p4,idea check: skeptic,clip,pass,,"A marble flying off a joint, bouncing along the roof and dropping back in ahead is a visible motion that reads without text or sound."
+1,c1-05-p4,idea check: skeptic,verdict,"keep, risk passed on",1 of 4 fail,one_winning_move
+1,c1-03-p6,idea check: skeptic,one_winning_move,fail,,"Starting every lorry cold and as late as the deadline allows looks like an always-safe line, since cats only come from warm engines, and the pitch gives nothing that punishes it until drivers start lorries themselves late."
+1,c1-03-p6,idea check: skeptic,sameness,pass,,"Late play adds drivers starting lorries on their own, cats heading for the warmest lorry, a fox that scatters them, hidden kittens and a leaky shed door, none of which early play has."
+1,c1-03-p6,idea check: skeptic,costume,pass,,"Cats being a consequence of your own main task (warming engines) and the knock-and-capture loop are different rules from pure herding to a goal zone, though the capture-loose-animals part is close."
+1,c1-03-p6,idea check: skeptic,clip,pass,,One knock and three cats bursting out of an engine in three directions reads at once without text or sound.
+1,c1-03-p6,idea check: skeptic,verdict,"keep, risk passed on",1 of 4 fail,one_winning_move
+1,c1-05-p2,idea check: skeptic,one_winning_move,fail,,"Stepping on her hose both stops her and doubles your flow, so it dominates running back; spamming it on the nearest loop always works and she has the same option."
+1,c1-05-p2,idea check: skeptic,sameness,pass,,"Late play adds a third hose, a dog moving loops and knotted hoses where one foot stops two, which asks for planning that early play does not."
+1,c1-05-p2,idea check: skeptic,costume,pass,,"Hose Woes is a 3D shooter with the hose as a weapon; this is a 2D contest over shared flow with kinking, so the rules differ."
+1,c1-05-p2,idea check: skeptic,clip,pass,,"Two kids standing on each other's hose, the splitter blasting off and soaking mum, can be seen without text or sound."
+1,c1-05-p2,idea check: skeptic,verdict,"keep, risk passed on",1 of 4 fail,one_winning_move
+1,c1-14-p2,idea check: skeptic,one_winning_move,fail,,"Squeezing spots in a grid and digging at the strongest jerk wins on the early feet. Six squeezes cover a sole, so a fixed sweep is a dominant strategy until the later cases break it."
+1,c1-14-p2,idea check: skeptic,sameness,pass,,"Late play asks for things early play did not: telling pain-free bruises from pus, following nail tracks sideways, finding two abscesses, and reading ears over leg jerks on the drama pony."
+1,c1-14-p2,idea check: skeptic,costume,pass,,"The rules differ from Fix the Hoof, which is cleaning and polishing for money. This one is a limited-probe deduction puzzle that ends in one committed dig. The shared setting is the look, but the loop is different."
+1,c1-14-p2,idea check: skeptic,clip,pass,,"The dig, the black pus squirt, the horse dropping its head and standing square again all read visually with no text or sound."
+1,c1-14-p2,idea check: skeptic,verdict,"keep, risk passed on",1 of 4 fail,one_winning_move
+1,c1-06-p5,idea check: skeptic,one_winning_move,fail,,"Short safe strokes that wait for the crack to move away look like the known Qix safe-edge routine, and the pitch names no cost for patience."
+1,c1-06-p5,idea check: skeptic,sameness,pass,,"Late play adds forks, pipe-diving, damp patches and creeping through dry filler, so seals must be re-watched, which early play does not ask for."
+1,c1-06-p5,idea check: skeptic,costume,fail,,"The core loop (draw from edge to edge, seal the empty side, shrink the room, enemy hits the unfinished line) is Qix and Spectrix; the crack fantasy is mostly the look, and wet filler is the old live-line rule."
+1,c1-06-p5,idea check: skeptic,clip,pass,,A crack racing along a line toward a big window and being sealed a finger's width short can be understood from the picture alone.
+1,c1-06-p5,idea check: skeptic,verdict,drop,2 of 4 fail,one_winning_move; costume
+1,c1-12-p4,idea check: skeptic,one_winning_move,fail,,"Nearer the lamp is bigger and big swallows everything, so always placing closest to the lamp looks dominant; the pitch gives no counter beyond the lamp moving, and nothing stated punishes going big."
+1,c1-12-p4,idea check: skeptic,sameness,pass,,"Late play adds the moon's second pale shadow per object and the lamp moving every round from round three, which change what the player must track."
+1,c1-12-p4,idea check: skeptic,costume,pass,,"The closest game is a traversal platformer; this one is a duel where swallowing and a moving lamp resize both sides, so the difference is in the rules."
+1,c1-12-p4,idea check: skeptic,clip,pass,,A giant crocodile shrinking to a lizard and an elephant swallowing it as the lamp moves is visible without text or sound.
+1,c1-12-p4,idea check: skeptic,verdict,"keep, risk passed on",1 of 4 fail,one_winning_move
+1,c1-07-p7,idea check: skeptic,one_winning_move,fail,,"Shadow only slows boats ahead, so staying behind and passing in the last lengths is a standing best plan, and the pitch gives the leader no counter."
+1,c1-07-p7,idea check: skeptic,sameness,pass,,"Late play adds a yacht with a huge shadow and a swinging wind that moves every shadow, which early dinghy-only play did not ask for."
+1,c1-07-p7,idea check: skeptic,costume,fail,,"The pitch itself says the wind-shadow rule is the same as Windbender; the differences are arcade simplicity and a drawn shadow, which are look and control scheme, and the yacht and wind swing are additions on top of the same rule."
+1,c1-07-p7,idea check: skeptic,clip,pass,,"A visible shadow shape falling on the leader who slows while the follower glides past reads with no text or sound, though it resembles any slipstream pass."
+1,c1-07-p7,idea check: skeptic,verdict,drop,2 of 4 fail,one_winning_move; costume
+1,c1-09-p3,idea check: skeptic,one_winning_move,fail,,Fitting only bones that are obviously right and throwing back every doubtful one is a safe path; the pitch gives no cost to unfinished beasts that forces risk.
+1,c1-09-p3,idea check: skeptic,sameness,pass,,"Late play adds a mammoth spread over three hauls and half-skeletons that grab bones themselves, which are new demands beyond early deer and wolves."
+1,c1-09-p3,idea check: skeptic,costume,pass,,"Marrow is slow narrative point-and-click; this one has real-time bone sorting with botched beasts that hunt and rival skeletons, a rules difference."
+1,c1-09-p3,idea check: skeptic,clip,pass,,A mammoth on lion legs standing up and chasing the crew is readable from the picture alone.
+1,c1-09-p3,idea check: skeptic,verdict,"keep, risk passed on",1 of 4 fail,one_winning_move
+1,c1-13-p7,idea check: skeptic,one_winning_move,fail,,"Rotating between several worn-in routes, or swapping shoes whenever wear builds, keeps the chaser guessing at low cost; nothing in the pitch stops one repeatable mixing or swap routine from always working."
+1,c1-13-p7,idea check: skeptic,sameness,pass,,"A second reader that waits where you have never turned punishes the fresh-turn escape, so late play asks for a different habit than early play, though it is a modest change."
+1,c1-13-p7,idea check: skeptic,costume,pass,,"The difference is in the rules: your own speed bonus feeds the chaser's prediction, which is not how Echoplex or Alien: Isolation work, though the maze-chase skeleton is familiar."
+1,c1-13-p7,idea check: skeptic,clip,fail,,"The payoff needs the viewer to know the corner is your habit and that the thing learned it; silently, it looks like an ordinary ambush with no visible cause."
+1,c1-13-p7,idea check: skeptic,verdict,drop,2 of 4 fail,one_winning_move; clip
+1,c1-13-p3,idea check: skeptic,one_winning_move,fail,,"With full information and a deterministic copy, each yard has a single best card sequence that always works once found; the idea is a solvable puzzle, not a skill, so replaying a yard has one answer."
+1,c1-13-p3,idea check: skeptic,sameness,pass,,"Late play adds glue and polish tiles and a pursuer that faces you so forward becomes toward it, which changes how you must plan compared with early play."
+1,c1-13-p3,idea check: skeptic,costume,pass,,"Variable step lengths with the same step moving both bodies over different terrain is a rules difference from single-direction grid mirroring, though it is a modest one."
+1,c1-13-p3,idea check: skeptic,clip,pass,,A big step clearing the puddle while the copy drops into the open hatch is a visual cause and effect that needs no text or sound.
+1,c1-13-p3,idea check: skeptic,verdict,"keep, risk passed on",1 of 4 fail,one_winning_move
+1,c1-08-p6,idea check: skeptic,one_winning_move,fail,,"Always pouring the smallest cone and braking in rhythm looks like one dominant loop. Nothing in the pitch punishes it, since the big-cone gamble is only a bigger coin, and the rival van only changes the speed of that loop."
+1,c1-08-p6,idea check: skeptic,sameness,pass,,"Late play adds a rival van that parks above and rolls through the queue stealing it, a rule that early play did not have. Rain and the crowd also change the brake's reliability and the queue size."
+1,c1-08-p6,idea check: skeptic,costume,fail,,"The difference named is that the van moves downhill and one thumb trades serving against braking. That is a real mechanic. But the pitch names no rule that separates it from a run-to-the-truck serving game beyond the slope, and the toggle itself is generic hold-versus-release."
+1,c1-08-p6,idea check: skeptic,clip,pass,,A van creeping down a hill with kids jogging beside it and soft-serve stretching into a cone shows cause and effect with no text or sound.
+1,c1-08-p6,idea check: skeptic,verdict,drop,2 of 4 fail,one_winning_move; costume
+1,c1-10-p1,idea check: skeptic,one_winning_move,fail,,"Gather up to the size that clears the biggest reachable ramp, avoid the guard and puddles, then release; bigger chains only cost turn speed, so one safe size-and-release routine likely always works."
+1,c1-10-p1,idea check: skeptic,sameness,pass,,"Late play adds the high quarter-pipe needing a twelve-kid whip, a guard that breaks chains, puddles that spin you and clingy kids, which early play (one kicker, slow kids) does not ask for."
+1,c1-10-p1,idea check: skeptic,costume,pass,,"The difference is in the rules: the chain is converted into a timed launch with a cash-in versus gather trade-off, where hand in hand only grows and protects the chain."
+1,c1-10-p1,idea check: skeptic,clip,pass,,A long chain visibly cracking and the smallest kid flying over the bins into the leaf pile reads as a whip throw with no text or sound.
+1,c1-10-p1,idea check: skeptic,verdict,"keep, risk passed on",1 of 4 fail,one_winning_move
+1,c1-06-p4,idea check: skeptic,one_winning_move,fail,,"Always dodging toward the mats until it is calm and then toward the door is one fixed plan, and the stop-and-wait late behaviour lets you bait it at will, so a single routine likely wins every layout."
+1,c1-06-p4,idea check: skeptic,sameness,pass,,"Late play adds a new behaviour (the horse waits and charges only when the bib is lowered), plus benches and a second horse, which ask for different timing and reading than early charges."
+1,c1-06-p4,idea check: skeptic,costume,fail,,"The aiming of the dodge is a real rule change, but it is thin: a binary side choice on top of the same dodge-the-charge timing, so the core loop is still Bull Fighter's."
+1,c1-06-p4,idea check: skeptic,clip,pass,,"A horse hitting a springboard, flying over the player and landing in a doorway that slams shut is readable as pure action without text or sound."
+1,c1-06-p4,idea check: skeptic,verdict,drop,2 of 4 fail,one_winning_move; costume
+1,c1-11-p7,idea check: skeptic,one_winning_move,fail,,"Incremental ramp (ground line, then one notch higher, repeat) looks like it always satisfies trust; nothing in the pitch punishes patience except a vague 'too big too soon', so a slow safe ladder wins."
+1,c1-11-p7,idea check: skeptic,sameness,pass,,"The reversal of direction and the second fence forming a double with a stride-fit gap add new demands (re-placing ground lines, spacing) that early play did not ask for."
+1,c1-11-p7,idea check: skeptic,costume,pass,,"The rules differ: the player builds the course against a trust state and the horse runs itself, instead of riding and steering the approach as in Show Jump."
+1,c1-11-p7,idea check: skeptic,clip,pass,,"A horse visibly clearing a fence twice as tall as the first, with tucked knees and clearance, is readable at a glance with no text or sound."
+1,c1-11-p7,idea check: skeptic,verdict,"keep, risk passed on",1 of 4 fail,one_winning_move
+1,c1-01-p4,idea check: skeptic,one_winning_move,pass,,"Nothing in the pitch says one strategy always works, but decoy-versus-wipe could settle into a single best answer once the cost of each is known. That is a risk and not a proven dominant move."
+1,c1-01-p4,idea check: skeptic,sameness,pass,,"Winged ants fly over wiped trails and land anywhere, so late play needs something the wipe could not do early. The honey jar and cable bridge also add trails that early play lacks."
+1,c1-01-p4,idea check: skeptic,costume,pass,,"The difference from Panic! At the Picnic is in the rules: no placed towers, trail-erasing as the main action, and a score action that creates the threat. This is more than a reskin."
+1,c1-01-p4,idea check: skeptic,clip,pass,,"One swipe snaps a line and a mass of ants turns in circles. That reads at a glance, with no text and no sound."
+1,c1-01-p4,idea check: skeptic,verdict,keep,0 of 4 fail,
+1,c1-09-p2,idea check: skeptic,one_winning_move,fail,,"Freeing the cheapest fish that gives the needed nudge, and saving the cod for hard turns, looks like one dominant policy; nothing in the pitch punishes it, since the cost of freeing is never stated."
+1,c1-09-p2,idea check: skeptic,sameness,pass,,"Late play adds shoals joining the bag, new blockers (wrecks, turbines, patrol) and a bluefin that outweighs the rest, which changes what the player must manage."
+1,c1-09-p2,idea check: skeptic,costume,pass,,"The closest game is a sail-fish-upgrade loop; this one has no catching and the net's contents are the steering control, so the difference lies in the rules."
+1,c1-09-p2,idea check: skeptic,clip,pass,,"A trawler yanked sideways between piers by its own net, with fish popping out of the bag, reads visually with no text or sound."
+1,c1-09-p2,idea check: skeptic,verdict,"keep, risk passed on",1 of 4 fail,one_winning_move
+1,c1-13-p4,idea check: skeptic,one_winning_move,fail,,"Never kick and keep the pile low and climb at full speed: the pitch gives no cost to not kicking, so the always-works line is likely to exist."
+1,c1-13-p4,idea check: skeptic,sameness,pass,,"Late play adds the thing catching and hurling the boxes back, which forces dodging and timing the kicks differently from early play."
+1,c1-13-p4,idea check: skeptic,costume,pass,,"The chaser's route is built from the player's own kicks, a rule the closest game (no pursuer) lacks."
+1,c1-13-p4,idea check: skeptic,clip,pass,,"A box falling, knocking the chaser off ledges, and it bounding up the new step is visible action that reads without text or sound."
+1,c1-13-p4,idea check: skeptic,verdict,"keep, risk passed on",1 of 4 fail,one_winning_move
+1,c1-13-p2,idea check: skeptic,one_winning_move,fail,,"Always aiming the lamp at the nearest foot keeps your shadow away from it while you drag toward the fuse box, and the pitch gives the player no cost for doing this until extra lights arrive."
+1,c1-13-p2,idea check: skeptic,sameness,pass,,"Late play adds multiple light sources casting several shadows and a foot with its own candle that throws your shadow back toward the others, so the player has to track new shadow directions."
+1,c1-13-p2,idea check: skeptic,costume,pass,,"The roles are inverted: enemies stamp the player's shadow and the lamp aim steers where it falls, whereas the closest game has the player stamping enemy shadows, so the rules differ, not just the look."
+1,c1-13-p2,idea check: skeptic,clip,fail,,"The moment depends on knowing that a stamp on your shadow is harmful, and the pitch shows no wordless cue for that, so a muted viewer sees a lamp swing and a foot landing on bare wood with no stakes."
+1,c1-13-p2,idea check: skeptic,verdict,drop,2 of 4 fail,one_winning_move; clip
+1,c1-08-p7,idea check: skeptic,one_winning_move,fail,,"Swinging wide on every turn avoids whips into benches and ponds, and the wander-off penalty is undefined, so a single wide-arc style probably works on every park."
+1,c1-08-p7,idea check: skeptic,sameness,pass,,"Late play adds a crossing line, hand swaps and the wrong-kids arrival, which ask the player to track who is in the line, but the other escalations are only more obstacles."
+1,c1-08-p7,idea check: skeptic,costume,pass,,One continuous chain steered from the front with turn radius and tail whip as the decision differs in rules from free walking and leashing in Children Overseer.
+1,c1-08-p7,idea check: skeptic,clip,pass,,The last three kids whipping round a lamppost in a full circle while holding hands reads visually with no text or sound.
+1,c1-08-p7,idea check: skeptic,verdict,"keep, risk passed on",1 of 4 fail,one_winning_move
+1,c1-05-p5,idea check: skeptic,one_winning_move,fail,,"Queueing one fixture at a time is always safe; it only costs time, and the pitch offers no sign that time is tight enough to punish it, so a safe serial order likely always wins."
+1,c1-05-p5,idea check: skeptic,sameness,pass,,"Late play adds the washing machine, a locked door and pressure loss needing a top-up, none of which early play asks for."
+1,c1-05-p5,idea check: skeptic,costume,fail,,"The only game offered as the closest is a 3D life sim; the rules here (assign tasks, shared resource, deadline) are a standard time-management loop, and the pitch's own distinction from the found game rests on genre and scale rather than on a rule the competitor lacks."
+1,c1-05-p5,idea check: skeptic,clip,pass,,"Dad hopping out of a scalding shower in a curtain reads as pure visual slapstick with steam and a kettle, understandable with no text or sound."
+1,c1-05-p5,idea check: skeptic,verdict,drop,2 of 4 fail,one_winning_move; costume
+1,c1-15-p6,idea check: skeptic,one_winning_move,fail,,Snipping every tip that heads toward a hazard and releasing once the rack is as big as it can safely get looks like one dominant approach; the pitch gives no reason it would fail.
+1,c1-15-p6,idea check: skeptic,sameness,pass,,"Late play adds a second stag whose rack can lock with the first, so both must be freed, which is a new demand that early play lacks."
+1,c1-15-p6,idea check: skeptic,costume,fail,,"Cutting growing branches to steer shape is Prune's core verb; the stated differences (hazards, risk/reward, a gate) are additions to the same loop, and the pitch does not show they change what you do."
+1,c1-15-p6,idea check: skeptic,clip,pass,,"Two racks growing into each other and locking into one knot of bone, with both stags frozen, is readable as a picture with no words or sound."
+1,c1-15-p6,idea check: skeptic,verdict,drop,2 of 4 fail,one_winning_move; costume
+1,c1-03-p7,idea check: skeptic,one_winning_move,fail,,"Catching incoming snowballs is free height and the pitch gives no cost to waiting, so a catch-first, throw-only-when-close rhythm likely always works; nothing is said to punish it except climbers closing, which a steady thrower can handle."
+1,c1-03-p7,idea check: skeptic,sameness,pass,,"Late play adds new situations: a ramp that changes where they climb, sledge shields that block a plain throw, and a frost crust that changes both slip and dig time."
+1,c1-03-p7,idea check: skeptic,costume,pass,,"The difference is in the rules: ammo costs your own height and catching rebuilds it, which the closest game (an action roguelite with powers) does not do."
+1,c1-03-p7,idea check: skeptic,clip,pass,,"Standing on a shrinking hump, catching the last ball and packing it under your boots is a visible action with a clear shrinking and growing pile, readable without text or sound."
+1,c1-03-p7,idea check: skeptic,verdict,"keep, risk passed on",1 of 4 fail,one_winning_move
+1,c1-02-p7,idea check: skeptic,one_winning_move,fail,,"Whistle short and often and keep your distance. This keeps the number of chargers low, so it looks like a safe default. The long whistle is only needed to bring the dog in, so one safe pattern would work on every level."
+1,c1-02-p7,idea check: skeptic,sameness,pass,,"Late play adds wind that carries the whistle, echoing walls that redirect it, angry swans, and a van that obeys the whistle and doesn't brake. Each changes where and how the ring reaches things, so late rounds differ from early ones."
+1,c1-02-p7,idea check: skeptic,costume,pass,,"The closest game is a search game with approaching wolves. Recall is a physical dodge game where the whistle's ring and length decide who charges, and wind and echo reshape it. The difference is in the rules and not just the look."
+1,c1-02-p7,idea check: skeptic,clip,pass,,"A ring spreads, then geese, a jogger, a cow and a brass band all run at one small figure while the dog comes last. That reads at a glance with no text and no sound."
+1,c1-02-p7,idea check: skeptic,verdict,"keep, risk passed on",1 of 4 fail,one_winning_move
+1,c1-04-p2,idea check: skeptic,one_winning_move,fail,,"A wide, low, pyramid-shaped stack with two dabs on the base layers and one up top, then reglue on the shaky joints, likely always works; nothing in the pitch forces a different approach as the tower gets higher."
+1,c1-04-p2,idea check: skeptic,sameness,pass,,"Late play adds sticky humid joints, children pulling puffs off, and a shaking table, and the reglue tap only matters once joints have weakened, so late play asks for repair and triage that early play did not."
+1,c1-04-p2,idea check: skeptic,costume,pass,,"The glue budget, strength that degrades, and repair are real rule differences from a plain drop-and-stack, though the children and rain are partly just stress sources layered on the same core."
+1,c1-04-p2,idea check: skeptic,clip,pass,,A leaning tower of cream puffs that cascade and bounce across a dance floor reads at once without text or sound.
+1,c1-04-p2,idea check: skeptic,verdict,"keep, risk passed on",1 of 4 fail,one_winning_move
+1,c1-14-p3,idea check: skeptic,one_winning_move,fail,,"Nailing low beside old holes is presented as the safe option and only 'may' crumble, with two spare nails of eight, so a cautious low-and-away-from-cracks routine likely wins every hoof until the snatching horse forces timing."
+1,c1-14-p3,idea check: skeptic,sameness,pass,,"Late hooves add cracks that run, a snatching horse, and a thin-walled racehorse full of broken stubs, which change where nails can safely go compared with early hooves."
+1,c1-14-p3,idea check: skeptic,costume,pass,,"The closest game is a prompt-driven care collection; this one has its own rules (eight nails, six must hold, exit-point risk near the quick), so the difference is in the rules."
+1,c1-14-p3,idea check: skeptic,clip,pass,,"A horse twitching as the last nail pops out level can be read visually (hoof, nail, twitch, even tips) without text or sound, though the stakes of 'dead level' are only clear if the finished row is shown."
+1,c1-14-p3,idea check: skeptic,verdict,"keep, risk passed on",1 of 4 fail,one_winning_move
+1,c1-08-p1,idea check: skeptic,one_winning_move,fail,,"The pitch gives no real cost for taking the high wild rope every time and no stated penalty beyond a spill, so one always-take-the-big-tip strategy likely dominates once the swing timing is learned."
+1,c1-08-p1,idea check: skeptic,sameness,pass,,"Late play adds a sliding window cleaner's cradle that drags every rope it touches, plus tangles and snagging washing line, which change what the player must read compared with early single swinging ropes."
+1,c1-08-p1,idea check: skeptic,costume,pass,,"Windy Delivery is a 3D timed tornado-dodging run; this is stationary rope-handling with swing-catching and tangle rules, so the difference is in the mechanics, not only the look."
+1,c1-08-p1,idea check: skeptic,clip,pass,,"Three baskets knotting in a gust, one swung free and landing its cone in a top basket is a visible cause-and-effect chain that needs no text or sound."
+1,c1-08-p1,idea check: skeptic,verdict,"keep, risk passed on",1 of 4 fail,one_winning_move
+1,c1-15-p3,idea check: skeptic,one_winning_move,fail,,"With a two-button speed-balancing loop and a stated food-versus-blanket trade-off, a thermostat rule (blanket when fast, food when slow) likely always works, and nothing in the pitch breaks it."
+1,c1-15-p3,idea check: skeptic,sameness,pass,,"Late play adds a patient that runs the wrong way, so the wheel can stall, jolt or reverse, which asks the player to handle direction changes that early play never had."
+1,c1-15-p3,idea check: skeptic,costume,pass,,"The rules differ: speed is a shared resource that patients change and the player trades against healing, whereas Kennel Dash is a one-button push along a belt."
+1,c1-15-p3,idea check: skeptic,clip,pass,,"A fast spinning wheel with a cat flung into a basket is readable by sight alone, with no text or sound."
+1,c1-15-p3,idea check: skeptic,verdict,"keep, risk passed on",1 of 4 fail,one_winning_move
+1,c1-07-p5,idea check: skeptic,one_winning_move,fail,,"Always take two crates and brake as late and as short as possible at each jetty; with only crate count and braking as choices, the sink is brief and the two-crate trip nearly always pays, so one approach just works."
+1,c1-07-p5,idea check: skeptic,sameness,pass,,"Late play adds runny swirls and soft pools where even full speed sinks, so routes and lanes must be planned, which early uniform custard did not ask for."
+1,c1-07-p5,idea check: skeptic,costume,pass,,"Speed as the thing that holds you up, with load-versus-slowing cargo risk at jetties, is a different rule set from Hydroplane's thrust and fuel course."
+1,c1-07-p5,idea check: skeptic,clip,pass,,"A skiff slowing, sinking to its gunwales with two crates, then surging back up reads visually with no text or sound."
+1,c1-07-p5,idea check: skeptic,verdict,"keep, risk passed on",1 of 4 fail,one_winning_move
+1,c1-01-p7,idea check: skeptic,one_winning_move,fail,,"The pitch states a choice (glass tiles first for the grip or last for the double points), and one order is likely to be better every time, such as doing the glass while the floor is still grippy. The pitch gives nothing that makes the other order pay off."
+1,c1-01-p7,idea check: skeptic,sameness,pass,,"Late play adds a cable that snags, mats that spin you, and a patrolling guard, which ask the player to track a moving thing and to route around the cable, none of which early play needs."
+1,c1-01-p7,idea check: skeptic,costume,pass,,"The pendulum steering and grip that falls as the floor shines are rules that Speed Janitor, a race to clean up, does not have, so the difference is in the mechanics."
+1,c1-01-p7,idea check: skeptic,clip,pass,,A machine spinning in a full circle and stopping just before a glass case reads visually with no text or sound.
+1,c1-01-p7,idea check: skeptic,verdict,"keep, risk passed on",1 of 4 fail,one_winning_move
+1,c1-01-p8,idea check: skeptic,one_winning_move,fail,,"Dragging slowly and always taking the top or most exposed dish is a safe strategy that scores steadily, and the pitch gives no pressure (timer, penalty for slowness) that stops it; the yank option has no stated payoff."
+1,c1-01-p8,idea check: skeptic,sameness,pass,,"Late play adds a second pile to balance on the rack and a huge slippery punch bowl, which ask for placement and weight judgment that early removal alone did not."
+1,c1-01-p8,idea check: skeptic,costume,fail,,"The pitch itself admits the Jenga-style pull rule is old; the difference from the closest game (removal rather than adding) is a direction flip of a familiar stacking physics idea, and the new rules (point values, rack pile) are modest layers on it."
+1,c1-01-p8,idea check: skeptic,clip,pass,,"Easing a big bowl out, the pile slumping and a mug spinning on the edge is a visual, wordless moment that reads without sound."
+1,c1-01-p8,idea check: skeptic,verdict,drop,2 of 4 fail,one_winning_move; costume
+1,c1-11-p2,idea check: skeptic,one_winning_move,fail,,"Always tipping low on the face keeps the sides square and avoids overhangs; nothing in the pitch punishes that, and height has no stated stake."
+1,c1-11-p2,idea check: skeptic,sameness,pass,,"Late play adds the tractor bite and an overhang that can slide, plus the material change, which early play does not have."
+1,c1-11-p2,idea check: skeptic,costume,pass,,"Slumping wet loads toward an open front and a changing material are rule differences from stacking rigid objects, though the search was thin."
+1,c1-11-p2,idea check: skeptic,clip,pass,,"A whole face shearing off and burying the barrow is readable as a picture alone, with no text or sound."
+1,c1-11-p2,idea check: skeptic,verdict,"keep, risk passed on",1 of 4 fail,one_winning_move
+1,c1-08-p4,idea check: skeptic,one_winning_move,fail,,"Always calling the big dog to rip through knots looks like a dominant move, since nothing in the pitch makes ripping costly or the neat small-dog route better."
+1,c1-08-p4,idea check: skeptic,sameness,pass,,"The squirrel that takes every dog at once and the six-dog walker are new demands: many dogs at once and an interruption, not just more obstacles."
+1,c1-08-p4,idea check: skeptic,costume,fail,,"The control is the same lure as loop de pooch, and the checker itself says the closeness is real; the multi-owner towing and escalation are added content more than a different rule."
+1,c1-08-p4,idea check: skeptic,clip,pass,,"Owners spun round a lamppost with their dogs sitting at the hatch reads from the picture alone, with no words or sound."
+1,c1-08-p4,idea check: skeptic,verdict,drop,2 of 4 fail,one_winning_move; costume
+1,c1-04-p8,idea check: skeptic,one_winning_move,fail,,Always pulling the tallest affordable pleat and covering only when the draft forces it looks like a stable dominant approach; the cost-versus-hold tradeoff is a budget calculation with no obvious pressure against the tall option.
+1,c1-04-p8,idea check: skeptic,sameness,pass,,"Late play adds draft covering and fat loaves that push pleats over, and ciabatta pours over low pleats, so the loaf behaviour and cloth demands change rather than just speed up."
+1,c1-04-p8,idea check: skeptic,costume,pass,,"The closest game is about feeding a starter and the pitch is about placing a limited cloth barrier between growing loaves, so the rules differ, not only the look."
+1,c1-04-p8,idea check: skeptic,clip,pass,,"Two loaves slumping over a bent pleat, touching and fusing into one fat loaf is a purely visual event that reads without text or sound."
+1,c1-04-p8,idea check: skeptic,verdict,"keep, risk passed on",1 of 4 fail,one_winning_move
+1,c1-02-p5,idea check: skeptic,one_winning_move,fail,,"Always bite the slowest wide-turning bus: it is the safest ride and the easiest chaser to shake, and the pitch gives the fast scooter no reward that beats it."
+1,c1-02-p5,idea check: skeptic,sameness,pass,,"Late play adds the dog-catcher van that hunts you unbitten and luring a bitten vehicle into its path, plus vehicles with different grab and turn rules."
+1,c1-02-p5,idea check: skeptic,costume,pass,,"The difference from Unleashed is in the rules: latching on, choosing the release point and being hunted by the vehicle you bit, not just a dog on a road."
+1,c1-02-p5,idea check: skeptic,clip,pass,,"A terrier flapping from a bumper, dropping off and the bus turning round after him can be read from the picture alone."
+1,c1-02-p5,idea check: skeptic,verdict,"keep, risk passed on",1 of 4 fail,one_winning_move
+1,c1-07-p1,idea check: skeptic,one_winning_move,fail,,"Hugging the weak edge is slow but safe and the pitch gives no pressure that punishes slowness, so one safe line looks like it always works."
+1,c1-07-p1,idea check: skeptic,sameness,pass,,"Late play adds skin that grips the hull, a stirring giant and the child's second spoon, which ask for new reading and routing."
+1,c1-07-p1,idea check: skeptic,costume,fail,,"Blowboat already has wind pushing a boat past a threat. This pitch swaps who makes the wind and the hazard's look, and a telegraphed spoon dodge is a small rule change."
+1,c1-07-p1,idea check: skeptic,clip,pass,,A spoon dropping where the crouton just was and the crouton slipping out reads at a glance with no words or sound.
+1,c1-07-p1,idea check: skeptic,verdict,drop,2 of 4 fail,one_winning_move; costume
+1,c1-10-p6,idea check: skeptic,one_winning_move,fail,,"The trade-off has no stated cost for skating beyond some water, so one steady policy (mostly dry, skate only in calm moments, or the reverse) is likely to win every time, and the drain's refill can be answered with the same sweep."
+1,c1-10-p6,idea check: skeptic,sameness,pass,,"Late play adds a drain that bubbles up from below, so the deepest spot never stays dry, which asks you to give up on full dryness and manage it, unlike the early goal."
+1,c1-10-p6,idea check: skeptic,costume,pass,,"The difference is in the rules: you move the water itself up a curve and every skate run puts water back, while Water Down moves trash to a drain."
+1,c1-10-p6,idea check: skeptic,clip,pass,,A wave shoved up the wall curling back onto a skater dropping in is a visible cause and effect that needs no words or sound.
+1,c1-10-p6,idea check: skeptic,verdict,"keep, risk passed on",1 of 4 fail,one_winning_move
+1,c1-04-p3,idea check: skeptic,one_winning_move,fail,,"Always hang on one skewer and tap cooled cakes down as fast as possible; the two-skewer option only matters when the rack is full, so a safe default likely exists until the late heavy cakes."
+1,c1-04-p3,idea check: skeptic,sameness,pass,,"Late play adds drafts that swing cakes into each other, heavier fruit cakes and a four-skewer giant that need new placement spacing, although the drag-and-tap input stays the same."
+1,c1-04-p3,idea check: skeptic,costume,fail,,"The closest game found is a different genre, so the rules were never compared; the drag-to-slot, free-by-tapping loop matches common slot-management games, and the pitch's only claimed difference is the baking theme plus a stability choice."
+1,c1-04-p3,idea check: skeptic,clip,pass,,"A cake twisting on one skewer, sliding off and flopping on the floor reads visually with no text or sound."
+1,c1-04-p3,idea check: skeptic,verdict,drop,2 of 4 fail,one_winning_move; costume
+1,c1-01-p5,idea check: skeptic,one_winning_move,fail,,"Shutting down all but the best-paying racks, then always icing the hottest one and keeping towels on the lowest point of the slope, is a stable strategy that the pitch does not penalise, since shut racks are safe and cool."
+1,c1-01-p5,idea check: skeptic,sameness,pass,,"The payroll rack that cannot be shut off and the slower, stickier ice-cream puddles are a new constraint and a new behaviour late in a run."
+1,c1-01-p5,idea check: skeptic,costume,pass,,"Cool it is a placement puzzle with pipes and wires; Server Ice is real-time triage with limited ice, spreading water and per-rack run-or-stop choices, so the rules differ, not just the look."
+1,c1-01-p5,idea check: skeptic,clip,pass,,A visible thread of water crawling toward a power strip while a red rack turns blue reads with no sound or words.
+1,c1-01-p5,idea check: skeptic,verdict,"keep, risk passed on",1 of 4 fail,one_winning_move
+1,c1-02-p6,idea check: skeptic,one_winning_move,fail,,"Camping in a tree's lee and only dashing when the wind favours you is a safe default that works until the escalations (rain, blower, whirlwind) force other play; the pitch does not say lees are limited or can be broken."
+1,c1-02-p6,idea check: skeptic,sameness,pass,,"Late play adds a whirlwind that swaps hunter and hunted every few seconds, plus split beasts and a self-made wind from the blower, which early single-wind play does not ask for."
+1,c1-02-p6,idea check: skeptic,costume,pass,,"Leaf Me Alone has inert leaves cleared with a blower; here the wind relative position swaps chaser and chased, which is a different rule set, not just a different look."
+1,c1-02-p6,idea check: skeptic,clip,pass,,A dog leaping through a pile that bursts into a storm of red leaves is readable as pure motion with no text or sound.
+1,c1-02-p6,idea check: skeptic,verdict,"keep, risk passed on",1 of 4 fail,one_winning_move
+1,c1-03-p2,idea check: skeptic,one_winning_move,pass,,"The beacon exposes seeker and hider alike and the plough keeps changing cover, so no single route or timing always works. Hiding the whole time fails because the can has to be kicked. A fixed road dash is exposed to the seeker, and a fixed garden creep is too slow when the can is buried. The risk is that the sweep timing can be memorised."
+1,c1-03-p2,idea check: skeptic,sameness,pass,,"Late play adds digging the can out of a ridge during the sweep and streetlights that come on fixed and bright, and neither exists early. Early play is only reaching and kicking the can."
+1,c1-03-p2,idea check: skeptic,costume,pass,,"The rules differ from Light and Sneak: an outside beacon that exposes both sides, a can that frees friends, and a plough that rewrites the cover. Light and Sneak is a flashlight on/off choice and has none of these. The snow and plough setting is not the whole difference."
+1,c1-03-p2,idea check: skeptic,clip,pass,,Two figures crouched behind the same mound and lit orange by a sweeping beacon read as 'hider and seeker both exposed' without text or sound. The beacon's sweep is clear on screen.
+1,c1-03-p2,idea check: skeptic,verdict,keep,0 of 4 fail,
+1,c1-13-p8,idea check: skeptic,one_winning_move,fail,,"Always tapping the foothold that tilts you farthest from the gum looks like a fixed, always-working policy, and the pitch gives no counter-pressure to it beyond the edge."
+1,c1-13-p8,idea check: skeptic,sameness,pass,,"Late play adds hot pavement that lets the gum cross ridges and puddles that flip the roles (you float, the gum sinks), which change what a good tap is."
+1,c1-13-p8,idea check: skeptic,costume,pass,,"Cling Thing uses a direct stretch gesture toward an exit, while this one uses indirect foothold choice with a chasing gum on shared grooves, a different input and decision."
+1,c1-13-p8,idea check: skeptic,clip,pass,,A sticky string stretching after a pebble as a kerb tips it out of the toe is a visual cause and effect that needs no text or sound.
+1,c1-13-p8,idea check: skeptic,verdict,"keep, risk passed on",1 of 4 fail,one_winning_move

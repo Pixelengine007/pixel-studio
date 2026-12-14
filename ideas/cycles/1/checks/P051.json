@@ -1,0 +1,17 @@
+{"id": "P051", "name": "Sink Pile",
+ "descriptions": {"premise": "pulling dishes out of a teetering sink pile onto a drying rack", "rule": "remove one item from an unstable physics pile, risk vs reward per item, pile shifts", "genre": "physics Jenga-style pull / stacking"},
+ "searches": ["game pull dishes from teetering pile of dishes sink physics stacking game", "itch.io jenga-like game pull item from unstable pile score physics dishwashing", "game dump loads build tall stable pile slump granular physics itch.io"],
+ "closest": [
+  {"name": "dont do the dishes", "link": "https://jazzy-socks-games.itch.io/dont-do-the-dishes", "core_rule": "Drag dishes to stack them in the sink; score by how many you pile before one falls", "look": "not described on page", "same_rule": false, "same_look": false},
+  {"name": "Afwas (Ludum Dare 50)", "link": "https://ludum-dare.foon.uk/games/50/276573", "core_rule": "dish-washing jam game; not opened", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "Unstable Piles", "link": "https://nulldreams.itch.io/unstable-piles", "core_rule": "Drop crates of random sizes to build piles in physics", "look": "Godot, Aseprite pixel art", "same_rule": false, "same_look": false}],
+ "case_against": "Dish-pile physics games exist on itch.io (dont do the dishes, Afwas) and pull-from-a-tower games are a known Jenga genre (Topple Tower etc.). A reviewer could say this is Jenga with dishes. Note: the web search budget ran out after about 3 searches for this pitch (brief expects 10 to 17), so this check is thin; no search for Steam, app stores or YouTube pull-from-pile games was possible.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "dont do the dishes", "link": "https://jazzy-socks-games.itch.io/dont-do-the-dishes", "how_ours_differs": "That game adds dishes to a stack; ours removes dishes from a pile that grows, with a point-vs-stability choice per dish, a second pile on the rack and the punch bowl late. The Jenga-style pull rule itself is old (not exhaustively searched)."},
+ "games_found": [
+  {"name": "dont do the dishes", "link": "https://jazzy-socks-games.itch.io/dont-do-the-dishes", "one_line_rule": "Stack dishes in the sink until one falls"},
+  {"name": "Afwas (LD50)", "link": "https://ludum-dare.foon.uk/games/50/276573", "one_line_rule": "Ludum Dare 50 dish-washing game (not opened)"},
+  {"name": "Unstable Piles", "link": "https://nulldreams.itch.io/unstable-piles", "one_line_rule": "Drop random crates to build physics piles"},
+  {"name": "Topple Tower", "link": "https://kroporo.itch.io/topple-tower", "one_line_rule": "Tower toppling game (listed in results, not opened)"},
+  {"name": "Balance Stuff", "link": "https://apps.apple.com/nz/app/id1528333833?l=en-au", "one_line_rule": "iOS casual game of piling random items"}]}

@@ -1,0 +1,17 @@
+{"id": "P028", "name": "Shadow Regatta",
+ "descriptions": {"premise": "dinghy race where each sail casts a shadow of dead air, leaders get covered", "rule": "steer downwind; a boat in another's wind shadow is slowed, so choose between leading and covering", "genre": "arcade sailing racer / wind-shadow tactics"},
+ "searches": ["sailing game wind shadow blanketing slows boat behind dinghy race mobile", "sailing race game \"wind shadow\" cover opponent tactics game itch.io", "(further planned searches, incl. Steam/Poki/CrazyGames/YouTube, were blocked: the shared web search budget ran out)"],
+ "closest": [
+  {"name": "Windbender (stuurboord)", "link": "https://stuurboord.itch.io/windbender", "core_rule": "physics sailing sim where boats create wind shadow and can take wind from others", "look": "physics sim (look not described)", "same_rule": true, "same_look": false},
+  {"name": "Sail the Wind (board game)", "link": "https://konstantint.github.io/sail-the-wind/rules.html", "core_rule": "turn-based sailing race; each boat casts a wind shadow one square downwind that slows boats entering it", "look": "board game grid", "same_rule": true, "same_look": false},
+  {"name": "Virtual Skipper wind shadow", "link": "https://vsk.fandom.com/wiki/Wind_shadow", "core_rule": "sim sailing with wind shadow effects", "look": "3D sim", "same_rule": true, "same_look": false}],
+ "case_against": "Wind shadow between racing boats is a real, modelled mechanic in Windbender, the Sail the Wind board game and Virtual Skipper, so the core idea of covering rivals exists. Not found: a simple one-finger arcade version with the shadow drawn as a visible shape and an escalating big yacht plus swinging wind. Only 2 searches and 2 page opens were possible before the search budget ran out, so no Poki/Steam/app-store check was done.",
+ "label": "same rule, new premise, no twist that changes decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Windbender", "link": "https://stuurboord.itch.io/windbender", "how_ours_differs": "Windbender is a full physics sailing simulation; ours is a drag-to-steer arcade race where the shadow is a drawn shape, with a yacht's huge shadow and a swinging wind. The wind-shadow rule itself is the same, the arcade simplicity and visible shadow are the difference."},
+ "games_found": [
+  {"name": "Windbender", "link": "https://stuurboord.itch.io/windbender", "one_line_rule": "physics sailing where boats create wind shadow"},
+  {"name": "Sail the Wind", "link": "https://konstantint.github.io/sail-the-wind/rules.html", "one_line_rule": "turn-based sailing race with wind shadows and lulls"},
+  {"name": "Virtual Skipper (wind shadow page)", "link": "https://vsk.fandom.com/wiki/Wind_shadow", "one_line_rule": "sailing sim with wind shadow"},
+  {"name": "Sailboat match racing", "link": "https://matchrace.itch.io/sailing", "one_line_rule": "match-racing sailing game (not opened)"},
+  {"name": "SAILSHIFT", "link": "https://xgl100.itch.io/sailshift", "one_line_rule": "sailing race trainer in wind shifts (not opened)"}]}

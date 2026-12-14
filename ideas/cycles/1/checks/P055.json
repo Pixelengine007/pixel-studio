@@ -1,0 +1,17 @@
+{"id": "P055", "name": "Bus Biter",
+ "descriptions": {"premise": "a car-chasing dog finally catches a bus and the bus chases him back", "rule": "bite a vehicle to ride it, let go at a chosen spot, then escape the vehicle you bit; vehicle types differ in turning and grabbing", "genre": "arcade chase / vehicle-hopping survival"},
+ "searches": ["dog chases cars catches bus game ride bumper", "itch.io dog bites car bumper dragged game", "\"dog\" \"chase cars\" video game you play as a dog catching a car what now", "game dog grabs vehicle bumper holds on dog catcher van Steam", "(planned but not run, search budget used up) game dog catches the car then chased by it hold on vehicle let go", "(planned but not run, search budget used up) Ludum Dare dog ride cars bumper escape dogcatcher game"],
+ "closest": [
+  {"name": "Unleashed (PICO-8)", "link": "https://ernestoyaquello.itch.io/unleashed", "core_rule": "dog runs lanes on a road, jumps, collects bones, chased by owner", "look": "PICO-8 pixel art", "same_rule": false, "same_look": false},
+  {"name": "dog chaser", "link": "https://maxtes.itch.io/dog-chaser", "core_rule": "you chase a loose dog in first person", "look": "3D low-poly", "same_rule": false, "same_look": false},
+  {"name": "Ruffed Up", "link": "https://store.steampowered.com/app/4551870/Ruffed_Up/", "core_rule": "co-op dogs drag a dog walker through city traffic using leashes", "look": "3D colorful stylized", "same_rule": false, "same_look": false}],
+ "case_against": "Dog-and-road games exist (Unleashed lanes, City Car Chase Dog Survival 3D on TouchArcade, Ruffed Up), and a dog chasing cars is a common joke. None found has the bite-to-ride and let-go mechanic, vehicle types with different turning, or the bitten vehicle turning to hunt the dog. Only four searches ran before the budget ran out; results gave few snippets, so a gap remains.",
+ "label": "same premise area, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Unleashed", "link": "https://ernestoyaquello.itch.io/unleashed", "how_ours_differs": "Dog and road, but a lane runner dodging an owner; ours is latching onto vehicles, choosing the release point and being hunted by the vehicle bitten."},
+ "games_found": [
+  {"name": "Unleashed", "link": "https://ernestoyaquello.itch.io/unleashed", "one_line_rule": "PICO-8 endless lane runner as a dog collecting bones, chased by owner."},
+  {"name": "dog chaser", "link": "https://maxtes.itch.io/dog-chaser", "one_line_rule": "First-person chase of a loose dog."},
+  {"name": "Ruffed Up", "link": "https://store.steampowered.com/app/4551870/Ruffed_Up/", "one_line_rule": "Dogs co-op drag their walker through traffic to hospital."},
+  {"name": "City Car Chase Dog Survival 3D", "link": "https://toucharcade.com/games/city-car-chase-dog-survival-3d", "one_line_rule": "Mobile dog survival among cars (not opened)."},
+  {"name": "Dogs Go (itch)", "link": "https://rawg.io/games/dogs-go-itch", "one_line_rule": "3D cartoon ragdoll driving of wheelchair and forklift with a dog."}]}

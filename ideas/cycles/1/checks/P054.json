@@ -1,0 +1,16 @@
+{"id": "P054", "name": "Linen Pleats",
+ "descriptions": {"premise": "baker pinches linen pleats between rising baguettes so they do not fuse", "rule": "drag a fold of limited cloth between growing neighbours; tall pleat holds but costs cloth, low pleat saves cloth but bends; spare cloth also covers loaves against a draft", "genre": "real-time spatial resource puzzle / separator placement"},
+ "searches": ["game fold cloth between rising bread loaves baguettes dough puzzle", "itch.io bread dough rising loaves keep apart game", "Steam game proofing sourdough loaves expand collide dough physics puzzle", "(planned but not run, search budget used up) game place cloth dividers between loaves of bread rising bakery puzzle mobile", "(planned but not run, search budget used up) Global Game Jam bread loaves growing push apart blocker fold"],
+ "closest": [
+  {"name": "Bread Bread Fermentation", "link": "https://darkdollyumi.itch.io/bread-bread-fermentation", "core_rule": "rhythm game about proofing bread, three keys for three breads", "look": "2D hand-drawn, cute", "same_rule": false, "same_look": false},
+  {"name": "Sourdough Starter Kit (LD46)", "link": "https://ludum-dare.foon.uk/games/46/199523", "core_rule": "keep yeast alive by adding water and flour, shake out bubbles, physics-based", "look": "cute ragdoll-flash style", "same_rule": false, "same_look": false},
+  {"name": "Baking bread puzzle (store 1292100)", "link": "https://store.steampowered.com/app/1292100", "core_rule": "work levers on a contraption to bake a loaf", "look": "hand-drawn 2D cartoon", "same_rule": false, "same_look": false}],
+ "case_against": "Many small bread-baking jam games exist (rhythm, starter care, contraption), and generic separator/barrier puzzles exist, so a loaf-themed one is plausible. But nothing found has loaves that grow and slump and a player who drags limited cloth folds between them. Evidence is thin: only three searches ran before the search budget was used up, and the search results gave few snippets, so a jam game with this exact idea could be missed.",
+ "label": "nothing found (limited search): same premise area, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Sourdough Starter Kit", "link": "https://ludum-dare.foon.uk/games/46/199523", "how_ours_differs": "Bread theme and physics, but it is about feeding a starter; ours is placing a limited cloth between growing loaves, trading cloth cost against hold."},
+ "games_found": [
+  {"name": "Bread Bread Fermentation", "link": "https://darkdollyumi.itch.io/bread-bread-fermentation", "one_line_rule": "Rhythm game proofing three breads with keys."},
+  {"name": "Sourdough Starter Kit", "link": "https://ludum-dare.foon.uk/games/46/199523", "one_line_rule": "Keep yeast alive, add water and flour, shake out bubbles."},
+  {"name": "Baking bread contraption puzzle", "link": "https://store.steampowered.com/app/1292100", "one_line_rule": "Work levers and cords to bake a loaf."},
+  {"name": "Bread Craft", "link": "https://hippogamus.itch.io/bread-craft", "one_line_rule": "Bread-making game (not opened)."}]}

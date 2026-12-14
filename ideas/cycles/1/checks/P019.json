@@ -1,0 +1,18 @@
+{"id": "P019", "name": "Hobnail",
+ "descriptions": {"premise": "thumb-sized person dodging a cobbler's hammer on a shoe sole", "rule": "hammer strikes where you are heading; each miss leaves a nail that is both cover and a fence", "genre": "arcade dodge / arena survival with permanent hazards"},
+ "searches": ["game tiny character dodge hammer on cobbler shoe sole nails", "itch.io dodge hammer strikes where you are heading, leaves obstacles each miss survival game", "arena game hammer smashes where you move leaving nails permanent obstacles shrinking space", "Poki OR CrazyGames dodge giant hammer smashing game thumb sized character", "(budget exhausted before: tiny person on workbench, bullet hell with permanent obstacles)"],
+ "closest": [
+  {"name": "Whammer", "link": "https://guillaume-clerc.itch.io/whammer", "core_rule": "survive rooms closing in; you hit a wall or window with your hammer to escape; touching a wall kills", "look": "creepy survival horror", "same_rule": false, "same_look": false},
+  {"name": "Hammer Time", "link": "https://drewhjava.itch.io/hammer-time", "core_rule": "not opened; hammer game by title", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "Hammer Dongers", "link": "https://gamingonlinux.com/2020/02/hammer-dongers-a-local-multiplayer-game", "core_rule": "local multiplayer terrain-smashing hammer battler", "look": "unknown", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Dodging a big smasher in an arena is a generic arcade pattern, and survival games where hazards fill the space exist. Nothing found matched the specific rule that the hammer aims at where you are heading and each miss leaves a nail that shelters and traps you. Only Whammer was opened, and there you are the hammer user. Search was thin: the search budget ran out after four queries.",
+ "label": "nothing found (thin search): same genre, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Whammer", "link": "https://guillaume-clerc.itch.io/whammer", "how_ours_differs": "In Whammer you wield the hammer to break out of closing rooms; in Hobnail you are the one dodged, and leftover nails create the shelter versus fence decision."},
+ "games_found": [
+  {"name": "Whammer", "link": "https://guillaume-clerc.itch.io/whammer", "one_line_rule": "Survive closing rooms by hammering a wall or window to escape."},
+  {"name": "Hammer Time", "link": "https://drewhjava.itch.io/hammer-time", "one_line_rule": "Hammer game (unopened)."},
+  {"name": "Hammer Dongers", "link": "https://gamingonlinux.com/2020/02/hammer-dongers-a-local-multiplayer-game", "one_line_rule": "Local multiplayer terrain-smashing battler."},
+  {"name": "Shrinking Arena", "link": "https://jamesbbarrow.itch.io/shrinking-arena", "one_line_rule": "Survive an arena that shrinks (unopened)."}
+ ]}

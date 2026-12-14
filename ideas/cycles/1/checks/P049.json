@@ -1,0 +1,17 @@
+{"id": "P049", "name": "Custard Plane",
+ "descriptions": {"premise": "a skiff planing over cornflour custard, delivering crates between jetties", "rule": "speed holds you up, slowing sinks you; load more crates for fewer trips but sink faster when slowing at jetties; viscosity zones change", "genre": "momentum-driven delivery / boat driving arcade"},
+ "searches": ["boat planes over custard game speed keeps you afloat slow down sink deliver crates", "itch.io game quicksand boat must keep moving to not sink deliver cargo jetty", "game hydroplane speed to stay above surface sinks when slow delivery", "game sail on thick liquid porridge mud boat sinks when slow must keep speed", "Steam game jet ski planing mechanic sink if stopped dock cargo delivery"],
+ "closest": [
+  {"name": "Hydroplane (ncharlie, itch.io)", "link": "https://ncharlie.itch.io/hydroplane", "core_rule": "water-powered spaceship through obstacle courses; water is fuel for thrust, dive collects it", "look": "PSX 3D", "same_rule": false, "same_look": false},
+  {"name": "Soggy Story (itch.io)", "link": "https://sinasoddlyspace.itch.io/soggy-story", "core_rule": "not opened; title only, boat/water themed", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "a day at sea (itch.io)", "link": "https://ivanlanc.itch.io/a-day-at-sea", "core_rule": "not opened; sea boat game from search", "look": "unknown", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Strongest case: 'must keep moving or you sink' is a known idea (quicksand, hydroplaning, Sonic-style water running) and jam games have boats with cargo delivery. I found no game whose core loop is speed-as-buoyancy with a slow-down-to-unload cost and a cargo-load risk decision. Hydroplane's page turned out to be a water-fuel spaceship, unrelated. Caveat: the web search budget ran out after 5 searches for this pitch (brief expects 10 to 17), and only one result was opened for this pitch, so the check is thinner than the brief asks.",
+ "label": "nothing found",
+ "verdict": "keep",
+ "closest_game": {"name": "Hydroplane", "link": "https://ncharlie.itch.io/hydroplane", "how_ours_differs": "Hydroplane is a thrust/fuel spaceship course; ours makes speed itself the thing that keeps you afloat, with a risk decision on cargo load and slowing at jetties."},
+ "games_found": [
+  {"name": "Hydroplane", "link": "https://ncharlie.itch.io/hydroplane", "one_line_rule": "pilot a water-fuelled ship through courses, dive to refill"},
+  {"name": "Soggy Story", "link": "https://sinasoddlyspace.itch.io/soggy-story", "one_line_rule": "water-themed jam game (not opened)"},
+  {"name": "a day at sea", "link": "https://ivanlanc.itch.io/a-day-at-sea", "one_line_rule": "boat game on the sea (not opened)"}
+ ]}

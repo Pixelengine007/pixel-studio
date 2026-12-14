@@ -1,0 +1,18 @@
+{"id": "P021", "name": "Kettle Run",
+ "descriptions": {"premise": "kettle-carrying race up a frozen hill, thawing house boilers while your spills freeze into slides", "rule": "tap houses to run, splash fast (leaves an ice slide that helps only descent, hurts a rival) or pour slow (dry); a rival races you", "genre": "competitive top-down/side race with trail-hazard strategy"},
+ "searches": ["game race rival up icy hill thaw frozen pipes spilled water freezes into slides", "itch.io game ice slide trap rival kettle splash water freeze race", "game slippery ice trail you leave behind opponent slips, racing uphill puzzle", "Steam game thaw frozen pipes houses winter strategy race", "game jam ice puzzle water spills freeze into ice slide mechanic"],
+ "searches_note": "Only 5 searches could be run for this pitch (shared web search budget ran out); fewer than the 10-17 the brief expects. Poki/CrazyGames, App Store, YouTube and Global Game Jam phrasings were not run, and 'frozen pipes' premise searches were blocked. Treat as a thinner check than usual.",
+ "closest": [
+  {"name": "Frozen Path", "link": "https://studioyo.itch.io/frozen-path", "core_rule": "Grid puzzle: slide a penguin across ice, each slide leaves an ice trail; reach the flag.", "look": "Pixel art, tile-based, penguin", "same_rule": false, "same_look": false},
+  {"name": "Icy Incline", "link": "https://store.steampowered.com/app/2797900", "core_rule": "Penguin slides down 24 icy trails against the clock, steering left/right, ice patches slow you.", "look": "Colourful 3D snow", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Ice-trail-leaving puzzles exist (Frozen Path: slides leave an ice trail you then use), and many ice-slide and sliding-race games exist on itch, Steam and CrazyGames (Icy Incline, Ice Slide). A reviewer could say 'leave ice, ride ice' is a known idea. But none found combines a rival race uphill, thawing boilers as the goal, and spilled water becoming a one-way slide that helps the rival going down; the slide-you-descend-but-cannot-climb asymmetry was not found.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Frozen Path", "link": "https://studioyo.itch.io/frozen-path", "how_ours_differs": "Frozen Path is a single-player grid puzzle where you slide yourself and your own trail helps you. Kettle Run is a real-time race against a rival, you walk and pour water, and your trail is a hazard that can carry the rival past you."},
+ "games_found": [
+  {"name": "Frozen Path", "link": "https://studioyo.itch.io/frozen-path", "one_line_rule": "Slide a penguin on ice; each slide leaves an ice trail; reach the flag."},
+  {"name": "Icy Incline", "link": "https://store.steampowered.com/app/2797900", "one_line_rule": "Steer a penguin down icy trails in the shortest time."},
+  {"name": "Ice Slide (CrazyGames)", "link": "https://www.crazygames.com/game/ice-slide", "one_line_rule": "Ice-sliding puzzle (not opened; seen in search results only)."},
+  {"name": "Snow Race!", "link": "https://apps.apple.com/us/app/snow-race/id1480822577", "one_line_rule": "Snow racing mobile game (not opened; seen in search results only)."}
+ ]}

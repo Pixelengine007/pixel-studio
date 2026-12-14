@@ -1,0 +1,17 @@
+{"id": "P034", "name": "Horse Play",
+ "descriptions": {"premise": "a gym vaulting horse that charges like a bull, you wave a PE bib", "rule": "dodge a charging enemy with a cape-pull so each pass redirects it toward a target; misses enrage it", "genre": "bullfight dodge / redirect-the-charge arcade"},
+ "searches": ["game vaulting horse charges like a bull dodge gym", "itch.io matador bullfighting game dodge charging bull aim it at target", "game redirect charging enemy with cape dodge so it hits target steer the bull indirectly", "poki crazygames bull matador dodge game bull charges into target gym school (not run: search budget exhausted)"],
+ "searches_note": "Only 3 searches ran plus 2 page fetches; the shared web search budget ran out before the 10 to 17 the brief asks for. Treat as thinner than required; Steam, Poki, CrazyGames, YouTube, app stores not searched.",
+ "closest": [
+  {"name": "Bull Fighter", "link": "https://lunar-enby.itch.io/bull-fighter", "core_rule": "Time a space press to pull the red cloth away before the bull hits; bulls speed up.", "look": "2D HTML5, cloth and bulls", "same_rule": false, "same_look": false},
+  {"name": "toro toro", "link": "https://ampersands.itch.io/toro-toro", "core_rule": "Dodge bulls in a ring, collect thrown items, knock out bulls.", "look": "2D hand-drawn, cute", "same_rule": false, "same_look": false},
+  {"name": "Victorian Matador", "link": "https://nedmakesgames.itch.io/victorian-matador", "core_rule": "Matador game; not opened.", "look": "unknown", "same_rule": false, "same_look": false}],
+ "case_against": "Matador dodging is an old pattern: Bull Fighter is a cape-timing dodge, and toro toro and others are bull-dodging arenas. A reviewer can say this is a cape-dodge game reskinned as a gym horse. None found aims the charge: each dodge turns the enemy and steers it to a door or mats, with wildness rising on a miss.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions (the aiming of the charge is the twist; plain dodging exists)",
+ "verdict": "keep",
+ "closest_game": {"name": "Bull Fighter", "link": "https://lunar-enby.itch.io/bull-fighter", "how_ours_differs": "Bull Fighter is pure survive-by-timing. In ours the dodge direction aims the charge at a goal (mats to calm, store door to end), so the player chooses where to send it, with a wilder horse as the cost of a miss."},
+ "games_found": [
+  {"name": "Bull Fighter", "link": "https://lunar-enby.itch.io/bull-fighter", "one_line_rule": "Time the cloth pull before the bull hits."},
+  {"name": "toro toro", "link": "https://ampersands.itch.io/toro-toro", "one_line_rule": "Dodge bulls in an arena, knock them out."},
+  {"name": "Victorian Matador", "link": "https://nedmakesgames.itch.io/victorian-matador", "one_line_rule": "Matador game (not opened)."},
+  {"name": "bullfight revenge", "link": "https://johnnyfsa.itch.io/bullfight-revenge", "one_line_rule": "Bullfight themed itch game (not opened)."}]}

@@ -1,0 +1,28 @@
+{"id": "P045", "name": "Caramel Tower",
+ "descriptions": {"premise": "Building a croquembouche (cream puff wedding tower) glued with caramel in a marquee", "rule": "Drop pieces that stick where they land; spend a limited glue pot per joint; repair weakening joints by tapping; escalating humidity and interference", "genre": "physics tower stacker / casual stacking"},
+ "searches": [
+  "cream puff tower stacking game caramel sticks physics",
+  "croquembouche game stacking glue joints physics itch.io",
+  "tower stacking game pieces stick where they land glue limited supply physics mobile",
+  "\"cream puff\" tower game wedding croquembouche",
+  "Tricky Towers Wikipedia gameplay",
+  "Steam game glue tower bake cake stacking cream puffs choux",
+  "(more searches planned: stacking game glue App Store, Cake Stacker jam page, YouTube croquembouche game; not run because the web search budget ran out)"
+ ],
+ "closest": [
+  {"name": "Cake Stacker (GMTK 2024 jam, neropatti)", "link": "https://itch.io/jam/gmtk-2024/rate/2901654", "core_rule": "Click to drop cake pieces to build a tower that does not fall; wider towers score higher", "look": "Cute cartoon cakes with faces that frown when unstable", "same_rule": false, "same_look": false},
+  {"name": "Tricky Towers", "link": "https://en.wikipedia.org/wiki/Tricky_Towers", "core_rule": "Stack falling tetromino-like blocks into a stable tower with physics; events change block physics (slippery, bigger)", "look": "Colourful 3D-ish blocks, wizard avatars", "same_rule": false, "same_look": false},
+  {"name": "Stacking Up: A World in Progress", "link": "https://store.steampowered.com/app/4133190", "core_rule": "Stack everyday items into a chain from start to finish that stays up 3 seconds", "look": "Cute casual physics puzzle", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Physics tower stacking is a crowded genre (Tricky Towers, Cake Stacker, countless drop-and-stack jam games and App Store clones), and a dessert-themed stacker already exists in the GMTK jam. A stacker where you simply drop a piece and watch if it stays is the same decision loop. What I did not find is a game where each piece is glued by a limited pot with a cheap-versus-strong joint choice, joints that weaken with humidity, and tap-to-reglue repair; nor a croquembouche/wedding setting. Search coverage was limited (about 7 searches plus 3 page opens) because the web search budget ran out; a croquembouche-specific game could still exist unseen.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Cake Stacker (GMTK 2024 jam)", "link": "https://itch.io/jam/gmtk-2024/rate/2901654", "how_ours_differs": "Cake Stacker is a plain drop-and-stack of cake pieces. Ours adds a glue budget (one dab or two), joints with strength that degrade in humidity, repair by tapping, and a croquembouche wedding setting with sabotaging children, so the decision is how to spend a scarce resource per piece, not just where to drop."},
+ "games_found": [
+  {"name": "Cake Stacker (GMTK 2024)", "link": "https://itch.io/jam/gmtk-2024/rate/2901654", "one_line_rule": "Drop cake pieces to build a stable tower."},
+  {"name": "Tricky Towers", "link": "https://en.wikipedia.org/wiki/Tricky_Towers", "one_line_rule": "Stack falling blocks into a stable tower with physics and spell events."},
+  {"name": "Stacking Up: A World in Progress", "link": "https://store.steampowered.com/app/4133190", "one_line_rule": "Stack items into a bridge that stands 3 seconds."},
+  {"name": "Stack Sticks", "link": "https://melitae.itch.io/stack-sticks", "one_line_rule": "Stacking sticks physics game (seen in search results, not opened)."},
+  {"name": "Teddy Stacker", "link": "https://cursedsolutions.itch.io/teddystacker", "one_line_rule": "Stacking game (seen in search results, not opened)."},
+  {"name": "SugarStack", "link": "https://apps.apple.com/fj/app/sugarstack/id6479393342", "one_line_rule": "Sweet-themed stacking mobile app (seen in search results, not opened)."}
+ ]}

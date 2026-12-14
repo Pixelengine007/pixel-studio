@@ -1,0 +1,18 @@
+{"id": "P041", "name": "One Boiler",
+ "descriptions": {"premise": "A family's morning rush: one bathroom, one boiler, five people washed before the school bus", "rule": "Assign people to fixtures; each fixture running changes water temperature and pressure elsewhere, so you juggle shared-resource timing", "genre": "time management / shared-resource scheduling"},
+ "searches": ["game morning rush family one bathroom shower hot water pressure get everyone ready for school bus", "itch.io game shower water pressure kettle washing machine morning chaos", "Steam game manage family morning routine bathroom shower toilet time management school bus", "Poki OR CrazyGames shower game hot cold water family bathroom queue (not run: search budget exhausted)", "game Dad scalding shower when someone flushes toilet funny family game mobile (not run: search budget exhausted)"],
+ "closest": [
+  {"name": "Invisible Work", "link": "https://gamac.itch.io/invisible-work", "core_rule": "Unseen housekeeper cleans up family mess before the house falls apart", "look": "cozy 3D Unity HTML5", "same_rule": false, "same_look": false},
+  {"name": "Mom Life Simulator", "link": "https://store.steampowered.com/app/4461800/Mom_Life_Simulator/", "core_rule": "Balance family care, housework and personal time; no bathroom resource mechanic on page", "look": "3D first person", "same_rule": false, "same_look": false},
+  {"name": "8:00 AM : Still Morning", "link": "https://store.steampowered.com/app/4368810/8:00_AM : Still Morning/", "core_rule": "Narrative exploration of one looping morning, no formal rule", "look": "2D top-down", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Household morning-chaos and time-management sims are common (Mom Life Simulator, Invisible Work, generic Steam time management tag), and diner-dash style scheduling is a heavily used rule. I found none where plumbing is the coupled shared resource (running one fixture changes temperature and pressure at another). Search was cut short, so Poki and CrazyGames and App Store were not searched.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Mom Life Simulator", "link": "https://store.steampowered.com/app/4461800/Mom_Life_Simulator/", "how_ours_differs": "That is a broad family-life sim in 3D; ours is a short single-room puzzle where fixtures share one water supply and the clock is the bus."},
+ "games_found": [
+  {"name": "Invisible Work", "link": "https://gamac.itch.io/invisible-work", "one_line_rule": "Clean up family mess unseen before the house falls apart"},
+  {"name": "Mom Life Simulator", "link": "https://store.steampowered.com/app/4461800/Mom_Life_Simulator/", "one_line_rule": "Balance family, housework and own time"},
+  {"name": "8:00 AM : Still Morning", "link": "https://store.steampowered.com/app/4368810/8:00_AM : Still Morning/", "one_line_rule": "Explore a looping ordinary morning in a top-down house"},
+  {"name": "Water Boiling Simulator", "link": "https://wolfyer.itch.io/water-boiling-simulator", "one_line_rule": "Seen in results, not opened"}
+ ]}

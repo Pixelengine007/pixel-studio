@@ -1,0 +1,17 @@
+{"id": "P029", "name": "Bone Haul",
+ "descriptions": {"premise": "a trawler hauls up ice-age bones; rebuild beasts on deck, botched ones hunt the crew", "rule": "drag bones onto the right skeleton; a wrong fit makes a hybrid that attacks, half-built skeletons crawl and steal bones", "genre": "skeleton-assembly puzzle with horror/survival pressure"},
+ "searches": ["game assemble skeleton from bones wrong bone monster hunts you fossil", "fishing trawler bones ice age skeleton puzzle game rebuild mammoth", "drag bones onto skeleton frankenstein hybrid creature comes alive game itch.io", "(further planned searches, incl. Steam/Poki/app stores/jams, were blocked: the shared web search budget ran out)"],
+ "closest": [
+  {"name": "Marrow", "link": "https://jemztones.itch.io/marrow", "core_rule": "point-and-click: repurpose bones to build cryptid creatures for sale", "look": "2D atmospheric, creepy", "same_rule": false, "same_look": false},
+  {"name": "Messozoic", "link": "https://ratherbefishing.itch.io/messozoic", "core_rule": "first-person: collect fossil parts and mix into custom dinosaur skeletons", "look": "3D stylised desert canyon", "same_rule": false, "same_look": false},
+  {"name": "Creatin' FranknStein", "link": "https://tarqin.itch.io/creatin-franknstein", "core_rule": "not opened; Frankenstein creature building", "look": "unknown", "same_rule": false, "same_look": false}],
+ "case_against": "Building creatures from mixed bones exists in both Marrow (cryptid assembly) and Messozoic (mix-and-match dinosaur skeletons), and Frankenstein-builders are common on itch.io. Neither has wrongly built beasts hunting you, the trawler setting, or skeletons that crawl to steal bones. Only 3 searches and 2 page opens were possible before the search budget ran out, so jam/app-store coverage is missing.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Marrow", "link": "https://jemztones.itch.io/marrow", "how_ours_differs": "Marrow is a slow narrative point-and-click about assembling cryptids to sell; ours is a real-time deck-sorting pressure game where botched assemblies hunt you and half-built skeletons compete for bones."},
+ "games_found": [
+  {"name": "Marrow", "link": "https://jemztones.itch.io/marrow", "one_line_rule": "point-and-click: build cryptids from bones"},
+  {"name": "Messozoic", "link": "https://ratherbefishing.itch.io/messozoic", "one_line_rule": "first-person fossil collecting and custom dinosaur skeletons"},
+  {"name": "Creatin' FranknStein", "link": "https://tarqin.itch.io/creatin-franknstein", "one_line_rule": "monster creation game (not opened)"},
+  {"name": "Monster Creator", "link": "https://arcus.itch.io/monster-creator", "one_line_rule": "monster builder (not opened)"},
+  {"name": "Fossil Hunters", "link": "https://www.igf.com/fossil-hunters", "one_line_rule": "fossil digging game (from listing only)"}]}

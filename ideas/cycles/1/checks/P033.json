@@ -1,0 +1,17 @@
+{"id": "P033", "name": "Last Link",
+ "descriptions": {"premise": "a hand-holding chain of skaters whipped round, the last kid flung off (crack the whip)", "rule": "drag to lead a growing chain, pick up loose followers, release to fling the tail kid at a ramp for points; hazards break the chain", "genre": "snake-like chain collector / physics flinger"},
+ "searches": ["game lead chain of skaters holding hands crack the whip launch kids", "itch.io crack the whip game chain of people fling last one", "game snake of people dragging chain leader pickup followers then release to throw them score", "mobile game crowd chain whip slingshot ice skaters Google Play", "Steam game skater chain whip throw last person pixel art chain (not run: search budget exhausted)"],
+ "searches_note": "Only 4 searches ran plus 2 page fetches of results; the shared web search budget ran out before the 10 to 17 the brief asks for. Treat this check as thinner than required; Steam, Poki, CrazyGames, YouTube not searched.",
+ "closest": [
+  {"name": "hand in hand", "link": "https://kevinmantao.itch.io/hand-in-hand", "core_rule": "Lead a growing chain of people holding hands, dodge hazards, pick up specials. No launching.", "look": "2D top-down, cute", "same_rule": false, "same_look": false},
+  {"name": "Conga Line Survival", "link": "https://fashionbatman.itch.io/congalinesurvival", "core_rule": "Pick up people to lengthen a conga line, avoid big dancers, sacrifice a dancer to fire a laser.", "look": "2D pixel art", "same_rule": false, "same_look": false},
+  {"name": "Ice Sling", "link": "https://apps.apple.com/us/app/ice-sling/id1549363450", "core_rule": "Race on an ice track, taking corners with a rope; details not clear on page.", "look": "3D", "same_rule": false, "same_look": false}],
+ "case_against": "Chain-of-followers collection is a known pattern (hand in hand, Conga Line Survival, many snake-likes), and the mobile store has crowd and rope games on ice. Together they cover the pickup half. Not found: any game where releasing the tail flings the last kid for points with chain length changing the whip.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions (partial: the chain-collecting half exists; the whip-and-launch half was not found)",
+ "verdict": "keep",
+ "closest_game": {"name": "hand in hand", "link": "https://kevinmantao.itch.io/hand-in-hand", "how_ours_differs": "It only grows and protects a chain. Ours converts the chain into a launch: lift the thumb and the last kid flies, so the player decides when to cash in versus gather, with whip radius and turn speed trading off."},
+ "games_found": [
+  {"name": "hand in hand", "link": "https://kevinmantao.itch.io/hand-in-hand", "one_line_rule": "Grow a hand-holding chain while dodging hazards."},
+  {"name": "Conga Line Survival", "link": "https://fashionbatman.itch.io/congalinesurvival", "one_line_rule": "Lengthen a conga line, sacrifice dancers to shoot."},
+  {"name": "Ice Sling", "link": "https://apps.apple.com/us/app/ice-sling/id1549363450", "one_line_rule": "3D ice racing with a rope round corners."},
+  {"name": "The Great Dangling (LD56)", "link": "https://ludum-dare.foon.uk/games/56/399714", "one_line_rule": "Protect each creature in a chain with chain physics."}]}

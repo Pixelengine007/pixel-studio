@@ -1,0 +1,18 @@
+{"id": "P030", "name": "Broken In",
+ "descriptions": {"premise": "a cobbler's courier delivers mended shoes through alleys while his own shoes wear into habitual turns that a pursuer reads", "rule": "swipe-to-turn maze chase where your frequently used turns become fast but are learned and ambushed by the chaser; fresh turns are slow and unpredictable", "genre": "maze chase with adaptive enemy AI"},
+ "searches": ["maze chase game enemy learns your favourite routes predicts your turns", "itch.io game chaser learns player's habits turns deliver shoes alley maze", "game where enemy AI learns player's most used paths and ambushes them roguelike adaptive pursuer", "shoe cobbler delivery game worn shoes mobile maze", "(further planned searches on Pac-Man-style learning ghosts were blocked: the shared web search budget ran out, so this check is below the 10 to 17 searches the brief asks for)"],
+ "closest": [
+  {"name": "Echoplex (a past version of you chases you)", "link": "https://www.pcgamer.com/echoplex-is-a-creepy-puzzler-that-pits-you-against-a-stalking-doppelganger", "core_rule": "first-person puzzle against a timer; a copy replaying your earlier path chases you", "look": "minimalist 3D facility", "same_rule": false, "same_look": false},
+  {"name": "NEVERWHERE: Echoes (claimed, unverified source)", "link": "https://xboxplay.games/ai-in-gaming/the-best-ai-enhanced-horror-games-where-the-monster-learns-your-habits-71442", "core_rule": "an Echo creature searches the hiding spots you favour first and adapts patrols (article gives no sources)", "look": "3D horror", "same_rule": false, "same_look": false},
+  {"name": "Alien: Isolation (as described in the same article)", "link": "https://xboxplay.games/ai-in-gaming/the-best-ai-enhanced-horror-games-where-the-monster-learns-your-habits-71442", "core_rule": "enemy adapts to hiding spots and routes; first-person stealth, not a swipe maze", "look": "3D realistic", "same_rule": false, "same_look": false},
+  {"name": "Mind Mirror Maze", "link": "https://pyroflamegames.itch.io/mind-mirror-maze", "core_rule": "race to a goal in a maze while creeps copy, flip or counter your movement", "look": "neon", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Enemies that learn and punish the player's habitual routes are a known AI idea in stealth and horror games (Alien: Isolation style), and generic maze chases are everywhere. The search found no maze chase where your own turns get worn in as a speed bonus that the chaser exploits, and no shoe-wear theme. Coverage was thin because of the search limit.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Alien: Isolation style habit-learning enemies / Echoplex", "link": "https://www.pcgamer.com/echoplex-is-a-creepy-puzzler-that-pits-you-against-a-stalking-doppelganger", "how_ours_differs": "Those are first-person stealth or timed puzzle games. Ours is a swipe-turn maze chase where your own speed bonus on worn-in turns is exactly what the chaser reads, so being good at a route is the risk."},
+ "games_found": [
+  {"name": "Echoplex", "link": "https://www.pcgamer.com/echoplex-is-a-creepy-puzzler-that-pits-you-against-a-stalking-doppelganger", "one_line_rule": "A copy of your past self chases you through puzzle rooms."},
+  {"name": "Mind Mirror Maze", "link": "https://pyroflamegames.itch.io/mind-mirror-maze", "one_line_rule": "Neon maze race where creeps copy or counter your moves."},
+  {"name": "Chaser (itch.io)", "link": "https://moonlight-mister.itch.io/chaser", "one_line_rule": "Appeared in search for chaser games; not opened, so rule not verified."}
+ ]}

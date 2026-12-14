@@ -1,0 +1,17 @@
+{"id": "P025", "name": "Hoof Tester",
+ "descriptions": {"premise": "farrier/vet finding and draining a horse's hoof abscess with hoof testers", "rule": "limited probing squeezes (six) read from the animal's reactions, then one irreversible dig on your best guess", "genre": "deduction / probing puzzle with animal-care theme (Minesweeper-like information gathering)"},
+ "searches": ["hoof abscess game squeeze hoof testers find abscess horse simulator", "itch.io farrier game horse hoof dig abscess"],
+ "closest": [
+  {"name": "Fix the Hoof HKV", "link": "https://www.crazygames.com/game/fix-the-hoof-hkv", "core_rule": "hoof specialist cleans, polishes and paints hooves of horses, cows, goats for money and farm upgrades", "look": "3D ASMR-style", "same_rule": false, "same_look": false},
+  {"name": "Horse Shoeing (watchdocumentariesgames)", "link": "https://watchdocumentariesgames.github.io/horse-shoeing.html", "core_rule": "horse shoeing activity (not opened; seen only in search results)", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "Horses of Hoofprint Bay", "link": "https://games.gg/horses-of-hoofprint-bay/", "core_rule": "horse care sim (not opened; seen only in search results)", "look": "unknown", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Hoof-care and horse-care games exist (Fix the Hoof on CrazyGames is a hoof-cleaning ASMR game), so the theme is not empty. But the one opened game is a cosmetic cleaning/upgrade loop with no diagnosis, no limited probes and no one-shot dig. No game found where you deduce a hidden abscess from the horse's reactions. CAVEAT: the web search budget ran out after 6 searches in total (2 for this pitch), far below the 10-17 required; Steam, app stores, Poki, YouTube and jam pages were not searched, and only one candidate was opened.",
+ "label": "same premise (hoof care), different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Fix the Hoof HKV", "link": "https://www.crazygames.com/game/fix-the-hoof-hkv", "how_ours_differs": "Fix the Hoof is cleaning and polishing hooves for money; ours is a probe-limited deduction puzzle ending in one committed dig."},
+ "games_found": [
+  {"name": "Fix the Hoof HKV", "link": "https://www.crazygames.com/game/fix-the-hoof-hkv", "one_line_rule": "Clean, polish and paint animal hooves to earn money and upgrade a farm."},
+  {"name": "Horses of Hoofprint Bay", "link": "https://games.gg/horses-of-hoofprint-bay/", "one_line_rule": "Horse care and riding sim (only seen in search results, not opened)."},
+  {"name": "Horse Shoeing", "link": "https://watchdocumentariesgames.github.io/horse-shoeing.html", "one_line_rule": "Horse shoeing activity (only seen in search results, not opened)."}
+ ]}

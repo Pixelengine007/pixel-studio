@@ -1,0 +1,17 @@
+{"id": "P037", "name": "Towed Home",
+ "descriptions": {"premise": "a trawler dragged around by its own overfull fishing net", "rule": "release fish types from the net to change which way the net pulls and steer the boat", "genre": "physics steering / navigation arcade"},
+ "searches": ["fishing trawler game net too heavy drags boat release fish to steer", "game boat towed by its own fishing net steer by releasing fish itch.io", "Steam game fishing boat dragged by overloaded net physics steer (not run: search budget used up)", "Ludum Dare game boat pulled by net full of fish too heavy (not run: search budget used up)"],
+ "closest": [
+  {"name": "My fishing boat", "link": "https://jkarpago.itch.io/my-fishing-boat", "core_rule": "sail, anchor over holes, crank fish up, upgrade boat", "look": "plain demo graphics", "same_rule": false, "same_look": false},
+  {"name": "Fishing Trawler (RuneScape minigame)", "link": "https://runescape.wiki/w/Fishing_Trawler", "core_rule": "crew a trawler, keep it from sinking and haul the net", "look": "MMO 3D", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Fishing games are everywhere, and boid-based boat games exist (boids boat on itch.io, not opened), but all pages found are about catching fish, upgrading, or bailing a sinking ship. Nothing found has the boat steered by releasing catch from a net that tows it. Search coverage is thin: only 2 searches ran before the shared budget was exhausted, and none returned a close rule match; absence is not proven.",
+ "label": "nothing found",
+ "verdict": "keep",
+ "closest_game": {"name": "My fishing boat", "link": "https://jkarpago.itch.io/my-fishing-boat", "how_ours_differs": "That is a sail-fish-upgrade loop; ours has no catching, the net's contents are the steering control and choosing which fish to free is the decision."},
+ "games_found": [
+  {"name": "My fishing boat", "link": "https://jkarpago.itch.io/my-fishing-boat", "one_line_rule": "fish and recover treasure to upgrade a boat"},
+  {"name": "Fishing Trawler (RuneScape)", "link": "https://runescape.wiki/w/Fishing_Trawler", "one_line_rule": "crew minigame keeping a trawler afloat while netting fish"},
+  {"name": "boids boat", "link": "https://ryanremer.itch.io/boids-boat", "one_line_rule": "boat game with boid flocking (not opened)"},
+  {"name": "Fishing: North Atlantic / Barents Sea", "link": "https://steamcommunity.com/app/501080/discussions/0/2860219962081371593?ctp=2", "one_line_rule": "trawler simulation on Steam"}
+ ]}

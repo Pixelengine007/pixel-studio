@@ -1,0 +1,20 @@
+{"id": "P059", "name": "Server Ice",
+ "descriptions": {"premise": "Cooling overheating servers with kitchen ice while meltwater creeps toward the power strip", "rule": "Drag coolant items onto hot units, mop trickles, choose per unit between running for points or shutting down", "genre": "frantic management / triage with fluid hazard"},
+ "searches": ["game cool overheating servers with ice water leak power strip", "itch.io server room cooling game drag ice onto racks towels meltwater", "data center management game steam cooling server racks overheating mini game", "NOTE: web search budget ran out after these three for this pitch; Poki, CrazyGames, Ludum Dare, Global Game Jam, YouTube and app-store searches were not run, so this check is thin"],
+ "closest": [
+  {"name": "cool it", "link": "https://z3z0m.itch.io/cool-it", "core_rule": "Drag water pipes and wires from an inventory to connect a PC's CPU and GPU cooling", "look": "2D pixel art (32x32), browser", "same_rule": false, "same_look": false},
+  {"name": "Cooling Protocol", "link": "https://qaiszak.itch.io/cooling-protocol", "core_rule": "Race to replace a broken cooling unit in a bunker", "look": "3D top-down, Kenney assets", "same_rule": false, "same_look": false},
+  {"name": "Too Hot For You", "link": "https://hidden-raisin.itch.io/too-hot-for-you", "core_rule": "Real-time temperature simulator with coolers and heaters you edit", "look": "2D Unity", "same_rule": false, "same_look": false},
+  {"name": "Data Center Simulator Game", "link": "https://store.steampowered.com/app/1917160/Data_Center_Simulator_Game/", "core_rule": "Data-centre management sim (from Steam listing; not opened)", "look": "3D", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Server-room cooling appears in several jam games and Steam data-centre sims, and dragging items onto things to cool them is simple and common. But the closest ones are pipe-connecting, repair-race or sandbox simulators; none found has ice as a depleting resource with meltwater flowing downhill toward a power strip, or the per-rack run-for-points versus switch-off choice. Coverage was limited by a tool search budget.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "cool it", "link": "https://z3z0m.itch.io/cool-it", "how_ours_differs": "cool it is a pipe-and-wire placement puzzle for PC water cooling; Server Ice is real-time triage with limited ice, spreading meltwater and run-or-shut-down decisions per rack."},
+ "games_found": [
+  {"name": "cool it", "link": "https://z3z0m.itch.io/cool-it", "one_line_rule": "Drag pipes and wires to connect water cooling to a PC's parts."},
+  {"name": "Cooling Protocol", "link": "https://qaiszak.itch.io/cooling-protocol", "one_line_rule": "Replace a broken bunker cooling unit against the clock."},
+  {"name": "Too Hot For You", "link": "https://hidden-raisin.itch.io/too-hot-for-you", "one_line_rule": "Sandbox temperature simulator with coolers and heaters."},
+  {"name": "Datacenter Mogul", "link": "https://patrickdean.itch.io/datacenter-mogul", "one_line_rule": "Data-centre management game; rules not opened."},
+  {"name": "Data Center Simulator Game", "link": "https://store.steampowered.com/app/1917160/Data_Center_Simulator_Game/", "one_line_rule": "Steam data-centre management simulator."}
+ ]}

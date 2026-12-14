@@ -1,0 +1,17 @@
+{"id": "P053", "name": "Lead Knots",
+ "descriptions": {"premise": "luring dogs with a treat cone so they tow their owners through tangled leads to a hatch", "rule": "tap a dog, drag a lure; dog chases it, leash wraps posts, choose big or small dog to snap or neatly untangle", "genre": "leash-tangle / untangle puzzle with pathing"},
+ "searches": ["game lure dogs tangled leads owners untangle around posts puzzle", "dog walker leash tangle game drag dogs lead owners lamppost mobile"],
+ "closest": [
+  {"name": "Dog Leash (App Store)", "link": "https://apps.apple.com/us/app/-/id6457264310", "core_rule": "Untangle leashes level by level so dogs get free", "look": "not described", "same_rule": false, "same_look": false},
+  {"name": "loop de pooch", "link": "https://omni-arcade.itch.io/loop-de-pooch", "core_rule": "Place treats; the dog follows and loops its leash round objects until it snaps", "look": "3D", "same_rule": false, "same_look": false},
+  {"name": "Tangled Pets", "link": "https://apps.apple.com/us/app/id6499128408?l=en-us", "core_rule": "Free tangled pets in the correct order", "look": "cartoon dogs", "same_rule": false, "same_look": false}],
+ "case_against": "Leash-untangle puzzles are a crowded mobile genre (Dog Leash, Tangled Pets), and loop de pooch already has the treat-lure dog that wraps its leash round objects. Only 2 searches ran before the web search budget ran out (brief expects 10 to 17), so Google Play, Steam and Poki were not searched.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "loop de pooch", "link": "https://omni-arcade.itch.io/loop-de-pooch", "how_ours_differs": "Same lure-the-dog-with-treats control, but there the goal is to wear the leash through on objects to free one dog; ours leads several dogs towing owners through a tangle to a hatch, with big dogs ripping knots vs small dogs going neatly. Closeness is real; fresh in the multi-owner towing and the escalation, not in the lure."},
+ "games_found": [
+  {"name": "loop de pooch", "link": "https://omni-arcade.itch.io/loop-de-pooch", "one_line_rule": "Lure a leashed dog with treats to loop and snap its leash"},
+  {"name": "Dog Leash", "link": "https://apps.apple.com/us/app/-/id6457264310", "one_line_rule": "Untangle leashes so dogs get free"},
+  {"name": "Tangled Pets", "link": "https://apps.apple.com/us/app/id6499128408?l=en-us", "one_line_rule": "Free tangled pets in the right order"},
+  {"name": "Dog Onleashed", "link": "https://tomshepnz.itch.io/dog-onleashed", "one_line_rule": "Dog and leash game (listed in results, not opened)"},
+  {"name": "walk the human", "link": "https://chewdawg.itch.io/walk-the-human", "one_line_rule": "Dog walks the human (listed in results, not opened)"}]}

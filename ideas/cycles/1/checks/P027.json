@@ -1,0 +1,16 @@
+{"id": "P027", "name": "Bedside Shadows",
+ "descriptions": {"premise": "a carer and a sleepless resident fight with living shadow animals cast by bedside objects", "rule": "slide an object toward or away from a lamp to scale its shadow creature; bigger shadows swallow smaller ones, the lamp moves each round", "genre": "shadow-puppet duel / light-and-shadow puzzle battler"},
+ "searches": ["game shadows come alive on wall bedside lamp distance makes shadow bigger", "itch.io shadow puppet game objects cast shadow animals fight on wall", "game move lamp shadows grow shrink puzzle shadow size by distance from light", "(further 8 planned searches, incl. Steam/Poki/app stores, were blocked: the shared web search budget ran out)"],
+ "closest": [
+  {"name": "My Shadows Are Bright (GMTK 2024 jam)", "link": "https://itch.io/jam/gmtk-2024/rate/2915221", "core_rule": "shadow size depends on distance to the light; shadows of toys act as platforms and merge", "look": "hand-drawn childlike line art, dream world", "same_rule": false, "same_look": false},
+  {"name": "Wall Shadow (Lux Jam 2020)", "link": "https://kaish.itch.io/wallshadow", "core_rule": "place and rotate/resize objects in front of a light so the shadow forms a target shape", "look": "2D pixel art", "same_rule": false, "same_look": false},
+  {"name": "Shadow Puppets", "link": "https://tuskoub.itch.io/shadowpuppet", "core_rule": "not opened; shadow-puppet themed jam game", "look": "unknown", "same_rule": false, "same_look": false}],
+ "case_against": "The scaling-by-distance-from-a-lamp mechanic already exists as a GMTK 2024 jam game (shadows as platforms) and light-vs-shadow puzzles are common on itch.io. A shadow-animal fight is also a familiar shadow-puppet idea. Caveat: I could only run 3 searches and open 2 pages before the search budget ran out, so the check is thin and no battle game with this rule was found but could exist.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "My Shadows Are Bright", "link": "https://itch.io/jam/gmtk-2024/rate/2915221", "how_ours_differs": "That one is a platformer using shadow scale for traversal; ours is a turn-based duel where big-near-lamp creatures swallow others, with a moving lamp changing sizes for both sides."},
+ "games_found": [
+  {"name": "My Shadows Are Bright", "link": "https://itch.io/jam/gmtk-2024/rate/2915221", "one_line_rule": "shadow size scales with distance to light; shadows are platforms"},
+  {"name": "Wall Shadow", "link": "https://kaish.itch.io/wallshadow", "one_line_rule": "arrange objects before a light to match a shadow shape"},
+  {"name": "Shadow Puppets", "link": "https://tuskoub.itch.io/shadowpuppet", "one_line_rule": "shadow puppet jam game (not opened)"},
+  {"name": "Projection: First Light", "link": "https://www.wikipedia.org/wiki/Projection:_First_Light", "one_line_rule": "shadow-puppet adventure platformer (from search listing only)"}]}

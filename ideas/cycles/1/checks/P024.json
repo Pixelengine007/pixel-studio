@@ -1,0 +1,15 @@
+{"id": "P024", "name": "Two Hoses",
+ "descriptions": {"premise": "siblings racing to fill a paddling pool from one garden tap", "rule": "tap a hose loop to stand on it and kink the rival's flow while boosting your own; knots let one foot stop two hoses", "genre": "two-player (vs bot) hose-physics action / flow-stealing arcade"},
+ "searches": ["game two kids hoses one tap stand on the hose to steal water fill paddling pool", "itch.io garden hose game step on hose kink water pressure"],
+ "closest": [
+  {"name": "Hose Woes", "link": "https://duriavenator.itch.io/hosewoes", "core_rule": "top-down twin-stick: hose down bees and purple gunk in a garden", "look": "cute 3D", "same_rule": false, "same_look": false},
+  {"name": "Hosing Around", "link": "https://the-class-of-33-8.itch.io/hosing-around", "core_rule": "you are a klutzy hose, spray flowers to water them", "look": "cute 3D", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Garden-hose games exist on itch.io, and real kids stepping on each other's hose is a universal joke. But the two found games use the hose as a sprayer/character, not as a shared-supply resource fight where standing on a loop kinks a rival's flow. No found game has the sibling/paddling-pool premise or the step-on-hose-to-steal rule. CAVEAT: the web search budget ran out after 6 searches in total (2 for this pitch), far below the 10-17 required; no Steam, app store, Poki, CrazyGames, YouTube or jam-page searches were done for this pitch.",
+ "label": "nothing found (limited search, premise shares only the hose object)",
+ "verdict": "keep",
+ "closest_game": {"name": "Hose Woes", "link": "https://duriavenator.itch.io/hosewoes", "how_ours_differs": "Hose Woes is a 3D twin-stick shooter where the hose is a weapon; ours is a 2D contest over shared flow where stepping on loops kinks the rival's hose."},
+ "games_found": [
+  {"name": "Hose Woes", "link": "https://duriavenator.itch.io/hosewoes", "one_line_rule": "Twin-stick hosing of bees and gunk in a garden, clear 70% then return."},
+  {"name": "Hosing Around", "link": "https://the-class-of-33-8.itch.io/hosing-around", "one_line_rule": "Play a goofy-controlled hose, spray flowers to make them grow."}
+ ]}

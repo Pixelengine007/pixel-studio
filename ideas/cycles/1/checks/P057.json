@@ -1,0 +1,18 @@
+{"id": "P057", "name": "Dry Bowl",
+ "descriptions": {"premise": "Drying a rain-flooded skate bowl before dark while skating it", "rule": "Drag a squeegee to push fluid up a curved wall and out; each skate run splashes water back; refilling sources", "genre": "fluid-pushing cleanup / time-pressure management"},
+ "searches": ["game push water out of skate bowl squeegee", "itch.io game mop water puddle drag push water out skatepark", "skatepark rain puddle sweeping game steam OR itch OR mobile", "water physics game push water with tool fluid wall mobile Google Play squeegee cleaning", "NOTE: web search budget ran out after these four for this pitch; the planned searches for Poki, CrazyGames, Ludum Dare, Flashpoint and YouTube were not run, so this check is thin"],
+ "closest": [
+  {"name": "Water Down", "link": "https://wojiushirzh.itch.io/waterdown", "core_rule": "Drag a faucet so its water stream pushes trash across a sink into a drain before time runs out", "look": "pixel art, HTML5", "same_rule": false, "same_look": false},
+  {"name": "Sinkit", "link": "https://agentok.itch.io/sinkit", "core_rule": "Platformer: a sponge escapes a sink, squeezes out water", "look": "unspecified 2D", "same_rule": false, "same_look": false},
+  {"name": "Tony Hawk's Pro Skater Drain the Fountain challenge", "link": "https://www.gamesradar.com/thps-drain-the-fountain-tony-hawks-pro-skater", "core_rule": "A challenge inside a skating game about draining a fountain by a skating objective", "look": "3D", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Pushing a substance with a dragged tool toward an exit under a timer (Water Down, wall-clean apps) is a familiar rule, and skating games with water-themed levels exist. But I found no game that combines pushing water up a curved bowl wall with skating the same space and each run splashing water back. Search coverage was limited by a tool search budget.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Water Down", "link": "https://wojiushirzh.itch.io/waterdown", "how_ours_differs": "Water Down moves trash with a water stream to a drain on a timer; Dry Bowl drags a squeegee to move the water itself up a curve and adds the skate-now-or-dry-now trade-off where each run puts water back."},
+ "games_found": [
+  {"name": "Water Down", "link": "https://wojiushirzh.itch.io/waterdown", "one_line_rule": "Drag a faucet to push trash into a drain before time runs out."},
+  {"name": "Sinkit", "link": "https://agentok.itch.io/sinkit", "one_line_rule": "Sponge platformer escaping a sink full of water."},
+  {"name": "You Must Mop", "link": "https://gamekwng.itch.io/you-must-mop", "one_line_rule": "Mopping game found in search; rules not opened."},
+  {"name": "THPS Drain the Fountain", "link": "https://www.gamesradar.com/thps-drain-the-fountain-tony-hawks-pro-skater", "one_line_rule": "Skating-game challenge about draining a fountain."}
+ ]}

@@ -1,0 +1,1630 @@
+{
+ "c1-12-p5": {
+  "blind": "P002",
+  "skeptic": {
+   "id": "P002",
+   "case_against": "It is a curling or bowls game with a moving target, and the moving target is the only new thing. Once a player learns that the mouse runs directly away from wherever a bowl stops, the game becomes a geometry exercise: stop just beyond the mouse so it runs back into your own cluster. If that works reliably, every end is the same herding shot repeated. The champion opponent is unspecified, and a computer opponent that has to be beatable by a thumb flick usually ends up either trivially weak or unfairly precise. The cat and the hole are added hazards, not a new way of playing. The cat only blocks one edge of the carpet, and the hole only turns some ends into zero-score ends. Neither changes what a flick is for. Bowls are a niche theme for a phone audience, and a curving flick on a carpet is close to every flick-and-slide game already on phones. The headline shot, the mouse being herded into a ring, depends on physics the pitch does not describe: how far it flees, how fast, and whether it can be predicted. If fleeing is too random the game is luck, and if it is too predictable the game is solved.",
+   "one_winning_move": {
+    "pass": true,
+    "reason": "Close versus wide is a real tradeoff, because rolling close pushes the mouse away from your own bowls. The pitch also adds the cat and the hole as changing constraints, so no single stopping spot is obviously always best, though a stop-just-behind-the-mouse shot may come close to one."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "From the third end the cat blocks part of the carpet, and later the hole makes the mouse's escape a risk. Both change where a bowl can safely stop, so late play asks for things early play did not."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "Kitty Curling slides a cat to a fixed snack bowl. Here the target flees from each stopping bowl, there are several bowls per end against a champion, and there is an escape hole. Those differences are in the rules, not only the look."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "A mouse bolting from a bowl into a ring of other bowls can be read from the picture alone. Understanding who scores may take a moment of knowing bowls, but the startled-mouse beat does not need text or sound."
+   }
+  },
+  "fails": [],
+  "verdict": "keep"
+ },
+ "c1-11-p6": {
+  "blind": "P003",
+  "skeptic": {
+   "id": "P003",
+   "case_against": "The core action is a single drag that holds a balance, and a drag-to-balance loop is one skill with no new verbs. Every hoof is the same task: hold the drag steady until a bar fills. The only real choice (reach under or walk round) is a speed-versus-safety trade that settles at once: if walking round is steady and reliable, a player just always walks round and pays a little time, and the quick option never pays. The stone bruise and the carthorse are described as escalations, but both only make the horse lean harder, which is the same task with a bigger number. Feathered feet hiding the stones is a visual change with no new rule. The pitch never says what is at stake, how you fail, or what the player is trying to reach. The one-line pitch is also a gag more than a game, and a player may find that it runs out after two or three horses. Against the closest game, the skeptic's view is that the pitch changes the verb from clean to balance, but a horse with hooves is still the same stable-care fantasy that already exists as a casual game, so it could be taken for a reskin with a wobble meter. The clip moment, a slow slide down a wall, shows a failure state but not the skill.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Walking round is described as slow but steady, so always walking round is a reliable choice; nothing says a clock or a cost makes the quick reach necessary."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds a sore leg that cannot bear weight, hidden stones under feathered feet and a heavier lean, which change what you must watch and where you stand."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "The rules differ: Fix The Hoof is a clean/polish/paint upgrade game, while this one is a weight-balance drag with a side-to-reach choice."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "A big horse leaning and sliding down a wall with a person under him reads without words or sound."
+   }
+  },
+  "fails": [
+   "one_winning_move"
+  ],
+  "verdict": "keep, risk passed on"
+ },
+ "c1-11-p5": {
+  "blind": "P004",
+  "skeptic": {
+   "id": "P004",
+   "case_against": "This is a dosing task: pour until a number matches. It is solved by one habit, which is to drop a whole flake, then tease small bits as the needle nears the target, and the skill ceiling is a steady thumb. The needle bounce is a short wait, so the player learns to pause and let it settle, and the exact-weight goal rewards patience more than any decision. The 'choice' between speed and precision is not a real trade-off if the timer is generous enough to be precise every time, or it is a fixed best answer if it is not. Wet hay doubling the flake weight only changes a number the player reads off the scale. After a few nets the player has seen the whole loop, and the later pressures (a stealing pony, wet hay) are small twists on the same pour-to-target action. The core is a familiar measuring or pouring game, such as filling a glass to a line or weighing ingredients, in a stable costume. The closest game, Scale Mail, already has a needle that hits a target weight, so the shared core is a scale needle and a target. A thumb that tears flakes and a bouncing needle is a feel, not a new situation.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Drop a whole flake, pause until the needle settles, then tease small handfuls up to the line works on every net, since the pony's theft only adds a top-up step."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds a pony that steals from the net and wet hay with double weight, so the player must watch the pony and re-dose, which early play did not ask for."
+   },
+   "costume": {
+    "pass": false,
+    "reason": "Both games are a scale needle with a target weight, and the pitch's own difference is continuous dosing against choosing items. Wet hay is a weight multiplier, and the stealing pony is the only part that changes the rules in a real way."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "A pony yanking a full net off the hook and dragging it into his stable is a physical action that reads with no text and no sound."
+   }
+  },
+  "fails": [
+   "one_winning_move",
+   "costume"
+  ],
+  "verdict": "drop"
+ },
+ "c1-10-p7": {
+  "blind": "P005",
+  "skeptic": {
+   "id": "P005",
+   "case_against": "The core loop is a resource-for-passage trade, and that trade is likely to collapse into a routine. Once a player learns roughly how many blockers a junction needs, every junction is the same arithmetic: drop the minimum, keep moving, hold to slow when the pack thins. Swipe to turn is the same lane-and-turn input as any crowd or runner game, and the pack is a crowd count that goes up and down, which is Crowd Run's number with the sign flipped. The escalation list (buses, police car, rival crew) reads as a set of obstacle skins that all do the same thing, which is take riders, and the player answers each with the same tool, which is blockers. The five-exit roundabout is just more junction, not a new kind of decision. Hold-to-slow lets the pack catch up for free, which is likely to become the safe answer to every threat: slow down, drop few blockers, wait. The blocking feels like a gate-and-count mechanic with a reskin as bikes. A player who has seen Crowd Run or any follow-the-leader crowd game sees a swarm of small figures and a number, and the town setting does not change what the thumbs do.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Hold to slow so the pack catches up costs only time, so always wait, drop the minimum blockers and go slow is a safe answer at every junction unless the pitch limits waiting, which it does not say."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds a five-exit roundabout needing blockers on every exit at once, plus pursuing police and a luring rival crew, which ask for simultaneous allocation and defence that early single junctions do not."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "Deliberately spending followers as blockers to buy passage is a rule Crowd Run does not have, though the swarm-count core and steering input remain close to it."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "Many riders wheelieing past a stopped tram while a few blockers hold traffic is a visual image that reads without words or sound."
+   }
+  },
+  "fails": [
+   "one_winning_move"
+  ],
+  "verdict": "keep, risk passed on"
+ },
+ "c1-10-p5": {
+  "blind": "P006",
+  "skeptic": {
+   "id": "P006",
+   "case_against": "This is a lure-and-avoid game dressed up as skate-park comedy. The core verb is throwing bait to pull a crowd of agents away from a spot, which is a familiar decoy/diversion loop, and the pitch's own difference from Breadcrumbs is only that the aim target is a flock position rather than a feeding hit. Player skill reduces to throw distance and size: far chunk to clear the ledge for a long time, small crumbs for short fixes. A player will quickly find the best ratio and repeat it. The 'leftover lunch multiplies score' line creates a hoarding incentive that pushes toward throwing as little as possible, which is a dull optimum (throw one chunk far, wait). The escalations (toddler, birdseed man, wind) are three obstacles of the same kind, things that move the flock for you, so they add noise rather than new decisions. The mate, the trick and the ledge are scenery: the player never touches the skating, so the stakes are a ledge being occupied or not. Gulls are a single late rule swap. Overall: one lever, one trade-off, discovered in a minute.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Throw one big chunk as far as possible each time and hoard the rest of the lunch for the multiplier; the pitch gives no cost that makes this fail until gulls, and even then gulls only take the chunks, which suggests small near crumbs or a bigger throw as the single fix."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds gulls that ignore small crumbs and steal chunks from your hand, plus the toddler, birdseed man and wind, which change what throws work and so ask for different choices than early play."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "The rules differ from Breadcrumbs: bait size against distance steers a flock's position to protect a spot, rather than aim-and-feed with a hit penalty, though the lure-a-crowd loop itself is not new."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "A ledge trick landing as a huge flock of pigeons lifts off is a plain visual that reads without words or sound."
+   }
+  },
+  "fails": [
+   "one_winning_move"
+  ],
+  "verdict": "keep, risk passed on"
+ },
+ "c1-06-p1": {
+  "blind": "P007",
+  "skeptic": {
+   "id": "P007",
+   "case_against": "Parry on tap is a plain timing game: one tap per sweeping hand, and the pitch gives no cost to parrying. If parry always blocks and pushes time forward, tapping on every hand is always safe and always progresses, so ducking and grabbing are only side options. The grab (ride a hand ten minutes) is the obvious greedy choice and the pitch never says what it risks beyond 'wide open', so a player will learn one safe rhythm and repeat it. Escalation is more attackers (second hand, pendulum, chimes) and projectiles (numbers), which is more of the same tap-to-block pattern at higher speed, a familiar reflex or rhythm game with a clock costume. The 'every duck lets it wind back a minute' rule only punishes a choice nobody needs to make if parry is free. The closest game found is a different kind of game, but that mostly shows the pitch sits in the crowded space of tap-to-block timing games, with a clock theme on top. Clearing the hour by parries alone could be dull and solved after one run.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Parry always blocks and always pushes time on, with no stated cost, so tapping every hand is a dominant move; duck is strictly worse and grab's risk is unspecified."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds new demands: numbers flying at you, and ducks that wind time back, plus the second hand, pendulum and chimes over early hand-only play."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "The closest game is a spin-the-hand delivery puzzle on a timer; this is defensive parry/duck/grab timing, so the rules differ, not just the look."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "Riding the minute hand round while every clock jumps forward is visible with no text or sound."
+   }
+  },
+  "fails": [
+   "one_winning_move"
+  ],
+  "verdict": "keep, risk passed on"
+ },
+ "c1-06-p6": {
+  "blind": "P008",
+  "skeptic": {
+   "id": "P008",
+   "case_against": "At its base this is Breakout with a paddle that aims, and the closest game found says as much. The twist, that hitting feeds the swarm, is a familiar multiball or bullet-hell pressure rule. A player quickly sees the loop: slide, return, avoid overload, and the chimney is just a fast way to remove balls. Because the chimney removes a ball for free and rain only grows when you knock more loose, the safe line is to feed the chimney at once and ignore stuck balls. The added ball types (football, shuttlecock, frisbee) change the physics and not the question the player is asked. The late chimney that fires back is one more thing to dodge. The gull is a scripted event. Without the school-roof setting, a short clip reads as a Breakout variant with extra balls, and the premise of fifty years of lost balls does little to the rules.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Aiming every return down the chimney removes a ball each time and only looks costly. The pitch gives no cost to the chimney route until the late refill, so it is a strong default with no reason to ever pick stuck balls."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds a chimney that fills and fires balls back, plus a gull that steals and drops balls and new ball types. These ask for dodging and a changed aiming choice that early play did not."
+   },
+   "costume": {
+    "pass": false,
+    "reason": "The pitch itself and the checker both say the base is Breakout paddle play. The rule differences are real but narrow (more balls from every hit, a chimney that removes balls), and they sit on the same bounce and paddle core."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "Balls pouring off a roof while a figure dives with a stick is readable as a picture alone, with no words or sound."
+   }
+  },
+  "fails": [
+   "one_winning_move",
+   "costume"
+  ],
+  "verdict": "drop"
+ },
+ "c1-08-p5": {
+  "blind": "P009",
+  "skeptic": {
+   "id": "P009",
+   "case_against": "The core is two states, hold to pull or release to flop, with two meters (your arm, Dad's stamina). That is a stamina see-saw a player can read in seconds: alternate pull and flop to keep both meters balanced and the loop is solved. The escalations are mostly new numbers on the same toggle: Mum is a second hand, the van moving is a timer, and the puddle is a single event. Grandma is the one new rule, but she is described as light to pull and steering to the sweet shop, which reads as a stronger pull plus a wrong direction, not a new skill. Dad scooping you up is a risk, but the pitch gives the player no way to read or counter it beyond guessing when to flop. The fantasy (a toddler's tantrum) is a funny premise, but a single-button hold-and-release stamina tradeoff is a very common mobile pattern (tug of war, hold-to-charge, rhythm of tiring), so the real mechanic could be seen as a reskin of an existing tug-of-war toggle. The closest game found is not close in rules, so that is not the weakness; the weakness is that the rules may be thin once the joke has landed.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "A steady rhythm of pull, flop, pull to keep both meters even looks like it always works, and the pitch names no pressure that breaks that rhythm."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds Grandma, who pulls lightly but steers to the shop, plus Mum and the moving van, so the player must handle direction and a second hand, not only the first toggle."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "The only game found has you play the Devil and shares no hold-to-pull or flop stamina rules, so the difference is in the rules and role, not only the look."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "A child going limp and being dragged like a sack past the van is clear in the picture alone with no text or sound."
+   }
+  },
+  "fails": [
+   "one_winning_move"
+  ],
+  "verdict": "keep, risk passed on"
+ },
+ "c1-12-p2": {
+  "blind": "P010",
+  "skeptic": {
+   "id": "P010",
+   "case_against": "The core loop is a cake-cutting fair-division problem, and it is solved by a short heuristic: split the candle value as evenly as you can, then use the tiers where you have the rival's pick to bait. Because she picks and you eat the rest, the safe play is to cut so both pieces carry nearly the same years, which guarantees you never lose badly. Baiting depends on her choosing greedily; if she is a fixed rule (takes the most candles) the player learns that in a few rounds and exploits it every time. Grey candles that add years are a visible tag, so a player sees them and avoids them, and the bait is a puzzle with one answer per cake rather than a decision. Curved cuts around single candles only make that exact arithmetic easier, since you can isolate one candle at will. The giant forty-year candle at the end is one cut that decides the whole run, which makes the early tiers feel like a warm-up and the finish a coin flip or a solved split. Against the board game it is a reskin: the dividing and picking idea is old (I cut, you choose), and the swipe-cut input is the only new part. Short rounds with the same cake shape repeat quickly.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Cutting so both pieces carry equal years is always safe against a picking rival, and with a predictable picker the bait cut is a fixed exploit; no pitch text says the rival varies."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Curved cuts from tier three and the giant candle in the last tier add new cuts and a new stake that early play does not have."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "The roles are reversed (rival picks, you eat the rest) and grey candles add years, which are rule changes, not look changes."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "A visible bite that ages the twin from old to a child mid-chew reads with no text or sound."
+   }
+  },
+  "fails": [
+   "one_winning_move"
+  ],
+  "verdict": "keep, risk passed on"
+ },
+ "c1-10-p8": {
+  "blind": "P011",
+  "skeptic": {
+   "id": "P011",
+   "case_against": "The pitch stacks three unrelated systems (pace slider, towing a fading runner, sheltering/headwind/water stops/hills/rival balloon) onto one slider, and it is unclear what a player actually does beyond holding a speed that suits the pack. A pacing slider tends to settle into a single comfortable setting, with taps on fading runners as an occasional chore. Because the time target is fixed and the pack's stamina is deterministic, a player can learn the right speed per course and replay it, so it becomes a solved timing puzzle. The core tension (lose seconds to tow, or save time for the rest) is a plain resource trade that most players will resolve the same way every time. Water stops, hills and headwind read as stat modifiers to the slider, not new verbs. The closest game found is a weak match and the checker itself said to re-check crowd-runner and sports-management searches, so the originality claim is unverified; pace-the-group and rubber-band crowd runners could make it look like a reskin of a runner-management or crowd-runner game. The clip payoff (whole pack one second inside the time, one runner crawling) depends on a tiny margin that few runs will land on, and the 'balloon' premise is not visible without explanation.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Holding a steady slightly-conservative pace and towing only the first fading runner is likely to work on every course, since the time target and fade rates are knowable and repeatable."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds a rival pacer whose faster balloon pulls some runners away, a new pull-against-you decision that early play lacks."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "The pitch's differences from pace (zzox) are in the rules: leading a pack to a time target, towing at a time cost, shelter and a rival balloon, not a solo run to a box."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "A pack crossing the line together with one runner crawling over can be read visually with no text or sound, though the one-second margin itself needs the clock shown."
+   }
+  },
+  "fails": [
+   "one_winning_move"
+  ],
+  "verdict": "keep, risk passed on"
+ },
+ "c1-03-p5": {
+  "blind": "P013",
+  "skeptic": {
+   "id": "P013",
+   "case_against": "Reads as a placement puzzle with a scripted twist. Once a player learns that the wind will turn late and stored snow blows back, the obvious answer is to fence in a way that never depends on stored snow (far fences, spread out) and the reveal loses its sting on the second run. The 'near vs far' choice looks like a solved tradeoff: far is safe, near is greedy, so a cautious player always goes far and only loses speed. Full fences, stuck cars and wind changes are three tuning dials on one drag-a-wall loop, not new verbs, so a bored player sees the same drag-and-wait for two minutes. Against Snow Problem, both are about steering snow with player-drawn barriers toward a goal while keeping something clear, so it can be seen as a reskin: drag a line, watch particles react. The late wind swing is a one-time surprise that works once, and once the player expects it, it becomes a chore of moving fences again.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Fencing far out and spacing panels away from the road is safe against both the early catch and the late blow-back, so it is a near-dominant way of playing; the near option only buys speed."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds full fences that spill, stuck cars needing digging and changing wind directions, plus the swing that returns stored snow, none of which early play asks for."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "Fences placed against a changing wind with storage, spill and blow-back is a different rule set from steering falling snow with drawn terrain to a collector."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "A drift lifting off the fence line and pouring over the road is a visible cause and effect with no text or sound needed."
+   }
+  },
+  "fails": [
+   "one_winning_move"
+  ],
+  "verdict": "keep, risk passed on"
+ },
+ "c1-07-p8": {
+  "blind": "P014",
+  "skeptic": {
+   "id": "P014",
+   "case_against": "Jelly Wake is Snake/Tailwall with a coat of jelly. You steer, you leave a growing obstacle behind you, you collect items and avoid your own trail. The wake that hardens into walls is a tail by another name, and 'cut straight vs loop round the rim' is the classic snake choice between a risky shortcut and a safe route. A player will likely find a dominant routine fast: hug the rim and sweep inward in a spiral, which keeps the bowl open and never walls you in, then pick up fruit as the spiral passes it. The rim setting inward is a timer that pushes you to the centre, not a new decision. The finger is a random-looking hazard that cracks walls; if its cracks are the only way out of a trap, a player can deliberately wall themselves in and wait for the finger, which turns the escape into a scheduled event rather than a choice. 'Swamping you if close' is a stay-away-from-the-red-zone rule everyone has seen. The clip moment (last cherry behind your own wall, finger cracks it, you shoot through) depends on luck the player does not control, and without text the viewer cannot tell the finger is the cause of the crack or that the wall was your own. Late play is the same steering with less room and one more thing to dodge, so it feels like the same game getting smaller.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Spiral in from the rim, sweeping fruit as you go, keeps the bowl open and avoids self-walling; nothing in the pitch punishes it except a shrinking rim, which the spiral already follows."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "The finger that cracks walls and swamps you when close is a new demand late, and it changes whether sealing yourself in is a trap or a plan."
+   },
+   "costume": {
+    "pass": false,
+    "reason": "Core loop is Tailwall's: steer, collect, leave a frozen tail you must avoid; free steering and a rim are variations, while the finger is the only truly new rule and the choice it adds is thin."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "A cherry behind a thick wall, a fingertip pressing in and cracking it, and the boat bursting through reads visually with no words or sound."
+   }
+  },
+  "fails": [
+   "one_winning_move",
+   "costume"
+  ],
+  "verdict": "drop"
+ },
+ "c1-05-p8": {
+  "blind": "P015",
+  "skeptic": {
+   "id": "P015",
+   "case_against": "The core is a physics-flavoured steering toy: tap left or right of the coil to nudge it down a trench. That is a one-axis lane-keeper with a skid. The only real decision, stop to straighten each kink or roll on, probably collapses to a fixed rule. If stopping costs little time, a player always stops. If it costs a lot, a player never stops. Either way the pressure-test fail condition decides it, and players learn the answer in two runs. The escalations (a dog, a road with cars) are obstacles bolted onto a roller, the same kind of thing a thousand runners add. The coil shrinking and getting light is a difficulty ramp, not a new demand. Players will see it as a hoop-rolling or tire-rolling runner with a pipe skin. The closest game's difference is described mostly as setting and a meter, and the pitch never says what the race against the crew actually does to the rules.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Always stopping to straighten every kink, or never rolling on past a sharp turn, is a likely fixed best answer unless the stop cost varies; the pitch does not show it varies."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play changes the body: a small, light, wild coil that hops out of the trench, plus the dog and the car lane, which ask for different handling than early play."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "Tap-struck hoop that lays kinking pipe and the stop-to-fix choice are rule differences from a 3D survival roller with a draining meter, though the shared roll-and-steer core is close."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "A coil leaping the trench, bouncing down a hill and laying pipe through a hedge is a visible, self-explanatory moment with no text or sound needed."
+   }
+  },
+  "fails": [
+   "one_winning_move"
+  ],
+  "verdict": "keep, risk passed on"
+ },
+ "c1-15-p8": {
+  "blind": "P016",
+  "skeptic": {
+   "id": "P016",
+   "case_against": "The core loop is a triage queue: tap to treat, drag to tether, with a due time per patient. That is a time-management game in the Diner Dash and Pet Healer family, with floating added as a second state. The decision is shown as a fork (treat the owner-due one or the sickest), but a player will quickly find a ranking rule such as 'tether first, treat the soonest-due, never fully heal early', and then just run it. The cure-causes-loss twist is a single idea that is understood in the first minute. After that the animal types (hamster, bulldog, cat) are mostly numbers: float speed, anchor weight, and one tether-breaking behaviour. The ceiling fan is the only late-game change, and it makes the same floaters drift faster toward the same skylight. It looks like an old system with a new coat of paint, namely pet clinic plus balloon physics. Because the pitch says 'Health makes animals light', partial healing may be a way to hold a patient steady, which would turn the whole game into one timing trick.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Tether every patient first and treat only the one whose owner is due, so nobody floats before pickup. The pitch gives no cost to tethering or limit on tethers, so that routine always works."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds the ceiling fan, a draught that pushes every floater toward the skylight, plus tether-swatting cats and mixed patient weights that early play did not ask for."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "The cure itself removes the patient (loss by healing), with tethering and pickup timing as decisions. Pet Healer has no such rule, so the difference is in the rules."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "A corgi in a cone drifting up through the skylight with paddling legs reads at once with no text or sound."
+   }
+  },
+  "fails": [
+   "one_winning_move"
+  ],
+  "verdict": "keep, risk passed on"
+ },
+ "c1-12-p1": {
+  "blind": "P017",
+  "skeptic": {
+   "id": "P017",
+   "case_against": "This is Dots and Boxes with a skin and two timers. The core decision (sacrifice two boxes now to keep the long chain) is the textbook chain-sacrifice from Dots and Boxes, which players and bots have solved for decades; once you know the double-cross and control rule, you apply it every round. The pitch never says what the opponent does or how you win, and 'give him two squares now' only matters if he is a simple greedy bot, which is also easy to exploit with the same trick every time. The fading and wiping twists mostly shuffle the board rather than change the decision: lines that expire after six turns and drops that wipe lines cross the same question (how many boxes can I force) with extra noise, and a skilled player simply claims quickly and avoids old lines. Swiping between droplets to draw a line is a thumb-precision chore on a phone, and misted-glass droplets are small targets. The couple and the 'view' picture are theme and reward art, not rules. The closest game, Dots & Boxes: Sabotage, already modifies chain calculus with line removal, so players will read this as another Dots and Boxes variant with a cosy skin. Rounds with the heating click at three and drips late may be too slow to build a nine-chain at all, so the clip moment may rarely happen.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Always sacrificing two boxes to take control of the long chain is the known Dots and Boxes winning strategy, and nothing in the pitch stops it from working every round."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds dripping condensation that wipes lines, on top of the line expiry that starts at three, so late rounds ask for reading drop paths that early rounds did not."
+   },
+   "costume": {
+    "pass": false,
+    "reason": "Expiring and wiped lines are a rule difference, but the main decision is still the Dots and Boxes chain sacrifice, and the couple and view picture are only look; it reads as a variant of the same game."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "A nine-square chain closing and his grey harbour flooding with tulip fields is a clear picture-swap that needs no words or sound."
+   }
+  },
+  "fails": [
+   "one_winning_move",
+   "costume"
+  ],
+  "verdict": "drop"
+ },
+ "c1-14-p8": {
+  "blind": "P018",
+  "skeptic": {
+   "id": "P018",
+   "case_against": "This is a resource-allocation puzzle with a rock-paper-scissors feel, and it risks collapsing into a rote rotation. Each dog has a visible bark meter, so the player just feeds whoever is loudest or about to bark, and the learning rules (barking pays, patience makes the barker louder) are a pair of opposing penalties that cancel into a simple round-robin. Fakes work twice per dog and then never, so they are a countable, finite resource: spend two on each dog, then stop using them. The puppy and the spaniel are single added rules, not new ways of playing; the spaniel is just a dog you skip, which a player learns in one round. The dogs' learning is hidden state the player has to infer, and without clear feedback it will feel like arbitrary punishment. The horse is only a noise threshold, so the stakes are abstract. Against lazy fetch it does add several dogs and learning, but a reviewer could still see it as a one-dog feeding toy with more dogs.",
+   "one_winning_move": {
+    "pass": true,
+    "reason": "Feeding the barker teaches barking and feeding the patient one makes the barker louder, so neither always works. Fakes run out after two per dog, which blocks a fake-only strategy. A rotation could come close, but the puppy's stealing and the spaniel make a fixed order fail."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds a puppy that steals from other dogs and a spaniel who must get nothing while acting starving. That means ignoring a dog that looks like it needs feeding, which early play never asks for."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "The difference from lazy fetch is in the rules: splitting one scarce item among several dogs, dogs that learn from what you feed, fakes that stop working, and a must-starve dog. Lazy fetch is a one-button throw to a single dog."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "Two dogs sprinting off after a fake throw while the old dog quietly takes the real piece is visible action and reads without text or sound."
+   }
+  },
+  "fails": [],
+  "verdict": "keep"
+ },
+ "c1-13-p5": {
+  "blind": "P019",
+  "skeptic": {
+   "id": "P019",
+   "case_against": "Hobnail is a bullet-dodging game on one small board: hammer aims where you head, you move away. Players will quickly learn the hammer lands where you are heading, so reversing or stopping just before a strike beats it, and a patient player simply hugs a nail and waits. The nails accumulate, so the board fills with cover and walls; the closing edge row then makes the run to the edge a fixed, learnable path. It also reads as a plain top-down survival dodger with a hazard-leaves-obstacles twist (a known pattern), and the hammer-versus-small-thing premise sits right next to Whammer, with the player roles merely swapped. Glue patches are a speed modifier, a familiar terrain gimmick, not a new action. The clip moment (hammer just behind you) is generic near-miss dodging seen in many dodgers.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "A hammer that strikes where you are heading invites a fake-out: stop or reverse at the last moment, or sit beside a nail; the pitch gives no reason this does not always work."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds glue patches that slow you and a hammer filling the edge row, which changes the shelter-versus-run choice."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "Rules differ from Whammer: you are the dodged one and misses leave nails that serve as both cover and fence, which Whammer lacks."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "A tiny figure, hammer blows landing just behind it and a growing trail of nails reads visually without text or sound."
+   }
+  },
+  "fails": [
+   "one_winning_move"
+  ],
+  "verdict": "keep, risk passed on"
+ },
+ "c1-07-p3": {
+  "blind": "P020",
+  "skeptic": {
+   "id": "P020",
+   "case_against": "The core loop is steer-a-blob-and-eat-smaller-blobs (agar.io style growth) with a hazard zone that shrinks. The decision 'chase one more drop or dash' resolves into a single dominant routine: grab the drops that are close, ignore the rest, and head for the rim once the ring is small. Because bigger only steers slower, not weaker, and the ring shrinks on a fixed schedule, an optimal pace probably exists and repeats every run. The oil pools are static obstacles to steer around, which is a familiar avoidance task, not a new verb. The theme (water on a hot pan) is a skin over 'shrinking safe zone plus pickups plus exit', and the closest game found differs mainly in control scheme (free drag versus tilt). Drag-to-glide with a hazard that creeps inward is common in web portals. Late play is the same drag-and-merge with a thinner margin and some obstacles, so a bored player sees the whole game in the first minute.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Greedy nearest-drop merging then dashing to the sink once the ring is thin looks like one routine that always works; the pitch gives no counter-pressure that punishes it."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds oil pools that burst drops on touch and a shrinking safe ring, which early play (thin line, no oil) did not ask for."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "Droplet is a tilt-box physics puzzle; this has free steering, merge-versus-speed trade and a shrinking safe ring, which are rule differences, not only looks."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "A drop hissing down to a bead and just clearing the lip into the sink is readable as a near miss with no text or sound."
+   }
+  },
+  "fails": [
+   "one_winning_move"
+  ],
+  "verdict": "keep, risk passed on"
+ },
+ "c1-05-p1": {
+  "blind": "P021",
+  "skeptic": {
+   "id": "P021",
+   "case_against": "The core loop is a simple race with a trade-off that resolves into one answer. If a slide helps the rival more than it helps you (anyone rides down, nobody climbs), splashing fast is a net loss for the player, so the safe habit is always pour slow and keep it dry. That makes the decision a solved one, and it turns the game into a plain speed race with a slow-pour tax. The pitch gives no reason ever to splash fast, because the slide is described only as a thing that carries people away from the top. The rival is also likely a scripted bot, so a player can learn its pace and route and beat it the same way every run. The 'fresh snow hides slides' and 'gritter salts one pavement' escalations are modifiers that remove or hide a hazard, not new demands. The late burst is a single event that changes the board. Walking house to house, tapping and holding is also a thin action set. Against Frozen Path, a player may see a frozen-ground ice-slide game with a re-skinned tap-to-go setup and a rival added on top.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Pour slow and keep everything dry always works, since a splash-made slide is only described as helping the rival; the pitch names no gain from splashing fast."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds hidden slides under snow, a gritter that cleans pavements, and a burst main that makes the whole road one slide, so the player must reason about things early play never had."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "The differences are in the rules: real-time race against a rival, walking and pouring instead of sliding yourself, and a trail that is a hazard rather than a help."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "A rival stepping onto a slide and shooting past every house with the kettle spinning is a visible reversal that needs no words or sound."
+   }
+  },
+  "fails": [
+   "one_winning_move"
+  ],
+  "verdict": "keep, risk passed on"
+ },
+ "c1-05-p4": {
+  "blind": "P022",
+  "skeptic": {
+   "id": "P022",
+   "case_against": "This is a marble-on-a-slope game with one lever: how steep each stretch is. The brick tap is a single linked flatten/steepen dial, so the whole decision reduces to 'how steep can I go before the marble jumps a joint', which a player will find the safe limit of in the first few runs and then repeat. The trade-off is also fairly obvious: steeper is faster but riskier. The branch (a brick picks the route) is a binary switch, and rain filling the dips is a modifier on the same slope maths, not a new verb. Two marbles in one gutter is a new coupling, but it arrives late, after a player may already have left. Against the closest game (1 Button Marble Race), it can read as the same idea, a marble race with a one-touch trick, with the lever changed from 'trigger an obstacle' to 'tilt a joint'. The rivalry with 'your mate's' marble is unclear: whether the rival is scripted, random or a real person decides whether the race has any pushback. The marble physics (jump a joint, bounce on the roof, drop back in) is chaotic, so the clip moment may be luck rather than something the player did.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Linked flatten/steepen on one slope invites a single best setting, steepest slope that stays just under the jump limit, repeated each run; nothing in the pitch says the safe limit shifts."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds a branch choice, rain-filled dips and two marbles in one gutter where a help for one hurts the other, which is a new kind of conflict."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "The rules differ: you reshape a shared slope with a linked action and trade speed for joint-jump risk, instead of triggering fixed obstacles against rivals."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "A marble flying off a joint, bouncing along the roof and dropping back in ahead is a visible motion that reads without text or sound."
+   }
+  },
+  "fails": [
+   "one_winning_move"
+  ],
+  "verdict": "keep, risk passed on"
+ },
+ "c1-03-p6": {
+  "blind": "P023",
+  "skeptic": {
+   "id": "P023",
+   "case_against": "The pitch is a whack-a-mole with a cat skin. The core loop (tap engine, cats burst out, chase and catch each one) is a chase-and-capture minigame that a player understands in one go, and the decision (warm early vs cold start) has a dominant answer once learned: start lorries only as late as the timer allows, and the cat cost disappears. The pitch gives no number for how late is too late, so the trade-off may be a solved timing exercise. The escalations (hidden kittens, a shed door that lets cats out, a fox) are new obstacles on the same walk-and-catch action, not a new skill. The late game (drivers start lorries themselves and cats run for the warmest one) takes the decision away from the player and replaces it with panic, which may just be more cats to catch. Chasing loose animals into a pen is also very familiar (herding, cat-collecting and pen games are a crowded genre), so a player may see it as Cat'le Herdin' with an engine-warming timer bolted on. The cat-bursts-from-an-engine moment is funny but only once; repeated, it is the same pop.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Starting every lorry cold and as late as the deadline allows looks like an always-safe line, since cats only come from warm engines, and the pitch gives nothing that punishes it until drivers start lorries themselves late."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds drivers starting lorries on their own, cats heading for the warmest lorry, a fox that scatters them, hidden kittens and a leaky shed door, none of which early play has."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "Cats being a consequence of your own main task (warming engines) and the knock-and-capture loop are different rules from pure herding to a goal zone, though the capture-loose-animals part is close."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "One knock and three cats bursting out of an engine in three directions reads at once without text or sound."
+   }
+  },
+  "fails": [
+   "one_winning_move"
+  ],
+  "verdict": "keep, risk passed on"
+ },
+ "c1-05-p2": {
+  "blind": "P024",
+  "skeptic": {
+   "id": "P024",
+   "case_against": "The core is a single tap on the rival's hose to stop it, and the pitch gives the player no reason to do anything else. Standing on her hose both halts her flow and doubles yours, so it is strictly better than running back to your own pool, and she has the same move. Both players keep stepping on each other's hose, which ends in a stalemate of mutual stomping that the pitch itself offers as the clip. The 'decision' (stand on her hose vs hold your nozzle in your pool) looks lopsided toward stomping, so play collapses into reflex tapping on whichever loop is nearest. The escalation (dad, dog) is more hoses of the same kind and not a new skill. The knot is a bigger version of the same step. Against a bot it is a speed-tapping contest. The idea of one thing that blocks something else's flow resembles many pipe, kink and water-flow games, and Hose Woes already covers hose-on-a-lawn play. A reviewer could call it a reskin of 'block the rival's flow' with a garden costume.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Stepping on her hose both stops her and doubles your flow, so it dominates running back; spamming it on the nearest loop always works and she has the same option."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds a third hose, a dog moving loops and knotted hoses where one foot stops two, which asks for planning that early play does not."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "Hose Woes is a 3D shooter with the hose as a weapon; this is a 2D contest over shared flow with kinking, so the rules differ."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "Two kids standing on each other's hose, the splitter blasting off and soaking mum, can be seen without text or sound."
+   }
+  },
+  "fails": [
+   "one_winning_move"
+  ],
+  "verdict": "keep, risk passed on"
+ },
+ "c1-14-p2": {
+  "blind": "P025",
+  "skeptic": {
+   "id": "P025",
+   "case_against": "The core loop is a hot-and-cold search with a probe budget: tap spots, read a reaction, narrow down. Once a player learns that the strongest jerk marks the abscess, a fixed sweep pattern (squeeze the sole in a grid, then dig at the strongest reaction) works on every foot. Six squeezes is enough to cover a sole, so the budget rarely forces a real choice. The 'decide' part, squeeze again or dig now, has a clear answer once the player trusts the readout, because one dig is final but squeezes are cheap. The later additions (bruises, sideways nail tracks, double abscesses, the drama pony) are the same task with noisier signals, so the player keeps doing the same thing with more guessing. The drama pony mostly makes the main signal unreadable. It could turn into guessing between two or three spots. Compared with Fix the Hoof, the setting and the subject are the same: a hoof, a tool, a horse. The deduction loop is the main difference. It is a Minesweeper or battleship-style probe puzzle with a veterinary costume. Many players will also find squeezing and digging into a lame animal's foot unpleasant or fussy, and the reward (pus) is gross rather than satisfying.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Squeezing spots in a grid and digging at the strongest jerk wins on the early feet. Six squeezes cover a sole, so a fixed sweep is a dominant strategy until the later cases break it."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play asks for things early play did not: telling pain-free bruises from pus, following nail tracks sideways, finding two abscesses, and reading ears over leg jerks on the drama pony."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "The rules differ from Fix the Hoof, which is cleaning and polishing for money. This one is a limited-probe deduction puzzle that ends in one committed dig. The shared setting is the look, but the loop is different."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "The dig, the black pus squirt, the horse dropping its head and standing square again all read visually with no text or sound."
+   }
+  },
+  "fails": [
+   "one_winning_move"
+  ],
+  "verdict": "keep, risk passed on"
+ },
+ "c1-06-p5": {
+  "blind": "P026",
+  "skeptic": {
+   "id": "P026",
+   "case_against": "At its core this is Qix: drag a line across a field, enclose the enemy-free side, shrink the playfield. The fantasy swap (crack, filler, windows) is a costume over the same loop, and the web check found Spectrix, which already does the Qix loop in a small phone-sized form. The one genuinely new rule, the crack racing along wet filler, is the old Qix rule that the enemy kills you if it touches your unfinished line. The same goes for the safe versus risky trade-off: long strokes seal more but are exposed longer, short ones are safe but slow. That is Qix's draw-speed risk and area-claim trade-off. A player will likely settle on one dominant routine: draw short, quick strokes along the edges and shave the room down a little at a time, which is the known safe Qix strategy. If the crack only matters when it is near the wet line, careful players can just wait for it to wander away and then stroke, so rounds drag. Forking, pipe-diving and damp patches are added obstacles, not a new core action, so the pitch reads as Qix with extras. The 'old seals stop being safe' twist arrives only late. Early play is a plain Qix clone, and many players will leave before they see it.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Short safe strokes that wait for the crack to move away look like the known Qix safe-edge routine, and the pitch names no cost for patience."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds forks, pipe-diving, damp patches and creeping through dry filler, so seals must be re-watched, which early play does not ask for."
+   },
+   "costume": {
+    "pass": false,
+    "reason": "The core loop (draw from edge to edge, seal the empty side, shrink the room, enemy hits the unfinished line) is Qix and Spectrix; the crack fantasy is mostly the look, and wet filler is the old live-line rule."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "A crack racing along a line toward a big window and being sealed a finger's width short can be understood from the picture alone."
+   }
+  },
+  "fails": [
+   "one_winning_move",
+   "costume"
+  ],
+  "verdict": "drop"
+ },
+ "c1-12-p4": {
+  "blind": "P027",
+  "skeptic": {
+   "id": "P027",
+   "case_against": "Reads as a size-comparison duel with a costume of shadows. The core rule is one number: whoever is nearer the lamp is bigger and swallows the other. That invites a single solved strategy (always place the object as close to the lamp as the rules allow), and the 'stay small and safe' option is only a hedge nobody needs if big always wins. The lamp moving each round just reshuffles which side is nearer, so it can read as a dice roll the player cannot plan around, or as a trivial 'park by the lamp' puzzle once seen. The shadow-animal wake-up (slipper, teapot, comb into animals) is a skin; the real rules are rock-paper-scissors by distance. The closest game found uses shadow scale for traversal, but the idea of 'scale from lamp distance decides outcomes' is well known from shadow puzzles, and the moon's second pale shadow only doubles the same comparison. It also risks being a turn-based duel with a bot, which is slow to watch, and the swallow rule may be hard to read when many shadows overlap on a wall.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Nearer the lamp is bigger and big swallows everything, so always placing closest to the lamp looks dominant; the pitch gives no counter beyond the lamp moving, and nothing stated punishes going big."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds the moon's second pale shadow per object and the lamp moving every round from round three, which change what the player must track."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "The closest game is a traversal platformer; this one is a duel where swallowing and a moving lamp resize both sides, so the difference is in the rules."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "A giant crocodile shrinking to a lizard and an elephant swallowing it as the lamp moves is visible without text or sound."
+   }
+  },
+  "fails": [
+   "one_winning_move"
+  ],
+  "verdict": "keep, risk passed on"
+ },
+ "c1-07-p7": {
+  "blind": "P028",
+  "skeptic": {
+   "id": "P028",
+   "case_against": "The core rule is the same wind-shadow rule Windbender already has, by the pitch's own admission; only the physics is simplified and the shadow drawn, so a player who knows sailing games sees a reskin with arcade steering. The rule also pushes toward one dominant plan: the shadow only hurts whoever is ahead, so trailing is always safe and you just sit behind the leader and pass at the end, like slipstream drafting in any racing game. Leading gets punished, so the sensible thing is to never lead until the last stretch, and the AI rivals can be read the same way each round. Since the pitch has no counter for the leader, they simply cannot defend. Late play adds a bigger shadow and a swinging wind, but these are bigger numbers and a moving direction on the same rule, so it can feel like the same race with a larger hazard. A one-thumb drag race on one screen leaves little room for decisions beyond where to sit relative to a shadow, and the 'break into the lead' option looks strictly worse than waiting. The clip shot (one boat stalling as another glides past) looks like any drafting overtake and needs the shadow drawn very clearly to be read.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Shadow only slows boats ahead, so staying behind and passing in the last lengths is a standing best plan, and the pitch gives the leader no counter."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds a yacht with a huge shadow and a swinging wind that moves every shadow, which early dinghy-only play did not ask for."
+   },
+   "costume": {
+    "pass": false,
+    "reason": "The pitch itself says the wind-shadow rule is the same as Windbender; the differences are arcade simplicity and a drawn shadow, which are look and control scheme, and the yacht and wind swing are additions on top of the same rule."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "A visible shadow shape falling on the leader who slows while the follower glides past reads with no text or sound, though it resembles any slipstream pass."
+   }
+  },
+  "fails": [
+   "one_winning_move",
+   "costume"
+  ],
+  "verdict": "drop"
+ },
+ "c1-09-p3": {
+  "blind": "P029",
+  "skeptic": {
+   "id": "P029",
+   "case_against": "The core action is sorting: match each bone to the right skeleton, which is a familiar jigsaw/sorting loop (sort items from a stream into bins). The expert strategy is simple: only fit bones you are sure of and throw back every doubtful one. Throwing back costs only an unfinished beast, and the pitch names no penalty big enough to make the risky fit worth it, so a careful player never wakes a hybrid. Because the player decides when to fit, the hybrid chase only happens by choice or by a misclick, which makes it a punishment for errors rather than a pressure. Late escalation (a bigger mammoth, crawling half-skeletons) mostly adds more of the same matching with more items on screen. It is unclear how a player can tell a doubtful bone from a sure one without knowing anatomy, so the decision may be either trivial (shapes obviously fit) or guesswork. The chase is a rare, mistake-triggered event. Marrow already covers assembling creatures from parts, and the pitch's own claimed difference (real-time, hostile) is stated but not shown to change what the player does moment to moment.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Fitting only bones that are obviously right and throwing back every doubtful one is a safe path; the pitch gives no cost to unfinished beasts that forces risk."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds a mammoth spread over three hauls and half-skeletons that grab bones themselves, which are new demands beyond early deer and wolves."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "Marrow is slow narrative point-and-click; this one has real-time bone sorting with botched beasts that hunt and rival skeletons, a rules difference."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "A mammoth on lion legs standing up and chasing the crew is readable from the picture alone."
+   }
+  },
+  "fails": [
+   "one_winning_move"
+  ],
+  "verdict": "keep, risk passed on"
+ },
+ "c1-13-p7": {
+  "blind": "P030",
+  "skeptic": {
+   "id": "P030",
+   "case_against": "The core loop is a trade-off the player can solve once and then repeat. Worn-in turns are fast, so the obvious play is to run the best route; the chaser reads your habit, so the obvious counter is to rotate between a few routes or vary turns at random. Once a player sees that the chaser learns repeated turns, mixing turns is a rule they can apply from minute one and it keeps working. Alternatively the swap mechanic gives a clean reset: grab a new pair, wipe the wear, and the reader knows nothing again, so the 'learning' threat is erased on demand at the cost of a flat slowdown, which is a plain speed-versus-safety dial with no real decision depth. The pitch says the chaser reads your heels, but a habit-learning stalker is the Alien: Isolation / Echoplex idea moved to a top-down maze, and the maze chase with a pursuer is Pac-Man's skeleton; the new part is one learned-habit variable, which can read as a reskin of known ghost-AI behaviour with a shoe costume. Late play adds a second reader that waits at unvisited turns. That mostly punishes the same mixing strategy by one more layer, so it is a bigger number rather than a new ask. The pitch also never says what makes deliveries hard apart from the chaser, so the rest of the round may be walking a route. Finally the clip moment depends on the viewer knowing this is your favourite corner and the thing has learned it; without text, a figure turning a corner into a waiting enemy looks like any ambush in a chase game.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Rotating between several worn-in routes, or swapping shoes whenever wear builds, keeps the chaser guessing at low cost; nothing in the pitch stops one repeatable mixing or swap routine from always working."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "A second reader that waits where you have never turned punishes the fresh-turn escape, so late play asks for a different habit than early play, though it is a modest change."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "The difference is in the rules: your own speed bonus feeds the chaser's prediction, which is not how Echoplex or Alien: Isolation work, though the maze-chase skeleton is familiar."
+   },
+   "clip": {
+    "pass": false,
+    "reason": "The payoff needs the viewer to know the corner is your habit and that the thing learned it; silently, it looks like an ordinary ambush with no visible cause."
+   }
+  },
+  "fails": [
+   "one_winning_move",
+   "clip"
+  ],
+  "verdict": "drop"
+ },
+ "c1-13-p3": {
+  "blind": "P031",
+  "skeptic": {
+   "id": "P031",
+   "case_against": "The pursuer is fully deterministic and copies every step, so each yard is a pure planning puzzle with perfect information. Players will solve it by looking: find the one step sequence that crosses the yard while the mirrored copy hits a hazard, and nothing pushes back (no hidden info, no timing, no chance). Once the trick is learned (use the step that is safe for you and fatal for it), every yard is the same trick with a different layout. Because the copy has the same position-relative path, the pursuer dies by walking into the hazards you walk past, so the 'chase' is not a threat but a prop; you are never really in danger, only solving. The escalation (glue, polish) is just more tile types, and the late 'faces you' twist is a mirror flip, which is the same mirror-enemy puzzle already found on itch (Mirror Enemy Game / Doppelganger), with step lengths added. Many grid puzzle games already have 'enemy copies your move' (mirror puzzles, Lonely Mountains-style clones, Twin/Mirror Maze), so it can read as a reskin of that with a hand of cards. Rounds are also likely slow and tap-card based, which is poor for a short, thumb-quick clip.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "With full information and a deterministic copy, each yard has a single best card sequence that always works once found; the idea is a solvable puzzle, not a skill, so replaying a yard has one answer."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds glue and polish tiles and a pursuer that faces you so forward becomes toward it, which changes how you must plan compared with early play."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "Variable step lengths with the same step moving both bodies over different terrain is a rules difference from single-direction grid mirroring, though it is a modest one."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "A big step clearing the puddle while the copy drops into the open hatch is a visual cause and effect that needs no text or sound."
+   }
+  },
+  "fails": [
+   "one_winning_move"
+  ],
+  "verdict": "keep, risk passed on"
+ },
+ "c1-08-p6": {
+  "blind": "P032",
+  "skeptic": {
+   "id": "P032",
+   "case_against": "The core is a single hold-or-release toggle: hold pours, release brakes, never both. That is the whole skill, and it is a timing loop most players will have worked out in the first round: pour while rolling, stop when the queue is served. The 'big cone vs small cone' choice has an obvious answer once the numbers are known (take whichever pays most per metre of hill), so it is a calculation, not a decision. Escalation is mostly parameter changes: rain makes the brake slip, bins roll past, more kids join. Those add noise, not a new question. The rival van is the only new rule, and it only steals queue. It may just make the same toggle harder. The pitch also reads close to Soft Serve Speedway (a serving van, a truck, kids, a run to the finish), with a hill added. A one-button hold-and-release with a slope is the standard shape of many hill-climb and brake-or-go hyper-casual games, so a player could see it as a reskin of that with ice cream. The clip needs a viewer to know that the van is rolling and that stopping is a choice. A 'kids jogging alongside' shot may look like a cute scene, not a game with stakes.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Always pouring the smallest cone and braking in rhythm looks like one dominant loop. Nothing in the pitch punishes it, since the big-cone gamble is only a bigger coin, and the rival van only changes the speed of that loop."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds a rival van that parks above and rolls through the queue stealing it, a rule that early play did not have. Rain and the crowd also change the brake's reliability and the queue size."
+   },
+   "costume": {
+    "pass": false,
+    "reason": "The difference named is that the van moves downhill and one thumb trades serving against braking. That is a real mechanic. But the pitch names no rule that separates it from a run-to-the-truck serving game beyond the slope, and the toggle itself is generic hold-versus-release."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "A van creeping down a hill with kids jogging beside it and soft-serve stretching into a cone shows cause and effect with no text or sound."
+   }
+  },
+  "fails": [
+   "one_winning_move",
+   "costume"
+  ],
+  "verdict": "drop"
+ },
+ "c1-10-p1": {
+  "blind": "P033",
+  "skeptic": {
+   "id": "P033",
+   "case_against": "The core loop is a greedy-or-cash-in dial, and dials like this tend to collapse into one best setting. Once a player finds the chain length where the whip radius is big enough for the biggest ramp the level offers, they repeat it: gather to the threshold, steer, release. Gathering more past that threshold only slows turns, so there is little reason to ever do it. The late-game 'twelve-kid whip' is a number to reach, which makes it a longer version of the same loop and not a new skill. The guard, the puddles and the clingy kids are three obstacles bolted onto one verb (drag, then lift), and each is solved by steering away from it. The closest game found, hand in hand, already has a growing hand-holding chain that you protect, so a reviewer will see 'that game plus a throw at the end'. Launching the last kid is also a light action, because the chain keeps going and the player never feels the cost of a mistake except lost points. Whip-and-release physics (Snake with a sling, crack-the-whip toys, hammer throw games) is also an old, well-trodden pattern.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Gather up to the size that clears the biggest reachable ramp, avoid the guard and puddles, then release; bigger chains only cost turn speed, so one safe size-and-release routine likely always works."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds the high quarter-pipe needing a twelve-kid whip, a guard that breaks chains, puddles that spin you and clingy kids, which early play (one kicker, slow kids) does not ask for."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "The difference is in the rules: the chain is converted into a timed launch with a cash-in versus gather trade-off, where hand in hand only grows and protects the chain."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "A long chain visibly cracking and the smallest kid flying over the bins into the leaf pile reads as a whip throw with no text or sound."
+   }
+  },
+  "fails": [
+   "one_winning_move"
+  ],
+  "verdict": "keep, risk passed on"
+ },
+ "c1-06-p4": {
+  "blind": "P034",
+  "skeptic": {
+   "id": "P034",
+   "case_against": "This is Bull Fighter with a goal painted on. The core action is still: wait for a charge, sidestep with timing. The only added layer is that the dodge side picks the aim, which reduces to a one-bit choice (left or right) per pass, with a known right answer on each screen (mats to calm, door to end). Once the player sees the layout, the solution is a fixed plan: dodge toward the mats until calm, then toward the door. A miss only makes the horse wilder, which is just a tougher timing window, not a new decision. The escalation items (springboard, benches, a second horse) are obstacles that change the timing, not the thinking. The late-game change, where the horse stops short and waits until you lower the bib, turns the game into a patience or bait-and-switch loop that can be solved by one trick (lower the bib at the moment you want, dodge). Gym-equipment-as-bull is a costume on matador games. The pitch also leans on a clip moment (springboard, over the head, door slams) that needs an exact setup, so it will not happen most runs.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Always dodging toward the mats until it is calm and then toward the door is one fixed plan, and the stop-and-wait late behaviour lets you bait it at will, so a single routine likely wins every layout."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds a new behaviour (the horse waits and charges only when the bib is lowered), plus benches and a second horse, which ask for different timing and reading than early charges."
+   },
+   "costume": {
+    "pass": false,
+    "reason": "The aiming of the dodge is a real rule change, but it is thin: a binary side choice on top of the same dodge-the-charge timing, so the core loop is still Bull Fighter's."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "A horse hitting a springboard, flying over the player and landing in a doorway that slams shut is readable as pure action without text or sound."
+   }
+  },
+  "fails": [
+   "one_winning_move",
+   "costume"
+  ],
+  "verdict": "drop"
+ },
+ "c1-11-p7": {
+  "blind": "P035",
+  "skeptic": {
+   "id": "P035",
+   "case_against": "The player never does anything with skill in the moment; they are a fence designer watching an autonomous horse. The decision space is two numbers (height, ground lines) against one hidden meter (trust), so the obvious play is to ramp slowly: add a ground line, raise one notch, repeat, which always keeps trust up and costs nothing but patience. Because the horse runs itself, there is no reaction, aim or timing test, so it can feel like watching a progress bar fill. The trust meter is hidden, so failures can feel arbitrary rather than learnable. The mid-round reversal and the double fence are single scripted twists, not growing variety. Players may also read it as a Show Jump reskin: same horse, poles and fences, only the control is swapped from riding to building, and the clip payoff (horse clears a high fence) is the same payoff Show Jump already gives.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Incremental ramp (ground line, then one notch higher, repeat) looks like it always satisfies trust; nothing in the pitch punishes patience except a vague 'too big too soon', so a slow safe ladder wins."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "The reversal of direction and the second fence forming a double with a stride-fit gap add new demands (re-placing ground lines, spacing) that early play did not ask for."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "The rules differ: the player builds the course against a trust state and the horse runs itself, instead of riding and steering the approach as in Show Jump."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "A horse visibly clearing a fence twice as tall as the first, with tucked knees and clearance, is readable at a glance with no text or sound."
+   }
+  },
+  "fails": [
+   "one_winning_move"
+  ],
+  "verdict": "keep, risk passed on"
+ },
+ "c1-01-p4": {
+  "blind": "P036",
+  "skeptic": {
+   "id": "P036",
+   "case_against": "The pitch has a loop that is easy to solve. Eating is the only score action, and each biscuit makes crumbs, so a player can find the safe rhythm quickly: tap, wipe the one trail that formed, tap again. The decoy choice (flick crumbs to the crack, which grows the nest) looks like a real tradeoff, but it can be settled early. Either decoys are always worth it, because they cost no time, or they never are, because the nest grows. Whichever it is, the player stops choosing. Wiping a trail is one swipe across a line, and the pitch gives no reason why swiping gets harder. The escalations (a honey trail, a cable bridge) are more trails to wipe in the same way, and the winged ants are the first thing that makes the player do something else. That turns the game into the same wipe-and-tap loop with a late twist added. Much of the appeal is the image of ants circling. It also borrows its feel from existing swipe-to-erase and ant-trail games, and from the picnic-defense genre the checker named. A player could see it as a tower defense with the towers replaced by a cloth.",
+   "one_winning_move": {
+    "pass": true,
+    "reason": "Nothing in the pitch says one strategy always works, but decoy-versus-wipe could settle into a single best answer once the cost of each is known. That is a risk and not a proven dominant move."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Winged ants fly over wiped trails and land anywhere, so late play needs something the wipe could not do early. The honey jar and cable bridge also add trails that early play lacks."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "The difference from Panic! At the Picnic is in the rules: no placed towers, trail-erasing as the main action, and a score action that creates the threat. This is more than a reskin."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "One swipe snaps a line and a mass of ants turns in circles. That reads at a glance, with no text and no sound."
+   }
+  },
+  "fails": [],
+  "verdict": "keep"
+ },
+ "c1-09-p2": {
+  "blind": "P037",
+  "skeptic": {
+   "id": "P037",
+   "case_against": "The core loop is a budget puzzle that is quickly solved: every kind pulls toward its own ground, so a player works out which fish pull which way and frees the one that gives the needed turn. Once the pull of each kind is learned, steering is a lookup (small turn: dab, hard turn: cod), with no skill left but timing taps. The bag only ever shrinks by choice and grows by shoals, so a simple rule such as always free the cheapest fish that fixes the heading will carry most runs. The twist of the bluefin is a single scripted spike, not a new kind of play. The decision 'cheap vs costly' is a weak trade because the pitch never says what the cost is (score? money? a limit on fish?), so the choice may be empty. Players may also see it as a reskin of a steering or tug-of-war game: pull forces plus a few obstacles (wrecks, turbines, patrol) is a standard avoid-the-obstacle runner with a different skin. The viral rough-harbour clip is a real-world feeling that a plain 2D boat may not deliver, and the clip needs the player to understand that the net, not the engine, is steering.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Freeing the cheapest fish that gives the needed nudge, and saving the cod for hard turns, looks like one dominant policy; nothing in the pitch punishes it, since the cost of freeing is never stated."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds shoals joining the bag, new blockers (wrecks, turbines, patrol) and a bluefin that outweighs the rest, which changes what the player must manage."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "The closest game is a sail-fish-upgrade loop; this one has no catching and the net's contents are the steering control, so the difference lies in the rules."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "A trawler yanked sideways between piers by its own net, with fish popping out of the bag, reads visually with no text or sound."
+   }
+  },
+  "fails": [
+   "one_winning_move"
+  ],
+  "verdict": "keep, risk passed on"
+ },
+ "c1-13-p4": {
+  "blind": "P038",
+  "skeptic": {
+   "id": "P038",
+   "case_against": "The core is a tap-left/right hop climber (the Block Jumper family) with one added swipe. The pursuer's only visible behaviour is that it climbs what you kick down, so the kick is a small tax rather than a real dilemma: the simplest reading is 'never kick, keep climbing', because a low pile means a slow chaser and nothing in the pitch forces a kick. If kicking is needed (a box blocks you), then 'kick only when forced' is the whole strategy and the choice disappears. The shop ladder is a single added object whose effect (a bridge the chaser can also use) is not clearly different from the stacks themselves. The late twist (it hurls kicked boxes back) is one more hazard of the same kind, not a new skill, so a player who has learned to dodge in minute one does the same in minute three. A buyer may well see it as a tap-to-climb game with a monster on a timer: the chaser is a rising-hazard, a known genre idea.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Never kick and keep the pile low and climb at full speed: the pitch gives no cost to not kicking, so the always-works line is likely to exist."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds the thing catching and hurling the boxes back, which forces dodging and timing the kicks differently from early play."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "The chaser's route is built from the player's own kicks, a rule the closest game (no pursuer) lacks."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "A box falling, knocking the chaser off ledges, and it bounding up the new step is visible action that reads without text or sound."
+   }
+  },
+  "fails": [
+   "one_winning_move"
+  ],
+  "verdict": "keep, risk passed on"
+ },
+ "c1-13-p2": {
+  "blind": "P039",
+  "skeptic": {
+   "id": "P039",
+   "case_against": "The core loop reduces to one reflex: point the lamp at the nearest wooden foot and walk. Light on a foot throws your shadow behind you, away from it, so the 'decision' between seeing your way and pushing the shadow away is mostly settled by whichever threat is closest. Players will likely learn a fixed rhythm (aim at the foot, move, swing back) and repeat it. The escalation is more lights and one candle-carrying foot, which is more of the same geometry rather than a new demand. Shadow-and-light games are common, and the closest found game, Shadow, already has stamping shadows and a light/shadow relationship, so this can read as that game with the roles swapped. The hopping wooden feet are an enemy skin on shadow tag. The clip beat (shadow stretches, lamp swings, foot lands on bare wood) needs the viewer to already know that stamping the shadow hurts you, which is not visible without a hint.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Always aiming the lamp at the nearest foot keeps your shadow away from it while you drag toward the fuse box, and the pitch gives the player no cost for doing this until extra lights arrive."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds multiple light sources casting several shadows and a foot with its own candle that throws your shadow back toward the others, so the player has to track new shadow directions."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "The roles are inverted: enemies stamp the player's shadow and the lamp aim steers where it falls, whereas the closest game has the player stamping enemy shadows, so the rules differ, not just the look."
+   },
+   "clip": {
+    "pass": false,
+    "reason": "The moment depends on knowing that a stamp on your shadow is harmful, and the pitch shows no wordless cue for that, so a muted viewer sees a lamp swing and a foot landing on bare wood with no stakes."
+   }
+  },
+  "fails": [
+   "one_winning_move",
+   "clip"
+  ],
+  "verdict": "drop"
+ },
+ "c1-08-p7": {
+  "blind": "P040",
+  "skeptic": {
+   "id": "P040",
+   "case_against": "This is a snake-style trailing-chain steering game with a school-trip skin. Dragging the head and having a followed chain cut corners or swing wide is the core of Snake, Slither-style games and every rope-train toy. The tradeoff between cutting tight and swinging wide is a single dial. Once the player learns the turn radius that clears obstacles, they can repeat it every level, and the obstacles (bench, pond, dog, puddle) are just things to avoid with that same wide arc. The cost of swinging wide ('kids wander off') is vague, so a safe wide route probably always works. The escalation items (dog, puddle, sitting kid) are static obstacles to steer around, not new demands on the player. The late twist of swapping lines and arriving with the wrong kids is a bookkeeping surprise that is announced only at the end and may not affect steering. Closest game Children Overseer already has kids, a park-like supervision fantasy and leashing, so a skeptic can see this as a reskin of chain-steering with a charming theme.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Swinging wide on every turn avoids whips into benches and ponds, and the wander-off penalty is undefined, so a single wide-arc style probably works on every park."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds a crossing line, hand swaps and the wrong-kids arrival, which ask the player to track who is in the line, but the other escalations are only more obstacles."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "One continuous chain steered from the front with turn radius and tail whip as the decision differs in rules from free walking and leashing in Children Overseer."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "The last three kids whipping round a lamppost in a full circle while holding hands reads visually with no text or sound."
+   }
+  },
+  "fails": [
+   "one_winning_move"
+  ],
+  "verdict": "keep, risk passed on"
+ },
+ "c1-05-p5": {
+  "blind": "P041",
+  "skeptic": {
+   "id": "P041",
+   "case_against": "This is a resource-juggling timer game that is easy to solve once and then repeat. Five people, four fixtures, one shared supply: a player will quickly find a fixed order (kettle first or last, shower alone, basin and loo together) and run it every morning. The pitch never says what the rules for hot and cold are, so 'each one running changes the water elsewhere' is vague and may reduce to a trial-and-error memory task. The escalations (washing machine gulping, door lock, pressure loss) are random events dropped onto the same loop, not new skills. It also resembles existing 'chaotic household morning' time-management games (Diner Dash-style queueing with a bathroom costume) and the plumbing-pressure gag is a known joke (a toilet flush scalding the shower). The Mom Life Simulator comparison is weak: the real nearby genre is small time-management and plumbing-puzzle games, which the check did not search for. The clip is a single slapstick beat that depends on knowing the kettle is downstairs and the shower is running.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Queueing one fixture at a time is always safe; it only costs time, and the pitch offers no sign that time is tight enough to punish it, so a safe serial order likely always wins."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds the washing machine, a locked door and pressure loss needing a top-up, none of which early play asks for."
+   },
+   "costume": {
+    "pass": false,
+    "reason": "The only game offered as the closest is a 3D life sim; the rules here (assign tasks, shared resource, deadline) are a standard time-management loop, and the pitch's own distinction from the found game rests on genre and scale rather than on a rule the competitor lacks."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "Dad hopping out of a scalding shower in a curtain reads as pure visual slapstick with steam and a kettle, understandable with no text or sound."
+   }
+  },
+  "fails": [
+   "one_winning_move",
+   "costume"
+  ],
+  "verdict": "drop"
+ },
+ "c1-15-p6": {
+  "blind": "P042",
+  "skeptic": {
+   "id": "P042",
+   "case_against": "The core loop is a greed-vs-safety timer, which is a very familiar shape: let a number grow, bank it before it blows up. The solution looks obvious: tap-snip every tip that points toward a hazard and let the rest branch, then release near the end. Because tips branch by the second, the player is only doing a repeated read-and-tap, and the optimum (keep the rack just clear of net, lamp and wire) is learnable in a couple of rounds. The gate-fit risk is thin: nothing in the pitch says how the gate limit differs from the other hazards, so it reads as one more snag. The second stag is a late add-on rather than a different skill, since it still means tapping tips away from the other rack. Cutting growing branches is exactly Prune's verb (Prune is paid, polished and on the App Store), and the stag is a theme swapped onto a trimming game with hazards added. The swinging lamp and hay net are random-looking snag sources that may feel unfair if the player cannot predict the branching. The clip is one dramatic freeze but does not show the decision that led to it.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Snipping every tip that heads toward a hazard and releasing once the rack is as big as it can safely get looks like one dominant approach; the pitch gives no reason it would fail."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds a second stag whose rack can lock with the first, so both must be freed, which is a new demand that early play lacks."
+   },
+   "costume": {
+    "pass": false,
+    "reason": "Cutting growing branches to steer shape is Prune's core verb; the stated differences (hazards, risk/reward, a gate) are additions to the same loop, and the pitch does not show they change what you do."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "Two racks growing into each other and locking into one knot of bone, with both stags frozen, is readable as a picture with no words or sound."
+   }
+  },
+  "fails": [
+   "one_winning_move",
+   "costume"
+  ],
+  "verdict": "drop"
+ },
+ "c1-03-p7": {
+  "blind": "P043",
+  "skeptic": {
+   "id": "P043",
+   "case_against": "The core loop is a resource trade that probably collapses to one safe rhythm: the pile is both your ammo and your score, so a player quickly learns the optimal ratio of throw to catch and repeats it. Catching their snowballs 'to pack it back' makes the best play passive: stand tall, catch, throw only when a climber gets close, so the 'throw vs wait' decision reduces to a threshold. Tapping climbers is a plain tap-the-enemy-to-shoot defense loop (tower-defense-like), and 'king of the hill with climbers' is the same fantasy as Kill The Climbers; the self-depleting ammo is one economy tweak that may read as a balance setting, not a new game. Escalation (ramps, sledge shields, frost) is mostly more and tougher climbers plus a number change (digging twice as slow), so the late game is the early game with slower fire. Frost making climbers slip back is a buff to the player that offsets the slower digging, so it may cancel out. The clip moment depends on a tiny hump and one catch, which is a rare, win-state-only moment, and snow-pile height is hard to read at a glance on a phone.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Catching incoming snowballs is free height and the pitch gives no cost to waiting, so a catch-first, throw-only-when-close rhythm likely always works; nothing is said to punish it except climbers closing, which a steady thrower can handle."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds new situations: a ramp that changes where they climb, sledge shields that block a plain throw, and a frost crust that changes both slip and dig time."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "The difference is in the rules: ammo costs your own height and catching rebuilds it, which the closest game (an action roguelite with powers) does not do."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "Standing on a shrinking hump, catching the last ball and packing it under your boots is a visible action with a clear shrinking and growing pile, readable without text or sound."
+   }
+  },
+  "fails": [
+   "one_winning_move"
+  ],
+  "verdict": "keep, risk passed on"
+ },
+ "c1-02-p7": {
+  "blind": "P044",
+  "skeptic": {
+   "id": "P044",
+   "case_against": "The core loop is hold a button, then dodge whatever runs at you. That is a bullet-dodge game with a park costume. Once a player learns that a short whistle brings few things and a long whistle brings many, the best play is to whistle short and often, handling a few chargers at a time, and to whistle long only when the dog is far off and the lane is clear. The long whistle is a single risk to time, so it may get stale after a few rounds. Wind, echo and swans are modifiers on the ring's size and shape, not new verbs, and the player still just moves away from the chargers. The ice-cream van is one late surprise, and it is a bigger hazard rather than a new kind of decision. Charging crowds are a well-worn dodge setup, and the one-line idea (the whistle calls everything) is a joke that is funny once. The nearest game found is a search game, so it is not a close match, but the pitch has no clear new skill beyond sidestepping.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Whistle short and often and keep your distance. This keeps the number of chargers low, so it looks like a safe default. The long whistle is only needed to bring the dog in, so one safe pattern would work on every level."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds wind that carries the whistle, echoing walls that redirect it, angry swans, and a van that obeys the whistle and doesn't brake. Each changes where and how the ring reaches things, so late rounds differ from early ones."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "The closest game is a search game with approaching wolves. Recall is a physical dodge game where the whistle's ring and length decide who charges, and wind and echo reshape it. The difference is in the rules and not just the look."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "A ring spreads, then geese, a jogger, a cow and a brass band all run at one small figure while the dog comes last. That reads at a glance with no text and no sound."
+   }
+  },
+  "fails": [
+   "one_winning_move"
+  ],
+  "verdict": "keep, risk passed on"
+ },
+ "c1-04-p2": {
+  "blind": "P045",
+  "skeptic": {
+   "id": "P045",
+   "case_against": "At heart this is a physics stacker: drop a piece, hope it sits, build higher. That is Cake Stacker and a hundred tower-stack games. The glue budget is a single number to ration, so players will quickly find a rule of thumb (for example, one dab on the low, wide puffs and two near the top, then repair as the pot allows) and repeat it. The pitch says joints slip, but never says what a joint is made of or how a player sees its strength, so the 'decision' may be a hidden dice roll. Rain, children and dancing read as three timed difficulty bumps rather than new things to do: all of them are 'the tower gets shakier', and the answer to each is the same (more dabs, tap to reglue). The tap-to-reglue repair is a reflex whack-a-mole once there are many joints. Skilled players who simply stack low and wide may never feel pressure. Children pulling puffs off is a random punishment the player cannot prevent, only repair. The wedding setting is mostly a costume over stack, wobble, collapse.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "A wide, low, pyramid-shaped stack with two dabs on the base layers and one up top, then reglue on the shaky joints, likely always works; nothing in the pitch forces a different approach as the tower gets higher."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds sticky humid joints, children pulling puffs off, and a shaking table, and the reglue tap only matters once joints have weakened, so late play asks for repair and triage that early play did not."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "The glue budget, strength that degrades, and repair are real rule differences from a plain drop-and-stack, though the children and rain are partly just stress sources layered on the same core."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "A leaning tower of cream puffs that cascade and bounce across a dance floor reads at once without text or sound."
+   }
+  },
+  "fails": [
+   "one_winning_move"
+  ],
+  "verdict": "keep, risk passed on"
+ },
+ "c1-14-p3": {
+  "blind": "P046",
+  "skeptic": {
+   "id": "P046",
+   "case_against": "The pitch is a single repeated action: drag from a hole, release, nail goes in. Eight nails per hoof, so the whole round is eight near-identical drags. A player quickly learns the safe answer (low, by old holes, away from cracks) and repeats it; the high-and-risky option only matters if the rules punish the safe option enough, and the pitch says low only 'may' crumble. Six of eight must hold, which leaves two spare nails, so a cautious player can waste two and still win. The escalation (cracks, snatching horse) adds hazards but not a new decision; it is the same aim-and-release with more things to avoid. The aiming is also hard to read: where a nail exits inside a hoof wall is hidden depth the player cannot see, so results can feel random rather than skilled. It also leans on a niche, technical subject that most phone players know nothing about (quick, horn, clinches), so the choice between 'fresh horn' and 'old holes' has no intuitive meaning until taught with text. The closest game found is a Poki horse-shoeing mini-game, so the theme itself is not new, and 'place things precisely around hazards' is a very common puzzle shape (surgery, tattoo, bomb-defusal and dart-style games). A skeptic could see this as a reskin of a precision-placement game with a hoof as the board.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Nailing low beside old holes is presented as the safe option and only 'may' crumble, with two spare nails of eight, so a cautious low-and-away-from-cracks routine likely wins every hoof until the snatching horse forces timing."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late hooves add cracks that run, a snatching horse, and a thin-walled racehorse full of broken stubs, which change where nails can safely go compared with early hooves."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "The closest game is a prompt-driven care collection; this one has its own rules (eight nails, six must hold, exit-point risk near the quick), so the difference is in the rules."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "A horse twitching as the last nail pops out level can be read visually (hoof, nail, twitch, even tips) without text or sound, though the stakes of 'dead level' are only clear if the finished row is shown."
+   }
+  },
+  "fails": [
+   "one_winning_move"
+  ],
+  "verdict": "keep, risk passed on"
+ },
+ "c1-08-p1": {
+  "blind": "P047",
+  "skeptic": {
+   "id": "P047",
+   "case_against": "This reads as a rope-and-basket variant of the old catch-and-deliver arcade genre (think Fire Fighters/Helmet Guy catching, or Lemonade-style cart loading) with a physics pendulum bolted on. The core action is one skill: time a release on a swinging thing. Once a player learns the pendulum rhythm, grabbing, pulling to the hatch and releasing becomes a rote loop, and the 'risk' choice (high wild rope for a big tip vs low basket for pennies) is lopsided: the pitch gives no cost that makes the safe low basket ever the better pick over a tip that is only a risk of a spill. Players will converge on whichever tier gives the best expected tip and repeat it. The escalation items (gusts, tangles, washing line, cradle) are all the same thing: more disturbance to a pendulum you already know how to calm, so late play is the early loop with more noise. Tangles that must be 'swung apart' sound fiddly on a thumb and risk becoming a chore. Against the closest game, the 'difference' is mostly genre and perspective (3D run vs stationary), but that game is not a real competitor, so the true risk is not being a reskin of Windy Delivery but being a generic timing-release arcade that people have played in many forms (swinging crane/hook games, stack-the-block drop games).",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "The pitch gives no real cost for taking the high wild rope every time and no stated penalty beyond a spill, so one always-take-the-big-tip strategy likely dominates once the swing timing is learned."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds a sliding window cleaner's cradle that drags every rope it touches, plus tangles and snagging washing line, which change what the player must read compared with early single swinging ropes."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "Windy Delivery is a 3D timed tornado-dodging run; this is stationary rope-handling with swing-catching and tangle rules, so the difference is in the mechanics, not only the look."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "Three baskets knotting in a gust, one swung free and landing its cone in a top basket is a visible cause-and-effect chain that needs no text or sound."
+   }
+  },
+  "fails": [
+   "one_winning_move"
+  ],
+  "verdict": "keep, risk passed on"
+ },
+ "c1-15-p3": {
+  "blind": "P048",
+  "skeptic": {
+   "id": "P048",
+   "case_against": "The core is a rhythm-and-balance tap game: a speed meter you keep inside a band by picking between two buttons. The two choices are a plain trade-off, so a player will soon find the steady pattern, such as blanket whenever the spin is high and food whenever it is low, and then run it on autopilot. New patients only shift the numbers up or down, so it reads as a sequence of speed changes to react to, not new decisions. The pitch never says how the wheel's speed relates to the healing, or why food is ever worth the risk, so the trade-off may collapse into always blanket (slow and safe) or always food. The goat kid that reverses the spin is stated as an outcome (stall, jolt, reverse) with no rule for what the player does differently. Kennel Dash is also a one-button game about kennels moving on a belt, and a wheel of kennels with tap-to-serve and a fling-off penalty can be read as the same loop with a rotating track and cute animals on it.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "With a two-button speed-balancing loop and a stated food-versus-blanket trade-off, a thermostat rule (blanket when fast, food when slow) likely always works, and nothing in the pitch breaks it."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds a patient that runs the wrong way, so the wheel can stall, jolt or reverse, which asks the player to handle direction changes that early play never had."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "The rules differ: speed is a shared resource that patients change and the player trades against healing, whereas Kennel Dash is a one-button push along a belt."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "A fast spinning wheel with a cat flung into a basket is readable by sight alone, with no text or sound."
+   }
+  },
+  "fails": [
+   "one_winning_move"
+  ],
+  "verdict": "keep, risk passed on"
+ },
+ "c1-07-p5": {
+  "blind": "P049",
+  "skeptic": {
+   "id": "P049",
+   "case_against": "The core is a single loop: go fast, slow down at the jetty, speed up again. Once the player learns that speed is the only thing that keeps the skiff up, every run is the same rhythm of drive, brake, unload, drive. The two-crate versus one-crate choice is easy to settle: two crates halve the trips, and a longer sink only matters if slowing is long, so a player will pick one answer and keep to it. The cook's swirl and the water pools are hazards added from outside, not new things the player does, so the player is still steering around obstacles. The sinking custard with a speed threshold is close to a skim-or-sink or hydroplane idea, and the 'planing' fantasy is mostly a theme laid over thrust-and-brake. Against Hydroplane the claim of difference is thin: both are about holding speed to stay up, and the jetty stop is just a mandatory slowdown. The sink-to-the-gunwales moment may be read at once but the whole game is that one beat repeated.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Always take two crates and brake as late and as short as possible at each jetty; with only crate count and braking as choices, the sink is brief and the two-crate trip nearly always pays, so one approach just works."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds runny swirls and soft pools where even full speed sinks, so routes and lanes must be planned, which early uniform custard did not ask for."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "Speed as the thing that holds you up, with load-versus-slowing cargo risk at jetties, is a different rule set from Hydroplane's thrust and fuel course."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "A skiff slowing, sinking to its gunwales with two crates, then surging back up reads visually with no text or sound."
+   }
+  },
+  "fails": [
+   "one_winning_move"
+  ],
+  "verdict": "keep, risk passed on"
+ },
+ "c1-01-p7": {
+  "blind": "P050",
+  "skeptic": {
+   "id": "P050",
+   "case_against": "The core is one-button pendulum steering with momentum, which is a well-worn pattern (swinging, hook-and-rope, drift games). The player learns one rhythm: tap to time the swing, and the main skill is timing the release before the glass case. The decision is thin: shine glass tiles now for double points or later. A player will likely work out the safe order fast (do the glass tiles last, or first while grip is still high) and repeat it. The escalation items (cable, mats, guard) are added obstacles on the same swing control, so the game may feel like the same loop with more hazards. The skid-as-floor-shines idea is the one fresh rule, but it may just mean the later part of every round is harder in the same way, with the player fighting the controls instead of choosing anything. Against Speed Janitor the clean-up theme is shared, and a reviewer may call this a janitor game with a different steering model. The clip of a spin stopping short of a case is a single dramatic near-miss that depends on luck as much as skill.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "The pitch states a choice (glass tiles first for the grip or last for the double points), and one order is likely to be better every time, such as doing the glass while the floor is still grippy. The pitch gives nothing that makes the other order pay off."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds a cable that snags, mats that spin you, and a patrolling guard, which ask the player to track a moving thing and to route around the cable, none of which early play needs."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "The pendulum steering and grip that falls as the floor shines are rules that Speed Janitor, a race to clean up, does not have, so the difference is in the mechanics."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "A machine spinning in a full circle and stopping just before a glass case reads visually with no text or sound."
+   }
+  },
+  "fails": [
+   "one_winning_move"
+  ],
+  "verdict": "keep, risk passed on"
+ },
+ "c1-01-p8": {
+  "blind": "P051",
+  "skeptic": {
+   "id": "P051",
+   "case_against": "This is Jenga with dishes. The core act, pulling a piece out of a teetering pile without collapse, is among the oldest physics-toy ideas and exists in many free web and phone versions (Jenga clones, stack-removal games); the dish theme and the closest game found (dont do the dishes, stacking) only change the costume. The point-vs-stability choice is a plain risk/reward ladder: players quickly learn that taking the safe top item is low risk and that deep items are worth more only if the pile survives, so after a few rounds they settle into a routine of taking the top, then easy side items, with the occasional gamble. The escalation is only 'more mugs on top' and one bigger item, which changes the number of things to balance but not what the player does with the thumb (drag slowly). Physics piles are noisy, so a loss often feels random rather than earned, and the second pile on the rack is the same task repeated. The punch bowl is a single set piece, not a new kind of decision. Players may also see it as a reskin of a stack/unstack physics toy with scoring added.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Dragging slowly and always taking the top or most exposed dish is a safe strategy that scores steadily, and the pitch gives no pressure (timer, penalty for slowness) that stops it; the yank option has no stated payoff."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds a second pile to balance on the rack and a huge slippery punch bowl, which ask for placement and weight judgment that early removal alone did not."
+   },
+   "costume": {
+    "pass": false,
+    "reason": "The pitch itself admits the Jenga-style pull rule is old; the difference from the closest game (removal rather than adding) is a direction flip of a familiar stacking physics idea, and the new rules (point values, rack pile) are modest layers on it."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "Easing a big bowl out, the pile slumping and a mug spinning on the edge is a visual, wordless moment that reads without sound."
+   }
+  },
+  "fails": [
+   "one_winning_move",
+   "costume"
+  ],
+  "verdict": "drop"
+ },
+ "c1-11-p2": {
+  "blind": "P052",
+  "skeptic": {
+   "id": "P052",
+   "case_against": "Tipping loads onto a heap sounds like a toy with one obvious answer: tip low and wide, never high, and the heap stays square. Height and squareness pull against each other, but the pitch gives the player no reason to chase height beyond a vague 'taller'. Without a clear failure or score, the loop is repeat tip, watch slump, repeat. The shavings switch halfway only makes the material behave more predictably (like sand), which makes a stable heap easier, not harder. The tractor bite is a scripted event the player can prepare for once they have seen it. The heap is a pile of particles, so it is close to a falling-sand toy, and the 'tidy' goal reads as a stacking game with wet physics. Players may see it as Tower of Rubble with a wheelbarrow and a farm costume. Barrow running along the top adds a second thing to control but no stated danger beyond the clip. The clip (slab shears off and buries the barrow) is the only strong moment, and it comes late.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Always tipping low on the face keeps the sides square and avoids overhangs; nothing in the pitch punishes that, and height has no stated stake."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds the tractor bite and an overhang that can slide, plus the material change, which early play does not have."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "Slumping wet loads toward an open front and a changing material are rule differences from stacking rigid objects, though the search was thin."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "A whole face shearing off and burying the barrow is readable as a picture alone, with no text or sound."
+   }
+  },
+  "fails": [
+   "one_winning_move"
+  ],
+  "verdict": "keep, risk passed on"
+ },
+ "c1-08-p4": {
+  "blind": "P053",
+  "skeptic": {
+   "id": "P053",
+   "case_against": "The pitch's own checker admits the lure control is the same as loop de pooch, so the core action is borrowed and the novelty is only in how many dogs and owners are on screen. Chasing a cone with a dog that is tied to a person is a path-drawing puzzle, and path puzzles tend to have one clean answer: lead the dogs in an order that avoids wrapping and everything resolves. The big-dog-rips-knots option looks like a shortcut that makes the careful route pointless, because a big dog just tows everyone to the hatch. The small-dog neat route is slower and gains nothing the pitch names, so the choice may not be a real choice. The squirrel, pram and bike rack are extra obstacles of the same kind, and the six-dog walker is simply a bigger instance of tap-a-dog-and-drag. Players may feel they are doing one thing for longer. The best clip, owners wrapped round a lamppost, is a failure picture rather than something the player did on purpose, so it may read as a mess. It also overlaps with existing rope and leash tangle games, which makes a reskin reading likely.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Always calling the big dog to rip through knots looks like a dominant move, since nothing in the pitch makes ripping costly or the neat small-dog route better."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "The squirrel that takes every dog at once and the six-dog walker are new demands: many dogs at once and an interruption, not just more obstacles."
+   },
+   "costume": {
+    "pass": false,
+    "reason": "The control is the same lure as loop de pooch, and the checker itself says the closeness is real; the multi-owner towing and escalation are added content more than a different rule."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "Owners spun round a lamppost with their dogs sitting at the hatch reads from the picture alone, with no words or sound."
+   }
+  },
+  "fails": [
+   "one_winning_move",
+   "costume"
+  ],
+  "verdict": "drop"
+ },
+ "c1-04-p8": {
+  "blind": "P054",
+  "skeptic": {
+   "id": "P054",
+   "case_against": "The pitch reads like a placement puzzle: draw a line between two growing blobs before they touch, and that is the whole verb. Players will likely settle on one habit (always pull the tallest pleat that the cloth budget allows, and save cloth by letting the slowest loaves go uncovered) and repeat it. The two tradeoffs, cloth cost against hold and cloth for pleats against cloth for covering, may collapse into a simple budget rule that can be worked out in the first few rounds. The late game just swaps the loaf type: ciabatta pours over low pleats, so pleats must get taller, which is the same decision with a bigger number. Bread, cloth and slumping are a theme laid over a generic 'keep growing things apart with a limited barrier' game, and wall-drawing or fence-placing games already do this. The closest game found (Sourdough Starter Kit) is about feeding a starter, so it tells us little about novelty either way, but the placing of barriers between spreading blobs is an old pattern. The 'two cloths' mechanic also muddies the one-thumb read: dragging a pleat and dragging cover are separate gestures the pitch does not explain.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Always pulling the tallest affordable pleat and covering only when the draft forces it looks like a stable dominant approach; the cost-versus-hold tradeoff is a budget calculation with no obvious pressure against the tall option."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds draft covering and fat loaves that push pleats over, and ciabatta pours over low pleats, so the loaf behaviour and cloth demands change rather than just speed up."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "The closest game is about feeding a starter and the pitch is about placing a limited cloth barrier between growing loaves, so the rules differ, not only the look."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "Two loaves slumping over a bent pleat, touching and fusing into one fat loaf is a purely visual event that reads without text or sound."
+   }
+  },
+  "fails": [
+   "one_winning_move"
+  ],
+  "verdict": "keep, risk passed on"
+ },
+ "c1-02-p5": {
+  "blind": "P055",
+  "skeptic": {
+   "id": "P055",
+   "case_against": "The pitch is a pile of vehicle types, not a game with one clear loop. Biting a bumper to ride it, then letting go near bones, is a timing tap with a fixed destination (the butcher), so every run is the same trip: pick the slowest, widest-turning vehicle, ride it to the bones, drop off, outrun it. Because the bitten vehicle chases you back, the bus is a slow, telegraphed pursuer that is easy to dodge once you learn it turns wide, so the safe choice is always the slow bus. The scooter option is a trap, not a real choice. The escalation is a list of new vehicle skins (bin lorry arm, sweeper suction, tram) that each add one dodge pattern, which the player learns once and then repeats. The dog-catcher van is one more chaser. The idea reads as a chase runner with a latch mechanic, and the closest game, Unleashed, already has a dog on a road with vehicles. The latch-and-release is new on paper, but the pitch never says what makes a ride interesting while you are on it, or what the player does between biting and letting go. A player may find the ride is passive waiting.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Always bite the slowest wide-turning bus: it is the safest ride and the easiest chaser to shake, and the pitch gives the fast scooter no reward that beats it."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds the dog-catcher van that hunts you unbitten and luring a bitten vehicle into its path, plus vehicles with different grab and turn rules."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "The difference from Unleashed is in the rules: latching on, choosing the release point and being hunted by the vehicle you bit, not just a dog on a road."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "A terrier flapping from a bumper, dropping off and the bus turning round after him can be read from the picture alone."
+   }
+  },
+  "fails": [
+   "one_winning_move"
+  ],
+  "verdict": "keep, risk passed on"
+ },
+ "c1-07-p1": {
+  "blind": "P056",
+  "skeptic": {
+   "id": "P056",
+   "case_against": "Strip the soup and this is a steer-through-a-moving-current dodger with a telegraphed hazard: watch where the dark ripple goes, pick a lane, leave before the spoon lands. Once a player learns the spoon's telegraph delay, the safe play is mechanical: ride the weak edge, which is slow but safe, and never take the strong middle. Slow-and-safe wins unless a timer forces risk, and the pitch names no timer, score or distance pressure that makes the fast middle worth taking. The escalations (skin that grips, a stir, a second spoon from the child) are extra hazards of the same kind, so late play is early play with more things to dodge. The skin is a slow zone, which is the weak edge's cost again. The pitch does not say what makes the crouton lose. The gust is called a dodge-and-ride, but the player only steers and never causes the wind, so the player has little say over how a run goes. It also resembles Blowboat's wind-pushed boat, with the giant as the wind source and the spoon taking the sharks' place. The giant, soup and crouton are mostly a costume over a familiar avoider.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Hugging the weak edge is slow but safe and the pitch gives no pressure that punishes slowness, so one safe line looks like it always works."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds skin that grips the hull, a stirring giant and the child's second spoon, which ask for new reading and routing."
+   },
+   "costume": {
+    "pass": false,
+    "reason": "Blowboat already has wind pushing a boat past a threat. This pitch swaps who makes the wind and the hazard's look, and a telegraphed spoon dodge is a small rule change."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "A spoon dropping where the crouton just was and the crouton slipping out reads at a glance with no words or sound."
+   }
+  },
+  "fails": [
+   "one_winning_move",
+   "costume"
+  ],
+  "verdict": "drop"
+ },
+ "c1-10-p6": {
+  "blind": "P057",
+  "skeptic": {
+   "id": "P057",
+   "case_against": "Dry Bowl is two games stapled together and each half is weak alone. The squeegee half is a drag-to-clear-the-mess toy (like wiping or mopping games): it is solved by sweeping in one steady rhythm toward the nearest edge, and the water pushed out never comes back, so drying is a plain chore with a timer. The skate half is a tap-to-score bonus. The trade-off 'skate now or dry now' collapses fast: if each run puts back less water than it earns in points, skate constantly; if not, never skate and just dry until the clock ends. Players will find the better side in a couple of rounds and stay on it. The escalations (leaves, showers, wet wheels, a cracked drain) are the usual 'more of the same mess, faster' ramp and add pressure, not a new decision. The closest game, Water Down, is already a water-and-drain game on a timer; a reviewer would see this as a mopping game with a skate skin. The difference the checker names (moving the water itself up a curve) depends on a liquid simulation that, on a phone, will likely read as blobs that slide, so the rule gain may be small in practice.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "The trade-off has no stated cost for skating beyond some water, so one steady policy (mostly dry, skate only in calm moments, or the reverse) is likely to win every time, and the drain's refill can be answered with the same sweep."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds a drain that bubbles up from below, so the deepest spot never stays dry, which asks you to give up on full dryness and manage it, unlike the early goal."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "The difference is in the rules: you move the water itself up a curve and every skate run puts water back, while Water Down moves trash to a drain."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "A wave shoved up the wall curling back onto a skater dropping in is a visible cause and effect that needs no words or sound."
+   }
+  },
+  "fails": [
+   "one_winning_move"
+  ],
+  "verdict": "keep, risk passed on"
+ },
+ "c1-04-p3": {
+  "blind": "P058",
+  "skeptic": {
+   "id": "P058",
+   "case_against": "The core is a slot-filling puzzle: items arrive, you place them on scarce hooks, and you free hooks by tapping. That is a familiar parking, juggling or tray-management loop with a baking costume. The one-or-two-skewer choice looks like a simple risk dial. A player will quickly learn that one skewer per cake is safe until the rack is full, and that two skewers are only needed when it overflows. The rest is rushing to place and tap. Drafts and heavier fruit cakes only change the numbers on slip chance and skewer count, so the player does the same drag-and-tap throughout. The giant cake that needs four skewers is one set piece, not a new skill. The closest game found (Baker Simulator, a tag page) is about making bread, which says nothing about whether a rack-juggling game already exists. The web check looked at the wrong genre, so the claim of difference is weak.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Always hang on one skewer and tap cooled cakes down as fast as possible; the two-skewer option only matters when the rack is full, so a safe default likely exists until the late heavy cakes."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds drafts that swing cakes into each other, heavier fruit cakes and a four-skewer giant that need new placement spacing, although the drag-and-tap input stays the same."
+   },
+   "costume": {
+    "pass": false,
+    "reason": "The closest game found is a different genre, so the rules were never compared; the drag-to-slot, free-by-tapping loop matches common slot-management games, and the pitch's only claimed difference is the baking theme plus a stability choice."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "A cake twisting on one skewer, sliding off and flopping on the floor reads visually with no text or sound."
+   }
+  },
+  "fails": [
+   "one_winning_move",
+   "costume"
+  ],
+  "verdict": "drop"
+ },
+ "c1-01-p5": {
+  "blind": "P059",
+  "skeptic": {
+   "id": "P059",
+   "case_against": "This is a plate-spinning triage game: heat rises on racks, you drag ice and towels to the worst one. That loop is the same as every 'keep several meters from filling' game (Diner Dash, Overcooked-style juggling, fire-fighting games). A player will find the priority rule within two rounds: always cool the hottest rack, mop the trickle nearest the power strip. The shut-down option looks like a trap choice, because a rack earning nothing is simply a rack you do not have to tend, so a player who shuts off all but the two best racks and spends all their ice on those sits in a stable loop. Meltwater is the only real toy, but it flows downhill along a fixed layout, so once the player learns the slope, towels are a chore placed in the same spots. Escalation is a swap of ice item (peas, tubs) with different numbers and a puddle that is stickier, which is a reskin of the same drag. The payroll rack is one rack that cannot be shut off, so it just means 'keep dragging ice to that one'. The difference from cool it is mostly the genre (real-time versus placement puzzle) and the kitchen costume. Real-time heat management with drag-and-drop is generic.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Shutting down all but the best-paying racks, then always icing the hottest one and keeping towels on the lowest point of the slope, is a stable strategy that the pitch does not penalise, since shut racks are safe and cool."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "The payroll rack that cannot be shut off and the slower, stickier ice-cream puddles are a new constraint and a new behaviour late in a run."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "Cool it is a placement puzzle with pipes and wires; Server Ice is real-time triage with limited ice, spreading water and per-rack run-or-stop choices, so the rules differ, not just the look."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "A visible thread of water crawling toward a power strip while a red rack turns blue reads with no sound or words."
+   }
+  },
+  "fails": [
+   "one_winning_move"
+  ],
+  "verdict": "keep, risk passed on"
+ },
+ "c1-02-p6": {
+  "blind": "P061",
+  "skeptic": {
+   "id": "P061",
+   "case_against": "The core is a pursuit game with a role-swap switch: dragging a dog around a chaser/chased AI is the oldest loop there is (Pac-Man power pellet: hunter and hunted swap). The wind is just the toggle. Once a player learns the rule 'be upwind to chase, stay downwind-free to flee', the whole game is reading one arrow and moving to the correct side, which becomes rote. The tree-lee shelter is a fixed safe spot, so a player can camp behind a tree and wait for the weathervane to swing, then dash. Escalations (split beasts, rain, leaf blower) are modifiers on the same arrow-reading task, and the whirlwind that swaps roles every few seconds risks turning play into noise the player cannot plan around rather than a decision. Versus Leaf Me Alone, a leaf-clearing game, the idea of leaves as a living enemy is a theme change over a chase game; the wind rule is the only real novelty and it is one variable. A one-thumb drag with a wind arrow offers little depth and the 'living pile' reads as a reskinned ghost.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Camping in a tree's lee and only dashing when the wind favours you is a safe default that works until the escalations (rain, blower, whirlwind) force other play; the pitch does not say lees are limited or can be broken."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds a whirlwind that swaps hunter and hunted every few seconds, plus split beasts and a self-made wind from the blower, which early single-wind play does not ask for."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "Leaf Me Alone has inert leaves cleared with a blower; here the wind relative position swaps chaser and chased, which is a different rule set, not just a different look."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "A dog leaping through a pile that bursts into a storm of red leaves is readable as pure motion with no text or sound."
+   }
+  },
+  "fails": [
+   "one_winning_move"
+  ],
+  "verdict": "keep, risk passed on"
+ },
+ "c1-03-p2": {
+  "blind": "P062",
+  "skeptic": {
+   "id": "P062",
+   "case_against": "Strip the snow and plough and this is hide-and-seek with a 'safe' tile: cross the open road and risk exposure, or creep the dark and be slow. That is the classic risk/reward route choice that stealth games have used for decades, and a player will quickly learn which side is better and stick to it. The beacon is a timed sweep, so it is a pattern to memorise: wait behind a mound, sprint when the light has passed. Once the timing is learned, every run plays the same. 'Reaching the can and kicking it' is a plain capture-the-flag objective with nothing new in the doing. The plough rewrites the map, but it does so on a schedule the player can read, so it reads as a layout change and not a new situation. Streetlights that come on 'fixed and bright' remove the beacon's exposure choice in the late game, which takes away the one tension the pitch is built on. Burying the can is a one-off twist that adds a dig timer, not a new skill. The pitch has three systems (beacon, plough, streetlights) plus friends to free, which is a lot for a one-thumb round of a minute or two. Against the closest game, the difference sounds real (an external light that exposes both sides), but a player who sees it in a clip may still read it as 'another stealth-avoid game with a spotlight'.",
+   "one_winning_move": {
+    "pass": true,
+    "reason": "The beacon exposes seeker and hider alike and the plough keeps changing cover, so no single route or timing always works. Hiding the whole time fails because the can has to be kicked. A fixed road dash is exposed to the seeker, and a fixed garden creep is too slow when the can is buried. The risk is that the sweep timing can be memorised."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds digging the can out of a ridge during the sweep and streetlights that come on fixed and bright, and neither exists early. Early play is only reaching and kicking the can."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "The rules differ from Light and Sneak: an outside beacon that exposes both sides, a can that frees friends, and a plough that rewrites the cover. Light and Sneak is a flashlight on/off choice and has none of these. The snow and plough setting is not the whole difference."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "Two figures crouched behind the same mound and lit orange by a sweeping beacon read as 'hider and seeker both exposed' without text or sound. The beacon's sweep is clear on screen."
+   }
+  },
+  "fails": [],
+  "verdict": "keep"
+ },
+ "c1-13-p8": {
+  "blind": "P063",
+  "skeptic": {
+   "id": "P063",
+   "case_against": "The pitch stacks three systems (a tilting sole, a chasing gum, and terrain modifiers) on a core action that is only a choice among a few tappable footholds. The player has no control over where the walker steps next; they only choose which offered foothold to tap, so the decision is a small menu pick repeated every step. A pebble rolling along grooves while being chased by a blob reads as a generic 'avoid the chaser on a tilting surface' game with a boot costume. The pitch never says what the player is trying to reach, so the goal is unclear. The 'edge' is both what you roll toward and what you fear, which muddles risk and reward. Hot pavement and puddles are new modifiers on the same tap-to-tilt choice, so a player who learns 'tilt away from the gum and toward the edge' can apply it everywhere. Cling Thing's sticky creature is already close in feel, and the chasing-sticky-thing idea is the same fantasy; the indirect control is a rules difference, but it may feel like a worse, less direct version of it. The sticky string, the only clip moment, depends on seeing a boot tread at a scale small enough that the player cannot read the grooves, the walker, or the foothold they chose.",
+   "one_winning_move": {
+    "pass": false,
+    "reason": "Always tapping the foothold that tilts you farthest from the gum looks like a fixed, always-working policy, and the pitch gives no counter-pressure to it beyond the edge."
+   },
+   "sameness": {
+    "pass": true,
+    "reason": "Late play adds hot pavement that lets the gum cross ridges and puddles that flip the roles (you float, the gum sinks), which change what a good tap is."
+   },
+   "costume": {
+    "pass": true,
+    "reason": "Cling Thing uses a direct stretch gesture toward an exit, while this one uses indirect foothold choice with a chasing gum on shared grooves, a different input and decision."
+   },
+   "clip": {
+    "pass": true,
+    "reason": "A sticky string stretching after a pebble as a kerb tips it out of the toe is a visual cause and effect that needs no text or sound."
+   }
+  },
+  "fails": [
+   "one_winning_move"
+  ],
+  "verdict": "keep, risk passed on"
+ }
+}

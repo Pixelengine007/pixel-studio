@@ -1,0 +1,20 @@
+{"id": "P004", "name": "Net Weight",
+ "descriptions": {"premise": "weighing out horse haynets to exact rations on a swinging spring scale", "rule": "add items to a bouncing scale until the needle settles on a target weight; choose coarse vs fine amounts", "genre": "precision weighing / dexterity puzzle"},
+ "searches": ["weigh hay haynet scale game horse feeding mini game", "game fill to exact weight swinging scale needle drop items precise amount", "itch.io weighing scale game portion exact weight casual", "hay net weigh game Steam stable simulator feed ration scale"],
+ "closest": [
+  {"name": "Scale Mail (zircus, itch.io)", "link": "https://zircus.itch.io/scale-mail", "core_rule": "pick and balance treasures on a scale so the spinning needle lines up with the target line and stays green for a few seconds; items of differing weight", "look": "2D pixel art, cute, kobolds", "same_rule": true, "same_look": false},
+  {"name": "Scales (avesee8916, itch.io)", "link": "https://avesee8916.itch.io/scales", "core_rule": "scale-weighing game (not opened)", "look": "not checked", "same_rule": false, "same_look": false},
+  {"name": "Get the Weight (Kiz10)", "link": "https://kiz10.com/get-the-weight", "core_rule": "weight-matching game (not opened)", "look": "not checked", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Strongest case it exists: Scale Mail is pixel art and has a needle that must settle on a target line with weights you add, which is close to the core action. Differences: Scale Mail picks discrete items by weight puzzle; ours is analog dosing (tear flakes or loose handfuls, needle bounce, wet hay doubling, thieving pony). The horse/haynet premise was not found. Caveat: only 4 searches ran (web search budget ran out), below the brief's 10 to 17; Scales and Get the Weight were not opened; no jam or YouTube searches.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Scale Mail", "link": "https://zircus.itch.io/scale-mail", "how_ours_differs": "Scale Mail is a combination puzzle choosing treasures to hit a needle target; ours is continuous dosing where you decide speed vs precision as the needle bounces, with wet hay and a stealing pony as moving pressures."},
+ "games_found": [
+  {"name": "Scale Mail", "link": "https://zircus.itch.io/scale-mail", "one_line_rule": "pick treasures to balance a scale needle on the target line"},
+  {"name": "Scales", "link": "https://avesee8916.itch.io/scales", "one_line_rule": "weighing game on itch (not opened)"},
+  {"name": "Get the Weight", "link": "https://kiz10.com/get-the-weight", "one_line_rule": "weight-matching browser game (not opened)"},
+  {"name": "Heavyville", "link": "https://fractaldev.itch.io/heavyville", "one_line_rule": "weight-themed itch game (not opened)"},
+  {"name": "An Equal Share", "link": "https://yntana.itch.io/an-equal-share", "one_line_rule": "split portions equally (not opened)"},
+  {"name": "Build Two Scales", "link": "https://brainstormerjr.itch.io/build-two-scales", "one_line_rule": "scale-building itch game (not opened)"}
+ ]}

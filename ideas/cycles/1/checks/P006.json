@@ -1,0 +1,18 @@
+{"id": "P006", "name": "Crumb Trail",
+ "descriptions": {"premise": "lead pigeons away from a skate spot with crumbs from your lunch", "rule": "throw bait at a chosen distance to pull a flock to a spot; size and range trade off; later birds ignore small bait", "genre": "flock-luring distraction / aim-and-throw casual"},
+ "searches": ["game throw crumbs lure pigeons away flock skatepark", "itch.io pigeon feeding game distract birds throw bread flock", "game pigeons gulls steal food flock follows thrown bread distraction crowd control mobile"],
+ "closest": [
+  {"name": "Breadcrumbs", "link": "https://rilabeast.itch.io/breadcrumbs", "core_rule": "Throw bread so it lands in front of pigeons, not on them; avoid rocks mixed in; 3 lives.", "look": "2D HTML5 Unity", "same_rule": false, "same_look": false},
+  {"name": "Feed The Birds?", "link": "https://marioslokas.itch.io/untitled-bird-feeding-game", "core_rule": "Chill bird feeding by a lake.", "look": "not described", "same_rule": false, "same_look": false},
+  {"name": "Pigeon Squad", "link": "https://apps.apple.com/us/app/-/id1526308189", "core_rule": "You run a gang of pigeons and clear locations of food by absorbing it.", "look": "mobile, not described", "same_rule": false, "same_look": false}],
+ "case_against": "Throwing bread at pigeons exists (Breadcrumbs: aim bread in front of pigeons, with a hazard to avoid), and pigeon-food games exist from the pigeon's side (Pigeon Squad, Don't Feed the Pigeons). The throw-to-pull-flock-away-from-a-protected-spot goal was not found, and I found no game with ledge protection, bait size against distance, or gulls that snatch from your hand. Only 3 of the planned 10 to 17 searches were run because the shared search budget ran out; Ludum Dare, Global Game Jam, Steam, Poki and YouTube were not covered. Treat as incomplete.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Breadcrumbs", "link": "https://rilabeast.itch.io/breadcrumbs", "how_ours_differs": "Breadcrumbs is aim-and-feed with a hit-penalty. Crumb Trail uses bait to steer where a flock goes, to keep it off a protected spot, with size against distance and later gulls that ignore small bait. The decision is about flock position, not feeding accuracy."},
+ "games_found": [
+  {"name": "Breadcrumbs", "link": "https://rilabeast.itch.io/breadcrumbs", "one_line_rule": "Throw bread in front of pigeons without hitting them; avoid rocks."},
+  {"name": "Feed The Birds?", "link": "https://marioslokas.itch.io/untitled-bird-feeding-game", "one_line_rule": "Relaxed lakeside bird feeding."},
+  {"name": "Pigeon Squad", "link": "https://apps.apple.com/us/app/-/id1526308189", "one_line_rule": "Control a pigeon gang to eat food off locations."},
+  {"name": "Don't Feed the Pigeons", "link": "https://royaljudas.itch.io/dont-feed-the-pigeons/donate", "one_line_rule": "Control a flock of pigeons stealing everyone's food."},
+  {"name": "Sneaky Seagull", "link": "https://apps.apple.com/us/app/sneaky-seagull/id6502964719", "one_line_rule": "Seagull food-stealing game; seen in search results only, not opened."},
+  {"name": "Pigeon, Watcher", "link": "https://sanfer.itch.io/pigeon-watcher", "one_line_rule": "Pigeon watching; seen in search results only, not opened."}]}

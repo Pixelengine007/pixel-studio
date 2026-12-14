@@ -1,0 +1,19 @@
+{"id": "P038", "name": "Shoebox Tower",
+ "descriptions": {"premise": "climbing a tower of stacked shoeboxes while a creature chases, using the boxes you kick down as its stairs", "rule": "tap left/right to hop up stacked boxes; kick a box below to knock the pursuer back but build its path", "genre": "vertical climber / endless runner with chaser"},
+ "searches": ["game tap to jump up stacked boxes tower climb enemy chasing below kick box down", "itch.io climb tower of boxes monster follows up the stairs you build left right hop", "game jam you are chased up a tower, the stairs you create help the enemy chase you (not run: search budget used up)"],
+ "closest": [
+  {"name": "On The Tower", "link": "https://blazing-game.itch.io/on-the-tower", "core_rule": "charge and release to launch a box upward and climb a procedural tower", "look": "2D Unity relaxing", "same_rule": false, "same_look": false},
+  {"name": "Build to Scale", "link": "https://thestellarjay.itch.io/build-to-scale", "core_rule": "stack Tetris-like blocks, then a worker climbs the tower", "look": "retro pixel art", "same_rule": false, "same_look": false},
+  {"name": "Stack Jump / Tap Up: Block Climb Stacker", "link": "https://apps.apple.com/ge/app/block-jumper-tower-stack/id6746492173", "core_rule": "tap to jump up stacked blocks (not opened)", "look": "mobile casual", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Tap-to-climb stack and tower games are common on the App Store (Stack Jump, Block Jumper, Stacky Jump) and the left/right hop-up resembles Tower-climb endless runners such as Crossy-style hop games. Tower climbing with box stacks is not novel. What was not found is a chaser that uses the stairs the player kicks down, which is the decision-changing twist. Search coverage thin: only 2 searches ran before the shared budget ran out.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Block Jumper: Tower Stack", "link": "https://apps.apple.com/ge/app/block-jumper-tower-stack/id6746492173", "how_ours_differs": "Those are tap-to-jump climbers without a pursuer; ours has a chaser whose route is built by the player's kicks, so kicking is a risk/reward choice."},
+ "games_found": [
+  {"name": "On The Tower", "link": "https://blazing-game.itch.io/on-the-tower", "one_line_rule": "charge-jump a box up a procedural tower"},
+  {"name": "Build to Scale", "link": "https://thestellarjay.itch.io/build-to-scale", "one_line_rule": "place Tetris blocks for a worker to climb"},
+  {"name": "Block Jumper: Tower Stack", "link": "https://apps.apple.com/ge/app/block-jumper-tower-stack/id6746492173", "one_line_rule": "tap to jump up a tower of stacked blocks"},
+  {"name": "Stack Jump", "link": "https://apps.apple.com/gb/app/stack-jump/id1263426717", "one_line_rule": "tap-climb stack game"},
+  {"name": "Stylish Stack Jump", "link": "https://shinyduststudios.itch.io/stylish-stack-jump-tap-jumping-game", "one_line_rule": "tap jumping stack game"}
+ ]}

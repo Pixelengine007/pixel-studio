@@ -1,0 +1,18 @@
+{"id": "P031", "name": "In Step",
+ "descriptions": {"premise": "you and your pursuer wear one shoe each, so it copies every step you take", "rule": "pick step cards; the pursuer performs the same step; choose steps that gain you ground but ruin it on obstacles", "genre": "turn-based tile puzzle with a mirrored/copying enemy"},
+ "searches": ["game enemy mimics your every move same steps you take puzzle you and pursuer copy movement", "itch.io puzzle game mirrored enemy copies your moves tiles lure into trap", "Steam puzzle game shadow clone copies your movement chase you both move same input enemy", "(further planned searches on card-based copy puzzles and jam pages were blocked: the shared web search budget ran out, so this check is below the 10 to 17 searches the brief asks for)"],
+ "closest": [
+  {"name": "Mirror Enemy Game (PuzzleScript prototype)", "link": "https://skinke3.itch.io/puzzlegame", "core_rule": "enemy moves in mirrored opposite fashion to you; get it onto spikes without hitting spikes or it yourself", "look": "PuzzleScript prototype, plain", "same_rule": false, "same_look": false},
+  {"name": "Doppelganger", "link": "https://kleinkodes.itch.io/doppelganger", "core_rule": "a doppelganger in a near-identical room copies every move; use the room differences to get it killed by traps", "look": "3D Unity", "same_rule": false, "same_look": false},
+  {"name": "Mind Mirror Maze", "link": "https://pyroflamegames.itch.io/mind-mirror-maze", "core_rule": "creeps copy, flip, counter or lurch around your path in a maze", "look": "neon", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "The core loop of moving while a copy moves too and trapping it in hazards that do not affect you is the idea of several existing puzzles: Mirror Enemy Game and Doppelganger both have an enemy copying your move that you lure into traps. PuzzleScript has many such mirror-move puzzles. What these lack, as far as found, is a choice of step types (giant, baby, sideways, hop) whose different reach decides where each of you lands, and a chase pressure where it follows you.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Mirror Enemy Game / Doppelganger", "link": "https://skinke3.itch.io/puzzlegame", "how_ours_differs": "Those mirror a single move direction in a grid; ours gives a hand of different step sizes, so the decision is which step length to use, with the same step carrying you and the pursuer into different terrain, and the late game turns it into a chase facing you."},
+ "games_found": [
+  {"name": "Mirror Enemy Game", "link": "https://skinke3.itch.io/puzzlegame", "one_line_rule": "Enemy moves opposite to you; make it hit spikes."},
+  {"name": "Doppelganger", "link": "https://kleinkodes.itch.io/doppelganger", "one_line_rule": "A doppelganger copies your moves in a near-identical trap room."},
+  {"name": "Mind Mirror Maze", "link": "https://pyroflamegames.itch.io/mind-mirror-maze", "one_line_rule": "Maze race with creeps that copy or counter your movement."},
+  {"name": "Echoplex", "link": "https://www.pcgamer.com/echoplex-is-a-creepy-puzzler-that-pits-you-against-a-stalking-doppelganger", "one_line_rule": "A past version of yourself chases you through timed puzzle rooms."}
+ ]}

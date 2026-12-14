@@ -1,0 +1,17 @@
+{"id": "P007", "name": "Clocks Forward",
+ "descriptions": {"premise": "a clock that refuses to go forward an hour fights you with its hands", "rule": "tap to parry incoming sweeping hands, each parry pushes time on; choose parry, duck or grab-and-ride", "genre": "timing-based parry / boss-pattern action"},
+ "searches": ["game parry clock hands ladder set clock forward one hour", "itch.io game clock hands attack you ride minute hand daylight saving", "Poki OR CrazyGames clock game hands swing at player tap to block timing parry"],
+ "closest": [
+  {"name": "Haunting Hour", "link": "https://moraxno.itch.io/haunting-hour", "core_rule": "Spin the minute hand with the mouse to carry ghosts from arrival time to target time within 60 seconds.", "look": "2D 8-bit spooky", "same_rule": false, "same_look": false},
+  {"name": "Clock Strike", "link": "https://stoozly.itch.io/clock-strike", "core_rule": "Aim the clock's hand so it hits and eliminates other clocks.", "look": "minimalist 2D HTML5", "same_rule": false, "same_look": false},
+  {"name": "Just Set the Time", "link": "https://adamdevv.itch.io/just-set-the-time", "core_rule": "Puzzle levels where you set the time on a broken clock.", "look": "minimalist", "same_rule": false, "same_look": false}],
+ "case_against": "Clock games where you operate hands exist (Haunting Hour moves the minute hand to advance time; Just Set the Time sets a clock), so moving a clock's hands as a game action is not new. In none did the hands attack the player or get parried, and I found no clock-boss timing game. Parry-pattern boss fights in general are common, so the rule type is known and the premise is the new part. Only 3 of the planned 10 to 17 searches were run because the shared search budget ran out; Steam, Ludum Dare, Global Game Jam, YouTube and the app stores were not covered. Treat as incomplete.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Haunting Hour", "link": "https://moraxno.itch.io/haunting-hour", "how_ours_differs": "Haunting Hour is a spin-the-minute-hand delivery puzzle against a 60 s timer. Clocks Forward is a defensive timing game where the hands attack and you choose between parry, duck and riding the hand for a bigger jump."},
+ "games_found": [
+  {"name": "Haunting Hour", "link": "https://moraxno.itch.io/haunting-hour", "one_line_rule": "Spin the minute hand to move ghosts between times."},
+  {"name": "Clock Strike", "link": "https://stoozly.itch.io/clock-strike", "one_line_rule": "Aim a clock hand to knock out other clocks."},
+  {"name": "Just Set the Time", "link": "https://adamdevv.itch.io/just-set-the-time", "one_line_rule": "Set the time on a deliberately broken clock."},
+  {"name": "Clock Caper", "link": "https://zoarfy.itch.io/clock-caper", "one_line_rule": "Clock-themed game; seen in search results only, not opened."},
+  {"name": "Magic Clocks", "link": "https://stobros-studios.itch.io/magic-clocks", "one_line_rule": "Clock-themed puzzle; seen in search results only, not opened."}]}

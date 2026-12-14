@@ -1,0 +1,23 @@
+{"id": "P047", "name": "Balcony Baskets",
+ "descriptions": {"premise": "Residents lower baskets on ropes from high balconies; you load each swinging basket at a hatch", "rule": "Grab a swinging rope, pull the basket to the hatch, load, release; wind swings all ropes, crossed ropes tangle", "genre": "pendulum / rope-swinging timing arcade"},
+ "searches": [
+  "balcony baskets ropes swing game load basket apartment",
+  "swinging rope basket delivery game wind tangled ropes itch.io",
+  "game rope pulley basket hoist apartment building tips pendulum swing catch",
+  "Global Game Jam basket rope balcony delivery pendulum game",
+  "(more searches planned: Steam, App Store, Poki, YouTube; not run because the web search budget ran out)"
+ ],
+ "closest": [
+  {"name": "Windy Delivery", "link": "https://pepsicle21.itch.io/windy-delivery", "core_rule": "Deliver food in a city with a tornado before the timer runs out, dodging debris", "look": "3D Unity city with custom shaders", "same_rule": false, "same_look": false},
+  {"name": "Basket Fall", "link": "https://apps.apple.com/gb/app/basket-fall/id1036088441", "core_rule": "Ball-into-basket arcade (seen in results, not opened; likely unrelated rope mechanic)", "look": "Casual mobile", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Rope-swing, delivery and basket games are all common, so a player could feel they have seen swinging-rope arcade play. But my searches returned no game where you pull multiple wind-swung ropes with baskets to a hatch, with tangles and a window-cleaner cradle. The results were mostly unrelated products and jam posts. Search coverage was thin (4 searches plus 1 page opened) because the web search budget ran out, so absence of a match is weak evidence.",
+ "label": "nothing found",
+ "verdict": "keep",
+ "closest_game": {"name": "Windy Delivery", "link": "https://pepsicle21.itch.io/windy-delivery", "how_ours_differs": "Windy Delivery is a 3D timed delivery run dodging a tornado's debris; ours is a stationary rope-handling game where the skill is catching and loading swinging baskets, with tangles and tip-risk choices. Shares only the delivery-and-wind theme."},
+ "games_found": [
+  {"name": "Windy Delivery", "link": "https://pepsicle21.itch.io/windy-delivery", "one_line_rule": "Timed deliveries through a tornado city."},
+  {"name": "Basket Fall", "link": "https://apps.apple.com/gb/app/basket-fall/id1036088441", "one_line_rule": "Casual ball-basket mobile game (not opened)."},
+  {"name": "Rope Dungeon", "link": "https://stickbugger.itch.io/rope-dungeon", "one_line_rule": "Rope-themed itch.io game (seen in results, not opened)."},
+  {"name": "Wibble", "link": "https://tuism.itch.io/wibble", "one_line_rule": "Jam game surfaced by the pendulum search (not opened)."}
+ ]}

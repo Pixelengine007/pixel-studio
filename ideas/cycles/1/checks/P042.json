@@ -1,0 +1,16 @@
+{"id": "P042", "name": "Antler Pen",
+ "descriptions": {"premise": "a stag whose antlers regrow by the second must still fit through a gate", "rule": "tap growing branch tips to snip them or let them branch for points, risk snagging obstacles", "genre": "casual tap-management / pruning arcade"},
+ "searches": ["game stag antlers growing trim tines to fit through gate", "itch.io deer antler growing game branching antlers snag", "game tap branches to cut before they grow tree growing prune casual mobile"],
+ "note_on_coverage": "Only 3 searches ran for this pitch; the shared web-search budget ran out before the planned 10 to 17 (Steam, Poki, CrazyGames, Google Play, YouTube not searched). Result is weaker than the brief asks for; re-check if the pitch advances.",
+ "closest": [
+  {"name": "Prune", "link": "https://apps.apple.com/ca/app/prune/id972319818", "core_rule": "Swipe to cut branches of a growing tree so it reaches light (growth steered by cutting)", "look": "minimalist vector silhouette, not pixel art", "same_rule": false, "same_look": false},
+  {"name": "Antler (dizztal)", "link": "https://dizztal.itch.io/antler", "core_rule": "Sequence of minigames healing a fairy queen; unrelated to antler trimming", "look": "3D presentation-focused downloadable", "same_rule": false, "same_look": false},
+  {"name": "Hit Tree", "link": "https://apps.apple.com/us/app/hit-tree/id1500799672", "core_rule": "Tap-clicker on a tree; no growth risk decision", "look": "casual mobile", "same_rule": false, "same_look": false}],
+ "case_against": "Prune is a polished mobile game about cutting branches of a growing plant, and tap-to-cut growing things is a known pattern. A reviewer could say Antler Pen is Prune with a deer.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Prune", "link": "https://apps.apple.com/ca/app/prune/id972319818", "how_ours_differs": "Prune steers a tree toward light by cutting, no hazards or fit-through-a-gate risk/reward; Antler Pen is a timed greed decision (snip for safety vs let branch for points) in a pen with snag hazards and a second locking stag. No stag-antler trimming game was found in the limited search."},
+ "games_found": [
+  {"name": "Prune", "link": "https://apps.apple.com/ca/app/prune/id972319818", "one_line_rule": "Cut tree branches so the tree grows toward the sun"},
+  {"name": "Antler", "link": "https://dizztal.itch.io/antler", "one_line_rule": "Fairy-healing minigame sequence, unrelated"},
+  {"name": "Hit Tree", "link": "https://apps.apple.com/us/app/hit-tree/id1500799672", "one_line_rule": "Tap a tree clicker"}]}

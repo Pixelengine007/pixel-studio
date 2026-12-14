@@ -1,0 +1,18 @@
+{"id": "P040", "name": "Crocodile Line",
+ "descriptions": {"premise": "A teacher leads a hand-holding crocodile line of schoolkids across a park to the van", "rule": "Drag the head of a chain; followers trail with whip-lag so turn tightness decides where the tail swings", "genre": "snake-like chain steering / crowd herding"},
+ "searches": ["game lead line of schoolchildren holding hands crocodile line steer chain", "itch.io lead kindergarten kids walking in a line game teacher snake chain", "mobile game drag teacher leader chain of kids follows snake-like tail whip physics", "game kids hand in hand line crossing park, dog, ponds (not run: search budget exhausted)"],
+ "closest": [
+  {"name": "Children Overseer", "link": "https://outersoda.itch.io/children-overseer", "core_rule": "Teacher gathers scattered kids in a park by clicking each to leash them to you", "look": "not described", "same_rule": false, "same_look": false},
+  {"name": "Kinder Guardin (Ludum Dare 56)", "link": "https://mantsje.itch.io/kinder-guardin", "core_rule": "Keep a class alive through the school day by herding kids with thrown candy and chalk", "look": "colourful pixel art", "same_rule": false, "same_look": false},
+  {"name": "Follow The Leader", "link": "https://nisovin.itch.io/follow-the-leader", "core_rule": "Seen in results only, not opened", "look": "unknown", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "The park, teacher and kids premise exists twice on itch.io (Children Overseer is nearly the same setting: teacher, park, kids joined by leashes). Snake-style followers and crack-the-whip physics are a generic mechanic. But the ones I opened gather or herd kids by clicking or throwing items; none found has a hand-holding chain whose tail whips on turns. Search was cut short (budget exhausted), so the check is thinner than the brief asks.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Children Overseer", "link": "https://outersoda.itch.io/children-overseer", "how_ours_differs": "There you walk freely and click kids to leash them; ours is one continuous chain steered from the front, where turn radius and tail whip are the decisions, with line-swapping late."},
+ "games_found": [
+  {"name": "Children Overseer", "link": "https://outersoda.itch.io/children-overseer", "one_line_rule": "Teacher leashes scattered kids in a park to bring them together"},
+  {"name": "Kinder Guardin", "link": "https://mantsje.itch.io/kinder-guardin", "one_line_rule": "Herd a class through a school day with candy and chalk"},
+  {"name": "Follow The Leader", "link": "https://nisovin.itch.io/follow-the-leader", "one_line_rule": "Follow-the-leader itch.io game (not opened)"},
+  {"name": "Block Chain", "link": "https://cassowary.itch.io/block-chain", "one_line_rule": "Chain game on itch.io (not opened)"}
+ ]}

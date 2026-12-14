@@ -1,0 +1,18 @@
+{"id": "P048", "name": "Zoomie Wheel",
+ "descriptions": {"premise": "an animal recovery ward arranged as a wheel that spins; patients ride past your station", "rule": "tap food (heals, speeds the wheel) or blanket (slows the wheel) per passing kennel; too fast flings patients out", "genre": "tap-timing spin-speed management / balancing arcade"},
+ "searches": ["game veterinary ward rotating wheel animal patients tap food blanket spin speed", "itch.io game animals carousel conveyor kennels spinning too fast flung out", "rhythm tap game rotating wheel control speed healing pets mobile", "\"hospital\" game patients on a rotating carousel feed them before they fall off", "Poki CrazyGames pet hospital tap to feed animals speed management game"],
+ "closest": [
+  {"name": "Kennel Dash (LOWREZ Jam)", "link": "https://rawg.io/games/kennel-dash", "core_rule": "puppy in a kennel pushed along airport luggage system with one button to reach plane on time", "look": "low-res jam game", "same_rule": false, "same_look": false},
+  {"name": "Pet Healer - Vet Hospital (CrazyGames)", "link": "https://www.crazygames.com/es/game/pet-healer---vet-hospital", "core_rule": "casual vet-hospital treatment minigames (not opened; title and category only)", "look": "cartoon casual", "same_rule": false, "same_look": false},
+  {"name": "Rolling Mouse - tap tap hamster", "link": "https://apps.apple.com/us/app/id1227130879", "core_rule": "tap to keep a hamster wheel rolling (listing only, not opened)", "look": "casual mobile", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Strongest case: generic pet-hospital games and tap-to-spin wheel games exist, and a speed-balancing 'two buttons trade healing against tempo' loop is a known management pattern. None found combines a rotating ward whose speed is set by the patients' health with food/blanket trading healing against spin and patient-specific speed changes (zoomies, napping cat, reversing goat). Caveat: the web search budget ran out after 5 searches for this pitch (brief expects 10 to 17); site-by-site searches (Steam, Google Play, Poki by name, Ludum Dare, Flashpoint, YouTube) were not all run, so the check is thinner than the brief asks.",
+ "label": "nothing found",
+ "verdict": "keep",
+ "closest_game": {"name": "Kennel Dash", "link": "https://rawg.io/games/kennel-dash", "how_ours_differs": "Kennel Dash is a one-button push of a single kennel along a luggage belt; ours is a ward wheel whose speed is a shared resource you trade against healing, with patients that alter the spin."},
+ "games_found": [
+  {"name": "Kennel Dash", "link": "https://rawg.io/games/kennel-dash", "one_line_rule": "push a puppy's kennel through an airport luggage system to the plane on time"},
+  {"name": "Pet Healer - Vet Hospital", "link": "https://www.crazygames.com/es/game/pet-healer---vet-hospital", "one_line_rule": "casual vet hospital treatment minigames"},
+  {"name": "Vet Tycoon: Pet Hospital", "link": "https://playgama.com/game/vet-tycoon-pet-hospital", "one_line_rule": "run and upgrade a pet hospital (tycoon)"},
+  {"name": "Rolling Mouse - tap tap hamster", "link": "https://apps.apple.com/us/app/id1227130879", "one_line_rule": "tap to roll a hamster wheel"}
+ ]}

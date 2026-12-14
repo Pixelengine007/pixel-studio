@@ -1,0 +1,18 @@
+{"id": "P039", "name": "Shadow Stamp",
+ "descriptions": {"premise": "Shadow tag in a dark workshop where hopping wooden feet stamp your shadow and you hold the only lamp", "rule": "Drag to move, tap to swing a lamp; lamp direction decides where your shadow falls, enemies hurt you by stamping your shadow", "genre": "top-down light and shadow action / stealth survival"},
+ "searches": ["game hold only lamp your shadow is attacked, enemies stamp on your shadow", "itch.io game shadow is your weakness lantern enemies hurt your shadow", "game your shadow can be hit, move lamp so enemy shadow falls away, light source puzzle action", "Ludum Dare game shadow chases player, only your lamp, wooden mannequin puppets hop workshop dark (not run: search budget exhausted)", "YouTube gameplay shadow mechanic light and shadow monster stamps your shadow game lamp swing (not run: search budget exhausted)"],
+ "closest": [
+  {"name": "Shadow (jasonshi-x)", "link": "https://jasonshi-x.itch.io/shadow", "core_rule": "Light is a hazard, shadow is safe; player damages enemies by stepping on their shadows; a rotating lighthouse shifts light and shadow", "look": "not described on page", "same_rule": false, "same_look": false},
+  {"name": "Only Flashlights Defeat Projections", "link": "https://zettovyker.itch.io/only-flashlights-defeat-projections", "core_rule": "Shine flashlight left or right at approaching enemies to destroy them", "look": "cute, kid, spooky tags", "same_rule": false, "same_look": false},
+  {"name": "Light Keeper", "link": "https://krunchy456.itch.io/light-keeper", "core_rule": "Carry a lamp, use its light to solve puzzles and reveal paths; do not leave it alone long", "look": "2D top-down pixel art", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Light and shadow as a combat resource is a well-worn jam theme. Shadow (jasonshi-x) already inverts it: stepping on enemy shadows hurts them. Lamp-carrying top-down pixel games (Light Keeper) exist. Nothing found where enemies attack the player's own shadow and the player aims a held lamp to throw that shadow away from them. Search was cut short (two of the five planned queries could not run), so absence is weaker than the brief wants.",
+ "label": "nothing found",
+ "verdict": "keep",
+ "closest_game": {"name": "Shadow (jasonshi-x)", "link": "https://jasonshi-x.itch.io/shadow", "how_ours_differs": "There the player stamps enemy shadows and light harms the player; ours has enemies stamping the player's shadow and the lamp aim steering where that shadow falls, with extra lights adding extra shadows."},
+ "games_found": [
+  {"name": "Shadow (jasonshi-x)", "link": "https://jasonshi-x.itch.io/shadow", "one_line_rule": "Stay in shadow to be safe, step on enemy shadows to hurt them"},
+  {"name": "Only Flashlights Defeat Projections", "link": "https://zettovyker.itch.io/only-flashlights-defeat-projections", "one_line_rule": "Flash a short-range flashlight left or right to destroy approaching enemies"},
+  {"name": "Light Keeper", "link": "https://krunchy456.itch.io/light-keeper", "one_line_rule": "Carry a lamp through a top-down lighthouse, light solves puzzles"},
+  {"name": "Lantern Bearer", "link": "https://applebun-games.itch.io/lantern-bearer", "one_line_rule": "Lantern-themed itch.io game (seen in results, not opened)"}
+ ]}

@@ -1,0 +1,18 @@
+{"id": "P018", "name": "Dog's Share",
+ "descriptions": {"premise": "dogs begging for a horse's hoof trimmings while the farrier works", "rule": "flick or fake-throw treats to keep several learning dogs quiet; fakes work twice per dog", "genre": "distraction / resource-allocation puzzle with adaptive AI"},
+ "searches": ["game feed dogs fake throw treat distract barking dog puzzle game", "itch.io game throw bone to dogs fake throw dogs learn", "game dogs learn barking gets food, distract dogs with fake throw, keep dogs quiet stealth", "(budget exhausted before the remaining planned queries: owner sleeping/feeding several dogs, Google Play dog treats, farrier horse hoof game)"],
+ "closest": [
+  {"name": "lazy fetch", "link": "https://sunetraalex.itch.io/lazy-fetch", "core_rule": "press space or click to throw a bone to a dog too lazy to move (Trijam, one-button)", "look": "2D vector", "same_rule": false, "same_look": false},
+  {"name": "Puppy Catch", "link": "https://thenerdpoint60.itch.io/puppy-catch", "core_rule": "catch puppies (not opened; title only)", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "fetch with the dogs", "link": "https://jonathan-linux.itch.io/fetch-with-the-dogs", "core_rule": "fetch with dogs (not opened; title only)", "look": "unknown", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Throwing things to dogs is a common jam premise (fetch games), and a fake throw is a normal fetch gag. But in the results only lazy fetch was opened, and it is a one-button throw with no learning dogs, no scarce-food allocation and no keep-quiet goal. Search was thin: the web search budget ran out after two dog queries, so a closer game (e.g. a mobile dog-feeding or stealth distraction game) may exist unseen.",
+ "label": "nothing found (thin search): same premise family (throwing to dogs), different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "lazy fetch", "link": "https://sunetraalex.itch.io/lazy-fetch", "how_ours_differs": "One-button bone throw to a single lazy dog; ours is allocating one scarce trimming among several dogs that learn from what you feed, with fakes that stop working and a must-starve spaniel."},
+ "games_found": [
+  {"name": "lazy fetch", "link": "https://sunetraalex.itch.io/lazy-fetch", "one_line_rule": "Throw a bone with one button to a dog too lazy to move."},
+  {"name": "Puppy Catch", "link": "https://thenerdpoint60.itch.io/puppy-catch", "one_line_rule": "Catch puppies (unopened)."},
+  {"name": "fetch with the dogs", "link": "https://jonathan-linux.itch.io/fetch-with-the-dogs", "one_line_rule": "Fetch with dogs (unopened)."},
+  {"name": "Luke gets the bone", "link": "https://poochdad.itch.io/luke-gets-the-bone", "one_line_rule": "Dog and bone game (unopened)."}
+ ]}

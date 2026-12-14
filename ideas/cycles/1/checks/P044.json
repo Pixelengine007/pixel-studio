@@ -1,0 +1,17 @@
+{"id": "P044", "name": "Recall",
+ "descriptions": {"premise": "your dog whistle summons everything in the park, not just your dog", "rule": "hold to widen a call ring; everything inside charges you; dodge until your dog arrives", "genre": "dodge / risk-reward arcade"},
+ "searches": ["dog whistle game everything in the park charges you dodge", "itch.io whistle summons enemies radius game hold to call dodge until dog arrives"],
+ "note_on_coverage": "Only 2 searches ran for this pitch; the shared web-search budget ran out before the planned 10 to 17 (Steam, Poki, CrazyGames, app stores, YouTube not searched). Result is weaker than the brief asks for.",
+ "closest": [
+  {"name": "Bark n Dodge", "link": "https://rthurmed.itch.io/bark-n-dodge", "core_rule": "Enemies attack only after you bark at them; you dodge in the short window and push them off the island", "look": "2D top-down, puppy and pigs", "same_rule": false, "same_look": false},
+  {"name": "Call of the Woof", "link": "https://wigglypainter.itch.io/call-of-the-woof", "core_rule": "Hold to call your dogs; longer call brings wolves closer, balance calling against danger", "look": "audio-focused, original graphics", "same_rule": false, "same_look": false},
+  {"name": "Dog Whistler", "link": "https://bridgeonastick.itch.io/dog-whistler", "core_rule": "not opened; appeared in search results", "look": "unknown", "same_rule": false, "same_look": false}],
+ "case_against": "Call of the Woof has hold-to-call where a longer call draws more danger, the same risk/reward shape, and Bark n Dodge triggers enemies with a bark then dodges. A reviewer could say the pitch is a mix of the two.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Call of the Woof", "link": "https://wigglypainter.itch.io/call-of-the-woof", "how_ours_differs": "Call of the Woof is a search game with wolves approaching; Recall makes every park thing charge you in a widening ring (short vs long whistle chooses who comes), wind and echo bend the ring, and you dodge physically. Not found in the limited search: a dodge game where one whistle summons a whole crowd."},
+ "games_found": [
+  {"name": "Bark n Dodge", "link": "https://rthurmed.itch.io/bark-n-dodge", "one_line_rule": "Bark to trigger enemies, dodge and push them off"},
+  {"name": "Call of the Woof", "link": "https://wigglypainter.itch.io/call-of-the-woof", "one_line_rule": "Hold to call dogs, long calls draw wolves"},
+  {"name": "Dog Whistler", "link": "https://bridgeonastick.itch.io/dog-whistler", "one_line_rule": "Seen in results, not opened"},
+  {"name": "Bark Park", "link": "https://space-man.itch.io/bark-park", "one_line_rule": "Seen in results, not opened"}]}

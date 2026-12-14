@@ -1,0 +1,18 @@
+{"id": "P020", "name": "Steam Skater",
+ "descriptions": {"premise": "a water drop gliding on its steam cushion over a hot pan (Leidenfrost) to reach the sink", "rule": "steer a drop on a shrinking warm ring, merge with drops to grow (slower), avoid cold iron and oil", "genre": "agar.io-style growth plus hazard-navigation arcade"},
+ "searches": ["game water droplet Leidenfrost hot pan steam drop merge droplets", "itch.io water drop on hot pan game survive evaporate merge drops", "Steam game play as water droplet on hot frying pan avoid evaporating", "(budget exhausted before: skillet sink-leap phrasing, jam/cook/oil phrasing)"],
+ "closest": [
+  {"name": "Droplet (flamingsparrow)", "link": "https://flamingsparrow.itch.io/droplet", "core_rule": "tilt a puzzle box with A and D so a droplet rolls to its sewer hole; it evaporates if it touches anything hot", "look": "2D pixel art", "same_rule": false, "same_look": false},
+  {"name": "Heatwaves", "link": "https://ariako.itch.io/heatwaves", "core_rule": "play a droplet that splashes water to put out fires before they spread, avoiding evaporation", "look": "pixel art forest", "same_rule": false, "same_look": false},
+  {"name": "Drop Alive", "link": "https://store.steampowered.com/app/513450/Drop Alive", "core_rule": "not opened; water-drop game by title on Steam", "look": "unknown", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Playing a water drop that evaporates on heat already exists (Droplet, Heatwaves), and the pixel look matches. Merge-to-grow with a size trade-off is the agar.io pattern. None of the opened games use a Leidenfrost glide on a hot pan with a shrinking warm ring or a cook adding oil. Search was thin: budget ran out after three queries and the Steam result was not opened.",
+ "label": "same premise (water drop avoiding heat), different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Droplet", "link": "https://flamingsparrow.itch.io/droplet", "how_ours_differs": "Droplet is a tilt-the-box physics puzzle toward a sewer hole; Steam Skater is free steering over a warm ring that shrinks, with merge-versus-speed choices and a cook adding oil."},
+ "games_found": [
+  {"name": "Droplet", "link": "https://flamingsparrow.itch.io/droplet", "one_line_rule": "Tilt a box so a water droplet rolls to a sewer hole without touching heat."},
+  {"name": "Heatwaves", "link": "https://ariako.itch.io/heatwaves", "one_line_rule": "A droplet splashes water to put out spreading fires and avoids evaporating."},
+  {"name": "Drop Alive", "link": "https://store.steampowered.com/app/513450/Drop Alive", "one_line_rule": "Water-drop game on Steam (unopened)."},
+  {"name": "Joseph Little Drop", "link": "https://petit-suisse.itch.io/joseph-little-drop", "one_line_rule": "Little drop game (unopened)."}
+ ]}

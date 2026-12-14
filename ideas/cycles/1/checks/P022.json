@@ -1,0 +1,20 @@
+{"id": "P022", "name": "Gutter Marbles",
+ "descriptions": {"premise": "racing a mate's marble down a bike shed gutter, propping joints on bricks", "rule": "tap a joint to place a brick that tilts the segments above (flatter) and below (steeper); risk of the marble jumping a joint; later branches, rain, two marbles in one gutter", "genre": "marble race / physics slope-adjusting puzzle"},
+ "searches": ["mobile game marble race gutter place bricks change slope of pipe segments", "itch.io marble race tilt joints raise lower track segments tap to adjust slope", "game rolling marble race change ramp angle to speed up your marble versus AI opponent marble", "itch.io marble gutter downpipe roll game physics"],
+ "searches_note": "Only 4 searches could be run for this pitch (shared web search budget ran out); fewer than the 10-17 the brief expects. Steam, Poki/CrazyGames, YouTube and Game Jam phrasings were not run specifically. Treat as a thinner check than usual.",
+ "closest": [
+  {"name": "Marble race connections", "link": "https://alexandremarques.itch.io/marble-race-connections", "core_rule": "Rotate pipes to connect a path so a marble rolls from start to end; more connections score more.", "look": "Unity 3D-ish pipes and marble, unclear", "same_rule": false, "same_look": false},
+  {"name": "1 Button Marble Race", "link": "https://lostmarbles.itch.io/1bmr-test", "core_rule": "Press a button to activate the obstacle nearest your marble to slow opponents and help yours finish first.", "look": "Not described", "same_rule": false, "same_look": false},
+  {"name": "Marble race mechanism", "link": "https://clem494949.itch.io/joint-puzzle", "core_rule": "Build a physical mechanism to push a marble to the target in a given time (GMTK 2021).", "look": "3D prototype", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Marble races with player interventions are plentiful (1 Button Marble Race, Marble Race, marble run builders like Marble Run and IncrediMarble), and pipe-path puzzles with marbles exist. A reviewer could say 'adjust the track to speed your marble against a rival' is known. None found uses a single brick action that simultaneously flattens the section above and steepens the section below a joint, with joint-jump risk, which is the decision-making twist.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "1 Button Marble Race", "link": "https://lostmarbles.itch.io/1bmr-test", "how_ours_differs": "There you trigger fixed obstacles to slow rivals; in Gutter Marbles you reshape the slope of a shared gutter with one linked flatten/steepen action and trade speed against joint-jump risk, with branches and two marbles late."},
+ "games_found": [
+  {"name": "Marble race connections", "link": "https://alexandremarques.itch.io/marble-race-connections", "one_line_rule": "Rotate pipes to connect a path for a marble."},
+  {"name": "1 Button Marble Race", "link": "https://lostmarbles.itch.io/1bmr-test", "one_line_rule": "One button triggers obstacles to slow rival marbles."},
+  {"name": "Marble race mechanism", "link": "https://clem494949.itch.io/joint-puzzle", "one_line_rule": "Build a mechanism to get a marble to the target in time."},
+  {"name": "Marble Run (CrazyGames)", "link": "https://www.crazygames.com/pl/game/marble-run", "one_line_rule": "Marble run builder (seen in search results only, not opened)."},
+  {"name": "Marble Race (App Store)", "link": "https://apps.apple.com/us/app/summit/id1410267183", "one_line_rule": "Marble racing mobile app (seen in search results only, not opened)."}
+ ]}

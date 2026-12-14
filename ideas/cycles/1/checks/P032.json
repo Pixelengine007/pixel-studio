@@ -1,0 +1,18 @@
+{"id": "P032", "name": "Handbrake Hill",
+ "descriptions": {"premise": "an ice cream van serving customers on the steepest street in town while rolling downhill", "rule": "one thumb: hold to pour (van rolls free), release to brake; pour size trades coin against distance rolled", "genre": "one-thumb arcade / time-management hybrid"},
+ "searches": ["ice cream truck game downhill handbrake hold to pour soft serve", "ice cream van game hill rolling serve customers hold to fill cone mobile", "(further planned searches on slope-driving and pour-size hyper-casual games were blocked: the shared web search budget ran out, so this check is below the 10 to 17 searches the brief asks for)"],
+ "closest": [
+  {"name": "Soft Serve Speedway", "link": "https://backgroundwhimsy.itch.io/soft", "core_rule": "race through a park of children to reach the ice cream truck, dodging bullies and peels, with speed controls", "look": "Unity HTML5 park scene", "same_rule": false, "same_look": false},
+  {"name": "GoCones", "link": "https://lectroblob.itch.io/gocones", "core_rule": "drive an ice cream truck around a generated city selling to customers without running them over", "look": "3D, colourful map", "same_rule": false, "same_look": false},
+  {"name": "Ice Cream Truck Chef", "link": "https://apps.apple.com/app/id604907844", "core_rule": "serve ice cream orders from a truck (not opened; likely cooking/serving)", "look": "unverified", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "There are many ice cream truck and serve-a-cone games on itch.io and the App Store, and hold-to-pour-and-release mechanics are common in hyper-casual games. The search did not find a game where pouring and braking are the same single thumb and the van rolls down a hill while serving, but the search was short.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Soft Serve Speedway", "link": "https://backgroundwhimsy.itch.io/soft", "how_ours_differs": "That game is a run to the truck through hazards; ours is a serving game where the van moves downhill, and the one thumb trades serving against braking."},
+ "games_found": [
+  {"name": "Soft Serve Speedway", "link": "https://backgroundwhimsy.itch.io/soft", "one_line_rule": "Race through a park to the ice cream truck, avoiding bullies and peels."},
+  {"name": "GoCones", "link": "https://lectroblob.itch.io/gocones", "one_line_rule": "Drive an ice cream truck round a city, sell cones, avoid hitting customers."},
+  {"name": "Ice Cream Truck Chef", "link": "https://apps.apple.com/app/id604907844", "one_line_rule": "Ice cream truck serving app; rule not verified."},
+  {"name": "Gelato Drift", "link": "https://royallyscrewed.itch.io/gelato-drift", "one_line_rule": "Appeared in search; not opened, rule not verified."}
+ ]}

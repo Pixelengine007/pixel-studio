@@ -1,0 +1,15 @@
+{"id": "P015", "name": "Coil Run",
+ "descriptions": {"premise": "roll a coil of pipe down a trench like a hoop, racing a gas crew", "rule": "tap either side of a rolling object to strike it: speed and steering, it lays a line behind that kinks on sharp turns; stop to fix kinks or risk a final test", "genre": "one-touch physics runner / line-laying"},
+ "searches": ["game roll pipe coil down trench like a hoop lay pipe", "itch.io game rolling coil hoop steer by tapping sides lays line behind", "hoop rolling game steer tap left right kinks pipe pipeline laying game mobile", "Poki CrazyGames rolling tire hoop physics game lays trail", "itch.io game jam gas pipe laying trench roll pipe coil downhill (not run: search budget exhausted)"],
+ "closest": [
+  {"name": "Rolling Tire", "link": "https://ryanjhider.itch.io/rolling-tire", "core_rule": "Steer a loose tire rolling through a desert; manage rubber that drains, jump and dash, avoid obstacles", "look": "3D Unity prototype, desert", "same_rule": false, "same_look": false},
+  {"name": "Down The Pipe", "link": "https://rawg.io/games/down-the-pipe", "core_rule": "Steer an alien ship left/right through pipes, speed rising", "look": "3D", "same_rule": false, "same_look": false},
+  {"name": "Coil (theflyingfoox)", "link": "https://theflyingfoox.itch.io/coil", "core_rule": "Springy hands and feet, climbing and kicking; unrelated despite the name", "look": "Godot prototype", "same_rule": false, "same_look": false}],
+ "case_against": "A rolling-wheel steering runner is a well-trodden form (Rolling Tire and many tire/ball rollers on itch, Poki, CrazyGames), and laying a trail behind a mover is common. But none found combines tap-to-strike a hoop, laying a pipe that kinks, and fixing kinks versus racing. Only 4 searches ran before the shared search budget ran out, so the check is thinner than the 10 to 17 the brief asks for.",
+ "label": "same premise, different core rule (nothing found with this premise or this rule; search shortfall)",
+ "verdict": "keep",
+ "closest_game": {"name": "Rolling Tire", "link": "https://ryanjhider.itch.io/rolling-tire", "how_ours_differs": "Rolling Tire is a survival 3D roller with a draining rubber meter; Coil Run is a 2D hoop struck by taps that lays a kinking pipe, and the stop-to-fix-or-roll-on choice is absent there."},
+ "games_found": [
+  {"name": "Rolling Tire", "link": "https://ryanjhider.itch.io/rolling-tire", "one_line_rule": "Steer a runaway tire in a desert, managing a rubber meter"},
+  {"name": "Down The Pipe", "link": "https://rawg.io/games/down-the-pipe", "one_line_rule": "Steer a ship left/right through pipes at rising speed"},
+  {"name": "Hoop Rush", "link": "https://apps.apple.com/gb/app/hoop-rush/id1354472937", "one_line_rule": "Hoop-themed mobile game (title only seen; rule not opened)"}]}

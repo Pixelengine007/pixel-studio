@@ -1,0 +1,19 @@
+{"id": "P061", "name": "Leaf Beast",
+ "descriptions": {"premise": "a raked pile of leaves comes alive in the wind and you are a dog dodging or bursting it", "rule": "wind direction decides who chases whom: downwind of the beast you flee, upwind you chase and burst it; the wind swings", "genre": "top-down chase / arcade action with environmental wind"},
+ "searches": ["game leaf pile monster comes alive wind chase dog", "game wind direction decides chaser and chased upwind downwind", "itch.io leaf monster autumn leaves creature game wind", "game dog leaf blower leaves living creature burst wind direction", "Steam game wind changes predator prey roles swap chase", "Poki CrazyGames leaf monster game", "game jam leaf golem wind chase Ludum Dare", "(search budget ran out before the Google Play, App Store, YouTube and Global Game Jam phrasings could be run)"],
+ "closest": [
+  {"name": "Leaf Me Alone", "link": "https://pende.itch.io/leaf-me-alone", "core_rule": "You are a leaf-blower champion clearing leaves from a yard; rotate the blower, toggle it on and off; wind helps or hinders", "look": "not described on the page; browser Godot jam game", "same_rule": false, "same_look": false},
+  {"name": "Leaf Litter", "link": "https://funwalker.itch.io/leaf-litter", "core_rule": "Sandbox with no goal: a small dragon runs, jumps and glides through leaves", "look": "2D autumn, hand-drawn by the author", "same_rule": false, "same_look": false},
+  {"name": "Leaf Pile Simulator", "link": "https://wixeypixels.itch.io/leaf-pile-simulator", "core_rule": "Toy about playing in a leaf pile (seen in search results, not opened)", "look": "unknown", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Leaves plus wind plus a dog already appear in several small autumn jam toys (Leaf Me Alone, Leaf Litter, Leaf Pile Simulator, Leaf Me Read in Peace). Wind-based hunting is a known mechanic in hunting sims such as theHunter, where scent drifts downwind. But I found no game where the leaf pile is a creature, or where the wind direction flips pursuer and prey.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Leaf Me Alone", "link": "https://pende.itch.io/leaf-me-alone", "how_ours_differs": "Leaf Me Alone has you clear inert leaves with a blower. In ours the pile is a living opponent, and your position relative to the wind swaps hunter and hunted, so the decisions (find a lee, get upwind, burst or flee) are different."},
+ "games_found": [
+  {"name": "Leaf Me Alone", "link": "https://pende.itch.io/leaf-me-alone", "one_line_rule": "Clear a backyard of leaves with a rotating blower while wind helps or hinders"},
+  {"name": "Leaf Litter", "link": "https://funwalker.itch.io/leaf-litter", "one_line_rule": "Goalless toy: a little dragon plays in leaves"},
+  {"name": "Leaf Pile Simulator", "link": "https://wixeypixels.itch.io/leaf-pile-simulator", "one_line_rule": "Play in a leaf pile (not opened)"},
+  {"name": "Leaf Me Read in Peace", "link": "https://grizeldi.itch.io/leaf-me-read-in-peace", "one_line_rule": "Autumn leaf jam game (seen in results, not opened)"}
+ ],
+ "note": "Fewer searches than the brief asks for: the shared search budget ran out after about 14 queries for this pitch. Nothing found for the core rule, but the coverage is thin."}

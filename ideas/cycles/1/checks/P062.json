@@ -1,0 +1,19 @@
+{"id": "P062", "name": "Orange Sweep",
+ "descriptions": {"premise": "winter dusk kick-the-can with a passing snow plough whose beacon lights everyone", "rule": "top-down stealth: reach the can while a sweeping light reveals you and the seeker; kick it to free caught friends; the plough reshapes cover", "genre": "top-down stealth / hide and seek"},
+ "searches": ["snow plough beacon hide and seek kick the can game", "kick the can stealth game itch.io hide seek free friends", "Steam stealth game kick the can free caught friends light cone patrol", "snowplow game neighborhood kids snow ridges cars hide seek", "(search budget ran out before the App Store, Google Play, YouTube, Global Game Jam and Poki phrasings could be run)"],
+ "closest": [
+  {"name": "Sneak Out", "link": "https://store.steampowered.com/app/2410490/Sneak_Out/", "core_rule": "Multiplayer horror hide-and-seek: hiders do tasks, caught hiders become ghosts that help friends", "look": "cartoon, dark comedy, haunted castle", "same_rule": false, "same_look": false},
+  {"name": "Light and Sneak", "link": "https://store.steampowered.com/app/3691670", "core_rule": "Flashlight stealth in dark mazes; avoid guards, switch light off, lure guards", "look": "2D pixel graphics", "same_rule": false, "same_look": false},
+  {"name": "Hide n' Sneak", "link": "https://ansel-games.itch.io/hide-n-sneak", "core_rule": "Small itch.io hide and seek / sneak game (seen in results, not opened)", "look": "unknown", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Light-cone stealth is a very old rule (Light and Sneak, countless itch.io hide-and-seek games), and a hide-and-seek game with caught players is Sneak Out. The kick-the-can rescue is in the playground game itself. But I did not find a video game of kick the can with a freeing mechanic, nor one where a passing plough lights the street and rebuilds the cover.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Light and Sneak", "link": "https://store.steampowered.com/app/3691670", "how_ours_differs": "Same family of stealth (avoid a light-bearing seeker), but ours has a moving external beacon that exposes both sides, a can to kick that frees friends, and a landscape the plough rewrites each pass, so the choice is road versus dark gardens rather than flashlight on or off."},
+ "games_found": [
+  {"name": "Sneak Out", "link": "https://store.steampowered.com/app/2410490/Sneak_Out/", "one_line_rule": "Online hide and seek, hiders do tasks and ghosts help friends"},
+  {"name": "Light and Sneak", "link": "https://store.steampowered.com/app/3691670", "one_line_rule": "Pixel flashlight stealth, avoid guards in dark mazes"},
+  {"name": "Hide n' Sneak", "link": "https://ansel-games.itch.io/hide-n-sneak", "one_line_rule": "itch.io hide-and-sneak game (not opened)"},
+  {"name": "Snow Plowing Simulator", "link": "https://store.steampowered.com/app/2096030", "one_line_rule": "Drive a snow plough and clear roads (seen in results, not opened)"}
+ ],
+ "note": "Fewer searches than the brief asks for: the shared search budget ran out after about 13 queries across the three pitches, so this pitch got four searches and three opened pages. Coverage is thin."}

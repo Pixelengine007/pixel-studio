@@ -1,0 +1,17 @@
+{"id": "P023", "name": "Depot Cats",
+ "descriptions": {"premise": "winter depot where gritter lorries must be started but cats shelter in warm engines", "rule": "walk the yard starting engines, knock bonnets to flush out cats, chase and shut each cat in the shed; warm engines attract more cats, trading readiness against cat risk", "genre": "top-down time-pressure chase/herding with trade-off timing"},
+ "searches": ["game cats hide in warm car engines catch cats shut in shed gritter lorry depot", "cat in engine bay game catch stray cats before starting vehicles top-down", "game start engines warm up vehicles cats gather around warm engine mechanic", "itch.io cat herding catch cats bolt shut in room game top-down", "snowplow gritter depot management game winter prep Steam"],
+ "searches_note": "Only 5 searches could be run for this pitch (shared web search budget ran out); fewer than the 10-17 the brief expects. App Store, Google Play, YouTube, Poki/CrazyGames and jam-specific phrasings were not run. Treat as a thinner check than usual. The first searches returned only real-world 'knock on your hood' pet-safety articles, no game with this premise.",
+ "closest": [
+  {"name": "Cat'le Herdin'", "link": "https://droei.itch.io/catle-herdin", "core_rule": "Herd escaped cats into a plaza using a water gun to repel and catnip bombs to attract, before time runs out.", "look": "2D pixel art, western theme, chiptune", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Cat-herding and cat-catching games are common on itch (Cat'le Herdin', Herding Cats, Cat Herder, Cat Herders), so 'chase loose cats into an enclosure' is well worn, and 'knock on your hood for cats' is widely known as a winter safety tip. A reviewer could say it is a cat herder with a vehicle skin. What was not found: a game where starting engines is the objective, warm engines act as the cat lure, and the player trades readiness against cat count.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Cat'le Herdin'", "link": "https://droei.itch.io/catle-herdin", "how_ours_differs": "Cat'le Herdin' is pure herding to a goal zone with a repel/attract tool. Depot Cats makes cats a consequence of your main task: each engine you warm draws cats, so you choose between early warm-ups (ready but dangerous) and cold starts (safe but late), and the catch is knock-and-capture rather than steering a herd."},
+ "games_found": [
+  {"name": "Cat'le Herdin'", "link": "https://droei.itch.io/catle-herdin", "one_line_rule": "Herd escaped cats into a plaza with a water gun and catnip bombs."},
+  {"name": "Herding Cats (giraffewastaken)", "link": "https://giraffewastaken.itch.io/herding-cats", "one_line_rule": "Cat herding game (seen in search results only, not opened)."},
+  {"name": "Cat Herder", "link": "https://spymasterstudio.itch.io/cat-herder", "one_line_rule": "Cat herding game (seen in search results only, not opened)."},
+  {"name": "cat herders", "link": "https://space-birb-games.itch.io/cat-herders", "one_line_rule": "Cat herding game (seen in search results only, not opened)."}
+ ]}

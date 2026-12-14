@@ -1,0 +1,19 @@
+{"id": "P063", "name": "Gum Tread",
+ "descriptions": {"premise": "you are a pebble stuck in a boot tread, sharing the sole with hungry gum", "rule": "tap the walker's next foothold to tilt the sole and roll you and the gum along the grooves", "genre": "tilt-and-roll physics puzzle"},
+ "searches": ["game you are a pebble stuck in shoe tread", "game tilt sole roll ball chewing gum sticky on shoe puzzle", "game you play as gum stuck to shoe sole walking", "game small object trapped in shoe sole groove pebble escape physics itch.io", "(search budget ran out before the App Store, Google Play, YouTube, Steam and jam phrasings could be run)"],
+ "closest": [
+  {"name": "Cling Thing", "link": "https://www.gamezebo.com/reviews/cling-thing-review/", "core_rule": "Stretch a sticky squishy creature with multitouch to swing it to an exit pipe in physics puzzles", "look": "dark muddy sewer levels", "same_rule": false, "same_look": false},
+  {"name": "The Shoe", "link": "https://comm-gtyt.itch.io/theshoe", "core_rule": "PuzzleScript: push cubes into holes without touching a shoe", "look": "basic pixels", "same_rule": false, "same_look": false},
+  {"name": "Tip & Tumble", "link": "https://apps.apple.com/us/app/id925694379", "core_rule": "Tilt-to-roll phone puzzle (seen in results, not opened)", "look": "unknown", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Tilting a surface to roll a ball is a very common mobile puzzle rule (Tip & Tumble, Roll the Ball, labyrinth games), and sticky physics creatures exist (Cling Thing). But nothing found uses a shoe sole as the level, with a walker's steps as the tilt and a second hunting agent (the gum) sharing the grooves.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Cling Thing", "link": "https://www.gamezebo.com/reviews/cling-thing-review/", "how_ours_differs": "Cling Thing is a sticky creature swung by a direct stretch gesture toward an exit. Ours is indirect: you choose which of the walker's footholds tilts the sole, and the gum hunts you on the same grooves, so you choose between rolling toward the edge and stranding the gum."},
+ "games_found": [
+  {"name": "Cling Thing", "link": "https://www.gamezebo.com/reviews/cling-thing-review/", "one_line_rule": "Stretch a sticky blob to reach an exit pipe"},
+  {"name": "The Shoe", "link": "https://comm-gtyt.itch.io/theshoe", "one_line_rule": "Push cubes into holes while avoiding shoes (PuzzleScript)"},
+  {"name": "Tip & Tumble", "link": "https://apps.apple.com/us/app/id925694379", "one_line_rule": "Tilt puzzle on the App Store (not opened)"},
+  {"name": "Pebble Way", "link": "https://kamarado-games.itch.io/pebble-way", "one_line_rule": "itch.io pebble game (seen in results, not opened)"}
+ ],
+ "note": "Fewer searches than the brief asks for: the shared search budget ran out after about 13 queries across the three pitches, so this pitch got four searches and two opened pages. Coverage is thin."}

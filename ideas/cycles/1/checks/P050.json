@@ -1,0 +1,19 @@
+{"id": "P050", "name": "Lobby Shine",
+ "descriptions": {"premise": "a night cleaner riding a floor-polishing machine in a hotel lobby", "rule": "hold/release alternately swings the machine handle right/left like a pendulum; shined floor gets slippery; avoid the glass case and a patrolling guard", "genre": "physics-control cleaning arcade (coverage + hazard avoidance)"},
+ "searches": ["floor polisher buffer machine game physics swinging handle skids", "itch.io floor buffer polishing game janitor hold to swing machine", "janitor floor polisher game steam night guard lobby cable snag", "game control floor buffer machine pendulum \"floor buffer\" simulator swing left right (blocked: search budget used up)"],
+ "closest": [
+  {"name": "Speed Janitor (itch.io)", "link": "https://spinning-vortex.itch.io/speed-janitor", "core_rule": "sweep up mud at a closed arcade as fast as possible for best time", "look": "HTML5 jam game, two-hour build", "same_rule": false, "same_look": false},
+  {"name": "CWF Caution Wet Floor (itch.io)", "link": "https://toot3.itch.io/cwf-caution-wet-floor", "core_rule": "first-person night janitor cleaning rooms with sponge/spray/mop before morning", "look": "3D low-poly PSX horror", "same_rule": false, "same_look": false},
+  {"name": "PlateUp! floor buffer appliance", "link": "https://wiki.plateupgame.com/appliances/FloorBuffer", "core_rule": "a floor buffer is an in-game appliance that cleans floors automatically", "look": "3D cartoon", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Strongest case: janitor/cleaning games are plentiful (Speed Janitor, Cleaning Simulator, Janitor's loop, Night Janitor on Steam) and cover the coverage-cleaning premise. None found makes the cleaning machine itself a swinging, skidding physics object steered by hold/release, with a polish-vs-grip trade-off. Caveat: the web search budget ran out after 3 completed searches for this pitch (brief expects 10 to 17); no Steam/YouTube/Google Play-specific searches for a floor-buffer controller were done, so a floor-buffer physics game could still exist.",
+ "label": "nothing found",
+ "verdict": "keep",
+ "closest_game": {"name": "Speed Janitor", "link": "https://spinning-vortex.itch.io/speed-janitor", "how_ours_differs": "Speed Janitor is a race to clean up; ours has a pendulum-steered machine whose grip falls as the floor shines, with a cable and a patrolling guard."},
+ "games_found": [
+  {"name": "Speed Janitor", "link": "https://spinning-vortex.itch.io/speed-janitor", "one_line_rule": "clean mud in an arcade against the clock"},
+  {"name": "CWF Caution Wet Floor", "link": "https://toot3.itch.io/cwf-caution-wet-floor", "one_line_rule": "first-person night janitor tasks in a creepy office"},
+  {"name": "Night Janitor", "link": "https://store.steampowered.com/app/1924710", "one_line_rule": "Steam night-janitor game (not opened)"},
+  {"name": "Janitor's loop", "link": "https://squaresq.itch.io/janitors-loop", "one_line_rule": "janitor jam game (not opened)"},
+  {"name": "Cleaning Simulator", "link": "https://nyugc.itch.io/cleaning-simulator", "one_line_rule": "cleaning simulation (not opened)"}
+ ]}

@@ -1,0 +1,17 @@
+{"id": "P043", "name": "Pile King",
+ "descriptions": {"premise": "kids on a plough's snow pile, king of the hill with snowballs dug from your own hill", "rule": "tap climbers to throw snowballs dug from your own height (lowering it), or catch theirs to rebuild it", "genre": "tap defense / king-of-the-hill arcade"},
+ "searches": ["king of the hill snowball fight game snow pile plough climbers", "itch.io king of the mountain tap to knock down climbers hill defense game"],
+ "note_on_coverage": "Only 2 searches ran for this pitch; the shared web-search budget ran out before the planned 10 to 17 (Steam, Poki, CrazyGames, app stores, YouTube not searched). Result is weaker than the brief asks for.",
+ "closest": [
+  {"name": "Kill The Climbers", "link": "https://high-cal-games.itch.io/kill-the-climbers", "core_rule": "Play as mountain or yeti, kill climbers in 60 s waves with rockslides and thrown snowballs", "look": "2D pixel art retro", "same_rule": false, "same_look": false},
+  {"name": "Pesky Climbers", "link": "https://rydrako.itch.io/pesky-climbers", "core_rule": "Mountain tower defense: traps stop hikers reaching the peak", "look": "3D low-poly", "same_rule": false, "same_look": false},
+  {"name": "Plowzilla", "link": "https://www.crazygames.com/ar/game/plowzilla", "core_rule": "Launch a snow plow up a mountain, upgrades", "look": "3D", "same_rule": false, "same_look": false}],
+ "case_against": "Kill The Climbers is pixel-art, snowballs against climbers up a snowy mountain, wave survival. Tap-to-hit enemies climbing at you is a generic defense pattern, and a snowball version could be called a reskin.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Kill The Climbers", "link": "https://high-cal-games.itch.io/kill-the-climbers", "how_ours_differs": "Kill The Climbers is an action roguelite with powers; Pile King makes the ammo cost your own height (every throw lowers your hill) and lets you catch snowballs to rebuild it, so the decision is throw vs wait. No game with a self-depleting hill as ammo was found in the limited search."},
+ "games_found": [
+  {"name": "Kill The Climbers", "link": "https://high-cal-games.itch.io/kill-the-climbers", "one_line_rule": "Mountain or yeti kills climbers in timed waves"},
+  {"name": "Pesky Climbers", "link": "https://rydrako.itch.io/pesky-climbers", "one_line_rule": "Mountain tower defense against hikers"},
+  {"name": "Plowzilla", "link": "https://www.crazygames.com/ar/game/plowzilla", "one_line_rule": "Charge-launch a plow up a snowy mountain"},
+  {"name": "Snowb4ll Fight", "link": "https://migmoog.itch.io/snowb4ll", "one_line_rule": "Snowball fight (not examined)"}]}

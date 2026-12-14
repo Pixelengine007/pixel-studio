@@ -1,0 +1,18 @@
+{"id": "P017", "name": "Misted Window",
+ "descriptions": {"premise": "an old couple draw on their misted window; closed squares become the view", "rule": "dots and boxes with chain sacrifice, lines that fade after six turns, and drying mist", "genre": "turn-based abstract strategy (dots and boxes variant)"},
+ "searches": ["dots and boxes game two old people misted window draw lines claim squares", "dots and boxes mobile game pixel art couple window condensation", "dots and boxes variant lines fade after turns chain sacrifice game steam itch"],
+ "closest": [
+  {"name": "Capsa - Dots and Boxes RogueLike", "link": "https://scamblepixel.itch.io/capsa", "core_rule": "Draw lines to complete boxes against an AI; collect hearts, avoid skull boxes, timed roguelike", "look": "pixel art", "same_rule": false, "same_look": false},
+  {"name": "Dots & Boxes: Sabotage", "link": "https://miquelenti.itch.io/dotsboxes", "core_rule": "Classic dots and boxes where you can remove opponent lines not in a completed box", "look": "2D Unity HTML5", "same_rule": true, "same_look": false},
+  {"name": "OneLiners (Steam)", "link": "https://store.steampowered.com/app/3593130", "core_rule": "Dots and boxes with activatable items such as explosives", "look": "modern colourful 2D", "same_rule": true, "same_look": false}],
+ "case_against": "The core is dots and boxes, the oldest pen-and-paper game, with many digital versions (Steam, App Store, itch), and variants already add twists such as removing lines (Sabotage) or items (OneLiners). Fading lines and condensation are a variant of the same decisions. The two-character setting and the claimed-square-becomes-view reveal were not found. Only 3 searches ran before the shared search budget ran out.",
+ "label": "same rule, new premise, and a twist that changes decisions (lines fading after six turns, drying mist, a chain given away to keep a longer one): keep",
+ "verdict": "keep",
+ "closest_game": {"name": "Dots & Boxes: Sabotage", "link": "https://miquelenti.itch.io/dotsboxes", "how_ours_differs": "Sabotage lets a player delete opponent lines; ours makes lines expire by age and condensation, adds the couple and the claimed-view picture. Both change the chain-sacrifice calculus, in different ways."},
+ "games_found": [
+  {"name": "Capsa - Dots and Boxes RogueLike", "link": "https://scamblepixel.itch.io/capsa", "one_line_rule": "Dots and boxes roguelike with hearts, skull traps and a timer"},
+  {"name": "Dots & Boxes: Sabotage", "link": "https://miquelenti.itch.io/dotsboxes", "one_line_rule": "Dots and boxes where lines not in a box can be removed"},
+  {"name": "OneLiners", "link": "https://store.steampowered.com/app/3593130", "one_line_rule": "Dots and boxes with board items"},
+  {"name": "Dots and Boxes (Steam 1834430)", "link": "https://store.steampowered.com/app/1834430", "one_line_rule": "Classic dots and boxes with AI that offers sacrifices"},
+  {"name": "Dots And Boxes (tiina2005)", "link": "https://tiina2005.itch.io/dots-and-boxes", "one_line_rule": "Classic dots and boxes (not opened)"},
+  {"name": "Fading Five", "link": "https://kralikdev.itch.io/fading-five", "one_line_rule": "Title suggests fading marks (not opened)"}]}

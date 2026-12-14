@@ -1,0 +1,20 @@
+{"id": "P002", "name": "Mouse Bowls",
+ "descriptions": {"premise": "carpet bowls where the jack is a fleeing mouse, with a cat", "rule": "flick a curving bowl to stop near a moving target that flees from where bowls stop", "genre": "bowls / bocce / curling aiming sports game"},
+ "searches": ["carpet bowls game mouse as the jack", "lawn bowls video game moving target jack flees physics", "itch.io bowls game curling mouse cat", "bocce game mobile moving pallino jack runs away", "Poki CrazyGames lawn bowls bocce game", "game herd animal with rolling stones curling target animal Steam indie"],
+ "closest": [
+  {"name": "Kitty Curling (afterburn, itch.io)", "link": "https://afterburn.itch.io/kitty-curling", "core_rule": "slide a cat across a slippery floor to land near a fixed snack bowl, with obstacles", "look": "small 2D itch game", "same_rule": false, "same_look": false},
+  {"name": "Extreme Bocce - Web (istealth, itch.io)", "link": "https://istealth.itch.io/extreme-bocce-web", "core_rule": "bocce: throw balls near a pallino (not opened; assumed fixed target)", "look": "not checked", "same_rule": false, "same_look": false},
+  {"name": "Bocce 3D / Primo Bocce (App Store)", "link": "https://apps.apple.com/us/app/bocce-3d/id686955569", "core_rule": "bocce sim: roll balls close to a fixed pallino (not opened)", "look": "3D", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Strongest case it exists: bowls/bocce/curling games are plentiful on phones and itch (Bocce 3D, Primo Bocce, Battle Bowls, Extreme Bocce, Kitty Curling), and the core action, aim a curved roll to stop near a target, is the same. Nothing found where the target jack is a living thing that flees from where bowls stop, so the twist (herding the jack with your own bowls, a hole to escape into, a napping cat) changes decisions. Caveat: only 6 searches ran (web search budget ran out), below the 10 to 17 the brief asks for; no Ludum Dare / Global Game Jam / Flashpoint / YouTube searches done and only one jam game was opened, so a small jam game with a fleeing jack could still exist.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Kitty Curling", "link": "https://afterburn.itch.io/kitty-curling", "how_ours_differs": "Kitty Curling slides one cat to a fixed snack bowl; ours is a bowls match against a champion with several bowls per end, and the jack is a mouse that flees from where bowls stop, so you can herd it, and a cat and an escape hole add hazards."},
+ "games_found": [
+  {"name": "Kitty Curling", "link": "https://afterburn.itch.io/kitty-curling", "one_line_rule": "slide a cat to land near a fixed snack bowl"},
+  {"name": "Extreme Bocce - Web", "link": "https://istealth.itch.io/extreme-bocce-web", "one_line_rule": "bocce, throw balls near the target ball"},
+  {"name": "Bocce 3D", "link": "https://apps.apple.com/us/app/bocce-3d/id686955569", "one_line_rule": "roll bocce balls close to the pallino"},
+  {"name": "Primo Bocce", "link": "https://apps.apple.com/us/app/primo-bocce/id1605240901", "one_line_rule": "mobile bocce"},
+  {"name": "Battle Bowls", "link": "https://apps.apple.com/us/app/battle-bowls/id1323981615", "one_line_rule": "bowls game on iOS (not opened)"},
+  {"name": "Extreme Lawn Bowls", "link": "https://www.pocketgamer.com/extreme-lawn-bowls/review", "one_line_rule": "mobile lawn bowls (not opened)"}
+ ]}

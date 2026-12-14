@@ -1,0 +1,20 @@
+{"id": "P036", "name": "Biscuit Break",
+ "descriptions": {"premise": "ants raiding a kitchen table for biscuit crumbs and sugar, you wipe their scent trails with a damp cloth", "rule": "swipe to erase pheromone trails to redirect/break marching ant lines; crumbs as decoy vs wipe tradeoff", "genre": "casual tap/swipe defence on a picnic or kitchen table"},
+ "searches": ["game ants follow scent trail wipe trail with cloth protect sugar crumbs", "itch.io ant game erase pheromone trail tower defense picnic", "mobile game draw path ants kitchen sugar swipe to break ant line", "Poki OR CrazyGames ants steal food game block ant path (not run: search budget used up)"],
+ "closest": [
+  {"name": "Panic! At the Picnic", "link": "https://monstershadowinteractive.itch.io/panic-at-the-picnic", "core_rule": "place bug zappers on a picnic table to kill ants before they reach a plate; wave survival", "look": "2D picnic theme", "same_rule": false, "same_look": false},
+  {"name": "Ant's Trail", "link": "https://provenpoltergeist.itch.io/ants-trail", "core_rule": "draw paths to guide ants to a blueberry (puzzle, prototype)", "look": "goofy 3D-ish prototype", "same_rule": false, "same_look": false},
+  {"name": "Pheromones", "link": "https://shakedimus.itch.io/pheromones", "core_rule": "drop pheromone breadcrumb trails to lead a colony, ants follow nearest unpassed pheromone (Ludum Dare 48)", "look": "Unity platformer", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Ant-path games are plentiful: Draw Ants, Ant Shepherd, Ant Flow and Ant's Trail let you draw routes for ants; Panic! At the Picnic defends a picnic from ants. Pheromone-trail laying exists in Pheromones. The strongest case is that 'protect food from ants by manipulating their path' is a known genre. However, no game found has the player erasing scent trails with a swipe while feeding the threat via the player's own score (eating biscuits makes crumbs which draw ants), nor the decoy-crumb vs wipe decision. Search was limited: only 3 searches ran before the shared search budget ran out, so coverage of Steam, App Store, Poki, CrazyGames, YouTube is thin.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Panic! At the Picnic", "link": "https://monstershadowinteractive.itch.io/panic-at-the-picnic", "how_ours_differs": "That is a tower defense with placed zappers; ours has no towers, the player erases trails and the score action itself (eating) creates the threat, with a decoy-vs-wipe choice."},
+ "games_found": [
+  {"name": "Panic! At the Picnic", "link": "https://monstershadowinteractive.itch.io/panic-at-the-picnic", "one_line_rule": "place zappers on a picnic table to stop ants reaching a plate"},
+  {"name": "Ant's Trail", "link": "https://provenpoltergeist.itch.io/ants-trail", "one_line_rule": "draw paths to guide ants to a blueberry"},
+  {"name": "Pheromones", "link": "https://shakedimus.itch.io/pheromones", "one_line_rule": "drop pheromone trails to lead ants and the queen to safety"},
+  {"name": "Draw Ants", "link": "https://apps.apple.com/gy/app/draw-ants/id1573138922", "one_line_rule": "iOS game about drawing for ants (not opened)"},
+  {"name": "Ant Flow", "link": "https://www.crazygamesonline.com/ant-flow", "one_line_rule": "ant routing browser game (not opened)"},
+  {"name": "Ant Shepherd", "link": "https://apps.apple.com/ai/app/ant-shepherd/id1593418854", "one_line_rule": "iOS ant herding game (not opened)"}
+ ]}
