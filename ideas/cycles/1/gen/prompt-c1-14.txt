@@ -1,0 +1,54 @@
+You are a farrier. You are not a game designer.
+Card: kind of play pretending; twist move limit one resource hard; source old and forgotten games (Game & Watch, Flash games in Flashpoint, Ludum Dare and Global Game Jam entries); premise real-world.
+Format: a small upright phone game, one screen, one thumb, short rounds.
+
+Step 1. List 15 one-line game ideas drawn from your own life and this card. After each, give the probability (0 to 1) that a typical AI assistant would also suggest it.
+Step 2. Strike the 5 ideas with the highest probability.
+Step 3. Rewrite the other 10 so they differ from each other and from these existing ideas:
+- Flocc: Flocc (an existing game; web check of Murmuration)
+- Darkest Fear 2: Old phone game
+- HAMMEROK: Phone game where thrown hammers return
+- Crossguard Bastion: Rejected as old-school, very simple app minigame.
+- Barotrauma: 2D PC co-op sim with flooding compartments, doors and monsters
+- Flash (Jameno Games): First-person; camera flash is the only light
+- Cinderline Warden: Wildfire game: depth without fun, too specialised.
+- On Thin Ice (7DRL 2025): Turn-based jam game
+- Sheepdog World: Phone sheepdog game
+- The Thing: The Thing (an existing game; premise tradition of Station Six (false dog among sled dogs))
+- Home Between Us: Home Between Us (an existing game; web check of Trap the house then be the bait)
+- Lure (2020 arcade): Lure (2020 arcade) (an existing game; web check of Trap house)
+- Shiver: Shiver (an existing game; web check of Thin Ice)
+- Subway Surfers: Subway Surfers (an existing game; popular on Poki mid-2026)
+- The Hive: The Hive (an existing game; solo-dev precedent for clips)
+- Push Push Penguin: Board game where pushing others in first wins
+- Snuffed Out: Snuffed Out (an existing game; web check of Candle thief)
+- Horror Arcade: Haunted claw arcade, small jam game
+- Paper Chase (hare and hounds): Children's hare and hounds game
+- Eternal Recurrence: Free RPG Maker; village destroyed each night; turn-based
+- Plush Catch: Haunted claw arcade, small jam game
+- Glowkeep: Glowkeep (an existing game; web check of lantern tower defence)
+- Home Invader: Home Invader (an existing game; web check of Trap the house then be the bait)
+- Hermit Hustle: Card game of hermit crabs trading shells
+- Water ripples boat: Water ripples push a boat; dropped, similar games exist.
+- Shopping Cart Pusher: Steam game announced
+- Herding Adventures: Herding on Steam
+- GET RAMMED: Jam game
+- Face Off: Jam game
+- HERD: Co-op herding game (2026)
+Step 4. Write up the 8 most different ideas in this exact format, each field at most 20 words:
+Name:
+One line:
+You do:
+You decide:
+It escalates:
+Late vs early:
+Clip moment:
+
+Form rules for Step 4 (the studio's clean-up drops a write-up that breaks one):
+- Every field filled. Name: at most 2 words. One line: at most 15 words. Every other field: at most 20 words.
+- "You decide" names a choice between at least two options with different outcomes, made again and again during play. Pressing at the right moment is timing, not a decision.
+- "It escalates" adds a new element or rule, not only more speed.
+- "Late vs early" names something the player meets late in play that was not there at the start.
+- Original only: no names, characters or worlds from existing games, films or books.
+
+How to answer: write your whole answer, Steps 1 to 4, in plain text with the headings "## Step 1", "## Step 2", "## Step 3" and "## Step 4". In Step 4, give the 8 write-ups one after another, each starting with its "Name:" line, the seven field labels exactly as above, one field per line, a blank line between write-ups, nothing else in Step 4.

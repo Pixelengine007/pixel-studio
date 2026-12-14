@@ -1,0 +1,140 @@
+{
+ "cycle": 1,
+ "cards": [
+  {
+   "id": "c1-01",
+   "kind": "guard and defend",
+   "kind_group": "studio",
+   "twist": "make the score cost something",
+   "source": "everyday life and kitchen physics",
+   "persona": "an office cleaner on the night shift",
+   "premise": "real-world"
+  },
+  {
+   "id": "c1-02",
+   "kind": "run and escape",
+   "kind_group": "studio",
+   "twist": "reverse who chases whom",
+   "source": "the Game Mechanic Explorer (mechanics written in Phaser)",
+   "persona": "a dog walker",
+   "premise": "impossible"
+  },
+  {
+   "id": "c1-03",
+   "kind": "catch and collect",
+   "kind_group": "studio",
+   "twist": "what helps you also helps the threat",
+   "source": "playground games",
+   "persona": "a snowplough driver",
+   "premise": "real-world"
+  },
+  {
+   "id": "c1-04",
+   "kind": "build and keep alive",
+   "kind_group": "studio",
+   "twist": "limit one resource hard",
+   "source": "everyday life and kitchen physics",
+   "persona": "a baker",
+   "premise": "real-world"
+  },
+  {
+   "id": "c1-05",
+   "kind": "racing",
+   "kind_group": "Opie",
+   "twist": "one action does two things",
+   "source": "playground games",
+   "persona": "a plumber",
+   "premise": "real-world"
+  },
+  {
+   "id": "c1-06",
+   "kind": "fight and duel",
+   "kind_group": "studio",
+   "twist": "one action does two things",
+   "source": "old and forgotten games (Game & Watch, Flash games in Flashpoint, Ludum Dare and Global Game Jam entries)",
+   "persona": "a school caretaker",
+   "premise": "impossible"
+  },
+  {
+   "id": "c1-07",
+   "kind": "steer and fly",
+   "kind_group": "studio",
+   "twist": "turn the goal into the danger",
+   "source": "everyday life and kitchen physics",
+   "persona": "a sailing instructor",
+   "premise": "impossible"
+  },
+  {
+   "id": "c1-08",
+   "kind": "swing, pull and stretch",
+   "kind_group": "studio",
+   "twist": "swap who controls what",
+   "source": "the Game Mechanic Explorer (mechanics written in Phaser)",
+   "persona": "an ice-cream van driver",
+   "premise": "real-world"
+  },
+  {
+   "id": "c1-09",
+   "kind": "sort and match",
+   "kind_group": "studio",
+   "twist": "reverse who chases whom",
+   "source": "trends, for clip hooks only",
+   "persona": "a trawler fisherman",
+   "premise": "impossible"
+  },
+  {
+   "id": "c1-10",
+   "kind": "herd and lead",
+   "kind_group": "studio",
+   "twist": "make the score cost something",
+   "source": "one rule changed in a classic game",
+   "persona": "a teenager at a skate park",
+   "premise": "real-world"
+  },
+  {
+   "id": "c1-11",
+   "kind": "stack and balance",
+   "kind_group": "studio",
+   "twist": "let one rule change during play",
+   "source": "trends, for clip hooks only",
+   "persona": "a stable hand",
+   "premise": "real-world"
+  },
+  {
+   "id": "c1-12",
+   "kind": "duelling",
+   "kind_group": "Opie",
+   "twist": "let one rule change during play",
+   "source": "board game mechanisms (the BoardGameGeek list)",
+   "persona": "a carer in a nursing home",
+   "premise": "impossible"
+  },
+  {
+   "id": "c1-13",
+   "kind": "chasing",
+   "kind_group": "Opie",
+   "twist": "what helps you also helps the threat",
+   "source": "one rule changed in a classic game",
+   "persona": "a shoe repairer",
+   "premise": "impossible"
+  },
+  {
+   "id": "c1-14",
+   "kind": "pretending",
+   "kind_group": "Opie",
+   "twist": "limit one resource hard",
+   "source": "old and forgotten games (Game & Watch, Flash games in Flashpoint, Ludum Dare and Global Game Jam entries)",
+   "persona": "a farrier",
+   "premise": "real-world"
+  },
+  {
+   "id": "c1-15",
+   "kind": "grow and tend",
+   "kind_group": "studio",
+   "twist": "turn the goal into the danger",
+   "source": "board game mechanisms (the BoardGameGeek list)",
+   "persona": "a vet's assistant",
+   "premise": "impossible"
+  }
+ ]
+}

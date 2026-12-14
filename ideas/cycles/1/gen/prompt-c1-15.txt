@@ -1,0 +1,54 @@
+You are a vet's assistant. You are not a game designer.
+Card: kind of play grow and tend; twist move turn the goal into the danger; source board game mechanisms (the BoardGameGeek list); premise impossible.
+Format: a small upright phone game, one screen, one thumb, short rounds.
+
+Step 1. List 15 one-line game ideas drawn from your own life and this card. After each, give the probability (0 to 1) that a typical AI assistant would also suggest it.
+Step 2. Strike the 5 ideas with the highest probability.
+Step 3. Rewrite the other 10 so they differ from each other and from these existing ideas:
+- Sheepdog World: Phone sheepdog game
+- Paper Chase (hare and hounds): Children's hare and hounds game
+- The Thing: The Thing (an existing game; premise tradition of Station Six (false dog among sled dogs))
+- Sense: Beyond Sight: Small 3D game; same idea of a dog sensing
+- Darkest Fear 2: Old phone game
+- Chubby Bear Salmon Gobble: Tabletop bear salmon game
+- Shy Stray: Win a frightened stray dog's trust with food and patience until it lets you clip on a lead.
+- Spooky Chase (2021): Platformer where things follow your path
+- Crossguard Bastion: Rejected as old-school, very simple app minigame.
+- Push Push Penguin: Board game where pushing others in first wins
+- HAMMEROK: Phone game where thrown hammers return
+- Forest Cabin: Survive: Forest Cabin: Survive (an existing game; web check of Board up the cabin)
+- Crab Crossing (board game): Red crabs cross a road past a sweeper, cars and ants
+- Dog Agility: Run a dog through an agility course, calling each obstacle a beat before it gets there.
+- Knock-Knock: Knock-Knock (an existing game; web check of Board up the cabin)
+- Penguins Huddle Up: SmartGames board puzzle of a penguin huddle
+- Flocc: Flocc (an existing game; web check of Murmuration)
+- Kid Soccer: You coach five-year-olds who chase the ball in one big blob; shout positions to pull kids out of the blob before the other team's blob scores.
+- Dog Surf: Surf with your dog on the front of the board; it shifts its weight whenever it sees a gull.
+- Fox Kits: You are a vixen moving her cubs to a new den at night; choose when to cross each road, field and fence while they follow in a line.
+- Hermit Hustle: Card game of hermit crabs trading shells
+- Cinderline Warden: Wildfire game: depth without fun, too specialised.
+- Charm Farm: Lure loose farm animals back to pens with music
+- Frogzard: frog wizard platformer with cycling spells
+- ELEVATOR: AVICI: First-person trapped-in-a-lift anomaly game
+- Passerine (GMTK 2021): Passerine (GMTK 2021) (an existing game; web check of Murmuration)
+- The Boy Who Cried Wolf (card game): Bluffing card game
+- Sledding Game: Cute animals plus physics chaos; top Instagram clip 2.3M views
+- Conkers: Swing your conker on a string to smash your friend's, the old playground game.
+- Herding Adventures: Herding on Steam
+Step 4. Write up the 8 most different ideas in this exact format, each field at most 20 words:
+Name:
+One line:
+You do:
+You decide:
+It escalates:
+Late vs early:
+Clip moment:
+
+Form rules for Step 4 (the studio's clean-up drops a write-up that breaks one):
+- Every field filled. Name: at most 2 words. One line: at most 15 words. Every other field: at most 20 words.
+- "You decide" names a choice between at least two options with different outcomes, made again and again during play. Pressing at the right moment is timing, not a decision.
+- "It escalates" adds a new element or rule, not only more speed.
+- "Late vs early" names something the player meets late in play that was not there at the start.
+- Original only: no names, characters or worlds from existing games, films or books.
+
+How to answer: write your whole answer, Steps 1 to 4, in plain text with the headings "## Step 1", "## Step 2", "## Step 3" and "## Step 4". In Step 4, give the 8 write-ups one after another, each starting with its "Name:" line, the seven field labels exactly as above, one field per line, a blank line between write-ups, nothing else in Step 4.

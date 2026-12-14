@@ -1,0 +1,54 @@
+You are a trawler fisherman. You are not a game designer.
+Card: kind of play sort and match; twist move reverse who chases whom; source trends, for clip hooks only; premise impossible.
+Format: a small upright phone game, one screen, one thumb, short rounds.
+
+Step 1. List 15 one-line game ideas drawn from your own life and this card. After each, give the probability (0 to 1) that a typical AI assistant would also suggest it.
+Step 2. Strike the 5 ideas with the highest probability.
+Step 3. Rewrite the other 10 so they differ from each other and from these existing ideas:
+- Monster Fishing: Fish in a lake where every catch is a monster that fights back; reel when it tires, let go when it bites.
+- Kite Fishing: Fly a kite over the sea with a baited line hanging from it; fish bite when the bait skips, and the kite always wants to climb.
+- Fish Market: Fishmongers throw fish to each other across the market; catch and pass down the line without dropping one on a tourist.
+- Angry Sea: The sea has come onto land to chase a fisherman who insulted it; run him uphill through the village.
+- Fly Cast: Cast a fly line in loops behind and ahead of you to land the fly where trout rise; trees behind you catch every lazy backcast.
+- Ghost Fishing: Fish on a foggy lake at midnight, where what you hook may not be a fish.
+- Sheepdog World: Phone sheepdog game
+- Seal Show: Toss fish from the dock to the right seal at a show; a seal that misses its fish sulks and refuses its trick.
+- Logger Climb: Race up a tall tree with a flip line like a lumberjack: flip the rope up, step up, and keep your balance.
+- Lure (2020 arcade): Lure (2020 arcade) (an existing game; web check of Trap house)
+- Logrolling Lumberjack: Logrolling Lumberjack (an existing game; web check of fighter pitches)
+- Net Cast: Cast a net from a small boat over a shoal; a wide throw catches more, but a heavy net is slow to haul before the fish escape.
+- Bubble Fish (Mini Jam 84): Shoot bubbles to catch fish
+- Fish Mobile: Balance a mobile hung with living fish in water bubbles; they swim from side to side whenever you look away.
+- Home Invader: Home Invader (an existing game; web check of Trap the house then be the bait)
+- Plush Catch: Haunted claw arcade, small jam game
+- Frigatebird: Chase other seabirds until they drop their fish, then catch it before it hits the sea.
+- Paper Chase (hare and hounds): Children's hare and hounds game
+- Conkers: Swing your conker on a string to smash your friend's, the old playground game.
+- Chubby Bear Salmon Gobble: Tabletop bear salmon game
+- Fish Rescue Go - Shark Attack: A drone herds fish away from a shark
+- ICED: Ice-fishing survival horror
+- Antarctica 88: First-person shooter with monsters (phone)
+- Leaping Carp: Catch the carp that leap out of the river when your boat's engine scares them.
+- Pistol Shrimp: Snap your claw to stun fish with a bubble while your goby friend keeps watch.
+- Eel Bucket: Grab slippery eels as they slither out of the fisherman's bucket across the jetty.
+- Darkest Fear 2: Old phone game
+- Fish Auction: Bid at a dawn fish auction where the price falls until somebody moves first.
+- Shadow Fishing: Fish in shadows for creatures of the dark; small tugs are fish, and long slow pulls are something you should let go.
+- Home Between Us: Home Between Us (an existing game; web check of Trap the house then be the bait)
+Step 4. Write up the 8 most different ideas in this exact format, each field at most 20 words:
+Name:
+One line:
+You do:
+You decide:
+It escalates:
+Late vs early:
+Clip moment:
+
+Form rules for Step 4 (the studio's clean-up drops a write-up that breaks one):
+- Every field filled. Name: at most 2 words. One line: at most 15 words. Every other field: at most 20 words.
+- "You decide" names a choice between at least two options with different outcomes, made again and again during play. Pressing at the right moment is timing, not a decision.
+- "It escalates" adds a new element or rule, not only more speed.
+- "Late vs early" names something the player meets late in play that was not there at the start.
+- Original only: no names, characters or worlds from existing games, films or books.
+
+How to answer: write your whole answer, Steps 1 to 4, in plain text with the headings "## Step 1", "## Step 2", "## Step 3" and "## Step 4". In Step 4, give the 8 write-ups one after another, each starting with its "Name:" line, the seven field labels exactly as above, one field per line, a blank line between write-ups, nothing else in Step 4.

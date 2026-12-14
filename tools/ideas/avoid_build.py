@@ -10,8 +10,9 @@ Sources, all under ideas/sources/ unless named:
   existing-games.jsonl, project-doc-games.jsonl third-party games those docs name
   ideas/setup/fantasy/*.json, pass2/*.json      games found by the setup's web checks
   ideas/cycles/*/checks-games.jsonl             games found by later cycles' web checks (if any)
+  ideas/cycles/*/raw.jsonl                      every pitch the loop's writers wrote, with its fate in the cycle
 Ids: r<n> and w<n> are Sheet idea numbers (real-life, invented worlds); g-, p- and x- are studio games,
-pitches and existing games. The script is deterministic: running it again gives the same file.
+pitches and existing games; c<cycle>-<card>-p<n> are the loop's own pitches. The script is deterministic: running it again gives the same file.
 Usage: avoid_build.py [--out ideas/avoid-list.jsonl]
 """
 import argparse
@@ -167,10 +168,37 @@ def main():
             add_game(g.get("name"), g.get("one_line_rule"), g.get("link"), f"cycle {cyc} web check", g.get("why_named", ""))
             by_norm[f"x:{norm(g.get('name'))}"].setdefault("cycle", cyc)
 
+    # the loop's own pitches: every idea already written stays on the list, with how far it got
+    for f in sorted(glob.glob(str(REPO / "ideas" / "cycles" / "*" / "raw.jsonl"))):
+        cdir = Path(f).parent
+        cyc = int(cdir.name)
+        res = json.loads((cdir / "cleanup.json").read_text()) if (cdir / "cleanup.json").exists() else {}
+        ic = json.loads((cdir / "idea-check.json").read_text()) if (cdir / "idea-check.json").exists() else {}
+        picks = (cdir / "picks.md").read_text() if (cdir / "picks.md").exists() else ""
+        for p in jl(f):
+            r = res.get(p["id"], {})
+            status = "cycle-pitch"
+            for check, label in (("form", "cycle-dropped-form"), ("dupes", "cycle-dropped-duplicate"),
+                                 ("rules", "cycle-dropped-rules"), ("web", "cycle-dropped-exists")):
+                if check in r and not r[check].get("pass"):
+                    status = label
+                    break
+            else:
+                if ic.get(p["id"], {}).get("verdict") == "drop":
+                    status = "cycle-dropped-skeptic"
+                elif p["id"] in picks:
+                    status = "cycle-picked"
+                elif p["id"] in ic:
+                    status = "cycle-kept"
+            add({"id": p["id"], "name": p["name"], "one_line": p["one_line"], "rule": p.get("you_decide", ""),
+                 "you_do": p.get("you_do", ""), "you_decide": p.get("you_decide", ""),
+                 "source": f"cycle {cyc} writer, card {p['card']}", "status": status, "cycle": cyc, "kind": "pitch"},
+                key=f"pitch:{p['id']}")
+
     with open(args.out, "w", encoding="utf-8") as f:
         for it in items:
             out = {k: it.get(k) for k in ("id", "name", "one_line", "rule", "source", "cycle", "status")}
-            for extra in ("kind", "link", "folder", "note", "name_only"):
+            for extra in ("kind", "link", "folder", "note", "name_only", "you_do", "you_decide"):
                 if it.get(extra):
                     out[extra] = it[extra]
             f.write(json.dumps(out, ensure_ascii=False) + "\n")

@@ -1,0 +1,54 @@
+You are a dog walker. You are not a game designer.
+Card: kind of play run and escape; twist move reverse who chases whom; source the Game Mechanic Explorer (mechanics written in Phaser); premise impossible.
+Format: a small upright phone game, one screen, one thumb, short rounds.
+
+Step 1. List 15 one-line game ideas drawn from your own life and this card. After each, give the probability (0 to 1) that a typical AI assistant would also suggest it.
+Step 2. Strike the 5 ideas with the highest probability.
+Step 3. Rewrite the other 10 so they differ from each other and from these existing ideas:
+- Paper Chase (hare and hounds): Children's hare and hounds game
+- The Thing: The Thing (an existing game; premise tradition of Station Six (false dog among sled dogs))
+- Frisbee Dog: Throw a frisbee so your dog snatches it mid-leap over the obstacles; the dog runs to where it thinks the disc will land.
+- Sheepdog World: Phone sheepdog game
+- Dog-leash untangling: Untangle the leashes of a walker's dogs.
+- HAMMEROK: Phone game where thrown hammers return
+- Book Beast: A book turns into whatever animal is on its open page; flip to the right page for each obstacle.
+- Dog Agility: Run a dog through an agility course, calling each obstacle a beat before it gets there.
+- Revolving Door: Get through a revolving door with your suitcase, your dog and your kids, each stepping in at the right moment.
+- Darkest Fear 2: Old phone game
+- Spooky Chase (2021): Platformer where things follow your path
+- Sense: Beyond Sight: Small 3D game; same idea of a dog sensing
+- Back Slowly: Meet a bear on the trail and back away calmly; run and it chases.
+- Rogwheel: Ferris wheel game
+- Garden Escape: You are a dog who slips out of the garden to visit a friend down the road and must be back before the owners look up.
+- Shy Stray: Win a frightened stray dog's trust with food and patience until it lets you clip on a lead.
+- Sleepwalker's Journey: Guide one sleepwalker (phone, 2012)
+- Very Cool Ferris Wheel Game: Steer a giant Ferris wheel through a city dodging obstacles
+- ELEVATOR: AVICI: First-person trapped-in-a-lift anomaly game
+- Werewolves Mobile: Werewolf-like
+- Bull in a China Shop: Slide a bull along lanes to the exit
+- Cats and Dogs: It is raining cats and dogs, literally; catch them in baskets and steer the cats and dogs into different ones before they meet.
+- Tangled Pets: Untangle pets' leashes
+- Rescue Barrel: As a mountain rescue dog, carry the barrel on your collar through the snow to stranded walkers.
+- Elevator Zero: First-person trapped-in-a-lift anomaly game
+- Eternal Recurrence: Free RPG Maker; village destroyed each night; turn-based
+- Dog Sled: Steer a dog sled by calling turns; the dogs turn one by one from the front, so the sled cuts across the corner the leaders took.
+- Station Six: One of twelve horror one-liners; picking a false dog among your own sled dogs (like The Thing).
+- Sleepwalker (1993): Guide a sleepwalker you cannot steer by clearing his path
+- Snow Tracks: Follow animal tracks in fresh snow to find the lost dog before the snowfall covers them.
+Step 4. Write up the 8 most different ideas in this exact format, each field at most 20 words:
+Name:
+One line:
+You do:
+You decide:
+It escalates:
+Late vs early:
+Clip moment:
+
+Form rules for Step 4 (the studio's clean-up drops a write-up that breaks one):
+- Every field filled. Name: at most 2 words. One line: at most 15 words. Every other field: at most 20 words.
+- "You decide" names a choice between at least two options with different outcomes, made again and again during play. Pressing at the right moment is timing, not a decision.
+- "It escalates" adds a new element or rule, not only more speed.
+- "Late vs early" names something the player meets late in play that was not there at the start.
+- Original only: no names, characters or worlds from existing games, films or books.
+
+How to answer: write your whole answer, Steps 1 to 4, in plain text with the headings "## Step 1", "## Step 2", "## Step 3" and "## Step 4". In Step 4, give the 8 write-ups one after another, each starting with its "Name:" line, the seven field labels exactly as above, one field per line, a blank line between write-ups, nothing else in Step 4.

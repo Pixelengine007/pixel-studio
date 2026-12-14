@@ -10,120 +10,529 @@
   },
   "setup_note": "The plan lists 20 personas, but 15 cards a cycle with no persona twice within 4 cycles needs at least 60 (cycle 2 would already have only 5 unused). Setup (13 Dec 2026) kept the plan's 20 and added 40 more ordinary people in the same spirit, marked added_in_setup, so the dealing rule can be met. Thomas can replace or cut them.",
   "kinds_of_play": [
-    {"name": "chasing", "group": "Opie", "last_used": null},
-    {"name": "catching", "group": "Opie", "last_used": null},
-    {"name": "seeking", "group": "Opie", "last_used": null},
-    {"name": "hunting", "group": "Opie", "last_used": null},
-    {"name": "racing", "group": "Opie", "last_used": null},
-    {"name": "duelling", "group": "Opie", "last_used": null},
-    {"name": "exerting", "group": "Opie", "last_used": null},
-    {"name": "daring", "group": "Opie", "last_used": null},
-    {"name": "guessing", "group": "Opie", "last_used": null},
-    {"name": "acting", "group": "Opie", "last_used": null},
-    {"name": "pretending", "group": "Opie", "last_used": null},
-    {"name": "herd and lead", "group": "studio", "last_used": null},
-    {"name": "steer and fly", "group": "studio", "last_used": null},
-    {"name": "throw and launch", "group": "studio", "last_used": null},
-    {"name": "swing, pull and stretch", "group": "studio", "last_used": null},
-    {"name": "stack and balance", "group": "studio", "last_used": null},
-    {"name": "sneak and hide", "group": "studio", "last_used": null},
-    {"name": "catch and collect", "group": "studio", "last_used": null},
-    {"name": "run and escape", "group": "studio", "last_used": null},
-    {"name": "timing and rhythm", "group": "studio", "last_used": null},
-    {"name": "grow and tend", "group": "studio", "last_used": null},
-    {"name": "guard and defend", "group": "studio", "last_used": null},
-    {"name": "light and shadow", "group": "studio", "last_used": null},
-    {"name": "pour and flow", "group": "studio", "last_used": null},
-    {"name": "fight and duel", "group": "studio", "last_used": null},
-    {"name": "shape-shift and merge", "group": "studio", "last_used": null},
-    {"name": "spot and deduce", "group": "studio", "last_used": null},
-    {"name": "draw and carve", "group": "studio", "last_used": null},
-    {"name": "gravity and bounce", "group": "studio", "last_used": null},
-    {"name": "sort and match", "group": "studio", "last_used": null},
-    {"name": "build and keep alive", "group": "studio", "last_used": null}
+    {
+      "name": "chasing",
+      "group": "Opie",
+      "last_used": 1
+    },
+    {
+      "name": "catching",
+      "group": "Opie",
+      "last_used": null
+    },
+    {
+      "name": "seeking",
+      "group": "Opie",
+      "last_used": null
+    },
+    {
+      "name": "hunting",
+      "group": "Opie",
+      "last_used": null
+    },
+    {
+      "name": "racing",
+      "group": "Opie",
+      "last_used": 1
+    },
+    {
+      "name": "duelling",
+      "group": "Opie",
+      "last_used": 1
+    },
+    {
+      "name": "exerting",
+      "group": "Opie",
+      "last_used": null
+    },
+    {
+      "name": "daring",
+      "group": "Opie",
+      "last_used": null
+    },
+    {
+      "name": "guessing",
+      "group": "Opie",
+      "last_used": null
+    },
+    {
+      "name": "acting",
+      "group": "Opie",
+      "last_used": null
+    },
+    {
+      "name": "pretending",
+      "group": "Opie",
+      "last_used": 1
+    },
+    {
+      "name": "herd and lead",
+      "group": "studio",
+      "last_used": 1
+    },
+    {
+      "name": "steer and fly",
+      "group": "studio",
+      "last_used": 1
+    },
+    {
+      "name": "throw and launch",
+      "group": "studio",
+      "last_used": null
+    },
+    {
+      "name": "swing, pull and stretch",
+      "group": "studio",
+      "last_used": 1
+    },
+    {
+      "name": "stack and balance",
+      "group": "studio",
+      "last_used": 1
+    },
+    {
+      "name": "sneak and hide",
+      "group": "studio",
+      "last_used": null
+    },
+    {
+      "name": "catch and collect",
+      "group": "studio",
+      "last_used": 1
+    },
+    {
+      "name": "run and escape",
+      "group": "studio",
+      "last_used": 1
+    },
+    {
+      "name": "timing and rhythm",
+      "group": "studio",
+      "last_used": null
+    },
+    {
+      "name": "grow and tend",
+      "group": "studio",
+      "last_used": 1
+    },
+    {
+      "name": "guard and defend",
+      "group": "studio",
+      "last_used": 1
+    },
+    {
+      "name": "light and shadow",
+      "group": "studio",
+      "last_used": null
+    },
+    {
+      "name": "pour and flow",
+      "group": "studio",
+      "last_used": null
+    },
+    {
+      "name": "fight and duel",
+      "group": "studio",
+      "last_used": 1
+    },
+    {
+      "name": "shape-shift and merge",
+      "group": "studio",
+      "last_used": null
+    },
+    {
+      "name": "spot and deduce",
+      "group": "studio",
+      "last_used": null
+    },
+    {
+      "name": "draw and carve",
+      "group": "studio",
+      "last_used": null
+    },
+    {
+      "name": "gravity and bounce",
+      "group": "studio",
+      "last_used": null
+    },
+    {
+      "name": "sort and match",
+      "group": "studio",
+      "last_used": 1
+    },
+    {
+      "name": "build and keep alive",
+      "group": "studio",
+      "last_used": 1
+    }
   ],
   "twist_moves": [
-    {"name": "swap who controls what", "last_used": null},
-    {"name": "turn the goal into the danger", "last_used": null},
-    {"name": "let one rule change during play", "last_used": null},
-    {"name": "limit one resource hard", "last_used": null},
-    {"name": "make the score cost something", "last_used": null},
-    {"name": "reverse who chases whom", "last_used": null},
-    {"name": "one action does two things", "last_used": null},
-    {"name": "what helps you also helps the threat", "last_used": null}
+    {
+      "name": "swap who controls what",
+      "last_used": 1
+    },
+    {
+      "name": "turn the goal into the danger",
+      "last_used": 1
+    },
+    {
+      "name": "let one rule change during play",
+      "last_used": 1
+    },
+    {
+      "name": "limit one resource hard",
+      "last_used": 1
+    },
+    {
+      "name": "make the score cost something",
+      "last_used": 1
+    },
+    {
+      "name": "reverse who chases whom",
+      "last_used": 1
+    },
+    {
+      "name": "one action does two things",
+      "last_used": 1
+    },
+    {
+      "name": "what helps you also helps the threat",
+      "last_used": 1
+    }
   ],
   "sources": [
-    {"name": "playground games", "last_used": null},
-    {"name": "everyday life and kitchen physics", "last_used": null},
-    {"name": "one rule changed in a classic game", "last_used": null},
-    {"name": "old and forgotten games (Game & Watch, Flash games in Flashpoint, Ludum Dare and Global Game Jam entries)", "links": ["https://flashpointarchive.org/", "https://ldjam.com/", "https://globalgamejam.org/"], "last_used": null},
-    {"name": "board game mechanisms (the BoardGameGeek list)", "links": ["https://boardgamegeek.com/browse/boardgamemechanic"], "last_used": null},
-    {"name": "the Game Mechanic Explorer (mechanics written in Phaser)", "links": ["https://gamemechanicexplorer.com/"], "last_used": null},
-    {"name": "viewer comments, once reels are out", "available": false, "available_when": "reels have been posted and comments exist in logs", "last_used": null},
-    {"name": "trends, for clip hooks only", "clip_hooks_only": true, "last_used": null}
+    {
+      "name": "playground games",
+      "last_used": 1
+    },
+    {
+      "name": "everyday life and kitchen physics",
+      "last_used": 1
+    },
+    {
+      "name": "one rule changed in a classic game",
+      "last_used": 1
+    },
+    {
+      "name": "old and forgotten games (Game & Watch, Flash games in Flashpoint, Ludum Dare and Global Game Jam entries)",
+      "links": [
+        "https://flashpointarchive.org/",
+        "https://ldjam.com/",
+        "https://globalgamejam.org/"
+      ],
+      "last_used": 1
+    },
+    {
+      "name": "board game mechanisms (the BoardGameGeek list)",
+      "links": [
+        "https://boardgamegeek.com/browse/boardgamemechanic"
+      ],
+      "last_used": 1
+    },
+    {
+      "name": "the Game Mechanic Explorer (mechanics written in Phaser)",
+      "links": [
+        "https://gamemechanicexplorer.com/"
+      ],
+      "last_used": 1
+    },
+    {
+      "name": "viewer comments, once reels are out",
+      "available": false,
+      "available_when": "reels have been posted and comments exist in logs",
+      "last_used": null
+    },
+    {
+      "name": "trends, for clip hooks only",
+      "clip_hooks_only": true,
+      "last_used": 1
+    }
   ],
   "personas": [
-    {"name": "a dairy farmer", "last_used": null},
-    {"name": "a nine-year-old at the playground", "last_used": null},
-    {"name": "a night-shift nurse", "last_used": null},
-    {"name": "a retired crane operator", "last_used": null},
-    {"name": "a tram driver", "last_used": null},
-    {"name": "a school cook", "last_used": null},
-    {"name": "a beekeeper", "last_used": null},
-    {"name": "a ferry deckhand", "last_used": null},
-    {"name": "a florist", "last_used": null},
-    {"name": "a postal worker", "last_used": null},
-    {"name": "an amateur goalkeeper", "last_used": null},
-    {"name": "a grandmother who knits", "last_used": null},
-    {"name": "a window cleaner", "last_used": null},
-    {"name": "a baker", "last_used": null},
-    {"name": "a dog walker", "last_used": null},
-    {"name": "a campsite warden", "last_used": null},
-    {"name": "a plumber", "last_used": null},
-    {"name": "a student bartender", "last_used": null},
-    {"name": "a lock keeper", "last_used": null},
-    {"name": "a market fishmonger", "last_used": null},
-    {"name": "a bus driver on a night route", "added_in_setup": true, "last_used": null},
-    {"name": "a hospital porter", "added_in_setup": true, "last_used": null},
-    {"name": "a street sweeper", "added_in_setup": true, "last_used": null},
-    {"name": "a supermarket cashier", "added_in_setup": true, "last_used": null},
-    {"name": "a hairdresser", "added_in_setup": true, "last_used": null},
-    {"name": "a carpenter", "added_in_setup": true, "last_used": null},
-    {"name": "a lifeguard at a swimming pool", "added_in_setup": true, "last_used": null},
-    {"name": "a bicycle courier", "added_in_setup": true, "last_used": null},
-    {"name": "a school caretaker", "added_in_setup": true, "last_used": null},
-    {"name": "a zookeeper", "added_in_setup": true, "last_used": null},
-    {"name": "a taxi driver", "added_in_setup": true, "last_used": null},
-    {"name": "a primary-school teacher", "added_in_setup": true, "last_used": null},
-    {"name": "an office cleaner on the night shift", "added_in_setup": true, "last_used": null},
-    {"name": "a shepherd", "added_in_setup": true, "last_used": null},
-    {"name": "a trawler fisherman", "added_in_setup": true, "last_used": null},
-    {"name": "a train conductor", "added_in_setup": true, "last_used": null},
-    {"name": "a school crossing guard", "added_in_setup": true, "last_used": null},
-    {"name": "a snowplough driver", "added_in_setup": true, "last_used": null},
-    {"name": "a roofer", "added_in_setup": true, "last_used": null},
-    {"name": "a chimney sweep", "added_in_setup": true, "last_used": null},
-    {"name": "a forklift driver in a warehouse", "added_in_setup": true, "last_used": null},
-    {"name": "a carer in a nursing home", "added_in_setup": true, "last_used": null},
-    {"name": "a twelve-year-old with a paper round", "added_in_setup": true, "last_used": null},
-    {"name": "a teenager at a skate park", "added_in_setup": true, "last_used": null},
-    {"name": "a retired teacher who does jigsaws", "added_in_setup": true, "last_used": null},
-    {"name": "a pharmacist", "added_in_setup": true, "last_used": null},
-    {"name": "a shoe repairer", "added_in_setup": true, "last_used": null},
-    {"name": "a librarian", "added_in_setup": true, "last_used": null},
-    {"name": "a museum guard", "added_in_setup": true, "last_used": null},
-    {"name": "a theatre stagehand", "added_in_setup": true, "last_used": null},
-    {"name": "a farrier", "added_in_setup": true, "last_used": null},
-    {"name": "a tree surgeon", "added_in_setup": true, "last_used": null},
-    {"name": "a vet's assistant", "added_in_setup": true, "last_used": null},
-    {"name": "a sailing instructor", "added_in_setup": true, "last_used": null},
-    {"name": "a ski-lift operator", "added_in_setup": true, "last_used": null},
-    {"name": "a mushroom picker", "added_in_setup": true, "last_used": null},
-    {"name": "a stable hand", "added_in_setup": true, "last_used": null},
-    {"name": "a butcher", "added_in_setup": true, "last_used": null},
-    {"name": "a launderette owner", "added_in_setup": true, "last_used": null},
-    {"name": "an ice-cream van driver", "added_in_setup": true, "last_used": null}
+    {
+      "name": "a dairy farmer",
+      "last_used": null
+    },
+    {
+      "name": "a nine-year-old at the playground",
+      "last_used": null
+    },
+    {
+      "name": "a night-shift nurse",
+      "last_used": null
+    },
+    {
+      "name": "a retired crane operator",
+      "last_used": null
+    },
+    {
+      "name": "a tram driver",
+      "last_used": null
+    },
+    {
+      "name": "a school cook",
+      "last_used": null
+    },
+    {
+      "name": "a beekeeper",
+      "last_used": null
+    },
+    {
+      "name": "a ferry deckhand",
+      "last_used": null
+    },
+    {
+      "name": "a florist",
+      "last_used": null
+    },
+    {
+      "name": "a postal worker",
+      "last_used": null
+    },
+    {
+      "name": "an amateur goalkeeper",
+      "last_used": null
+    },
+    {
+      "name": "a grandmother who knits",
+      "last_used": null
+    },
+    {
+      "name": "a window cleaner",
+      "last_used": null
+    },
+    {
+      "name": "a baker",
+      "last_used": 1
+    },
+    {
+      "name": "a dog walker",
+      "last_used": 1
+    },
+    {
+      "name": "a campsite warden",
+      "last_used": null
+    },
+    {
+      "name": "a plumber",
+      "last_used": 1
+    },
+    {
+      "name": "a student bartender",
+      "last_used": null
+    },
+    {
+      "name": "a lock keeper",
+      "last_used": null
+    },
+    {
+      "name": "a market fishmonger",
+      "last_used": null
+    },
+    {
+      "name": "a bus driver on a night route",
+      "added_in_setup": true,
+      "last_used": null
+    },
+    {
+      "name": "a hospital porter",
+      "added_in_setup": true,
+      "last_used": null
+    },
+    {
+      "name": "a street sweeper",
+      "added_in_setup": true,
+      "last_used": null
+    },
+    {
+      "name": "a supermarket cashier",
+      "added_in_setup": true,
+      "last_used": null
+    },
+    {
+      "name": "a hairdresser",
+      "added_in_setup": true,
+      "last_used": null
+    },
+    {
+      "name": "a carpenter",
+      "added_in_setup": true,
+      "last_used": null
+    },
+    {
+      "name": "a lifeguard at a swimming pool",
+      "added_in_setup": true,
+      "last_used": null
+    },
+    {
+      "name": "a bicycle courier",
+      "added_in_setup": true,
+      "last_used": null
+    },
+    {
+      "name": "a school caretaker",
+      "added_in_setup": true,
+      "last_used": 1
+    },
+    {
+      "name": "a zookeeper",
+      "added_in_setup": true,
+      "last_used": null
+    },
+    {
+      "name": "a taxi driver",
+      "added_in_setup": true,
+      "last_used": null
+    },
+    {
+      "name": "a primary-school teacher",
+      "added_in_setup": true,
+      "last_used": null
+    },
+    {
+      "name": "an office cleaner on the night shift",
+      "added_in_setup": true,
+      "last_used": 1
+    },
+    {
+      "name": "a shepherd",
+      "added_in_setup": true,
+      "last_used": null
+    },
+    {
+      "name": "a trawler fisherman",
+      "added_in_setup": true,
+      "last_used": 1
+    },
+    {
+      "name": "a train conductor",
+      "added_in_setup": true,
+      "last_used": null
+    },
+    {
+      "name": "a school crossing guard",
+      "added_in_setup": true,
+      "last_used": null
+    },
+    {
+      "name": "a snowplough driver",
+      "added_in_setup": true,
+      "last_used": 1
+    },
+    {
+      "name": "a roofer",
+      "added_in_setup": true,
+      "last_used": null
+    },
+    {
+      "name": "a chimney sweep",
+      "added_in_setup": true,
+      "last_used": null
+    },
+    {
+      "name": "a forklift driver in a warehouse",
+      "added_in_setup": true,
+      "last_used": null
+    },
+    {
+      "name": "a carer in a nursing home",
+      "added_in_setup": true,
+      "last_used": 1
+    },
+    {
+      "name": "a twelve-year-old with a paper round",
+      "added_in_setup": true,
+      "last_used": null
+    },
+    {
+      "name": "a teenager at a skate park",
+      "added_in_setup": true,
+      "last_used": 1
+    },
+    {
+      "name": "a retired teacher who does jigsaws",
+      "added_in_setup": true,
+      "last_used": null
+    },
+    {
+      "name": "a pharmacist",
+      "added_in_setup": true,
+      "last_used": null
+    },
+    {
+      "name": "a shoe repairer",
+      "added_in_setup": true,
+      "last_used": 1
+    },
+    {
+      "name": "a librarian",
+      "added_in_setup": true,
+      "last_used": null
+    },
+    {
+      "name": "a museum guard",
+      "added_in_setup": true,
+      "last_used": null
+    },
+    {
+      "name": "a theatre stagehand",
+      "added_in_setup": true,
+      "last_used": null
+    },
+    {
+      "name": "a farrier",
+      "added_in_setup": true,
+      "last_used": 1
+    },
+    {
+      "name": "a tree surgeon",
+      "added_in_setup": true,
+      "last_used": null
+    },
+    {
+      "name": "a vet's assistant",
+      "added_in_setup": true,
+      "last_used": 1
+    },
+    {
+      "name": "a sailing instructor",
+      "added_in_setup": true,
+      "last_used": 1
+    },
+    {
+      "name": "a ski-lift operator",
+      "added_in_setup": true,
+      "last_used": null
+    },
+    {
+      "name": "a mushroom picker",
+      "added_in_setup": true,
+      "last_used": null
+    },
+    {
+      "name": "a stable hand",
+      "added_in_setup": true,
+      "last_used": 1
+    },
+    {
+      "name": "a butcher",
+      "added_in_setup": true,
+      "last_used": null
+    },
+    {
+      "name": "a launderette owner",
+      "added_in_setup": true,
+      "last_used": null
+    },
+    {
+      "name": "an ice-cream van driver",
+      "added_in_setup": true,
+      "last_used": 1
+    }
   ],
-  "premise_types": ["real-world", "impossible"],
+  "premise_types": [
+    "real-world",
+    "impossible"
+  ],
   "kind_results": {}
 }

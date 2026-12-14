@@ -1,8 +1,17 @@
 # Idea loop: state
 
-**Cycle:** 0 (setup). **Next step:** cycle 1, step 1: deal 15 seed cards (`python3 tools/ideas/deal.py 1 --write`), then
-step 2: one fresh context per card with the plan's generation prompt (the 30 avoid-list items nearest each card:
-`python3 tools/ideas/dupes.py similar "<card as one line>" -k 30`).
+**Cycle:** 1. **Current step:** 4, web check of the 115 pitches left after clean-up (`cycles/1/cleanup.md`). Next:
+`python3 tools/ideas/judging.py 1 web-in`, checkers per `ideas/briefs/web-check.md`, then `judging.py 1 web-out`.
+Done: step 1 (`cycles/1/cards.json`), step 2 (`cycles/1/raw.jsonl`, 120 pitches), step 3 (115 left).
+
+How a cycle is run with the scripts (judges are fresh contexts that read `ideas/briefs/*.md`):
+1. `tools/ideas/deal.py N --write`; avoid samples and prompts as in `cycles/1/gen/prompt-*.txt` (the plan's prompt plus
+   the clean-up's form rules).
+2. One writer per card (a fresh context) saves `cycles/N/gen/<card>.md`; `tools/ideas/cleanup.py N parse`.
+3. `cleanup.py N form`, `cleanup.py N dupes`, `judging.py N blind`, `judging.py N cleanup-in`, judges, `cleanup-out`.
+4. `judging.py N web-in`, web checkers write `cycles/N/checks/P###.json`, `judging.py N web-out`.
+5. `judging.py N skeptic-in`, one skeptic per pitch, `skeptic-out`; `judging.py N pairs-in`, comparison judges,
+   `pairs-out`.
 
 Plan: Claude Project doc `claude/2026-12-13-idea-plan.md` (read it whole at the start of every run).
 

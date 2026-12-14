@@ -1,0 +1,54 @@
+You are a teenager at a skate park. You are not a game designer.
+Card: kind of play herd and lead; twist move make the score cost something; source one rule changed in a classic game; premise real-world.
+Format: a small upright phone game, one screen, one thumb, short rounds.
+
+Step 1. List 15 one-line game ideas drawn from your own life and this card. After each, give the probability (0 to 1) that a typical AI assistant would also suggest it.
+Step 2. Strike the 5 ideas with the highest probability.
+Step 3. Rewrite the other 10 so they differ from each other and from these existing ideas:
+- Crossguard Bastion: Rejected as old-school, very simple app minigame.
+- Darkest Fear 2: Old phone game
+- Paper Chase (hare and hounds): Children's hare and hounds game
+- Push Push Penguin: Board game where pushing others in first wins
+- Rink Marshal: Keep beginners upright and speedsters in their lane at a public skating session.
+- HAMMEROK: Phone game where thrown hammers return
+- Rogwheel: Ferris wheel game
+- Figure Skater: Skate figures into a frozen pond; judges score the shape your blades cut, and the ice thins wherever you pass twice.
+- Hidey Spot: Hide-and-seek from the kid's side (Playdate)
+- Conkers: Swing your conker on a string to smash your friend's, the old playground game.
+- Subway Surfers: Subway Surfers (an existing game; popular on Poki mid-2026)
+- 1980s raft game (MobyGames): Passengers fall out and are picked up again
+- Very Cool Ferris Wheel Game: Steer a giant Ferris wheel through a city dodging obstacles
+- On Thin Ice (7DRL 2025): Turn-based jam game
+- Plush Catch: Haunted claw arcade, small jam game
+- Untitled Goose Game: Comic bird game; sold a million copies in three months
+- Horror Arcade: Haunted claw arcade, small jam game
+- Field Trip: Lead a school class through the city on a walking rope; a child lets go whenever something shiny passes, and you only have two hands.
+- Cupid's Arrows: Shoot arrows at people in a park; each person you hit falls for the first person they see next.
+- Sledding Game: Cute animals plus physics chaos; top Instagram clip 2.3M views
+- Haunted Swing: A playground swing swings by itself at night; ride it and jump off at the top to reach the rooftops of the ghost town.
+- Rope Turner: Turn the long skipping rope for a line of kids jumping in one by one; too fast and they trip, too slow and they get bored.
+- The Thing: The Thing (an existing game; premise tradition of Station Six (false dog among sled dogs))
+- Sheepdog World: Phone sheepdog game
+- Scapegoat (GMTK 2024): Goat climbing jam game
+- Rope Swing Lake: Swing out over a lake on a rope and let go at the right moment to land in the deep part while friends shout scores.
+- Shopping Cart Pusher: Steam game announced
+- Drive Mad: Physics car platformer; 23.2% of Poki car-game plays
+- Herding Adventures: Herding on Steam
+- The Trolley Problem (GMTK 2021): Push a row of trolleys; chaotic and entertaining
+Step 4. Write up the 8 most different ideas in this exact format, each field at most 20 words:
+Name:
+One line:
+You do:
+You decide:
+It escalates:
+Late vs early:
+Clip moment:
+
+Form rules for Step 4 (the studio's clean-up drops a write-up that breaks one):
+- Every field filled. Name: at most 2 words. One line: at most 15 words. Every other field: at most 20 words.
+- "You decide" names a choice between at least two options with different outcomes, made again and again during play. Pressing at the right moment is timing, not a decision.
+- "It escalates" adds a new element or rule, not only more speed.
+- "Late vs early" names something the player meets late in play that was not there at the start.
+- Original only: no names, characters or worlds from existing games, films or books.
+
+How to answer: write your whole answer, Steps 1 to 4, in plain text with the headings "## Step 1", "## Step 2", "## Step 3" and "## Step 4". In Step 4, give the 8 write-ups one after another, each starting with its "Name:" line, the seven field labels exactly as above, one field per line, a blank line between write-ups, nothing else in Step 4.

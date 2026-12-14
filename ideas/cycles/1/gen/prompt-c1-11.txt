@@ -1,0 +1,54 @@
+You are a stable hand. You are not a game designer.
+Card: kind of play stack and balance; twist move let one rule change during play; source trends, for clip hooks only; premise real-world.
+Format: a small upright phone game, one screen, one thumb, short rounds.
+
+Step 1. List 15 one-line game ideas drawn from your own life and this card. After each, give the probability (0 to 1) that a typical AI assistant would also suggest it.
+Step 2. Strike the 5 ideas with the highest probability.
+Step 3. Rewrite the other 10 so they differ from each other and from these existing ideas:
+- HAMMEROK: Phone game where thrown hammers return
+- Darkest Fear 2: Old phone game
+- Log Splash: Top-down log-rolling duel, balance meter, ten rivals
+- Everyone Hold Hands!: Hand-linking puzzle (GMTK 2025)
+- Baby Mobile: Balance a baby's mobile with toys of different weights so it hangs level over the cot.
+- The Hive: The Hive (an existing game; solo-dev precedent for clips)
+- Flocc: Flocc (an existing game; web check of Murmuration)
+- Fist Fight: A plain 1 vs 1 side-view fist fight against a computer opponent.
+- Hold Till Dawn: Keep fire alive until dawn; CrazyGames, portrait
+- Sky Stack: One-tap stacking with real physics sway; the tower reacts to wind.
+- Conkers: Swing your conker on a string to smash your friend's, the old playground game.
+- Tug Boat Silly: Tap-to-assign puzzle (Android)
+- Gravity Boxing: Every punch that lands flips the gravity in the ring; fight on the floor, the ceiling and the ropes.
+- Portrait Peril: Group photo jam game
+- Giantfall: Grappling hooks, tie giants' legs by circling
+- Logger Climb: Race up a tall tree with a flip line like a lumberjack: flip the rope up, step up, and keep your balance.
+- THUNDER (ABA Games): One-tap direction change to avoid stepped-leader lightning strikes
+- Punch-Out: Read tells, block and counter a computer boxer
+- Knight Brawl: Side view, buttons, flailing
+- TIMING JUMP - Endless Rise: Tap to jump onto moving platforms, PERFECT combos
+- Bodyguard: Walk a pop star through a crowd of fans, catching every hand that reaches too far.
+- Trapeze: Swing between trapezes at the circus; your partner swings at their own pace, and you must let go at the moment your hands will meet.
+- Seesaw: Keep a playground seesaw level while kids climb on and off both ends at random; you slide along the plank to balance it.
+- Subway Surfers: Subway Surfers (an existing game; popular on Poki mid-2026)
+- Sheepdog World: Phone sheepdog game
+- Fish Mobile: Balance a mobile hung with living fish in water bubbles; they swim from side to side whenever you look away.
+- Stunt Kite: Fly a two-line stunt kite to write letters in the sky, one thumb on each line.
+- Joining Hands: Link characters by hand to reach goals (10tons, 2011)
+- The Lift: First-person trapped-in-a-lift anomaly game
+- Star Web: Spin a web strong enough to catch a falling star; weak strands snap and the star punches through.
+Step 4. Write up the 8 most different ideas in this exact format, each field at most 20 words:
+Name:
+One line:
+You do:
+You decide:
+It escalates:
+Late vs early:
+Clip moment:
+
+Form rules for Step 4 (the studio's clean-up drops a write-up that breaks one):
+- Every field filled. Name: at most 2 words. One line: at most 15 words. Every other field: at most 20 words.
+- "You decide" names a choice between at least two options with different outcomes, made again and again during play. Pressing at the right moment is timing, not a decision.
+- "It escalates" adds a new element or rule, not only more speed.
+- "Late vs early" names something the player meets late in play that was not there at the start.
+- Original only: no names, characters or worlds from existing games, films or books.
+
+How to answer: write your whole answer, Steps 1 to 4, in plain text with the headings "## Step 1", "## Step 2", "## Step 3" and "## Step 4". In Step 4, give the 8 write-ups one after another, each starting with its "Name:" line, the seven field labels exactly as above, one field per line, a blank line between write-ups, nothing else in Step 4.

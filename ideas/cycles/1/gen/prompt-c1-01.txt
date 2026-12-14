@@ -1,0 +1,54 @@
+You are an office cleaner on the night shift. You are not a game designer.
+Card: kind of play guard and defend; twist move make the score cost something; source everyday life and kitchen physics; premise real-world.
+Format: a small upright phone game, one screen, one thumb, short rounds.
+
+Step 1. List 15 one-line game ideas drawn from your own life and this card. After each, give the probability (0 to 1) that a typical AI assistant would also suggest it.
+Step 2. Strike the 5 ideas with the highest probability.
+Step 3. Rewrite the other 10 so they differ from each other and from these existing ideas:
+- Cleany's Window Service: Window-cleaning horror
+- Advent: A 24-door advent calendar game, a door a day.
+- HAMMEROK: Phone game where thrown hammers return
+- Office Planes: Throw paper planes across an open office to deliver notes; the air conditioning sends them in loops, and the boss walks the aisles.
+- Midnight Watcher: Village: Survival sim; day actions decide the night
+- Robot Repair: The robots of the clockwork city come to your shop in pieces; fix them from the parts bin, and wrong parts make funny robots, like one with a toaster for a head.
+- Knock-Knock: Knock-Knock (an existing game; web check of Board up the cabin)
+- Darkest Fear 2: Old phone game
+- Hush Hour: Tenant placement by noise
+- Where Shadows Slumber: Polished phone puzzle about a lantern and shadows
+- Knocker-upper: Wake the town at dawn with a pea-shooter on windows, a human alarm clock.
+- The Night (colanderstudio): Jam game
+- Inspector: Find the hygiene problems in a restaurant kitchen before the staff can hide them.
+- Paper Chase (hare and hounds): Children's hare and hounds game
+- Tooth Fairy: Swap teeth for coins under pillows without waking anyone; floorboards creak, night lights flick on, and some kids are only pretending to sleep.
+- One Percent: Get home across a strange city at night with your phone on one percent; every look at the map drains it.
+- A Fixer Upper: Spreading-fungus house, jam game
+- Horror barber: A barber's night shift with an odd customer.
+- On Thin Ice (7DRL 2025): Turn-based jam game
+- Color Block Jam: Color Block Jam (an existing game; hybrid-casual puzzle trend)
+- Eternal Recurrence: Free RPG Maker; village destroyed each night; turn-based
+- Lunch Run: Collect the office's lunch orders and bring them back in one trip, while everyone changes their mind by text.
+- Glowkeep: Glowkeep (an existing game; web check of lantern tower defence)
+- Bin Lorry: Drive a bin lorry down a narrow street; the side arm grabs whatever stands at the kerb, bins or garden gnomes, and early joggers get in the way.
+- The Midnight Barber: Horror barber's night shift
+- The Thing: The Thing (an existing game; premise tradition of Station Six (false dog among sled dogs))
+- Sun Notes: Write messages on the wall across the street with sunlight from a mirror, for a friend in the window opposite.
+- Final Infection: Jam game with a turn timer
+- The Man From The Window: Mobile horror hit; one-sentence premise
+- Silhouette Artist: Cut a customer's profile from black paper while they sit still at the seaside.
+Step 4. Write up the 8 most different ideas in this exact format, each field at most 20 words:
+Name:
+One line:
+You do:
+You decide:
+It escalates:
+Late vs early:
+Clip moment:
+
+Form rules for Step 4 (the studio's clean-up drops a write-up that breaks one):
+- Every field filled. Name: at most 2 words. One line: at most 15 words. Every other field: at most 20 words.
+- "You decide" names a choice between at least two options with different outcomes, made again and again during play. Pressing at the right moment is timing, not a decision.
+- "It escalates" adds a new element or rule, not only more speed.
+- "Late vs early" names something the player meets late in play that was not there at the start.
+- Original only: no names, characters or worlds from existing games, films or books.
+
+How to answer: write your whole answer, Steps 1 to 4, in plain text with the headings "## Step 1", "## Step 2", "## Step 3" and "## Step 4". In Step 4, give the 8 write-ups one after another, each starting with its "Name:" line, the seven field labels exactly as above, one field per line, a blank line between write-ups, nothing else in Step 4.

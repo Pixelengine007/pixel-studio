@@ -1,0 +1,54 @@
+You are a sailing instructor. You are not a game designer.
+Card: kind of play steer and fly; twist move turn the goal into the danger; source everyday life and kitchen physics; premise impossible.
+Format: a small upright phone game, one screen, one thumb, short rounds.
+
+Step 1. List 15 one-line game ideas drawn from your own life and this card. After each, give the probability (0 to 1) that a typical AI assistant would also suggest it.
+Step 2. Strike the 5 ideas with the highest probability.
+Step 3. Rewrite the other 10 so they differ from each other and from these existing ideas:
+- Sand Yacht: Race a land yacht along a beach; you only set the sail, and the wind decides everything else.
+- Ship Mooring: Serious paid simulator
+- Ski Boat: Pull a water skier behind your speedboat; the skier swings wide on every turn, and you must swing them past the buoys without hitting swimmers.
+- Bottled Winds: Sail home by uncorking bottled winds, each blowing a different way.
+- Hoist Sail: Haul up a tall ship's sails rope by rope as the wind shifts; raise the wrong sail first and the ship spins.
+- Paper Hero: You are a paper hero who folds into shapes mid-move: a plane to glide, a boat to float, a fan to blow out a candle.
+- Sail Tacking: Sail a dinghy home against the wind by zig-zagging; every tack is a choice of when to turn, and the wind keeps shifting.
+- Seaplane: Land a seaplane on a busy lake between sailing boats and swimmers.
+- Whale Belly: Steer a rowing boat around the inside of a whale's belly while it keeps swallowing more boats, crates and a lighthouse.
+- Waterslide: Design a waterslide; too steep and riders fly off, too flat and they get stuck halfway.
+- River God Wrestle: Wrestle the river god to win passage for your boat; he turns to water whenever you grab too hard.
+- Wave Catch: Paddle into each wave the moment it lifts; too early and it passes, too late and it dumps you.
+- Mattress Wind: Carry a mattress down a windy street with a friend; every gust turns it into a sail.
+- Ocean Tilt: Tilt the ocean like a tray to bring the lost ships home; every tilt sloshes the harbour too.
+- Mermaid Lifeguard: Catch the sailors who fall overboard in a storm and toss them back aboard before the sea witch grabs them.
+- Rafting Adventure: Dodge only
+- Waterfall Up: On a world where water falls upward, paddle a kayak up the falls and steer between the stones that drop the other way.
+- Flying Fish: Leap and glide over the waves to escape a tuna, landing in the face of the next wave.
+- Subway Surfers: Subway Surfers (an existing game; popular on Poki mid-2026)
+- Harbour Pilot: Guide a giant container ship through a narrow canal; you call the rudder, and the ship answers ten seconds later.
+- Swan Pedalo: Steer a swan pedalo across the lake while your date pedals the other side at their own pace.
+- Narrowboat: Take a narrowboat up a flight of locks; you steer, fill, empty and open every lock yourself while the boat drifts toward the gates.
+- Stunt Kite: Fly a two-line stunt kite to write letters in the sky, one thumb on each line.
+- Water ripples boat: Water ripples push a boat; dropped, similar games exist.
+- Mooring Lines: Tie up a ship by throwing lines to bollards and winching them in; the ship drifts, and a rope pulled too tight snaps.
+- Flying Chairs: Tap to send a spinning flying chair skyward.
+- Logrolling Lumberjack: Logrolling Lumberjack (an existing game; web check of fighter pitches)
+- Giant's Kite: Ride a kite flown by a giant child who yanks the string whenever she gets bored; steer between birds and church spires.
+- Coastline: Draw the map of an island as your ship sails around it; your map is all the next captain will have.
+- Wreck Swim: Swim ashore from a wreck, riding each wave in and resting in the calm between them.
+Step 4. Write up the 8 most different ideas in this exact format, each field at most 20 words:
+Name:
+One line:
+You do:
+You decide:
+It escalates:
+Late vs early:
+Clip moment:
+
+Form rules for Step 4 (the studio's clean-up drops a write-up that breaks one):
+- Every field filled. Name: at most 2 words. One line: at most 15 words. Every other field: at most 20 words.
+- "You decide" names a choice between at least two options with different outcomes, made again and again during play. Pressing at the right moment is timing, not a decision.
+- "It escalates" adds a new element or rule, not only more speed.
+- "Late vs early" names something the player meets late in play that was not there at the start.
+- Original only: no names, characters or worlds from existing games, films or books.
+
+How to answer: write your whole answer, Steps 1 to 4, in plain text with the headings "## Step 1", "## Step 2", "## Step 3" and "## Step 4". In Step 4, give the 8 write-ups one after another, each starting with its "Name:" line, the seven field labels exactly as above, one field per line, a blank line between write-ups, nothing else in Step 4.

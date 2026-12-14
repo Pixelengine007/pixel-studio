@@ -54,3 +54,600 @@ cycle,id,check,test,result,measure,reason
 0,tanglefoot-toy3,gameplay part 3,defects,pass,"D5 NO ART YET label, D9 end text over giants: on the fix list",setup calibration
 0,tanglefoot-toy3,gameplay part 4,case against,pass,noisy loses 0.5% < 5% and identical nights fail this approved build itself: notes only,setup calibration
 0,tanglefoot-toy3,gameplay check,verdict,pass,record: pass,right
+1,c1-01-p1,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-01-p1,clean-up,near-duplicate (cut 0.70),pass,avoid 0.473 (r402 Fire Tower); cycle -,nearest 0.473 (r402 Fire Tower)
+1,c1-01-p1,clean-up judge,you decide,pass,,"Black order for big points and smoke vs golden for little of both, repeated per order."
+1,c1-01-p1,clean-up judge,it escalates,pass,,Tea steam and door-swing smoke blowback are new rules.
+1,c1-01-p1,clean-up judge,late vs early,pass,,"Cheese toasties that drip and flare, and the crumb tray fire, come late."
+1,c1-01-p2,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-01-p2,clean-up,near-duplicate (cut 0.70),pass,avoid 0.412 (r292 Desk Nap); cycle 0.343,nearest 0.412 (r292 Desk Nap)
+1,c1-01-p2,clean-up judge,you decide,pass,,"Mop an aisle for points or keep it dry as a path: different outcomes, made repeatedly."
+1,c1-01-p2,clean-up judge,it escalates,pass,,Workers walking to printer and kettle leaving shoe marks is a new behaviour and rule.
+1,c1-01-p2,clean-up judge,late vs early,pass,,"Heating at five makes floors dry unevenly, new late."
+1,c1-01-p3,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-01-p3,clean-up,near-duplicate (cut 0.70),pass,avoid 0.634 (r461 Dishwasher); cycle 0.433,nearest 0.634 (r461 Dishwasher)
+1,c1-01-p3,clean-up judge,you decide,pass,,"Quick wash (few mugs, little foam) or full wash (many mugs, flood) differ in outcome each load."
+1,c1-01-p3,clean-up judge,it escalates,pass,,Bucket needing emptying and a foam-tracking worker are new.
+1,c1-01-p3,clean-up judge,late vs early,pass,,The second timer-driven dishwasher is late.
+1,c1-01-p4,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-01-p4,clean-up,near-duplicate (cut 0.70),pass,avoid 0.49 (p-nutcracker Nutcracker); cycle 0.289,nearest 0.49 (p-nutcracker Nutcracker)
+1,c1-01-p4,clean-up judge,you decide,pass,,"Flick crumbs to the crack (grows the nest) or wipe them up (costs time): different outcomes, repeated."
+1,c1-01-p4,clean-up judge,it escalates,pass,,The honey jar's trail and the kettle cable bridge are new elements.
+1,c1-01-p4,clean-up judge,late vs early,pass,,Winged ants that fly over wiped trails hatch late.
+1,c1-01-p5,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-01-p5,clean-up,near-duplicate (cut 0.70),pass,avoid 0.444 (w628 Ice Spoon); cycle 0.212,nearest 0.444 (w628 Ice Spoon)
+1,c1-01-p5,clean-up judge,you decide,pass,,"Rack running for points and heat versus off, safe but earning nothing."
+1,c1-01-p5,clean-up judge,it escalates,pass,,Ice runs out and peas and ice cream tubs with sticky puddles replace it.
+1,c1-01-p5,clean-up judge,late vs early,pass,,The payroll rack that cannot be switched off appears late.
+1,c1-01-p6,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-01-p6,clean-up,near-duplicate (cut 0.70),pass,avoid 0.511 (r989 Butler); cycle 0.381,nearest 0.511 (r989 Butler)
+1,c1-01-p6,clean-up judge,you decide,pass,,"Calm guest vs fidgeting boss with different tips and rings, repeated per refill."
+1,c1-01-p6,clean-up judge,it escalates,pass,,Iced jug and boss thumping are new elements.
+1,c1-01-p6,clean-up judge,late vs early,pass,,Red wine replacing coffee with pink stains is new late.
+1,c1-01-p7,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-01-p7,clean-up,near-duplicate (cut 0.70),pass,avoid 0.478 (r715 Glassblower); cycle 0.403,nearest 0.478 (r715 Glassblower)
+1,c1-01-p7,clean-up judge,you decide,pass,,Order choice of shining near the glass for double points or leaving tiles grippy; different outcomes.
+1,c1-01-p7,clean-up judge,it escalates,pass,,Adds a snagging cable and then grabbing mats.
+1,c1-01-p7,clean-up judge,late vs early,pass,,A guard walking the lobby arrives late.
+1,c1-01-p8,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-01-p8,clean-up,near-duplicate (cut 0.70),pass,avoid 0.613 (p-tablecloth-trick Tablecloth trick); cycle 0.534,nearest 0.613 (p-tablecloth-trick Tablecloth trick)
+1,c1-01-p8,clean-up judge,you decide,pass,,Safe mug for one point versus deep plate for five that props the pile.
+1,c1-01-p8,clean-up judge,it escalates,pass,,"The full drying rack becomes a second pile to balance, a new element."
+1,c1-01-p8,clean-up judge,late vs early,pass,,The punch bowl dropped on the pile arrives late.
+1,c1-02-p1,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-02-p1,clean-up,near-duplicate (cut 0.70),pass,avoid 0.576 (w653 Moon Stare); cycle 0.236,nearest 0.576 (w653 Moon Stare)
+1,c1-02-p1,clean-up judge,you decide,pass,,"Chase or wait in the dark, with stated different outcomes, repeated as the dog bolts and returns."
+1,c1-02-p1,clean-up judge,it escalates,pass,,Clouds and sleeping geese that chase are new elements.
+1,c1-02-p1,clean-up judge,late vs early,pass,,A fox stealing the moon appears late and is new.
+1,c1-02-p2,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-02-p2,clean-up,near-duplicate (cut 0.70),pass,avoid 0.599 (w502 Sandcastle Siege); cycle 0.357,nearest 0.599 (w502 Sandcastle Siege)
+1,c1-02-p2,clean-up judge,you decide,pass,,Go back with a shell or go deeper for the ball while the wave gathers have different outcomes.
+1,c1-02-p2,clean-up judge,it escalates,pass,,"Shrinking beach, crabs and gulls are added."
+1,c1-02-p2,clean-up judge,late vs early,pass,,The sea learns to feint late.
+1,c1-02-p3,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-02-p3,clean-up,near-duplicate (cut 0.70),pass,avoid 0.499 (r892 Bathtub Regatta); cycle 0.294,nearest 0.499 (r892 Bathtub Regatta)
+1,c1-02-p3,clean-up judge,you decide,pass,,"Tight corners (spill fast, close pursuit) versus the long way past refilling taps differ in outcome."
+1,c1-02-p3,clean-up judge,it escalates,pass,,"Slippery floors, the cat and the key countdown are new rules and elements."
+1,c1-02-p3,clean-up judge,late vs early,pass,,The garden hose arrives late.
+1,c1-02-p4,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-02-p4,clean-up,near-duplicate (cut 0.70),pass,avoid 0.496 (r154 Frisbee Dog); cycle 0.416,nearest 0.496 (r154 Frisbee Dog)
+1,c1-02-p4,clean-up judge,you decide,pass,,"Keep the ball and outrun, or drop it and blast with a grab risk: different outcomes, repeated."
+1,c1-02-p4,clean-up judge,it escalates,pass,,"Deaf dog, waking sleepers and wet grass add new rules."
+1,c1-02-p4,clean-up judge,late vs early,pass,,A second tiny dog with a bigger bark arrives late.
+1,c1-02-p5,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-02-p5,clean-up,near-duplicate (cut 0.70),pass,avoid 0.479 (r104 Night Bus); cycle 0.443,nearest 0.479 (r104 Night Bus)
+1,c1-02-p5,clean-up judge,you decide,pass,,"Slow wide-turning bus versus fast tight scooter, different chases."
+1,c1-02-p5,clean-up judge,it escalates,pass,,"Bin lorries, sweepers and trams add new behaviours."
+1,c1-02-p5,clean-up judge,late vs early,pass,,The dog-catcher's van hunting you appears late.
+1,c1-02-p6,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-02-p6,clean-up,near-duplicate (cut 0.70),pass,avoid 0.564 (w841 Hedge Line); cycle 0.509,nearest 0.564 (w841 Hedge Line)
+1,c1-02-p6,clean-up judge,you decide,pass,,"Shelter in a tree's lee versus dash into the open to get upwind, different outcomes."
+1,c1-02-p6,clean-up judge,it escalates,pass,,"Splitting beasts, rain gluing and a leaf blower's wind are new."
+1,c1-02-p6,clean-up judge,late vs early,pass,,A whirlwind swapping hunter and hunted appears late.
+1,c1-02-p7,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-02-p7,clean-up,near-duplicate (cut 0.70),pass,avoid 0.477 (r568 Guard's Whistle); cycle 0.444,nearest 0.477 (r568 Guard's Whistle)
+1,c1-02-p7,clean-up judge,you decide,pass,,"Short whistle calls few near things, long calls your dog plus everything between: different outcomes."
+1,c1-02-p7,clean-up judge,it escalates,pass,,"Wind, echoing walls and angry swans are new rules and elements."
+1,c1-02-p7,clean-up judge,late vs early,pass,,The ice-cream van obeying the whistle is new late.
+1,c1-02-p8,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-02-p8,clean-up,near-duplicate (cut 0.70),pass,avoid 0.518 (r28 Rabbit Shadow); cycle 0.423,nearest 0.518 (r28 Rabbit Shadow)
+1,c1-02-p8,clean-up judge,you decide,pass,,"Open grass (fast, seen) versus hedgerows (safe, slow) lead to different outcomes."
+1,c1-02-p8,clean-up judge,it escalates,pass,,"Extra watching rabbits that swell all, and rolling hills, are new elements."
+1,c1-02-p8,clean-up judge,late vs early,pass,,The dream fraying and field edges fading is a late change.
+1,c1-03-p1,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-03-p1,clean-up,near-duplicate (cut 0.70),pass,avoid 0.487 (r958 Sengi Paths); cycle 0.383,nearest 0.487 (r958 Sengi Paths)
+1,c1-03-p1,clean-up judge,you decide,pass,,"Old path (he runs it too) vs fresh snow (slow, safe, cuts him a road): different outcomes, repeated."
+1,c1-03-p1,clean-up judge,it escalates,pass,,Falling snow filling paths and frozen friends switching sides are new rules.
+1,c1-03-p1,clean-up judge,late vs early,pass,,A second chaser and a web of your own paths were not there at the start.
+1,c1-03-p2,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-03-p2,clean-up,near-duplicate (cut 0.70),pass,avoid 0.565 (w808 Light Lines); cycle 0.463,nearest 0.565 (w808 Light Lines)
+1,c1-03-p2,clean-up judge,you decide,pass,,"Open road (seen, fast) versus dark gardens (hidden, slow) are options with different outcomes, chosen repeatedly."
+1,c1-03-p2,clean-up judge,it escalates,pass,,"Streetlights that come on fixed and bright are a new element, beyond more ridges."
+1,c1-03-p2,clean-up judge,late vs early,pass,,"The plough buries the can itself late, which was not there at the start."
+1,c1-03-p3,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-03-p3,clean-up,near-duplicate (cut 0.70),fail,avoid 0.711 (r83 Snow Plough); cycle 0.533,0.711 against r83 Snow Plough
+1,c1-03-p4,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-03-p4,clean-up,near-duplicate (cut 0.70),pass,avoid 0.617 (r83 Snow Plough); cycle 0.477,nearest 0.617 (r83 Snow Plough)
+1,c1-03-p4,clean-up judge,you decide,pass,,"Tall wall (stops slow, launches fast) versus long low bank (slows) are distinct outcomes."
+1,c1-03-p4,clean-up judge,it escalates,pass,,"Kids aiming at ramps, cars on the lane and icy dusk each add a new element or rule."
+1,c1-03-p4,clean-up judge,late vs early,pass,,A five-kid wooden toboggan too heavy for low banks arrives late.
+1,c1-03-p5,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-03-p5,clean-up,near-duplicate (cut 0.70),pass,avoid 0.532 (r83 Snow Plough); cycle 0.534,nearest 0.532 (r83 Snow Plough)
+1,c1-03-p5,clean-up judge,you decide,pass,,"Near the road catches at once but drifts onto it, far is slow but safe: different outcomes."
+1,c1-03-p5,clean-up judge,it escalates,pass,,"Spilling full fences, stuck cars and changing gusts add rules."
+1,c1-03-p5,clean-up judge,late vs early,pass,,The wind swinging right round and blowing stored drifts back is new late.
+1,c1-03-p6,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-03-p6,clean-up,near-duplicate (cut 0.70),pass,avoid 0.519 (r83 Snow Plough); cycle 0.482,nearest 0.519 (r83 Snow Plough)
+1,c1-03-p6,clean-up judge,you decide,pass,,"Warm early (ready, cat magnet) versus start cold (catless, late)."
+1,c1-03-p6,clean-up judge,it escalates,pass,,"Deep-hiding kittens, a leaky door and a fox are new elements."
+1,c1-03-p6,clean-up judge,late vs early,pass,,Drivers arriving and starting lorries themselves is a late change.
+1,c1-03-p7,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-03-p7,clean-up,near-duplicate (cut 0.70),pass,avoid 0.642 (r83 Snow Plough); cycle 0.691,nearest 0.642 (r83 Snow Plough)
+1,c1-03-p7,clean-up judge,you decide,pass,,"Throw now and lower your hill, or wait and catch keeping height but letting climbers close."
+1,c1-03-p7,clean-up judge,it escalates,pass,,Fresh load ramp and big kids behind a sledge shield are new elements.
+1,c1-03-p7,clean-up judge,late vs early,pass,,Frost crusting the pile changes climbing and digging late.
+1,c1-03-p8,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-03-p8,clean-up,near-duplicate (cut 0.70),pass,avoid 0.596 (r6 Hedgehog Hour); cycle 0.565,nearest 0.596 (r6 Hedgehog Hour)
+1,c1-03-p8,clean-up judge,you decide,pass,,"Hedge/cat versus open/hawk are different outcomes, chosen on every throw."
+1,c1-03-p8,clean-up judge,it escalates,pass,,"Snow burying crumbs, the crust-snatching jay and the chasing robin are new elements."
+1,c1-03-p8,clean-up judge,late vs early,fail,,"Dusk rush is more birds at once and the hawk is present from the start, so nothing new is named."
+1,c1-04-p1,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-04-p1,clean-up,near-duplicate (cut 0.70),pass,avoid 0.527 (r207 Hoist Sail); cycle 0.367,nearest 0.527 (r207 Hoist Sail)
+1,c1-04-p1,clean-up judge,you decide,pass,,Sell the loaf or keep it as weight: different outcomes (money vs awning).
+1,c1-04-p1,clean-up judge,it escalates,pass,,Pooling rain to tip out and diving gulls are new.
+1,c1-04-p1,clean-up judge,late vs early,pass,,Back corners lifting after the wind swings is something not present early.
+1,c1-04-p2,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-04-p2,clean-up,near-duplicate (cut 0.70),pass,avoid 0.439 (w625 Glue Spill); cycle 0.454,nearest 0.439 (w625 Glue Spill)
+1,c1-04-p2,clean-up judge,you decide,pass,,"One dab (cheap, may slip) or two (strong, drains the only pot): different outcomes, repeated per puff."
+1,c1-04-p2,clean-up judge,it escalates,pass,,Humidity making joints sticky and children pulling puffs are new rules.
+1,c1-04-p2,clean-up judge,late vs early,pass,,The dancing starting and the table trembling is absent early.
+1,c1-04-p3,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-04-p3,clean-up,near-duplicate (cut 0.70),pass,avoid 0.374 (r708 Soft Serve); cycle 0.4,nearest 0.374 (r708 Soft Serve)
+1,c1-04-p3,clean-up judge,you decide,pass,,"One skewer safe but fewer fit, or two with more fitting but slipping."
+1,c1-04-p3,clean-up judge,it escalates,pass,,Drafts swinging cakes and heavier fruit panettone are new.
+1,c1-04-p3,clean-up judge,late vs early,pass,,A giant panettone needing four skewers comes late.
+1,c1-04-p4,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-04-p4,clean-up,near-duplicate (cut 0.70),pass,avoid 0.554 (w979 Sunrise Factory); cycle 0.372,nearest 0.554 (w979 Sunrise Factory)
+1,c1-04-p4,clean-up judge,you decide,pass,,Front sun (sells) versus back shade (keeps) have different outcomes for each cake.
+1,c1-04-p4,clean-up judge,it escalates,pass,,"Meringues, chocolate rabbits and moving clouds are new elements."
+1,c1-04-p4,clean-up judge,late vs early,pass,,A parked van's windscreen throwing a second beam appears only late.
+1,c1-04-p5,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-04-p5,clean-up,near-duplicate (cut 0.70),pass,avoid 0.464 (w807 Paper Cut-outs); cycle 0.405,nearest 0.464 (w807 Paper Cut-outs)
+1,c1-04-p5,clean-up judge,you decide,pass,,"Thin legs score likeness but sag; thick stand but are plain: different outcomes, per cut."
+1,c1-04-p5,clean-up judge,it escalates,pass,,A crowd that warms sides and the sun on the flank are new elements.
+1,c1-04-p5,clean-up judge,late vs early,pass,,"Late the butter is soft, smears and slumps, a behaviour not present at the start."
+1,c1-04-p6,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-04-p6,clean-up,near-duplicate (cut 0.70),pass,avoid 0.615 (r721 Candle Dipping); cycle 0.56,nearest 0.615 (r721 Candle Dipping)
+1,c1-04-p6,clean-up judge,you decide,pass,,"Short draughty way vs long way with dripping wax at each doorway, repeated."
+1,c1-04-p6,clean-up judge,it escalates,pass,,"Front-door gusts, ceiling fan and stairs updraft are new elements."
+1,c1-04-p6,clean-up judge,late vs early,pass,,The garden party with wind from outside appears late.
+1,c1-04-p7,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-04-p7,clean-up,near-duplicate (cut 0.70),pass,avoid 0.487 (r723 Rink Flood); cycle 0.433,nearest 0.487 (r723 Rink Flood)
+1,c1-04-p7,clean-up judge,you decide,pass,,Ice in the mixer versus saving cubes for racing tubs gives different outcomes.
+1,c1-04-p7,clean-up judge,it escalates,pass,,The skylight sun on the shelf and sweating brioche are new elements.
+1,c1-04-p7,clean-up judge,late vs early,fail,,"Cubes turning to slush is the same bucket weakening, not a new thing met late."
+1,c1-04-p8,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-04-p8,clean-up,near-duplicate (cut 0.70),pass,avoid 0.529 (r784 Baguette Duel); cycle 0.46,nearest 0.529 (r784 Baguette Duel)
+1,c1-04-p8,clean-up judge,you decide,pass,,Tall pleat that holds but eats cloth versus low pleat that saves cloth but bends.
+1,c1-04-p8,clean-up judge,it escalates,pass,,Draft drying loaves and fat loaves pushing pleats are new rules.
+1,c1-04-p8,clean-up judge,late vs early,pass,,Ciabatta that pours over low pleats appears late.
+1,c1-05-p1,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-05-p1,clean-up,near-duplicate (cut 0.70),pass,avoid 0.528 (r723 Rink Flood); cycle 0.556,nearest 0.528 (r723 Rink Flood)
+1,c1-05-p1,clean-up judge,you decide,pass,,"Fast splash leaving a slide versus slow dry pour, different outcomes, repeated per house."
+1,c1-05-p1,clean-up judge,it escalates,pass,,Snow hiding old slides and a gritter lorry add new elements.
+1,c1-05-p1,clean-up judge,late vs early,pass,,The burst water main freezing the road is a late new event.
+1,c1-05-p2,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-05-p2,clean-up,near-duplicate (cut 0.70),pass,avoid 0.528 (r755 Cardboard Boats); cycle 0.477,nearest 0.528 (r755 Cardboard Boats)
+1,c1-05-p2,clean-up judge,you decide,pass,,Stand on her hose for double flow versus run back to hold your nozzle in the pool.
+1,c1-05-p2,clean-up judge,it escalates,pass,,Dad's third hose and the dog dragging loops are new elements.
+1,c1-05-p2,clean-up judge,late vs early,pass,,"Crossed, knotted hoses where one foot stops two are a late addition."
+1,c1-05-p3,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-05-p3,clean-up,near-duplicate (cut 0.70),pass,avoid 0.465 (p-knocker-upper Knocker-upper); cycle 0.473,nearest 0.465 (p-knocker-upper Knocker-upper)
+1,c1-05-p3,clean-up judge,you decide,pass,,"Turning a found valve versus skipping it to hunt the main have different outcomes, repeated per valve."
+1,c1-05-p3,clean-up judge,it escalates,pass,,Tripped lights and seized snapping stopcocks add new conditions and rules.
+1,c1-05-p3,clean-up judge,late vs early,pass,,Houses with the stopcock outside under pavement covers and a long key are new late.
+1,c1-05-p4,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-05-p4,clean-up,near-duplicate (cut 0.70),pass,avoid 0.484 (r894 Three Legs); cycle 0.43,nearest 0.484 (r894 Three Legs)
+1,c1-05-p4,clean-up judge,you decide,pass,,"Steep for speed with jump risk versus gentle and slower, with different outcomes."
+1,c1-05-p4,clean-up judge,it escalates,pass,,A side gutter and rain-filled dips add new elements.
+1,c1-05-p4,clean-up judge,late vs early,pass,,Two marbles in one gutter appear only late.
+1,c1-05-p5,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-05-p5,clean-up,near-duplicate (cut 0.70),pass,avoid 0.534 (r892 Bathtub Regatta); cycle 0.517,nearest 0.534 (r892 Bathtub Regatta)
+1,c1-05-p5,clean-up judge,you decide,pass,,"Run two at once and risk cold or scalding water, or queue and lose time: different outcomes, repeated."
+1,c1-05-p5,clean-up judge,it escalates,pass,,A gulping washing machine and a locked bathroom door are new elements.
+1,c1-05-p5,clean-up judge,late vs early,pass,,Boiler losing pressure and cutting out late is new.
+1,c1-05-p6,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-05-p6,clean-up,near-duplicate (cut 0.70),pass,avoid 0.665 (r91 Narrowboat); cycle 0.505,nearest 0.665 (r91 Narrowboat)
+1,c1-05-p6,clean-up judge,you decide,pass,,Fill fast and drain the rival's stretch or top up first: different outcomes each lock.
+1,c1-05-p6,clean-up judge,it escalates,pass,,An oncoming boat and a leaking gate are new elements.
+1,c1-05-p6,clean-up judge,late vs early,fail,,"The reservoir existed from the start; it merely runs low, which is a depleted state and not something new met late."
+1,c1-05-p7,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-05-p7,clean-up,near-duplicate (cut 0.70),pass,avoid 0.406 (r62 Tractor Pull); cycle 0.382,nearest 0.406 (r62 Tractor Pull)
+1,c1-05-p7,clean-up judge,you decide,pass,,"Notching (fast, exposed) versus drilling (slow, safe) lead to different outcomes each joist."
+1,c1-05-p7,clean-up judge,it escalates,pass,,The electrician and the steel beam are new elements.
+1,c1-05-p7,clean-up judge,late vs early,pass,,The bath's waste pipe with a no-rise fall across six joists arrives late.
+1,c1-05-p8,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-05-p8,clean-up,near-duplicate (cut 0.70),pass,avoid 0.459 (r80 Steam Train); cycle 0.512,nearest 0.459 (r80 Steam Train)
+1,c1-05-p8,clean-up judge,you decide,pass,,Stopping to fix a kink or rolling on risking the pressure test: different outcomes at each kink.
+1,c1-05-p8,clean-up judge,it escalates,pass,,A dog taking your end and a lane with cars are new elements.
+1,c1-05-p8,clean-up judge,late vs early,pass,,The nearly unwound coil hopping out of the trench is a new behaviour met late.
+1,c1-06-p1,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-06-p1,clean-up,near-duplicate (cut 0.70),pass,avoid 0.525 (w696 Gear Duel); cycle 0.36,nearest 0.525 (w696 Gear Duel)
+1,c1-06-p1,clean-up judge,you decide,pass,,"Parry, duck or grab give one minute, nothing or ten minutes with risk: different outcomes chosen each pass."
+1,c1-06-p1,clean-up judge,it escalates,pass,,"Second hand, pendulum and chimes add new threats."
+1,c1-06-p1,clean-up judge,late vs early,pass,,Flying numbers and ducks that let it wind back are late additions.
+1,c1-06-p2,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-06-p2,clean-up,near-duplicate (cut 0.70),pass,avoid 0.53 (w38 Crystal Herd); cycle 0.4,nearest 0.53 (w38 Crystal Herd)
+1,c1-06-p2,clean-up judge,you decide,pass,,"Small shouts per shush vs one huge shout that echoes back: different outcomes, repeated."
+1,c1-06-p2,clean-up judge,it escalates,pass,,"Curtains, piano and a second shusher are new elements."
+1,c1-06-p2,clean-up judge,late vs early,pass,,"The hall starts shouting too, new late."
+1,c1-06-p3,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-06-p3,clean-up,near-duplicate (cut 0.70),pass,avoid 0.442 (r105 Ice Machine); cycle 0.491,nearest 0.442 (r105 Ice Machine)
+1,c1-06-p3,clean-up judge,you decide,pass,,"Polish a slick lane for him to slide vs stay on dull grip floor: different outcomes, repeated."
+1,c1-06-p3,clean-up judge,it escalates,pass,,"Puddles, chairs and a trailing cord are new elements."
+1,c1-06-p3,clean-up judge,late vs early,pass,,A fully shining hall with no dull floor and long slides is a new condition late.
+1,c1-06-p4,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-06-p4,clean-up,near-duplicate (cut 0.70),pass,avoid 0.531 (r180 Lunge Line); cycle 0.293,nearest 0.531 (r180 Lunge Line)
+1,c1-06-p4,clean-up judge,you decide,pass,,"Calm it in the soft mats or aim at the store door now, where a miss makes it wilder: different outcomes."
+1,c1-06-p4,clean-up judge,it escalates,pass,,"Springboard, benches and a second horse waking are new elements."
+1,c1-06-p4,clean-up judge,late vs early,pass,,"A new behaviour late: it stops short of the bib and waits, charging only when lowered, was not there at the start."
+1,c1-06-p5,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-06-p5,clean-up,near-duplicate (cut 0.70),pass,avoid 0.509 (r714 Bell Foundry); cycle 0.429,nearest 0.509 (r714 Bell Foundry)
+1,c1-06-p5,clean-up judge,you decide,pass,,"Long wet strokes (more sealed, crack races) versus short safe slow ones."
+1,c1-06-p5,clean-up judge,it escalates,pass,,"Forking, pipe-diving and filler-resistant damp patches are new behaviours."
+1,c1-06-p5,clean-up judge,late vs early,pass,,"Creeping through dry filler makes old seals unsafe, a late new behaviour."
+1,c1-06-p6,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-06-p6,clean-up,near-duplicate (cut 0.70),pass,avoid 0.568 (r159 Egg Drop Day); cycle 0.405,nearest 0.568 (r159 Egg Drop Day)
+1,c1-06-p6,clean-up judge,you decide,pass,,"Chimney removes a ball, stuck ones clear faster but rain more down: different outcomes."
+1,c1-06-p6,clean-up judge,it escalates,pass,,"Footballs, shuttlecocks, frisbee and a gull are new elements."
+1,c1-06-p6,clean-up judge,late vs early,pass,,The chimney filling and firing balls back out is new late.
+1,c1-06-p7,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-06-p7,clean-up,near-duplicate (cut 0.70),pass,avoid 0.457 (r462 Coat Check); cycle 0.382,nearest 0.457 (r462 Coat Check)
+1,c1-06-p7,clean-up judge,you decide,pass,,"Scarf arm to stop swinging vs heavy welly flying straight: different outcomes, repeated."
+1,c1-06-p7,clean-up judge,it escalates,pass,,"Umbrella shield, stunning recorder and thrown lunchboxes are new."
+1,c1-06-p7,clean-up judge,late vs early,pass,,Unlabelled items that can only go out the window appear late.
+1,c1-06-p8,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-06-p8,clean-up,near-duplicate (cut 0.70),pass,avoid 0.575 (p-bend-fire Bend fire); cycle 0.343,nearest 0.575 (p-bend-fire Bend fire)
+1,c1-06-p8,clean-up judge,you decide,pass,,Chasing the flame versus putting out the fires that feed it have different outcomes.
+1,c1-06-p8,clean-up judge,it escalates,pass,,"Gas taps, flaring noticeboard and splitting into two flames are new elements."
+1,c1-06-p8,clean-up judge,late vs early,pass,,Spitting sparks that can hit your tank come late.
+1,c1-07-p1,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-07-p1,clean-up,near-duplicate (cut 0.70),pass,avoid 0.573 (w626 Soup Sea); cycle 0.409,nearest 0.573 (w626 Soup Sea)
+1,c1-07-p1,clean-up judge,you decide,pass,,"Fast but spoon-risk middle versus slow safe edge, repeated per gust."
+1,c1-07-p1,clean-up judge,it escalates,pass,,"Skin that grips, stirring and a child blowing are new."
+1,c1-07-p1,clean-up judge,late vs early,pass,,Skin over the cooled half and the child's spoon appear late.
+1,c1-07-p2,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-07-p2,clean-up,near-duplicate (cut 0.70),pass,avoid 0.58 (w350 Mermaid Lifeguard); cycle 0.464,nearest 0.58 (w350 Mermaid Lifeguard)
+1,c1-07-p2,clean-up judge,you decide,pass,,Race to a far raft (wake eats near ones) or creep (far one dissolves) differ.
+1,c1-07-p2,clean-up judge,it escalates,pass,,Biscuit dunk wave and teaspoon stir are new.
+1,c1-07-p2,clean-up judge,late vs early,pass,,The cup being lifted to drink is only late.
+1,c1-07-p3,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-07-p3,clean-up,near-duplicate (cut 0.70),pass,avoid 0.475 (w713 Melt and Freeze); cycle 0.517,nearest 0.475 (w713 Melt and Freeze)
+1,c1-07-p3,clean-up judge,you decide,pass,,"Chase another drop (bigger, slower, safer) versus dash now (small, easily boiled)."
+1,c1-07-p3,clean-up judge,it escalates,pass,,Oil that bursts drops is added after the flame change.
+1,c1-07-p3,clean-up judge,late vs early,pass,,Pools of oil and an inward-creeping rim are named as late.
+1,c1-07-p4,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-07-p4,clean-up,near-duplicate (cut 0.70),pass,avoid 0.52 (r230 Ship in a Bottle); cycle 0.374,nearest 0.52 (r230 Ship in a Bottle)
+1,c1-07-p4,clean-up judge,you decide,pass,,Grabbing the pin beside a magnet while light versus the safe open pin and heavier pull gives different outcomes.
+1,c1-07-p4,clean-up judge,it escalates,pass,,Pushing magnets and the attracting fork are new elements.
+1,c1-07-p4,clean-up judge,late vs early,pass,,Pushing magnets and the fork are met only late.
+1,c1-07-p5,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-07-p5,clean-up,near-duplicate (cut 0.70),pass,avoid 0.475 (r93 Pushback Tug); cycle 0.401,nearest 0.475 (r93 Pushback Tug)
+1,c1-07-p5,clean-up judge,you decide,pass,,"Two crates with fast sinking versus one crate and twice the trips, repeated each run."
+1,c1-07-p5,clean-up judge,it escalates,pass,,Runny swirl then water pools add new terrain rules.
+1,c1-07-p5,clean-up judge,late vs early,pass,,Watery pools and lanes carve the custard late; not present at start.
+1,c1-07-p6,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-07-p6,clean-up,near-duplicate (cut 0.70),pass,avoid 0.697 (w75 Teapot Balloon); cycle 0.507,nearest 0.697 (w75 Teapot Balloon)
+1,c1-07-p6,clean-up judge,you decide,pass,,Burn hard (lose bag) or ride a draught (damped or dragged) lead to different outcomes.
+1,c1-07-p6,clean-up judge,it escalates,pass,,Fridge cold air and the extractor fan are added.
+1,c1-07-p6,clean-up judge,late vs early,pass,,The fan beside the shelf is only there late.
+1,c1-07-p7,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-07-p7,clean-up,near-duplicate (cut 0.70),pass,avoid 0.587 (r99 Sand Yacht); cycle 0.463,nearest 0.587 (r99 Sand Yacht)
+1,c1-07-p7,clean-up judge,you decide,pass,,Break into the lead and get covered versus sit on a tail and pounce later.
+1,c1-07-p7,clean-up judge,it escalates,pass,,A big yacht and a wind swing turning shadows are new elements.
+1,c1-07-p7,clean-up judge,late vs early,pass,,Early only dinghies; the big yacht comes late.
+1,c1-07-p8,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-07-p8,clean-up,near-duplicate (cut 0.70),pass,avoid 0.508 (w78 Slime Rider); cycle 0.558,nearest 0.508 (w78 Slime Rider)
+1,c1-07-p8,clean-up judge,you decide,pass,,"Cutting to fruit walls the bowl in two, looping keeps it open: different outcomes."
+1,c1-07-p8,clean-up judge,it escalates,pass,,An inward-setting rim and a prodding finger are new.
+1,c1-07-p8,clean-up judge,late vs early,pass,,The finger prods only late and leaves narrow liquid lanes.
+1,c1-08-p1,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-08-p1,clean-up,near-duplicate (cut 0.70),pass,avoid 0.577 (r243 Hay Cart); cycle 0.465,nearest 0.577 (r243 Hay Cart)
+1,c1-08-p1,clean-up judge,you decide,pass,,"High wild rope for a big tip with spill risk versus low basket for pennies, chosen per basket."
+1,c1-08-p1,clean-up judge,it escalates,pass,,Adds tangling ropes and a snagging washing line.
+1,c1-08-p1,clean-up judge,late vs early,pass,,A window cleaner's cradle appears late and drags ropes.
+1,c1-08-p2,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-08-p2,clean-up,near-duplicate (cut 0.70),pass,avoid 0.562 (w897 Ballast City); cycle 0.408,nearest 0.562 (w897 Ballast City)
+1,c1-08-p2,clean-up judge,you decide,pass,,"Tip small bellies often (splash) vs let one swell for a far dump (rip risk), repeated."
+1,c1-08-p2,clean-up judge,it escalates,pass,,"Poking kids, gusts and a gull are new elements."
+1,c1-08-p2,clean-up judge,late vs early,pass,,A tear opening late is new.
+1,c1-08-p3,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-08-p3,clean-up,near-duplicate (cut 0.70),pass,avoid 0.508 (r48 Field Trip); cycle 0.393,nearest 0.508 (r48 Field Trip)
+1,c1-08-p3,clean-up judge,you decide,pass,,"Steady arm (slow, safe) or dancer's arm (far or dropped) gives different outcomes each pass."
+1,c1-08-p3,clean-up judge,it escalates,pass,,"Surging crowd, beach ball and the cheeky fan are new elements."
+1,c1-08-p3,clean-up judge,late vs early,pass,,The band's 'jump' call changes every reach and comes late.
+1,c1-08-p4,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-08-p4,clean-up,near-duplicate (cut 0.70),pass,avoid 0.592 (r312 Shy Stray); cycle 0.547,nearest 0.592 (r312 Shy Stray)
+1,c1-08-p4,clean-up judge,you decide,pass,,Big dog rips through knots dragging others versus small dog neat but slow.
+1,c1-08-p4,clean-up judge,it escalates,pass,,Squirrel distraction and pram and bike rack obstacles are new.
+1,c1-08-p4,clean-up judge,late vs early,pass,,"A dog walker with six dogs arrives late, a new arrival."
+1,c1-08-p5,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-08-p5,clean-up,near-duplicate (cut 0.70),pass,avoid 0.487 (r464 Removal Van); cycle 0.431,nearest 0.487 (r464 Removal Van)
+1,c1-08-p5,clean-up judge,you decide,pass,,"Pull tires your arm, flop tires Dad but risks a scoop: two options with different costs, repeated."
+1,c1-08-p5,clean-up judge,it escalates,pass,,Mum's second hand and the puddle rule are new; the moving van alone would not count.
+1,c1-08-p5,clean-up judge,late vs early,pass,,Grandma takes your hand late and steers for the sweet shop.
+1,c1-08-p6,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-08-p6,clean-up,near-duplicate (cut 0.70),pass,avoid 0.555 (r141 Scoop Toss); cycle 0.559,nearest 0.555 (r141 Scoop Toss)
+1,c1-08-p6,clean-up judge,you decide,pass,,"Big cone for a big coin and rolling further versus small cone and staying up the hill: two options with different outcomes, repeated each serve."
+1,c1-08-p6,clean-up judge,it escalates,pass,,"Rain, rolling bins and a joining crowd are new elements and rules."
+1,c1-08-p6,clean-up judge,late vs early,pass,,A rival van that parks above and steals the queue is new late.
+1,c1-08-p7,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-08-p7,clean-up,near-duplicate (cut 0.70),pass,avoid 0.561 (r141 Scoop Toss); cycle 0.535,nearest 0.561 (r141 Scoop Toss)
+1,c1-08-p7,clean-up judge,you decide,pass,,"Cut tight and the tail whips into hazards, or swing wide and kids wander: different outcomes each turn."
+1,c1-08-p7,clean-up judge,it escalates,pass,,"A dog, a puddle and a sitting kid are new obstacles."
+1,c1-08-p7,clean-up judge,late vs early,pass,,Another school's line crossing and swapping hands is new late.
+1,c1-08-p8,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-08-p8,clean-up,near-duplicate (cut 0.70),pass,avoid 0.494 (r89 Lifeboat Launch); cycle 0.665,nearest 0.494 (r89 Lifeboat Launch)
+1,c1-08-p8,clean-up judge,you decide,pass,,Rocking alone (digging deeper) versus waving the crowd onto the rope are distinct options with different outcomes.
+1,c1-08-p8,clean-up judge,it escalates,pass,,"Softening rut sides, a second rut and helpers are new elements."
+1,c1-08-p8,clean-up judge,late vs early,pass,,Fields sloping to the river with backward-slide danger are new late.
+1,c1-09-p1,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-09-p1,clean-up,near-duplicate (cut 0.70),pass,avoid 0.572 (r455 Fish Deck); cycle 0.419,nearest 0.572 (r455 Fish Deck)
+1,c1-09-p1,clean-up judge,you decide,pass,,Leap now with a mixed pack or loop again at risk: different outcomes.
+1,c1-09-p1,clean-up judge,it escalates,pass,,"Octopuses climbing out, swallowing monkfish and green seas are new rules."
+1,c1-09-p1,clean-up judge,late vs early,pass,,"A halibut too wide for any hatch, needing the stern ramp, comes late."
+1,c1-09-p2,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-09-p2,clean-up,near-duplicate (cut 0.70),pass,avoid 0.618 (r139 Net Cast); cycle 0.593,nearest 0.618 (r139 Net Cast)
+1,c1-09-p2,clean-up judge,you decide,pass,,Free a few cheap dab for a nudge or the heavy costly cod for a hard turn: different outcomes each time.
+1,c1-09-p2,clean-up judge,it escalates,pass,,"Shoals that join the bag, wrecks, turbines and a patrol are new elements."
+1,c1-09-p2,clean-up judge,late vs early,pass,,A bluefin tuna entering the bag late is new.
+1,c1-09-p3,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-09-p3,clean-up,near-duplicate (cut 0.70),pass,avoid 0.496 (w210 Bone Build); cycle 0.444,nearest 0.496 (w210 Bone Build)
+1,c1-09-p3,clean-up judge,you decide,pass,,Fit a doubtful bone and risk a hybrid versus throw it back and leave the beast unfinished.
+1,c1-09-p3,clean-up judge,it escalates,pass,,Half-built skeletons begin grabbing bones themselves: a new element.
+1,c1-09-p3,clean-up judge,late vs early,pass,,The mammoth arrives late; early only deer and wolves.
+1,c1-09-p4,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-09-p4,clean-up,near-duplicate (cut 0.70),pass,avoid 0.587 (r711 Rain Barrels); cycle 0.548,nearest 0.587 (r711 Rain Barrels)
+1,c1-09-p4,clean-up judge,you decide,pass,,Keep the rain barrel or run to swap for the wind barrel; the two lead to different outcomes (caught or floored).
+1,c1-09-p4,clean-up judge,it escalates,pass,,"Fog, cracking hail and metal-seeking lightning are new elements."
+1,c1-09-p4,clean-up judge,late vs early,pass,,A storm cell that splits into every kind appears only late.
+1,c1-09-p5,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-09-p5,clean-up,near-duplicate (cut 0.70),pass,avoid 0.563 (r133 Fish Market); cycle 0.534,nearest 0.563 (r133 Fish Market)
+1,c1-09-p5,clean-up judge,you decide,pass,,"Single sure spray vs sweeping a mixed heap with a gamble: different outcomes, repeated."
+1,c1-09-p5,clean-up judge,it escalates,pass,,"Eels, crabs and gulls add new rules."
+1,c1-09-p5,clean-up judge,late vs early,pass,,"Green flood makes every fish swim at you, new late."
+1,c1-09-p6,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-09-p6,clean-up,near-duplicate (cut 0.70),pass,avoid 0.633 (r139 Net Cast); cycle 0.589,nearest 0.633 (r139 Net Cast)
+1,c1-09-p6,clean-up judge,you decide,pass,,"Finishing plaice first versus whiting gives slow versus fast hunters, a repeated order choice."
+1,c1-09-p6,clean-up judge,it escalates,pass,,"Seals, wrecks and dogfish holes are new elements with new effects."
+1,c1-09-p6,clean-up judge,late vs early,pass,,Rival trawlers sharing the ground appear late.
+1,c1-09-p7,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-09-p7,clean-up,near-duplicate (cut 0.70),pass,avoid 0.536 (r455 Fish Deck); cycle 0.518,nearest 0.536 (r455 Fish Deck)
+1,c1-09-p7,clean-up judge,you decide,pass,,Starfish that matches now versus bucket that hides you if the rule changes: different outcomes.
+1,c1-09-p7,clean-up judge,it escalates,pass,,Poking fin and fishermen stealing disguises are new.
+1,c1-09-p7,clean-up judge,late vs early,pass,,"The inspector with a board appears late, glance early."
+1,c1-09-p8,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-09-p8,clean-up,near-duplicate (cut 0.70),pass,avoid 0.609 (r3 Glowfish); cycle 0.457,nearest 0.609 (r3 Glowfish)
+1,c1-09-p8,clean-up judge,you decide,pass,,"Two lamps (mixed rise, spoil risk) versus one (lose the rest) are different outcomes."
+1,c1-09-p8,clean-up judge,it escalates,pass,,"Squid ink, diving gulls and deeper rising are new elements and rules."
+1,c1-09-p8,clean-up judge,late vs early,pass,,A huge creature rising toward the brightest lamp comes late.
+1,c1-10-p1,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-10-p1,clean-up,near-duplicate (cut 0.70),pass,avoid 0.584 (r187 Rope Turner); cycle 0.616,nearest 0.584 (r187 Rope Turner)
+1,c1-10-p1,clean-up judge,you decide,pass,,"Launch now at a near ramp for small points or gather more kids for a bigger whip with slower turns: different outcomes, repeated."
+1,c1-10-p1,clean-up judge,it escalates,pass,,"A guard, puddles and clingy kids are new elements."
+1,c1-10-p1,clean-up judge,late vs early,pass,,A high quarter-pipe needing a twelve-kid whip is not there at the start (one kicker only).
+1,c1-10-p2,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-10-p2,clean-up,near-duplicate (cut 0.70),pass,avoid 0.57 (r187 Rope Turner); cycle 0.652,nearest 0.57 (r187 Rope Turner)
+1,c1-10-p2,clean-up judge,you decide,pass,,"Big stair set vs safe curb, different outcomes, repeated through the run."
+1,c1-10-p2,clean-up judge,it escalates,pass,,"New kids, a rival leader and scooters are new elements."
+1,c1-10-p2,clean-up judge,late vs early,pass,,A better kid who follows only if you go big appears late.
+1,c1-10-p3,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-10-p3,clean-up,near-duplicate (cut 0.70),pass,avoid 0.534 (w389 Box Field); cycle 0.49,nearest 0.534 (w389 Box Field)
+1,c1-10-p3,clean-up judge,you decide,pass,,"Bank a lap and lose a runner, or keep circling to grow: different outcomes."
+1,c1-10-p3,clean-up judge,it escalates,pass,,"Crowd-surfers, photographer and a rival pit are new elements."
+1,c1-10-p3,clean-up judge,late vs early,pass,,Rain mud and the headliner's packed crowd appear late.
+1,c1-10-p4,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-10-p4,clean-up,near-duplicate (cut 0.70),pass,avoid 0.684 (r652 Ice Cream Van); cycle 0.538,nearest 0.684 (r652 Ice Cream Van)
+1,c1-10-p4,clean-up judge,you decide,pass,,Selling now versus driving on to gather more while stock melts have different outcomes.
+1,c1-10-p4,clean-up judge,it escalates,pass,,"A rival van, a chasing dog and a football match blocking roads are new."
+1,c1-10-p4,clean-up judge,late vs early,pass,,Heatwave and grown-ups wanting other flavours come late.
+1,c1-10-p5,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-10-p5,clean-up,near-duplicate (cut 0.70),pass,avoid 0.528 (r650 Strawberry Nets); cycle 0.508,nearest 0.528 (r650 Strawberry Nets)
+1,c1-10-p5,clean-up judge,you decide,pass,,"Big far chunk clears the ledge long, small near crumbs differ in effect: a repeated choice of which throw."
+1,c1-10-p5,clean-up judge,it escalates,pass,,"A toddler, birdseed man and wind are new elements."
+1,c1-10-p5,clean-up judge,late vs early,pass,,Gulls that ignore crumbs and snatch chunks arrive late.
+1,c1-10-p6,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-10-p6,clean-up,near-duplicate (cut 0.70),pass,avoid 0.499 (r105 Ice Machine); cycle 0.505,nearest 0.499 (r105 Ice Machine)
+1,c1-10-p6,clean-up judge,you decide,pass,,Skate now for points with spray-back versus keep drying as daylight runs out.
+1,c1-10-p6,clean-up judge,it escalates,pass,,"Clogging leaves, showers and wet-wheeled kids add new elements."
+1,c1-10-p6,clean-up judge,late vs early,pass,,A cracked drain bubbling water appears late.
+1,c1-10-p7,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-10-p7,clean-up,near-duplicate (cut 0.70),pass,avoid 0.447 (r107 Bin Lorry); cycle 0.465,nearest 0.447 (r107 Bin Lorry)
+1,c1-10-p7,clean-up judge,you decide,pass,,"One blocker risks a split pack, three leave you thinner unless you wait: different outcomes, repeated at each junction."
+1,c1-10-p7,clean-up judge,it escalates,pass,,"Buses, a police car and a rival crew are new elements."
+1,c1-10-p7,clean-up judge,late vs early,pass,,The five-exit roundabout needing blockers on every exit is new late.
+1,c1-10-p8,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-10-p8,clean-up,near-duplicate (cut 0.70),pass,avoid 0.537 (w365 Sunset Chase); cycle 0.456,nearest 0.537 (w365 Sunset Chase)
+1,c1-10-p8,clean-up judge,you decide,pass,,"Towing a fading runner costs seconds, holding saves time but loses the runner: different outcomes."
+1,c1-10-p8,clean-up judge,it escalates,pass,,"Headwind, hills and water tables are new elements."
+1,c1-10-p8,clean-up judge,late vs early,pass,,A rival pacer with a faster balloon arrives late.
+1,c1-11-p1,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-11-p1,clean-up,near-duplicate (cut 0.70),pass,avoid 0.562 (r180 Lunge Line); cycle 0.486,nearest 0.562 (r180 Lunge Line)
+1,c1-11-p1,clean-up judge,you decide,pass,,Heavy builds height but stirs him; light keeps him dozing: different outcomes each pick.
+1,c1-11-p1,clean-up judge,it escalates,pass,,He lies down and breathing rocks the pile: a new rule halfway.
+1,c1-11-p1,clean-up judge,late vs early,pass,,The yard goat jumping on the pile appears late.
+1,c1-11-p2,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-11-p2,clean-up,near-duplicate (cut 0.70),pass,avoid 0.596 (r243 Hay Cart); cycle 0.527,nearest 0.596 (r243 Hay Cart)
+1,c1-11-p2,clean-up judge,you decide,pass,,"High tip for taller heap versus low for square sides, every load."
+1,c1-11-p2,clean-up judge,it escalates,pass,,Bedding switch changes how loads behave.
+1,c1-11-p2,clean-up judge,late vs early,pass,,The tractor biting the front leaves an overhang late.
+1,c1-11-p3,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-11-p3,clean-up,near-duplicate (cut 0.70),pass,avoid 0.513 (r748 Barn Raising); cycle 0.44,nearest 0.513 (r748 Barn Raising)
+1,c1-11-p3,clean-up judge,you decide,pass,,Bury damp bale deep (steady but heats) or outside (cools but sags).
+1,c1-11-p3,clean-up judge,it escalates,fail,,"A second trailer of mostly damp bales is a higher proportion of the existing thing, no new element or rule."
+1,c1-11-p3,clean-up judge,late vs early,pass,,A smoking bale needing to be pulled out appears late.
+1,c1-11-p4,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-11-p4,clean-up,near-duplicate (cut 0.70),pass,avoid 0.5 (r664 Pony Relay); cycle 0.533,nearest 0.5 (r664 Pony Relay)
+1,c1-11-p4,clean-up judge,you decide,pass,,"Heavy rug risks sweat, light rug costs return time: different outcomes, chosen per horse."
+1,c1-11-p4,clean-up judge,it escalates,pass,,Midnight rain makes waterproofing matter: a new rule.
+1,c1-11-p4,clean-up judge,late vs early,pass,,Frost making earlier-sweated horses chill appears late.
+1,c1-11-p5,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-11-p5,clean-up,near-duplicate (cut 0.70),pass,avoid 0.618 (r243 Hay Cart); cycle 0.546,nearest 0.618 (r243 Hay Cart)
+1,c1-11-p5,clean-up judge,you decide,pass,,Fast whole flakes or slow exact handfuls give different outcomes on each net.
+1,c1-11-p5,clean-up judge,it escalates,pass,,Soaked hay that weighs double is a new rule for that pony.
+1,c1-11-p5,clean-up judge,late vs early,pass,,A greedy pony stealing from the net on the scale arrives late.
+1,c1-11-p6,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-11-p6,clean-up,near-duplicate (cut 0.70),pass,avoid 0.575 (r180 Lunge Line); cycle 0.66,nearest 0.575 (r180 Lunge Line)
+1,c1-11-p6,clean-up judge,you decide,pass,,"Quick but he shifts, or slow but steady: a repeated choice after each hoof with different outcomes."
+1,c1-11-p6,clean-up judge,it escalates,pass,,A sore leg that cannot bear extra weight is a new rule mid-play.
+1,c1-11-p6,clean-up judge,late vs early,pass,,A carthorse with feathered feet arrives late and was not there at the start.
+1,c1-11-p7,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-11-p7,clean-up,near-duplicate (cut 0.70),pass,avoid 0.63 (r180 Lunge Line); cycle 0.584,nearest 0.63 (r180 Lunge Line)
+1,c1-11-p7,clean-up judge,you decide,pass,,"Raise the top pole for height or add a ground line for trust, with different outcomes (too big too soon and he stops)."
+1,c1-11-p7,clean-up judge,it escalates,pass,,Being sent the other way round makes ground lines sit on the wrong side: a new rule.
+1,c1-11-p7,clean-up judge,late vs early,pass,,A second fence making a double with a stride-sized gap appears late.
+1,c1-11-p8,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-11-p8,clean-up,near-duplicate (cut 0.70),pass,avoid 0.563 (w215 Door Barricade); cycle 0.437,nearest 0.563 (w215 Door Barricade)
+1,c1-11-p8,clean-up judge,you decide,pass,,"Door order versus weight gives different outcomes (comes off right versus holds), per piece."
+1,c1-11-p8,clean-up judge,it escalates,pass,,The head lad changing the horse order is a new rule mid-play.
+1,c1-11-p8,clean-up judge,late vs early,pass,,A loose pony bumping you and snatching reins appears late.
+1,c1-12-p1,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-12-p1,clean-up,near-duplicate (cut 0.70),pass,avoid 0.596 (w808 Light Lines); cycle 0.385,nearest 0.596 (w808 Light Lines)
+1,c1-12-p1,clean-up judge,you decide,pass,,"Safe line versus giving two squares for a long chain are different outcomes, chosen each turn."
+1,c1-12-p1,clean-up judge,it escalates,pass,,"At three the heating clicks on, adding drying mist and fading lines: a new rule."
+1,c1-12-p1,clean-up judge,late vs early,pass,,Fat condensation drops that wipe lines are named as a late arrival.
+1,c1-12-p2,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-12-p2,clean-up,near-duplicate (cut 0.70),pass,avoid 0.507 (r631 Cake Guard); cycle 0.547,nearest 0.507 (r631 Cake Guard)
+1,c1-12-p2,clean-up judge,you decide,pass,,"Each tier you choose a fair cut or a bait cut with grey candles, with different outcomes."
+1,c1-12-p2,clean-up judge,it escalates,pass,,Curved cuts around single candles are a new ability from tier three.
+1,c1-12-p2,clean-up judge,late vs early,pass,,A giant forty-year candle on the bottom tier appears late.
+1,c1-12-p3,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-12-p3,clean-up,near-duplicate (cut 0.70),pass,avoid 0.37 (w590 Daylight Jars); cycle 0.343,nearest 0.37 (w590 Daylight Jars)
+1,c1-12-p3,clean-up judge,you decide,pass,,"Pull toward your year or lock away his favourite: different outcomes, repeated."
+1,c1-12-p3,clean-up judge,it escalates,pass,,Late husband walking in and pulling a year each turn is a new element.
+1,c1-12-p3,clean-up judge,late vs early,pass,,Future items dragging the lounge past today arrive late.
+1,c1-12-p4,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-12-p4,clean-up,near-duplicate (cut 0.70),pass,avoid 0.634 (p-shadow-hands Shadow Hands); cycle 0.395,nearest 0.634 (p-shadow-hands Shadow Hands)
+1,c1-12-p4,clean-up judge,you decide,pass,,Go big near the lamp and swallow everything versus stay small and safe.
+1,c1-12-p4,clean-up judge,it escalates,pass,,The moving lamp from round three rescales every shadow: a new rule.
+1,c1-12-p4,clean-up judge,late vs early,pass,,A rising moon casting a second pale shadow is named as late.
+1,c1-12-p5,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-12-p5,clean-up,near-duplicate (cut 0.70),pass,avoid 0.509 (w104 Hedgehog Bowling); cycle 0.472,nearest 0.509 (w104 Hedgehog Bowling)
+1,c1-12-p5,clean-up judge,you decide,pass,,"Close scores, wide herds the mouse toward your bowls: two options, different outcomes, every end."
+1,c1-12-p5,clean-up judge,it escalates,pass,,The cat on the carpet's edge is a new element that also scares the mouse.
+1,c1-12-p5,clean-up judge,late vs early,pass,,A hole in the skirting board opens late and scores nothing if the mouse escapes into it.
+1,c1-12-p6,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-12-p6,clean-up,near-duplicate (cut 0.70),pass,avoid 0.601 (x-domino-sky Domino Sky); cycle 0.398,nearest 0.601 (x-domino-sky Domino Sky)
+1,c1-12-p6,clean-up judge,you decide,pass,,"Lay toward your village or bend the opponent's end into the marsh, different outcomes, every turn."
+1,c1-12-p6,clean-up judge,it escalates,pass,,"Doubles make crossroads with three ends, a new rule."
+1,c1-12-p6,clean-up judge,late vs early,pass,,The river needing a six to bridge arrives late.
+1,c1-12-p7,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-12-p7,clean-up,near-duplicate (cut 0.70),pass,avoid 0.458 (r245 Bellhop); cycle 0.433,nearest 0.458 (r245 Bellhop)
+1,c1-12-p7,clean-up judge,you decide,pass,,"Spend a small item to save big ones, or end it now with a giant: different outcomes."
+1,c1-12-p7,clean-up judge,it escalates,pass,,Grandchild's photo adds a rule where smaller beats bigger.
+1,c1-12-p7,clean-up judge,late vs early,pass,,Live things such as a goose climbing out appear late.
+1,c1-12-p8,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-12-p8,clean-up,near-duplicate (cut 0.70),pass,avoid 0.477 (w981 Lava Spa); cycle 0.404,nearest 0.477 (w981 Lava Spa)
+1,c1-12-p8,clean-up judge,you decide,pass,,Keeping for warmth versus flicking early to flare in his lap have different outcomes.
+1,c1-12-p8,clean-up judge,it escalates,pass,,"At midnight the sun becomes a moon and holding it freezes, a rule flip."
+1,c1-12-p8,clean-up judge,late vs early,pass,,The night nurse's round with confiscation is new late.
+1,c1-13-p1,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-13-p1,clean-up,near-duplicate (cut 0.70),pass,avoid 0.573 (r190 Spider Drop); cycle 0.411,nearest 0.573 (r190 Spider Drop)
+1,c1-13-p1,clean-up judge,you decide,pass,,Swapping into a needed pair versus keeping yours to its hook have different outcomes.
+1,c1-13-p1,clean-up judge,it escalates,pass,,Stranger pairs like roller skates and two left shoes add new rules each night.
+1,c1-13-p1,clean-up judge,late vs early,pass,,A second barefoot visitor taking pairs from the rack comes late.
+1,c1-13-p2,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-13-p2,clean-up,near-duplicate (cut 0.70),pass,avoid 0.66 (w835 Shadow Cutting); cycle 0.469,nearest 0.66 (w835 Shadow Cutting)
+1,c1-13-p2,clean-up judge,you decide,pass,,Lamp ahead to see the way or toward the feet so the shadow falls away: different outcomes.
+1,c1-13-p2,clean-up judge,it escalates,pass,,Mirrors and a lit stove add new light sources and shadows.
+1,c1-13-p2,clean-up judge,late vs early,pass,,A wooden foot with its own candle is new late.
+1,c1-13-p3,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-13-p3,clean-up,near-duplicate (cut 0.70),pass,avoid 0.58 (w406 Giant's Steps); cycle 0.501,nearest 0.58 (w406 Giant's Steps)
+1,c1-13-p3,clean-up judge,you decide,pass,,Which step card to play: ground gained versus walking the pursuer (and yourself) into hazards.
+1,c1-13-p3,clean-up judge,it escalates,pass,,New glue and polish floors change how steps work.
+1,c1-13-p3,clean-up judge,late vs early,pass,,The pursuer starting to face you late inverts the mirroring.
+1,c1-13-p4,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-13-p4,clean-up,near-duplicate (cut 0.70),pass,avoid 0.517 (w885 Bed Bounce); cycle 0.655,nearest 0.517 (w885 Bed Bounce)
+1,c1-13-p4,clean-up judge,you decide,pass,,"Kick now, knocking it back but building its stairs, or climb on and keep the pile low: different outcomes."
+1,c1-13-p4,clean-up judge,it escalates,pass,,A rolling shop ladder it can also ride is a new element.
+1,c1-13-p4,clean-up judge,late vs early,pass,,It catching and hurling back the kicked boxes is new late.
+1,c1-13-p5,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-13-p5,clean-up,near-duplicate (cut 0.70),pass,avoid 0.554 (p-throw-your-hammer Throw your hammer); cycle 0.5,nearest 0.554 (p-throw-your-hammer Throw your hammer)
+1,c1-13-p5,clean-up judge,you decide,pass,,"Shelter by a nail (safe, fenced in) versus open ground to the edge, with different outcomes."
+1,c1-13-p5,clean-up judge,it escalates,pass,,The hammer starts an edge row that closes the gaps: a new behaviour.
+1,c1-13-p5,clean-up judge,late vs early,pass,,Wet glue patches that slow you appear only on late soles.
+1,c1-13-p6,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-13-p6,clean-up,near-duplicate (cut 0.70),pass,avoid 0.486 (w529 Ghost Bouncer); cycle 0.481,nearest 0.486 (w529 Ghost Bouncer)
+1,c1-13-p6,clean-up judge,you decide,pass,,"Leather, rubber or felt give different pay and chaser behaviour."
+1,c1-13-p6,clean-up judge,it escalates,pass,,Returning ghosts want heels and laces and run with everything fitted.
+1,c1-13-p6,clean-up judge,late vs early,pass,,High-heeled ghosts cutting across the ring come late.
+1,c1-13-p7,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-13-p7,clean-up,near-duplicate (cut 0.70),pass,avoid 0.522 (r794 Tourist Booth); cycle 0.602,nearest 0.522 (r794 Tourist Booth)
+1,c1-13-p7,clean-up judge,you decide,pass,,"Worn-in turn (fast, predictable) versus fresh turn (stiff, slow, unforeseen)."
+1,c1-13-p7,clean-up judge,it escalates,pass,,Swappable new pairs that wipe wear but stiffen turns add a new rule.
+1,c1-13-p7,clean-up judge,late vs early,pass,,A second reader waiting at never-turned spots joins late.
+1,c1-13-p8,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-13-p8,clean-up,near-duplicate (cut 0.70),pass,avoid 0.433 (r234 Bricklayer); cycle 0.516,nearest 0.433 (r234 Bricklayer)
+1,c1-13-p8,clean-up judge,you decide,pass,,Nearer-the-edge tilt versus gum-stranding tilt are different outcomes chosen each step.
+1,c1-13-p8,clean-up judge,it escalates,pass,,Hot pavement softens the gum so it crosses ridges it could not before: a new rule.
+1,c1-13-p8,clean-up judge,late vs early,pass,,Flooded puddles that float you and sink the gum appear in late streets.
+1,c1-14-p1,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-14-p1,clean-up,near-duplicate (cut 0.70),pass,avoid 0.589 (r98 Horse and Cart); cycle 0.557,nearest 0.589 (r98 Horse and Cart)
+1,c1-14-p1,clean-up judge,you decide,pass,,"Pretend (slow, free) or spend a nut (fast, herd comes) has different outcomes and recurs within the day."
+1,c1-14-p1,clean-up judge,it escalates,pass,,Bossy mare and electric tape are new elements.
+1,c1-14-p1,clean-up judge,late vs early,pass,,The old gelding with different rules arrives late.
+1,c1-14-p2,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-14-p2,clean-up,near-duplicate (cut 0.70),pass,avoid 0.537 (r180 Lunge Line); cycle 0.562,nearest 0.537 (r180 Lunge Line)
+1,c1-14-p2,clean-up judge,you decide,pass,,Squeeze again for certainty (limited to six) versus dig now on a guess.
+1,c1-14-p2,clean-up judge,it escalates,pass,,"New foot problems (bruises, nail tracks, double abscesses) add new rules for reading."
+1,c1-14-p2,clean-up judge,late vs early,pass,,The drama pony whose flinch misleads is named as late.
+1,c1-14-p3,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-14-p3,clean-up,near-duplicate (cut 0.70),pass,avoid 0.574 (r988 Farrier); cycle 0.473,nearest 0.574 (r988 Farrier)
+1,c1-14-p3,clean-up judge,you decide,pass,,"Aim high into fresh horn (strong, near the quick) or low by old holes (safe, may crumble): different outcomes."
+1,c1-14-p3,clean-up judge,it escalates,pass,,Cracks that run and horses that snatch the foot are new rules.
+1,c1-14-p3,clean-up judge,late vs early,pass,,A thin-walled racehorse with old broken nail stubs appears late in the day.
+1,c1-14-p4,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-14-p4,clean-up,near-duplicate (cut 0.70),pass,avoid 0.552 (p-gander Gander); cycle 0.544,nearest 0.552 (p-gander Gander)
+1,c1-14-p4,clean-up judge,you decide,pass,,Spending one of ten squirts versus working through the stamp or swish gives different outcomes.
+1,c1-14-p4,clean-up judge,it escalates,pass,,"Horseflies, a wasp and a spray-fearing horse are new elements."
+1,c1-14-p4,clean-up judge,late vs early,pass,,The last horse under a building storm with swarming flies and thunder is new late.
+1,c1-14-p5,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-14-p5,clean-up,near-duplicate (cut 0.70),pass,avoid 0.62 (r180 Lunge Line); cycle 0.697,nearest 0.62 (r180 Lunge Line)
+1,c1-14-p5,clean-up judge,you decide,pass,,"Shove upright (costs your back) vs drop the foot (wakes it, costs time): different outcomes, repeated per lean."
+1,c1-14-p5,clean-up judge,it escalates,pass,,"Later horses with new behaviours (rocking, nipping stablemate) add new elements."
+1,c1-14-p5,clean-up judge,late vs early,pass,,Late afternoon deep sleep with buckling knees and sinking weight is a new state not present at the start.
+1,c1-14-p6,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-14-p6,clean-up,near-duplicate (cut 0.70),pass,avoid 0.567 (r180 Lunge Line); cycle 0.665,nearest 0.567 (r180 Lunge Line)
+1,c1-14-p6,clean-up judge,you decide,pass,,"Wrench the boot out (slow, crowding) versus leave it (fast, lost) differ in outcome."
+1,c1-14-p6,clean-up judge,it escalates,pass,,Crowding horses and a latch needing a free hand are new.
+1,c1-14-p6,clean-up judge,late vs early,pass,,Ice skinned over the ruts in evening yards is new late.
+1,c1-14-p7,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-14-p7,clean-up,near-duplicate (cut 0.70),pass,avoid 0.587 (r988 Farrier); cycle 0.582,nearest 0.587 (r988 Farrier)
+1,c1-14-p7,clean-up judge,you decide,pass,,"Quick-release versus hard twine knot have different outcomes, chosen per horse."
+1,c1-14-p7,clean-up judge,it escalates,pass,,"A tractor, hay net and open gate are new elements."
+1,c1-14-p7,clean-up judge,late vs early,pass,,The escape-artist pony undoing knots appears late.
+1,c1-14-p8,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-14-p8,clean-up,near-duplicate (cut 0.70),pass,avoid 0.469 (x-guide-the-herd Guide the Herd); cycle 0.498,nearest 0.469 (x-guide-the-herd Guide the Herd)
+1,c1-14-p8,clean-up judge,you decide,pass,,"Feeding the barker or the patient dog has stated different consequences, repeated every nip."
+1,c1-14-p8,clean-up judge,it escalates,pass,,Fakes stop working after two uses and a thieving puppy arrives: new rule and element.
+1,c1-14-p8,clean-up judge,late vs early,pass,,The dieting spaniel who must get nothing appears only in late yards.
+1,c1-15-p1,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-15-p1,clean-up,near-duplicate (cut 0.70),pass,avoid 0.415 (r595 Hedgehog Hospital); cycle 0.305,nearest 0.415 (r595 Hedgehog Hospital)
+1,c1-15-p1,clean-up judge,you decide,pass,,"Cushion by small cages (fast, tempting) or by the old dog (safe, slow) differ."
+1,c1-15-p1,clean-up judge,it escalates,pass,,Each night adds a new patient with its own lure.
+1,c1-15-p1,clean-up judge,late vs early,pass,,The chasing puppy comes in late nights.
+1,c1-15-p2,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-15-p2,clean-up,near-duplicate (cut 0.70),pass,avoid 0.576 (r804 Zoo Rounds); cycle 0.455,nearest 0.576 (r804 Zoo Rounds)
+1,c1-15-p2,clean-up judge,you decide,pass,,"Front door (quick, seen) or back hatch (unseen, others wait hungry) differ."
+1,c1-15-p2,clean-up judge,it escalates,pass,,New patients with different senses are added.
+1,c1-15-p2,clean-up judge,late vs early,pass,,Hand-given pills requiring face-to-face care come late.
+1,c1-15-p3,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-15-p3,clean-up,near-duplicate (cut 0.70),pass,avoid 0.38 (r595 Hedgehog Hospital); cycle 0.429,nearest 0.38 (r595 Hedgehog Hospital)
+1,c1-15-p3,clean-up judge,you decide,pass,,"Food heals but speeds the ward; blanket slows spin but slows healing, chosen per kennel."
+1,c1-15-p3,clean-up judge,it escalates,pass,,New patient types each change the spin differently.
+1,c1-15-p3,clean-up judge,late vs early,pass,,A goat kid running the wrong way appears late.
+1,c1-15-p4,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-15-p4,clean-up,near-duplicate (cut 0.70),pass,avoid 0.533 (r686 Sunbeam Cat); cycle 0.482,nearest 0.533 (r686 Sunbeam Cat)
+1,c1-15-p4,clean-up judge,you decide,pass,,"Window side versus patch edge give different growth and shade outcomes, chosen per cat."
+1,c1-15-p4,clean-up judge,it escalates,pass,,Immovable fat cats as fixed shade and crossing clouds are new elements.
+1,c1-15-p4,clean-up judge,late vs early,pass,,Late-afternoon low sun with long shadows where even kittens shade each other is not there at the start.
+1,c1-15-p5,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-15-p5,clean-up,near-duplicate (cut 0.70),pass,avoid 0.439 (r595 Hedgehog Hospital); cycle 0.525,nearest 0.439 (r595 Hedgehog Hospital)
+1,c1-15-p5,clean-up judge,you decide,pass,,"Fast or slow kennel, and for whom, trade healing against age with different outcomes."
+1,c1-15-p5,clean-up judge,it escalates,pass,,Swapping speeds and the pregnant dog are new rules and elements.
+1,c1-15-p5,clean-up judge,late vs early,pass,,A backwards-running kennel appears late.
+1,c1-15-p6,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-15-p6,clean-up,near-duplicate (cut 0.70),pass,avoid 0.456 (r778 Rutting Stags); cycle 0.433,nearest 0.456 (r778 Rutting Stags)
+1,c1-15-p6,clean-up judge,you decide,pass,,"Snip (clear, fewer points) or let it branch (more points, may snag): different outcomes."
+1,c1-15-p6,clean-up judge,it escalates,pass,,"Hay net, lamp and fence wire fill the pen as new hazards."
+1,c1-15-p6,clean-up judge,late vs early,pass,,A second stag whose rack locks with the first appears late.
+1,c1-15-p7,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-15-p7,clean-up,near-duplicate (cut 0.70),pass,avoid 0.51 (r4 Puppy Class); cycle 0.54,nearest 0.51 (r4 Puppy Class)
+1,c1-15-p7,clean-up judge,you decide,pass,,Small now (safe) or let ripen for big (risky) differ in outcome.
+1,c1-15-p7,clean-up judge,it escalates,pass,,Branch snapping and gusts are new rules.
+1,c1-15-p7,clean-up judge,late vs early,pass,,Kittens that climb instead of dropping appear late.
+1,c1-15-p8,clean-up,form,pass,"word limits: name 2, one line 15, others 20","all fields filled, within the word limits"
+1,c1-15-p8,clean-up,near-duplicate (cut 0.70),pass,avoid 0.425 (r595 Hedgehog Hospital); cycle 0.466,nearest 0.425 (r595 Hedgehog Hospital)
+1,c1-15-p8,clean-up judge,you decide,pass,,"Due owner goes straight home, sickest heals but floats long before pickup: different outcomes."
+1,c1-15-p8,clean-up judge,it escalates,pass,,"Hamsters, bulldogs and swatting cats add new patient rules."
+1,c1-15-p8,clean-up judge,late vs early,pass,,The ceiling fan starting late is new.

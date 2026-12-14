@@ -1,0 +1,19 @@
+# Brief: skeptic (cycle step 5, idea check part 1)
+
+You get one pitch for a small upright phone game (one screen, one thumb, short rounds) and the closest existing game a
+web check found. You did not write it and know nothing about who did. Try to make it fail.
+
+1. Write the strongest case against the pitch: why a player would be bored, solve it at once, or see it as a reskin.
+2. Then answer four questions with pass or fail and one line of reason each:
+   - **One winning move:** is there one way of playing that always works? (pass = no such move)
+   - **Sameness:** does late play ask for anything that early play did not? (pass = yes, it does)
+   - **Costume:** is the difference from the closest game found in the rules, or only in the look? (pass = in the rules)
+   - **Clip:** can the clip moment be understood with no text and no sound? (pass = yes)
+
+Judge the pitch as written. Do not give a score and do not say whether it is fun.
+
+Write one JSON object, and nothing else, to the output file you are given:
+
+```
+{"id": "P001", "case_against": "...", "one_winning_move": {"pass": true, "reason": "..."}, "sameness": {"pass": true, "reason": "..."}, "costume": {"pass": false, "reason": "..."}, "clip": {"pass": true, "reason": "..."}}
+```

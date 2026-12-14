@@ -1,0 +1,54 @@
+You are a carer in a nursing home. You are not a game designer.
+Card: kind of play duelling; twist move let one rule change during play; source board game mechanisms (the BoardGameGeek list); premise impossible.
+Format: a small upright phone game, one screen, one thumb, short rounds.
+
+Step 1. List 15 one-line game ideas drawn from your own life and this card. After each, give the probability (0 to 1) that a typical AI assistant would also suggest it.
+Step 2. Strike the 5 ideas with the highest probability.
+Step 3. Rewrite the other 10 so they differ from each other and from these existing ideas:
+- Bingo Night: Call bingo for a hall of competitive grandmothers; too slow and they riot, too fast and they cheat.
+- Knock-Knock: Knock-Knock (an existing game; web check of Board up the cabin)
+- Paper Chase (hare and hounds): Children's hare and hounds game
+- Flocc: Flocc (an existing game; web check of Murmuration)
+- The Boy Who Cried Wolf (card game): Bluffing card game
+- Sheepdog World: Phone sheepdog game
+- Darkest Fear 2: Old phone game
+- Crossguard Bastion: Rejected as old-school, very simple app minigame.
+- Home Invader: Home Invader (an existing game; web check of Trap the house then be the bait)
+- Push Push Penguin: Board game where pushing others in first wins
+- Eternal Recurrence: Free RPG Maker; village destroyed each night; turn-based
+- Forest Cabin: Survive: Forest Cabin: Survive (an existing game; web check of Board up the cabin)
+- Home Between Us: Home Between Us (an existing game; web check of Trap the house then be the bait)
+- Facecards: Card game arranging things into faces
+- Fist Fight: A plain 1 vs 1 side-view fist fight against a computer opponent.
+- A Fixer Upper: Spreading-fungus house, jam game
+- Penguins Huddle Up: SmartGames board puzzle of a penguin huddle
+- Crab Crossing (board game): Red crabs cross a road past a sweeper, cars and ants
+- Conkers: Swing your conker on a string to smash your friend's, the old playground game.
+- Face Off: Jam game
+- Passerine (GMTK 2021): Passerine (GMTK 2021) (an existing game; web check of Murmuration)
+- Hermit Hustle: Card game of hermit crabs trading shells
+- Knight Brawl: Side view, buttons, flailing
+- Advent: A 24-door advent calendar game, a door a day.
+- Spoon Bend: Two mind-readers duel by bending each other's spoons; push with your mind and hold out against his.
+- Midnight Watcher: Village: Survival sim; day actions decide the night
+- The Thing: The Thing (an existing game; premise tradition of Station Six (false dog among sled dogs))
+- HAMMEROK: Phone game where thrown hammers return
+- Pea Knight: A knight the size of a pea must win a duel against a mouse to save the kitchen kingdom.
+- Color Block Jam: Color Block Jam (an existing game; hybrid-casual puzzle trend)
+Step 4. Write up the 8 most different ideas in this exact format, each field at most 20 words:
+Name:
+One line:
+You do:
+You decide:
+It escalates:
+Late vs early:
+Clip moment:
+
+Form rules for Step 4 (the studio's clean-up drops a write-up that breaks one):
+- Every field filled. Name: at most 2 words. One line: at most 15 words. Every other field: at most 20 words.
+- "You decide" names a choice between at least two options with different outcomes, made again and again during play. Pressing at the right moment is timing, not a decision.
+- "It escalates" adds a new element or rule, not only more speed.
+- "Late vs early" names something the player meets late in play that was not there at the start.
+- Original only: no names, characters or worlds from existing games, films or books.
+
+How to answer: write your whole answer, Steps 1 to 4, in plain text with the headings "## Step 1", "## Step 2", "## Step 3" and "## Step 4". In Step 4, give the 8 write-ups one after another, each starting with its "Name:" line, the seven field labels exactly as above, one field per line, a blank line between write-ups, nothing else in Step 4.

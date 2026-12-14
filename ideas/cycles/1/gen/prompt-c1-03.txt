@@ -1,0 +1,54 @@
+You are a snowplough driver. You are not a game designer.
+Card: kind of play catch and collect; twist move what helps you also helps the threat; source playground games; premise real-world.
+Format: a small upright phone game, one screen, one thumb, short rounds.
+
+Step 1. List 15 one-line game ideas drawn from your own life and this card. After each, give the probability (0 to 1) that a typical AI assistant would also suggest it.
+Step 2. Strike the 5 ideas with the highest probability.
+Step 3. Rewrite the other 10 so they differ from each other and from these existing ideas:
+- Something About a Snowball: Roll a growing snowball downhill
+- Rolling Snow: Growing snowball downhill
+- Avalanche (cyril-malec): Steer snowball, keep small, avoid destroying village
+- Snowball Duel: Duck behind your snow wall, pack a snowball, pop up and throw before your rival does.
+- SnowHeroes.io: Growing snowball downhill
+- Snowball Avalanche: Grow snowball to damage settlement
+- Avalanche Ball: Throw the snow giant's snowball from the peak; it grows into an avalanche, so aim it to bury the bandits' camp and not the village below.
+- Morph Racer: Your car turns into whatever the track needs: a boat off the cliff, a plane over the gorge, a sled on the snow.
+- Snowball Destroyer: Throw a snowball with a meter, steer it while it grows smashing objects
+- Snow Plough: Clear the town before the morning rush; your plough throws snow to the right, so every pass can bury a parked car or somebody's driveway.
+- Mower Racing: Race ride-on lawnmowers around a bumpy field at night.
+- Snow Body: You are snow: pile into a snowman to walk, burst into flakes to fly over the wall, gather again to fight.
+- Deadly Footprints: Top-down snow game, killer follows footprints; Steam 2025
+- Soapbox: Build a soapbox racer and race it down the hill; a loose wheel flies off on the first bend.
+- Supply Sled: Haul a sled of supplies to a snowed-in village; it drags uphill and runs away downhill.
+- Snowman Boxing: Snowmen box at the winter fair; every punch knocks snow off, until both are a pair of carrots.
+- Snow Globe Mayor: Run the little town inside a snow globe; every time someone picks up the globe, it's a disaster to clear up.
+- Backseat Drivers: Co-op navigating a driver (Steam)
+- Snowball Evolution: Yeti hurls a growing snowball (CrazyGames, Nov 2026)
+- Haunted Swing: A playground swing swings by itself at night; ride it and jump off at the top to reach the rooftops of the ghost town.
+- snowball effect: Roll down a mountain absorbing smaller prey
+- Rolling Wheel: Steer a rolling wheel through traffic
+- Sheepdog World: Phone sheepdog game
+- Tow Truck: Tow broken-down cars home; the car behind swings on its chain and hits whatever you turn too close to.
+- Bin Lorry: Drive a bin lorry down a narrow street; the side arm grabs whatever stands at the kerb, bins or garden gnomes, and early joggers get in the way.
+- Ferris wheel operator: Run a Ferris wheel: load and unload riders.
+- Tiller: Steer the back end of a long ladder truck while another driver steers the front; turn the wrong way and you jackknife.
+- ICED: Ice-fishing survival horror
+- Rogwheel: Ferris wheel game
+- Snowman Witness: A snowman saw the theft but is melting fast; ask him the right questions before he's a puddle.
+Step 4. Write up the 8 most different ideas in this exact format, each field at most 20 words:
+Name:
+One line:
+You do:
+You decide:
+It escalates:
+Late vs early:
+Clip moment:
+
+Form rules for Step 4 (the studio's clean-up drops a write-up that breaks one):
+- Every field filled. Name: at most 2 words. One line: at most 15 words. Every other field: at most 20 words.
+- "You decide" names a choice between at least two options with different outcomes, made again and again during play. Pressing at the right moment is timing, not a decision.
+- "It escalates" adds a new element or rule, not only more speed.
+- "Late vs early" names something the player meets late in play that was not there at the start.
+- Original only: no names, characters or worlds from existing games, films or books.
+
+How to answer: write your whole answer, Steps 1 to 4, in plain text with the headings "## Step 1", "## Step 2", "## Step 3" and "## Step 4". In Step 4, give the 8 write-ups one after another, each starting with its "Name:" line, the seven field labels exactly as above, one field per line, a blank line between write-ups, nothing else in Step 4.

@@ -1,0 +1,54 @@
+You are a shoe repairer. You are not a game designer.
+Card: kind of play chasing; twist move what helps you also helps the threat; source one rule changed in a classic game; premise impossible.
+Format: a small upright phone game, one screen, one thumb, short rounds.
+
+Step 1. List 15 one-line game ideas drawn from your own life and this card. After each, give the probability (0 to 1) that a typical AI assistant would also suggest it.
+Step 2. Strike the 5 ideas with the highest probability.
+Step 3. Rewrite the other 10 so they differ from each other and from these existing ideas:
+- Darkest Fear 2: Old phone game
+- HAMMEROK: Phone game where thrown hammers return
+- Deadly Footprints: Top-down snow game, killer follows footprints; Steam 2025
+- Paper Chase (hare and hounds): Children's hare and hounds game
+- Only Footsteps: Small jam game, not opened
+- Antarctica 88: First-person shooter with monsters (phone)
+- Sheepdog World: Phone sheepdog game
+- A Fixer Upper: Spreading-fungus house, jam game
+- Spooky Chase (2021): Platformer where things follow your path
+- Crossguard Bastion: Rejected as old-school, very simple app minigame.
+- Claw or Treat: Haunted claw arcade, small jam game
+- Plush Catch: Haunted claw arcade, small jam game
+- ELEVATOR: AVICI: First-person trapped-in-a-lift anomaly game
+- The Thing: The Thing (an existing game; premise tradition of Station Six (false dog among sled dogs))
+- Elevator Zero: First-person trapped-in-a-lift anomaly game
+- Alphornkriege: Jam game
+- Glass Slipper: Find whose foot fits the glass slipper in a long queue of hopefuls, all trying tricks to squeeze in.
+- Horror Arcade: Haunted claw arcade, small jam game
+- The Lift: First-person trapped-in-a-lift anomaly game
+- On Thin Ice (7DRL 2025): Turn-based jam game
+- Shopping Cart Pusher: Steam game announced
+- Echo Hunt: Things retrace your path, on iPhone
+- Flash (Jameno Games): First-person; camera flash is the only light
+- Conkers: Swing your conker on a string to smash your friend's, the old playground game.
+- Color Block Jam: Color Block Jam (an existing game; hybrid-casual puzzle trend)
+- Centipede Shoes: Fit a centipede with a hundred matching shoes before the big race; one odd shoe and it trips over itself.
+- Farrier: Shoe a nervous horse; every nail must go in at the right angle.
+- Eternal Recurrence: Free RPG Maker; village destroyed each night; turn-based
+- Snuffed Out: Snuffed Out (an existing game; web check of Candle thief)
+- Spoiled: Fridge mould spreads, an incremental jam game
+Step 4. Write up the 8 most different ideas in this exact format, each field at most 20 words:
+Name:
+One line:
+You do:
+You decide:
+It escalates:
+Late vs early:
+Clip moment:
+
+Form rules for Step 4 (the studio's clean-up drops a write-up that breaks one):
+- Every field filled. Name: at most 2 words. One line: at most 15 words. Every other field: at most 20 words.
+- "You decide" names a choice between at least two options with different outcomes, made again and again during play. Pressing at the right moment is timing, not a decision.
+- "It escalates" adds a new element or rule, not only more speed.
+- "Late vs early" names something the player meets late in play that was not there at the start.
+- Original only: no names, characters or worlds from existing games, films or books.
+
+How to answer: write your whole answer, Steps 1 to 4, in plain text with the headings "## Step 1", "## Step 2", "## Step 3" and "## Step 4". In Step 4, give the 8 write-ups one after another, each starting with its "Name:" line, the seven field labels exactly as above, one field per line, a blank line between write-ups, nothing else in Step 4.
