@@ -1,11 +1,24 @@
 # Idea loop: state
 
-**Cycle:** 2. **Current step:** 4, web checks: wave 1 done (54 of 108, blind ids P001-P060 minus gaps, in
-`cycles/2/checks/`), wave 2 = the 54 pitches of `cycles/2/judges/web/in-19.md` to `in-36.md`, waiting for a fresh
-shared search budget (one turn's 200 searches cover ~54 pitches at 3-4 each). A scheduled check-in continues the run.
-Done: steps 1-3 (15 cards; 120 pitches in `cycles/2/raw.jsonl`; clean-up kept 108: 1 form, 4 near-duplicates at 0.70,
-7 rule fails; 3 same-name renames flagged in cleanup.json). Cycle 1 is closed: all three toys killed
-(`cycles/1/results.md`); its web checks covered only 60 of 115 (corrected in the record).
+**PAUSED by Thomas (14 Dec 2026, 12:11, "pause").** Do nothing until he says to continue.
+
+**Cycle:** 2. **Current step:** 6 (picks chosen, `picks.md` NOT yet written). Resume point:
+- Steps 1-5 done and committed: 15 cards, 120 pitches, 108 clean, all 108 web-checked (719 games added to the
+  avoid list), skeptic kept 30 of 108 (the new second-best question bites hard), 165 blind pairs judged in both
+  orders (28 judge files, all in), pairs-out run: 106 of 165 agreed.
+- Ranking (share of agreed wins): Drift Probe c2-10-p2 0.818, Chipper Tangle c2-03-p8 0.700, Chalk Road c2-05-p3
+  0.692, Sapling Saw 0.538, Gull Scraps 0.500, ... (full table in `cycles/2/idea-check.md`).
+- Picks (decided, not yet logged): 1. **Drift Probe** c2-10-p2/P034 (seeking), 2. **Chipper Tangle** c2-03-p8/P032
+  (shape-shift and merge; Chalk Road skipped only if same kind — it is "acting", but plan takes top 2 by rank that
+  differ in kind, and the top 2 already differ, so Chalk Road is passed over), wildcard **Soap Foam** c2-15-p7/P111
+  (exerting, 0.429), drawn random.Random(11002).choice(sorted 28 rest).
+- Next when resumed: write `cycles/2/picks.md` (cycle-1 format: pitch block + skeptic risk + closest game), log picks
+  in judgments.csv (idea check: pick rows), avoid_build refresh (cycle-picked/cycle-kept), commit; then the deep web
+  re-check of the 3 picks (carry note from cycle 1), then step 7 (build briefs + 3 builders), step 8 (gameplay
+  check), 9-11.
+- Note: all three picks carry a skeptic one-winning-move FAIL (one fail = kept; 2+ = drop). The builder briefs must
+  name that risk first, as cycle 1 did.
+
 
 How a cycle is run with the scripts (judges are fresh contexts that read `ideas/briefs/*.md`):
 1. `tools/ideas/deal.py N --write`; avoid samples and prompts as in `cycles/1/gen/prompt-*.txt` (the plan's prompt plus

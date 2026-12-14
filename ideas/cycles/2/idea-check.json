@@ -278,7 +278,23 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 9,
+   "wins": 2,
+   "agreed": 6,
+   "personas": [
+    "a bicycle courier",
+    "a carpenter",
+    "a chimney sweep",
+    "a dairy farmer",
+    "a grandmother who knits",
+    "a ski-lift operator",
+    "a supermarket cashier",
+    "a tree surgeon"
+   ],
+   "share": 0.222
+  }
  },
  "c2-14-p4": {
   "blind": "P011",
@@ -361,7 +377,25 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 14,
+   "wins": 3,
+   "agreed": 6,
+   "personas": [
+    "a bicycle courier",
+    "a campsite warden",
+    "a carer in a nursing home",
+    "a carpenter",
+    "a dairy farmer",
+    "a primary-school teacher",
+    "a ski-lift operator",
+    "a supermarket cashier",
+    "a tram driver",
+    "a tree surgeon"
+   ],
+   "share": 0.214
+  }
  },
  "c2-03-p3": {
   "blind": "P015",
@@ -640,7 +674,24 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 11,
+   "wins": 2,
+   "agreed": 9,
+   "personas": [
+    "a bicycle courier",
+    "a campsite warden",
+    "a carer in a nursing home",
+    "a chimney sweep",
+    "a dairy farmer",
+    "a ski-lift operator",
+    "a supermarket cashier",
+    "a window cleaner",
+    "an ice-cream van driver"
+   ],
+   "share": 0.182
+  }
  },
  "c2-07-p8": {
   "blind": "P028",
@@ -780,7 +831,23 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 10,
+   "wins": 7,
+   "agreed": 7,
+   "personas": [
+    "a bicycle courier",
+    "a campsite warden",
+    "a carer in a nursing home",
+    "a grandmother who knits",
+    "a primary-school teacher",
+    "a ski-lift operator",
+    "a supermarket cashier",
+    "a window cleaner"
+   ],
+   "share": 0.7
+  }
  },
  "c2-12-p8": {
   "blind": "P033",
@@ -835,7 +902,22 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 11,
+   "wins": 9,
+   "agreed": 9,
+   "personas": [
+    "a campsite warden",
+    "a carer in a nursing home",
+    "a carpenter",
+    "a chimney sweep",
+    "a dairy farmer",
+    "a primary-school teacher",
+    "a tree surgeon"
+   ],
+   "share": 0.818
+  }
  },
  "c2-13-p2": {
   "blind": "P035",
@@ -862,7 +944,23 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 10,
+   "wins": 5,
+   "agreed": 6,
+   "personas": [
+    "a bicycle courier",
+    "a campsite warden",
+    "a carer in a nursing home",
+    "a carpenter",
+    "a dairy farmer",
+    "a grandmother who knits",
+    "a supermarket cashier",
+    "an ice-cream van driver"
+   ],
+   "share": 0.5
+  }
  },
  "c2-14-p2": {
   "blind": "P036",
@@ -947,7 +1045,24 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 14,
+   "wins": 7,
+   "agreed": 10,
+   "personas": [
+    "a bicycle courier",
+    "a campsite warden",
+    "a carer in a nursing home",
+    "a carpenter",
+    "a chimney sweep",
+    "a ski-lift operator",
+    "a supermarket cashier",
+    "a tram driver",
+    "an ice-cream van driver"
+   ],
+   "share": 0.5
+  }
  },
  "c2-14-p7": {
   "blind": "P039",
@@ -974,7 +1089,23 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 12,
+   "wins": 2,
+   "agreed": 6,
+   "personas": [
+    "a carer in a nursing home",
+    "a carpenter",
+    "a chimney sweep",
+    "a primary-school teacher",
+    "a supermarket cashier",
+    "a tree surgeon",
+    "a window cleaner",
+    "an ice-cream van driver"
+   ],
+   "share": 0.167
+  }
  },
  "c2-07-p1": {
   "blind": "P040",
@@ -1029,7 +1160,21 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 11,
+   "wins": 2,
+   "agreed": 5,
+   "personas": [
+    "a grandmother who knits",
+    "a primary-school teacher",
+    "a ski-lift operator",
+    "a tram driver",
+    "a tree surgeon",
+    "a window cleaner"
+   ],
+   "share": 0.182
+  }
  },
  "c2-13-p4": {
   "blind": "P043",
@@ -1056,7 +1201,23 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 10,
+   "wins": 2,
+   "agreed": 9,
+   "personas": [
+    "a carpenter",
+    "a chimney sweep",
+    "a grandmother who knits",
+    "a primary-school teacher",
+    "a ski-lift operator",
+    "a supermarket cashier",
+    "a tram driver",
+    "a tree surgeon"
+   ],
+   "share": 0.2
+  }
  },
  "c2-03-p1": {
   "blind": "P044",
@@ -1139,7 +1300,23 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 9,
+   "wins": 3,
+   "agreed": 5,
+   "personas": [
+    "a bicycle courier",
+    "a carer in a nursing home",
+    "a carpenter",
+    "a chimney sweep",
+    "a dairy farmer",
+    "a primary-school teacher",
+    "a tram driver",
+    "an ice-cream van driver"
+   ],
+   "share": 0.333
+  }
  },
  "c2-10-p7": {
   "blind": "P047",
@@ -1166,7 +1343,23 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 12,
+   "wins": 4,
+   "agreed": 7,
+   "personas": [
+    "a bicycle courier",
+    "a campsite warden",
+    "a carer in a nursing home",
+    "a dairy farmer",
+    "a primary-school teacher",
+    "a supermarket cashier",
+    "a tree surgeon",
+    "a window cleaner"
+   ],
+   "share": 0.333
+  }
  },
  "c2-13-p1": {
   "blind": "P048",
@@ -1221,7 +1414,23 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 10,
+   "wins": 2,
+   "agreed": 7,
+   "personas": [
+    "a bicycle courier",
+    "a carer in a nursing home",
+    "a carpenter",
+    "a primary-school teacher",
+    "a ski-lift operator",
+    "a supermarket cashier",
+    "a tram driver",
+    "a tree surgeon"
+   ],
+   "share": 0.2
+  }
  },
  "c2-06-p6": {
   "blind": "P051",
@@ -1248,7 +1457,21 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 10,
+   "wins": 1,
+   "agreed": 4,
+   "personas": [
+    "a bicycle courier",
+    "a carpenter",
+    "a grandmother who knits",
+    "a ski-lift operator",
+    "a supermarket cashier",
+    "a tree surgeon"
+   ],
+   "share": 0.1
+  }
  },
  "c2-05-p5": {
   "blind": "P052",
@@ -1332,7 +1555,24 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 12,
+   "wins": 5,
+   "agreed": 9,
+   "personas": [
+    "a bicycle courier",
+    "a carpenter",
+    "a dairy farmer",
+    "a grandmother who knits",
+    "a primary-school teacher",
+    "a ski-lift operator",
+    "a supermarket cashier",
+    "a tram driver",
+    "a tree surgeon"
+   ],
+   "share": 0.417
+  }
  },
  "c2-12-p6": {
   "blind": "P055",
@@ -1726,7 +1966,23 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 11,
+   "wins": 1,
+   "agreed": 8,
+   "personas": [
+    "a bicycle courier",
+    "a campsite warden",
+    "a carer in a nursing home",
+    "a carpenter",
+    "a chimney sweep",
+    "a dairy farmer",
+    "a supermarket cashier",
+    "a tram driver"
+   ],
+   "share": 0.091
+  }
  },
  "c2-11-p1": {
   "blind": "P070",
@@ -1865,7 +2121,21 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 10,
+   "wins": 4,
+   "agreed": 6,
+   "personas": [
+    "a carer in a nursing home",
+    "a chimney sweep",
+    "a primary-school teacher",
+    "a ski-lift operator",
+    "a window cleaner",
+    "an ice-cream van driver"
+   ],
+   "share": 0.4
+  }
  },
  "c2-15-p1": {
   "blind": "P075",
@@ -1977,7 +2247,23 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 11,
+   "wins": 3,
+   "agreed": 4,
+   "personas": [
+    "a bicycle courier",
+    "a campsite warden",
+    "a chimney sweep",
+    "a dairy farmer",
+    "a grandmother who knits",
+    "a tram driver",
+    "a tree surgeon",
+    "an ice-cream van driver"
+   ],
+   "share": 0.273
+  }
  },
  "c2-09-p4": {
   "blind": "P079",
@@ -2032,7 +2318,24 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 10,
+   "wins": 5,
+   "agreed": 7,
+   "personas": [
+    "a campsite warden",
+    "a dairy farmer",
+    "a grandmother who knits",
+    "a primary-school teacher",
+    "a ski-lift operator",
+    "a supermarket cashier",
+    "a tree surgeon",
+    "a window cleaner",
+    "an ice-cream van driver"
+   ],
+   "share": 0.5
+  }
  },
  "c2-11-p6": {
   "blind": "P081",
@@ -2059,7 +2362,23 @@
   "fails": [
    "costume"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 12,
+   "wins": 2,
+   "agreed": 9,
+   "personas": [
+    "a carer in a nursing home",
+    "a carpenter",
+    "a chimney sweep",
+    "a dairy farmer",
+    "a grandmother who knits",
+    "a ski-lift operator",
+    "a tram driver",
+    "a tree surgeon"
+   ],
+   "share": 0.167
+  }
  },
  "c2-02-p7": {
   "blind": "P082",
@@ -2227,7 +2546,24 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 13,
+   "wins": 0,
+   "agreed": 9,
+   "personas": [
+    "a bicycle courier",
+    "a campsite warden",
+    "a chimney sweep",
+    "a dairy farmer",
+    "a grandmother who knits",
+    "a primary-school teacher",
+    "a tree surgeon",
+    "a window cleaner",
+    "an ice-cream van driver"
+   ],
+   "share": 0.0
+  }
  },
  "c2-06-p4": {
   "blind": "P090",
@@ -2282,7 +2618,23 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 12,
+   "wins": 3,
+   "agreed": 8,
+   "personas": [
+    "a carpenter",
+    "a dairy farmer",
+    "a grandmother who knits",
+    "a primary-school teacher",
+    "a tram driver",
+    "a tree surgeon",
+    "a window cleaner",
+    "an ice-cream van driver"
+   ],
+   "share": 0.25
+  }
  },
  "c2-03-p5": {
   "blind": "P093",
@@ -2365,7 +2717,24 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 11,
+   "wins": 5,
+   "agreed": 6,
+   "personas": [
+    "a dairy farmer",
+    "a grandmother who knits",
+    "a primary-school teacher",
+    "a ski-lift operator",
+    "a supermarket cashier",
+    "a tram driver",
+    "a tree surgeon",
+    "a window cleaner",
+    "an ice-cream van driver"
+   ],
+   "share": 0.455
+  }
  },
  "c2-02-p3": {
   "blind": "P096",
@@ -2476,7 +2845,23 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 10,
+   "wins": 2,
+   "agreed": 6,
+   "personas": [
+    "a bicycle courier",
+    "a campsite warden",
+    "a carpenter",
+    "a dairy farmer",
+    "a ski-lift operator",
+    "a supermarket cashier",
+    "a tram driver",
+    "an ice-cream van driver"
+   ],
+   "share": 0.2
+  }
  },
  "c2-11-p3": {
   "blind": "P100",
@@ -2615,7 +3000,22 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 13,
+   "wins": 7,
+   "agreed": 10,
+   "personas": [
+    "a bicycle courier",
+    "a campsite warden",
+    "a carer in a nursing home",
+    "a chimney sweep",
+    "a grandmother who knits",
+    "a supermarket cashier",
+    "a window cleaner"
+   ],
+   "share": 0.538
+  }
  },
  "c2-14-p5": {
   "blind": "P105",
@@ -2782,7 +3182,22 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 7,
+   "wins": 3,
+   "agreed": 6,
+   "personas": [
+    "a carpenter",
+    "a chimney sweep",
+    "a grandmother who knits",
+    "a ski-lift operator",
+    "a supermarket cashier",
+    "a tram driver",
+    "a tree surgeon"
+   ],
+   "share": 0.429
+  }
  },
  "c2-10-p4": {
   "blind": "P112",
@@ -2837,7 +3252,25 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 12,
+   "wins": 3,
+   "agreed": 6,
+   "personas": [
+    "a campsite warden",
+    "a carer in a nursing home",
+    "a carpenter",
+    "a chimney sweep",
+    "a grandmother who knits",
+    "a supermarket cashier",
+    "a tram driver",
+    "a tree surgeon",
+    "a window cleaner",
+    "an ice-cream van driver"
+   ],
+   "share": 0.25
+  }
  },
  "c2-15-p4": {
   "blind": "P115",
@@ -2892,7 +3325,22 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 10,
+   "wins": 3,
+   "agreed": 5,
+   "personas": [
+    "a chimney sweep",
+    "a dairy farmer",
+    "a grandmother who knits",
+    "a primary-school teacher",
+    "a supermarket cashier",
+    "a tram driver",
+    "an ice-cream van driver"
+   ],
+   "share": 0.3
+  }
  },
  "c2-05-p3": {
   "blind": "P117",
@@ -2919,7 +3367,24 @@
   "fails": [
    "costume"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 13,
+   "wins": 9,
+   "agreed": 10,
+   "personas": [
+    "a bicycle courier",
+    "a campsite warden",
+    "a carer in a nursing home",
+    "a dairy farmer",
+    "a primary-school teacher",
+    "a ski-lift operator",
+    "a tram driver",
+    "a window cleaner",
+    "an ice-cream van driver"
+   ],
+   "share": 0.692
+  }
  },
  "c2-04-p6": {
   "blind": "P118",
@@ -3000,6 +3465,21 @@
    }
   },
   "fails": [],
-  "verdict": "keep"
+  "verdict": "keep",
+  "comparison": {
+   "comparisons": 10,
+   "wins": 0,
+   "agreed": 7,
+   "personas": [
+    "a bicycle courier",
+    "a carer in a nursing home",
+    "a carpenter",
+    "a primary-school teacher",
+    "a ski-lift operator",
+    "a supermarket cashier",
+    "a window cleaner"
+   ],
+   "share": 0.0
+  }
  }
 }
