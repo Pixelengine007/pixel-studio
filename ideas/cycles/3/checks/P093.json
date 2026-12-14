@@ -1,0 +1,18 @@
+{"id": "P093", "name": "Ice Hop",
+ "descriptions": {"premise": "hopscotch on frozen pavement carrying a tall stack of parcels", "rule": "tap to hop between squares while leaning to steady a wobbling stack; slippery vs grippy landings", "genre": "balance / tap-to-hop arcade"},
+ "searches": ["hopscotch carrying stack of parcels balance game ice pavement", "balance stack of boxes while hopping tap game stacking carry", "hop tiles carrying tower of boxes lean to balance mobile game slippery ice", "waiter balancing tray tower hopping game itch.io wobble stack delivery", "(further planned searches skipped: shared web search budget ran out)"],
+ "closest": [
+  {"name": "Waiter Tray", "link": "https://chastri-games.itch.io/waiter-tray", "core_rule": "balance a tray by placing objects so the golden bottle does not fall", "look": "3D Unity", "same_rule": false, "same_look": false},
+  {"name": "Box Balance", "link": "https://clickfire-games.itch.io/box-balance", "core_rule": "place boxes on a pallet without tipping them", "look": "Unity physics, not described", "same_rule": false, "same_look": false},
+  {"name": "Frosty Stack", "link": "https://apps.apple.com/ug/app/frosty-stack/id6449588083", "core_rule": "tap to stack ice blocks into a tall balanced tower", "look": "not described", "same_rule": false, "same_look": false}],
+ "case_against": "Carrying a wobbling stack while moving (waiter and tray games, Woozy Waiter, Serving Jack, Stable Pay) is an established genre, and tile-hopping tap games (Tile Hopper, Hop) are common. Both halves exist separately. I found no game combining hopscotch tile hopping with a lean-to-steady stack and ice. Only 4 searches were run before the budget ran out, so this is thin.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Waiter Tray", "link": "https://chastri-games.itch.io/waiter-tray", "how_ours_differs": "Waiter Tray is about placing objects to balance a static tray; ours is a hopping route game where jump style trades sway against grip and the stack bends while you travel."},
+ "games_found": [
+  {"name": "Waiter Tray", "link": "https://chastri-games.itch.io/waiter-tray", "one_line_rule": "balance a tray by placing bottles and glasses"},
+  {"name": "Box Balance", "link": "https://clickfire-games.itch.io/box-balance", "one_line_rule": "place heavy and light boxes on a pallet without tipping"},
+  {"name": "Frosty Stack", "link": "https://apps.apple.com/ug/app/frosty-stack/id6449588083", "one_line_rule": "tap to stack ice blocks into a balanced tower"},
+  {"name": "Tile Hopper", "link": "https://apps.apple.com/us/app/id1438687402?l=en-us", "one_line_rule": "hop between tiles on a path"},
+  {"name": "Woozy Waiter", "link": "https://www.indiedb.com/games/woozy-waiter", "one_line_rule": "waiter balancing carried items"},
+  {"name": "Ice Hoppers", "link": "https://casualgamerevolution.com/node/3188", "one_line_rule": "dexterity game of guiding penguins across ice"}]}

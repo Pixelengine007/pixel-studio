@@ -1,0 +1,16 @@
+{"id": "P116", "name": "Cockle Flats",
+ "descriptions": {"premise": "gather cockles on mudflats before the tide returns", "rule": "collect while a rising hazard cuts paths; heavier load means slower return, drop load to run faster", "genre": "push-your-luck collect-and-return survival"},
+ "searches": ["cockle picking mudflats tide game", "collect before tide comes in game carry weight run back beach itch.io", "wadlopen mudflat walking game tide rising gullies", "game chased by tide while collecting shells mobile tide timer run back to shore", "YouTube indie game cockle mudflat tide bucket heavy slow"],
+ "closest": [
+  {"name": "The tide: catches the shells", "link": "https://venturon.itch.io/the-tide", "core_rule": "move around rocks to shelter from currents while collecting shellfish with grandmother; don't get swept away", "look": "HTML5 platformer, not described", "same_rule": false, "same_look": false},
+  {"name": "Shiny Shores", "link": "https://ayucinna.itch.io/shiny-shores", "core_rule": "collect treasures on a beach and avoid waves until the tide comes in at 5 minutes", "look": "3D, cute, cozy", "same_rule": false, "same_look": false},
+  {"name": "What the Tide Brought In", "link": "https://mobster-lobster-games.itch.io/what-the-tide-brought-in", "core_rule": "metal-detecting interactive fiction at a beach", "look": "not described", "same_rule": false, "same_look": false}],
+ "case_against": "Collect-before-tide jam games exist (The tide, Shiny Shores) with the same premise shape. A player could say it is Shiny Shores in 2D. Neither found has the weight trade-off (dump load to run faster), gullies that cut off paths or the cockle-specific setting.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "The tide: catches the shells", "link": "https://venturon.itch.io/the-tide", "how_ours_differs": "Same collect-shellfish-against-the-tide setting; ours is a push-your-luck weight decision with a return route cut by gullies, theirs is sheltering behind rocks."},
+ "games_found": [
+  {"name": "The tide: catches the shells", "link": "https://venturon.itch.io/the-tide", "one_line_rule": "shelter behind rocks while gathering shellfish"},
+  {"name": "Shiny Shores", "link": "https://ayucinna.itch.io/shiny-shores", "one_line_rule": "collect beach treasure before waves and the tide"},
+  {"name": "What the Tide Brought In", "link": "https://mobster-lobster-games.itch.io/what-the-tide-brought-in", "one_line_rule": "metal-detect a beach, narrative"},
+  {"name": "Tidelands", "link": "https://elschorscho.itch.io/tidelands", "one_line_rule": "tide-themed itch game, not opened"}]}

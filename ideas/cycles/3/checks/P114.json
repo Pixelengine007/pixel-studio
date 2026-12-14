@@ -1,0 +1,17 @@
+{"id": "P114", "name": "Pond Seesaw",
+ "descriptions": {"premise": "arm-wrestle a pond spirit across a seesaw over water", "rule": "hold to push, slide thumb to shift weight along a plank; leaning in gives force but risks tipping; moving pivot", "genre": "physics balance duel"},
+ "searches": ["arm wrestling seesaw game lean weight balance pond", "itch.io arm wrestling game shift weight plank balance", "seesaw physics game mobile tip opponent into water", "Steam game arm wrestling physics balance body weight lean", "Google Play arm wrestling game tilt balance opponent pond frog"],
+ "closest": [
+  {"name": "Seesaw Eject", "link": "https://apps.apple.com/us/app/id1551561154", "core_rule": "control weight falling on a seesaw to eject an object to a position", "look": "not described", "same_rule": false, "same_look": false},
+  {"name": "Don't Fall Off", "link": "https://nickthien.itch.io/dontfalloff", "core_rule": "tilt a seesaw to keep a ball balanced; game ends if it falls", "look": "simple circle shapes", "same_rule": false, "same_look": false},
+  {"name": "Arm Wrestling Reborn", "link": "https://store.steampowered.com/app/1765020/Arm_Wrestling_Reborn", "core_rule": "button-mash power to pin opponent", "look": "3D simulation", "same_rule": false, "same_look": false}],
+ "case_against": "Seesaw balance games and arm-wrestling games both exist, many on mobile (Seesaw Eject, Don't Fall Off, Arm Wrestling! apps). A player could say it is a seesaw balance game with an arm-wrestling skin. But none found combine a head-to-head arm push with weight-shifting along a plank as the central trade-off, and the arm-wrestling games are masher or timing games.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Seesaw Eject", "link": "https://apps.apple.com/us/app/id1551561154", "how_ours_differs": "Seesaw physics exists, but there you drop weights to launch an object; ours is a duel where lean versus arm force is the decision, against an opponent, with a shifting pivot."},
+ "games_found": [
+  {"name": "Seesaw Eject", "link": "https://apps.apple.com/us/app/id1551561154", "one_line_rule": "weight on a seesaw ejects an object"},
+  {"name": "Don't Fall Off", "link": "https://nickthien.itch.io/dontfalloff", "one_line_rule": "tilt seesaw to keep ball on"},
+  {"name": "Arm Wrestling Reborn", "link": "https://store.steampowered.com/app/1765020/Arm_Wrestling_Reborn", "one_line_rule": "mash keys to pin opponent"},
+  {"name": "Weighted Seesaw", "link": "https://gamepix.com/play/weighted-seesaw", "one_line_rule": "balance weights on a seesaw"},
+  {"name": "Arm Wrestling!", "link": "https://apps.apple.com/gb/app/arm-wrestling/id1503382880", "one_line_rule": "mobile arm wrestling"}]}

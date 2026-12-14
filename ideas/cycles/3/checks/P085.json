@@ -1,0 +1,18 @@
+{"id": "P085", "name": "Cap Wearer",
+ "descriptions": {"premise": "mushroom you pick becomes your hat and grants its power", "rule": "tap to pick pickups that change your stats in a duel; rival can knock off your hat, dropped hat can be picked up by either", "genre": "1v1 duel / hat-collecting brawler with swap-in power-ups"},
+ "searches": ["game pick mushrooms become your hat power duel", "itch.io mushroom hat game wear picked mushroom as hat gives ability", "knock hat off rival duel game pickups hats different weights speed", "game jam mushroom hat swap powers arena 1v1", "Steam game wear mushroom cap hat each mushroom grants different ability fighting", "Poki OR CrazyGames hat game catch falling hat duel mushrooms"],
+ "closest": [
+  {"name": "Hats Off", "link": "https://mattisdr.itch.io/hats-off", "core_rule": "Shoot rivals to knock their hats off, pick fallen hats up and stack them; special hats give small abilities; too many hats slows you", "look": "Cowboy town, couch multiplayer", "same_rule": false, "same_look": false},
+  {"name": "King of the Hat", "link": "https://store.steampowered.com/app/837350", "core_rule": "Your hat is weapon and life; throw it, and if someone jumps on it you die", "look": "Cartoony pixel party platformer", "same_rule": false, "same_look": false},
+  {"name": "Capspore", "link": "https://clamshell64.itch.io/capspore/devlog/253849/capspore-demo-v01-released", "core_rule": "Player is a mushroom collecting hats and using their abilities", "look": "Small indie demo, mushroom character", "same_rule": false, "same_look": false},
+  {"name": "Shroomwars", "link": "https://ollives.itch.io/shroomwars", "core_rule": "2-player local PvP with mushroom characters; mechanics not described", "look": "Mushroom characters and props", "same_rule": false, "same_look": false}],
+ "case_against": "Hats Off already has hats that give abilities, knocking them off a rival, picking up the dropped hat and a weight-slows-you tradeoff, and Capspore combines mushrooms with hat powers. The idea is a recombination of those parts. Not found: a game where the picked mushroom itself becomes the hat, replacing the previous one, in a 1v1 duel with rooted dropped hats and poison hats.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Hats Off", "link": "https://mattisdr.itch.io/hats-off", "how_ours_differs": "Hats Off is a shooter where hats stack and abilities are small extras. Ours is a one-hat-at-a-time swap: each pick replaces your power and changes how you duel (heavy vs light), with dropped hats rooting in place for either player, and poison hats late. Overlap is real (hat knock-off, hat powers), so the swap-one-hat decision and mushroom premise are what is new."},
+ "games_found": [
+  {"name": "Hats Off", "link": "https://mattisdr.itch.io/hats-off", "one_line_rule": "Shoot rivals' hats off and stack them; special hats give abilities"},
+  {"name": "King of the Hat", "link": "https://store.steampowered.com/app/837350", "one_line_rule": "Throw your hat as weapon; jump on a hat to kill its owner"},
+  {"name": "Capspore", "link": "https://clamshell64.itch.io/capspore/devlog/253849/capspore-demo-v01-released", "one_line_rule": "Mushroom player collects hats and uses their abilities"},
+  {"name": "Shroomwars", "link": "https://ollives.itch.io/shroomwars", "one_line_rule": "2-player local mushroom PvP"},
+  {"name": "Hatrocity", "link": "https://jenkgames.itch.io/hatrocity", "one_line_rule": "Hat-themed game seen in search; rule not checked"}]}

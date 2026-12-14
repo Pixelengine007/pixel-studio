@@ -1,0 +1,18 @@
+{"id": "P091", "name": "Cellar Rats",
+ "descriptions": {"premise": "Butcher's cellar raided by rats; baits come out of your own stock.", "rule": "Place traps, choose bait that trades reliability against your own stock/money; a learning enemy defeats bait.", "genre": "Trap-placement tower defense / shop-defense"},
+ "searches": ["rat trap bait game choose bait tap floor set trap cellar rats tower defense", "butcher shop rats traps bait game itch.io", "Steam game rats bait traps shop stock tower defense butcher OR bakery OR cheese", "rats chew food stock game traps bait sausage cheese roguelike shopkeeper defend (not run: search budget exhausted)"],
+ "closest": [
+  {"name": "RatTrap TD", "link": "https://hecklerspirit.itch.io/rattrap-td", "core_rule": "Defend a grain silo from 14 waves of rats by buying cats and traps (snap trap, poison); click to buy and upgrade; no bait.", "look": "praised graphics, cartoony", "same_rule": false, "same_look": false},
+  {"name": "Protect My Cheese", "link": "https://store.steampowered.com/app/2027130/Protect My Cheese", "core_rule": "Cats defend a cheese stash from rat waves; no bait or trap mechanic on the page.", "look": "cartoony voxel 3D top-down", "same_rule": false, "same_look": false},
+  {"name": "rat trap", "link": "https://regb.itch.io/rat-trap", "core_rule": "Listing only, not opened.", "look": "unknown", "same_rule": false, "same_look": false}],
+ "case_against": "Rat defence tower-defence with traps is common (RatTrap TD, Protect My Cheese, Ratropolis), and shop-stock defence is a normal resource framing. A player would say it is a trap tower defense with rats. I did not find a game where bait quality is chosen per trap from your own shop stock against a bait-licking rat; searches were cut short by a search budget limit.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "RatTrap TD", "link": "https://hecklerspirit.itch.io/rattrap-td", "how_ours_differs": "RatTrap TD buys cats and traps with money in waves; ours places traps by tap and picks bait that costs your own stock, with an enemy that cleans bait without being caught and rats that damage stock."},
+ "games_found": [
+  {"name": "RatTrap TD", "link": "https://hecklerspirit.itch.io/rattrap-td", "one_line_rule": "Buy cats and traps to defend grain from rat waves."},
+  {"name": "Protect My Cheese", "link": "https://store.steampowered.com/app/2027130/Protect My Cheese", "one_line_rule": "Cat tower defense guarding cheese."},
+  {"name": "Ratropolis", "link": "https://store.steampowered.com/app/1108370/Ratropolis/", "one_line_rule": "Rat city card-based tower defense (listing only)."},
+  {"name": "rat trap", "link": "https://regb.itch.io/rat-trap", "one_line_rule": "Rat trap game (listing only)."},
+  {"name": "rat raid", "link": "https://jonathanpetris.itch.io/rat-raid", "one_line_rule": "Rat raid game (listing only)."},
+  {"name": "Ratcatcher", "link": "https://ibgoge.itch.io/ratcatcher", "one_line_rule": "Rat catching game (listing only)."}]}

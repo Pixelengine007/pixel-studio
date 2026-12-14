@@ -1,0 +1,17 @@
+{"id": "P102", "name": "Radio Hush",
+ "descriptions": {"premise": "a launderette/queue where a sock thief hides under the radio", "rule": "slide a volume dial trading crowd calm (loud) against hearing footsteps (quiet), tap to accuse suspects", "genre": "audio-trade-off deduction / watch-and-accuse"},
+ "searches": ["game volume dial radio hides thief sound stealth supermarket queue", "itch.io laundrette sock thief game find thief by listening footsteps", "game loud music masks noise calms crowd quiet lets you hear suspect deduction", "game radio volume knob thief footsteps hear laundromat OR shop OR queue itch.io Ludum Dare", "(fetched) Sock Stealers itch.io", "(fetched) Sock Thief itch.io", "(fetched) Unheard PC Gamer"],
+ "searches_note": "Only 4 distinct searches plus 3 page opens; store sites, Flashpoint and YouTube not searched by name. Results were mostly unrelated itch forum posts.",
+ "closest": [
+  {"name": "Sock Stealers", "link": "https://kaed-e.itch.io/sock-stealers", "core_rule": "Hold space to reach for socks, avoid being caught (red light green light style)", "look": "Not described", "same_rule": false, "same_look": false},
+  {"name": "Where do all the missing socks go? (Sock Thief)", "link": "https://lanyard.itch.io/sock-thief", "core_rule": "Play a critter sneaking to steal socks without being seen", "look": "Low-poly cute 3D", "same_rule": false, "same_look": false},
+  {"name": "Unheard", "link": "https://www.pcgamer.com/au/this-new-detective-game-is-all-about-listening-to-solve-mysteries", "core_rule": "Solve crimes using only audio, scrubbing a timeline and pinning notes", "look": "Barebones floorplan", "same_rule": false, "same_look": false}],
+ "case_against": "Sock-theft games and listening-based detective games both exist, so a player might say it is Sock Stealers plus Unheard.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Sock Stealers", "link": "https://kaed-e.itch.io/sock-stealers", "how_ours_differs": "Sock Stealers makes you the thief; in ours you are the watcher using a volume dial that trades crowd mood against audible clues. No game with a volume-dial masking trade-off was found, though the search was shallow."},
+ "games_found": [
+  {"name": "Sock Stealers", "link": "https://kaed-e.itch.io/sock-stealers", "one_line_rule": "Reach for socks without being caught"},
+  {"name": "Where do all the missing socks go?", "link": "https://lanyard.itch.io/sock-thief", "one_line_rule": "Stealth: steal every sock unseen"},
+  {"name": "Unheard", "link": "https://www.pcgamer.com/au/this-new-detective-game-is-all-about-listening-to-solve-mysteries", "one_line_rule": "Detective game played purely by listening"},
+  {"name": "The Missing Sock", "link": "https://railkill.itch.io/the-missing-sock", "one_line_rule": "Missing sock game (listing only, not opened)"}]}

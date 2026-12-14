@@ -1,0 +1,19 @@
+{"id": "P096", "name": "Spin Off",
+ "descriptions": {"premise": "a beekeeper and apprentice uncapping and spinning honey frames in a shed against the show clock", "rule": "swipe to uncap or spin, tap to swap which of two workers you control; balance extractor load against speed", "genre": "time-management / two-character juggling (Overcooked-like)"},
+ "searches": ["beekeeping game honey extractor uncapping frames", "itch.io honey extraction game switch between two characters apprentice", "Overcooked-style two chefs swap control tap game beekeeper honey show", "Poki OR CrazyGames honey bee extractor game spin honey"],
+ "closest": [
+  {"name": "Beekeeping Simulator", "link": "https://charles-martinelli.itch.io/beekeeping-simulator", "core_rule": "Bees make nectar into honey; click to fill the extractor and press space to use it, then fill honey pots for clients", "look": "2D, nature theme", "same_rule": false, "same_look": false},
+  {"name": "Two Bee or not Two Bee", "link": "https://oogieflip98.itch.io/two-bee-or-not-two-bee", "core_rule": "You and a buddy bring flowers to a hive to make honey for customers, Overcooked-like, local co-op", "look": "Unity HTML5", "same_rule": false, "same_look": false},
+  {"name": "HoneyWorks", "link": "https://www.crazygames.com/de/game/honeyworks", "core_rule": "Not opened; honey-themed browser game", "look": "unknown", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Strongest case: honey-extraction mini-loops exist (Beekeeping Simulator has an extractor and honey pots) and the Overcooked-style two-worker handoff is well-trodden, with a beekeeper co-op jam game. None found pairs a swap-which-worker control with an unbalanced-extractor mechanic. Note: the search budget ran out after 4 searches, far below the 10-17 the brief asks for; no app-store or YouTube searches were run, and the swap rule was not searched with other phrasings. Treat 'no exact match' as weak evidence.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Two Bee or not Two Bee", "link": "https://oogieflip98.itch.io/two-bee-or-not-two-bee", "how_ours_differs": "That is a two-player co-op honey-delivery game; Spin Off is solo, you swap between two workers by tap, and the decisions come from extractor load balance and a walking extractor."},
+ "games_found": [
+  {"name": "Beekeeping Simulator", "link": "https://charles-martinelli.itch.io/beekeeping-simulator", "one_line_rule": "Manage hives and fill an extractor to sell honey pots"},
+  {"name": "Two Bee or not Two Bee", "link": "https://oogieflip98.itch.io/two-bee-or-not-two-bee", "one_line_rule": "Two-player Overcooked-like bee honey game"},
+  {"name": "HoneyWorks", "link": "https://www.crazygames.com/de/game/honeyworks", "one_line_rule": "Honey browser game on CrazyGames (not opened)"},
+  {"name": "Apico", "link": "https://wiki.apico.buzz/wiki/Extractor", "one_line_rule": "Beekeeping sim with an extractor machine (wiki page only)"},
+  {"name": "KeyWe", "link": "https://www.destructoid.com/reviews/review-keywe-co-op-kiwi-mailroom-game/", "one_line_rule": "Co-op bird mailroom puzzle with two characters"}
+ ]}

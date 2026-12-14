@@ -1,0 +1,19 @@
+{"id": "P109", "name": "Last Rope",
+ "descriptions": {"premise": "museum dinosaur skeleton walks after closing and you lasso it", "rule": "flick to throw a lasso; every throw shortens a finite rope; choose which bone to catch (skull slows, leg stops turning)", "genre": "arcade lasso / chase-capture"},
+ "searches": ["lasso game dinosaur skeleton museum night throw rope", "game limited rope lasso throw shortens each throw catch monster", "museum night game skeleton walks after closing capture rope Steam OR itch", "lasso physics game mobile flick throw lasso catch legs rope length", "skeleton lasso game T-rex skeleton escaped museum lasso it YouTube gameplay", "fetch: Messozoic itch page", "fetch: Rope Wrangle App Store", "fetch: Night at the Museum itch (brownrisdgames)", "fetch: Dino Museum gamepix", "further searches blocked by the shared search budget; fewer than the 10 to 17 the brief expects"],
+ "closest": [
+  {"name": "Rope Wrangle", "link": "https://apps.apple.com/gr/app/rope-wrangle/id6741803071", "core_rule": "Spin lasso and trap targets across levels (cowboy/rodeo)", "look": "cartoon, cowboy theme", "same_rule": false, "same_look": false},
+  {"name": "Lasso Hero", "link": "https://apps.apple.com/gr/app/lasso-hero/id6443624923", "core_rule": "Lasso game on iOS (details not opened)", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "Messozoic", "link": "https://ratherbefishing.itch.io/messozoic", "core_rule": "First-person fossil collecting to assemble dinosaur skeletons", "look": "stylized desert canyon 3D", "same_rule": false, "same_look": false},
+  {"name": "Night at the Museum (brownrisdgames)", "link": "https://brownrisdgames.itch.io/night-at-the-museum", "core_rule": "Necromancer collects bones before undead guard catches you", "look": "not described", "same_rule": false, "same_look": false}],
+ "case_against": "Lasso-and-trap mobile games exist (Rope Wrangle, Lasso Hero, Rope Throw), and museum-at-night skeleton games exist, so both halves are known. But I found no game combining a walking dinosaur skeleton with a finite, shrinking rope where each throw is spent and the choice of which bone to catch changes its behaviour. The rope-shrinks-per-throw economy and body-part targeting are the twist; I could not confirm details of Rope Wrangle or Lasso Hero gameplay beyond store blurbs.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Rope Wrangle", "link": "https://apps.apple.com/gr/app/rope-wrangle/id6741803071", "how_ours_differs": "Generic lasso-and-trap levels with a cowboy theme; ours has one big walking skeleton, a rope that shrinks with every throw (hit or miss) and a choice of which bone to catch, which changes how the skeleton moves, in a museum night setting."},
+ "games_found": [
+  {"name": "Rope Wrangle", "link": "https://apps.apple.com/gr/app/rope-wrangle/id6741803071", "one_line_rule": "Spin a lasso to trap targets (cowboy theme)."},
+  {"name": "Lasso Hero", "link": "https://apps.apple.com/gr/app/lasso-hero/id6443624923", "one_line_rule": "Lasso-themed mobile game (not opened)."},
+  {"name": "Rope Throw", "link": "https://apps.apple.com/us/app/rope-throw/id1522361428?uo=4", "one_line_rule": "Rope-throwing mobile game (not opened)."},
+  {"name": "Messozoic", "link": "https://ratherbefishing.itch.io/messozoic", "one_line_rule": "Collect fossil parts to assemble dinosaur skeletons."},
+  {"name": "Night at the Museum (necromancer)", "link": "https://brownrisdgames.itch.io/night-at-the-museum", "one_line_rule": "Collect bones before the undead guard catches you."},
+  {"name": "Dino Museum", "link": "https://www.gamepix.com/play/dino-museum", "one_line_rule": "Dig bones and assemble skeletons for a museum."}]}

@@ -1,0 +1,18 @@
+{"id": "P077", "name": "Gust Pages",
+ "descriptions": {"premise": "chasing newspaper pages blown by wind and pinning them under bricks", "rule": "drag-run to catch moving items, tap to pin a pile; wind direction changes; greed risks losing the stack", "genre": "chase-and-collect arcade with risk/reward"},
+ "searches": ["game wind blows newspaper pages chase and pin with bricks", "catch blowing papers game paperboy wind scattered pages collect", "Poki CrazyGames pin papers wind game leaves flying paper blowing catch", "tap to pin papers under rock gust wind mobile game stack blown away arcade"],
+ "closest": [
+  {"name": "Paperboy: Time to Collect", "link": "https://ludum-dare.foon.uk/games/58/416074", "core_rule": "Ride a bike and collect newspapers with a net, reverse paperboy.", "look": "simple code-drawn style", "same_rule": false, "same_look": false},
+  {"name": "Paper Picnic Balance Challenge", "link": "https://sevenspilledbeans.itch.io/paper-picnic-balance-challenge", "core_rule": "Blow away storms with gusts to keep paper balanced.", "look": "2D, table with kids' heads", "same_rule": false, "same_look": false},
+  {"name": "Leaf Cleanup Simulator", "link": "https://www.crazygames.com/game/leaf-cleanup-simulator", "core_rule": "Rake or blow leaves, collect and bin them.", "look": "autumn yard 2D", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Chasing and collecting scattered items is a very old loop (leaf collection, Paperboy variants, Ludum Dare entries about collecting newspapers). The pin-with-brick stack-and-risk and shifting wind are not seen in the ones opened, but the base catch rule is familiar. Search yielded mostly irrelevant results.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Paperboy: Time to Collect", "link": "https://ludum-dare.foon.uk/games/58/416074", "how_ours_differs": "That one is bike riding with a net to catch papers; ours is on foot, with wind direction, pinning piles under bricks and a stack-at-risk choice."},
+ "games_found": [
+  {"name": "Paperboy: Time to Collect", "link": "https://ludum-dare.foon.uk/games/58/416074", "one_line_rule": "Collect newspapers with a net while biking."},
+  {"name": "Paper Picnic Balance Challenge", "link": "https://sevenspilledbeans.itch.io/paper-picnic-balance-challenge", "one_line_rule": "Blow gusts to keep a paper balanced."},
+  {"name": "Leaf Cleanup Simulator", "link": "https://www.crazygames.com/game/leaf-cleanup-simulator", "one_line_rule": "Rake and collect leaves to clean a yard."},
+  {"name": "Breaking News Frenzy", "link": "https://positive-impact-games.itch.io/breaking-news-frenzy", "one_line_rule": "Brick breaker revealing news articles."}
+ ]}

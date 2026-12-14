@@ -1,0 +1,18 @@
+{"id": "P084", "name": "Boil Over",
+ "descriptions": {"premise": "a train whose engine is a soup pot; boarding passengers add ingredients and stir", "rule": "hold to keep a lid down and build pressure/speed, release to vent; choose which passengers' ingredients to accept", "genre": "pressure-management / one-button hold-release with resource choice"},
+ "searches": ["soup pot engine game hold lid steam pressure vehicle ingredients passengers", "pressure cooker steam release hold to build pressure game itch.io boil over", "game cooking pot is the engine of a train add ingredients to go faster", "Poki CrazyGames hold to build pressure release to vent steam keep pressure in green zone"],
+ "closest": [
+  {"name": "Keep the Pressure", "link": "https://bloham.itch.io/keep-the-pressure", "core_rule": "keep a valve's pressure stable for 2 minutes with buttons and switches; one-button", "look": "not described", "same_rule": false, "same_look": false},
+  {"name": "Train Snacks", "link": "https://llucart.itch.io/train-snacks/devlog/156601/devlog-5-week-56-7-cooking-is-now-operational", "core_rule": "turn-based combat; ingredient groups define actions", "look": "not described", "same_rule": false, "same_look": false},
+  {"name": "Choo Choo Kitchen (LD54)", "link": "https://ludum-dare.foon.uk/games/54/371861", "core_rule": "lay track so food trains pass through processing stations", "look": "not described", "same_rule": false, "same_look": false}],
+ "case_against": "Strongest case: pressure-valve hold/vent games are abundant (Keep the Pressure, Pressure Balance, Pressure Valve Madness) and train-plus-cooking jam games exist (Train Snacks, Choo Choo Kitchen, Loco Motion). The hold-to-build, release-to-vent control is a common pattern. But none found makes the cooking pot the train's engine with passengers' ingredients changing the boil, so the premise combination and the take-or-leave-passenger decision appear new; the core hold/release control itself is generic.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Keep the Pressure", "link": "https://bloham.itch.io/keep-the-pressure", "how_ours_differs": "Generic pressure upkeep with switches; ours ties pressure to forward speed and adds the choice of which passengers' ingredients (steady vs rushing) to take on, so decisions are about the boil's character, not just the gauge. The base hold/release control is the common part."},
+ "games_found": [
+  {"name": "Keep the Pressure", "link": "https://bloham.itch.io/keep-the-pressure", "one_line_rule": "Keep a valve's pressure stable for two minutes using buttons."},
+  {"name": "Pressure Balance", "link": "https://tkellaway.itch.io/pressure-balance", "one_line_rule": "Pressure-balancing game (title only seen in search results)."},
+  {"name": "Pressure valve madness", "link": "https://invadium.itch.io/pressure-valve-madness", "one_line_rule": "Valve-pressure management game (title only seen in search results)."},
+  {"name": "Train Snacks", "link": "https://llucart.itch.io/train-snacks/devlog/156601/devlog-5-week-56-7-cooking-is-now-operational", "one_line_rule": "Cook ingredients that define actions in turn-based combat on a train."},
+  {"name": "Choo Choo Kitchen (LD54)", "link": "https://ludum-dare.foon.uk/games/54/371861", "one_line_rule": "Lay track so trains carry food through stations."},
+  {"name": "Loco Motion", "link": "https://kimpeters.itch.io/loco-motion", "one_line_rule": "Serve food on a swaying train without spilling."}]}

@@ -1,0 +1,19 @@
+{"id": "P095", "name": "Spark Line",
+ "descriptions": {"premise": "a tram whose electric sparks chase it along the wire and light dark lampposts", "rule": "slide a speed lever; followers behind you catch up when you slow; brake at a lamp to hand over sparks, spend them now or save for a bigger lamp", "genre": "one-thumb arcade / light puzzle with a trailing tail (snake-like)"},
+ "searches": ["game tram sparks wire feed lampposts light up street", "itch.io tram game electricity chasing sparks overhead wire lamps", "game control speed lever train followers behind catch up when you slow down deliver to lights", "lamplighter game light up the city street lamps mobile puzzle", "Steam game deliver electricity to buildings tram pantograph arcade lights up city", "game where trail of followers chases your vehicle, slow down to drop them off at targets, snake-like tail"],
+ "closest": [
+  {"name": "ElectriCity", "link": "https://tulenvaki.itch.io/electricity", "core_rule": "Walk a city electrician and turn grid nodes to repair the power grid and relight the city before dusk", "look": "low-poly 3D, day-night cycle", "same_rule": false, "same_look": false},
+  {"name": "Electrain", "link": "https://ninesliced.itch.io/electrain", "core_rule": "Connect generators to a robot's body to move a train and defend it from bomb monsters", "look": "Kenney sprites, Godot", "same_rule": false, "same_look": false},
+  {"name": "SnakeyBus", "link": "https://store.steampowered.com/app/1012560", "core_rule": "Drive a bus that grows longer as it picks up passengers, snake-style, avoiding crashes", "look": "3D low-poly", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Strongest case: lamp-lighting and electricity-grid games exist (ElectriCity, Lamplighter titles, Lights Mania), and trailing-follower driving exists (SnakeyBus, snake-likes). Neither combines a speed lever where slowing lets pursuers catch you with spending them as a resource on lamps. Note: the search budget ran out after 6 searches, below the 10-17 the brief asks for, so the absence of an exact match is weaker evidence than normal; no store (Google Play, App Store, Poki, CrazyGames) or YouTube search was run for this pitch, and the three closest were judged largely from search listings plus two page fetches.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "ElectriCity", "link": "https://tulenvaki.itch.io/electricity", "how_ours_differs": "ElectriCity is a walking grid-repair puzzle in 3D; Spark Line is a one-lever speed game where your own slowing lets a tail of sparks catch up and you choose which lamp to spend them on."},
+ "games_found": [
+  {"name": "ElectriCity", "link": "https://tulenvaki.itch.io/electricity", "one_line_rule": "Electrician rotates grid nodes to relight a city before dusk"},
+  {"name": "Electrain", "link": "https://ninesliced.itch.io/electrain", "one_line_rule": "Power a train with generators while shooting bomb monsters"},
+  {"name": "SnakeyBus", "link": "https://store.steampowered.com/app/1012560", "one_line_rule": "Drive a bus that grows into a snake of passengers"},
+  {"name": "Lamplighter (hiddenoceangames)", "link": "https://hiddenoceangames.itch.io/lamplighter", "one_line_rule": "Lamplighter-themed game (not opened; rule unverified)"},
+  {"name": "Lights Mania", "link": "https://apps.apple.com/tw/app/lights-mania/id6472644729", "one_line_rule": "Mobile lights puzzle (not opened; rule unverified)"}
+ ]}

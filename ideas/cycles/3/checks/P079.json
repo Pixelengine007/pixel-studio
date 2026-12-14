@@ -1,0 +1,18 @@
+{"id": "P079", "name": "Starter Engine",
+ "descriptions": {"premise": "a living sourdough starter powers a train and swallows carriages if overfed", "rule": "tap to feed a growth resource for speed, swipe to cool it; overfeeding spreads it, a second rival culture competes for the same scoops", "genre": "resource-balancing management / arcade juggling"},
+ "searches": ["game sourdough starter train overfeed dough swallows carriages", "itch.io sourdough starter game feed growing dough", "game train fuel resource that grows out of control feed it too much steam locomotive management", "Steam game bread dough monster growing train bakery on rails", "game blob dough takes over train carriages wagons fight growth Ludum Dare", "mobile game sourdough starter pet feed temperature keep alive App Store", "game rising bread dough pushing out of train windows", "crazygames poki train game feed engine throw coal tap swipe window", "game two competing yeast cultures fight for flour"],
+ "closest": [
+  {"name": "Sourdough Starter Simulator (LD46)", "link": "https://kchodorow.itch.io/sourdough-starter-simulator", "core_rule": "keep a sourdough starter happy so it matures (Keep it alive jam)", "look": "browser Phaser, simple", "same_rule": false, "same_look": false},
+  {"name": "D'ough! (jam version)", "link": "https://daring-owl-studios.itch.io/dough-jam-version", "core_rule": "point-and-click: keep a sloth's sourdough starter alive by pouring water etc.", "look": "point-and-click art", "same_rule": false, "same_look": false},
+  {"name": "Murdertrain", "link": "https://teamon.itch.io/murdertrain", "core_rule": "jam game on a train (found by train/blob search, not opened; not the same mechanic as far as seen)", "look": "unknown", "same_rule": false, "same_look": false}],
+ "case_against": "Starter-care games exist (Sourdough Starter Simulator, D'ough!, Your Very Own Rising Pet, Feed your starter, many App Store trackers), and 'feed a thing that powers a vehicle, overfeed and it runs away' is the old stoke-the-boiler / Coal Burnout shape. But no result combined the starter with a train, nor a second competing culture; existing starter games are about keeping it alive, not about it becoming the hazard. NOTE: web search budget ran out mid-task, so only about 9 queries were run for this pitch (fewer than the 10 to 17 the brief expects), and only two pages were opened.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Sourdough Starter Simulator", "link": "https://kchodorow.itch.io/sourdough-starter-simulator", "how_ours_differs": "That game is a gentle care sim about keeping a starter alive; ours makes the starter the engine and the threat, balancing speed against it spreading through carriages, with a rival second starter late."},
+ "games_found": [
+  {"name": "Sourdough Starter Simulator", "link": "https://kchodorow.itch.io/sourdough-starter-simulator", "one_line_rule": "keep a starter happy until it matures"},
+  {"name": "D'ough! (jam version)", "link": "https://daring-owl-studios.itch.io/dough-jam-version", "one_line_rule": "click to tend a sloth's sourdough starter"},
+  {"name": "Sourdough starter kit", "link": "https://edearth.itch.io/ld46-sourdough-starter-kit", "one_line_rule": "LD46 starter-keeping game"},
+  {"name": "Your Very Own Rising Pet", "link": "https://jenicopolis.itch.io/your-very-own-rising-pet", "one_line_rule": "raise a dough pet"},
+  {"name": "feed your starter", "link": "https://papabirb.itch.io/feed-your-starter", "one_line_rule": "feed a starter"},
+  {"name": "Coal Burnout", "link": "https://apps.apple.com/gb/app/coal-burnout/id1200548201", "one_line_rule": "train/coal themed mobile game (not opened)"}]}

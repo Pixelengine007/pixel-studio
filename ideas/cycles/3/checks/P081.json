@@ -1,0 +1,17 @@
+{"id": "P081", "name": "Swing Doors",
+ "descriptions": {"premise": "holding a hospital ward's swing doors against the dark while trolleys need to come through", "rule": "hold doors shut with a thumb, release to let allies pass while the pushing dark seeps in; second doors behind you, lamps push dark back only while doors are open", "genre": "hold-the-door survival / tension management horror"},
+ "searches": ["hospital ward swing doors hold shut darkness horror game", "itch.io hold the door closed against darkness game doors open let through", "game hold door shut monsters pushing from other side opening lets allies through Steam hospital", "Global Game Jam hold the door against the dark shadows push door"],
+ "closest": [
+  {"name": "dont let them in", "link": "https://tbleazy.itch.io/dont-let-them-in", "core_rule": "keep 'them' out by not opening the door; walk to the door being knocked on and read a symbol", "look": "top-down game with mobile joystick", "same_rule": false, "same_look": false},
+  {"name": "hospital survive the night", "link": "https://crazygames.com/game/hospital-survive-the-night", "core_rule": "hospital horror survival (found by search, not opened)", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "Horror Hospital / hospitaldoors", "link": "https://crystiano.itch.io/hospitaldoors", "core_rule": "find 7 keys and escape a hospital, avoid roaming monsters", "look": "3D", "same_rule": false, "same_look": false}],
+ "case_against": "Hold-the-door and keep-them-out games exist (dont let them in, Shut, Hollow), and hospital horror is crowded. The nearest, dont let them in, shares the keep-the-door-closed goal. None found uses a held thumb as the door itself, nor the trade-off of opening to admit allies while letting dark in. NOTE: web search budget ran out mid-task, so only about 4 queries were run for this pitch (far fewer than the brief's 10 to 17), only three pages opened; a Steam or Poki search for a thumb-held door was not done, so confidence is moderate.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "dont let them in", "link": "https://tbleazy.itch.io/dont-let-them-in", "how_ours_differs": "That game is walking to the right knocked door and not opening; ours is a held-release timing balance between letting a trolley through and letting darkness in."},
+ "games_found": [
+  {"name": "dont let them in", "link": "https://tbleazy.itch.io/dont-let-them-in", "one_line_rule": "keep them out by not opening the right door"},
+  {"name": "Shut", "link": "https://nenad2d.itch.io/shut", "one_line_rule": "door-themed downloadable game (not opened)"},
+  {"name": "hospitaldoors", "link": "https://crystiano.itch.io/hospitaldoors", "one_line_rule": "find 7 keys in a hospital, avoid monsters"},
+  {"name": "hospital survive the night", "link": "https://crazygames.com/game/hospital-survive-the-night", "one_line_rule": "hospital horror survival on CrazyGames (not opened)"},
+  {"name": "Night Shift: WARD 6", "link": "https://slothcube-studios.itch.io/night-shift-ward-6", "one_line_rule": "hospital night-shift horror (not opened)"}]}

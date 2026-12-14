@@ -1,0 +1,19 @@
+{"id": "P110", "name": "Drip Home",
+ "descriptions": {"premise": "carry a dripping ice cream home through a park while wasps follow the drips", "rule": "steer a walker; speed makes drips, drips attract pursuers; lick to stop drips at a score cost; shade and a dog escalate", "genre": "thumb-steered trail-avoidance / endless carry game"},
+ "searches": ["ice cream cone dripping game wasps follow drips walk park", "game carry ice cream cone without dropping scoop balance mobile", "game leave trail drips behind you enemies follow your trail wasps ants steer thumb", "Ice Cream Disaster game walk ice cream cone melting", "wasps chase ice cream game dripping Ludum Dare OR Game Jam summer park", "fetch: Reach Before Melt itch page", "fetch: Ice Cream Trip App Store", "fetch: It is too hot to fight, have a lolly itch page", "fetch: icedrip itch (failed to load)", "further searches blocked by the shared search budget; fewer than the 10 to 17 the brief expects"],
+ "closest": [
+  {"name": "Ice Cream Trip", "link": "https://apps.apple.com/au/app/ice-cream-trip/id1474692006", "core_rule": "One-touch: keep a soft ice cream balanced on its cone while dangers fall on it", "look": "cheerful summery squishy", "same_rule": false, "same_look": false},
+  {"name": "Reach Before Melt", "link": "https://okbykdev.itch.io/reach-before-melt", "core_rule": "Walk to a big ice cream before you (an ice cream) melt in sun or rain", "look": "3D, WASD, not described", "same_rule": false, "same_look": false},
+  {"name": "Ice Cream Disaster", "link": "https://toucharcade.com/games/ice-cream-disaster", "core_rule": "Ice cream cone themed iOS game (details not opened)", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "icedrip", "link": "https://fluffysheferd.itch.io/icedrip", "core_rule": "Page failed to load; title suggests dripping ice cream", "look": "unknown", "same_rule": false, "same_look": false}],
+ "case_against": "Ice cream carrying and melting is a well-trodden theme (Ice Cream Trip, Reach Before Melt, Ice Cream Disaster, Mario Coney Island/Ice-Cream Lean minigames). A drip trail that pursuers follow is also a known mechanic (ant and trail games). Nothing found combines your own drip trail as the pursuer lure with the speed vs lick tradeoff and wasps, but I could not open icedrip, whose title is close, so the risk of a nearer jam game remains.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Ice Cream Trip", "link": "https://apps.apple.com/au/app/ice-cream-trip/id1474692006", "how_ours_differs": "Ice Cream Trip is about balancing the scoop against falling hazards; ours steers a walker whose own drips make a trail wasps and a dog follow, with a lick-versus-run decision. Unverified: the icedrip itch page could not be read."},
+ "games_found": [
+  {"name": "Ice Cream Trip", "link": "https://apps.apple.com/au/app/ice-cream-trip/id1474692006", "one_line_rule": "Keep soft ice cream balanced on the cone while hazards fall."},
+  {"name": "Reach Before Melt", "link": "https://okbykdev.itch.io/reach-before-melt", "one_line_rule": "Walk to the big ice cream before sun and rain melt you."},
+  {"name": "Ice Cream Disaster", "link": "https://toucharcade.com/games/ice-cream-disaster", "one_line_rule": "Ice cream themed iOS game (not opened)."},
+  {"name": "icedrip", "link": "https://fluffysheferd.itch.io/icedrip", "one_line_rule": "Unknown (page did not load)."},
+  {"name": "It is too hot to fight, have a lolly", "link": "https://nbgamer.itch.io/it-is-too-hot-ot-fight-have-a-lolly", "one_line_rule": "Deliver ice cream to slimes as the day heats up."},
+  {"name": "Ice-Cream Lean", "link": "https://www.mariowiki.com/Ice-Cream_Lean", "one_line_rule": "Mario minigame about balancing ice cream."}]}

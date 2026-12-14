@@ -1,0 +1,17 @@
+{"id": "P083", "name": "Guest Driver",
+ "descriptions": {"premise": "at each station a different waiting passenger takes the train's controls and drives their own way", "rule": "choose which passenger drives (each with a driving style and trade-off), then tap to calm shaking carriages so cargo like china and soup survives", "genre": "choose-a-driver passenger management / fragile-cargo balancing"},
+ "searches": ["train game each station choose passenger to drive the train", "itch.io train passengers fragile cargo carriages tilt spill soup tap to steady", "game train conductor passengers take turns driving train different driving styles delivery", "mobile game train soup sloshing dining car passengers speed"],
+ "closest": [
+  {"name": "Passerby", "link": "https://aaronjnc.itch.io/passerby", "core_rule": "run a train between worlds, choosing which passengers to pick up at each station by payment, happiness and traits, to pay a toll at level end", "look": "fantasy top-down", "same_rule": false, "same_look": false},
+  {"name": "Train Tilt (LD49)", "link": "https://retroindiejosh.itch.io/train-tilt", "core_rule": "deliver cargo on an unstable train, balancing weight for speed and throwing crates off; platformer controls", "look": "wonky, not described", "same_rule": false, "same_look": false},
+  {"name": "Loco Motion", "link": "https://kimpeters.itch.io/loco-motion", "core_rule": "serve snacks and meals to train customers without spilling while the train sways; WASD movement", "look": "2D/3D", "same_rule": false, "same_look": false}],
+ "case_against": "Strongest case: passenger-selection at stations exists (Passerby), and keeping things from spilling on a swaying train exists (Loco Motion, Train Tilt). Someone could call it a mashup. But in those the player never hands control of the vehicle to the passenger, so the central decision (who drives and how that style trades time against cargo) was not found anywhere.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Passerby", "link": "https://aaronjnc.itch.io/passerby", "how_ours_differs": "Passerby chooses who boards as an economy decision; in ours the chosen passenger physically drives, changing the train's speed and sway, and the player reacts by calming carriages. Choice is about driving style versus cargo safety, not payment."},
+ "games_found": [
+  {"name": "Passerby", "link": "https://aaronjnc.itch.io/passerby", "one_line_rule": "Pick which passengers to pick up at each station to balance gold and reputation."},
+  {"name": "Train Tilt (LD49)", "link": "https://retroindiejosh.itch.io/train-tilt", "one_line_rule": "Balance cargo weight on an unstable train, tossing crates to keep speed."},
+  {"name": "Loco Motion", "link": "https://kimpeters.itch.io/loco-motion", "one_line_rule": "Prepare and serve orders on a swaying train without spilling."},
+  {"name": "Train Snacks", "link": "https://llucart.itch.io/train-snacks/devlog/156601/devlog-5-week-56-7-cooking-is-now-operational", "one_line_rule": "Turn-based combat where cooked ingredient groups decide your actions."},
+  {"name": "Choo Choo Kitchen (LD54)", "link": "https://ludum-dare.foon.uk/games/54/371861", "one_line_rule": "Lay track so trains carry food through processing stations to a dropoff."}]}

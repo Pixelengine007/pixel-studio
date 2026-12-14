@@ -1,0 +1,16 @@
+{"id": "P069", "name": "Chair Chase",
+ "descriptions": {"premise": "Musical chairs reversed: the chairs hunt the children when the music stops", "rule": "Steer followers with a baton while music plays; stop the music to make them pounce on a target; choose when to stop", "genre": "crowd-steering / lure-and-trap action puzzle"},
+ "searches": ["musical chairs reversed chairs chase children game", "itch.io chairs hunt you when music stops game conductor baton", "game chairs chase you when music stops horror musical chairs monster chairs Steam", "Steam game lure creatures with baton conduct followers swarm player controls crowd with conductor"],
+ "closest": [
+  {"name": "Chair Chase (Babs Games)", "link": "https://80.lv/articles/check-out-this-party-game-where-chairs-run-away-from-you", "core_rule": "Living chairs run and hide; 2-8 players chase and sit on them, chairs try to throw you off", "look": "3D party game in a house", "same_rule": false, "same_look": false},
+  {"name": "Heroic Musical Chairs", "link": "https://store.steampowered.com/app/4679700/Heroic_Musical_Chairs_Demo/", "core_rule": "Four wizards fight for three chairs when music stops, pushing and powers", "look": "cute isometric 3D", "same_rule": false, "same_look": false},
+  {"name": "Drop the beat take a seat", "link": "https://hydroemperor.itch.io/drop-the-beat-take-a-seat", "core_rule": "Plain first-person musical chairs, grab a chair when music stops", "look": "3D Unity", "same_rule": false, "same_look": false}],
+ "case_against": "Same name and musical-chairs-with-living-chairs premise already exists as Babs Games' Chair Chase (Steam demo), where chairs are alive and chaotic. Musical chairs variants are common jam fare. But in all of them the chairs flee or the players race for seats; none found has chairs that follow a conductor's baton and hunt children on a stop of the music.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Chair Chase (Babs Games)", "link": "https://80.lv/articles/check-out-this-party-game-where-chairs-run-away-from-you", "how_ours_differs": "There the chairs flee and players chase them in multiplayer; ours is a single-player lure-then-pounce game where you steer the chairs with a baton and decide when to stop the music. Warning: identical title, so rename."},
+ "games_found": [
+  {"name": "Chair Chase (Babs Games)", "link": "https://80.lv/articles/check-out-this-party-game-where-chairs-run-away-from-you", "one_line_rule": "Chairs run away, players chase and sit on them"},
+  {"name": "Heroic Musical Chairs", "link": "https://store.steampowered.com/app/4679700/Heroic_Musical_Chairs_Demo/", "one_line_rule": "Wizards fight for chairs when music stops"},
+  {"name": "Drop the beat take a seat", "link": "https://hydroemperor.itch.io/drop-the-beat-take-a-seat", "one_line_rule": "First-person musical chairs jam game"},
+  {"name": "Spooky Survival Musical Chairs", "link": "https://vedderjam.itch.io/spooky-survival-musical-chairs", "one_line_rule": "Baby plays musical chairs against plush toys"}]}

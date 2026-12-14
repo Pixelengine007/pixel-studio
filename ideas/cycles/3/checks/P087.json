@@ -1,0 +1,17 @@
+{"id": "P087", "name": "Candle Cake",
+ "descriptions": {"premise": "carry a lit birthday cake across a windy garden party", "rule": "walk while wind leans flames; cup flames to be safe but slow, or hurry; avoid balloons and bunting", "genre": "carry-the-flame avoidance / careful-walking skill game"},
+ "searches": ["carry birthday cake lit candles wind game don't let flames go out", "itch.io carry candle flame wind walking game protect flame", "cake candles flame party game balloons children bunting walk across garden", "Steam OR App Store game carry cake candles flames wind party \"cake\" walking balance", "Global Game Jam OR Ludum Dare protect candle flame from wind carry through crowd"],
+ "closest": [
+  {"name": "Wind's Candle", "link": "https://ranpergames.itch.io/candle", "core_rule": "Reach the goal without running too fast, or wind blows out the candle", "look": "2D pixel art, Godot", "same_rule": true, "same_look": false},
+  {"name": "Flame Keeper", "link": "https://snowtoast.itch.io/flame-keeper", "core_rule": "Guide a skeleton carrying the last flame across wastelands, shielding it from winds", "look": "Not described on page", "same_rule": true, "same_look": false},
+  {"name": "Protect the Candle", "link": "https://rex64.itch.io/ld-50-protect-the-candle", "core_rule": "Block candle-blowing skulls with a hand and survive", "look": "Not described", "same_rule": false, "same_look": false}],
+ "case_against": "Carry a flame to a goal without running too fast or the wind blows it out is exactly Wind's Candle (pixel art), and Flame Keeper shields a carried flame from wind. The speed-versus-safety decision is the same. The new parts are the birthday-cake garden-party setting, cupping with a hand, flames leaning toward flammable things (bunting), balloons popping near flames and self-relighting trick candles, which add fire-spread consequences beyond blowing out. No cake-carrying game found, only small jam hits.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Wind's Candle", "link": "https://ranpergames.itch.io/candle", "how_ours_differs": "Wind's Candle is a hold-back-speed run to a goal. Ours adds flames that lean toward nearby things and can ignite bunting and pop balloons, plus crowd traffic, so choices include route and spacing, not only speed. The core speed-versus-safety tension is the same, so the twist must carry it."},
+ "games_found": [
+  {"name": "Wind's Candle", "link": "https://ranpergames.itch.io/candle", "one_line_rule": "Reach goal without running too fast or wind blows out candle"},
+  {"name": "Flame Keeper", "link": "https://snowtoast.itch.io/flame-keeper", "one_line_rule": "Escort the last flame across wastelands, shielding it from wind"},
+  {"name": "Protect the Candle", "link": "https://rex64.itch.io/ld-50-protect-the-candle", "one_line_rule": "Block skulls from blowing out your candle with a hand"},
+  {"name": "Shelter the Flame", "link": "https://frozen-spirit.itch.io/shelter-the-flame", "one_line_rule": "Flame-shelter jam game seen in search; rule not checked"},
+  {"name": "Keep The Flame Alive", "link": "https://looscas.itch.io/keep-the-flame-alive", "one_line_rule": "Flame-keeping game seen in search; rule not checked"}]}

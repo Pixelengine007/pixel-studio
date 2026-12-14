@@ -1,0 +1,18 @@
+{"id": "P090", "name": "Spore Duel",
+ "descriptions": {"premise": "Mushroom cutting duel where each cut seeds mushrooms on the rival's half over a log.", "rule": "Clear items on your side; the size of what you clear sends obstacles to the opponent's side; bad items cost points.", "genre": "Versus puzzle/tapper with garbage-sending (Puyo Puyo style) in a real-time two-sided arena"},
+ "searches": ["mushroom cutting game sends spores to opponent side versus puzzle", "versus tapping game clear items on your side sends garbage to opponent's side mobile", "Puyo Puyo style versus game nuisance sent to opponent board mushrooms Google Play", "ink wall duel game itch.io mushroom picker rival", "mushroom foraging versus game cut mushrooms rival garden Ludum Dare (not run: search budget exhausted)"],
+ "closest": [
+  {"name": "Oppie Drop", "link": "https://jtolmar.itch.io/oppie-drop", "core_rule": "Connect pieces for a potion that starts a chain sending garbage to the opponent, real time.", "look": "puzzle-game", "same_rule": false, "same_look": false},
+  {"name": "MushMash", "link": "https://hermitgamesmiths.itch.io/mushmash", "core_rule": "Two players plant mushrooms that fire spores to colour ground; most ground in 2 minutes wins.", "look": "pixel art", "same_rule": false, "same_look": false},
+  {"name": "Shroom War", "link": "https://play.google.com/store/apps/details?id=com.sporewar", "core_rule": "Turn-based artillery with a mushroom squad on destructible terrain.", "look": "forest floor", "same_rule": false, "same_look": false}],
+ "case_against": "Sending garbage to the rival for what you clear is the core of Puyo Puyo, Tetris attack and Oppie Drop; mushrooms-and-spores versus pixel games exist (MushMash). A player would say it is a garbage-sending versus game with a mushroom skin. The tap-to-cut on separated halves with a rotting divider is not matched in what I found, but search coverage was cut short by a budget limit.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Oppie Drop", "link": "https://jtolmar.itch.io/oppie-drop", "how_ours_differs": "Oppie Drop sends garbage via match-chains on a puzzle board; ours is tap-to-cut in real time where cap size sets the seeds sent, poison caps punish cutting, and the divider rots so spores can fall back on you."},
+ "games_found": [
+  {"name": "Oppie Drop", "link": "https://jtolmar.itch.io/oppie-drop", "one_line_rule": "Match pieces, chains send garbage to the opponent."},
+  {"name": "MushMash", "link": "https://hermitgamesmiths.itch.io/mushmash", "one_line_rule": "Two-player spore-planting territory game."},
+  {"name": "Shroom War", "link": "https://play.google.com/store/apps/details?id=com.sporewar", "one_line_rule": "Worms-style turn-based mushroom artillery."},
+  {"name": "Puyo Puyo Puzzle Pop", "link": "https://apps.apple.com/us/app/-/id6446146451", "one_line_rule": "Puzzle versus, chains send nuisance pieces."},
+  {"name": "VS.Jewels", "link": "https://apps.apple.com/bs/app/vs-jewels/id1484758712", "one_line_rule": "Versus match puzzle (listing only)."},
+  {"name": "Clash of the Fungus", "link": "https://kfischer-okarin.itch.io/clash-of-the-fungus", "one_line_rule": "Fungus themed jam game (listing only)."}]}

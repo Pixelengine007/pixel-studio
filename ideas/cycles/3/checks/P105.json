@@ -1,0 +1,17 @@
+{"id": "P105", "name": "Paper Storm",
+ "descriptions": {"premise": "catch a class's exam papers blowing around a windy schoolyard", "rule": "run under swirling pages to collect them into a growing stack that blocks your view; choose to keep carrying or bank at a bin", "genre": "arcade catcher with push-your-luck banking"},
+ "searches": ["catch blowing papers wind game run collect stack grows blocks view", "teacher catch flying exam papers wind schoolyard game", "chase blowing paper pages game catch loose sheets running wind Ludum Dare", "game carry growing stack tower can't see ahead bank at bin risk reward", "(budget ran out: App Store, Poki/CrazyGames and YouTube queries were not run; only 4 queries done, below the 10-17 asked)"],
+ "closest": [
+  {"name": "Where the wind blows", "link": "https://florentfortat.itch.io/where-the-wind-blows", "core_rule": "you are the wind, pushing a scholar carrying a stack of books without blowing so hard that they fall", "look": "placeholder assets", "same_rule": false, "same_look": false},
+  {"name": "Paper Rush", "link": "https://berystudio.itch.io/paper-rush", "core_rule": "guide a wind-carried paper sheet through obstacle rooms", "look": "2D interiors side scroller", "same_rule": false, "same_look": false},
+  {"name": "Durchzug (Is it really a great catch, or the strong wind?)", "link": "https://bingibingurt.itch.io/durchzug", "core_rule": "use strong wind to blow objects falling from a train back in", "look": "hand-drawn top-down-ish backgrounds", "same_rule": false, "same_look": false}],
+ "case_against": "The strongest case: wind plus paper and stacks-in-arms exist on itch (Where the wind blows has a carried stack and wind; Paper Rush has paper in wind), and catching falling items into a basket is a genre staple. None found combines running under drifting pages, a stack that hides your view, and bank-or-carry decisions. Search depth was below target (budget ran out).",
+ "label": "same premise (windblown papers), different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Where the wind blows", "link": "https://florentfortat.itch.io/where-the-wind-blows", "how_ours_differs": "There you are the wind pushing a carrier of books; here you are the runner collecting loose pages, with the stack as a visibility and bank-or-carry choice."},
+ "games_found": [
+  {"name": "Where the wind blows", "link": "https://florentfortat.itch.io/where-the-wind-blows", "one_line_rule": "blow a scholar carrying books without dropping them"},
+  {"name": "Paper Rush", "link": "https://berystudio.itch.io/paper-rush", "one_line_rule": "steer a wind-blown sheet through rooms"},
+  {"name": "Durchzug", "link": "https://bingibingurt.itch.io/durchzug", "one_line_rule": "blow falling objects back into a moving train"},
+  {"name": "Paper Picnic Balance Challenge", "link": "https://sevenspilledbeans.itch.io/paper-picnic-balance-challenge", "one_line_rule": "blow gusts to keep a paper balanced against falling objects"},
+  {"name": "Paperchase (LD35)", "link": "https://ludum-dare.foon.uk/games/35/35553", "one_line_rule": "Ludum Dare jam game titled Paperchase (not opened)"}]}

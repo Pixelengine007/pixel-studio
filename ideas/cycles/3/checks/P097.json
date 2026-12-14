@@ -1,0 +1,20 @@
+{"id": "P097", "name": "Card List",
+ "descriptions": {"premise": "writing Christmas cards to a family list with a limited book of stamps", "rule": "drag a card from a pile onto the relative whose taste it fits; pick expensive fast or cheap slow delivery; returned cards and feuds constrain later matches", "genre": "drag-and-match puzzle with a resource budget"},
+ "searches": ["Christmas card game send cards to relatives stamps first class second class", "itch.io Christmas cards matching gifts to relatives tastes puzzle game", "drag item onto person who likes it game feud family relatives mobile game", "Steam game send Christmas cards postage budget relatives mail puzzle"],
+ "closest": [
+  {"name": "The Perfect Present Picker", "link": "https://frances.itch.io/perfect-present-picker", "core_rule": "Hunt for the correct gifts in a low-poly walking-sim visual novel", "look": "low-poly 3D", "same_rule": false, "same_look": false},
+  {"name": "Christmas Card Game", "link": "https://lrdazrl.itch.io/christmas-card-game", "core_rule": "Physical print-and-play card passed between real people for points", "look": "printable PDF", "same_rule": false, "same_look": false},
+  {"name": "Carefully Stamped", "link": "https://store.steampowered.com/app/3771390", "core_rule": "Not opened; Steam mail/stamp game found in search results", "look": "unknown", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Strongest case: gift-to-recipient matching is a common puzzle shape (Gift Swap Shuffle, I Got You This, Perfect Present Picker, Stardew-style gift tastes) and Christmas jam games are plentiful, so the match-by-taste core is not new. No game was found with a postage-tier budget plus returned cards that relatives remember, but only 4 searches were run before the budget ended (brief asks 10-17), and Gift Swap Shuffle and I Got You This were not opened, so same-rule cannot be ruled out. Weak evidence of novelty.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Gift Swap Shuffle", "link": "https://asendant.itch.io/gift-swap-shuffle", "how_ours_differs": "Unopened, so unverified; from its title it is a gift-exchange game, whereas Card List adds a postage-tier choice, returned cards that relatives remember, and feuds that forbid the same card going to two cousins."},
+ "games_found": [
+  {"name": "The Perfect Present Picker", "link": "https://frances.itch.io/perfect-present-picker", "one_line_rule": "Low-poly walking visual novel about finding correct gifts"},
+  {"name": "Christmas Card Game", "link": "https://lrdazrl.itch.io/christmas-card-game", "one_line_rule": "Print-and-play card passed between people for points"},
+  {"name": "Gift Swap Shuffle", "link": "https://asendant.itch.io/gift-swap-shuffle", "one_line_rule": "Gift exchange game (not opened)"},
+  {"name": "I Got You This", "link": "https://beth-and-angel-make-games.itch.io/i-got-you-this", "one_line_rule": "Gift-giving game (not opened)"},
+  {"name": "Carefully Stamped", "link": "https://store.steampowered.com/app/3771390", "one_line_rule": "Steam stamp/mail game (not opened)"},
+  {"name": "Roach Post", "link": "https://store.steampowered.com/app/3514630/Roach_Post/", "one_line_rule": "Mail delivery game on Steam (not opened)"}
+ ]}

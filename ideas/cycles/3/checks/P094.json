@@ -1,0 +1,18 @@
+{"id": "P094", "name": "Syrup Run",
+ "descriptions": {"premise": "a drop of warm syrup running down a pancake stack before it sets", "rule": "tilt-steer a liquid blob whose viscosity changes with temperature and surface (butter thins, dry pancake thickens)", "genre": "tilt-control liquid maze / physics"},
+ "searches": ["syrup drop pancake stack game steer tilt plate", "tilt maze liquid drop cools sticky game viscosity mobile", "syrup game steer blob down pancakes itch.io OR Steam OR \"App Store\"", "game control a drop of honey or syrup that thickens as it cools rolling downhill", "(further planned searches skipped: shared web search budget ran out)"],
+ "closest": [
+  {"name": "HydroTilt", "link": "https://www.indiedb.com/games/hydrotilt", "core_rule": "tilt the phone to move a water blob; switch between liquid, ice and vapour to pass obstacles", "look": "bright abstract 3D", "same_rule": false, "same_look": false},
+  {"name": "Honey Rush", "link": "https://portable-bird.itch.io/honey-rush", "core_rule": "slide on slippery floor collecting honey drops before honey hardens into comb walls", "look": "Pico-8", "same_rule": false, "same_look": false},
+  {"name": "Pancake Tower", "link": "https://weird-demon-games.itch.io/pancake-tower", "core_rule": "cook and stack pancakes to match orders", "look": "2D", "same_rule": false, "same_look": false}],
+ "case_against": "Tilt-a-blob games where the blob changes state to pass obstacles exist (HydroTilt, Water Drop 3D, Liquid Escape), and Honey Rush has a hardening-honey time pressure. A player tilting a liquid through a maze makes similar decisions. The changing-viscosity-by-surface-and-temperature steering (rocking when sticky) and pancake-stack setting were not found. Only 4 searches were run before the budget ran out.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "HydroTilt", "link": "https://www.indiedb.com/games/hydrotilt", "how_ours_differs": "HydroTilt switches a water blob between discrete states to solve puzzles; ours keeps one syrup drop whose thickness changes continuously with temperature and the surface it crosses, and the steering method changes when it goes sticky."},
+ "games_found": [
+  {"name": "HydroTilt", "link": "https://www.indiedb.com/games/hydrotilt", "one_line_rule": "tilt a water blob and change its state to solve puzzles"},
+  {"name": "Honey Rush", "link": "https://portable-bird.itch.io/honey-rush", "one_line_rule": "collect honey drops on a slippery floor before they harden"},
+  {"name": "Pancake Tower", "link": "https://weird-demon-games.itch.io/pancake-tower", "one_line_rule": "cook and stack pancakes to match orders"},
+  {"name": "Syrup Hosers", "link": "https://mapleywillow.itch.io/syrup-hosers", "one_line_rule": "maple syrup themed game (rule not checked)"},
+  {"name": "Liquid Escape!", "link": "https://apps.apple.com/gy/app/liquid-escape/id1468664806", "one_line_rule": "guide a liquid out of a level"},
+  {"name": "Water Drop 3D", "link": "https://apps.apple.com/us/app/id1475727574", "one_line_rule": "guide a water drop through 3D levels"}]}

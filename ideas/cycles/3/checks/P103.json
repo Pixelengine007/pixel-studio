@@ -1,0 +1,18 @@
+{"id": "P103", "name": "Swarm Box",
+ "descriptions": {"premise": "run a bee swarm across orchards into a box before it reaches the road", "rule": "swap between steering yourself and steering the queen the swarm follows; dragging moves one while the other stumbles on alone", "genre": "herding / escort top-down arcade"},
+ "searches": ["game bee swarm queen guide swarm into box beekeeper game", "itch.io game control queen bee swarm follows, switch between player and queen", "herding bees swarm game catch swarm hive box orchard", "crazy cattle / swarm game you control the leader the crowd follows, swap control between character and leader", "Steam game chase escaped bee swarm queen lead swarm to new hive", "Poki CrazyGames bee swarm game guide bees to hive", "(budget ran out: further planned searches for YouTube, App Store and swap-control phrasing were not run; only 6 queries done, below the 10-17 asked)"],
+ "closest": [
+  {"name": "Swarmkeeper", "link": "https://honeycombcollective.itch.io/swarmkeeper", "core_rule": "command a cloud of insects to destroy adversaries and grow a colony", "look": "top-down, Victorian, cute, atmospheric", "same_rule": false, "same_look": false},
+  {"name": "Hive Jacked", "link": "https://jr01games.itch.io/hive-jacked", "core_rule": "play the queen bee; hold click so bees follow the mouse, they otherwise attack enemies", "look": "dark purple palette, pixel-style art praised", "same_rule": false, "same_look": false},
+  {"name": "Be Queen Bee", "link": "https://notquitedev.itch.io/be-queen-bee", "core_rule": "queen builds a colony, moves the whole hive, guides the swarm with pheromone markers", "look": "pixel art", "same_rule": false, "same_look": false}],
+ "case_against": "The strongest case: swarm-follows-a-leader games exist (Hive Jacked, Swarmkeeper, Be Queen Bee) and bees that follow a cursor are a known trope; Crowd Outta Control and many crowd-herding jam games use a follower mass. None found has the swap between steering yourself and steering the queen, nor a goal of racing the swarm into a box. The search was thinner than asked (budget ran out), so a hidden jam game could exist.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Hive Jacked", "link": "https://jr01games.itch.io/hive-jacked", "how_ours_differs": "There you are the queen and bees follow the cursor to fight a wasp; ours is a two-body swap (you or the queen, one runs unguided) with a catch-in-a-box goal and no combat."},
+ "games_found": [
+  {"name": "Swarmkeeper", "link": "https://honeycombcollective.itch.io/swarmkeeper", "one_line_rule": "command an insect cloud against enemies and grow a colony"},
+  {"name": "Hive Jacked", "link": "https://jr01games.itch.io/hive-jacked", "one_line_rule": "queen bee leads followers by holding click, defends hive"},
+  {"name": "Be Queen Bee", "link": "https://notquitedev.itch.io/be-queen-bee", "one_line_rule": "queen bee colony builder with pheromone-marker commands"},
+  {"name": "Swarm Meadow", "link": "https://fileloadingmk40.itch.io/swarm-meadow", "one_line_rule": "two-player co-op bees rescue the queen from hornets"},
+  {"name": "Bee Colony (CrazyGames)", "link": "https://www.crazygames.com/game/bee-colony", "one_line_rule": "hive management, send gatherers and defenders"},
+  {"name": "Crowd Outta Control", "link": "https://curiousdragon.itch.io/crowd-outta-control", "one_line_rule": "platformer where past selves form a growing crowd"}]}

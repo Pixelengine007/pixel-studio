@@ -1,0 +1,18 @@
+{"id": "P112", "name": "Kite Cut",
+ "descriptions": {"premise": "two kites duel in the sky and saw through each other's string", "rule": "drag-steer a kite; crossing strings starts a saw; wind direction and altitude decide who cuts; birds snag strings", "genre": "1v1 arcade duel / kite-fighting"},
+ "searches": ["kite fighting game cut the other kite string mobile game", "itch.io kite duel game wind strings saw", "(6 further planned queries on Steam/Google Play/YouTube/Ludum Dare were refused: shared web search budget exhausted)"],
+ "closest": [
+  {"name": "Kite Fighting (iOS)", "link": "https://apps.apple.com/us/app/id1008857841", "core_rule": "fight and cut opposing kites' lines in the sky; online rooms; many kite and line types", "look": "3D scenarios", "same_rule": true, "same_look": false},
+  {"name": "Kite Smasher", "link": "https://apps.apple.com/us/app/kite-smasher/id1198537133", "core_rule": "kite game from App Store listing, not opened", "look": "not checked", "same_rule": false, "same_look": false},
+  {"name": "Kite Fight (itch)", "link": "https://jarommadsen.itch.io/kite-fight", "core_rule": "two players ride wind for height and knock the other down joust-style", "look": "simple, clouds signal wind", "same_rule": false, "same_look": false}],
+ "case_against": "Kite fighting by cutting the opponent's line already exists as a polished phone game (Kite Fighting on the App Store, 3D, online), so the premise and the basic goal exist. Kite Fight on itch also pairs wind with a two-kite duel. Search was thin: only 2 searches and 2 fetches; no Steam, Google Play, or YouTube check was possible, and the exact steering rule of Kite Fighting is not documented on its page, so how much it differs in decisions is unverified.",
+ "label": "same rule (kite duel, cut the other's string), new premise/look (pixel dusk, lantern-light visibility); the twist (wind shifts, birds, altitude-vs-lift tradeoff, strings hidden at dusk) plausibly changes decisions but could not be confirmed against Kite Fighting's controls",
+ "verdict": "keep",
+ "closest_game": {"name": "Kite Fighting", "link": "https://apps.apple.com/us/app/id1008857841", "how_ours_differs": "Same goal of cutting the opposing line. Ours is a short, pixel-art one-thumb duel built on altitude, wind lift and visibility at dusk; theirs is a 3D online app with collectible kites and lines. Controls of theirs unknown, so the difference is stated cautiously."},
+ "games_found": [
+  {"name": "Kite Fighting", "link": "https://apps.apple.com/us/app/id1008857841", "one_line_rule": "cut opposing kites' lines in a sky battle"},
+  {"name": "Kite Smasher", "link": "https://apps.apple.com/us/app/kite-smasher/id1198537133", "one_line_rule": "kite game, details not read"},
+  {"name": "Flight Kite", "link": "https://apps.apple.com/us/app/-/id1465189751", "one_line_rule": "kite flying app, details not read"},
+  {"name": "Kite Fight", "link": "https://jarommadsen.itch.io/kite-fight", "one_line_rule": "two kites ride wind and knock each other down"},
+  {"name": "The Last KightFighter", "link": "https://someenginething.itch.io/the-last-kight-fighter", "one_line_rule": "itch listing from search, not opened"},
+  {"name": "Girl and Kite", "link": "https://maverikou.itch.io/girl-and-kite", "one_line_rule": "itch kite game from search, not opened"}]}

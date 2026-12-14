@@ -1,0 +1,18 @@
+{"id": "P089", "name": "Ink Duel",
+ "descriptions": {"premise": "Two mushroom pickers; each cap picked melts into an ink wall behind you that blocks the rival.", "rule": "Drag through a field collecting items; each pickup extends a wall trail that blocks the opponent; walls crack and wash away.", "genre": "Two-player trail/territory duel (light cycle / snake versus) with collectibles"},
+ "searches": ["two player game trail wall behind you blocks opponent collect items mushroom picking", "itch.io light cycle collect pickups leave wall trail versus rival trap", "snake game versus opponent trail walls collect food 1v1 mobile territory", "ink wall duel game itch.io mushroom picker rival", "Tron trail game collect items to build walls two players 2D crazygames OR poki", "game where items you collect become walls obstacles for opponent trail collectible grows barrier 2 player arcade (not run: search budget exhausted)"],
+ "closest": [
+  {"name": "Trail Blazer", "link": "https://nertsal.itch.io/trail-blazer", "core_rule": "Turn-based top-down; gather mushrooms and bring them to a central base; your trail stops the opponent running into it; drag to move, 5 s per turn.", "look": "2D top-down retro pixel art", "same_rule": false, "same_look": false},
+  {"name": "Snake 1 vs 1", "link": "https://criticalcobrazgb.itch.io/snake-1-vs-1", "core_rule": "Two snakes collect food while their bodies/trails block each other (from search listing, not opened).", "look": "plain retro", "same_rule": false, "same_look": false},
+  {"name": "fl tron", "link": "https://www.crazygames.com/game/fl-tron", "core_rule": "Light cycles leave trails; trap the rival; no collectible-to-wall link (listing only).", "look": "neon", "same_rule": false, "same_look": false}],
+ "case_against": "Trail-as-wall duels are an old genre (Tron/light cycles, Snake versus, many on itch.io and CrazyGames), and Trail Blazer even uses mushroom gathering with a trail that stops the opponent. A player could say it is Tron with pickups. Searches were cut short by a search budget limit, so coverage is thinner than the 10 to 17 asked for; a direct game where each pickup itself becomes the wall was not found in what was searched.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Trail Blazer", "link": "https://nertsal.itch.io/trail-blazer", "how_ours_differs": "Trail Blazer scores by carrying mushrooms to a base, turn-based; here pickups themselves create the wall length (greed vs cutting off), walls crack and rain washes them, in real time."},
+ "games_found": [
+  {"name": "Trail Blazer", "link": "https://nertsal.itch.io/trail-blazer", "one_line_rule": "Turn-based mushroom gathering to a base; trails stop opponents."},
+  {"name": "Snake 1 vs 1", "link": "https://criticalcobrazgb.itch.io/snake-1-vs-1", "one_line_rule": "Two snakes compete for food, bodies block."},
+  {"name": "Snake Arena", "link": "https://maxmini0214.itch.io/snake-arena", "one_line_rule": "Snake arena battle (listing only)."},
+  {"name": "fl tron", "link": "https://www.crazygames.com/game/fl-tron", "one_line_rule": "Light cycle trail trapping."},
+  {"name": "Light Cycle Rescue Squad", "link": "https://eeease.itch.io/light-cycle-rescue-squad", "one_line_rule": "Light cycle game (listing only)."},
+  {"name": "Neon Showdown", "link": "https://kaipsd.itch.io/neon-showdown", "one_line_rule": "Light cycle style duel (listing only)."}]}

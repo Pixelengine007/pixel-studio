@@ -1,0 +1,16 @@
+{"id": "P072", "name": "Puddle Run",
+ "descriptions": {"premise": "After the storm, puddles you splash wake and chase you; lead them into drains", "rule": "Hop between safe stones; each splash spawns a follower that tracks your trail; steer followers to drains; choose big or small", "genre": "lure-and-trap chase puzzle / pied-piper action"},
+ "searches": ["puddles chase you game lead water into drains puddle monster", "itch.io puddle jumping game splash wakes puddles follow drain", "game water puddles follow you lead into drain Poki CrazyGames living water chase", "puddles merge into lake chases player game jam rain theme water enemies"],
+ "closest": [
+  {"name": "Puddle Jumper (Weekly Game Jam 101, After the Storm)", "link": "https://shibeyfacegames.itch.io/puddle-jumper", "core_rule": "Auto-walk, jump water-elemental puddles, step in ordinary ones for points", "look": "non-pixel drawn art", "same_rule": false, "same_look": false},
+  {"name": "Puddles (pizzagaming)", "link": "https://pizzagaming1928367.itch.io/puddles", "core_rule": "Platformer: herd puddle creatures back home", "look": "2D pixel art, atmospheric, rain", "same_rule": false, "same_look": false},
+  {"name": "Down the Drain", "link": "https://dtdgameofficial.itch.io/down-the-drain", "core_rule": "Droplet platformer puzzle through pipes", "look": "hand-drawn", "same_rule": false, "same_look": false}],
+ "case_against": "Living puddles and rain-droplet games are an established jam trope, and Puddles on itch.io has you herding puddle creatures in pixel art. But it is a platformer; no game found has puddles that chase your trail and are led into drains.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Puddles (pizzagaming)", "link": "https://pizzagaming1928367.itch.io/puddles", "how_ours_differs": "Herding puddle creatures in a pixel platformer with jump controls; ours is a top-down chase where your splashes create pursuers and you lead them into drains."},
+ "games_found": [
+  {"name": "Puddles (pizzagaming)", "link": "https://pizzagaming1928367.itch.io/puddles", "one_line_rule": "Platformer herding puddle creatures home"},
+  {"name": "Puddle Jumper", "link": "https://shibeyfacegames.itch.io/puddle-jumper", "one_line_rule": "Auto-runner jumping water-elemental puddles"},
+  {"name": "Clean Up", "link": "https://meevans.itch.io/clean-up", "one_line_rule": "Mop up puddles against the clock"},
+  {"name": "Down the Drain", "link": "https://dtdgameofficial.itch.io/down-the-drain", "one_line_rule": "Droplet puzzle platformer in drain pipes"}]}

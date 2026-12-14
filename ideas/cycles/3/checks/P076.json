@@ -1,0 +1,18 @@
+{"id": "P076", "name": "Long Corridor",
+ "descriptions": {"premise": "pushing a hospital bed down a corridor that stretches like rubber behind you, chased by a figure", "rule": "hold to move; floor behind stretches and slows the chaser; stopping snaps it back and flings the chaser (momentum/risk trade-off)", "genre": "horror chase / elastic-space arcade"},
+ "searches": ["game running stretches the corridor behind you stop and it snaps back rubber band horror", "hospital bed pushing chase game endless corridor monster itch.io", "game stretchy space rubber floor snaps back chaser flung physics", "Ludum Dare game stretching corridor elastic level horror hospital", "hospital gurney run from nurse horror game mobile push bed"],
+ "closest": [
+  {"name": "Stretchmancer", "link": "https://ludum-dare.foon.uk/games/54/380416", "core_rule": "Stretch the level along an axis to reach ledges and solve puzzles.", "look": "low-res PS1-style 3D", "same_rule": false, "same_look": false},
+  {"name": "Liminal Sleep", "link": "https://fawnee.itch.io/liminal-sleep/comments", "core_rule": "Walk endless hospital corridors that change when you turn away.", "look": "dreamlike liminal 3D, red tones", "same_rule": false, "same_look": false},
+  {"name": "Corridors", "link": "https://dmitrybuzgin.itch.io/corridors", "core_rule": "Explore abandoned hospital, puzzles, sometimes hunted.", "look": "2D pixel horror", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "Hospital-corridor horror and chases are extremely common, and Stretchmancer plays with stretching space. But nothing found combines a rubber-stretching floor that works as the chaser's slow/fling mechanic with start-stop decisions. Search coverage is limited; many itch results were unreadable posts.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Stretchmancer", "link": "https://ludum-dare.foon.uk/games/54/380416", "how_ours_differs": "Stretchmancer is a puzzle about stretching the level to reach places; ours is a chase where stretch is a byproduct of running, the snap-back is a weapon, and the decision is when to stop."},
+ "games_found": [
+  {"name": "Stretchmancer", "link": "https://ludum-dare.foon.uk/games/54/380416", "one_line_rule": "Stretch level along axes to solve puzzles."},
+  {"name": "Liminal Sleep", "link": "https://fawnee.itch.io/liminal-sleep/comments", "one_line_rule": "Endless hospital corridors that shift when you look away."},
+  {"name": "Corridors", "link": "https://dmitrybuzgin.itch.io/corridors", "one_line_rule": "Pixel hospital horror exploration with puzzles."},
+  {"name": "Hospital Trip", "link": "https://tyruji.itch.io/hospital-trip", "one_line_rule": "Hospital-themed itch game seen in search; rule not opened."}
+ ]}

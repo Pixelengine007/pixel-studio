@@ -1,8 +1,16 @@
 # Idea loop: state
 
-**Cycle:** 3. **Current step:** 4, web checks: wave 1 done (48 of 91, in `cycles/3/checks/`; later wave-1
-batches ran thin, 3-7 searches a pitch, noted inside the files), wave 2 = batches `judges/web/in-17.md` to
-`in-31.md`, waiting for a fresh shared search budget (a scheduled check-in at 15:03 UTC continues the run).
+**PAUSED by Thomas (14 Dec 2026, 16:05, "pause").** Do nothing until he says to continue.
+
+**Cycle:** 3. **Current step:** 4 done, next step 5 (skeptic). Resume point: run
+`python3 tools/ideas/judging.py 3 skeptic-in`, launch one skeptic per pitch (sonnet, foreground batches of ~18,
+brief `briefs/skeptic.md`, in/out at `cycles/3/judges/skeptic/P*.md|json`), then skeptic-out, pairs-in (--per 12,
+rounds so every pitch gets >=6 comparisons and >=3 personas), comparison judges (ab wave then ba wave, never both
+orders to one context), pairs-out, picks (top 2 differing in kind + wildcard random.Random(11003) on the sorted
+rest), deep re-check of the picks, build, gameplay check, reels for passers, close.
+- Step 4 done: ALL 91 web-checked (files in `cycles/3/checks/`, web-out run), found games added to the avoid
+  list. Coverage note: the shared search budget ran out in both waves, so many pitches got 3-7 searches instead
+  of 10-17; every file records its own shortfall; the deep re-check of the 3 picks is the backstop, as in cycle 2.
 Done: steps 1-3 (15 cards, no kind/persona repeat within 4 cycles; 120 pitches; clean-up kept 91: 14 form fails,
 9 dupes at 0.70, the clean-up judges' D/E/L drops in cleanup.json; avoid list 3,680).
 - Cycle 2 closed 14 Dec 2026: **Chipper Tangle and Soap Foam (the wildcard) are on the shelf**

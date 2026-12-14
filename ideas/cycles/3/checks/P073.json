@@ -1,0 +1,18 @@
+{"id": "P073", "name": "Biscuit Tin",
+ "descriptions": {"premise": "grandparent sharing a biscuit tin among grandchildren while secretly eating one", "rule": "drag items from a layered pile to recipients matching their tastes; hidden layers revealed by moving; a greedy self-serve option with a risk meter", "genre": "sorting / fair-sharing puzzle with hidden object layers"},
+ "searches": ["game share biscuits among children plates drag cookies tin", "itch.io game grandma biscuit tin grandchildren sharing sweets", "sorting game give each child their favorite snack fair sharing mobile game", "Steam game snack distribute treats kids siblings favorites hidden object tin cookie game puzzle", "\"Sharing is Caring\" OR \"Fair Share\" game give cookies to kids tantrum jealousy game itch.io", "grandma game feed grandchildren cookies without them noticing you eat them"],
+ "closest": [
+  {"name": "an equal share", "link": "https://yntana.itch.io/an-equal-share", "core_rule": "Parent divides food between two children so shares are as equal as possible; a scale checks the result.", "look": "2D cute retro", "same_rule": false, "same_look": false},
+  {"name": "Grandma Feeding Frenzy", "link": "https://hextaku.itch.io/grandma-feeding-frenzy", "core_rule": "Eat as many sweets as possible without overeating while avoiding grandma's dentures.", "look": "2D pixel art", "same_rule": false, "same_look": false},
+  {"name": "Sneaky Snacks Hidden Object Game", "link": "https://store.steampowered.com/app/2823190", "core_rule": "Find hidden snacks across 20 levels as a chef.", "look": "2D stylized medieval", "same_rule": false, "same_look": false}
+ ],
+ "case_against": "A fair-division-of-food game exists (an equal share) with the same parent-and-kids premise, and a pixel-art grandma sweets game exists. But neither has per-child tastes, hidden layers, a self-serving risk choice or a thief dog. Search was thin (itch posts mostly unreadable, no mobile hit found); the sorting-by-preference core resembles generic kids' sorting apps.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "an equal share", "link": "https://yntana.itch.io/an-equal-share", "how_ours_differs": "That game is equalising portions between two children with a scale check; ours matches kinds to individual tastes, uncovers a layered pile, and adds a tempt-versus-risk decision (eat one yourself) plus a stealing dog."},
+ "games_found": [
+  {"name": "an equal share", "link": "https://yntana.itch.io/an-equal-share", "one_line_rule": "Split food between two kids as equally as possible."},
+  {"name": "Grandma Feeding Frenzy", "link": "https://hextaku.itch.io/grandma-feeding-frenzy", "one_line_rule": "Eat sweets without overeating, dodge grandma's dentures."},
+  {"name": "Sneaky Snacks Hidden Object Game", "link": "https://store.steampowered.com/app/2823190", "one_line_rule": "Find hidden snacks in 2D levels."},
+  {"name": "grandmotherscookies", "link": "https://aspacexpl.itch.io/grandmotherscookies", "one_line_rule": "Choose-your-own-adventure to get cookies at grandma's house."}
+ ]}

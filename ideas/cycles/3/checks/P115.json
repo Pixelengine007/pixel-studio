@@ -1,0 +1,16 @@
+{"id": "P115", "name": "Bulldog Tower",
+ "descriptions": {"premise": "playground British Bulldog where the catcher carries a tower of cushions", "rule": "drag runner past a chaser; brushing it topples its stack; caught runners become chasers", "genre": "dodge / crossing arcade"},
+ "searches": ["bulldog tag game runners cross yard catch game browser tower cushions", "red rover bulldog playground game itch.io", "game dodge enemy that carries stack balance topple stack knock off tower chaser game", "game British bulldog video game dodge catcher grows more catchers as you are caught", "Poki CrazyGames bulldog game runners dodge knock off"],
+ "closest": [
+  {"name": "Puff Puff Pass - British Bulldog", "link": "https://davidsharp.itch.io/puff-puff-pass-british-bulldog", "core_rule": "digital British Bulldog, rules not stated on page", "look": "not described", "same_rule": false, "same_look": false},
+  {"name": "Bernie's Bulldog", "link": "https://upsidedownitch.itch.io/bernies-bulldog", "core_rule": "not opened; appears unrelated to the playground game", "look": "unknown", "same_rule": false, "same_look": false},
+  {"name": "Escape the Dog", "link": "https://www.crazygames.com/game/escape-the-dog", "core_rule": "evade a dog", "look": "browser casual", "same_rule": false, "same_look": false}],
+ "case_against": "British Bulldog / Sharks and Minnows crossing games exist as digital versions, and caught-runners-become-chasers is the original rule. A player could say this is Sharks and Minnows with a hat. The topple-the-tower-by-brushing mechanic and the risk/reward of brushing close was not found in any game.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Puff Puff Pass - British Bulldog", "link": "https://davidsharp.itch.io/puff-puff-pass-british-bulldog", "how_ours_differs": "Plain digital British Bulldog (page gives no rules); ours adds the cushion tower so brushing the catcher on purpose is a decision."},
+ "games_found": [
+  {"name": "Puff Puff Pass - British Bulldog", "link": "https://davidsharp.itch.io/puff-puff-pass-british-bulldog", "one_line_rule": "digital British Bulldog"},
+  {"name": "Bernie's Bulldog", "link": "https://upsidedownitch.itch.io/bernies-bulldog", "one_line_rule": "bulldog-titled itch game, unrelated as far as seen"},
+  {"name": "Escape the Dog", "link": "https://www.crazygames.com/game/escape-the-dog", "one_line_rule": "run from a dog"},
+  {"name": "Bulldogs - Game 4", "link": "https://paulmakesgames.itch.io/week-4", "one_line_rule": "bulldog-themed weekly game, not opened"}]}

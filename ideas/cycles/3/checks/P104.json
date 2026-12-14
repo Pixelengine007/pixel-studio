@@ -1,0 +1,17 @@
+{"id": "P104", "name": "Fake Faults",
+ "descriptions": {"premise": "tape fake OUT OF ORDER signs in a laundromat to save the best machine for a bride", "rule": "tap machines to toggle blocking signs, steering each arriving customer to a chosen machine while a thief and later a repairman react to signs", "genre": "diner-dash style assignment / management arcade"},
+ "searches": ["laundromat game fake out of order sign washing machines customers", "laundromat management game coin thief repairman itch.io", "Global Game Jam laundromat game sabotage machines customers", "Diner Dash style laundromat game seat customers at washing machines app store", "(budget ran out: out-of-order-sign phrasing, YouTube and Poki/CrazyGames queries were not run; only 4 queries done, below the 10-17 asked)"],
+ "closest": [
+  {"name": "Laundering Simulator (Steam)", "link": "https://store.steampowered.com/app/4078270", "core_rule": "run a laundromat: customers, prices, right machines and detergents; criminal underworld theme", "look": "3D simulator", "same_rule": false, "same_look": false},
+  {"name": "Earlybird Laundromat", "link": "https://gutugutugames.itch.io/earlybird-laundromat/devlog/618040/laundromat-devlog-2", "core_rule": "customers queue, player runs orders through wash, dry, fold", "look": "hand-drawn pixel animation", "same_rule": false, "same_look": false},
+  {"name": "Lazy Launderette", "link": "https://heckinggoose.github.io/Games/LazyLaunderette/index.html", "core_rule": "search the launderette for loose change to pay for a machine", "look": "small 3D/2D scene screenshots", "same_rule": false, "same_look": false}],
+ "case_against": "The strongest case: laundromat management sims are plentiful on Steam, itch and the App Store, and Diner Dash-style routing of customers to stations is a genre staple. None found uses faking breakdown signs to ration machines, a thief that targets signed idle machines, or customers who peel signs off. Search depth was below target (budget ran out).",
+ "label": "same premise (laundromat management), different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Earlybird Laundromat", "link": "https://gutugutugames.itch.io/earlybird-laundromat/devlog/618040/laundromat-devlog-2", "how_ours_differs": "That game is wash/dry/fold task service with a pixel look; ours has no service tasks, only the decision of which machines to sign out to steer customers, with deception risks."},
+ "games_found": [
+  {"name": "Laundering Simulator", "link": "https://store.steampowered.com/app/4078270", "one_line_rule": "laundromat sim with customers, prices, detergents"},
+  {"name": "Earlybird Laundromat", "link": "https://gutugutugames.itch.io/earlybird-laundromat/devlog/618040/laundromat-devlog-2", "one_line_rule": "serve customers through wash, dry, fold in pixel art"},
+  {"name": "Lazy Launderette", "link": "https://heckinggoose.github.io/Games/LazyLaunderette/index.html", "one_line_rule": "find loose change to buy a machine"},
+  {"name": "Laundry Store Simulator", "link": "https://apps.apple.com/app/id6739293205", "one_line_rule": "mobile laundry shop sim"},
+  {"name": "Diner Dash", "link": "https://en.Wikipedia.com/wiki/Diner_Dash", "one_line_rule": "seat and serve customers at stations against patience timers"}]}

@@ -1,0 +1,17 @@
+{"id": "P080", "name": "Late Round",
+ "descriptions": {"premise": "a late paperboy chased by customers in dressing gowns who run after the bike for their paper", "rule": "tap a chasing customer to hand them the top paper from a stack you can reorder; wrong paper makes them furious and blocks the road", "genre": "endless chase / triage-serving arcade"},
+ "searches": ["paperboy-like game customers chase you for newspaper bike mobile", "itch.io newspaper delivery game angry customers chasing tap to throw paper", "Paperboy mobile game angry customers run out chase biker deliver newspapers priority queue Google Play", "YouTube paper route game customers chasing bike hand out newspapers late", "game serve angriest customer first stack reorder tap to hand item chasing crowd"],
+ "closest": [
+  {"name": "Paper Delivery Boy (CrazyGames)", "link": "https://www.crazygames.com/game/paper-delivery-boy", "core_rule": "ride a bike through neighbourhoods tossing papers at houses while dodging cars", "look": "3D", "same_rule": false, "same_look": false},
+  {"name": "news rush", "link": "https://limitbreakers.itch.io/news-rush", "core_rule": "platformer: deliver newspapers to subscribers and keep them happy or get fired", "look": "arcade platformer", "same_rule": false, "same_look": false},
+  {"name": "Paperboy (arcade)", "link": "https://en.wikipedia.com/wiki/Paperboy_(game)", "core_rule": "ride and throw papers at houses, obstacles", "look": "isometric arcade", "same_rule": false, "same_look": false}],
+ "case_against": "Paperboy and its clones (Paper Delivery Boy, The Newspaper Deliver, news rush, tapirboy) own the newspaper-bike premise strongly. But in all of them the customers are stationary targets and you throw at houses; none found inverts it so customers run after you and you triage a stack. Triage-serving rules exist in restaurant/order games but not on a bike. NOTE: web search budget ran out mid-task, so only about 5 queries were run for this pitch (fewer than the brief's 10 to 17), and only two pages were opened.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Paper Delivery Boy", "link": "https://www.crazygames.com/game/paper-delivery-boy", "how_ours_differs": "Existing games are steer-and-throw at fixed houses; ours has the customers chase you and you decide whom to serve from a reorderable stack."},
+ "games_found": [
+  {"name": "Paper Delivery Boy", "link": "https://www.crazygames.com/game/paper-delivery-boy", "one_line_rule": "bike and throw papers at houses, dodge traffic"},
+  {"name": "news rush", "link": "https://limitbreakers.itch.io/news-rush", "one_line_rule": "platformer newspaper delivery"},
+  {"name": "The Newspaper Deliver", "link": "https://jk5000.itch.io/the-newspaper-deliver", "one_line_rule": "newspaper delivery game (not opened)"},
+  {"name": "tapirboy", "link": "https://ruthie.itch.io/tapirboy", "one_line_rule": "paperboy parody (not opened)"},
+  {"name": "Paperboy", "link": "https://en.wikipedia.com/wiki/Paperboy_(game)", "one_line_rule": "the 1985 arcade original"}]}

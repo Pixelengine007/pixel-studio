@@ -1,0 +1,16 @@
+{"id": "P086", "name": "Borrowed Time",
+ "descriptions": {"premise": "a train whose speed follows the pocket watch of a passenger you hold", "rule": "tap passengers to swap which watch sets the whole train's speed; watches wind down, one runs backwards", "genre": "time-manipulation management / timing puzzle"},
+ "searches": ["train speed set by passenger pocket watch game", "itch.io train game time manipulation rewind pocket watch swap speed", "game control train speed by swapping clocks timetable carriages puzzle", "game trains time speed changes with clock you hold passengers pocket watches steam"],
+ "closest": [
+  {"name": "Chronotrain", "link": "https://andreiosypov.itch.io/chronotrain", "core_rule": "Reach level end without hitting anything; W/S speed up and slow; switch between train drive and time drive", "look": "3D, Unreal, Kenney kits", "same_rule": false, "same_look": false},
+  {"name": "Railroad Scheduler", "link": "https://coffejunkstudio.itch.io/railroad-scheduler", "core_rule": "Route trains to stations while avoiding collisions; fast-forward and rewind time", "look": "Orthographic/perspective 3D view", "same_rule": false, "same_look": false},
+  {"name": "Tempus Rail", "link": "https://store.steampowered.com/app/2301560/Tempus_Rail/", "core_rule": "Turn-based deck-builder fight through a time-looping train", "look": "First-person 3D steampunk western", "same_rule": false, "same_look": false}],
+ "case_against": "Time-and-train games exist (Chronotrain has a time-drive mode, Railroad Scheduler has rewind, Tempus Rail has a time-loop train), so train plus time manipulation is not empty. None found uses passengers' personal watches as the speed control, with the tradeoff between timetable and carriage strength.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Chronotrain", "link": "https://andreiosypov.itch.io/chronotrain", "how_ours_differs": "Chronotrain is a drive-and-avoid game with a time mode. Ours has no steering: the only decision is which passenger's watch to hold, trading speed against fragile carriages, with winding and backwards watches."},
+ "games_found": [
+  {"name": "Chronotrain", "link": "https://andreiosypov.itch.io/chronotrain", "one_line_rule": "Drive a train to the end without collisions; speed and time-drive modes"},
+  {"name": "Railroad Scheduler", "link": "https://coffejunkstudio.itch.io/railroad-scheduler", "one_line_rule": "Route trains to stations, with time rewind and fast-forward"},
+  {"name": "Tempus Rail", "link": "https://store.steampowered.com/app/2301560/Tempus_Rail/", "one_line_rule": "Deck-builder combat along a time-looping train"},
+  {"name": "Stellwerk", "link": "https://tilcob.itch.io/stellwerk", "one_line_rule": "Railway signalling puzzle seen in search; rule not checked"}]}

@@ -26,6 +26,16 @@
     "pass": true,
     "reason": "Rain on the cobbles late changes sliding."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "Run Piggy Run",
+    "link": "https://mr-walkman.itch.io/run-piggy-run",
+    "how_ours_differs": "There you are the pig escaping farmers; in Loose Pig you are the chaser and the decision is shortcut-through-stock (cost) vs detour (lost ground), with a warden closing lanes."
+   },
+   "searches": 7
   }
  },
  "c3-01-p2": {
@@ -57,6 +67,16 @@
     "pass": true,
     "reason": "Late nights rats chew hanging hams."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same rule, new premise, and a twist that changes the player's decisions",
+   "closest_game": {
+    "name": "RatTrap TD",
+    "link": "https://hecklerspirit.itch.io/rattrap-td",
+    "how_ours_differs": "RatTrap TD buys cats and traps with money in waves; ours places traps by tap and picks bait that costs your own stock, with an enemy that cleans bait without being caught and rats that damage stock."
+   },
+   "searches": 4
   }
  },
  "c3-01-p3": {
@@ -130,6 +150,16 @@
     "pass": true,
     "reason": "Late the power cuts out leaving only a torch beam, new."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same rule, new premise, and a twist that changes the player's decisions",
+   "closest_game": {
+    "name": "Swatted (foulstack)",
+    "link": "https://foulstack.itch.io/swatted",
+    "how_ours_differs": "Swatted is timed striking at audio cues to protect cupcakes; ours is one roaming fly, with a door/light versus temperature decision, a sound-only dark mode and a late torch-aiming phase."
+   },
+   "searches": 5
   }
  },
  "c3-01-p7": {
@@ -161,6 +191,16 @@
     "pass": true,
     "reason": "A gull lands late in the day and goes for sausages, new."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "Good Boy... just very hungry",
+    "link": "https://gheja.itch.io/good-boy-just-very-hungry",
+    "how_ours_differs": "That one is the dog's stealth timing minigame; ours is the shopkeeper's side, juggling a queue against chasing the thief, so the decision is service versus defense."
+   },
+   "searches": 4
   }
  },
  "c3-01-p8": {
@@ -192,6 +232,16 @@
     "pass": true,
     "reason": "Two bad sides and flies as a hint appear late."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "Food Inspector Simulator",
+    "link": "https://gg.deals/game/food-inspector-simulator/",
+    "how_ours_differs": "That is a first-person 3D inspection sim with tools and bribes; ours is a tap-to-sniff gradient search with a costly confirm action and a drifting signal."
+   },
+   "searches": 6
   }
  },
  "c3-02-p1": {
@@ -223,6 +273,16 @@
     "pass": true,
     "reason": "Late orchards have power lines the swarm settles on."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "Hive Jacked",
+    "link": "https://jr01games.itch.io/hive-jacked",
+    "how_ours_differs": "There you are the queen and bees follow the cursor to fight a wasp; ours is a two-body swap (you or the queen, one runs unguided) with a catch-in-a-box goal and no combat."
+   },
+   "searches": 7
   }
  },
  "c3-02-p2": {
@@ -254,6 +314,16 @@
     "pass": true,
     "reason": "Jolted hives leaking bees that follow the carrier appear late and are new."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "Moving Truck Bounty",
+    "link": "https://poki.com/en/g/moving-truck-bounty",
+    "how_ours_differs": "That game is driving a loaded truck steadily over a bumpy road; ours is a thumb-swap between a walking carrier and a reversing truck under a dawn clock, with hives that wake from jolts and bees that follow the carrier, and a different premise (night hive move)."
+   },
+   "searches": 10
   }
  },
  "c3-02-p3": {
@@ -285,6 +355,16 @@
     "pass": true,
     "reason": "Heather honey, too thick to spin, arrives in late rounds."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "Two Bee or not Two Bee",
+    "link": "https://oogieflip98.itch.io/two-bee-or-not-two-bee",
+    "how_ours_differs": "That is a two-player co-op honey-delivery game; Spin Off is solo, you swap between two workers by tap, and the decisions come from extractor load balance and a walking extractor."
+   },
+   "searches": 4
   }
  },
  "c3-02-p4": {
@@ -330,6 +410,16 @@
     "pass": true,
     "reason": "The first queen hatching and racing to sting other cells is a late-round element."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "Monarchies of Wax and Honey",
+    "link": "https://coreyvh.itch.io/monarchies",
+    "how_ours_differs": "Theirs is a sprawling real-time colony sim assigning workers to jobs; ours is a single-thumb choice of which queen cell gets warmth, with rival queens racing and a swarm event."
+   },
+   "searches": 6
   }
  },
  "c3-02-p6": {
@@ -375,6 +465,16 @@
     "pass": true,
     "reason": "Swallows and fading light arrive late in the evening."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "Bee Hunting Simulator 2016",
+    "link": "https://littlegrayfieldhouse.itch.io/bee-hunting-simulator-2016",
+    "how_ours_differs": "That game is an observation and triangulation hunt (take bearings from bee flight lines in a generated forest). Ours is a real-time chase where you fly the bee yourself, swap, and run after her, with the decision of low-slow versus high-fast flight and the loss of sight. The name Bee Line is shared by unrelated games (flower-collecting bee, nectar orbit) so the title needs changing."
+   },
+   "searches": 3
   }
  },
  "c3-02-p8": {
@@ -406,6 +506,16 @@
     "pass": true,
     "reason": "Gusts that blow the stream toward the wrong hive come late."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same rule, new premise, and a twist that changes the player's decisions",
+   "closest_game": {
+    "name": "Honey Home",
+    "link": "https://dvdfu.itch.io/honey-home",
+    "how_ours_differs": "Same race-the-rain-to-the-hive goal; ours adds a second control (entrance width) that trades throughput against wasp intrusion, plus hail, wasps riding the stream and a second hive, so decisions are about the doorway, not only about steering. Needs a confirming look at Honey Home play."
+   },
+   "searches": 6
   }
  },
  "c3-03-p1": {
@@ -437,6 +547,16 @@
     "pass": true,
     "reason": "A magpie grandchild stealing buttons appears late."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same rule, new premise, and a twist that changes the player's decisions",
+   "closest_game": {
+    "name": "Button Sort: Merge Color Match",
+    "link": "https://apps.apple.com/us/app/-/id6761171009",
+    "how_ours_differs": "Button Sort is colour sorting for space with pictures as reward; Button Tin adds a never-refilled shared supply, half-point odd-button compromises, deadlines and a thief, so the player decides what to waste."
+   },
+   "searches": 5
   }
  },
  "c3-03-p2": {
@@ -468,6 +588,16 @@
     "pass": true,
     "reason": "Twice-unravelled wool returns crinkled and only fits chunky orders, late."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same rule, new premise, and a twist that changes the player's decisions (partly; the yarn-unravel premise itself exists)",
+   "closest_game": {
+    "name": "Yarn Fever! Unravel Puzzle",
+    "link": "https://www.crazygames.com/game/yarn-fever-unravel-puzzle",
+    "how_ours_differs": "Yarn Fever sorts unravelled threads into colour boxes with slot limits; ours makes unravelling a resource decision (deliver a jumper now or unravel it to fund two orders, wool weakening each time, stripes needing two held colours). No game with that spend-or-recycle loop was found, but only a small search was done and the genre is crowded, so the unravel look/clip will read as familiar."
+   },
+   "searches": 7
   }
  },
  "c3-03-p3": {
@@ -499,6 +629,16 @@
     "pass": true,
     "reason": "A wasp nest wakes late and settles on open jars."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same rule, new premise, and a twist that changes the player's decisions",
+   "closest_game": {
+    "name": "Jar Jam",
+    "link": "https://apps.apple.com/mx/app/jar-jam/id6737795004",
+    "how_ours_differs": "Theirs is color-matching tapping on a conveyor with no shortage; ours has too few lids, so the player decides loose lid versus open jar, with returns and wasps changing supply and risk."
+   },
+   "searches": 4
   }
  },
  "c3-03-p4": {
@@ -530,6 +670,16 @@
     "pass": true,
     "reason": "Late a dealer arrives buying underpriced trays, new."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same rule, new premise, and a twist that changes the player's decisions",
+   "closest_game": {
+    "name": "Real Deal Thrift Hunter",
+    "link": "https://apps.apple.com/us/app/id6744292862",
+    "how_ours_differs": "That game asks you to guess the true price of an item; ours is a fast swipe-sort into four tiers where the price you pick changes how fast stock sells, with a dealer who exploits underpricing and a personal item that can be sold. The pricing-an-item idea is shared; the sell-speed trade-off and the dealer/teapot twists change decisions."
+   },
+   "searches": 5
   }
  },
  "c3-03-p5": {
@@ -561,6 +711,16 @@
     "pass": true,
     "reason": "Mice raiding overfull envelopes arrive late."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "Inheritopia",
+    "link": "https://vincentwilliamrodriguez.itch.io/inheritopia",
+    "how_ours_differs": "Inheritopia is genetics-puzzle breeding with Punnett squares, turn based, to survive calamities. Ours is a drag-sort by appearance with a spend-now versus save-for-next-year tension and pest pressure on stored envelopes; no genetics reasoning, different controls and decisions."
+   },
+   "searches": 5
   }
  },
  "c3-03-p6": {
@@ -592,6 +752,16 @@
     "pass": true,
     "reason": "A feud between cousins appears late, adding a constraint."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same rule, new premise, and a twist that changes the player's decisions",
+   "closest_game": {
+    "name": "Gift Swap Shuffle",
+    "link": "https://asendant.itch.io/gift-swap-shuffle",
+    "how_ours_differs": "Unopened, so unverified; from its title it is a gift-exchange game, whereas Card List adds a postage-tier choice, returned cards that relatives remember, and feuds that forbid the same card going to two cousins."
+   },
+   "searches": 4
   }
  },
  "c3-03-p7": {
@@ -623,6 +793,16 @@
     "pass": true,
     "reason": "The widower with his own pairing condition arrives late."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same rule, new premise, and a twist that changes the player's decisions",
+   "closest_game": {
+    "name": "Matchmaker3000",
+    "link": "https://jckelly.itch.io/matchmaker3000",
+    "how_ours_differs": "Same drag-to-pair loop with compatibility scoring and pixel art; Tea Dance adds a limited floor where pairs leave, a split-or-pair-the-best choice, and dance calls (tall-short, line of five, the widower) that change which groupings are legal during a round."
+   },
+   "searches": 10
   }
  },
  "c3-03-p8": {
@@ -654,6 +834,16 @@
     "pass": true,
     "reason": "The dog under the table eats dropped biscuits, late."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "an equal share",
+    "link": "https://yntana.itch.io/an-equal-share",
+    "how_ours_differs": "That game is equalising portions between two children with a scale check; ours matches kinds to individual tastes, uncovers a layered pile, and adds a tempt-versus-risk decision (eat one yourself) plus a stealing dog."
+   },
+   "searches": 6
   }
  },
  "c3-04-p1": {
@@ -685,6 +875,16 @@
     "pass": true,
     "reason": "A moth and a third shadow appear in late rounds."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "Shadow Boxer",
+    "link": "https://sprixle.itch.io/shadow-boxer",
+    "how_ours_differs": "Shadow Boxer is a keyboard/gamepad brawler where lights only tint stats; in Lamp Duel your position relative to the lamp is the only control and trades size, speed, power and evadability."
+   },
+   "searches": 5
   }
  },
  "c3-04-p2": {
@@ -730,6 +930,16 @@
     "pass": true,
     "reason": "Pond freezing late, changing what a fall does, is new."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "Seesaw Eject",
+    "link": "https://apps.apple.com/us/app/id1551561154",
+    "how_ours_differs": "Seesaw physics exists, but there you drop weights to launch an object; ours is a duel where lean versus arm force is the decision, against an opponent, with a shifting pivot."
+   },
+   "searches": 5
   }
  },
  "c3-04-p4": {
@@ -775,6 +985,16 @@
     "pass": true,
     "reason": "Mannequins waking and walking is a late element."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "Stack & Stitch: Needles Clash",
+    "link": "https://ardakafali.itch.io/stack-and-stitch",
+    "how_ours_differs": "Same two-tailors setup but a racing puzzle; ours is a real-time line-drawing duel where lines pin the rival, with thread-cost and scissors decisions."
+   },
+   "searches": 4
   }
  },
  "c3-04-p6": {
@@ -806,6 +1026,16 @@
     "pass": true,
     "reason": "Dusk with strings vanishing until lantern light is a new condition absent at the start."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same rule (kite duel, cut the other's string), new premise/look (pixel dusk, lantern-light visibility); the twist (wind shifts, birds, altitude-vs-lift tradeoff, strings hidden at dusk) plausibly changes decisions but could not be confirmed against Kite Fighting's controls",
+   "closest_game": {
+    "name": "Kite Fighting",
+    "link": "https://apps.apple.com/us/app/id1008857841",
+    "how_ours_differs": "Same goal of cutting the opposing line. Ours is a short, pixel-art one-thumb duel built on altitude, wind lift and visibility at dusk; theirs is a 3D online app with collectible kites and lines. Controls of theirs unknown, so the difference is stated cautiously."
+   },
+   "searches": 3
   }
  },
  "c3-04-p7": {
@@ -837,6 +1067,16 @@
     "pass": true,
     "reason": "Sand turning to water and swimming replaces climbing late."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "Sand Showdown",
+    "link": "https://return0productions.itch.io/sand-showdown",
+    "how_ours_differs": "That one is a mini-game race to shift sand between two chambers; ours is a tap-to-strike melee where landing a hit flips the arena and trades high ground for a buried position. Confidence is moderate: about 2 queries and 3 fetches."
+   },
+   "searches": 4
   }
  },
  "c3-04-p8": {
@@ -868,6 +1108,16 @@
     "pass": true,
     "reason": "A moth arriving late is new."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "Moccoletti",
+    "link": "https://www.dekudeals.com/items/moccoletti",
+    "how_ours_differs": "Moccoletti is a multi-player chase and hide game in a theatre. Ours is a fixed 1v1 duel where your breath power is a risk to your own flame, wind rounds change the angle, and a moth punishes the brightest flame."
+   },
+   "searches": 5
   }
  },
  "c3-05-p1": {
@@ -899,6 +1149,16 @@
     "pass": true,
     "reason": "A gust reversing direction appears late."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same rule, new premise, and a twist that changes the player's decisions",
+   "closest_game": {
+    "name": "Sheets to the Wind",
+    "link": "https://squidmeal.itch.io/sheets-to-the-wind",
+    "how_ours_differs": "That game is a 3D paper-plane delivery with aileron controls and changing wind; Sign Sail is a one-thumb 2D glide where the rotation trades speed against height, rain adds weight and a reversing gust changes which kerb is upwind."
+   },
+   "searches": 10
   }
  },
  "c3-05-p2": {
@@ -930,6 +1190,16 @@
     "pass": true,
     "reason": "A sweeper truck's brush wave appears late in the street."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same rule, new premise, and a twist that changes the player's decisions",
+   "closest_game": {
+    "name": "Leaf Dive",
+    "link": "https://retrospected.itch.io/leaf-dive",
+    "how_ours_differs": "Leaf Dive is drag-to-move with wind and spike dodging. Ours has authored currents the player leans between, a risk-versus-safety lane choice, a stream that thins mid-run turning dry stones into traps, and a street-scale goal (the school drain). Same family of control; the changing flow is what carries it."
+   },
+   "searches": 5
   }
  },
  "c3-05-p3": {
@@ -961,6 +1231,16 @@
     "pass": true,
     "reason": "Later stacks get a hot pancake dropped mid-run that re-melts the drop."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same rule, new premise, and a twist that changes the player's decisions",
+   "closest_game": {
+    "name": "HydroTilt",
+    "link": "https://www.indiedb.com/games/hydrotilt",
+    "how_ours_differs": "HydroTilt switches a water blob between discrete states to solve puzzles; ours keeps one syrup drop whose thickness changes continuously with temperature and the surface it crosses, and the steering method changes when it goes sticky."
+   },
+   "searches": 5
   }
  },
  "c3-05-p4": {
@@ -1023,6 +1303,16 @@
     "pass": true,
     "reason": "A gritting lorry appears in late car parks."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same rule, new premise, and a twist that changes the player's decisions",
+   "closest_game": {
+    "name": "Grocery Kart",
+    "link": "https://www.crazygames.com/game/grocery-kart",
+    "how_ours_differs": "Grocery Kart is arcade drifting through a supermarket collecting items; ours is a single runaway trolley across a car park where the grip map shifts with moving shade and thaw, ending in a docking."
+   },
+   "searches": 7
   }
  },
  "c3-05-p6": {
@@ -1054,6 +1344,16 @@
     "pass": true,
     "reason": "Umbrellas that bounce the hat appear later."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same rule, new premise, and a twist that changes the player's decisions",
+   "closest_game": {
+    "name": "Chapeau",
+    "link": "https://indiegamesplus.com/chapeau-review/",
+    "how_ours_differs": "Chapeau is an endless multiplayer score run on PC/Switch. Ours has a rescue destination, one thumb tilt, per-head risk choice (tall dad versus child), and state changes (wet hat cannot glide upward, umbrellas bounce it away) that change route decisions. The core land-on-heads glide is shared, so the twist must carry it."
+   },
+   "searches": 5
   }
  },
  "c3-05-p7": {
@@ -1085,6 +1385,16 @@
     "pass": true,
     "reason": "Later pans have chopped onions that push the cube and soak water, new."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same rule, new premise, and a twist that changes the player's decisions",
+   "closest_game": {
+    "name": "Ice Ice Baby (Ludum Dare 46)",
+    "link": "https://ludum-dare.foon.uk/games/46/177979",
+    "how_ours_differs": "Ice Ice Baby is a tilt-the-world platformer with jumps and levels; ours is a single hot pan where route choice (hot middle vs cool rim) trades speed for size, with meltwater skating turning to grip when the burner cuts."
+   },
+   "searches": 5
   }
  },
  "c3-05-p8": {
@@ -1259,6 +1569,16 @@
     "pass": true,
     "reason": "Grumpy crowds who walk away appear late."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule (nothing found with living stops)",
+   "closest_game": {
+    "name": "Autumn Express",
+    "link": "https://jaredn.itch.io/autumnexpress/comments",
+    "how_ours_differs": "Theirs is a tram driving/boarding game where the stop is fixed scenery; ours makes the stops mobile creatures you herd with bell and driving, deciding between dragging a stop and boarding its crowd."
+   },
+   "searches": 4
   }
  },
  "c3-07-p2": {
@@ -1290,6 +1610,16 @@
     "pass": true,
     "reason": "Puddles merging into one lake chasing across the square is not there at the start."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "Puddles (pizzagaming)",
+    "link": "https://pizzagaming1928367.itch.io/puddles",
+    "how_ours_differs": "Herding puddle creatures in a pixel platformer with jump controls; ours is a top-down chase where your splashes create pursuers and you lead them into drains."
+   },
+   "searches": 4
   }
  },
  "c3-07-p3": {
@@ -1335,6 +1665,16 @@
     "pass": true,
     "reason": "Seated children leaping out to steal are new late behaviour, beyond just more children."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "Chair Chase (Babs Games)",
+    "link": "https://80.lv/articles/check-out-this-party-game-where-chairs-run-away-from-you",
+    "how_ours_differs": "There the chairs flee and players chase them in multiplayer; ours is a single-player lure-then-pounce game where you steer the chairs with a baton and decide when to stop the music. Warning: identical title, so rename."
+   },
+   "searches": 4
   }
  },
  "c3-07-p5": {
@@ -1366,6 +1706,16 @@
     "pass": true,
     "reason": "A dark district where unlit lamps steal sparks back appears late."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "ElectriCity",
+    "link": "https://tulenvaki.itch.io/electricity",
+    "how_ours_differs": "ElectriCity is a walking grid-repair puzzle in 3D; Spark Line is a one-lever speed game where your own slowing lets a tail of sparks catch up and you choose which lamp to spend them on."
+   },
+   "searches": 6
   }
  },
  "c3-07-p6": {
@@ -1397,6 +1747,16 @@
     "pass": true,
     "reason": "Late a storm front inverts umbrellas, new."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same rule, new premise, and a twist that changes the player's decisions",
+   "closest_game": {
+    "name": "Cat'le Herdin'",
+    "link": "https://droei.itch.io/catle-herdin",
+    "how_ours_differs": "Ours has a single follow-the-leader flock controlled by an open/closed toggle with wind carrying a released flock, versus a repel and lure toolset on cats; weather and crows alter the flock's behavior over time."
+   },
+   "searches": 6
   }
  },
  "c3-07-p7": {
@@ -1442,6 +1802,16 @@
     "pass": true,
     "reason": "Late the rails wake and pull trams onto wrong lines, new."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same rule, new premise, and a twist that changes the player's decisions",
+   "closest_game": {
+    "name": "Cat'le Herdin'",
+    "link": "https://droei.itch.io/catle-herdin",
+    "how_ours_differs": "Ours has heavy rail-bound vehicles with momentum, a fixed street map where route choice (fast main street vs slow alleys) matters, rails that wake late and drag trams onto wrong lines, a charging tram, and mixed buses; Cat'le Herdin' is open-plaza cats on a timer."
+   },
+   "searches": 8
   }
  },
  "c3-08-p1": {
@@ -1473,6 +1843,16 @@
     "pass": true,
     "reason": "A second watcher on a different rhythm appears in late houses."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "Waiter Rush",
+    "link": "https://apps.apple.com/us/app/waiter-rush-free-run-faster-keep-the-balance-dont/id1071329447",
+    "how_ours_differs": "Waiter Rush is a runner where you balance a tray against terrain; ours is a stop-and-go stealth walk where the decisions are when to freeze for the watcher and which surface trades noise against sway."
+   },
+   "searches": 5
   }
  },
  "c3-08-p2": {
@@ -1504,6 +1884,16 @@
     "pass": true,
     "reason": "A puddle field where coats get soaked and heavier arrives late."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same rule, new premise, and a twist that changes the player's decisions",
+   "closest_game": {
+    "name": "Stack Run!",
+    "link": "https://apps.apple.com/us/app/stack-run/id1523205917",
+    "how_ours_differs": "Stack Run! is a track runner that collects people into a stack to climb; ours is open-park tag where each stacked coat costs speed and balance and can be shed to free a friend who then hunts you, so keep-or-drop is the core decision."
+   },
+   "searches": 4
   }
  },
  "c3-08-p3": {
@@ -1535,6 +1925,16 @@
     "pass": true,
     "reason": "Late mornings bring rain that glues pages to cars and windows, absent at the start."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same rule, new premise, and a twist that changes the player's decisions",
+   "closest_game": {
+    "name": "Paperboy: Time to Collect",
+    "link": "https://ludum-dare.foon.uk/games/58/416074",
+    "how_ours_differs": "That one is bike riding with a net to catch papers; ours is on foot, with wind direction, pinning piles under bricks and a stack-at-risk choice."
+   },
+   "searches": 4
   }
  },
  "c3-08-p4": {
@@ -1566,6 +1966,16 @@
     "pass": true,
     "reason": "A second fox that doubles back appears in later streets."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same rule, new premise, and a twist that changes the player's decisions",
+   "closest_game": {
+    "name": "Wobbly Cargo",
+    "link": "https://www.crazygames.com/ar/game/wobbly-cargo",
+    "how_ours_differs": "Wobbly Cargo is a side-view throttle driving game with a fixed load. Ours is top-down free steering after a moving target, the load grows with pickups, and the route choice (kerb shortcut vs long way) trades shake against catching the fox."
+   },
+   "searches": 6
   }
  },
  "c3-08-p5": {
@@ -1597,6 +2007,16 @@
     "pass": true,
     "reason": "A man in slippers appearing ahead through gardens is met in late streets."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "Paper Delivery Boy",
+    "link": "https://www.crazygames.com/game/paper-delivery-boy",
+    "how_ours_differs": "Existing games are steer-and-throw at fixed houses; ours has the customers chase you and you decide whom to serve from a reorderable stack."
+   },
+   "searches": 5
   }
  },
  "c3-08-p6": {
@@ -1628,6 +2048,16 @@
     "pass": true,
     "reason": "Late pavements have out-of-order squares needing backward hops."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "Waiter Tray",
+    "link": "https://chastri-games.itch.io/waiter-tray",
+    "how_ours_differs": "Waiter Tray is about placing objects to balance a static tray; ours is a hopping route game where jump style trades sway against grip and the stack bends while you travel."
+   },
+   "searches": 5
   }
  },
  "c3-08-p7": {
@@ -1659,6 +2089,16 @@
     "pass": true,
     "reason": "One huge bulldog whose tower needs three cushions to drop together is not there at the start."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same rule, new premise, and a twist that changes the player's decisions",
+   "closest_game": {
+    "name": "Puff Puff Pass - British Bulldog",
+    "link": "https://davidsharp.itch.io/puff-puff-pass-british-bulldog",
+    "how_ours_differs": "Plain digital British Bulldog (page gives no rules); ours adds the cushion tower so brushing the catcher on purpose is a decision."
+   },
+   "searches": 5
   }
  },
  "c3-08-p8": {
@@ -1690,6 +2130,16 @@
     "pass": true,
     "reason": "Late hills have a frozen pond that cracks under a heavy stack, not present early."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same rule, new premise, and a twist that changes the player's decisions",
+   "closest_game": {
+    "name": "Package Toss",
+    "link": "https://kettemakesgames.itch.io/package-toss",
+    "how_ours_differs": "Package Toss is a truck with a fixed aim-and-drop throw at roadside houses. Ours is a downhill sledge with a physical, shiftable stack, snowball hits, speed-versus-careful-drop choices and jumps; the core throw-at-houses idea is shared, so the twist (the unstable stack and brake/speed trade) carries the originality."
+   },
+   "searches": 7
   }
  },
  "c3-09-p1": {
@@ -1721,6 +2171,16 @@
     "pass": true,
     "reason": "A second starter in the rear van appears late and competes for scoops."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "Sourdough Starter Simulator",
+    "link": "https://kchodorow.itch.io/sourdough-starter-simulator",
+    "how_ours_differs": "That game is a gentle care sim about keeping a starter alive; ours makes the starter the engine and the threat, balancing speed against it spreading through carriages, with a rival second starter late."
+   },
+   "searches": 9
   }
  },
  "c3-09-p2": {
@@ -1752,6 +2212,16 @@
     "pass": true,
     "reason": "Late, the train joins the queue and drives to unnamed stations."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "Passerby",
+    "link": "https://aaronjnc.itch.io/passerby",
+    "how_ours_differs": "Passerby chooses who boards as an economy decision; in ours the chosen passenger physically drives, changing the train's speed and sway, and the player reacts by calming carriages. Choice is about driving style versus cargo safety, not payment."
+   },
+   "searches": 4
   }
  },
  "c3-09-p3": {
@@ -1783,6 +2253,16 @@
     "pass": true,
     "reason": "Brown cubes appear late."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same rule, new premise, and a twist that changes the player's decisions",
+   "closest_game": {
+    "name": "Infinity Track",
+    "link": "https://apps.apple.com/ca/app/infinity-track/id6748239008",
+    "how_ours_differs": "Same base rule (lay tiles ahead of a train that never stops, tracks decay). Ours lays free-form cube rails by dragging, with a durable-versus-fast material choice that depends on the load of the carriages, and hazards that change the material (tea, ants, milk). A polished phone version of the base rule exists, so the twist must carry the pitch. Tea on Rails (itch) is only a name match: a co-op tea-cooking game on a train."
+   },
+   "searches": 5
   }
  },
  "c3-09-p4": {
@@ -1814,6 +2294,16 @@
     "pass": true,
     "reason": "Passengers jumping between carriages appear late."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "Jelly Truck",
+    "link": "https://kiz10.com/jelly-truck",
+    "how_ours_differs": "In Jelly Truck and Wonky Train Sim you steer or throttle to survive; in ours the train is on rails and the only decision is per-carriage firmness set ahead of bends, trading passenger happiness against splitting. No game with tap-to-set-firmness per carriage was found."
+   },
+   "searches": 8
   }
  },
  "c3-09-p5": {
@@ -1845,6 +2335,16 @@
     "pass": true,
     "reason": "Late, the soup asks for ingredients nobody carries."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same rule, new premise, and a twist that changes the player's decisions",
+   "closest_game": {
+    "name": "Keep the Pressure",
+    "link": "https://bloham.itch.io/keep-the-pressure",
+    "how_ours_differs": "Generic pressure upkeep with switches; ours ties pressure to forward speed and adds the choice of which passengers' ingredients (steady vs rushing) to take on, so decisions are about the boil's character, not just the gauge. The base hold/release control is the common part."
+   },
+   "searches": 4
   }
  },
  "c3-09-p6": {
@@ -1876,6 +2376,16 @@
     "pass": true,
     "reason": "A window showing yesterday's station is a late new thing."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "Switch the Track",
+    "link": "https://fercraft64.itch.io/switch-the-track",
+    "how_ours_differs": "Switch the Track routes trains by toggling switches and signals; ours routes by which frosted window you clear, with competing frosts, contested windows and a stale yesterday-station window. Decisions are about attention and scarcity of clear view, not about track layout."
+   },
+   "searches": 4
   }
  },
  "c3-09-p7": {
@@ -1907,6 +2417,16 @@
     "pass": true,
     "reason": "The stationmaster's watch appears late."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "Chronotrain",
+    "link": "https://andreiosypov.itch.io/chronotrain",
+    "how_ours_differs": "Chronotrain is a drive-and-avoid game with a time mode. Ours has no steering: the only decision is which passenger's watch to hold, trading speed against fragile carriages, with winding and backwards watches."
+   },
+   "searches": 4
   }
  },
  "c3-09-p8": {
@@ -1984,6 +2504,16 @@
     "pass": true,
     "reason": "Night fares with a crying baby are a new element met late."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "Snooze Control",
+    "link": "https://tb-95.itch.io/snoozecontrol",
+    "how_ours_differs": "There the driver's drowsiness is the hazard and you steer a straight road; ours is the passenger's sleep meter and the decision is route choice (smooth long versus bumpy short). Confidence is moderate: about 3 queries and 4 fetches."
+   },
+   "searches": 5
   }
  },
  "c3-10-p3": {
@@ -2091,6 +2621,16 @@
     "pass": true,
     "reason": "The grandmother with a wheelchair that only fits in the boot arrives late and is new."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise family (cram people into a car), different or unverified core rule; the twist (unbumpable cake and dress, wheelchair only in boot, second run tradeoff) adds decisions, but the base is a known jam premise",
+   "closest_game": {
+    "name": "Chuckle Car",
+    "link": "https://malceore.itch.io/chuckle-car",
+    "how_ours_differs": "Same squeeze-them-in premise with clowns; ours adds a take-one-more-versus-second-run decision, immovable large items, then a drive. Its actual mechanics were not visible, so overlap is uncertain."
+   },
+   "searches": 3
   }
  },
  "c3-10-p7": {
@@ -2153,6 +2693,16 @@
     "pass": true,
     "reason": "Closing time with the whole street hailing is met late."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "Crazy Taxi",
+    "link": "https://Wikipedia.com/wiki/Crazy_Taxi",
+    "how_ours_differs": "Crazy Taxi is steering to picked customers for speed; ours is one tap toggling a lure that draws a crowd and risks anger from those passed by, so the decision is when to be visible, not where to steer."
+   },
+   "searches": 5
   }
  },
  "c3-11-p1": {
@@ -2184,6 +2734,16 @@
     "pass": true,
     "reason": "Two people claiming the same scarf is a late situation not there at the start."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same rule, new premise, and a twist that changes the player's decisions",
+   "closest_game": {
+    "name": "Lost Item Please",
+    "link": "https://emattfolk.itch.io/lost-item-please",
+    "how_ours_differs": "Same premise and same truth-or-lie judgement. Ours adds a swipe queue under time pressure, and questions that leak the answer to later liars (information cost), plus two simultaneous claimants of one item. Whether the existing games have an equivalent leak mechanic was not found, so the twist is plausible but unconfirmed. Premise itself is NOT fresh."
+   },
+   "searches": 5
   }
  },
  "c3-11-p2": {
@@ -2215,6 +2775,16 @@
     "pass": true,
     "reason": "Late the bailiff brings a torch that cuts through thin steam, new."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "Fogged Up",
+    "link": "https://joeni.itch.io/fogged-up",
+    "how_ours_differs": "Fogged Up makes fog a personal vision cost of breathing; ours makes fog a shared cover where hiding from the bailiff also blinds you to the thief, so the decision is whose view to give up."
+   },
+   "searches": 6
   }
  },
  "c3-11-p3": {
@@ -2246,6 +2816,16 @@
     "pass": true,
     "reason": "Late, one machine really breaks and its sign is not believed."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise (laundromat management), different core rule",
+   "closest_game": {
+    "name": "Earlybird Laundromat",
+    "link": "https://gutugutugames.itch.io/earlybird-laundromat/devlog/618040/laundromat-devlog-2",
+    "how_ours_differs": "That game is wash/dry/fold task service with a pixel look; ours has no service tasks, only the decision of which machines to sign out to steer customers, with deception risks."
+   },
+   "searches": 5
   }
  },
  "c3-11-p4": {
@@ -2277,6 +2857,16 @@
     "pass": true,
     "reason": "Late, the lookout leans over your face to check breathing."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "Snatch N' Snooze",
+    "link": "https://glenn-dougalas.itch.io/snatch-n-snooze",
+    "how_ours_differs": "That game is the thief's hold-to-creep noise game against a sleeping guard; ours inverts the roles: the player is the fake sleeper, holds to stay blind and listen, and chooses when to peek (risk of being spotted by a lookout) and when to strike. The decisions are about information versus exposure, not noise management."
+   },
+   "searches": 5
   }
  },
  "c3-11-p5": {
@@ -2308,6 +2898,16 @@
     "pass": true,
     "reason": "Late the eldest kid distracts you asking for change, new."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "Coin Pusher (anthonyhead)",
+    "link": "https://anthonyhead.itch.io/coin-pusher",
+    "how_ours_differs": "Coin pushers are about positioning coins on a shelf for a push; ours is a tap-force gamble (gush vs trickle) with a contest against grabbing kids and handing coins to customers. Different decisions and controls."
+   },
+   "searches": 6
   }
  },
  "c3-11-p6": {
@@ -2339,6 +2939,16 @@
     "pass": true,
     "reason": "A loud regular demanding a drums-only station arrives late."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "Sock Stealers",
+    "link": "https://kaed-e.itch.io/sock-stealers",
+    "how_ours_differs": "Sock Stealers makes you the thief; in ours you are the watcher using a volume dial that trades crowd mood against audible clues. No game with a volume-dial masking trade-off was found, though the search was shallow."
+   },
+   "searches": 7
   }
  },
  "c3-11-p7": {
@@ -2370,6 +2980,16 @@
     "pass": true,
     "reason": "Late, two customers write in notebooks, a new cue not present at the start."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "Unmask - Calls, Computers, and Contradictions",
+    "link": "https://gabriel2029.itch.io/unmask",
+    "how_ours_differs": "Unmask is an approve/deny document-checking desk game; ours is real-time service where attention is a limited resource spent on a guess, and the cost falls on everyone else's service. Hidden-identity guessing is shared; the care-versus-throughput decision is not found elsewhere."
+   },
+   "searches": 5
   }
  },
  "c3-11-p8": {
@@ -2401,6 +3021,16 @@
     "pass": true,
     "reason": "The warden's dog sniffing at the door comes late."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "nothing found",
+   "closest_game": {
+    "name": "Night Shift Laundry",
+    "link": "https://bitexstudios.itch.io/night-shift-laundry/comments",
+    "how_ours_differs": "Shares only the laundromat night-shift setting (horror point-and-click tasks as far as the comments show); Warm Bench's whole decision is dryers on for warmth versus off to look closed while a warden hunts lit shops."
+   },
+   "searches": 7
   }
  },
  "c3-12-p1": {
@@ -2432,6 +3062,16 @@
     "pass": true,
     "reason": "Roped-off exhibits splitting the floor appear on late nights, not at the start."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same rule, new premise, a twist that changes the player's decisions (fleeing king one square/turn; blocking vs threatening); partial overlap on look with a pixel Steam game",
+   "closest_game": {
+    "name": "Knight's Path (and Steam knight-vs-king pixel game)",
+    "link": "https://eldorodo.itch.io/knights-path",
+    "how_ours_differs": "Knight's Path is a static shortest-path puzzle to capture a stationary king; ours has a king who flees each turn, so the player decides between blocking his routes and threatening him toward a corner, with museum obstacles that change."
+   },
+   "searches": 5
   }
  },
  "c3-12-p2": {
@@ -2463,6 +3103,16 @@
     "pass": true,
     "reason": "Visitors who block corridors and frown appear in late rounds."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "Art Guard",
+    "link": "https://maidnmate.itch.io/art-guard",
+    "how_ours_differs": "Art Guard is a two-player competitive hunt for a robber in a random museum with gadget abilities. Ours is a solo pursuit of a painted child under a self-imposed no-running rule, with route-cutting and three strides. Art of Stealth has the painting as the player fleeing guards, the reverse of ours."
+   },
+   "searches": 3
   }
  },
  "c3-12-p3": {
@@ -2494,6 +3144,16 @@
     "pass": true,
     "reason": "Facing cases producing a doubled twin is new late."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same rule, new premise, and a twist that changes the player's decisions",
+   "closest_game": {
+    "name": "Mirrorbound: The House",
+    "link": "https://nakler.itch.io/mirrorbound-the-house/devlog/980436/new-dual-control-puzzle-game-mirrorbound-the-house",
+    "how_ours_differs": "Mirrorbound sends two mirrored characters to a door; Glass Twin makes the mirrored twin a pursued target you pin against glass edges, with swappable cases and curved mirroring changing the maths. Expect players to see the mirrored-control family as familiar, so the pinning twist must carry the game."
+   },
+   "searches": 4
   }
  },
  "c3-12-p4": {
@@ -2525,6 +3185,16 @@
     "pass": true,
     "reason": "Locked doors opened by the shadow on a switch are new late."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "just down the hall",
+    "link": "https://stargalleon.itch.io/just-down-the-hall",
+    "how_ours_differs": "That is a split-screen endless runner where you steer a following shadow; ours is a top-down chase where doors swap who hunts whom, with a door-pass budget."
+   },
+   "searches": 5
   }
  },
  "c3-12-p5": {
@@ -2556,6 +3226,16 @@
     "pass": true,
     "reason": "Late nights add a flying reptile skeleton tugging the rope upward."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "Rope Wrangle",
+    "link": "https://apps.apple.com/gr/app/rope-wrangle/id6741803071",
+    "how_ours_differs": "Generic lasso-and-trap levels with a cowboy theme; ours has one big walking skeleton, a rope that shrinks with every throw (hit or miss) and a choice of which bone to catch, which changes how the skeleton moves, in a museum night setting."
+   },
+   "searches": 10
   }
  },
  "c3-12-p6": {
@@ -2587,6 +3267,16 @@
     "pass": true,
     "reason": "Open windows and breeze-born small creatures arrive late."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "Monster Mess",
+    "link": "https://rosden.itch.io/monster-mess",
+    "how_ours_differs": "Monster Mess is a block-pushing puzzle cleaning a monster's mess then trapping it; Dust Trail is real-time swipe mopping where trail length sets creature size and strokes are the budget."
+   },
+   "searches": 3
   }
  },
  "c3-12-p7": {
@@ -2618,6 +3308,16 @@
     "pass": true,
     "reason": "A sleeping cat on late floors is new."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same rule, new premise, and a twist that changes the player's decisions",
+   "closest_game": {
+    "name": "Lost Echo (enalye, itch.io)",
+    "link": "https://enalye.itch.io/lost-echo",
+    "how_ours_differs": "Same name and a ping-to-locate-the-hunter rule, but there you flee a hunter; here you chase the echo, so the hidden thing is the prey, with a statue-voice premise, doubling domes, a second voice and a cat that wakes on whistles. The ping-versus-silence tradeoff is shared with Sonar Waves and Dark Echo, so the novelty is the chase direction and the room acoustics, not the ping itself. Rename advised (title collision)."
+   },
+   "searches": 5
   }
  },
  "c3-12-p8": {
@@ -2649,6 +3349,16 @@
     "pass": true,
     "reason": "A second runaway that swaps places arrives in late rounds."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "Ruff Night At The Gallery",
+    "link": "https://caseydonnellangames.itch.io/ruff-night-at-the-museum",
+    "how_ours_differs": "Theirs is first-person key collecting with paintings that move when unseen; ours is a global shuffle triggered by the player to herd a runaway target into reach."
+   },
+   "searches": 4
   }
  },
  "c3-13-p1": {
@@ -2680,6 +3390,16 @@
     "pass": true,
     "reason": "Late the scoop is half liquid and topples on sharp turns."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "Ice Cream Trip",
+    "link": "https://apps.apple.com/au/app/ice-cream-trip/id1474692006",
+    "how_ours_differs": "Ice Cream Trip is about balancing the scoop against falling hazards; ours steers a walker whose own drips make a trail wasps and a dog follow, with a lick-versus-run decision. Unverified: the icedrip itch page could not be read."
+   },
+   "searches": 10
   }
  },
  "c3-13-p2": {
@@ -2711,6 +3431,16 @@
     "pass": true,
     "reason": "Children on bikes appear late, hidden behind the stack."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise (windblown papers), different core rule",
+   "closest_game": {
+    "name": "Where the wind blows",
+    "link": "https://florentfortat.itch.io/where-the-wind-blows",
+    "how_ours_differs": "There you are the wind pushing a carrier of books; here you are the runner collecting loose pages, with the stack as a visibility and bank-or-carry choice."
+   },
+   "searches": 5
   }
  },
  "c3-13-p3": {
@@ -2770,6 +3500,16 @@
     "pass": true,
     "reason": "Soft mud patches that hold boots appear late and are new."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "The tide: catches the shells",
+    "link": "https://venturon.itch.io/the-tide",
+    "how_ours_differs": "Same collect-shellfish-against-the-tide setting; ours is a push-your-luck weight decision with a return route cut by gullies, theirs is sheltering behind rocks."
+   },
+   "searches": 5
   }
  },
  "c3-13-p6": {
@@ -2801,6 +3541,16 @@
     "pass": true,
     "reason": "Self-relighting trick candles that spit sparks arrive late."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same rule, new premise, and a twist that changes the player's decisions",
+   "closest_game": {
+    "name": "Wind's Candle",
+    "link": "https://ranpergames.itch.io/candle",
+    "how_ours_differs": "Wind's Candle is a hold-back-speed run to a goal. Ours adds flames that lean toward nearby things and can ignite bunting and pop balloons, plus crowd traffic, so choices include route and spacing, not only speed. The core speed-versus-safety tension is the same, so the twist must carry it."
+   },
+   "searches": 5
   }
  },
  "c3-13-p7": {
@@ -2860,6 +3610,16 @@
     "pass": true,
     "reason": "Late trolleys carry bed lamps that push dark back."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "dont let them in",
+    "link": "https://tbleazy.itch.io/dont-let-them-in",
+    "how_ours_differs": "That game is walking to the right knocked door and not opening; ours is a held-release timing balance between letting a trolley through and letting darkness in."
+   },
+   "searches": 4
   }
  },
  "c3-14-p2": {
@@ -2891,6 +3651,16 @@
     "pass": true,
     "reason": "Forking corridors appear late."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "You Must Mop",
+    "link": "https://gamekwng.itch.io/you-must-mop",
+    "how_ours_differs": "There mopping is the goal (cover floor, avoid furniture). Here the wet floor is a tool that changes speed and sends followers sliding; the swipe lane choice decides pursuit and turns at junctions."
+   },
+   "searches": 7
   }
  },
  "c3-14-p3": {
@@ -2922,6 +3692,16 @@
     "pass": true,
     "reason": "Thawed patients holding your hands and then freezing is new late."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "Silent Shiver",
+    "link": "https://grimpenguingames.itch.io/silent-shiver",
+    "how_ours_differs": "Silent Shiver is about your own cold meter and campfire checkpoints; in Cold Hands the meter is spent by rescuing others, frost trails you, and the heat source moves, so the decision is whom to thaw versus when to warm."
+   },
+   "searches": 7
   }
  },
  "c3-14-p4": {
@@ -2954,6 +3734,16 @@
     "pass": true,
     "reason": "A second figure coming from the exit appears late."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "Stretchmancer",
+    "link": "https://ludum-dare.foon.uk/games/54/380416",
+    "how_ours_differs": "Stretchmancer is a puzzle about stretching the level to reach places; ours is a chase where stretch is a byproduct of running, the snap-back is a weapon, and the decision is when to stop."
+   },
+   "searches": 5
   }
  },
  "c3-14-p5": {
@@ -2985,6 +3775,16 @@
     "pass": true,
     "reason": "Late the thing draws its own lines, closing your paths."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same rule, new premise, and a twist that changes the player's decisions",
+   "closest_game": {
+    "name": "The Salt Order",
+    "link": "https://khamelot.itch.io/the-salt-order",
+    "how_ours_differs": "Same draw-a-barrier-monsters-cannot-cross rule, but ours adds a competing duty (bed rounds that your own lines block), line-erasing cleaners and a monster that draws its own lines, so the decision is how much to seal versus keep paths open. Also phone-first thumb play in HD pixel art versus a PC retro game."
+   },
+   "searches": 13
   }
  },
  "c3-14-p6": {
@@ -3016,6 +3816,16 @@
     "pass": true,
     "reason": "Late each snatched chart darkens a patient name on the board, new."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same rule, new premise, and a twist that changes the player's decisions",
+   "closest_game": {
+    "name": "Pass (jjagg)",
+    "link": "https://jjagg.itch.io/pass",
+    "how_ours_differs": "Pass has you passing between your own characters against opponents for score; ours has a single growing middle creature, a safe-but-feeds versus risky-but-starves throw choice, splitting and a ward board that darkens. Confidence is moderate: only about 5 queries and 3 fetches done."
+   },
+   "searches": 6
   }
  },
  "c3-14-p7": {
@@ -3048,6 +3858,16 @@
     "pass": true,
     "reason": "Sneezing and light outages arrive late."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same rule, new premise, no twist that changes decisions",
+   "closest_game": {
+    "name": "Ward 13",
+    "link": "https://stealthy-08.itch.io/ward-13",
+    "how_ours_differs": "Ward 13 is a looting squad that hides per-person with heart rate stress; Sardines is about stuffing everyone into one shared store where headcount buys warmth but adds noise, and the hunter picks the louder cupboard. The hide-from-the-hunter-in-a-hospital core is shared and the packing/noise twist is only partly found elsewhere, so say plainly the decision layer is the only novelty."
+   },
+   "searches": 4
   }
  },
  "c3-14-p8": {
@@ -3079,6 +3899,16 @@
     "pass": true,
     "reason": "Late, unanswered patients wander, sometimes toward the thing."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise (call to find lost people in the dark), different core rule: the call is a loudness tradeoff against a listening threat with patients that wander and mimic answers",
+   "closest_game": {
+    "name": "Marco Polo (rambauldi)",
+    "link": "https://rambauldi.itch.io/marco-polo",
+    "how_ours_differs": "That one is a point-and-click search for one child using voice and flashlight; ours is a loud-versus-whisper decision across many patients with a threat that turns to each call, wandering patients and mimicked answers. Mimic-answer twist not found in anything seen, but search was incomplete."
+   },
+   "searches": 5
   }
  },
  "c3-15-p1": {
@@ -3110,6 +3940,16 @@
     "pass": true,
     "reason": "Late, the log rots and spores land anywhere."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same rule, new premise, and a twist that changes the player's decisions",
+   "closest_game": {
+    "name": "Oppie Drop",
+    "link": "https://jtolmar.itch.io/oppie-drop",
+    "how_ours_differs": "Oppie Drop sends garbage via match-chains on a puzzle board; ours is tap-to-cut in real time where cap size sets the seeds sent, poison caps punish cutting, and the divider rots so spores can fall back on you."
+   },
+   "searches": 5
   }
  },
  "c3-15-p2": {
@@ -3141,6 +3981,16 @@
     "pass": true,
     "reason": "Drifting, overlapping rings with chain swaps come late."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same rule, new premise, and a twist that changes the player's decisions",
+   "closest_game": {
+    "name": "Duael",
+    "link": "https://elanti.itch.io/duael",
+    "how_ours_differs": "Duael has a swap that steals powerups in a shooter; ours makes the swap the only action in a collect race, with swap-chains, closing rings and trap timing. No found game has a swap-of-baskets race as its core."
+   },
+   "searches": 5
   }
  },
  "c3-15-p3": {
@@ -3172,6 +4022,16 @@
     "pass": true,
     "reason": "A flood with drifting mushrooms comes late and is new."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same rule, new premise, and a twist that changes the player's decisions",
+   "closest_game": {
+    "name": "Cloud Shepherd",
+    "link": "https://foosel.itch.io/cloud-shepherd",
+    "how_ours_differs": "Cloud Shepherd is a solo puzzle about watering fixed fields; Rain Call is a live race where where you rain decides who gets the mushrooms, with a risk (lightning in the middle) and a late-game flood that drifts the prize."
+   },
+   "searches": 6
   }
  },
  "c3-15-p4": {
@@ -3203,6 +4063,16 @@
     "pass": true,
     "reason": "Late caps rot and sink after one landing, new."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "Shroomageddon",
+    "link": "https://blooopi.itch.io/shroomagedon",
+    "how_ours_differs": "Shroomageddon is a knockback brawl on a shrinking patch; ours has no attack button: the only action is the hop, which doubles as escape and a wind-timed blinding weapon, with rotting caps shrinking routes."
+   },
+   "searches": 6
   }
  },
  "c3-15-p5": {
@@ -3234,6 +4104,16 @@
     "pass": true,
     "reason": "Rare caps on moving branches appear late."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "Don't Wake the Giant",
+    "link": "https://www.crazygames.com/game/don-t-wake-the-giant",
+    "how_ours_differs": "Theirs is noise-managed 3D collecting; ours is tap-picking with a location-based risk/reward choice, then a hide-and-dodge phase when awake and picking on moving branches."
+   },
+   "searches": 4
   }
  },
  "c3-15-p6": {
@@ -3265,6 +4145,16 @@
     "pass": true,
     "reason": "Late rain washes walls into slowing puddles."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same rule, new premise, and a twist that changes the player's decisions",
+   "closest_game": {
+    "name": "Trail Blazer",
+    "link": "https://nertsal.itch.io/trail-blazer",
+    "how_ours_differs": "Trail Blazer scores by carrying mushrooms to a base, turn-based; here pickups themselves create the wall length (greed vs cutting off), walls crack and rain washes them, in real time."
+   },
+   "searches": 6
   }
  },
  "c3-15-p7": {
@@ -3296,6 +4186,16 @@
     "pass": true,
     "reason": "Late the moon sets and glowing mushrooms light carriers, new."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "The fog is coming",
+    "link": "https://connery0.itch.io/the-fog-is-coming",
+    "how_ours_differs": "That game is a single-player fog-expansion puzzle against vision; ours is a symmetric duel where one breath both shields you and strips your rival's cover, under owl pressure."
+   },
+   "searches": 4
   }
  },
  "c3-15-p8": {
@@ -3327,6 +4227,16 @@
     "pass": true,
     "reason": "Poison hats appear late."
    }
+  },
+  "web": {
+   "pass": true,
+   "reason": "same premise, different core rule",
+   "closest_game": {
+    "name": "Hats Off",
+    "link": "https://mattisdr.itch.io/hats-off",
+    "how_ours_differs": "Hats Off is a shooter where hats stack and abilities are small extras. Ours is a one-hat-at-a-time swap: each pick replaces your power and changes how you duel (heavy vs light), with dropped hats rooting in place for either player, and poison hats late. Overlap is real (hat knock-off, hat powers), so the swap-one-hat decision and mushroom premise are what is new."
+   },
+   "searches": 6
   }
  }
 }

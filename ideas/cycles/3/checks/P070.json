@@ -1,0 +1,15 @@
+{"id": "P070", "name": "Stitch Duel",
+ "descriptions": {"premise": "Two tailors duel by sewing each other's clothes to the furniture", "rule": "Swipe lines across the room; any line crossing the rival pins them; thread is limited, scissors cut lines", "genre": "1v1 line-drawing action duel"},
+ "searches": ["tailors duel needle thread pin rival clothes game swipe lines", "itch.io game draw thread lines pin enemy to furniture sewing duel", "mobile game sewing duel two tailors thread pin opponent Google Play", "game draw line cut rope tangle opponent swipe lines cross enemy pinned versus Crazygames"],
+ "closest": [
+  {"name": "Stitch Lasso", "link": "https://luxille.itch.io/stitch-lasso", "core_rule": "Drag thread, loop enemies to destroy them, avoid projectiles", "look": "cute top-down pixel art", "same_rule": false, "same_look": false},
+  {"name": "Stack & Stitch: Needles Clash", "link": "https://ardakafali.itch.io/stack-and-stitch", "core_rule": "Two tailors race to patch their own trouser leg, tetris-like piece claiming", "look": "handmade tailor theme, Unreal 3D", "same_rule": false, "same_look": false},
+  {"name": "StitchWar", "link": "https://sceptical-orange.itch.io/stitchwar", "core_rule": "One-lane auto-battler with sewing-themed units", "look": "sewing theme", "same_rule": false, "same_look": false}],
+ "case_against": "Sewing-themed jam games and a two-tailor versus game exist, and Stitch Lasso uses thread drawn by dragging as the weapon. No one-on-one game found where swiped thread lines pin a rival to furniture.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Stack & Stitch: Needles Clash", "link": "https://ardakafali.itch.io/stack-and-stitch", "how_ours_differs": "Same two-tailors setup but a racing puzzle; ours is a real-time line-drawing duel where lines pin the rival, with thread-cost and scissors decisions."},
+ "games_found": [
+  {"name": "Stitch Lasso", "link": "https://luxille.itch.io/stitch-lasso", "one_line_rule": "Draw thread loops around enemies in a bullet hell"},
+  {"name": "Stack & Stitch: Needles Clash", "link": "https://ardakafali.itch.io/stack-and-stitch", "one_line_rule": "Two tailors patch trouser legs in a race"},
+  {"name": "StitchWar", "link": "https://sceptical-orange.itch.io/stitchwar", "one_line_rule": "Sewing-themed one-lane auto battler"}]}

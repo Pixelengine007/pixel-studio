@@ -1,0 +1,18 @@
+{"id": "P101", "name": "Jelly Express",
+ "descriptions": {"premise": "a train of jelly carriages that wobble on bends and split", "rule": "tap a carriage to chill (firm) or warm (soft) it ahead of bends and passenger events; firm is safe but frozen passengers leave, soft is happy but splits", "genre": "timing/management with soft-body physics flavour"},
+ "searches": ["jelly train game carriages wobble bends passengers", "itch.io jelly train wobbly carriages game", "game change material softness firm soft temperature tap to chill or warm vehicle physics passengers", "Poki CrazyGames jelly physics train game soft body carriages", "(fetched) Wonky Train Sim devlog", "(fetched) Train Tilt LD49", "(fetched) Jelly Truck kiz10", "(fetched) Wobbly Cargo CrazyGames"],
+ "searches_note": "Only 4 distinct searches plus 4 page opens; Steam, app stores, Flashpoint and YouTube were not searched by name.",
+ "closest": [
+  {"name": "Jelly Truck", "link": "https://kiz10.com/jelly-truck", "core_rule": "Drive a squishy truck over obstacles with accelerate/brake/tilt without flipping", "look": "Cartoonish wobbly rubbery truck, browser", "same_rule": false, "same_look": false},
+  {"name": "Wobbly Cargo", "link": "https://www.crazygames.com/ar/game/wobbly-cargo", "core_rule": "Drive a truck over physics terrain without dropping cargo (jelly is one cargo type)", "look": "2D side view cartoon", "same_rule": false, "same_look": false},
+  {"name": "Wonky Train Sim", "link": "https://camb0.itch.io/wonky-train-sim/devlog/654260/wonky-train-sim-first-prototype", "core_rule": "Control a physics train, going too fast derails it, keep cargo aboard", "look": "Not described", "same_rule": false, "same_look": false}],
+ "case_against": "Wobbly jelly vehicles and trains that must not spill cargo around bends already exist (Jelly Truck, Wobbly Cargo, Wonky Train Sim, Train Tilt), so wobble-on-bends reads as old.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {"name": "Jelly Truck", "link": "https://kiz10.com/jelly-truck", "how_ours_differs": "In Jelly Truck and Wonky Train Sim you steer or throttle to survive; in ours the train is on rails and the only decision is per-carriage firmness set ahead of bends, trading passenger happiness against splitting. No game with tap-to-set-firmness per carriage was found."},
+ "games_found": [
+  {"name": "Jelly Truck", "link": "https://kiz10.com/jelly-truck", "one_line_rule": "Drive a squishy truck to the finish without flipping"},
+  {"name": "Wobbly Cargo", "link": "https://www.crazygames.com/ar/game/wobbly-cargo", "one_line_rule": "Physics truck delivering bouncing cargo"},
+  {"name": "Wonky Train Sim", "link": "https://camb0.itch.io/wonky-train-sim/devlog/654260/wonky-train-sim-first-prototype", "one_line_rule": "Physics train, keep cargo aboard"},
+  {"name": "Train Tilt (LD49)", "link": "https://rawg.io/games/train-tilt-ld49", "one_line_rule": "Balance cargo weight on a train to keep speed"},
+  {"name": "Train Snake", "link": "https://www.crazygames.com/game/train-snake", "one_line_rule": "Train-as-snake game (listing only, not opened)"}]}

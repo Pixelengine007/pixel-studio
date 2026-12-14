@@ -1,0 +1,18 @@
+{"id": "P111", "name": "Marco Polo",
+ "descriptions": {"premise": "blacked-out hospital ward, call out to find lost patients while something listens and copies voices", "rule": "tap to call; answers reveal positions in a radius set by loudness; a threat turns toward every call; some answers are mimicry", "genre": "sound-based stealth horror / escort-rescue"},
+ "searches": ["horror game call out to find lost patients hospital blackout monster hears your voice", "itch.io echolocation call sound game monster hears you shout reveal map horror", "game monster mimics voice of survivors rescue escort in the dark hospital ward", "Marco Polo game itch.io horror call and response sonar", "(4 further planned queries on Steam/Poki/Ludum Dare for voice-mimic rescue were refused: shared web search budget exhausted)"],
+ "closest": [
+  {"name": "IT HEARS YOU", "link": "https://store.steampowered.com/app/4589210/IT_HEARS_YOU/", "core_rule": "first-person hospital stealth; creature hears every sound you make; stay quiet, find keys, escape", "look": "dark 3D hospital corridors", "same_rule": false, "same_look": false},
+  {"name": "Marco Polo (rambauldi)", "link": "https://rambauldi.itch.io/marco-polo", "core_rule": "point-and-click; flashlight and voice used to find your lost child via Marco Polo on a hostile world", "look": "not described", "same_rule": false, "same_look": false},
+  {"name": "ECHO: The Dark Labyrinth", "link": "https://defacci.itch.io/echo-the-dark-labyrinth", "core_rule": "echolocation exploration of a dark maze (from search listing only, not opened)", "look": "not checked", "same_rule": false, "same_look": false}],
+ "case_against": "Noise-hunts-you stealth in hospitals is a crowded genre (IT HEARS YOU, many itch echolocation games), and a game literally called Marco Polo already uses calling your voice to find a lost child under horror. Calling to reveal things and a monster that listens are both individually well trodden. Verification is thin: only 4 searches and 1 page fetch of the closest results were possible before the search budget ran out; no Steam/Poki/Ludum Dare check for voice-mimic rescue was done.",
+ "label": "same premise (call to find lost people in the dark), different core rule: the call is a loudness tradeoff against a listening threat with patients that wander and mimic answers",
+ "verdict": "keep",
+ "closest_game": {"name": "Marco Polo (rambauldi)", "link": "https://rambauldi.itch.io/marco-polo", "how_ours_differs": "That one is a point-and-click search for one child using voice and flashlight; ours is a loud-versus-whisper decision across many patients with a threat that turns to each call, wandering patients and mimicked answers. Mimic-answer twist not found in anything seen, but search was incomplete."},
+ "games_found": [
+  {"name": "IT HEARS YOU", "link": "https://store.steampowered.com/app/4589210/IT_HEARS_YOU/", "one_line_rule": "hospital stealth where a creature hears all your noise"},
+  {"name": "Marco Polo", "link": "https://rambauldi.itch.io/marco-polo", "one_line_rule": "find your child on a hostile world using voice calls"},
+  {"name": "ECHO: The Dark Labyrinth", "link": "https://defacci.itch.io/echo-the-dark-labyrinth", "one_line_rule": "echolocation in a dark maze"},
+  {"name": "Cacophony", "link": "https://tianmaru.itch.io/cacophony", "one_line_rule": "sound-based itch game from search results, not opened"},
+  {"name": "They Listen", "link": "https://dumbduckstudios.itch.io/they-listen", "one_line_rule": "audio horror where enemies react to sound, not opened"},
+  {"name": "Sounds of Shadows", "link": "https://buas.itch.io/sounds-of-shadows", "one_line_rule": "sound-driven game from search results, not opened"}]}

@@ -1,0 +1,18 @@
+{"id": "P113", "name": "Wedding Load",
+ "descriptions": {"premise": "cram wedding guests, a cake and a grandmother with a wheelchair into one cab and drive to the church", "rule": "tap people to load them into limited seat/space, decide how many per run, then drive and avoid bumps", "genre": "packing / capacity puzzle with light driving"},
+ "searches": ["taxi game squeeze passengers into cab wedding guests drive to church", "game pack as many people as possible into car clown car tetris-like passengers seats", "(6 further planned queries on Steam/Poki/Google Play/Global Game Jam were refused: shared web search budget exhausted)"],
+ "closest": [
+  {"name": "Chuckle Car", "link": "https://malceore.itch.io/chuckle-car", "core_rule": "cram as many clowns as possible into the back seat of a car by any means (Ludum Dare 54, limited space)", "look": "not described", "same_rule": false, "same_look": false},
+  {"name": "Passengers Tetris", "link": "https://lancelot_gao.itch.io/passengers-tetris", "core_rule": "3D Tetris-style drop and rotate of people-shaped pieces, match 3 heads", "look": "3D, dark navy", "same_rule": false, "same_look": false},
+  {"name": "Seat Away (Rollic)", "link": "https://rollic.helpshift.com/hc/en/12-seat-away/faq/296-how-to-play-seat-away", "core_rule": "mobile seating puzzle from search listing, not opened", "look": "not checked", "same_rule": false, "same_look": false}],
+ "case_against": "Fitting as many people as possible into a car is a known jam premise (Chuckle Car, Ludum Dare 54) and passenger-packing puzzles are common on mobile (Seat Away, Taxi Jam 3D, Fill & Crash). Chuckle Car's mechanics could not be read, so it may share the squeeze-and-go decision. Search was thin (2 queries, 2 fetches); no Steam/Poki/Google Play check was possible.",
+ "label": "same premise family (cram people into a car), different or unverified core rule; the twist (unbumpable cake and dress, wheelchair only in boot, second run tradeoff) adds decisions, but the base is a known jam premise",
+ "verdict": "keep",
+ "closest_game": {"name": "Chuckle Car", "link": "https://malceore.itch.io/chuckle-car", "how_ours_differs": "Same squeeze-them-in premise with clowns; ours adds a take-one-more-versus-second-run decision, immovable large items, then a drive. Its actual mechanics were not visible, so overlap is uncertain."},
+ "games_found": [
+  {"name": "Chuckle Car", "link": "https://malceore.itch.io/chuckle-car", "one_line_rule": "cram clowns into a car's back seat"},
+  {"name": "Passengers Tetris", "link": "https://lancelot_gao.itch.io/passengers-tetris", "one_line_rule": "Tetris with passengers as pieces"},
+  {"name": "Seat Away", "link": "https://rollic.helpshift.com/hc/en/12-seat-away/faq/296-how-to-play-seat-away", "one_line_rule": "mobile seating puzzle, details not read"},
+  {"name": "Fill & Crash!", "link": "https://apps.apple.com/lc/app/fill-crash/id1611382744", "one_line_rule": "App Store fill-and-crash game, not opened"},
+  {"name": "Taxi Jam 3D!", "link": "https://apps.apple.com/ma/app/taxi-jam-3d/id6664068056", "one_line_rule": "App Store taxi puzzle, not opened"},
+  {"name": "Taxi Trouble", "link": "https://play.date/games/taxi-trouble/", "one_line_rule": "Playdate taxi game, not opened"}]}

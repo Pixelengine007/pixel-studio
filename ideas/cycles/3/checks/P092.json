@@ -1,0 +1,19 @@
+{"id": "P092", "name": "Black Ice",
+ "descriptions": {"premise": "runaway shopping trolley sliding across an icy car park at dawn", "rule": "steer a vehicle with low-grip ice patches vs grippy tarmac; grip surfaces swap as shade moves", "genre": "casual physics driving / drift game"},
+ "searches": ["runaway shopping trolley car park ice game", "steer sliding vehicle on ice vs grip surface drift mobile game casual", "itch.io shopping cart steering game ice slippery", "shopping cart runaway steering game ice friction car park Poki OR CrazyGames", "game ice patches change as sun rises shade moves surface friction puzzle", "Steam shopping trolley physics game slippery ice parking lot", "(further planned searches skipped: shared web search budget ran out after 7 for this pitch's batch)"],
+ "closest": [
+  {"name": "Grocery Kart", "link": "https://www.crazygames.com/game/grocery-kart", "core_rule": "drive a shopping cart drifting through a supermarket, dodge obstacles, collect groceries", "look": "supermarket setting, not described", "same_rule": false, "same_look": false},
+  {"name": "Ice Wheels", "link": "https://arcade.pirillo.com/ice-wheels.html", "core_rule": "drift a car on snow in a parking lot, knock cones", "look": "3D snowy parking lot", "same_rule": false, "same_look": false},
+  {"name": "Shop a trollic", "link": "https://pietson.itch.io/shop-a-trollic", "core_rule": "collect trolleys in a car park and return them to the bay against a timer", "look": "3D third person", "same_rule": false, "same_look": false}],
+ "case_against": "Drifting a cart or car on ice is a very common arcade-driving idea (Ice Wheels, Snow Drift, Ice Driver) and shopping-cart driving games are plentiful (Grocery Kart, Caddie Club, trolley racing). A player steering a low-grip vehicle between slippery and grippy zones makes the same decisions as in generic ice drifting games. What I did not find is the sun-moving shade that swaps ice and grip during a round, or a trolley-bay docking goal on ice. Only 6 searches were run; the budget ran out, so coverage is thinner than the brief asks.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {"name": "Grocery Kart", "link": "https://www.crazygames.com/game/grocery-kart", "how_ours_differs": "Grocery Kart is arcade drifting through a supermarket collecting items; ours is a single runaway trolley across a car park where the grip map shifts with moving shade and thaw, ending in a docking."},
+ "games_found": [
+  {"name": "Grocery Kart", "link": "https://www.crazygames.com/game/grocery-kart", "one_line_rule": "drift a shopping cart through a supermarket collecting groceries"},
+  {"name": "Ice Wheels", "link": "https://arcade.pirillo.com/ice-wheels.html", "one_line_rule": "drift a car on a snowy parking lot for donut and cone score"},
+  {"name": "Shop a trollic", "link": "https://pietson.itch.io/shop-a-trollic", "one_line_rule": "gather trolleys in a car park and return them to the bay before time ends"},
+  {"name": "Dodgy Trolley Shopping", "link": "https://selwes.itch.io/dodgy-trolley-shopping", "one_line_rule": "pixel-art roguelite where a pulling trolley is steered round a shop to collect list items"},
+  {"name": "Slip & Skid", "link": "https://store.steampowered.com/app/2651350/Slip__Skid", "one_line_rule": "party racing where surfaces like ice and mud change handling"},
+  {"name": "Snow Drift!", "link": "https://apps.apple.com/gb/app/snow-drift/id1451587425", "one_line_rule": "mobile snow drifting"},
+  {"name": "Ice Driver", "link": "https://apps.apple.com/al/app/ice-driver/id698136371", "one_line_rule": "mobile driving on ice"}]}
