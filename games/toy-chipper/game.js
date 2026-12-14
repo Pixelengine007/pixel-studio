@@ -1,4 +1,5 @@
 // VERSION 2: feed points count only when the yard is clear (a jam spills 25% of the unbanked, a lost round forfeits 60%); points scale by fuel efficiency (x0.58 for one stick .. x1.2 for a full mouth).
+// VERSION 2 polish: readable end panel, hint clear of bin, bin labeled.
 // Chipper Tangle (toy). Pick-up sticks, but the stick you pull drags every branch hooked to it.
 // Tap a stick: its whole hooked tangle goes into the chipper. Tap a knot: unhook it. Tap a glove or a hedgehog: lift it out.
 // A tangle with more bulk than the mouth holds may jam (the chipper stalls while the truck clock runs, the clump is spat back worse).
@@ -297,6 +298,8 @@
     [[232, 156], [334, 156]].forEach(([wx, wy]) => { b.ell(wx, wy, 12, 12, 'ink', 0); b.ell(wx, wy, 9, 9, 'rock', 2); b.ell(wx, wy, 4, 4, 'rock', 4); });
     // bin for lifted things
     b.rect(292, 600, 56, 30, 'ink', 0); b.rect(294, 602, 52, 26, 'plank', (x, y) => (y < 606 ? 4 : 2));
+    b.rect(296, 604, 48, 4, 'ink', 1);      // the bin's dark opening
+    HD.btext(b, 'BIN', 320, 612, 'cream', 5, 'c', 2);      // label: where lifted things go
   }
 
   function lineB(x1, y1, x2, y2, ramp, sh, t) { B.line(x1, y1, x2, y2, ramp, sh, t, 0, 0); }
@@ -361,11 +364,11 @@
     txt('TRUCK', 8, 6, 'white', 'l'); B.rect(46, 5, 106, 11, 'ink', 0, 0, 1); B.rect(48, 7, 102, 7, 'ink', 2, 0, 1); B.rect(48, 7, Math.round(102 * tl), 7, tl > 0.25 ? 'sp1' : 'red', 4, 0, 1);
     txt('FUEL', 166, 6, 'white', 'l'); B.rect(196, 5, 78, 11, 'ink', 0, 0, 1); B.rect(198, 7, 74, 7, 'ink', 2, 0, 1); const fl = clamp(st.fuel / FUEL0, 0, 1); B.rect(198, 7, Math.round(74 * fl), 7, fl > 0.25 ? 'gold' : 'red', 4, 0, 1);
     txt(String(st.score), 352, 6, 'gold', 'r');
-    txt('LOAD ' + st.waves + '/' + WAVES.length, 8, 22, 'cream', 'l');
+    txt('LOAD ' + st.waves + '/' + WAVES.length, 8, 20, 'cream', 'l', 2);
     if (st.busyFlash > 0) txt('BUSY', MOUTH.x, 182, 'red', 'c', 1);
     if (st.banner && st.mode === 'play') { const w = txt(st.banner.txt, 180, 206, st.banner.ramp, 'c', 2); void w; }
     // the hint, one line at a time
-    const h = hint(); if (h && !st.over) txt(h, 180, 612, 'white', 'c', 1);
+    const h = hint(); if (h && !st.over) txt(h, 148, 612, 'white', 'c', 1);      // centred left of the bin (bin starts at x 292, the longest hint ends at 283)
   }
   function hint() {
     const c = clumps(); const big = c.some((q) => q.bulk > st.C);
@@ -375,8 +378,9 @@
     if (st.items.length && st.lifts === 0) return 'TAP THE GLOVE OR HEDGEHOG TO LIFT IT OUT';
     return '';
   }
-  function drawPanel(lines, y0, h) {
-    B.rect(40, y0 - 2, 280, h + 4, 'ink', 0, 0, 1); B.rect(42, y0, 276, h, 'ink', 2, 0, 1); B.rect(42, y0, 276, 2, 'gold', 4, 0, 1); B.rect(42, y0 + h - 2, 276, 2, 'gold', 2, 0, 1);
+  function drawPanel(lines, y0, h, x0, pw) {
+    x0 = x0 === undefined ? 40 : x0; pw = pw || 280;
+    B.rect(x0, y0 - 2, pw, h + 4, 'ink', 0, 0, 1); B.rect(x0 + 2, y0, pw - 4, h, 'ink', 2, 0, 1); B.rect(x0 + 2, y0, pw - 4, 2, 'gold', 4, 0, 1); B.rect(x0 + 2, y0 + h - 2, pw - 4, 2, 'gold', 2, 0, 1);
     lines.forEach((l) => txt(l.t, 180, y0 + l.y, l.r || 'white', 'c', l.k || 1));
   }
   function render() {
@@ -398,10 +402,16 @@
     parts.forEach((p) => B.rect(Math.round(p.x), Math.round(p.y), 3, 3, p.r, p.r === 'dust' ? 4 : 3, 0, 1));
     if (st.mode === 'title') drawPanel([{ t: 'CHIPPER TANGLE', y: 14, r: 'gold', k: 2 }, { t: 'TAP A STICK: ALL HOOKED GO IN', y: 44 }, { t: 'TAP A KNOT: UNHOOK IT', y: 60 }, { t: 'NUMBER OVER THE MOUTH MAY JAM', y: 76 }, { t: 'BEFORE THE TRUCK LEAVES', y: 92 }, { t: 'TAP TO START', y: 116, r: 'gold' }], 250, 138);
     if (st.over) {
-      const l = [{ t: st.won ? 'YARD CLEAR' : 'ROUND OVER', y: 14, r: st.won ? 'sp3' : 'red', k: 2 }, { t: st.reason, y: 44 }, { t: 'SCORE ' + st.score, y: 62, r: 'gold' }, { t: 'FED ' + st.feeds + '   JAMS ' + st.jams, y: 78, r: 'cream' }];
-      if (st.won) l.push({ t: 'BONUS ' + st.bonus, y: 94, r: 'cream' });
-      l.push({ t: 'TAP TO TRY AGAIN', y: 114, r: 'gold' });
-      drawPanel(l, 250, 138);
+      // large light text on the dark panel; the reason wraps to lines of at most 26 characters (size 2)
+      const words = String(st.reason).split(' '), rl = []; let cur = '';
+      words.forEach((w) => { if (cur && (cur + ' ' + w).length > 26) { rl.push(cur); cur = w; } else cur = cur ? cur + ' ' + w : w; }); if (cur) rl.push(cur);
+      let y = 14; const l = [{ t: st.won ? 'YARD CLEAR' : 'ROUND OVER', y, r: st.won ? 'sp3' : 'red', k: 3 }]; y += 30;
+      rl.forEach((t) => { l.push({ t, y, r: 'white', k: 2 }); y += 18; }); y += 6;
+      l.push({ t: 'SCORE ' + st.score, y, r: 'gold', k: 2 }); y += 22;
+      l.push({ t: 'FED ' + st.feeds + '   JAMS ' + st.jams, y, r: 'cream', k: 2 }); y += 22;
+      if (st.won) { l.push({ t: 'BONUS ' + st.bonus, y, r: 'cream', k: 2 }); y += 22; }
+      y += 6; l.push({ t: 'TAP TO TRY AGAIN', y, r: 'gold', k: 2 });
+      drawPanel(l, 230, y + 14 + 6, 20, 320);
     }
     HD.resolve(B, null, o32, { night: false, bg: 0xff3a2a20 });
     octx.putImageData(img, 0, 0);
