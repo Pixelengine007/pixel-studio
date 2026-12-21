@@ -33,3 +33,9 @@ A toy that closely resembles an existing game carries the note: a Dutch IP lawye
 - Reel ready: `clips/ready/chipper-tangle-prototype.mp4` + caption in the .md beside it. NOT posted.
 
 Nothing here is posted (plan rule 6). Thomas decides what, if anything, goes out.
+
+## Played on pages (21 Dec 2026)
+On Thomas's "where can i play the passed games" the two shelf toys were put on their own private artifact pages
+(the studio's usual delivery): Chipper Tangle https://claude.ai/artifact/JH5GDVm7yFVjAkmiX4rAYG and Soap Foam
+https://claude.ai/artifact/WigvNAqPYXDwgiasx5edtH (index + game.js + studio.js + hd.js, script paths rewritten;
+the repo files are unchanged). His verdicts by play, if any, are new data for the loop.
