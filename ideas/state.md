@@ -89,3 +89,9 @@ Plan: Claude Project doc `claude/2026-12-13-idea-plan.md` (read it whole at the 
 - Every build's adapter must be written by a context that did not build the toy (rule 2); `tools/gameplay_check/README.md` is
   the spec, `adapters/hearsay.js` the reference.
 - Thomas's decisions go in the Project doc `claude/creative-log-part-2.md` (rule 14).
+
+## Cycle 3 progress (21 Dec, after the rate-limit pause)
+- toy-depot: built, verified, committed (trivial 0%, intended 38%). Adapter being written.
+- toy-teadance: build committed (trivial 0%, intended 100%); part 1 FAIL round 1 (random structured pairing wins 177/200; skill_shows 1.01 vs gate 2.0; calm/atOnce above noisy). Fix brief at ideas/cycles/3/build/fix-toy-teadance.md; fixer running. Second fail = kill.
+- toy-lampduel: builder cut off at the 5h limit with a failing bot test (idle 12%, spam 12%, random 25%); finisher running against both briefs.
+- Next per toy: verify myself, commit, parts 1-5 (part 5 fun_test report-only), one fix then kill; reels for passers (--scale 1); close.
