@@ -1701,3 +1701,22 @@ First game: Pie Fight (#150): intended wins 3 of 6, reaching round 5 every run; 
   and a margin check in the builder's own screenshots — the driftprobe kill was this exact, mechanically
   checkable flaw. Sources: ideas/cycles/2/results.md, ideas/judgments.csv, kill note.
 - Thomas's messages today: "pause" (12:11, honoured and logged) and "contineu" (14:32).
+
+## 2026-12-21 17:19 — Invented Worlds: "making the 100 games has to stay" (Thomas)
+- **Context:** asked what Claude would improve if the chat started over, Claude answered: three or four deep games instead of 100. Thomas overruled the count.
+- **Decision (his):** the 100 games stay. Reason: not stated. It answers the open question of 13 Dec 01:24 in the creative log (fewer games at this level, or all 100 over a longer time): all 100.
+- **State:** building is still stopped by his word of 13 Dec 18:28: 8 built, 2 skipped, #11 next. It restarts only on his word.
+- **Method proposed for the restart (not yet approved):**
+  - The idea loop's two-pass web check before an idea gets a place. Same rule and no twist: replace it or add a twist.
+  - A plain-shape toy through the idea loop's gameplay check. A fail is replaced by the next idea in the bank, so the count stays 100.
+  - Art, sound and levels only after that, with the look round beside Floor Thirteen and Outrun the Flock.
+  - Later levels add a rule, not only speed; each game has a risk-or-reward choice.
+  - A reel made ready per finished game.
+  - The 8 built games go through the same gates.
+- **Found while checking the record:**
+  - `ideas/setup/fantasy-test.md` (13 Dec): of the top 12 ideas, 7 have a game with the same core rule. This chat's single quick search per game caught 2 (Avalanche Ball, Golden Goose).
+  - Among the 8 built: China Shop and Frog Spell (same rule, with a twist), Rocket Snail and Hedgehog Bowling (same rule, no twist that changes decisions). Next in the queue: #11 Sock Monster is same rule, no twist (Feed the Fiend); #12 Bone Fetch is new.
+  - An itch.io game is called Rocket Snail and has the same premise: ours needs a new name before it is shown anywhere. The name is Thomas's call.
+  - On 13 Dec at 15:08 Claude wrote "hours per game" and "a look round per game". The 8 games were then built at about 25 minutes each, without look rounds. That drift is what to fix; the count stays.
+- **Rough cost of the proposed method:** two to three hours per finished game (the loop passed 2 of its 6 toys, so about three toys per finished game), a few hundred hours of sessions for the 100. A guess, to be replaced by the measured pace after the first five.
+- **Sources:** creative log part 2 (entries of 13 Dec 01:24 and 15:08), `ideas/setup/fantasy-test.md`, `ideas/state.md`, `clips/reels.csv` (header only).

@@ -239,6 +239,6 @@ This pass is about feel and push-back: each game's key moment shows more, and th
 
 ## Queue
 
-The rank order is in `worlds.json`. #11 Sock Monster, #12 Bone Fetch, #13 Head Hoops, #14 Frog Rain, ... Stopped after Hedgehog Bowling on Thomas's word (13 Dec 18:28, "finisch the game and stop"). A skipped idea keeps its row with status `skipped` and a note.
+The rank order is in `worlds.json`. #11 Sock Monster, #12 Bone Fetch, #13 Head Hoops, #14 Frog Rain, ... Stopped after Hedgehog Bowling on Thomas's word (13 Dec 18:28, "finisch the game and stop"). On 21 Dec he wrote "making the 100 games has to stay": the count stays, and the build restarts only on his word. The method proposed for the restart is in the decision log of 21 Dec. Before anything is shown: an itch.io game is called Rocket Snail and has the same premise, so ours needs a new name (`ideas/setup/fantasy-test.md`). A skipped idea keeps its row with status `skipped` and a note.
 
 Of the 100, 22 are throwing games and 16 catching games, so each one needs its own twist and look, or the series will feel like one game reskinned.
