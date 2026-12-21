@@ -1,6 +1,8 @@
 // Lamp Duel (toy, cycle 3). Two shadows fight on a wall; whoever stands nearer the lamp casts the giant.
 // You drag your fighter on the floor strip: left and right is along the wall, up toward the lamp makes the shadow huge, slow and
 // heavy, back makes it small, quick and hard to hit. You strike when you let go. The foe is a bot with its own temperament and timing.
+// Rules: a giant's blow aimed from outside goes over a small shadow that slips in close with its hands down; a swing thrown before the
+// breath line is full is blocked by an opponent whose hands are free; one foe in four is a heavyweight (125 health).
 // Rules run in fixed steps with Studio.rng and no drawing (bot mode skips drawing). The look: shared/hd.js on 360 x 640.
 (function () {
   'use strict';
@@ -10,7 +12,7 @@
   // ---------- the room ----------
   const FX0 = 14, FX1 = 346, WT = 50, FLOOR = 446, WB = 456;      // the wall field: walls at 14 and 346, ceiling line 50, shadows stand on y 446, skirting to 456
   const SY0 = 482, SY1 = 596;                                       // the floor strip: finger y for full stance (near the lamp) and none
-  const DUEL = 90, STEPT = [0, 16, 34, 52], HP0 = 100, HEAVY = 125, SLEW = 1.3, ACT = 0.12, MID = 180;
+  const DUEL = 90, STEPT = [0, 7, 15, 23], HP0 = 100, HEAVY = 125, BREATH = 0.6, PARRY_STUN = 0.75, SLEW = 1.3, ACT = 0.12, MID = 180;
   const LW = [1, 0.7];                                              // how much a lamp's shadow counts (the second lamp's is fainter)
 
   // ---------- what the stance does (n: 0 far and small .. 1 near the lamp and huge) ----------
@@ -23,7 +25,7 @@
   const REC = (n) => 0.18 + 0.40 * n;             // recovery after it
   const DMG = (n) => 5 + 7 * n;
   const UNDER = 0.55;                           // a giant's blow goes over a small shadow that has slipped in close (this share of the reach)
-  const ducks = (an, dn) => an > 0.6 && dn < 0.35;
+  const ducks = (an, dn) => an > 0.6 && dn < 0.35;      // a high blow (aimed at someone outside) goes over a small shadow that slips in after
   const SHOVE = (n) => 3 + 30 * n;
   const STAG = (n) => 0.10 + 0.25 * n;
   const ny = (n) => SY1 - n * (SY1 - SY0);
@@ -36,6 +38,7 @@
   S.defineSfx('ld_swingbig', [{ type: 'noise', at: 0, dur: 0.3, vol: 0.18, bp: 900, q: 0.8 }, { type: 'triangle', f0: 420, f1: 240, at: 0, dur: 0.28, vol: 0.08 }]);
   S.defineSfx('ld_hit', [{ type: 'noise', at: 0, dur: 0.09, vol: 0.22, bp: 1500, q: 0.9 }, { type: 'square', f0: 520, f1: 300, at: 0, dur: 0.08, vol: 0.08 }]);
   S.defineSfx('ld_boom', [{ type: 'noise', at: 0, dur: 0.3, vol: 0.34, bp: 700, q: 0.6 }, { type: 'sawtooth', f0: 400, f1: 110, at: 0, dur: 0.3, vol: 0.14 }]);
+  S.defineSfx('ld_block', [{ type: 'square', f0: 1250, f1: 1180, at: 0, dur: 0.07, vol: 0.1 }, { type: 'triangle', f0: 830, f1: 800, at: 0.02, dur: 0.12, vol: 0.1 }]);
   S.defineSfx('ld_moth', [{ type: 'sine', f0: 1800, f1: 2400, at: 0, dur: 0.08, vol: 0.05 }, { type: 'noise', at: 0, dur: 0.1, vol: 0.08, bp: 3000, q: 1.5 }]);
   S.defineSfx('ld_lamp', [{ type: 'square', f0: 660, f1: 990, at: 0, dur: 0.07, vol: 0.07 }, { type: 'square', f0: 990, f1: 1320, at: 0.07, dur: 0.1, vol: 0.07 }]);
   S.defineSfx('ld_win', [523, 659, 784, 1047].map((f, i) => ({ type: 'square', f0: f, f1: f, at: i * 0.09, dur: 0.14, vol: 0.1 })));
@@ -43,7 +46,7 @@
 
   // ---------- one round ----------
   const TEMPER = ['BRAWLER', 'SKIRMISHER', 'SHIFTER', 'STALKER'];
-  function newFighter(wb, n) { return { wb, n, hp: HP0, max: HP0, st: 'idle', t: 0, L: null, hit: false, open: false, buf: 0, miss: 0, rest: 0, inv: 0, hurtDur: 0, nHit: 0, dmgDone: 0, flash: 0 }; }
+  function newFighter(wb, n) { return { wb, n, hp: HP0, max: HP0, st: 'idle', t: 0, L: null, hit: false, open: false, buf: 0, calm: 9, inv: 0, hurtDur: 0, nHit: 0, dmgDone: 0, flash: 0 }; }
   function create(seed) {
     const r = S.rng(seed * 2654435761 + 7), rnd = (a, b) => a + (b - a) * r();
     const G = { seed, r, rnd, t: 0, step: 0, over: false, won: false, why: '', score: 0, leadChanges: 0, lead: 0, plActed: 0, effects: [], fx: 0, firstStrike: false };
@@ -58,7 +61,7 @@
     // the foe: a temperament and a pace drawn from the seed; none of it is shown
     const tp = Math.floor(r() * 4) % 4;
     if (tp === 0) G.f[1].hp = G.f[1].max = HEAVY;      // the brawler is a heavyweight: giant against giant it outlasts you
-    G.ai = { tp, name: TEMPER[tp], react: rnd(0.16, 0.34), skill: rnd(0.45, 0.88), aggr: rnd(0.7, 1.5), think: rnd(0.3, 1.0), tmin: rnd(0.05, 0.08), tmax: rnd(0.1, 0.16), shiftAt: 0, jit: 0, dodgeUntil: 0, dodgeX: 0, wantX: G.f[1].wb, wantN: [0.95, 0.12, 0.5, 0.95][tp], strike: false,
+    G.ai = { tp, name: TEMPER[tp], react: rnd(0.16, 0.34), skill: rnd(0.3, 0.65), aggr: rnd(0.7, 1.5), think: rnd(0.3, 1.0), tmin: rnd(0.05, 0.08), tmax: rnd(0.1, 0.16), shiftAt: 0, jit: 0, dodgeUntil: 0, dodgeX: 0, wantX: G.f[1].wb, wantN: [0.95, 0.12, 0.5, 0.95][tp], strike: false,
       flip: rnd(1, 3), rush: 0, lastDmg: 0, dodged: -1, atk: 0, lastAtkSeen: 0, hesitate: rnd(0.4, 2.4) };
     G.hist = [];
     return G;
@@ -70,7 +73,7 @@
 
   function startStrike(G, f, o) {
     const n = f.n, ox = sx(G, o, 0), mx = sx(G, f, 0);
-    f.L = { n, reach: REACH(n), wind: WIND(n), rec: REC(n), dmg: DMG(n), shove: SHOVE(n), stag: STAG(n), dir: Math.sign(ox - mx) || (mx < MID ? 1 : -1) };
+    f.L = { n, reach: REACH(n), wind: WIND(n), rec: REC(n), rushed: f.calm < BREATH, dmg: DMG(n), shove: SHOVE(n), stag: STAG(n), dir: Math.sign(ox - mx) || (mx < MID ? 1 : -1), high: n > 0.6 && Math.abs(ox - mx) >= REACH(n) * UNDER };      // aimed as it starts
     f.st = 'wind'; f.t = 0; f.hit = false; f.buf = 0; f.id = (f.id || 0) + 1;
     S.sfx(n > 0.6 ? 'ld_swingbig' : 'ld_swing', 1.3 - n * 0.5);
   }
@@ -83,33 +86,39 @@
     if (!armor && d.st !== 'strike') { d.st = 'hurt'; d.t = 0; d.hurtDur = stag * mult; d.L = null; }
     d.wb = clamp(d.wb + dirFrom * shove, FX0 + HW(d.n), FX1 - HW(d.n)); d.inv = 0.22;
     G.effects.push({ x: sx(G, d, 0), y: FLOOR - HT(d.n) * 0.62, t: 0, big: real >= 10, txt: String(Math.round(real)) });
-    a.miss = 0;
     S.sfx(real >= 10 ? 'ld_boom' : 'ld_hit', 1.1 - real * 0.01);
   }
 
+  // a swing thrown before the breath is back is read by an opponent with its hands free: caught, and the thrower reels
+  function parry(G, d, a) {
+    a.hit = true; a.st = 'hurt'; a.t = 0; a.hurtDur = PARRY_STUN; a.L = null; d.calm = 9; G.ai.lastDmg = G.t;
+    G.effects.push({ x: sx(G, d, 0), y: FLOOR - HT(d.n) * 0.62, t: 0, big: false, txt: 'BLOCK' });
+    S.sfx('ld_block');
+  }
   function updateFighter(G, f, o, cmd, dt) {
     f.t += dt; if (f.inv > 0) f.inv -= dt; if (f.flash > 0) f.flash -= dt;
     f.n = clamp(f.n + clamp(cmd.n - f.n, -SLEW * dt, SLEW * dt), 0, 1);
-    if (f.st === 'idle') { f.rest += dt; if (f.rest > 0.9) f.miss = 0; }
+    if (f.st === 'idle') f.calm += dt;
     if (cmd.strike) f.buf = 0.12; else if (f.buf > 0) f.buf -= dt;
     const move = (mult) => { const v = SPD(f.n) * mult * dt; f.wb += clamp(cmd.x - f.wb, -v, v); };
     if (f.st === 'idle') { move(1); if (f.buf > 0) startStrike(G, f, o); }
     else if (f.st === 'wind') { move(0.4); if (f.t >= f.L.wind) { f.st = 'strike'; f.t = 0; f.hit = false; } }
-    else if (f.st === 'strike') { if (f.t >= ACT) { f.open = !f.hit; if (f.open) f.miss = Math.min(4, f.miss + 1); f.st = 'recover'; f.t = 0; } }
-    else if (f.st === 'recover') { if (f.t >= f.L.rec * (f.open ? 1.5 : 1) + (f.open ? 0.55 * (f.miss - 1) : 0)) { f.rest = 0; f.st = 'idle'; f.t = 0; f.open = false; } }
-    else if (f.st === 'hurt') { if (f.t >= f.hurtDur) { f.st = 'idle'; f.t = 0; } }
+    else if (f.st === 'strike') { if (f.t >= ACT) { f.open = !f.hit; f.st = 'recover'; f.t = 0; } }
+    else if (f.st === 'recover') { if (f.t >= f.L.rec * (f.open ? 1.5 : 1)) { f.calm = 0; f.st = 'idle'; f.t = 0; f.open = false; } }
+    else if (f.st === 'hurt') { if (f.t >= f.hurtDur) { f.st = 'idle'; f.t = 0; f.calm = 0; } }
     f.wb = clamp(f.wb, FX0 + HW(f.n), FX1 - HW(f.n));
   }
 
   function resolve(G, a, d) {      // a strike in its active moments against the other fighter's shadows, every pair of lamp shadows
     if (a.st !== 'strike' || a.hit || d.inv > 0) return;
     let best = 0;
-    for (let i = 0; i < lampsOn(G); i++) for (let j = 0; j < lampsOn(G); j++) if (zoneHits(sx(G, a, i), a.L.dir, a.L.reach, sx(G, d, j), HW(d.n), ducks(a.L.n, d.n) ? a.L.reach * UNDER : 0)) best = Math.max(best, LW[i] * LW[j]);
-    if (best > 0) { a.hit = true; a.open = false; hurt(G, d, a, a.L.dmg * best, a.L.shove * best, a.L.stag, a.L.dir); }
+    for (let i = 0; i < lampsOn(G); i++) for (let j = 0; j < lampsOn(G); j++) if (zoneHits(sx(G, a, i), a.L.dir, a.L.reach, sx(G, d, j), HW(d.n), a.L.high && ducks(a.L.n, d.n) ? a.L.reach * UNDER : 0)) best = Math.max(best, LW[i] * LW[j]);
+    if (best > 0 && a.L.rushed && d.st === 'idle') parry(G, d, a);
+    else if (best > 0) { a.hit = true; a.open = false; hurt(G, d, a, a.L.dmg * best, a.L.shove * best, a.L.stag, a.L.dir); }
   }
 
   // ---------- the foe ----------
-  function snap(G, f, o) { return { x: sx(G, f, 0), n: f.n, st: f.st, t: f.t, dir: f.L ? f.L.dir : 0, reach: f.L ? f.L.reach : REACH(f.n), wind: f.L ? f.L.wind : 0, id: f.id || 0 }; }
+  function snap(G, f, o) { return { x: sx(G, f, 0), n: f.n, st: f.st, t: f.t, dir: f.L ? f.L.dir : 0, reach: f.L ? f.L.reach : REACH(f.n), wind: f.L ? f.L.wind : 0, high: !!(f.L && f.L.high), id: f.id || 0 }; }
   function dodgeTo(ax, dir, reach, hw, mx, low) {      // where to stand to be out of a strike's zone: past its far end, or behind the one who throws it
     const lo = FX0 + hw, hi = FX1 - hw;
     const m = reach > 80 ? 40 : 10;      // a big shadow walks on while it winds up: leave room
@@ -135,19 +144,19 @@
     if (G.t - ai.lastDmg > 11 && ai.rush <= 0) { ai.rush = G.rnd(2.5, 4.5); ai.lastDmg = G.t; }      // nobody has landed anything for a while: it presses
     let strike = false, tx = ai.wantX;
     // a strike coming at me that I saw (after my reaction time): maybe step out of it
-    const low = ducks(d.n, me.n) ? d.reach * UNDER : 0;
+    const low = d.high && ducks(d.n, me.n) ? d.reach * UNDER : 0;
     const threat = (d.st === 'wind' || d.st === 'strike') && zoneHits(d.x, d.dir, d.reach, mx, hwMe, low);
     if (threat && ai.dodged !== d.id) {
       ai.dodged = d.id;
-      if (G.r() < ai.skill || pl.miss >= 2) { ai.dodgeX = dodgeTo(d.x, d.dir, d.reach, hwMe, mx, low); ai.dodgeUntil = G.t + 0.55; }      // a flailing opponent is easy to read
+      if (G.r() < ai.skill + (low ? 0.15 : 0)) {      ai.dodgeX = dodgeTo(d.x, d.dir, d.reach, hwMe, mx, low); ai.dodgeUntil = G.t + 0.55; }      // a small shadow is good at ducking a giant
     }
     if (ai.dodgeUntil > G.t) { ai.wantX = ai.dodgeX; return; }
     const open = (pl.st === 'recover' && pl.open) || pl.st === 'hurt';
-    const reachMe = REACH(me.n), ready = Math.abs(me.n - ai.wantN) < 0.15, inReach = ready && zoneHits(mx, toP, reachMe, px, hwP, ducks(me.n, pl.n) ? reachMe * UNDER : 0);
-    if (me.st === 'idle' && inReach) {
+    const reachMe = REACH(me.n), ready = Math.abs(me.n - ai.wantN) < 0.15, inReach = ready && zoneHits(mx, toP, reachMe, px, hwP);
+    if (me.st === 'idle' && me.calm >= BREATH && inReach) {
       if (open || G.t - G.plActed > 1.2 || (big && pl.n > 0.6)) strike = true;      // hit at once: an open or sleeping opponent, or a giant that cannot get away
       else if (pl.st === 'wind' && !threat) strike = G.r() < rate(4);      // it interrupts a wind-up it is not in the way of
-      else if (G.t > ai.hesitate) strike = G.r() < rate((big ? 3.5 : 3.0) + (ai.rush > 0 ? 1.5 : 0));
+      else if (G.t > ai.hesitate && (big || pl.n < 0.6)) strike = G.r() < rate((big ? 3.5 : 3.0) + (ai.rush > 0 ? 1.5 : 0));
     }
     if (big) tx = px - toP * REACH(0.95) * (ai.rush > 0 ? 0.6 : 0.72) + ai.jit;
     else tx = smallSpot(mx, hwMe, px, pl.n, open, ai.rush > 0) + ai.jit;
@@ -181,7 +190,7 @@
     for (let k = 0; k < 2; k++) {
       const f = G.f[k]; if (m.hitCd[k] > 0) m.hitCd[k] -= dt;
       if (m.hitCd[k] <= 0) for (let i = 0; i < lampsOn(G); i++) { const fxp = sx(G, f, i);
-        if (Math.abs(fxp - m.x) < HW(f.n) + 15 && m.y > FLOOR - HT(f.n) - 12 && m.y < FLOOR + 4) { f.hp -= 4 * LW[i]; f.flash = 0.2; m.hitCd[k] = 1.1; G.ai.lastDmg = G.t; G.effects.push({ x: m.x, y: m.y, t: 0, big: false, txt: '4' }); S.sfx('ld_moth', 0.7); break; } }
+        if (Math.abs(fxp - m.x) < HW(f.n) + 15 && m.y > FLOOR - HT(f.n) - 12 && m.y < FLOOR + 4) { f.hp = Math.max(1, f.hp - 4 * LW[i]); f.flash = 0.2; m.hitCd[k] = 1.1; G.ai.lastDmg = G.t; G.effects.push({ x: m.x, y: m.y, t: 0, big: false, txt: '4' }); S.sfx('ld_moth', 0.7); break; } }      // the moth wears a fighter down but never finishes one
     }
   }
 
@@ -209,7 +218,7 @@
   const cmdFromInput = (I, prevDown) => ({ x: clamp(I.x, FX0, FX1), n: clamp((SY1 - I.y) / (SY1 - SY0), 0, 1), strike: !!I.released });
 
   // ---------- observation and test players ----------
-  function view(G, f, o) { return { wx: [sx(G, f, 0), sx(G, f, 1)], wb: f.wb, n: f.n, st: f.st, prog: f.L ? (f.st === 'wind' ? f.t / f.L.wind : f.st === 'strike' ? 1 : 0) : 0, hp: f.hp, reach: f.L ? f.L.reach : REACH(f.n), dir: f.L ? f.L.dir : 0, open: f.open, low: f.L && f.L.n > 0.6 ? f.L.reach * UNDER : 0, hw: HW(f.n), id: f.id || 0, windLeft: f.st === 'wind' ? f.L.wind - f.t : 0 }; }
+  function view(G, f, o) { return { wx: [sx(G, f, 0), sx(G, f, 1)], wb: f.wb, n: f.n, st: f.st, calm: f.calm, prog: f.L ? (f.st === 'wind' ? f.t / f.L.wind : f.st === 'strike' ? 1 : 0) : 0, hp: f.hp, reach: f.L ? f.L.reach : REACH(f.n), dir: f.L ? f.L.dir : 0, open: f.open, low: f.L && f.L.high ? f.L.reach * UNDER : 0, hw: HW(f.n), id: f.id || 0, windLeft: f.st === 'wind' ? f.L.wind - f.t : 0 }; }
   function observe(G) { return { t: G.t, step: G.step, lampX: [G.lamps[0].x, G.lamps[1].on ? G.lamps[1].x : null], moth: G.moth.on ? { x: G.moth.x, y: G.moth.y } : null, me: view(G, G.f[0]), foe: view(G, G.f[1]), over: G.over }; }
 
   function policy(kind) {      // test players: close (always the giant), far (always small), intended (the one that answers the foe's stance); each sees the foe 0.18 s late
@@ -226,12 +235,12 @@
         dodged = lag.id; dodgeX = dodgeTo(fx, lag.dir, lag.reach, me.hw, mx, low); dodgeUntil = o.t + 0.55;
       }
       if (style === 'close') {
-        wantX = fx - dir * REACH(1) * 0.72;
-        if (me.st === 'idle' && me.n > 0.85 && zoneHits(mx, dir, REACH(me.n), fx, fo.hw, fo.n < 0.35 ? REACH(me.n) * UNDER : 0)) strike = true;
+        wantX = fx - dir * REACH(1) * (fo.n < 0.35 ? 0.4 : 0.72);      // walk in on a small one: a blow aimed low cannot be ducked
+        if (me.st === 'idle' && me.calm >= BREATH && me.n > 0.85 && zoneHits(mx, dir, REACH(me.n), fx, fo.hw) && (fo.st !== 'idle' || fo.n > 0.35 || Math.abs(fx - mx) < REACH(me.n) * UNDER)) strike = true;      // not at a small shadow with its hands free: it ducks
       } else {
         wantX = smallSpot(mx, me.hw, fx, fo.n, open, false);
         if (fo.n > 0.6 && (fo.st === 'wind' || fo.st === 'recover')) wantX = fx - dir * REACH(0);      // step inside the giant
-        if (me.st === 'idle' && me.n < 0.3 && zoneHits(mx, dir, REACH(me.n), fx, fo.hw) && (open || fo.st === 'wind' || r() < 0.03)) strike = true;
+        if (me.st === 'idle' && me.calm >= BREATH && me.n < 0.3 && zoneHits(mx, dir, REACH(me.n), fx, fo.hw) && (open || fo.st === 'recover' || (fo.n < 0.6 && (fo.st === 'wind' || r() < 0.05)) || (fo.n >= 0.6 && fo.st === 'idle' && r() < 0.01))) strike = true;
       }
       if (dodgeX !== null && o.t < dodgeUntil) { wantX = dodgeX; if (!(open && zoneHits(mx, dir, REACH(me.n), fx, fo.hw))) strike = false; }
       const y = ny(wantN);
@@ -303,7 +312,7 @@
     b.top = FLOOR + 1; b.clip = WB;
     for (let k = 0; k < 2; k++) { const f = G.f[k]; if ((f.st === 'wind' || f.st === 'strike') && f.L) { const x0 = sx(G, f, 0), x1 = x0 + f.L.dir * f.L.reach, a = Math.min(x0, x1), w = Math.abs(x1 - x0), live = f.st === 'strike' || Math.floor(f.t * 14) % 2 === 0;
         b.rect(a, FLOOR + 2, w, 4, k === 0 ? 'sp4' : 'red', live ? (f.st === 'strike' ? 5 : 4) : 2, 0, 1);
-        if (ducks(f.L.n, G.f[1 - k].n)) { const u = f.L.reach * UNDER; b.rect(f.L.dir > 0 ? x0 : x0 - u, FLOOR + 2, u, 4, 'plank', 1, 0, 1); }      // overhead here: slip in
+        if (f.L.high && ducks(f.L.n, G.f[1 - k].n)) { const u = f.L.reach * UNDER; b.rect(f.L.dir > 0 ? x0 : x0 - u, FLOOR + 2, u, 4, 'plank', 1, 0, 1); }      // overhead here: slip in
         b.rect(x1 - 1, FLOOR + 1, 3, 7, 'white', 5, 0, 1); } }
     // the moth's shadow
     b.top = WT; b.clip = FLOOR + 1;
@@ -318,7 +327,7 @@
       if (i) b.ell(l.x, ly + 2, 6 * sc, 5.5 * sc, 'sp5', 4, 0, 1); }
     // floor strip: the lamp marks, the fighters
     b.top = WB; b.clip = H;
-    for (let i = 0; i < lampsOn(G); i++) { const l = G.lamps[i]; b.ell(l.x, WB + 5, 9, 4, 'fire', 4, 0, 1); b.ell(l.x, WB + 5, 4, 2, 'fire', 5, 0, 1); }
+    for (let i = 0; i < lampsOn(G); i++) { const l = G.lamps[i]; b.ell(l.x, WB + 16, 9, 4, 'fire', 4, 0, 1); b.ell(l.x, WB + 16, 4, 2, 'fire', 5, 0, 1); }
     const figs = [0, 1].map((k) => ({ k, y: ny(G.f[k].n) + 10 })).sort((p, q) => p.y - q.y);
     for (const { k, y } of figs) { const f = G.f[k]; littleFig(b, f.wb, y, f, k === 0 ? 'sp4' : 'red', 10 + k, Math.sign(G.f[1 - k].wb - f.wb) || 1); }
     // impact flashes
@@ -348,12 +357,15 @@
     // the top bar: two bars, the clock, the step
     T('YOU', FX0 + 2, 6, '#beb2f4', 'l'); T(G.f[1].max > HP0 ? 'HEAVY FOE' : 'FOE', FX1 - 2, 6, '#ff9284', 'r');
     bar(FX0 + 2, 18, 130, G.f[0].hp, G.f[0].max, '#8a7ad8', G.f[0].flash); bar(FX1 - 2 - 130, 18, 130, G.f[1].hp, G.f[1].max, '#ec5550', G.f[1].flash);
+    // breath: the thin line under each bar. A swing before it is full is caught by an opponent with its hands free.
+    [[FX0 + 2, G.f[0]], [FX1 - 2 - 130, G.f[1]]].forEach(([x, f]) => { const v = f.st === 'idle' ? clamp(f.calm / BREATH, 0, 1) : 0; BX(x, 29, 130, 2, '#2a2236'); BX(x, 29, 130 * v, 2, v >= 1 ? '#bff7c0' : '#8a8298'); });
+    G.effects.forEach((e) => { if (e.txt === 'BLOCK') T('BLOCKED!', clamp(e.x, FX0 + 24, FX1 - 24), clamp(e.y - 20 - e.t * 20, WT + 60, FLOOR - 20), '#ffffff', 'c'); });
     const left = Math.max(0, Math.ceil(DUEL - G.t)); T(String(left), W / 2, 12, '#fff4a8', 'c', 2);
     T(STEPNAME[G.step], W / 2, 34, '#e8dcc4', 'c');
     // the strip: labels at its two ends, where the fighters never stand
     T('NEAR THE LAMP: GIANT, SLOW, HEAVY', W / 2, WB + 6, '#fff4a8', 'c'); T('FAR: SMALL, QUICK, HARD TO HIT', W / 2, SY1 + 18, '#cfe8ff', 'c');
     if (mode === 'play' && (!G.firstStrike || G.t < 4)) T('DRAG TO MOVE  LET GO TO STRIKE', W / 2, H - 14, '#ffffff', 'c');
-    if (mode === 'title') { BX(FX0 + 20, 190, FX1 - FX0 - 40, 150, 'rgba(8, 6, 16, 0.86)'); T('LAMP DUEL', W / 2, 206, '#ffd23a', 'c', 3); T('THE ONE NEARER THE LAMP', W / 2, 244, '#fff4e0', 'c'); T('CASTS THE GIANT', W / 2, 258, '#fff4e0', 'c'); T('DRAG ON THE FLOOR. LET GO TO STRIKE.', W / 2, 284, '#cfe8ff', 'c'); if (Math.floor(modeT * 2) % 2 === 0) T('TAP TO PLAY', W / 2, 314, '#ffffff', 'c'); }
+    if (mode === 'title') { BX(FX0 + 20, 190, FX1 - FX0 - 40, 150, 'rgba(8, 6, 16, 0.86)'); T('LAMP DUEL', W / 2, 206, '#ffd23a', 'c', 3); T('THE ONE NEARER THE LAMP', W / 2, 244, '#fff4e0', 'c'); T('CASTS THE GIANT', W / 2, 258, '#fff4e0', 'c'); T('DRAG ON THE FLOOR. LET GO TO STRIKE.', W / 2, 278, '#cfe8ff', 'c'); T('CATCH YOUR BREATH OR BE BLOCKED.', W / 2, 294, '#cfe8ff', 'c'); if (Math.floor(modeT * 2) % 2 === 0) T('TAP TO PLAY', W / 2, 320, '#ffffff', 'c'); }
     if (mode === 'end' && modeT > 0.4) { BX(FX0 + 20, 190, FX1 - FX0 - 40, 150, 'rgba(8, 6, 16, 0.88)'); T(G.won ? 'YOU WIN' : 'YOU LOSE', W / 2, 202, G.won ? '#bff7c0' : '#ffc0b4', 'c', 3); T(G.why, W / 2, 238, '#e8dcc4', 'c'); T('SCORE ' + G.score + '  BEST ' + best, W / 2, 260, '#ffd23a', 'c'); T('IT WAS A ' + G.ai.name, W / 2, 282, '#cfe8ff', 'c'); if (modeT > 1 && Math.floor(modeT * 2) % 2 === 0) T('TAP TO RETRY', W / 2, 312, '#ffffff', 'c'); }
   }
 
