@@ -1729,3 +1729,37 @@ First game: Pie Fight (#150): intended wins 3 of 6, reaching round 5 every run; 
   stay as they are. His two verdicts of 17:39 stay logged as facts but steer nothing.
 - Critical note said to him: such a test can measure correlates of fun (tension, drama, active threat), never
   fun itself; the audience numbers from posted reels remain the only true test the plan ever named.
+
+## 2026-12-21 17:46 — Invented Worlds: "use only info of this project not others" (Thomas); the proposal of 17:19 is withdrawn
+- **His words:** "making the 100 games has to stay, use only info of this project not others".
+- **Decision (his):** the count stays at 100, as logged at 17:19. What Claude improves must rest on this series' own record, not on the idea loop, the first arcade or other games. Reason: not stated.
+- **Withdrawn:** the method proposed at 17:19. It rested on the idea loop's two-pass web check, its gameplay check and its results.
+- **State:** building is still stopped by his word of 13 Dec 18:28: 8 built, 2 skipped, 92 to go. It restarts only on his word.
+- **What this series' own record shows** (`arcade/worlds/README.md`, `arcade/worlds/worlds.json`):
+  - **Pace:** the README asked for 1–2 hours per game with a look round. The 8 games took about 25 minutes each (15:08 to 18:30), and the look round was skipped.
+  - **What the three improve rounds then fixed:**
+    - The goal or the targets not marked in the picture: Runaway Wheel's stopping zone, Frog Spell's green hats, Firework Hop's rockets in reach, Lightning Run's teaching lines under a callout.
+    - A hero that was hard to read: China Shop's elephant from behind; the snail and the chair too small.
+    - No pay-off at the key moment: all 8 (round 2).
+    - The same every play: China Shop.
+    - Sounds below a phone speaker's range: Hedgehog Bowling.
+  - **Difficulty against the README's own target** (a 0.4 s test player clears level 1 nearly always and level 5 about one time in four), at first publish:
+    - Easier: Runaway Wheel, China Shop, Rocket Snail, Frog Spell and Hedgehog Bowling. Their 0.4 s player cleared level 5 in 5 of 6 runs or more.
+    - Harder: Firework Hop. Its perfect player won 83% of runs, and when measured again a 0.4 s player cleared show 1 two times in six.
+    - Out of order: Rocking Chair Pilot (flight 4 was harder than flight 5).
+    - Near the target: Lightning Run.
+  - **Measuring:** the test players were written anew for each game, and their errors vary by seed only from the fourth game on. Firework Hop's show 1 measured 6–8 of 8 at build and 2 of 6 a few hours later, so numbers from different games do not compare.
+  - **The list's order:** the queue runs in blocks of one kind: #11–#29 throwing (19 in a row), #30–#34 pulling (5), #36–#51 catching (16), #54–#65 timing (12), #69–#79 guarding (11), #80–#88 light and shadow (9), #92–#100 fighting (9). Of the 8 built, 5 are steering games.
+  - **Web check:** the quick search before each build found that 2 of the first 10 already existed (Avalanche Ball, Golden Goose), which changed the list twice mid-build.
+  - **Fun:** nothing. Every game's entry and every round ends with "not checked: the sound by ear, a real phone, fun", and the record holds no remark from play.
+- **Method proposed for the restart (not yet approved):**
+  1. About an hour per game, with the look round before publishing: a sheet of frames from the title, level 1 early and late, levels 3 and 5, and the end of a lost game.
+  2. A "done" list for every game: a hero large enough to read; the goal or the targets marked in the picture; a pay-off at the key moment (callout, particles, sound, shake); something random in every level; sounds in a phone speaker's range.
+  3. One difficulty target for all games, measured the same way: the perfect player wins every run, and a 0.4 s test player clears level 1 nearly always and level 5 about one time in four. One recipe for the test players, fixed before the restart.
+  4. The same 100 in a different build order: rotate through the kinds so neighbours differ, and give each game in a kind its own rule.
+  5. A web check of all 92 remaining ideas before the restart, so the list is settled first.
+  6. The shared random generator's first draw fixed at the source (found in round 3), with both series' bot tests run again.
+- **Said to him:**
+  - The record cannot say whether a game is fun, or how hard it is for real people: the test players know each game's rules. One line from him per five games (best, worst, why) would steer the next five.
+  - About an hour a game makes the 92 remaining games roughly 90 hours of sessions. That is an estimate, to be replaced by the measured pace after the first five.
+- **Sources:** `arcade/worlds/README.md`, `arcade/worlds/worlds.json`, this log's entries of 13 Dec.
