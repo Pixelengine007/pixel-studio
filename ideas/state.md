@@ -19,15 +19,15 @@ cycles/2/check/) while still passing the three known-pass builds and failing Hea
 change and its reason in ideas/calibration.md. If no measure separates them, say so to Thomas rather than fitting
 noise — the honest alternative is his one-line verdicts or posted-reel numbers as the judge.
 
-**Cycle:** 3. **Current step:** 4 done, next step 5 (skeptic). Resume point: run
-`python3 tools/ideas/judging.py 3 skeptic-in`, launch one skeptic per pitch (sonnet, foreground batches of ~18,
-brief `briefs/skeptic.md`, in/out at `cycles/3/judges/skeptic/P*.md|json`), then skeptic-out, pairs-in (--per 12,
-rounds so every pitch gets >=6 comparisons and >=3 personas), comparison judges (ab wave then ba wave, never both
-orders to one context), pairs-out, picks (top 2 differing in kind + wildcard random.Random(11003) on the sorted
-rest), deep re-check of the picks, build, gameplay check, reels for passers, close.
-- Step 4 done: ALL 91 web-checked (files in `cycles/3/checks/`, web-out run), found games added to the avoid
-  list. Coverage note: the shared search budget ran out in both waves, so many pitches got 3-7 searches instead
-  of 10-17; every file records its own shortfall; the deep re-check of the 3 picks is the backstop, as in cycle 2.
+**Cycle:** 3. **Current step:** 7 (three builders launched, 21 Dec ~18:3x). Steps 1-6 done: 91 clean,
+all web-checked; skeptic kept 40 of 91 (chore-signature lens in force); 208 blind pairs, 139 agreed; picks
+Tea Dance (0.778, sort and match), Night Depot (0.750, herd and lead, carries the costume FAIL answered in its
+build brief), wildcard Lamp Duel (0.583, fight and duel, carries a one-winning-move FAIL answered in its build
+brief); deep re-check all keep. Build briefs in cycles/3/build/ carry the fun-test requirements (score falls
+and recovers; pressure acts with variable timing).
+When builders hand back: verify bot tests myself, commit; adapters by fresh contexts; part 1 (run.py 200 +
+tests.py); part 2 (viewers from v46); part 3 (strips + reviewer); part 4 (known-pass rule); PART 5 fun test
+(fun_test.py on the 200-round file, REPORT only, logged per toy, never a kill by itself). One fix then kill.
 Done: steps 1-3 (15 cards, no kind/persona repeat within 4 cycles; 120 pitches; clean-up kept 91: 14 form fails,
 9 dupes at 0.70, the clean-up judges' D/E/L drops in cleanup.json; avoid list 3,680).
 - Cycle 2 closed 14 Dec 2026: **Chipper Tangle and Soap Foam (the wildcard) are on the shelf**
