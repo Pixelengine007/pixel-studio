@@ -2610,3 +2610,6 @@ cycle,id,check,test,result,measure,reason
 3,c3-07-p8,idea check: pick,rank,pick 2,,"Night Depot: share 0.750 (6 of 8), kind herd and lead; carries the skeptic's costume FAIL (Cat'le Herdin'), the build brief answers it"
 3,c3-04-p1,idea check: pick,wildcard,pick 3,,"Lamp Duel: share 0.583, drawn random.Random(11003).choice from the 38 other kept pitches; carries a one-winning-move FAIL"
 3,c3-07-p2,idea check: pick,rank,passed over,,Puddle Run 0.727 and Guest Driver 0.727 ranked above the wildcard but the plan takes the top 2 by rank
+3,c3-03-p7,idea check: deep web re-check,originality,keep,"9 searches, 8 pages opened","Closest: Matchmaker 3000 (drag-pair jam game); the tea-dance floor, pairs leaving, escalating dances and great-vs-weak trade-off not found polished"
+3,c3-07-p8,idea check: deep web re-check,originality,keep,"10 searches, 3 pages opened","Herding is common (Come Bye, jam toys); trams on foot with lantern+whistle, rails that recapture, the charger not found; the build must carry the rule gap"
+3,c3-04-p1,idea check: deep web re-check,originality,keep,"8 searches, 6 pages opened",Scaling-by-light exists in a puzzle (Shadowcast GMTK 2024); no duel with lamp-distance size trade-off found

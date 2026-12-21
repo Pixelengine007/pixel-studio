@@ -1,0 +1,26 @@
+{"id": "P006", "name": "Night Depot",
+"searches": [
+"game herd trams at night round up with lantern whistle",
+"itch.io herding game vehicles herd drive them with lantern",
+"herding game steam sheepdog flock herd mobile game whistle",
+"game trams come alive at night depot puzzle herd",
+"herd animals flee from player light follow whistle game jam",
+"herding living vehicles game cars trains herd shepherd",
+"herd runaway trams game \"trams\" herd shepherd you play as tram herder",
+"Poki CrazyGames herding game guide animals pen with sound lure repel",
+"google play herding game herd cars buses trams lantern night",
+"youtube indie game herd trams buses stampede"
+],
+"opened": [
+"https://gdiac.cis.cornell.edu/gdiac/showcase/games/hard_to_herd/",
+"https://store.steampowered.com/app/1282380",
+"https://obleynix.itch.io/herding-game"
+],
+"closest": [
+{"name": "Come Bye: A Sheepdog Simulator", "link": "https://store.steampowered.com/app/1282380", "core_rule": "Give whistle commands to a dog that herds sheep; pushing too hard scatters the flock, easing off lets it wander.", "difference": "Sheep and a dog on a farm, not trams on foot with a lantern; no vehicle theme, no rails pulling strays onto wrong lines, no charging old tram."},
+{"name": "Hard to Herd (Cornell GDIAC)", "link": "https://gdiac.cis.cornell.edu/gdiac/showcase/games/hard_to_herd/", "core_rule": "2v2 sheep herding into your own pen using a directional bark; dodge rams, wolves drain points.", "difference": "Competitive team sheep game; no night city, no vehicles, no lantern repel plus whistle lure, no speed-vs-trap route choice."},
+{"name": "Herding Game (obleynix, itch.io)", "link": "https://obleynix.itch.io/herding-game", "core_rule": "Control a dog herding many sheep to a destination; focus on flocking AI.", "difference": "Plain sheep herding tech demo; no tram theme, no lantern/whistle dual verbs, no rails or bull-charging tram."},
+{"name": "Herd, Herd, Herd! (iOS)", "link": "https://www.aol.com/2012-12-18-herd-herd-herd-ios-review.html", "core_rule": "Finger acts as a sheepdog herding sheep on a phone.", "difference": "Sheep, touch-as-dog; none of this pitch's theme, escalation, or rail mechanic."}
+],
+"verdict": "keep",
+"note": "Many sheep/animal herding games exist (jam toys to a Steam title), but none found herds trams or vehicles on foot with lantern-repel plus whistle-lure, and no tram-themed herding game turned up. The herding rule itself is common; the theme and rail-pull twist are not."}

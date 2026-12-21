@@ -66,3 +66,11 @@ Clip moment: a tiny shadow ducks under a giant's punch, steps into the light and
 
 The context that builds a toy never judges it (rule 2); each builder gets `ideas/briefs/toy-builder.md`, its
 pitch block above, and nothing else from this cycle.
+
+## Deep web re-check (fresh contexts, 8-10 searches and 3-8 opened pages each)
+
+All three picks **keep** (`checks/deep-P030.json`, `deep-P006.json`, `deep-P037.json`). Tea Dance: only jam
+games share drag-to-pair (Matchmaker 3000 nearest); nothing polished with the leaving floor and escalating
+dances. Night Depot: herding itself is common; trams with lantern+whistle, recapturing rails and the charger
+not found — the rules must carry it. Lamp Duel: distance-to-light scaling exists as a puzzle (Shadowcast);
+no duel with the size/speed/power trade-off.

@@ -1,0 +1,28 @@
+{"id": "P037", "name": "Lamp Duel",
+"searches": [
+"shadow fighting game distance from lamp shadow size bigger closer to light",
+"itch.io game shadow size depends on distance to light source fight duel",
+"shadow duel game two fighters shadows on wall lamp mobile game",
+"steam game shadow puzzle fighting light source scale shadow giant small",
+"Poki CrazyGames shadow fight lamp 1v1 game",
+"youtube game shadow puppet fighting step closer to lamp bigger shadow stronger",
+"\"shadow\" game \"closer to the light\" bigger shadow combat jam light source distance scale attack",
+"Google Play app store game fight shadows on wall move near lamp giant shadow hits"
+],
+"opened": [
+"https://itch.io/jam/gmtk-2024/rate/2909138",
+"https://kaish.itch.io/wallshadow",
+"https://sprixle.itch.io/shadow-boxer",
+"https://www.gamepix.com/play/silhouette-showdown",
+"https://shuddahaddalottafun.itch.io/shadow-fencer-theatre",
+"https://app.cinevva.com/arcade/shadow-duel"
+],
+"closest": [
+{"name": "Shadowcast (GMTK 2024 jam)", "link": "https://itch.io/jam/gmtk-2024/rate/2909138", "core_rule": "Puzzle platformer where your shadow's scale changes as you move nearer or farther from the light.", "difference": "Same distance-to-light scaling idea, but a puzzle platformer with no fighting, no duel trade-off between size, speed and power."},
+{"name": "Shadow Boxer (Pirate Jam 15)", "link": "https://sprixle.itch.io/shadow-boxer", "core_rule": "Street Fighter-like shadow-puppet fighter where you switch between three puppets mid-fight.", "difference": "Shadow puppet theme only; the decision is puppet choice, not standing distance from a lamp changing shadow size."},
+{"name": "Shadow Fencer Theatre", "link": "https://shuddahaddalottafun.itch.io/shadow-fencer-theatre", "core_rule": "Physics-based sword fighting in a shadow puppet theatre.", "difference": "Theatre theme; shadow size is not a mechanic and there is no lamp positioning."},
+{"name": "Silhouette Showdown (GamePix)", "link": "https://www.gamepix.com/play/silhouette-showdown", "core_rule": "Silhouette fighters in a 2D arena, parry-based combat.", "difference": "Silhouette look only; standard fighter with no light-distance rule."},
+{"name": "WallShadow (Lux Jam 2020)", "link": "https://kaish.itch.io/wallshadow", "core_rule": "Place and resize objects before a light so the shadow matches a target shape.", "difference": "Shadow-size puzzle, no fighting or opponent."}
+],
+"verdict": "keep",
+"note": "No found game combines a lamp-distance shadow-size rule with a 1v1 duel; the scaling idea exists in a puzzle jam game and shadow-puppet fighters exist, but none has this trade-off. Not found: any polished phone or web version of this rule."}

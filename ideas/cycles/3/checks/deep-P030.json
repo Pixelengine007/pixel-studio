@@ -1,0 +1,32 @@
+{"id": "P030", "name": "Tea Dance",
+"searches": [
+"game pair dancers at dance hall drag partners match pairs puzzle game",
+"itch.io matchmaking game pair up guests at a party dance",
+"tea dance village game dancers waltz pairing matchmaker puzzle mobile",
+"Steam game matchmaking dance floor pair couples time management",
+"CrazyGames Poki matchmaker game pair couples dance",
+"game seat guests pair them compatibility leaves when matched \"matchmaker\" arcade drag two characters together score",
+"YouTube gameplay matchmaking mobile game drag one person onto another couples leave the screen",
+"itch.io dance hall wallflower game pair dancers tango needs tall short",
+"Google Play Matchmaker Agency / Love Ahoy / Cupid game pair up characters on a dance floor"
+],
+"opened": [
+"https://walo-de-cole.itch.io/dance-match",
+"https://store.steampowered.com/app/3379170",
+"https://prostolyubo.itch.io/partymatchmaker",
+"https://apps.apple.com/us/app/disco-match/id1579640178",
+"https://ribred.itch.io/dynadate",
+"https://jckelly.itch.io/matchmaker3000",
+"https://store.steampowered.com/app/4080400",
+"https://avonate.itch.io/paired-off"
+],
+"closest": [
+{"name": "Matchmaker 3000 (jckelly, itch.io)", "link": "https://jckelly.itch.io/matchmaker3000", "core_rule": "Drag people together into pairs by compatible pieces, drag the pair into a match zone; unmatched people quit and rating falls.", "difference": "Closest rule (drag-pair, score by compatibility, waiting people leave). Dating-app theme, no dance floor, no escalating dances with shape/line requirements, no 'has danced already' constraint or great-vs-weak pairing trade-off. A small jam game."},
+{"name": "DynaDate (ribred, itch.io)", "link": "https://ribred.itch.io/dynadate", "core_rule": "Seat arriving characters at tables; opposite traits pair best, score by matches.", "difference": "Placement into tables from a queue, not dragging waiting dancers; no pairs leaving, no escalating dance types."},
+{"name": "Paired Off (avonate, itch.io)", "link": "https://avonate.itch.io/paired-off", "core_rule": "Draw lines between people sharing an interest; refusals if one dislikes; win when all paired.", "difference": "Static puzzle, no real-time flow, no score or trade-off of pairing strong with weak."},
+{"name": "Dance Match (walo-de-cole, itch.io)", "link": "https://walo-de-cole.itch.io/dance-match", "core_rule": "Pair dancers who do the same choreography, find the lone one.", "difference": "Memory/observation matching of identical dances; no partner-quality decision."},
+{"name": "Party Matchmaker (prostolyubo, itch.io)", "link": "https://prostolyubo.itch.io/partymatchmaker", "core_rule": "Build largest party from members' likes and dislikes.", "difference": "Group-building puzzle, not pairing dancers with a flow of arrivals."},
+{"name": "Couple Maker / Matchmaker Simulator (Steam)", "link": "https://store.steampowered.com/app/3379170", "core_rule": "Couple Maker: place panels on a 3x3 grid so lovers meet. Matchmaker Simulator: screen guests and decide pairings.", "difference": "Different mechanics (grid panel puzzle, profile screening); no dance hall."}
+],
+"verdict": "keep",
+"note": "Only small jam games share the drag-to-pair idea (Matchmaker 3000 is nearest); no polished phone or web game with a tea-dance hall, pairs leaving the floor, escalating dances with shape/line demands and the great-vs-weak pairing trade-off was found."}
