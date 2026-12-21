@@ -2,6 +2,14 @@
 
 **PAUSED by Thomas (14 Dec 2026, 16:05, "pause").** Do nothing until he says to continue.
 
+**New known verdicts (21 Dec, logged in judgments.csv and logs/taste-log.md):** Thomas played both cycle-2 shelf
+toys on their artifact pages and rejected them: "the thing is these games are not [fun]". Both passed all four
+check parts, so the gameplay check has its first human-tested false positives. BEFORE cycle 3 builds anything
+(step 7), rule 12 applies: tighten the check so it fails chipper-v2 and foam-v2 (rounds files are stored in
+cycles/2/check/) while still passing the three known-pass builds and failing Hearsay v20 / Floor 13; record every
+change and its reason in ideas/calibration.md. If no measure separates them, say so to Thomas rather than fitting
+noise — the honest alternative is his one-line verdicts or posted-reel numbers as the judge.
+
 **Cycle:** 3. **Current step:** 4 done, next step 5 (skeptic). Resume point: run
 `python3 tools/ideas/judging.py 3 skeptic-in`, launch one skeptic per pitch (sonnet, foreground batches of ~18,
 brief `briefs/skeptic.md`, in/out at `cycles/3/judges/skeptic/P*.md|json`), then skeptic-out, pairs-in (--per 12,
