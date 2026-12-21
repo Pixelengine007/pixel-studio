@@ -1,0 +1,2914 @@
+[
+ {
+  "file": "1ab",
+  "pair": 1,
+  "A": "c3-04-p7",
+  "B": "c3-12-p8",
+  "persona": "an ice-cream van driver"
+ },
+ {
+  "file": "1ab",
+  "pair": 2,
+  "A": "c3-03-p7",
+  "B": "c3-12-p8",
+  "persona": "an ice-cream van driver"
+ },
+ {
+  "file": "1ab",
+  "pair": 3,
+  "A": "c3-08-p2",
+  "B": "c3-08-p4",
+  "persona": "an ice-cream van driver"
+ },
+ {
+  "file": "1ab",
+  "pair": 4,
+  "A": "c3-03-p2",
+  "B": "c3-14-p8",
+  "persona": "an ice-cream van driver"
+ },
+ {
+  "file": "1ab",
+  "pair": 5,
+  "A": "c3-07-p5",
+  "B": "c3-14-p1",
+  "persona": "an ice-cream van driver"
+ },
+ {
+  "file": "1ab",
+  "pair": 6,
+  "A": "c3-07-p1",
+  "B": "c3-14-p3",
+  "persona": "an ice-cream van driver"
+ },
+ {
+  "file": "1ab",
+  "pair": 7,
+  "A": "c3-07-p1",
+  "B": "c3-12-p4",
+  "persona": "an ice-cream van driver"
+ },
+ {
+  "file": "1ab",
+  "pair": 8,
+  "A": "c3-04-p8",
+  "B": "c3-07-p2",
+  "persona": "an ice-cream van driver"
+ },
+ {
+  "file": "1ab",
+  "pair": 9,
+  "A": "c3-02-p3",
+  "B": "c3-07-p8",
+  "persona": "an ice-cream van driver"
+ },
+ {
+  "file": "1ab",
+  "pair": 10,
+  "A": "c3-12-p6",
+  "B": "c3-14-p3",
+  "persona": "an ice-cream van driver"
+ },
+ {
+  "file": "1ab",
+  "pair": 11,
+  "A": "c3-04-p5",
+  "B": "c3-14-p1",
+  "persona": "an ice-cream van driver"
+ },
+ {
+  "file": "1ab",
+  "pair": 12,
+  "A": "c3-02-p5",
+  "B": "c3-15-p6",
+  "persona": "an ice-cream van driver"
+ },
+ {
+  "file": "1ba",
+  "pair": 1,
+  "A": "c3-15-p6",
+  "B": "c3-02-p5",
+  "persona": "an ice-cream van driver"
+ },
+ {
+  "file": "1ba",
+  "pair": 2,
+  "A": "c3-14-p1",
+  "B": "c3-04-p5",
+  "persona": "an ice-cream van driver"
+ },
+ {
+  "file": "1ba",
+  "pair": 3,
+  "A": "c3-14-p3",
+  "B": "c3-12-p6",
+  "persona": "an ice-cream van driver"
+ },
+ {
+  "file": "1ba",
+  "pair": 4,
+  "A": "c3-07-p8",
+  "B": "c3-02-p3",
+  "persona": "an ice-cream van driver"
+ },
+ {
+  "file": "1ba",
+  "pair": 5,
+  "A": "c3-07-p2",
+  "B": "c3-04-p8",
+  "persona": "an ice-cream van driver"
+ },
+ {
+  "file": "1ba",
+  "pair": 6,
+  "A": "c3-12-p4",
+  "B": "c3-07-p1",
+  "persona": "an ice-cream van driver"
+ },
+ {
+  "file": "1ba",
+  "pair": 7,
+  "A": "c3-14-p3",
+  "B": "c3-07-p1",
+  "persona": "an ice-cream van driver"
+ },
+ {
+  "file": "1ba",
+  "pair": 8,
+  "A": "c3-14-p1",
+  "B": "c3-07-p5",
+  "persona": "an ice-cream van driver"
+ },
+ {
+  "file": "1ba",
+  "pair": 9,
+  "A": "c3-14-p8",
+  "B": "c3-03-p2",
+  "persona": "an ice-cream van driver"
+ },
+ {
+  "file": "1ba",
+  "pair": 10,
+  "A": "c3-08-p4",
+  "B": "c3-08-p2",
+  "persona": "an ice-cream van driver"
+ },
+ {
+  "file": "1ba",
+  "pair": 11,
+  "A": "c3-12-p8",
+  "B": "c3-03-p7",
+  "persona": "an ice-cream van driver"
+ },
+ {
+  "file": "1ba",
+  "pair": 12,
+  "A": "c3-12-p8",
+  "B": "c3-04-p7",
+  "persona": "an ice-cream van driver"
+ },
+ {
+  "file": "2ab",
+  "pair": 1,
+  "A": "c3-05-p2",
+  "B": "c3-14-p2",
+  "persona": "a carer in a nursing home"
+ },
+ {
+  "file": "2ab",
+  "pair": 2,
+  "A": "c3-08-p5",
+  "B": "c3-14-p8",
+  "persona": "a carer in a nursing home"
+ },
+ {
+  "file": "2ab",
+  "pair": 3,
+  "A": "c3-13-p1",
+  "B": "c3-14-p2",
+  "persona": "a carer in a nursing home"
+ },
+ {
+  "file": "2ab",
+  "pair": 4,
+  "A": "c3-03-p7",
+  "B": "c3-14-p1",
+  "persona": "a carer in a nursing home"
+ },
+ {
+  "file": "2ab",
+  "pair": 5,
+  "A": "c3-02-p5",
+  "B": "c3-12-p6",
+  "persona": "a carer in a nursing home"
+ },
+ {
+  "file": "2ab",
+  "pair": 6,
+  "A": "c3-07-p5",
+  "B": "c3-15-p8",
+  "persona": "a carer in a nursing home"
+ },
+ {
+  "file": "2ab",
+  "pair": 7,
+  "A": "c3-02-p8",
+  "B": "c3-15-p3",
+  "persona": "a carer in a nursing home"
+ },
+ {
+  "file": "2ab",
+  "pair": 8,
+  "A": "c3-04-p1",
+  "B": "c3-12-p6",
+  "persona": "a carer in a nursing home"
+ },
+ {
+  "file": "2ab",
+  "pair": 9,
+  "A": "c3-05-p5",
+  "B": "c3-14-p2",
+  "persona": "a carer in a nursing home"
+ },
+ {
+  "file": "2ab",
+  "pair": 10,
+  "A": "c3-07-p1",
+  "B": "c3-15-p7",
+  "persona": "a carer in a nursing home"
+ },
+ {
+  "file": "2ab",
+  "pair": 11,
+  "A": "c3-03-p3",
+  "B": "c3-08-p2",
+  "persona": "a carer in a nursing home"
+ },
+ {
+  "file": "2ab",
+  "pair": 12,
+  "A": "c3-15-p7",
+  "B": "c3-15-p8",
+  "persona": "a carer in a nursing home"
+ },
+ {
+  "file": "2ba",
+  "pair": 1,
+  "A": "c3-15-p8",
+  "B": "c3-15-p7",
+  "persona": "a carer in a nursing home"
+ },
+ {
+  "file": "2ba",
+  "pair": 2,
+  "A": "c3-08-p2",
+  "B": "c3-03-p3",
+  "persona": "a carer in a nursing home"
+ },
+ {
+  "file": "2ba",
+  "pair": 3,
+  "A": "c3-15-p7",
+  "B": "c3-07-p1",
+  "persona": "a carer in a nursing home"
+ },
+ {
+  "file": "2ba",
+  "pair": 4,
+  "A": "c3-14-p2",
+  "B": "c3-05-p5",
+  "persona": "a carer in a nursing home"
+ },
+ {
+  "file": "2ba",
+  "pair": 5,
+  "A": "c3-12-p6",
+  "B": "c3-04-p1",
+  "persona": "a carer in a nursing home"
+ },
+ {
+  "file": "2ba",
+  "pair": 6,
+  "A": "c3-15-p3",
+  "B": "c3-02-p8",
+  "persona": "a carer in a nursing home"
+ },
+ {
+  "file": "2ba",
+  "pair": 7,
+  "A": "c3-15-p8",
+  "B": "c3-07-p5",
+  "persona": "a carer in a nursing home"
+ },
+ {
+  "file": "2ba",
+  "pair": 8,
+  "A": "c3-12-p6",
+  "B": "c3-02-p5",
+  "persona": "a carer in a nursing home"
+ },
+ {
+  "file": "2ba",
+  "pair": 9,
+  "A": "c3-14-p1",
+  "B": "c3-03-p7",
+  "persona": "a carer in a nursing home"
+ },
+ {
+  "file": "2ba",
+  "pair": 10,
+  "A": "c3-14-p2",
+  "B": "c3-13-p1",
+  "persona": "a carer in a nursing home"
+ },
+ {
+  "file": "2ba",
+  "pair": 11,
+  "A": "c3-14-p8",
+  "B": "c3-08-p5",
+  "persona": "a carer in a nursing home"
+ },
+ {
+  "file": "2ba",
+  "pair": 12,
+  "A": "c3-14-p2",
+  "B": "c3-05-p2",
+  "persona": "a carer in a nursing home"
+ },
+ {
+  "file": "3ab",
+  "pair": 1,
+  "A": "c3-02-p1",
+  "B": "c3-04-p3",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "3ab",
+  "pair": 2,
+  "A": "c3-02-p3",
+  "B": "c3-11-p8",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "3ab",
+  "pair": 3,
+  "A": "c3-05-p5",
+  "B": "c3-08-p5",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "3ab",
+  "pair": 4,
+  "A": "c3-14-p2",
+  "B": "c3-15-p6",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "3ab",
+  "pair": 5,
+  "A": "c3-04-p8",
+  "B": "c3-15-p8",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "3ab",
+  "pair": 6,
+  "A": "c3-02-p5",
+  "B": "c3-15-p3",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "3ab",
+  "pair": 7,
+  "A": "c3-08-p5",
+  "B": "c3-12-p8",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "3ab",
+  "pair": 8,
+  "A": "c3-04-p7",
+  "B": "c3-09-p2",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "3ab",
+  "pair": 9,
+  "A": "c3-07-p8",
+  "B": "c3-11-p2",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "3ab",
+  "pair": 10,
+  "A": "c3-02-p3",
+  "B": "c3-02-p8",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "3ab",
+  "pair": 11,
+  "A": "c3-03-p3",
+  "B": "c3-05-p5",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "3ab",
+  "pair": 12,
+  "A": "c3-08-p1",
+  "B": "c3-12-p8",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "3ba",
+  "pair": 1,
+  "A": "c3-12-p8",
+  "B": "c3-08-p1",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "3ba",
+  "pair": 2,
+  "A": "c3-05-p5",
+  "B": "c3-03-p3",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "3ba",
+  "pair": 3,
+  "A": "c3-02-p8",
+  "B": "c3-02-p3",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "3ba",
+  "pair": 4,
+  "A": "c3-11-p2",
+  "B": "c3-07-p8",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "3ba",
+  "pair": 5,
+  "A": "c3-09-p2",
+  "B": "c3-04-p7",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "3ba",
+  "pair": 6,
+  "A": "c3-12-p8",
+  "B": "c3-08-p5",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "3ba",
+  "pair": 7,
+  "A": "c3-15-p3",
+  "B": "c3-02-p5",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "3ba",
+  "pair": 8,
+  "A": "c3-15-p8",
+  "B": "c3-04-p8",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "3ba",
+  "pair": 9,
+  "A": "c3-15-p6",
+  "B": "c3-14-p2",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "3ba",
+  "pair": 10,
+  "A": "c3-08-p5",
+  "B": "c3-05-p5",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "3ba",
+  "pair": 11,
+  "A": "c3-11-p8",
+  "B": "c3-02-p3",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "3ba",
+  "pair": 12,
+  "A": "c3-04-p3",
+  "B": "c3-02-p1",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "4ab",
+  "pair": 1,
+  "A": "c3-14-p8",
+  "B": "c3-15-p8",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "4ab",
+  "pair": 2,
+  "A": "c3-08-p2",
+  "B": "c3-14-p1",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "4ab",
+  "pair": 3,
+  "A": "c3-02-p8",
+  "B": "c3-08-p1",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "4ab",
+  "pair": 4,
+  "A": "c3-03-p2",
+  "B": "c3-11-p2",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "4ab",
+  "pair": 5,
+  "A": "c3-11-p8",
+  "B": "c3-12-p4",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "4ab",
+  "pair": 6,
+  "A": "c3-03-p2",
+  "B": "c3-14-p2",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "4ab",
+  "pair": 7,
+  "A": "c3-07-p1",
+  "B": "c3-12-p6",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "4ab",
+  "pair": 8,
+  "A": "c3-03-p3",
+  "B": "c3-07-p2",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "4ab",
+  "pair": 9,
+  "A": "c3-02-p7",
+  "B": "c3-08-p4",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "4ab",
+  "pair": 10,
+  "A": "c3-08-p1",
+  "B": "c3-08-p2",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "4ab",
+  "pair": 11,
+  "A": "c3-08-p4",
+  "B": "c3-12-p4",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "4ab",
+  "pair": 12,
+  "A": "c3-02-p5",
+  "B": "c3-14-p4",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "4ba",
+  "pair": 1,
+  "A": "c3-14-p4",
+  "B": "c3-02-p5",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "4ba",
+  "pair": 2,
+  "A": "c3-12-p4",
+  "B": "c3-08-p4",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "4ba",
+  "pair": 3,
+  "A": "c3-08-p2",
+  "B": "c3-08-p1",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "4ba",
+  "pair": 4,
+  "A": "c3-08-p4",
+  "B": "c3-02-p7",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "4ba",
+  "pair": 5,
+  "A": "c3-07-p2",
+  "B": "c3-03-p3",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "4ba",
+  "pair": 6,
+  "A": "c3-12-p6",
+  "B": "c3-07-p1",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "4ba",
+  "pair": 7,
+  "A": "c3-14-p2",
+  "B": "c3-03-p2",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "4ba",
+  "pair": 8,
+  "A": "c3-12-p4",
+  "B": "c3-11-p8",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "4ba",
+  "pair": 9,
+  "A": "c3-11-p2",
+  "B": "c3-03-p2",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "4ba",
+  "pair": 10,
+  "A": "c3-08-p1",
+  "B": "c3-02-p8",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "4ba",
+  "pair": 11,
+  "A": "c3-14-p1",
+  "B": "c3-08-p2",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "4ba",
+  "pair": 12,
+  "A": "c3-15-p8",
+  "B": "c3-14-p8",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "5ab",
+  "pair": 1,
+  "A": "c3-09-p7",
+  "B": "c3-12-p4",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "5ab",
+  "pair": 2,
+  "A": "c3-02-p3",
+  "B": "c3-08-p5",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "5ab",
+  "pair": 3,
+  "A": "c3-02-p5",
+  "B": "c3-08-p5",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "5ab",
+  "pair": 4,
+  "A": "c3-02-p1",
+  "B": "c3-02-p8",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "5ab",
+  "pair": 5,
+  "A": "c3-02-p1",
+  "B": "c3-14-p1",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "5ab",
+  "pair": 6,
+  "A": "c3-04-p7",
+  "B": "c3-11-p8",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "5ab",
+  "pair": 7,
+  "A": "c3-04-p8",
+  "B": "c3-15-p7",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "5ab",
+  "pair": 8,
+  "A": "c3-04-p5",
+  "B": "c3-12-p8",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "5ab",
+  "pair": 9,
+  "A": "c3-02-p3",
+  "B": "c3-04-p7",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "5ab",
+  "pair": 10,
+  "A": "c3-05-p2",
+  "B": "c3-08-p5",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "5ab",
+  "pair": 11,
+  "A": "c3-09-p2",
+  "B": "c3-14-p3",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "5ab",
+  "pair": 12,
+  "A": "c3-03-p2",
+  "B": "c3-03-p7",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "5ba",
+  "pair": 1,
+  "A": "c3-03-p7",
+  "B": "c3-03-p2",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "5ba",
+  "pair": 2,
+  "A": "c3-14-p3",
+  "B": "c3-09-p2",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "5ba",
+  "pair": 3,
+  "A": "c3-08-p5",
+  "B": "c3-05-p2",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "5ba",
+  "pair": 4,
+  "A": "c3-04-p7",
+  "B": "c3-02-p3",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "5ba",
+  "pair": 5,
+  "A": "c3-12-p8",
+  "B": "c3-04-p5",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "5ba",
+  "pair": 6,
+  "A": "c3-15-p7",
+  "B": "c3-04-p8",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "5ba",
+  "pair": 7,
+  "A": "c3-11-p8",
+  "B": "c3-04-p7",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "5ba",
+  "pair": 8,
+  "A": "c3-14-p1",
+  "B": "c3-02-p1",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "5ba",
+  "pair": 9,
+  "A": "c3-02-p8",
+  "B": "c3-02-p1",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "5ba",
+  "pair": 10,
+  "A": "c3-08-p5",
+  "B": "c3-02-p5",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "5ba",
+  "pair": 11,
+  "A": "c3-08-p5",
+  "B": "c3-02-p3",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "5ba",
+  "pair": 12,
+  "A": "c3-12-p4",
+  "B": "c3-09-p7",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "6ab",
+  "pair": 1,
+  "A": "c3-04-p1",
+  "B": "c3-15-p6",
+  "persona": "a student bartender"
+ },
+ {
+  "file": "6ab",
+  "pair": 2,
+  "A": "c3-02-p7",
+  "B": "c3-08-p1",
+  "persona": "a student bartender"
+ },
+ {
+  "file": "6ab",
+  "pair": 3,
+  "A": "c3-02-p3",
+  "B": "c3-07-p2",
+  "persona": "a student bartender"
+ },
+ {
+  "file": "6ab",
+  "pair": 4,
+  "A": "c3-07-p2",
+  "B": "c3-15-p6",
+  "persona": "a student bartender"
+ },
+ {
+  "file": "6ab",
+  "pair": 5,
+  "A": "c3-04-p1",
+  "B": "c3-15-p7",
+  "persona": "a student bartender"
+ },
+ {
+  "file": "6ab",
+  "pair": 6,
+  "A": "c3-08-p5",
+  "B": "c3-09-p7",
+  "persona": "a student bartender"
+ },
+ {
+  "file": "6ab",
+  "pair": 7,
+  "A": "c3-14-p3",
+  "B": "c3-15-p7",
+  "persona": "a student bartender"
+ },
+ {
+  "file": "6ab",
+  "pair": 8,
+  "A": "c3-03-p3",
+  "B": "c3-14-p4",
+  "persona": "a student bartender"
+ },
+ {
+  "file": "6ab",
+  "pair": 9,
+  "A": "c3-04-p8",
+  "B": "c3-12-p4",
+  "persona": "a student bartender"
+ },
+ {
+  "file": "6ab",
+  "pair": 10,
+  "A": "c3-04-p1",
+  "B": "c3-13-p1",
+  "persona": "a student bartender"
+ },
+ {
+  "file": "6ab",
+  "pair": 11,
+  "A": "c3-04-p5",
+  "B": "c3-04-p8",
+  "persona": "a student bartender"
+ },
+ {
+  "file": "6ab",
+  "pair": 12,
+  "A": "c3-07-p5",
+  "B": "c3-12-p8",
+  "persona": "a student bartender"
+ },
+ {
+  "file": "6ba",
+  "pair": 1,
+  "A": "c3-12-p8",
+  "B": "c3-07-p5",
+  "persona": "a student bartender"
+ },
+ {
+  "file": "6ba",
+  "pair": 2,
+  "A": "c3-04-p8",
+  "B": "c3-04-p5",
+  "persona": "a student bartender"
+ },
+ {
+  "file": "6ba",
+  "pair": 3,
+  "A": "c3-13-p1",
+  "B": "c3-04-p1",
+  "persona": "a student bartender"
+ },
+ {
+  "file": "6ba",
+  "pair": 4,
+  "A": "c3-12-p4",
+  "B": "c3-04-p8",
+  "persona": "a student bartender"
+ },
+ {
+  "file": "6ba",
+  "pair": 5,
+  "A": "c3-14-p4",
+  "B": "c3-03-p3",
+  "persona": "a student bartender"
+ },
+ {
+  "file": "6ba",
+  "pair": 6,
+  "A": "c3-15-p7",
+  "B": "c3-14-p3",
+  "persona": "a student bartender"
+ },
+ {
+  "file": "6ba",
+  "pair": 7,
+  "A": "c3-09-p7",
+  "B": "c3-08-p5",
+  "persona": "a student bartender"
+ },
+ {
+  "file": "6ba",
+  "pair": 8,
+  "A": "c3-15-p7",
+  "B": "c3-04-p1",
+  "persona": "a student bartender"
+ },
+ {
+  "file": "6ba",
+  "pair": 9,
+  "A": "c3-15-p6",
+  "B": "c3-07-p2",
+  "persona": "a student bartender"
+ },
+ {
+  "file": "6ba",
+  "pair": 10,
+  "A": "c3-07-p2",
+  "B": "c3-02-p3",
+  "persona": "a student bartender"
+ },
+ {
+  "file": "6ba",
+  "pair": 11,
+  "A": "c3-08-p1",
+  "B": "c3-02-p7",
+  "persona": "a student bartender"
+ },
+ {
+  "file": "6ba",
+  "pair": 12,
+  "A": "c3-15-p6",
+  "B": "c3-04-p1",
+  "persona": "a student bartender"
+ },
+ {
+  "file": "7ab",
+  "pair": 1,
+  "A": "c3-02-p8",
+  "B": "c3-07-p5",
+  "persona": "a nine-year-old at the playground"
+ },
+ {
+  "file": "7ab",
+  "pair": 2,
+  "A": "c3-09-p7",
+  "B": "c3-11-p2",
+  "persona": "a nine-year-old at the playground"
+ },
+ {
+  "file": "7ab",
+  "pair": 3,
+  "A": "c3-12-p6",
+  "B": "c3-14-p8",
+  "persona": "a nine-year-old at the playground"
+ },
+ {
+  "file": "7ab",
+  "pair": 4,
+  "A": "c3-04-p8",
+  "B": "c3-09-p7",
+  "persona": "a nine-year-old at the playground"
+ },
+ {
+  "file": "7ab",
+  "pair": 5,
+  "A": "c3-12-p6",
+  "B": "c3-15-p8",
+  "persona": "a nine-year-old at the playground"
+ },
+ {
+  "file": "7ab",
+  "pair": 6,
+  "A": "c3-09-p7",
+  "B": "c3-14-p4",
+  "persona": "a nine-year-old at the playground"
+ },
+ {
+  "file": "7ab",
+  "pair": 7,
+  "A": "c3-09-p2",
+  "B": "c3-15-p3",
+  "persona": "a nine-year-old at the playground"
+ },
+ {
+  "file": "7ab",
+  "pair": 8,
+  "A": "c3-08-p4",
+  "B": "c3-15-p6",
+  "persona": "a nine-year-old at the playground"
+ },
+ {
+  "file": "7ab",
+  "pair": 9,
+  "A": "c3-02-p1",
+  "B": "c3-05-p2",
+  "persona": "a nine-year-old at the playground"
+ },
+ {
+  "file": "7ab",
+  "pair": 10,
+  "A": "c3-12-p6",
+  "B": "c3-12-p8",
+  "persona": "a nine-year-old at the playground"
+ },
+ {
+  "file": "7ab",
+  "pair": 11,
+  "A": "c3-02-p5",
+  "B": "c3-08-p1",
+  "persona": "a nine-year-old at the playground"
+ },
+ {
+  "file": "7ab",
+  "pair": 12,
+  "A": "c3-04-p7",
+  "B": "c3-07-p5",
+  "persona": "a nine-year-old at the playground"
+ },
+ {
+  "file": "7ba",
+  "pair": 1,
+  "A": "c3-07-p5",
+  "B": "c3-04-p7",
+  "persona": "a nine-year-old at the playground"
+ },
+ {
+  "file": "7ba",
+  "pair": 2,
+  "A": "c3-08-p1",
+  "B": "c3-02-p5",
+  "persona": "a nine-year-old at the playground"
+ },
+ {
+  "file": "7ba",
+  "pair": 3,
+  "A": "c3-12-p8",
+  "B": "c3-12-p6",
+  "persona": "a nine-year-old at the playground"
+ },
+ {
+  "file": "7ba",
+  "pair": 4,
+  "A": "c3-05-p2",
+  "B": "c3-02-p1",
+  "persona": "a nine-year-old at the playground"
+ },
+ {
+  "file": "7ba",
+  "pair": 5,
+  "A": "c3-15-p6",
+  "B": "c3-08-p4",
+  "persona": "a nine-year-old at the playground"
+ },
+ {
+  "file": "7ba",
+  "pair": 6,
+  "A": "c3-15-p3",
+  "B": "c3-09-p2",
+  "persona": "a nine-year-old at the playground"
+ },
+ {
+  "file": "7ba",
+  "pair": 7,
+  "A": "c3-14-p4",
+  "B": "c3-09-p7",
+  "persona": "a nine-year-old at the playground"
+ },
+ {
+  "file": "7ba",
+  "pair": 8,
+  "A": "c3-15-p8",
+  "B": "c3-12-p6",
+  "persona": "a nine-year-old at the playground"
+ },
+ {
+  "file": "7ba",
+  "pair": 9,
+  "A": "c3-09-p7",
+  "B": "c3-04-p8",
+  "persona": "a nine-year-old at the playground"
+ },
+ {
+  "file": "7ba",
+  "pair": 10,
+  "A": "c3-14-p8",
+  "B": "c3-12-p6",
+  "persona": "a nine-year-old at the playground"
+ },
+ {
+  "file": "7ba",
+  "pair": 11,
+  "A": "c3-11-p2",
+  "B": "c3-09-p7",
+  "persona": "a nine-year-old at the playground"
+ },
+ {
+  "file": "7ba",
+  "pair": 12,
+  "A": "c3-07-p5",
+  "B": "c3-02-p8",
+  "persona": "a nine-year-old at the playground"
+ },
+ {
+  "file": "8ab",
+  "pair": 1,
+  "A": "c3-02-p8",
+  "B": "c3-09-p2",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "8ab",
+  "pair": 2,
+  "A": "c3-04-p1",
+  "B": "c3-08-p2",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "8ab",
+  "pair": 3,
+  "A": "c3-04-p8",
+  "B": "c3-12-p6",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "8ab",
+  "pair": 4,
+  "A": "c3-05-p5",
+  "B": "c3-07-p1",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "8ab",
+  "pair": 5,
+  "A": "c3-04-p7",
+  "B": "c3-07-p2",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "8ab",
+  "pair": 6,
+  "A": "c3-04-p1",
+  "B": "c3-04-p5",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "8ab",
+  "pair": 7,
+  "A": "c3-08-p1",
+  "B": "c3-14-p2",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "8ab",
+  "pair": 8,
+  "A": "c3-02-p7",
+  "B": "c3-15-p7",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "8ab",
+  "pair": 9,
+  "A": "c3-02-p7",
+  "B": "c3-15-p8",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "8ab",
+  "pair": 10,
+  "A": "c3-05-p2",
+  "B": "c3-14-p1",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "8ab",
+  "pair": 11,
+  "A": "c3-09-p2",
+  "B": "c3-11-p8",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "8ab",
+  "pair": 12,
+  "A": "c3-02-p3",
+  "B": "c3-04-p3",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "8ba",
+  "pair": 1,
+  "A": "c3-04-p3",
+  "B": "c3-02-p3",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "8ba",
+  "pair": 2,
+  "A": "c3-11-p8",
+  "B": "c3-09-p2",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "8ba",
+  "pair": 3,
+  "A": "c3-14-p1",
+  "B": "c3-05-p2",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "8ba",
+  "pair": 4,
+  "A": "c3-15-p8",
+  "B": "c3-02-p7",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "8ba",
+  "pair": 5,
+  "A": "c3-15-p7",
+  "B": "c3-02-p7",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "8ba",
+  "pair": 6,
+  "A": "c3-14-p2",
+  "B": "c3-08-p1",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "8ba",
+  "pair": 7,
+  "A": "c3-04-p5",
+  "B": "c3-04-p1",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "8ba",
+  "pair": 8,
+  "A": "c3-07-p2",
+  "B": "c3-04-p7",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "8ba",
+  "pair": 9,
+  "A": "c3-07-p1",
+  "B": "c3-05-p5",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "8ba",
+  "pair": 10,
+  "A": "c3-12-p6",
+  "B": "c3-04-p8",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "8ba",
+  "pair": 11,
+  "A": "c3-08-p2",
+  "B": "c3-04-p1",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "8ba",
+  "pair": 12,
+  "A": "c3-09-p2",
+  "B": "c3-02-p8",
+  "persona": "a primary-school teacher"
+ },
+ {
+  "file": "9ab",
+  "pair": 1,
+  "A": "c3-04-p3",
+  "B": "c3-15-p6",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "9ab",
+  "pair": 2,
+  "A": "c3-08-p2",
+  "B": "c3-13-p1",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "9ab",
+  "pair": 3,
+  "A": "c3-03-p7",
+  "B": "c3-05-p2",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "9ab",
+  "pair": 4,
+  "A": "c3-09-p7",
+  "B": "c3-14-p3",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "9ab",
+  "pair": 5,
+  "A": "c3-05-p5",
+  "B": "c3-15-p3",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "9ab",
+  "pair": 6,
+  "A": "c3-04-p5",
+  "B": "c3-07-p5",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "9ab",
+  "pair": 7,
+  "A": "c3-03-p3",
+  "B": "c3-15-p8",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "9ab",
+  "pair": 8,
+  "A": "c3-02-p7",
+  "B": "c3-11-p8",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "9ab",
+  "pair": 9,
+  "A": "c3-15-p3",
+  "B": "c3-15-p8",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "9ab",
+  "pair": 10,
+  "A": "c3-14-p3",
+  "B": "c3-15-p6",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "9ab",
+  "pair": 11,
+  "A": "c3-04-p1",
+  "B": "c3-04-p7",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "9ab",
+  "pair": 12,
+  "A": "c3-12-p4",
+  "B": "c3-15-p7",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "9ba",
+  "pair": 1,
+  "A": "c3-15-p7",
+  "B": "c3-12-p4",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "9ba",
+  "pair": 2,
+  "A": "c3-04-p7",
+  "B": "c3-04-p1",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "9ba",
+  "pair": 3,
+  "A": "c3-15-p6",
+  "B": "c3-14-p3",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "9ba",
+  "pair": 4,
+  "A": "c3-15-p8",
+  "B": "c3-15-p3",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "9ba",
+  "pair": 5,
+  "A": "c3-11-p8",
+  "B": "c3-02-p7",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "9ba",
+  "pair": 6,
+  "A": "c3-15-p8",
+  "B": "c3-03-p3",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "9ba",
+  "pair": 7,
+  "A": "c3-07-p5",
+  "B": "c3-04-p5",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "9ba",
+  "pair": 8,
+  "A": "c3-15-p3",
+  "B": "c3-05-p5",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "9ba",
+  "pair": 9,
+  "A": "c3-14-p3",
+  "B": "c3-09-p7",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "9ba",
+  "pair": 10,
+  "A": "c3-05-p2",
+  "B": "c3-03-p7",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "9ba",
+  "pair": 11,
+  "A": "c3-13-p1",
+  "B": "c3-08-p2",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "9ba",
+  "pair": 12,
+  "A": "c3-15-p6",
+  "B": "c3-04-p3",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "10ab",
+  "pair": 1,
+  "A": "c3-02-p1",
+  "B": "c3-11-p2",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "10ab",
+  "pair": 2,
+  "A": "c3-05-p5",
+  "B": "c3-08-p2",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "10ab",
+  "pair": 3,
+  "A": "c3-04-p5",
+  "B": "c3-07-p2",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "10ab",
+  "pair": 4,
+  "A": "c3-04-p3",
+  "B": "c3-08-p1",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "10ab",
+  "pair": 5,
+  "A": "c3-02-p5",
+  "B": "c3-14-p8",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "10ab",
+  "pair": 6,
+  "A": "c3-04-p1",
+  "B": "c3-04-p3",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "10ab",
+  "pair": 7,
+  "A": "c3-04-p7",
+  "B": "c3-11-p2",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "10ab",
+  "pair": 8,
+  "A": "c3-13-p1",
+  "B": "c3-15-p7",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "10ab",
+  "pair": 9,
+  "A": "c3-04-p8",
+  "B": "c3-12-p8",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "10ab",
+  "pair": 10,
+  "A": "c3-03-p3",
+  "B": "c3-14-p8",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "10ab",
+  "pair": 11,
+  "A": "c3-05-p2",
+  "B": "c3-08-p4",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "10ab",
+  "pair": 12,
+  "A": "c3-02-p8",
+  "B": "c3-11-p8",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "10ba",
+  "pair": 1,
+  "A": "c3-11-p8",
+  "B": "c3-02-p8",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "10ba",
+  "pair": 2,
+  "A": "c3-08-p4",
+  "B": "c3-05-p2",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "10ba",
+  "pair": 3,
+  "A": "c3-14-p8",
+  "B": "c3-03-p3",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "10ba",
+  "pair": 4,
+  "A": "c3-12-p8",
+  "B": "c3-04-p8",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "10ba",
+  "pair": 5,
+  "A": "c3-15-p7",
+  "B": "c3-13-p1",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "10ba",
+  "pair": 6,
+  "A": "c3-11-p2",
+  "B": "c3-04-p7",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "10ba",
+  "pair": 7,
+  "A": "c3-04-p3",
+  "B": "c3-04-p1",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "10ba",
+  "pair": 8,
+  "A": "c3-14-p8",
+  "B": "c3-02-p5",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "10ba",
+  "pair": 9,
+  "A": "c3-08-p1",
+  "B": "c3-04-p3",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "10ba",
+  "pair": 10,
+  "A": "c3-07-p2",
+  "B": "c3-04-p5",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "10ba",
+  "pair": 11,
+  "A": "c3-08-p2",
+  "B": "c3-05-p5",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "10ba",
+  "pair": 12,
+  "A": "c3-11-p2",
+  "B": "c3-02-p1",
+  "persona": "a beekeeper"
+ },
+ {
+  "file": "11ab",
+  "pair": 1,
+  "A": "c3-02-p5",
+  "B": "c3-09-p7",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "11ab",
+  "pair": 2,
+  "A": "c3-08-p4",
+  "B": "c3-11-p8",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "11ab",
+  "pair": 3,
+  "A": "c3-02-p8",
+  "B": "c3-04-p5",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "11ab",
+  "pair": 4,
+  "A": "c3-02-p3",
+  "B": "c3-12-p8",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "11ab",
+  "pair": 5,
+  "A": "c3-05-p2",
+  "B": "c3-15-p7",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "11ab",
+  "pair": 6,
+  "A": "c3-04-p7",
+  "B": "c3-13-p1",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "11ab",
+  "pair": 7,
+  "A": "c3-02-p3",
+  "B": "c3-03-p3",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "11ab",
+  "pair": 8,
+  "A": "c3-12-p4",
+  "B": "c3-15-p8",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "11ab",
+  "pair": 9,
+  "A": "c3-03-p3",
+  "B": "c3-04-p3",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "11ab",
+  "pair": 10,
+  "A": "c3-07-p1",
+  "B": "c3-14-p4",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "11ab",
+  "pair": 11,
+  "A": "c3-12-p4",
+  "B": "c3-13-p1",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "11ab",
+  "pair": 12,
+  "A": "c3-12-p4",
+  "B": "c3-14-p1",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "11ba",
+  "pair": 1,
+  "A": "c3-14-p1",
+  "B": "c3-12-p4",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "11ba",
+  "pair": 2,
+  "A": "c3-13-p1",
+  "B": "c3-12-p4",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "11ba",
+  "pair": 3,
+  "A": "c3-14-p4",
+  "B": "c3-07-p1",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "11ba",
+  "pair": 4,
+  "A": "c3-04-p3",
+  "B": "c3-03-p3",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "11ba",
+  "pair": 5,
+  "A": "c3-15-p8",
+  "B": "c3-12-p4",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "11ba",
+  "pair": 6,
+  "A": "c3-03-p3",
+  "B": "c3-02-p3",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "11ba",
+  "pair": 7,
+  "A": "c3-13-p1",
+  "B": "c3-04-p7",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "11ba",
+  "pair": 8,
+  "A": "c3-15-p7",
+  "B": "c3-05-p2",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "11ba",
+  "pair": 9,
+  "A": "c3-12-p8",
+  "B": "c3-02-p3",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "11ba",
+  "pair": 10,
+  "A": "c3-04-p5",
+  "B": "c3-02-p8",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "11ba",
+  "pair": 11,
+  "A": "c3-11-p8",
+  "B": "c3-08-p4",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "11ba",
+  "pair": 12,
+  "A": "c3-09-p7",
+  "B": "c3-02-p5",
+  "persona": "a museum guard"
+ },
+ {
+  "file": "12ab",
+  "pair": 1,
+  "A": "c3-09-p7",
+  "B": "c3-11-p8",
+  "persona": "a market fishmonger"
+ },
+ {
+  "file": "12ab",
+  "pair": 2,
+  "A": "c3-08-p5",
+  "B": "c3-09-p2",
+  "persona": "a market fishmonger"
+ },
+ {
+  "file": "12ab",
+  "pair": 3,
+  "A": "c3-14-p3",
+  "B": "c3-15-p3",
+  "persona": "a market fishmonger"
+ },
+ {
+  "file": "12ab",
+  "pair": 4,
+  "A": "c3-09-p2",
+  "B": "c3-14-p4",
+  "persona": "a market fishmonger"
+ },
+ {
+  "file": "12ab",
+  "pair": 5,
+  "A": "c3-03-p7",
+  "B": "c3-14-p8",
+  "persona": "a market fishmonger"
+ },
+ {
+  "file": "12ab",
+  "pair": 6,
+  "A": "c3-04-p5",
+  "B": "c3-08-p5",
+  "persona": "a market fishmonger"
+ },
+ {
+  "file": "12ab",
+  "pair": 7,
+  "A": "c3-07-p5",
+  "B": "c3-11-p8",
+  "persona": "a market fishmonger"
+ },
+ {
+  "file": "12ab",
+  "pair": 8,
+  "A": "c3-02-p1",
+  "B": "c3-09-p7",
+  "persona": "a market fishmonger"
+ },
+ {
+  "file": "12ab",
+  "pair": 9,
+  "A": "c3-02-p1",
+  "B": "c3-14-p8",
+  "persona": "a market fishmonger"
+ },
+ {
+  "file": "12ab",
+  "pair": 10,
+  "A": "c3-02-p1",
+  "B": "c3-05-p5",
+  "persona": "a market fishmonger"
+ },
+ {
+  "file": "12ab",
+  "pair": 11,
+  "A": "c3-02-p3",
+  "B": "c3-08-p1",
+  "persona": "a market fishmonger"
+ },
+ {
+  "file": "12ab",
+  "pair": 12,
+  "A": "c3-11-p2",
+  "B": "c3-11-p8",
+  "persona": "a market fishmonger"
+ },
+ {
+  "file": "12ba",
+  "pair": 1,
+  "A": "c3-11-p8",
+  "B": "c3-11-p2",
+  "persona": "a market fishmonger"
+ },
+ {
+  "file": "12ba",
+  "pair": 2,
+  "A": "c3-08-p1",
+  "B": "c3-02-p3",
+  "persona": "a market fishmonger"
+ },
+ {
+  "file": "12ba",
+  "pair": 3,
+  "A": "c3-05-p5",
+  "B": "c3-02-p1",
+  "persona": "a market fishmonger"
+ },
+ {
+  "file": "12ba",
+  "pair": 4,
+  "A": "c3-14-p8",
+  "B": "c3-02-p1",
+  "persona": "a market fishmonger"
+ },
+ {
+  "file": "12ba",
+  "pair": 5,
+  "A": "c3-09-p7",
+  "B": "c3-02-p1",
+  "persona": "a market fishmonger"
+ },
+ {
+  "file": "12ba",
+  "pair": 6,
+  "A": "c3-11-p8",
+  "B": "c3-07-p5",
+  "persona": "a market fishmonger"
+ },
+ {
+  "file": "12ba",
+  "pair": 7,
+  "A": "c3-08-p5",
+  "B": "c3-04-p5",
+  "persona": "a market fishmonger"
+ },
+ {
+  "file": "12ba",
+  "pair": 8,
+  "A": "c3-14-p8",
+  "B": "c3-03-p7",
+  "persona": "a market fishmonger"
+ },
+ {
+  "file": "12ba",
+  "pair": 9,
+  "A": "c3-14-p4",
+  "B": "c3-09-p2",
+  "persona": "a market fishmonger"
+ },
+ {
+  "file": "12ba",
+  "pair": 10,
+  "A": "c3-15-p3",
+  "B": "c3-14-p3",
+  "persona": "a market fishmonger"
+ },
+ {
+  "file": "12ba",
+  "pair": 11,
+  "A": "c3-09-p2",
+  "B": "c3-08-p5",
+  "persona": "a market fishmonger"
+ },
+ {
+  "file": "12ba",
+  "pair": 12,
+  "A": "c3-11-p8",
+  "B": "c3-09-p7",
+  "persona": "a market fishmonger"
+ },
+ {
+  "file": "13ab",
+  "pair": 1,
+  "A": "c3-02-p7",
+  "B": "c3-11-p2",
+  "persona": "a window cleaner"
+ },
+ {
+  "file": "13ab",
+  "pair": 2,
+  "A": "c3-03-p2",
+  "B": "c3-04-p5",
+  "persona": "a window cleaner"
+ },
+ {
+  "file": "13ab",
+  "pair": 3,
+  "A": "c3-08-p1",
+  "B": "c3-13-p1",
+  "persona": "a window cleaner"
+ },
+ {
+  "file": "13ab",
+  "pair": 4,
+  "A": "c3-02-p3",
+  "B": "c3-12-p6",
+  "persona": "a window cleaner"
+ },
+ {
+  "file": "13ab",
+  "pair": 5,
+  "A": "c3-13-p1",
+  "B": "c3-14-p8",
+  "persona": "a window cleaner"
+ },
+ {
+  "file": "13ab",
+  "pair": 6,
+  "A": "c3-14-p2",
+  "B": "c3-14-p4",
+  "persona": "a window cleaner"
+ },
+ {
+  "file": "13ab",
+  "pair": 7,
+  "A": "c3-11-p2",
+  "B": "c3-15-p6",
+  "persona": "a window cleaner"
+ },
+ {
+  "file": "13ab",
+  "pair": 8,
+  "A": "c3-03-p3",
+  "B": "c3-14-p1",
+  "persona": "a window cleaner"
+ },
+ {
+  "file": "13ab",
+  "pair": 9,
+  "A": "c3-07-p1",
+  "B": "c3-08-p2",
+  "persona": "a window cleaner"
+ },
+ {
+  "file": "13ab",
+  "pair": 10,
+  "A": "c3-02-p1",
+  "B": "c3-15-p7",
+  "persona": "a window cleaner"
+ },
+ {
+  "file": "13ab",
+  "pair": 11,
+  "A": "c3-02-p8",
+  "B": "c3-08-p5",
+  "persona": "a window cleaner"
+ },
+ {
+  "file": "13ab",
+  "pair": 12,
+  "A": "c3-08-p2",
+  "B": "c3-15-p8",
+  "persona": "a window cleaner"
+ },
+ {
+  "file": "13ba",
+  "pair": 1,
+  "A": "c3-15-p8",
+  "B": "c3-08-p2",
+  "persona": "a window cleaner"
+ },
+ {
+  "file": "13ba",
+  "pair": 2,
+  "A": "c3-08-p5",
+  "B": "c3-02-p8",
+  "persona": "a window cleaner"
+ },
+ {
+  "file": "13ba",
+  "pair": 3,
+  "A": "c3-15-p7",
+  "B": "c3-02-p1",
+  "persona": "a window cleaner"
+ },
+ {
+  "file": "13ba",
+  "pair": 4,
+  "A": "c3-08-p2",
+  "B": "c3-07-p1",
+  "persona": "a window cleaner"
+ },
+ {
+  "file": "13ba",
+  "pair": 5,
+  "A": "c3-14-p1",
+  "B": "c3-03-p3",
+  "persona": "a window cleaner"
+ },
+ {
+  "file": "13ba",
+  "pair": 6,
+  "A": "c3-15-p6",
+  "B": "c3-11-p2",
+  "persona": "a window cleaner"
+ },
+ {
+  "file": "13ba",
+  "pair": 7,
+  "A": "c3-14-p4",
+  "B": "c3-14-p2",
+  "persona": "a window cleaner"
+ },
+ {
+  "file": "13ba",
+  "pair": 8,
+  "A": "c3-14-p8",
+  "B": "c3-13-p1",
+  "persona": "a window cleaner"
+ },
+ {
+  "file": "13ba",
+  "pair": 9,
+  "A": "c3-12-p6",
+  "B": "c3-02-p3",
+  "persona": "a window cleaner"
+ },
+ {
+  "file": "13ba",
+  "pair": 10,
+  "A": "c3-13-p1",
+  "B": "c3-08-p1",
+  "persona": "a window cleaner"
+ },
+ {
+  "file": "13ba",
+  "pair": 11,
+  "A": "c3-04-p5",
+  "B": "c3-03-p2",
+  "persona": "a window cleaner"
+ },
+ {
+  "file": "13ba",
+  "pair": 12,
+  "A": "c3-11-p2",
+  "B": "c3-02-p7",
+  "persona": "a window cleaner"
+ },
+ {
+  "file": "14ab",
+  "pair": 1,
+  "A": "c3-04-p3",
+  "B": "c3-15-p8",
+  "persona": "a shepherd"
+ },
+ {
+  "file": "14ab",
+  "pair": 2,
+  "A": "c3-05-p2",
+  "B": "c3-07-p5",
+  "persona": "a shepherd"
+ },
+ {
+  "file": "14ab",
+  "pair": 3,
+  "A": "c3-03-p7",
+  "B": "c3-14-p3",
+  "persona": "a shepherd"
+ },
+ {
+  "file": "14ab",
+  "pair": 4,
+  "A": "c3-04-p5",
+  "B": "c3-05-p5",
+  "persona": "a shepherd"
+ },
+ {
+  "file": "14ab",
+  "pair": 5,
+  "A": "c3-08-p4",
+  "B": "c3-12-p6",
+  "persona": "a shepherd"
+ },
+ {
+  "file": "14ab",
+  "pair": 6,
+  "A": "c3-02-p8",
+  "B": "c3-03-p2",
+  "persona": "a shepherd"
+ },
+ {
+  "file": "14ab",
+  "pair": 7,
+  "A": "c3-08-p5",
+  "B": "c3-13-p1",
+  "persona": "a shepherd"
+ },
+ {
+  "file": "14ab",
+  "pair": 8,
+  "A": "c3-02-p7",
+  "B": "c3-04-p8",
+  "persona": "a shepherd"
+ },
+ {
+  "file": "14ab",
+  "pair": 9,
+  "A": "c3-08-p5",
+  "B": "c3-11-p8",
+  "persona": "a shepherd"
+ },
+ {
+  "file": "14ab",
+  "pair": 10,
+  "A": "c3-05-p2",
+  "B": "c3-12-p4",
+  "persona": "a shepherd"
+ },
+ {
+  "file": "14ab",
+  "pair": 11,
+  "A": "c3-05-p5",
+  "B": "c3-09-p7",
+  "persona": "a shepherd"
+ },
+ {
+  "file": "14ab",
+  "pair": 12,
+  "A": "c3-07-p1",
+  "B": "c3-07-p2",
+  "persona": "a shepherd"
+ },
+ {
+  "file": "14ba",
+  "pair": 1,
+  "A": "c3-07-p2",
+  "B": "c3-07-p1",
+  "persona": "a shepherd"
+ },
+ {
+  "file": "14ba",
+  "pair": 2,
+  "A": "c3-09-p7",
+  "B": "c3-05-p5",
+  "persona": "a shepherd"
+ },
+ {
+  "file": "14ba",
+  "pair": 3,
+  "A": "c3-12-p4",
+  "B": "c3-05-p2",
+  "persona": "a shepherd"
+ },
+ {
+  "file": "14ba",
+  "pair": 4,
+  "A": "c3-11-p8",
+  "B": "c3-08-p5",
+  "persona": "a shepherd"
+ },
+ {
+  "file": "14ba",
+  "pair": 5,
+  "A": "c3-04-p8",
+  "B": "c3-02-p7",
+  "persona": "a shepherd"
+ },
+ {
+  "file": "14ba",
+  "pair": 6,
+  "A": "c3-13-p1",
+  "B": "c3-08-p5",
+  "persona": "a shepherd"
+ },
+ {
+  "file": "14ba",
+  "pair": 7,
+  "A": "c3-03-p2",
+  "B": "c3-02-p8",
+  "persona": "a shepherd"
+ },
+ {
+  "file": "14ba",
+  "pair": 8,
+  "A": "c3-12-p6",
+  "B": "c3-08-p4",
+  "persona": "a shepherd"
+ },
+ {
+  "file": "14ba",
+  "pair": 9,
+  "A": "c3-05-p5",
+  "B": "c3-04-p5",
+  "persona": "a shepherd"
+ },
+ {
+  "file": "14ba",
+  "pair": 10,
+  "A": "c3-14-p3",
+  "B": "c3-03-p7",
+  "persona": "a shepherd"
+ },
+ {
+  "file": "14ba",
+  "pair": 11,
+  "A": "c3-07-p5",
+  "B": "c3-05-p2",
+  "persona": "a shepherd"
+ },
+ {
+  "file": "14ba",
+  "pair": 12,
+  "A": "c3-15-p8",
+  "B": "c3-04-p3",
+  "persona": "a shepherd"
+ },
+ {
+  "file": "15ab",
+  "pair": 1,
+  "A": "c3-04-p3",
+  "B": "c3-07-p8",
+  "persona": "a school cook"
+ },
+ {
+  "file": "15ab",
+  "pair": 2,
+  "A": "c3-04-p3",
+  "B": "c3-07-p5",
+  "persona": "a school cook"
+ },
+ {
+  "file": "15ab",
+  "pair": 3,
+  "A": "c3-05-p2",
+  "B": "c3-09-p2",
+  "persona": "a school cook"
+ },
+ {
+  "file": "15ab",
+  "pair": 4,
+  "A": "c3-03-p3",
+  "B": "c3-07-p1",
+  "persona": "a school cook"
+ },
+ {
+  "file": "15ab",
+  "pair": 5,
+  "A": "c3-03-p3",
+  "B": "c3-04-p7",
+  "persona": "a school cook"
+ },
+ {
+  "file": "15ab",
+  "pair": 6,
+  "A": "c3-11-p2",
+  "B": "c3-12-p4",
+  "persona": "a school cook"
+ },
+ {
+  "file": "15ab",
+  "pair": 7,
+  "A": "c3-04-p7",
+  "B": "c3-14-p4",
+  "persona": "a school cook"
+ },
+ {
+  "file": "15ab",
+  "pair": 8,
+  "A": "c3-04-p1",
+  "B": "c3-09-p7",
+  "persona": "a school cook"
+ },
+ {
+  "file": "15ab",
+  "pair": 9,
+  "A": "c3-02-p5",
+  "B": "c3-11-p2",
+  "persona": "a school cook"
+ },
+ {
+  "file": "15ab",
+  "pair": 10,
+  "A": "c3-07-p8",
+  "B": "c3-14-p8",
+  "persona": "a school cook"
+ },
+ {
+  "file": "15ab",
+  "pair": 11,
+  "A": "c3-07-p8",
+  "B": "c3-15-p6",
+  "persona": "a school cook"
+ },
+ {
+  "file": "15ab",
+  "pair": 12,
+  "A": "c3-07-p2",
+  "B": "c3-14-p8",
+  "persona": "a school cook"
+ },
+ {
+  "file": "15ba",
+  "pair": 1,
+  "A": "c3-14-p8",
+  "B": "c3-07-p2",
+  "persona": "a school cook"
+ },
+ {
+  "file": "15ba",
+  "pair": 2,
+  "A": "c3-15-p6",
+  "B": "c3-07-p8",
+  "persona": "a school cook"
+ },
+ {
+  "file": "15ba",
+  "pair": 3,
+  "A": "c3-14-p8",
+  "B": "c3-07-p8",
+  "persona": "a school cook"
+ },
+ {
+  "file": "15ba",
+  "pair": 4,
+  "A": "c3-11-p2",
+  "B": "c3-02-p5",
+  "persona": "a school cook"
+ },
+ {
+  "file": "15ba",
+  "pair": 5,
+  "A": "c3-09-p7",
+  "B": "c3-04-p1",
+  "persona": "a school cook"
+ },
+ {
+  "file": "15ba",
+  "pair": 6,
+  "A": "c3-14-p4",
+  "B": "c3-04-p7",
+  "persona": "a school cook"
+ },
+ {
+  "file": "15ba",
+  "pair": 7,
+  "A": "c3-12-p4",
+  "B": "c3-11-p2",
+  "persona": "a school cook"
+ },
+ {
+  "file": "15ba",
+  "pair": 8,
+  "A": "c3-04-p7",
+  "B": "c3-03-p3",
+  "persona": "a school cook"
+ },
+ {
+  "file": "15ba",
+  "pair": 9,
+  "A": "c3-07-p1",
+  "B": "c3-03-p3",
+  "persona": "a school cook"
+ },
+ {
+  "file": "15ba",
+  "pair": 10,
+  "A": "c3-09-p2",
+  "B": "c3-05-p2",
+  "persona": "a school cook"
+ },
+ {
+  "file": "15ba",
+  "pair": 11,
+  "A": "c3-07-p5",
+  "B": "c3-04-p3",
+  "persona": "a school cook"
+ },
+ {
+  "file": "15ba",
+  "pair": 12,
+  "A": "c3-07-p8",
+  "B": "c3-04-p3",
+  "persona": "a school cook"
+ },
+ {
+  "file": "16ab",
+  "pair": 1,
+  "A": "c3-02-p1",
+  "B": "c3-04-p1",
+  "persona": "a hospital porter"
+ },
+ {
+  "file": "16ab",
+  "pair": 2,
+  "A": "c3-03-p7",
+  "B": "c3-07-p5",
+  "persona": "a hospital porter"
+ },
+ {
+  "file": "16ab",
+  "pair": 3,
+  "A": "c3-04-p1",
+  "B": "c3-15-p3",
+  "persona": "a hospital porter"
+ },
+ {
+  "file": "16ab",
+  "pair": 4,
+  "A": "c3-14-p2",
+  "B": "c3-15-p3",
+  "persona": "a hospital porter"
+ },
+ {
+  "file": "16ab",
+  "pair": 5,
+  "A": "c3-04-p7",
+  "B": "c3-12-p6",
+  "persona": "a hospital porter"
+ },
+ {
+  "file": "16ab",
+  "pair": 6,
+  "A": "c3-02-p8",
+  "B": "c3-14-p3",
+  "persona": "a hospital porter"
+ },
+ {
+  "file": "16ab",
+  "pair": 7,
+  "A": "c3-09-p2",
+  "B": "c3-15-p7",
+  "persona": "a hospital porter"
+ },
+ {
+  "file": "16ab",
+  "pair": 8,
+  "A": "c3-13-p1",
+  "B": "c3-14-p1",
+  "persona": "a hospital porter"
+ },
+ {
+  "file": "16ab",
+  "pair": 9,
+  "A": "c3-04-p5",
+  "B": "c3-12-p6",
+  "persona": "a hospital porter"
+ },
+ {
+  "file": "16ab",
+  "pair": 10,
+  "A": "c3-07-p5",
+  "B": "c3-09-p7",
+  "persona": "a hospital porter"
+ },
+ {
+  "file": "16ab",
+  "pair": 11,
+  "A": "c3-07-p1",
+  "B": "c3-07-p8",
+  "persona": "a hospital porter"
+ },
+ {
+  "file": "16ab",
+  "pair": 12,
+  "A": "c3-14-p3",
+  "B": "c3-14-p4",
+  "persona": "a hospital porter"
+ },
+ {
+  "file": "16ba",
+  "pair": 1,
+  "A": "c3-14-p4",
+  "B": "c3-14-p3",
+  "persona": "a hospital porter"
+ },
+ {
+  "file": "16ba",
+  "pair": 2,
+  "A": "c3-07-p8",
+  "B": "c3-07-p1",
+  "persona": "a hospital porter"
+ },
+ {
+  "file": "16ba",
+  "pair": 3,
+  "A": "c3-09-p7",
+  "B": "c3-07-p5",
+  "persona": "a hospital porter"
+ },
+ {
+  "file": "16ba",
+  "pair": 4,
+  "A": "c3-12-p6",
+  "B": "c3-04-p5",
+  "persona": "a hospital porter"
+ },
+ {
+  "file": "16ba",
+  "pair": 5,
+  "A": "c3-14-p1",
+  "B": "c3-13-p1",
+  "persona": "a hospital porter"
+ },
+ {
+  "file": "16ba",
+  "pair": 6,
+  "A": "c3-15-p7",
+  "B": "c3-09-p2",
+  "persona": "a hospital porter"
+ },
+ {
+  "file": "16ba",
+  "pair": 7,
+  "A": "c3-14-p3",
+  "B": "c3-02-p8",
+  "persona": "a hospital porter"
+ },
+ {
+  "file": "16ba",
+  "pair": 8,
+  "A": "c3-12-p6",
+  "B": "c3-04-p7",
+  "persona": "a hospital porter"
+ },
+ {
+  "file": "16ba",
+  "pair": 9,
+  "A": "c3-15-p3",
+  "B": "c3-14-p2",
+  "persona": "a hospital porter"
+ },
+ {
+  "file": "16ba",
+  "pair": 10,
+  "A": "c3-15-p3",
+  "B": "c3-04-p1",
+  "persona": "a hospital porter"
+ },
+ {
+  "file": "16ba",
+  "pair": 11,
+  "A": "c3-07-p5",
+  "B": "c3-03-p7",
+  "persona": "a hospital porter"
+ },
+ {
+  "file": "16ba",
+  "pair": 12,
+  "A": "c3-04-p1",
+  "B": "c3-02-p1",
+  "persona": "a hospital porter"
+ },
+ {
+  "file": "17ab",
+  "pair": 1,
+  "A": "c3-02-p7",
+  "B": "c3-07-p2",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "17ab",
+  "pair": 2,
+  "A": "c3-02-p7",
+  "B": "c3-07-p1",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "17ab",
+  "pair": 3,
+  "A": "c3-04-p8",
+  "B": "c3-08-p4",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "17ab",
+  "pair": 4,
+  "A": "c3-02-p1",
+  "B": "c3-03-p2",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "17ab",
+  "pair": 5,
+  "A": "c3-07-p2",
+  "B": "c3-14-p4",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "17ab",
+  "pair": 6,
+  "A": "c3-07-p8",
+  "B": "c3-09-p2",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "17ab",
+  "pair": 7,
+  "A": "c3-07-p2",
+  "B": "c3-15-p3",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "17ab",
+  "pair": 8,
+  "A": "c3-05-p5",
+  "B": "c3-07-p8",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "17ab",
+  "pair": 9,
+  "A": "c3-03-p2",
+  "B": "c3-08-p4",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "17ab",
+  "pair": 10,
+  "A": "c3-08-p2",
+  "B": "c3-15-p3",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "17ab",
+  "pair": 11,
+  "A": "c3-02-p5",
+  "B": "c3-09-p2",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "17ab",
+  "pair": 12,
+  "A": "c3-02-p7",
+  "B": "c3-05-p2",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "17ba",
+  "pair": 1,
+  "A": "c3-05-p2",
+  "B": "c3-02-p7",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "17ba",
+  "pair": 2,
+  "A": "c3-09-p2",
+  "B": "c3-02-p5",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "17ba",
+  "pair": 3,
+  "A": "c3-15-p3",
+  "B": "c3-08-p2",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "17ba",
+  "pair": 4,
+  "A": "c3-08-p4",
+  "B": "c3-03-p2",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "17ba",
+  "pair": 5,
+  "A": "c3-07-p8",
+  "B": "c3-05-p5",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "17ba",
+  "pair": 6,
+  "A": "c3-15-p3",
+  "B": "c3-07-p2",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "17ba",
+  "pair": 7,
+  "A": "c3-09-p2",
+  "B": "c3-07-p8",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "17ba",
+  "pair": 8,
+  "A": "c3-14-p4",
+  "B": "c3-07-p2",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "17ba",
+  "pair": 9,
+  "A": "c3-03-p2",
+  "B": "c3-02-p1",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "17ba",
+  "pair": 10,
+  "A": "c3-08-p4",
+  "B": "c3-04-p8",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "17ba",
+  "pair": 11,
+  "A": "c3-07-p1",
+  "B": "c3-02-p7",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "17ba",
+  "pair": 12,
+  "A": "c3-07-p2",
+  "B": "c3-02-p7",
+  "persona": "a launderette owner"
+ },
+ {
+  "file": "18ab",
+  "pair": 1,
+  "A": "c3-08-p2",
+  "B": "c3-14-p3",
+  "persona": "a bus driver on a night route"
+ },
+ {
+  "file": "18ab",
+  "pair": 2,
+  "A": "c3-03-p7",
+  "B": "c3-12-p4",
+  "persona": "a bus driver on a night route"
+ },
+ {
+  "file": "18ab",
+  "pair": 3,
+  "A": "c3-04-p3",
+  "B": "c3-04-p8",
+  "persona": "a bus driver on a night route"
+ },
+ {
+  "file": "18ab",
+  "pair": 4,
+  "A": "c3-03-p7",
+  "B": "c3-04-p1",
+  "persona": "a bus driver on a night route"
+ },
+ {
+  "file": "18ba",
+  "pair": 1,
+  "A": "c3-04-p1",
+  "B": "c3-03-p7",
+  "persona": "a bus driver on a night route"
+ },
+ {
+  "file": "18ba",
+  "pair": 2,
+  "A": "c3-04-p8",
+  "B": "c3-04-p3",
+  "persona": "a bus driver on a night route"
+ },
+ {
+  "file": "18ba",
+  "pair": 3,
+  "A": "c3-12-p4",
+  "B": "c3-03-p7",
+  "persona": "a bus driver on a night route"
+ },
+ {
+  "file": "18ba",
+  "pair": 4,
+  "A": "c3-14-p3",
+  "B": "c3-08-p2",
+  "persona": "a bus driver on a night route"
+ }
+]

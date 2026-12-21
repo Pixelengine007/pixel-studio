@@ -108,7 +108,20 @@
   "fails": [
    "costume"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 8,
+   "wins": 6,
+   "agreed": 8,
+   "personas": [
+    "a hospital porter",
+    "a launderette owner",
+    "a museum guard",
+    "a school cook",
+    "an ice-cream van driver"
+   ],
+   "share": 0.75
+  }
  },
  "c3-01-p7": {
   "blind": "P007",
@@ -304,7 +317,21 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 10,
+   "wins": 2,
+   "agreed": 6,
+   "personas": [
+    "a beekeeper",
+    "a market fishmonger",
+    "a museum guard",
+    "a nine-year-old at the playground",
+    "a school cook",
+    "a window cleaner"
+   ],
+   "share": 0.2
+  }
  },
  "c3-15-p7": {
   "blind": "P016",
@@ -329,7 +356,23 @@
    }
   },
   "fails": [],
-  "verdict": "keep"
+  "verdict": "keep",
+  "comparison": {
+   "comparisons": 11,
+   "wins": 1,
+   "agreed": 6,
+   "personas": [
+    "a beekeeper",
+    "a carer in a nursing home",
+    "a hospital porter",
+    "a launderette owner",
+    "a museum guard",
+    "a primary-school teacher",
+    "a student bartender",
+    "a window cleaner"
+   ],
+   "share": 0.091
+  }
  },
  "c3-14-p6": {
   "blind": "P017",
@@ -411,7 +454,23 @@
    }
   },
   "fails": [],
-  "verdict": "keep"
+  "verdict": "keep",
+  "comparison": {
+   "comparisons": 12,
+   "wins": 5,
+   "agreed": 9,
+   "personas": [
+    "a beekeeper",
+    "a hospital porter",
+    "a launderette owner",
+    "a museum guard",
+    "a nine-year-old at the playground",
+    "a primary-school teacher",
+    "a school cook",
+    "an ice-cream van driver"
+   ],
+   "share": 0.417
+  }
  },
  "c3-14-p3": {
   "blind": "P020",
@@ -438,7 +497,23 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 11,
+   "wins": 1,
+   "agreed": 6,
+   "personas": [
+    "a bus driver on a night route",
+    "a hospital porter",
+    "a launderette owner",
+    "a market fishmonger",
+    "a primary-school teacher",
+    "a shepherd",
+    "a student bartender",
+    "an ice-cream van driver"
+   ],
+   "share": 0.091
+  }
  },
  "c3-03-p1": {
   "blind": "P022",
@@ -549,7 +624,23 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 11,
+   "wins": 7,
+   "agreed": 10,
+   "personas": [
+    "a beekeeper",
+    "a carer in a nursing home",
+    "a hospital porter",
+    "a museum guard",
+    "a nine-year-old at the playground",
+    "a primary-school teacher",
+    "a shepherd",
+    "a window cleaner"
+   ],
+   "share": 0.636
+  }
  },
  "c3-12-p4": {
   "blind": "P028",
@@ -574,7 +665,24 @@
    }
   },
   "fails": [],
-  "verdict": "keep"
+  "verdict": "keep",
+  "comparison": {
+   "comparisons": 12,
+   "wins": 1,
+   "agreed": 6,
+   "personas": [
+    "a beekeeper",
+    "a bus driver on a night route",
+    "a launderette owner",
+    "a museum guard",
+    "a primary-school teacher",
+    "a school cook",
+    "a shepherd",
+    "a student bartender",
+    "an ice-cream van driver"
+   ],
+   "share": 0.083
+  }
  },
  "c3-05-p1": {
   "blind": "P029",
@@ -627,7 +735,23 @@
    }
   },
   "fails": [],
-  "verdict": "keep"
+  "verdict": "keep",
+  "comparison": {
+   "comparisons": 9,
+   "wins": 7,
+   "agreed": 8,
+   "personas": [
+    "a bus driver on a night route",
+    "a carer in a nursing home",
+    "a hospital porter",
+    "a launderette owner",
+    "a market fishmonger",
+    "a primary-school teacher",
+    "a shepherd",
+    "an ice-cream van driver"
+   ],
+   "share": 0.778
+  }
  },
  "c3-11-p8": {
   "blind": "P031",
@@ -654,7 +778,21 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 11,
+   "wins": 5,
+   "agreed": 9,
+   "personas": [
+    "a beekeeper",
+    "a launderette owner",
+    "a market fishmonger",
+    "a museum guard",
+    "a primary-school teacher",
+    "a shepherd"
+   ],
+   "share": 0.455
+  }
  },
  "c3-10-p8": {
   "blind": "P032",
@@ -707,7 +845,22 @@
    }
   },
   "fails": [],
-  "verdict": "keep"
+  "verdict": "keep",
+  "comparison": {
+   "comparisons": 9,
+   "wins": 3,
+   "agreed": 4,
+   "personas": [
+    "a beekeeper",
+    "a market fishmonger",
+    "a museum guard",
+    "a nine-year-old at the playground",
+    "a primary-school teacher",
+    "a student bartender",
+    "a window cleaner"
+   ],
+   "share": 0.333
+  }
  },
  "c3-08-p2": {
   "blind": "P035",
@@ -732,7 +885,22 @@
    }
   },
   "fails": [],
-  "verdict": "keep"
+  "verdict": "keep",
+  "comparison": {
+   "comparisons": 11,
+   "wins": 3,
+   "agreed": 4,
+   "personas": [
+    "a beekeeper",
+    "a bus driver on a night route",
+    "a carer in a nursing home",
+    "a launderette owner",
+    "a primary-school teacher",
+    "a window cleaner",
+    "an ice-cream van driver"
+   ],
+   "share": 0.273
+  }
  },
  "c3-15-p3": {
   "blind": "P036",
@@ -757,7 +925,21 @@
    }
   },
   "fails": [],
-  "verdict": "keep"
+  "verdict": "keep",
+  "comparison": {
+   "comparisons": 10,
+   "wins": 2,
+   "agreed": 9,
+   "personas": [
+    "a carer in a nursing home",
+    "a hospital porter",
+    "a launderette owner",
+    "a market fishmonger",
+    "a museum guard",
+    "a nine-year-old at the playground"
+   ],
+   "share": 0.2
+  }
  },
  "c3-04-p1": {
   "blind": "P037",
@@ -784,7 +966,23 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 12,
+   "wins": 7,
+   "agreed": 7,
+   "personas": [
+    "a beekeeper",
+    "a bus driver on a night route",
+    "a carer in a nursing home",
+    "a hospital porter",
+    "a launderette owner",
+    "a primary-school teacher",
+    "a school cook",
+    "a student bartender"
+   ],
+   "share": 0.583
+  }
  },
  "c3-14-p7": {
   "blind": "P038",
@@ -896,7 +1094,23 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 12,
+   "wins": 5,
+   "agreed": 8,
+   "personas": [
+    "a beekeeper",
+    "a carer in a nursing home",
+    "a hospital porter",
+    "a nine-year-old at the playground",
+    "a primary-school teacher",
+    "a shepherd",
+    "a window cleaner",
+    "an ice-cream van driver"
+   ],
+   "share": 0.417
+  }
  },
  "c3-14-p2": {
   "blind": "P044",
@@ -923,7 +1137,21 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 8,
+   "wins": 1,
+   "agreed": 6,
+   "personas": [
+    "a beekeeper",
+    "a carer in a nursing home",
+    "a hospital porter",
+    "a museum guard",
+    "a primary-school teacher",
+    "a window cleaner"
+   ],
+   "share": 0.125
+  }
  },
  "c3-08-p4": {
   "blind": "P045",
@@ -950,7 +1178,21 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 9,
+   "wins": 2,
+   "agreed": 5,
+   "personas": [
+    "a beekeeper",
+    "a launderette owner",
+    "a museum guard",
+    "a nine-year-old at the playground",
+    "a shepherd",
+    "an ice-cream van driver"
+   ],
+   "share": 0.222
+  }
  },
  "c3-04-p8": {
   "blind": "P046",
@@ -977,7 +1219,24 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 11,
+   "wins": 5,
+   "agreed": 7,
+   "personas": [
+    "a beekeeper",
+    "a bus driver on a night route",
+    "a launderette owner",
+    "a museum guard",
+    "a nine-year-old at the playground",
+    "a primary-school teacher",
+    "a shepherd",
+    "a student bartender",
+    "an ice-cream van driver"
+   ],
+   "share": 0.455
+  }
  },
  "c3-12-p7": {
   "blind": "P049",
@@ -1143,7 +1402,23 @@
    }
   },
   "fails": [],
-  "verdict": "keep"
+  "verdict": "keep",
+  "comparison": {
+   "comparisons": 11,
+   "wins": 7,
+   "agreed": 8,
+   "personas": [
+    "a beekeeper",
+    "a carer in a nursing home",
+    "a launderette owner",
+    "a museum guard",
+    "a nine-year-old at the playground",
+    "a primary-school teacher",
+    "a school cook",
+    "a shepherd"
+   ],
+   "share": 0.636
+  }
  },
  "c3-02-p5": {
   "blind": "P056",
@@ -1170,7 +1445,23 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 10,
+   "wins": 2,
+   "agreed": 7,
+   "personas": [
+    "a beekeeper",
+    "a carer in a nursing home",
+    "a launderette owner",
+    "a museum guard",
+    "a nine-year-old at the playground",
+    "a primary-school teacher",
+    "a school cook",
+    "an ice-cream van driver"
+   ],
+   "share": 0.2
+  }
  },
  "c3-12-p1": {
   "blind": "P057",
@@ -1225,7 +1516,25 @@
   "fails": [
    "costume"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 11,
+   "wins": 7,
+   "agreed": 8,
+   "personas": [
+    "a beekeeper",
+    "a carer in a nursing home",
+    "a hospital porter",
+    "a launderette owner",
+    "a museum guard",
+    "a primary-school teacher",
+    "a school cook",
+    "a shepherd",
+    "a window cleaner",
+    "an ice-cream van driver"
+   ],
+   "share": 0.636
+  }
  },
  "c3-09-p3": {
   "blind": "P059",
@@ -1280,7 +1589,21 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 10,
+   "wins": 2,
+   "agreed": 8,
+   "personas": [
+    "a beekeeper",
+    "a launderette owner",
+    "a primary-school teacher",
+    "a shepherd",
+    "a student bartender",
+    "a window cleaner"
+   ],
+   "share": 0.2
+  }
  },
  "c3-12-p2": {
   "blind": "P061",
@@ -1335,7 +1658,21 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 9,
+   "wins": 1,
+   "agreed": 4,
+   "personas": [
+    "a beekeeper",
+    "a museum guard",
+    "a nine-year-old at the playground",
+    "a primary-school teacher",
+    "a student bartender",
+    "an ice-cream van driver"
+   ],
+   "share": 0.111
+  }
  },
  "c3-15-p5": {
   "blind": "P064",
@@ -1390,7 +1727,22 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 11,
+   "wins": 3,
+   "agreed": 6,
+   "personas": [
+    "a beekeeper",
+    "a carer in a nursing home",
+    "a launderette owner",
+    "a museum guard",
+    "a school cook",
+    "a student bartender",
+    "a window cleaner"
+   ],
+   "share": 0.273
+  }
  },
  "c3-07-p4": {
   "blind": "P069",
@@ -1445,7 +1797,25 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 11,
+   "wins": 2,
+   "agreed": 6,
+   "personas": [
+    "a beekeeper",
+    "a hospital porter",
+    "a launderette owner",
+    "a market fishmonger",
+    "a museum guard",
+    "a primary-school teacher",
+    "a shepherd",
+    "a student bartender",
+    "a window cleaner",
+    "an ice-cream van driver"
+   ],
+   "share": 0.182
+  }
  },
  "c3-07-p2": {
   "blind": "P072",
@@ -1470,7 +1840,22 @@
    }
   },
   "fails": [],
-  "verdict": "keep"
+  "verdict": "keep",
+  "comparison": {
+   "comparisons": 11,
+   "wins": 8,
+   "agreed": 10,
+   "personas": [
+    "a beekeeper",
+    "a launderette owner",
+    "a primary-school teacher",
+    "a school cook",
+    "a shepherd",
+    "a student bartender",
+    "an ice-cream van driver"
+   ],
+   "share": 0.727
+  }
  },
  "c3-03-p8": {
   "blind": "P073",
@@ -1525,7 +1910,24 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 9,
+   "wins": 1,
+   "agreed": 6,
+   "personas": [
+    "a beekeeper",
+    "a hospital porter",
+    "a launderette owner",
+    "a market fishmonger",
+    "a museum guard",
+    "a nine-year-old at the playground",
+    "a school cook",
+    "a student bartender",
+    "a window cleaner"
+   ],
+   "share": 0.111
+  }
  },
  "c3-08-p3": {
   "blind": "P077",
@@ -1608,7 +2010,22 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 12,
+   "wins": 7,
+   "agreed": 9,
+   "personas": [
+    "a carer in a nursing home",
+    "a market fishmonger",
+    "a museum guard",
+    "a primary-school teacher",
+    "a shepherd",
+    "a student bartender",
+    "a window cleaner"
+   ],
+   "share": 0.583
+  }
  },
  "c3-14-p1": {
   "blind": "P081",
@@ -1633,7 +2050,22 @@
    }
   },
   "fails": [],
-  "verdict": "keep"
+  "verdict": "keep",
+  "comparison": {
+   "comparisons": 9,
+   "wins": 1,
+   "agreed": 6,
+   "personas": [
+    "a beekeeper",
+    "a carer in a nursing home",
+    "a hospital porter",
+    "a museum guard",
+    "a primary-school teacher",
+    "a window cleaner",
+    "an ice-cream van driver"
+   ],
+   "share": 0.111
+  }
  },
  "c3-11-p4": {
   "blind": "P082",
@@ -1688,7 +2120,22 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 11,
+   "wins": 8,
+   "agreed": 10,
+   "personas": [
+    "a hospital porter",
+    "a launderette owner",
+    "a market fishmonger",
+    "a museum guard",
+    "a nine-year-old at the playground",
+    "a primary-school teacher",
+    "a school cook"
+   ],
+   "share": 0.727
+  }
  },
  "c3-09-p5": {
   "blind": "P084",
@@ -1743,7 +2190,23 @@
   "fails": [
    "costume"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 11,
+   "wins": 2,
+   "agreed": 4,
+   "personas": [
+    "a beekeeper",
+    "a carer in a nursing home",
+    "a launderette owner",
+    "a museum guard",
+    "a nine-year-old at the playground",
+    "a primary-school teacher",
+    "a shepherd",
+    "a window cleaner"
+   ],
+   "share": 0.182
+  }
  },
  "c3-09-p7": {
   "blind": "P086",
@@ -1770,7 +2233,24 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 12,
+   "wins": 2,
+   "agreed": 9,
+   "personas": [
+    "a hospital porter",
+    "a launderette owner",
+    "a market fishmonger",
+    "a museum guard",
+    "a nine-year-old at the playground",
+    "a primary-school teacher",
+    "a school cook",
+    "a shepherd",
+    "a student bartender"
+   ],
+   "share": 0.167
+  }
  },
  "c3-13-p6": {
   "blind": "P087",
@@ -1825,7 +2305,22 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 9,
+   "wins": 1,
+   "agreed": 3,
+   "personas": [
+    "a launderette owner",
+    "a museum guard",
+    "a nine-year-old at the playground",
+    "a school cook",
+    "a student bartender",
+    "a window cleaner",
+    "an ice-cream van driver"
+   ],
+   "share": 0.111
+  }
  },
  "c3-15-p1": {
   "blind": "P090",
@@ -1908,7 +2403,22 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 10,
+   "wins": 7,
+   "agreed": 8,
+   "personas": [
+    "a beekeeper",
+    "a carer in a nursing home",
+    "a launderette owner",
+    "a market fishmonger",
+    "a museum guard",
+    "a primary-school teacher",
+    "a shepherd"
+   ],
+   "share": 0.7
+  }
  },
  "c3-08-p6": {
   "blind": "P093",
@@ -1989,7 +2499,24 @@
    }
   },
   "fails": [],
-  "verdict": "keep"
+  "verdict": "keep",
+  "comparison": {
+   "comparisons": 11,
+   "wins": 5,
+   "agreed": 9,
+   "personas": [
+    "a carer in a nursing home",
+    "a hospital porter",
+    "a launderette owner",
+    "a market fishmonger",
+    "a nine-year-old at the playground",
+    "a school cook",
+    "a shepherd",
+    "a student bartender",
+    "an ice-cream van driver"
+   ],
+   "share": 0.455
+  }
  },
  "c3-02-p3": {
   "blind": "P096",
@@ -2016,7 +2543,21 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 11,
+   "wins": 0,
+   "agreed": 11,
+   "personas": [
+    "a market fishmonger",
+    "a museum guard",
+    "a primary-school teacher",
+    "a student bartender",
+    "a window cleaner",
+    "an ice-cream van driver"
+   ],
+   "share": 0.0
+  }
  },
  "c3-03-p6": {
   "blind": "P097",
@@ -2072,7 +2613,21 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 8,
+   "wins": 4,
+   "agreed": 7,
+   "personas": [
+    "a beekeeper",
+    "a launderette owner",
+    "a primary-school teacher",
+    "a shepherd",
+    "a window cleaner",
+    "an ice-cream van driver"
+   ],
+   "share": 0.5
+  }
  },
  "c3-09-p4": {
   "blind": "P101",
@@ -2153,7 +2708,23 @@
    }
   },
   "fails": [],
-  "verdict": "keep"
+  "verdict": "keep",
+  "comparison": {
+   "comparisons": 11,
+   "wins": 2,
+   "agreed": 6,
+   "personas": [
+    "a beekeeper",
+    "a hospital porter",
+    "a launderette owner",
+    "a market fishmonger",
+    "a museum guard",
+    "a nine-year-old at the playground",
+    "a primary-school teacher",
+    "a window cleaner"
+   ],
+   "share": 0.182
+  }
  },
  "c3-11-p3": {
   "blind": "P104",
@@ -2292,7 +2863,23 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 10,
+   "wins": 2,
+   "agreed": 4,
+   "personas": [
+    "a beekeeper",
+    "a carer in a nursing home",
+    "a hospital porter",
+    "a launderette owner",
+    "a museum guard",
+    "a shepherd",
+    "a student bartender",
+    "a window cleaner"
+   ],
+   "share": 0.2
+  }
  },
  "c3-14-p8": {
   "blind": "P111",
@@ -2317,7 +2904,22 @@
    }
   },
   "fails": [],
-  "verdict": "keep"
+  "verdict": "keep",
+  "comparison": {
+   "comparisons": 11,
+   "wins": 0,
+   "agreed": 7,
+   "personas": [
+    "a beekeeper",
+    "a carer in a nursing home",
+    "a market fishmonger",
+    "a nine-year-old at the playground",
+    "a school cook",
+    "a window cleaner",
+    "an ice-cream van driver"
+   ],
+   "share": 0.0
+  }
  },
  "c3-04-p6": {
   "blind": "P112",
@@ -2400,7 +3002,22 @@
   "fails": [
    "one_winning_move"
   ],
-  "verdict": "keep, risk passed on"
+  "verdict": "keep, risk passed on",
+  "comparison": {
+   "comparisons": 10,
+   "wins": 2,
+   "agreed": 4,
+   "personas": [
+    "a beekeeper",
+    "a bus driver on a night route",
+    "a launderette owner",
+    "a museum guard",
+    "a primary-school teacher",
+    "a school cook",
+    "a shepherd"
+   ],
+   "share": 0.2
+  }
  },
  "c3-08-p7": {
   "blind": "P115",
