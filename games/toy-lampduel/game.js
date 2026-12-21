@@ -1,3 +1,4 @@
+// VERSION 2: a half-size shadow is caught (takes x1.6, deals x0.5 to small or giant), small on giant x1.8, shifter starts giant.
 // Lamp Duel (toy, cycle 3). Two shadows fight on a wall; whoever stands nearer the lamp casts the giant.
 // You drag your fighter on the floor strip: left and right is along the wall, up toward the lamp makes the shadow huge, slow and
 // heavy, back makes it small, quick and hard to hit. You strike when you let go. The foe is a bot with its own temperament and timing.
@@ -26,6 +27,10 @@
   const DMG = (n) => 5 + 7 * n;
   const UNDER = 0.55;                           // a giant's blow goes over a small shadow that has slipped in close (this share of the reach)
   const ducks = (an, dn) => an > 0.6 && dn < 0.35;      // a high blow (aimed at someone outside) goes over a small shadow that slips in after
+  // the half shadow (neither small nor giant) is the wrong size against either: it is caught square and its own blows glance off
+  const HALF = (n) => n >= 0.35 && n <= 0.65;
+  const CAUGHT = 1.6, GLANCE = 0.5, UNDERCUT = 1.8;      // taken by a half shadow; dealt by one; a small shadow's blow on a giant
+  const match = (an, dn) => (HALF(an) && HALF(dn) ? 1 : HALF(dn) ? CAUGHT : HALF(an) ? GLANCE : an < 0.35 && dn > 0.65 ? UNDERCUT : 1);
   const SHOVE = (n) => 3 + 30 * n;
   const STAG = (n) => 0.10 + 0.25 * n;
   const ny = (n) => SY1 - n * (SY1 - SY0);
@@ -61,7 +66,7 @@
     // the foe: a temperament and a pace drawn from the seed; none of it is shown
     const tp = Math.floor(r() * 4) % 4;
     if (tp === 0) G.f[1].hp = G.f[1].max = HEAVY;      // the brawler is a heavyweight: giant against giant it outlasts you
-    G.ai = { tp, name: TEMPER[tp], react: rnd(0.16, 0.34), skill: rnd(0.3, 0.65), aggr: rnd(0.7, 1.5), think: rnd(0.3, 1.0), tmin: rnd(0.05, 0.08), tmax: rnd(0.1, 0.16), shiftAt: 0, jit: 0, dodgeUntil: 0, dodgeX: 0, wantX: G.f[1].wb, wantN: [0.95, 0.12, 0.5, 0.95][tp], strike: false,
+    G.ai = { tp, name: TEMPER[tp], react: rnd(0.16, 0.34), skill: rnd(0.3, 0.65), aggr: rnd(0.7, 1.5), think: rnd(0.3, 1.0), tmin: rnd(0.05, 0.08), tmax: rnd(0.1, 0.16), shiftAt: 0, jit: 0, dodgeUntil: 0, dodgeX: 0, wantX: G.f[1].wb, wantN: [0.95, 0.12, 0.95, 0.95][tp], strike: false,
       flip: rnd(1, 3), rush: 0, lastDmg: 0, dodged: -1, atk: 0, lastAtkSeen: 0, hesitate: rnd(0.4, 2.4) };
     G.hist = [];
     return G;
@@ -78,10 +83,10 @@
     S.sfx(n > 0.6 ? 'ld_swingbig' : 'ld_swing', 1.3 - n * 0.5);
   }
   function hurt(G, d, a, dmg, shove, stag, dirFrom) {
-    const armor = d.st === 'wind' && d.L && d.L.n > 0.6 && a.L.n < 0.4;      // a winding giant does not flinch at a small blow
+    const armor = d.st === 'wind' && d.L && d.L.n > 0.6 && a.L.n <= 0.65;      // a winding giant does not flinch at a small or half blow
     const inside = a.L.n < 0.4 && d.n > 0.6;
     const mult = d.st === 'recover' && d.open ? (inside ? 2.2 : 1.5) : 1;
-    const real = dmg * mult;
+    const real = dmg * mult * match(a.L.n, d.n);
     d.hp -= real; a.dmgDone += real; a.nHit++; d.flash = 0.25; G.ai.lastDmg = G.t;
     if (!armor && d.st !== 'strike') { d.st = 'hurt'; d.t = 0; d.hurtDur = stag * mult; d.L = null; }
     d.wb = clamp(d.wb + dirFrom * shove, FX0 + HW(d.n), FX1 - HW(d.n)); d.inv = 0.22;

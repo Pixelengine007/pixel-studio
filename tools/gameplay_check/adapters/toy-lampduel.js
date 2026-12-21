@@ -5,8 +5,9 @@
 // SCORE: the game's own status().score (damage dealt + half the health left + 50 for a win; it is 0 until the duel is over).
 // RISKY OPTION: the stance. "giant" (near the lamp) is risky: its blows do up to more than twice the damage and reach further, but the
 //   body is a far bigger, slower target with a long wind-up. "small" (far from the lamp) is safe: quick and hard to hit, weak blows.
-//   "mid" (half-way) is a third, not risky option, added after the first smoke run: the strong bot first chose only between giant and
-//   small and won less often than the calm bot (20 against 30 of 30), which stands half-way; a careful player can stand there too.
+//   "mid" (half-way) is a third, not risky option. Game VERSION 2 punishes the half stance, so the strong bot takes the stance that
+//   answers the foe's size (small against a giant, giant against a small one) and values mid lowest. The calm bot (half size) is
+//   unchanged.
 // MOVE KINDS: giant, mid, small (which stance to take); strike (let go), hold (keep the finger down with the foe in reach);
 //   dodge (move out of or under a blow seen coming), stay (stand and take it, or trade). Detail: what the foe was doing.
 // WHAT BOTS READ: the game's own observation of what is drawn: the two shadows from each lamp (place, size, pose), the health bars,
@@ -72,15 +73,15 @@
     const open = fo.st === 'hurt' || (fo.st === 'recover' && fo.open);
     const what = fo.st === 'recover' && fo.open ? 'missed' : fo.st;
 
-    // 1. the stance: the middle of the floor is the careful one; the next best is the answer to the foe's size (small against a
-    // giant, giant against a small one), or small when well ahead near the bell
-    if (fo.n > 0.62) m.foeBig = true; else if (fo.n < 0.48 || m.foeBig === undefined) m.foeBig = fo.n > 0.55;
+    // 1. the stance: the answer to the foe's size (small ducks a giant and hits it harder, a giant catches a small or half one);
+    // small when well ahead near the bell. Half size is the wrong size against either. While the foe is between sizes, keep the last reading.
+    if (fo.n > 0.62) m.foeBig = true; else if (fo.n < 0.38 || m.foeBig === undefined) m.foeBig = fo.n > 0.5;
     const lateAhead = V.t > 70 && me.hp - fo.hp > 15;
-    const counterBig = !m.foeBig && !lateAhead, vs = 'foe-' + (m.foeBig ? 'giant' : 'small');
+    const wantBig = !m.foeBig && !lateAhead, vs = 'foe-' + (m.foeBig ? 'giant' : 'small');
     const stance = choose(ctx, 'stance', [
-      { label: 'mid:' + vs, value: 1, risky: false, n: 0.5 },
-      { label: 'giant:' + vs, value: counterBig ? 0.5 : 0, risky: true, n: 1 },
-      { label: 'small:' + vs, value: counterBig ? 0 : 0.5, risky: false, n: 0 },
+      { label: 'giant:' + vs, value: wantBig ? 1 : 0.5, risky: true, n: 1 },
+      { label: 'small:' + vs, value: wantBig ? 0.5 : 1, risky: false, n: 0 },
+      { label: 'mid:' + vs, value: 0, risky: false, n: 0.5 },
     ]);
     const n = stance.n, big = n > 0.7, mid = n === 0.5;
 
@@ -91,9 +92,8 @@
       for (const a of two ? fo.wx : [fo.wx[0]]) for (const d of two ? me.wx : [me.wx[0]]) if (zoneHits(a, fo.dir, fo.reach, d, me.hw, low)) hit = true;
       if (hit) {
         m.seen = fo.id;
-        // at half size standing and hitting back pays; a giant or a small shadow gets out of the way, unless my quick small blow
-        // lands well before a slow giant's one and it is one I cannot walk out of
-        const trade = (me.n > 0.35 && me.n < 0.65) || me.st === 'idle' && me.calm >= BREATH && me.n < 0.3 && fo.n > 0.75 && zoneHits(mx, dir, REACH(me.n), fx, fo.hw) && Math.abs(fx - mx) < 40;
+        // standing pays only when my quick small blow lands well before a slow giant's one, and it is one I cannot walk out of
+        const trade = me.st === 'idle' && me.calm >= BREATH && me.n < 0.3 && fo.n > 0.75 && zoneHits(mx, dir, REACH(me.n), fx, fo.hw) && Math.abs(fx - mx) < 40;
         const x = dodgeTo(fx, fo.dir, fo.reach, me.hw, mx, low);
         const d = choose(ctx, 'dodge' + fo.id, [
           { label: 'dodge:' + (x < mx ? 'left' : 'right'), value: trade ? 0 : 1, x },
@@ -118,7 +118,8 @@
     const reach = REACH(me.n);
     let inReach = false;
     for (const a of two ? me.wx : [mx]) for (const d of two ? fo.wx : [fx]) if (zoneHits(a, dir, reach, d, fo.hw)) inReach = true;
-    if (me.st === 'idle' && inReach && Math.abs(me.n - n) < 0.3) {
+    // (not while still changing size: a half shadow's blow glances off)
+    if (me.st === 'idle' && inReach && Math.abs(me.n - n) < 0.3 && (mid || me.n < 0.35 || me.n > 0.65)) {
       const rushed = me.calm < BREATH;
       const slips = ducks(me.n, fo.n) && Math.abs(fx - mx) >= reach * UNDER && !busy;      // a high blow that a small shadow goes under
       let good = !slips && (!rushed || (open && WIND(me.n) < 0.35));
