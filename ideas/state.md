@@ -1,6 +1,6 @@
 # Idea loop: state
 
-**PAUSED by Thomas (14 Dec 2026, 16:05, "pause").** Do nothing until he says to continue.
+**Resumed by Thomas (21 Dec 2026, 18:03, "go on").**
 
 **Fun test added (21 Dec, on Thomas's "make up a test that can look if a game is fun", no human data):**
 design by a blind fresh context from published research in `setup/fun-test/design.md`, implementation

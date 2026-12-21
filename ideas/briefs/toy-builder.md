@@ -26,6 +26,11 @@ test it later; you do not judge it, and you never write "fun" about it.
 - Call `Studio.registerApi({ observe, status, reset, policies: { intended } })`. `status()` returns at least
   `{ over, won, score }` and the escalation stage as `step` (0 at the start). `reset(seed)` starts a fresh round. `observe()`
   returns what a player can see on screen, nothing hidden. `policies.intended` plays the game sensibly from `observe()`.
+- Two structures from the studio's fun test (`ideas/setup/fun-test/design.md`; research says fun games have
+  them and chores lack them): the game state or score must be able to FALL and RECOVER within a round (a
+  setback the player can claw back, not only one-way accumulation), and the pressure must come from something
+  that ACTS with its own variable timing (a hunter, a rival, a thing that chooses) — a countdown alone, however
+  dressed, is not opposition. When the player does nothing, when and how the round ends should differ by seed.
 - Design it so the decision matters: a choice between options with different outcomes every few seconds; difficulty that
   rises by adding new elements or rules, not only speed; a riskier option worth more; rounds that differ with the seed; no
   single move or rhythm that always works. If the skeptic passed on a risk, design against that risk first.

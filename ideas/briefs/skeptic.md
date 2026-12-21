@@ -12,6 +12,11 @@ web check found. You did not write it and know nothing about who did. Try to mak
    - **Costume:** is the difference from the closest game found in the rules, or only in the look? (pass = in the rules)
    - **Clip:** can the clip moment be understood with no text and no sound? (pass = yes)
 
+Weigh the chore signature in your case_against and in the one-winning-move question: the studio's fun test
+(from published research) found that a game whose score only accumulates one way, under pressure that is only a
+countdown, reads as a chore and usually has one best plan. A pitch whose state can fall and be won back, and
+whose threat acts with its own timing instead of a clock, deserves that noted in its favour; name it either way.
+
 Judge the pitch as written. Do not give a score and do not say whether it is fun.
 
 Write one JSON object, and nothing else, to the output file you are given:
