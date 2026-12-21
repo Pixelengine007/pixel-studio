@@ -1720,3 +1720,12 @@ First game: Pie Fight (#150): intended wins 3 of 6, reaching round 5 every run; 
   - On 13 Dec at 15:08 Claude wrote "hours per game" and "a look round per game". The 8 games were then built at about 25 minutes each, without look rounds. That drift is what to fix; the count stays.
 - **Rough cost of the proposed method:** two to three hours per finished game (the loop passed 2 of its 6 toys, so about three toys per finished game), a few hundred hours of sessions for the 100. A guess, to be replaced by the measured pace after the first five.
 - **Sources:** creative log part 2 (entries of 13 Dec 01:24 and 15:08), `ideas/setup/fantasy-test.md`, `ideas/state.md`, `clips/reels.csv` (header only).
+
+## 2026-12-21 (17:42) — Thomas: no human data; invent a test that can look if a game is fun
+- His words: "no you shoudnt include human data, u should be make up a test than can look if a game is fun or not".
+- Taken to mean: do NOT recalibrate the gameplay check against his verdicts (the plan I proposed at 17:39 is
+  dropped); instead design a fun test from first principles and published research, with measures and thresholds
+  written BEFORE any studio build is scored, and no tuning toward any build afterwards. The existing parts 1-4
+  stay as they are. His two verdicts of 17:39 stay logged as facts but steer nothing.
+- Critical note said to him: such a test can measure correlates of fun (tension, drama, active threat), never
+  fun itself; the audience numbers from posted reels remain the only true test the plan ever named.

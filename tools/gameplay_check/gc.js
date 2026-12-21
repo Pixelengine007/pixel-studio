@@ -83,20 +83,29 @@
     A.reset(seed, ctx);
     let maxStep = A.step(), f = 0;
     const cap = o.maxFrames || A.maxFrames;
+    const timeline = [];  // one sample a second: every numeric field of status()
+    const sample = () => {
+      const st = A.status(), row = { f };
+      for (const k in st) if (typeof st[k] === 'number' && isFinite(st[k])) row[k] = st[k];
+      row.score = A.score();
+      timeline.push(row);
+    };
     while (f < cap) {
       const st = A.status();
       if (st.over) break;
+      if (f % 60 === 0) sample();
       ctx.frame = f;
       const inp = A.input(A.view(), ctx) || { down: false };
       S.setInput(inp); S.step(1); f++;
       const s = A.step(); if (s > maxStep) maxStep = s;
     }
+    sample();
     const st = A.status();
     return {
       bot, seed, frames: f, timedOut: !st.over, won: !!st.won, over: !!st.over,
       score: A.score(), reached: maxStep, failedAt: st.over && !st.won ? A.step() : null,
       survived: A.survived ? !!A.survived(st) : !!st.won,
-      moves: rec.moves, marks: rec.marks, extra: A.extra ? A.extra() : null,
+      moves: rec.moves, marks: rec.marks, extra: A.extra ? A.extra() : null, timeline,
     };
   }
 
