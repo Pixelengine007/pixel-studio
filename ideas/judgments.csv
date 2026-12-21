@@ -2616,3 +2616,7 @@ cycle,id,check,test,result,measure,reason
 3,toy-teadance,gameplay part 1,skill_shows,FAIL,"strong 134.6, noisy 133.6, random 131.7 (1.01, 1.01; need 2.0)","random structured pairing wins 177 of 200: any pair works, the decision barely matters"
 3,toy-teadance,gameplay part 1,no_simple_plan_wins,FAIL,calm 134.9 and atOnce 135.8 above noisy 133.6,
 3,toy-teadance,gameplay part 1,verdict,FAIL round 1,,"one fix aimed at skill_shows/no_simple_plan_wins, then kill on a second fail"
+3,toy-lampduel,gameplay part 1,skill_shows,pass,"strong 190.7 / noisy 150.4 / random 42.3 (1.27, 3.56)",
+3,toy-lampduel,gameplay part 1,no_simple_plan_wins,FAIL,"calm 190.3 wins 200/200, above noisy 150.4","stand at mid distance, strike in reach, never dodge or change stance beats everything; the stance game is unnecessary"
+3,toy-lampduel,gameplay part 1,risk_pays,warn,greedy 179.6 surv 0.68 vs safe 190.7 surv 1.00,the giant stance is a pure loss for the strong player
+3,toy-lampduel,gameplay part 1,verdict,FAIL round 1,,"one fix: mid stance must be punishable, then kill on second fail"
