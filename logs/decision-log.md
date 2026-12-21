@@ -1771,3 +1771,26 @@ First game: Pie Fight (#150): intended wins 3 of 6, reaching round 5 every run; 
 - Two bot-independent findings stand: no studio game has seesaw scoring (M2 = 0 everywhere), and the only build
   where pressure comes from a hunter with variable timing instead of a clock (M4) is Night Train toy 2.
 - Adopted for the loop's resume: part 5 as a report; M2 and M4 as design requirements for new toys.
+
+## 2026-12-21 18:01 — Invented Worlds: no time in the plan, and fun is part of the plan (Thomas)
+- **His words:** "1, i dont want time in the plan, include in the plan to amke te games more fun". The "1" is point 1 of the proposal of 17:46, "about an hour per game".
+- **Decisions (his):**
+  - The plan holds no time: no hours per game, no totals, no pace. Reason: not stated.
+  - The plan says how the games are made more fun. Reason: not stated.
+- **What changed:**
+  - The plan is now a file: `arcade/worlds/PLAN.md` (project doc `claude/2026-12-21-invented-worlds-plan.md`). It replaces the method list of 17:46. It is proposed, not approved: the build restarts only on his word.
+  - Time is out: steps run in order, and a step is done when its test is met. The README's "Per game" heading lost its hours.
+  - A fun list of five points is part of what "built" means. It still rests on this series' own record only: the list's `clip` and `feel` fields, the series' bar (`arcade/STANDARD.md`), the three improve rounds and the measurements.
+- **The fun list, in short:**
+  1. The promised moment (the list's `clip` field) is the heart of the game, and the rules never only punish it.
+  2. The game delivers the feel the list promises. For 70 of the 100 that is "Funny": every loss is a small scene, and every character reacts.
+  3. The daring way pays: a named reward for a near miss and for a perfect.
+  4. It pushes back in an arc: the difficulty target, and one new demand per level.
+  5. Every run makes its own moments, and three stars ask for three ways of playing.
+- **Measured for point 1** (21 Dec, 3 runs or seeds per level):
+  - Rocking Chair Pilot (promised: "a rocking chair flipping in mid-air"): the computer player loses no life on any of the five flights, so the chair never flips.
+  - Frog Spell (promised: "the king turning into a frog"): the computer player loses no life on any of the five dances, so the king is never hit.
+  - China Shop (promised: "china smashing around an empty space"): the computer player breaks 0 pieces on days 1 and 4, 1 on days 2 and 5, and 11 to 20 on day 3. A 0.4 s test player also breaks 0 on days 1 and 4.
+  - So in 3 of the 8, good play, and with it the start screen that plays the game, never shows the moment the idea promises.
+- **Said to him:** each test checks that something is in the game, not that people enjoy it.
+- **Sources:** `arcade/worlds/worlds.json`, `arcade/worlds/README.md`, `arcade/STANDARD.md`, and the measurement above (`tools/` test players on the games as published).

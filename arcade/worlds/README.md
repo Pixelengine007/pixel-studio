@@ -22,7 +22,9 @@ The first arcade's games were put beside Floor Thirteen. Their figures are about
 - **A look round per game.** `arcade/worlds/frames.py <slug> <secs> [--level N]` takes frames of the intended player in clip mode, plus a sheet. Frames are compared with Floor Thirteen and Flock, faults are fixed, and the frames are taken again.
 - **A quick web check per idea.** If a polished phone version exists, the idea gets a twist or is skipped, and Thomas is told.
 
-## Per game (about 1–2 hours at this bar)
+## Per game: how the first 8 were built
+
+From the restart, the series follows `PLAN.md` in this folder (proposed 21 Dec, not approved yet). It has no time in it and it makes fun part of what "built" means.
 
 1. Run the web check. Write `games/<slug>/look.md`: mood, light, palette, shapes, a cast with no humans, life, interface, and five levels that each ask for something different.
 2. Write `game.js` on Stage with the shared pieces (`shared/hd.js`, `beasts.js`, `stage.js`). Make the page with `arcade/worlds/page.html` (build.py writes it once the game is marked built).
@@ -239,6 +241,6 @@ This pass is about feel and push-back: each game's key moment shows more, and th
 
 ## Queue
 
-The rank order is in `worlds.json`. #11 Sock Monster, #12 Bone Fetch, #13 Head Hoops, #14 Frog Rain, ... Stopped after Hedgehog Bowling on Thomas's word (13 Dec 18:28, "finisch the game and stop"). On 21 Dec he wrote "making the 100 games has to stay": the count stays, and the build restarts only on his word. At 17:46 he added "use only info of this project not others", so the method proposed for the restart rests on this series' own record only: see the decision log of 21 Dec 17:46, which replaces the proposal of 17:19. Before anything is shown: an itch.io game is called Rocket Snail and has the same premise, so ours needs a new name (`ideas/setup/fantasy-test.md`). A skipped idea keeps its row with status `skipped` and a note.
+The rank order is in `worlds.json`. #11 Sock Monster, #12 Bone Fetch, #13 Head Hoops, #14 Frog Rain, ... Stopped after Hedgehog Bowling on Thomas's word (13 Dec 18:28, "finisch the game and stop"). On 21 Dec he wrote "making the 100 games has to stay": the count stays, and the build restarts only on his word. At 17:46 he added "use only info of this project not others", so the method proposed for the restart rests on this series' own record only. At 18:01 he added "i dont want time in the plan, include in the plan to amke te games more fun". The plan is now `PLAN.md` in this folder (project doc `claude/2026-12-21-invented-worlds-plan.md`); the decision log of 21 Dec 18:01 has the reasons. Before anything is shown: an itch.io game is called Rocket Snail and has the same premise, so ours needs a new name (`ideas/setup/fantasy-test.md`). A skipped idea keeps its row with status `skipped` and a note.
 
 Of the 100, 21 are throwing games and 16 are catching games, and the queue runs in blocks of one kind: #11 to #29 are 19 throwing games in a row, and #36 to #51 are 16 catching games. Built in that order, the series will feel like one game reskinned. So the proposed build order rotates through the kinds, and each game needs its own rule and look.
