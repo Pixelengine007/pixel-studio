@@ -239,8 +239,45 @@ This pass is about feel and push-back: each game's key moment shows more, and th
 - **Bot tests (all 8):** trivial 0%, intended 100%.
 - **Not checked:** sound by ear, a real phone (the closer views' memory and painting time included), fun.
 
+## How the 8 play (measured 21 Dec with `playfeel.py`)
+
+On Thomas's "include in the plan to amke te games more fun to play", each game was played by its own test players: the perfect one, the average one (0.4 s late) and the slow one (0.6 s late), on levels 1, 3 and 5, three runs each. `python3 arcade/worlds/playfeel.py <slug>` repeats it.
+
+- **A move** is a press, a release or a clear change of direction (more than 12 px).
+- **The longest wait** is the longest stretch of play without a move: the average player's worst of three runs.
+- **Score** is what one level adds, as an average of three runs.
+
+| Game | Moves in level 1 (average player) | Longest wait on levels 1, 3, 5 | Score on level 1: perfect / average / slow | Score on level 5 | What gives points | After a lost life |
+| --- | --- | --- | --- | --- | --- | --- |
+| Firework Hop | 41 (21 taps) | 2.9, 3.8, 4.5 s | 179 / 615 / 676 | 818 / 874 / 1016 | 10 to 50 a hop, 50 for CLOSE ONE! | A fresh rocket lifts her from where she fell |
+| Runaway Wheel | 23 (4 presses) | 3.4, 2.0, 3.0 s | 85 / 88 / 74 | 132 / 131 / 50 | 25 a stall, up to 100 for the stop | The whole street again |
+| China Shop | 7 (1 press) | 19.1, 15.5, 7.5 s | 176 / 158 / 168 | 182 / 110 / 134 | 100 once for the piece; the rest is time left | Back to the door |
+| Rocket Snail | 10 (5 burns) | 13.3, 6.5, 35.6 s | 115 / 131 / 114 | 107 / 93 / 130 | Nothing in play: the score is the time left | The last wide place, with full slime |
+| Lightning Run | 96 (48 taps) | 2.4, 3.5, 5.9 s | 439 / 435 / 299 | 773 / 407 / 200 | 100 a rod, 150 a bullseye | The next bolt |
+| Rocking Chair Pilot | 59 (30 taps) | 3.4, 4.4, 4.8 s | 93 / 91 / 72 | 73 / 25 / 0 | Nothing in play: the score is the time left | The last open ground, already rocking |
+| Frog Spell | 6 (3 throws) | 1.3, 1.9, 3.0 s | 325 / 382 / 377 | 676 / 669 / 974 | 100 a frog | Out of spells: the whole dance again, points kept |
+| Hedgehog Bowling | 19 (10 flicks) | 3.8, 2.2, 2.2 s | 1050 / 803 / 803 | 2670 / 2057 / 1983 | 10 a pop and more in a chain, 50 a cake, 150 a strike | Play goes on |
+
+What it shows:
+- **The score follows skill in 2 of the 8** (Hedgehog Bowling and Lightning Run).
+  - In Firework Hop a slower player outscores the perfect one on every level measured, because points come per hop and a slower player needs more hops.
+  - In Frog Spell everyone who finishes a dance scores about the same, and the slow player who failed the grand ball and started it again scored the most.
+  - Rocket Snail and Rocking Chair Pilot give no points for anything the player does.
+- **Two games leave the thumb idle.** Rocket Snail's snail crawls by herself for up to 36 s at a stretch, and China Shop's first day is a 19 s walk in a straight line. The other six stay under 6 s.
+- **Two games open with very little to do:** Frog Spell's first dance is 3 throws, and China Shop's first day is 7 moves.
+- **The perfect player waits in Hedgehog Bowling.** Its gangs come out on a clock, so a player who pops them fast waits about 5 s for the next ones (5.4, 5.7 and 5.1 s on levels 1, 3 and 5).
+- **Named rewards for playing well** (a perfect, a chain or a close call): Firework Hop, Runaway Wheel, Lightning Run and Hedgehog Bowling have them. Rocket Snail, Rocking Chair Pilot and Frog Spell have none. China Shop has its "nothing broken" star and no reward during play.
+- **Stars:** Runaway Wheel (a perfect stop) and China Shop (nothing broken) have a third star of their own. The other six use the shared ones: finished, fast, no life lost.
+- **After the last life,** all 8 go back to the start screen, so trying again takes two taps.
+
+Limits:
+- Three runs per number, so small differences mean nothing.
+- The test players were written anew for each game, so numbers compare within a game better than between games.
+- Not measured, because the players for it do not exist yet: an unsteady thumb, and a careful against a daring way of playing.
+- None of this shows whether people enjoy a game.
+
 ## Queue
 
-The rank order is in `worlds.json`. #11 Sock Monster, #12 Bone Fetch, #13 Head Hoops, #14 Frog Rain, ... Stopped after Hedgehog Bowling on Thomas's word (13 Dec 18:28, "finisch the game and stop"). On 21 Dec he wrote "making the 100 games has to stay": the count stays, and the build restarts only on his word. At 17:46 he added "use only info of this project not others", so the method proposed for the restart rests on this series' own record only. At 18:01 he added "i dont want time in the plan, include in the plan to amke te games more fun". The plan is now `PLAN.md` in this folder (project doc `claude/2026-12-21-invented-worlds-plan.md`); the decision log of 21 Dec 18:01 has the reasons. Before anything is shown: an itch.io game is called Rocket Snail and has the same premise, so ours needs a new name (`ideas/setup/fantasy-test.md`). A skipped idea keeps its row with status `skipped` and a note.
+The rank order is in `worlds.json`. #11 Sock Monster, #12 Bone Fetch, #13 Head Hoops, #14 Frog Rain, ... Stopped after Hedgehog Bowling on Thomas's word (13 Dec 18:28, "finisch the game and stop"). On 21 Dec he wrote "making the 100 games has to stay": the count stays, and the build restarts only on his word. At 17:46 he added "use only info of this project not others", so the method proposed for the restart rests on this series' own record only. At 18:01 he added "i dont want time in the plan, include in the plan to amke te games more fun". The plan is now `PLAN.md` in this folder (project doc `claude/2026-12-21-invented-worlds-plan.md`); the decision log of 21 Dec 18:01 has the reasons. At 23:45 he sent it again with "more fun to play", so the plan now puts a play list first, built on the measurements in "How the 8 play" above (decision log of 21 Dec 23:45). Before anything is shown: an itch.io game is called Rocket Snail and has the same premise, so ours needs a new name (`ideas/setup/fantasy-test.md`). A skipped idea keeps its row with status `skipped` and a note.
 
 Of the 100, 21 are throwing games and 16 are catching games, and the queue runs in blocks of one kind: #11 to #29 are 19 throwing games in a row, and #36 to #51 are 16 catching games. Built in that order, the series will feel like one game reskinned. So the proposed build order rotates through the kinds, and each game needs its own rule and look.

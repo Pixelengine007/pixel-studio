@@ -1794,3 +1794,32 @@ First game: Pie Fight (#150): intended wins 3 of 6, reaching round 5 every run; 
   - So in 3 of the 8, good play, and with it the start screen that plays the game, never shows the moment the idea promises.
 - **Said to him:** each test checks that something is in the game, not that people enjoy it.
 - **Sources:** `arcade/worlds/worlds.json`, `arcade/worlds/README.md`, `arcade/STANDARD.md`, and the measurement above (`tools/` test players on the games as published).
+
+## 2026-12-21 23:45 — Invented Worlds: "more fun to play" (Thomas); the plan now puts a play list first
+- **His words:** "1, i dont want time in the plan, include in the plan to amke te games more fun to play". It is his message of 18:01 with "to play" added.
+- **Decision (his):** the plan must say how the games are made more fun to play. No time in the plan, as before. Reason: not stated.
+- **Read as:** the fun list of 18:01 was mostly about what a game shows (the promised moment, the feel). "To play" asks about what the thumb does.
+- **What changed:**
+  - `arcade/worlds/PLAN.md` (project doc `claude/2026-12-21-invented-worlds-plan.md`) now has a play list of seven points, which comes first. The two "show" points of the old fun list moved to a second list, with the clarity points. It is still proposed, not approved.
+  - New: `arcade/worlds/playfeel.py`. It plays each level with a game's own test players and reports the moves, the longest wait, the lives and the score.
+  - New: the README section "How the 8 play", with the measurements behind the play list.
+- **The play list, in short:**
+  1. There is always something worth doing.
+  2. The player chooses, and does not only time or aim.
+  3. Playing better scores more, and the game says so at once.
+  4. The controls obey the thumb.
+  5. A mistake is a setback first, and the player is back in play at once.
+  6. It pushes back in an arc, and every level asks for something new.
+  7. No two runs are alike, and there is a reason to come back.
+- **Measured for it** (21 Dec, 3 runs per number; the table is in the README):
+  - The score follows skill in 2 of the 8. In Firework Hop a slower player outscores the perfect one (first show: 179 against 615 and 676). Rocket Snail and Rocking Chair Pilot give no points in play.
+  - Rocket Snail leaves the thumb idle for up to 36 s, and China Shop's first day for 19 s. The other six stay under 6 s.
+  - Frog Spell's first dance is 3 throws.
+  - Three games have no perfect, chain or close call: Rocket Snail, Rocking Chair Pilot and Frog Spell.
+  - Six games use the shared stars: finished, fast, no life lost.
+  - All 8 need two taps to try again after the last life.
+- **Time:** the plan still has no hours, dates or pace. Seconds in its tests are seconds of play inside a game.
+- **Said to him:**
+  - The play list checks that what makes play good is in a game. It cannot show that people enjoy it.
+  - The test players know each game's rules, and the numbers in the tests are starting values set from 8 games.
+- **Sources:** `arcade/STANDARD.md`, `arcade/worlds/README.md`, `arcade/worlds/worlds.json`, and the measurement above.
