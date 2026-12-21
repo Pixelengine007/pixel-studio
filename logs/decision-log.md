@@ -1763,3 +1763,11 @@ First game: Pie Fight (#150): intended wins 3 of 6, reaching round 5 every run; 
   - The record cannot say whether a game is fun, or how hard it is for real people: the test players know each game's rules. One line from him per five games (best, worst, why) would steer the next five.
   - About an hour a game makes the 92 remaining games roughly 90 hours of sessions. That is an estimate, to be replaced by the measured pace after the first five.
 - **Sources:** `arcade/worlds/README.md`, `arcade/worlds/worlds.json`, this log's entries of 13 Dec.
+## 2026-12-21 (18:0x) — The fun test: built blind, first scoring, what it changes
+- On Thomas's order (17:42, no human data), a fresh context designed a fun test from Malone, Yannakakis &
+  Hallam, Iida, flow, Koster and Lazzaro alone (`ideas/setup/fun-test/design.md`), thresholds before scoring.
+- Run blind on 7 builds: it fails all seven, the three he approved by play included (`setup/fun-test/results.md`).
+  As a verdict it separates nothing; its bot-as-human measures (M1, M5) test our bots, not the games.
+- Two bot-independent findings stand: no studio game has seesaw scoring (M2 = 0 everywhere), and the only build
+  where pressure comes from a hunter with variable timing instead of a clock (M4) is Night Train toy 2.
+- Adopted for the loop's resume: part 5 as a report; M2 and M4 as design requirements for new toys.

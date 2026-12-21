@@ -2,6 +2,15 @@
 
 **PAUSED by Thomas (14 Dec 2026, 16:05, "pause").** Do nothing until he says to continue.
 
+**Fun test added (21 Dec, on Thomas's "make up a test that can look if a game is fun", no human data):**
+design by a blind fresh context from published research in `setup/fun-test/design.md`, implementation
+`tools/gameplay_check/fun_test.py`, first blind scoring and its honest reading in `setup/fun-test/results.md`.
+At the next resume: (a) run fun_test.py as part 5 (report only, logged per toy, never a kill by itself);
+(b) the toy-builder brief and the skeptic gain two design requirements from its only bot-independent measures:
+the score must be able to fall and recover (M2 seesaw), and pressure must come from something that acts with
+variable timing, not only a clock (M4 active opposition) — add both to briefs/toy-builder.md and the skeptic's
+one-winning-move lens BEFORE cycle 3 step 5 runs.
+
 **New known verdicts (21 Dec, logged in judgments.csv and logs/taste-log.md):** Thomas played both cycle-2 shelf
 toys on their artifact pages and rejected them: "the thing is these games are not [fun]". Both passed all four
 check parts, so the gameplay check has its first human-tested false positives. BEFORE cycle 3 builds anything
