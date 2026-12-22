@@ -10,10 +10,10 @@
   // ---------- the five nights: each adds one thing ----------
   const LV = [
     { name: 'FIRST PAIRS', par: 24, kinds: 2, goal: 6, speed: 36, seg: [1.8, 3.4], hunger: 26 },
-    { name: 'LAUNDRY DAY', par: 32, kinds: 3, goal: 8, speed: 52, seg: [1.3, 2.8], hunger: 20 },
-    { name: 'THE CAT', par: 38, kinds: 3, goal: 9, speed: 56, seg: [1.3, 2.8], hunger: 17, cat: true },
-    { name: 'THE LITTLE ONE', par: 40, kinds: 3, goal: 10, speed: 56, seg: [1.3, 2.8], hunger: 14, baby: true },
-    { name: 'MIDNIGHT FEAST', par: 50, kinds: 4, goal: 12, speed: 64, seg: [1.2, 2.6], hunger: 12, cat: true, baby: true },
+    { name: 'LAUNDRY DAY', par: 32, kinds: 3, goal: 8, speed: 58, seg: [1.3, 2.8], hunger: 17 },
+    { name: 'THE CAT', par: 38, kinds: 3, goal: 9, speed: 62, seg: [1.3, 2.8], hunger: 12, cat: true },
+    { name: 'THE LITTLE ONE', par: 40, kinds: 3, goal: 10, speed: 62, seg: [1.3, 2.8], hunger: 9.5, baby: true },
+    { name: 'MIDNIGHT FEAST', par: 50, kinds: 4, goal: 12, speed: 72, seg: [1.2, 2.6], hunger: 8.8, cat: true, baby: true },
   ];
   const KIND = [{ c: '#e8483a', n: 'plain' }, { c: '#4a8ae8', n: 'stripes' }, { c: '#f0c83a', n: 'dots' }, { c: '#4ac86a', n: 'zigzag' }];
   const FT = (sx, sy, tx, ty) => 0.38 + Math.hypot(tx - sx, ty - sy) / 1100;      // how long a sock flies
@@ -62,9 +62,9 @@
   function feed(G, w, m, k) { const play = G.mode === 'play';
     if (m.odd < 0) { m.odd = k; m.chew = 0.25; G.sfx('nom'); return; }      // the first sock of a pair: it waits for its twin
     if (m.odd !== k) { sneeze(G, w, m, k); return; }
-    m.odd = -1; m.belly += 1; m.chew = 0.5; w.fed += 1; w.combo = Math.min(5, w.combo + 1); w.hunger = Math.min(1, w.hunger + 0.34); const pts = 100 * w.combo; m.pts += pts; G.sfx('pair'); puff(G, w, m.x, m.y, '#ffe86a');
+    m.odd = -1; m.belly += 1; m.chew = 0.5; w.fed += 1; w.combo = Math.min(5, w.combo + 1); w.hunger = Math.min(1, w.hunger + 0.3); const pts = 100 * w.combo; m.pts += pts; G.sfx('pair'); puff(G, w, m.x, m.y, '#ffe86a');
     if (play) { G.add(pts, m.x, m.y - 50); G.callout(w.combo > 1 ? 'PAIR X' + w.combo + '!' : 'PAIR!', w.combo > 2 ? 'gold' : 'green'); }
-    if (m.belly >= 3) { m.belly = 0; m.pts = 0; m.burp = 0.7; w.hunger = Math.min(1, w.hunger + 0.3); G.sfx('burp'); if (play) G.float('BURP! SAFE', m.x, m.y - 74, 'gold'); }      // three pairs go down for good
+    if (m.belly >= 3) { m.belly = 0; m.pts = 0; m.burp = 0.7; w.hunger = Math.min(1, w.hunger + 0.25); G.sfx('burp'); if (play) G.float('BURP! SAFE', m.x, m.y - 74, 'gold'); }      // three pairs go down for good
     if (play) { if (G.got + 1 >= G.goal) endPay(G, w); G.gain(1); } else if (w.fed >= w.L.goal) w.demoOver = true; }
   // an odd sock: it sneezes back every pair it has not swallowed for good, and their points go with them
   function sneeze(G, w, m, k) { const play = G.mode === 'play', lost = m.belly, n = lost * 2 + 2; w.sneezes += 1; w.fed -= lost; m.belly = 0; m.sneeze = 0.9; w.stun = 0.7; w.combo = 0; G.shake(4, 0.3); G.sfx('achoo');

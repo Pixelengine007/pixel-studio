@@ -1871,3 +1871,12 @@ Also operational: run.py stalls when detached; foreground chunks with --first-se
 - **Found:** the skill gap is small. The stars' spacing caps a net at about four stars, so a perfect player gains one star a toss at most. Wider gaps would need stars that sometimes fall close together on purpose.
 - **Also:** `arcade/worlds/HOWTO.md` (how a game of the series is put together) and `arcade/worlds/shots.py` (a sheet of frames for the review), so the next session does not have to work them out again.
 - **Not checked:** the sound by ear, a real phone, fun; the web check was one search.
+
+## 22 Dec 2026 (14:46) - Invented Worlds: "go on the games van a bit harder"
+- **His words:** "go on the games van a bit harder" (read: go on; the games can be a bit harder). It came after Claude reported that games 9 and 10 are on the easy side.
+- **Read as:** build on (games 11 and 12), and make the games a bit harder: games 9 and 10 now, new games from the start. "A bit" is taken at its word: level 1 stays as easy as it is, and the push comes on the later levels.
+- **Decided:** the plan's pass mark for difficulty (play list, point 4) is now: level 1 costs no test player a life; on a run from level 1 the average test player loses about one of three lives, most of it on the last level; the slow one loses lives from level 3 and passes level 5 only now and then. A starting value, named as such in the plan.
+- **Sock Monster:** faster waddle and faster hunger on nights 2 to 5, a pair and a burp feed a little less. The average test player now loses about one life a run (it was a third); the slow one passes night 5 in 1 run of 3. A first setting for night 5 left the slow player with 0 of 3 and was eased back: a last level a weaker player can never pass is not "a bit harder".
+- **Star Net:** only nights 2 and 4 were tightened; the average test player already lost about two lives a run there.
+- **Measured and tested:** `arcade/worlds/README.md`, entries 9 and 10. Bot tests (6 runs each) pass on the final files.
+- **Not checked:** whether people find it too hard. The test players know the rules; real players will lose more.
