@@ -1,3 +1,4 @@
+// VERSION 2: the choice carries the score: only equals, or a pair with six gems or more between them, dance well; any other stumbles (points and mood lost, a long hold on a floor place).
 // Tea Dance (toy, cycle 3): pair partners at the village tea dance; every good pair leaves the floor.
 // Plain Canvas 2D on shared/hd.js (360 x 640, one pixel size, ramps, no dithering, no blend modes). The rules are fixed-step and run without drawing (?mode=bot).
 // Risk designed against first: no single pairing policy may win. "Pair the best" and "split the best" trade off through the floor (3 slots, long dances for great pairs,
@@ -8,14 +9,16 @@
   const S = window.Studio, HD = window.HD, W = 360, H = 640, DT = 1 / 60, DTMS = 1000 / 60, TAU = Math.PI * 2;
   const TOP = 66, BOT = 600, WALLB = 186;       // the playfield is the hall between y 66 and y 600; everything in it is clipped to those rows
   const QP = new URLSearchParams(window.location.search), P = (k, d) => (QP.has(k) ? +QP.get(k) : d);       // numbers the tuning runs can override from the address (dev only)
-  const GOAL = P('goal', 130), ROUND = 80, PATMAX = 25;
-  const ARR = [P('a0', 2.1), P('a1', 1.75), P('a2', 1.45), P('a3', 1.35)], PAT0 = P('pat0', 14), PAT1 = P('pat1', 12), WDUR0 = P('wd0', 3.2), WDUR1 = P('wd1', 0.45), TDUR0 = P('td0', 3.6), TDUR1 = P('td1', 0.3);
-  const STORM_M0 = P('sm0', 7), STORM_M1 = P('sm1', 2.2), DECAY = P('decay', 0.9), BUSY = P('busy', 0.55), AWAY = P('away', 4), STORM_S = P('ss', 2), CONT = P('cont', 1.5), AMP = P('amp', 0.45), BURSTP = P('burstp', 0.1), TBONUS = P('tb', 4), CBONUS = P('cb', 8), BRILL = P('brill', 3), LIFTB = P('liftb', 2), MOOD0 = P('mood0', 70), RETURN_AT = P('ret', 3), SLOTN = P('slots', 3);
+  const GOAL = P('goal', 140), ROUND = 80, PATMAX = 25;
+  const ARR = [P('a0', 2), P('a1', 1.3), P('a2', 1.36), P('a3', 1)], PAT0 = P('pat0', 24), PAT1 = P('pat1', 12), WDUR0 = P('wd0', 3.2), WDUR1 = P('wd1', 0.45), TDUR0 = P('td0', 3.6), TDUR1 = P('td1', 0.3);
+  const STORM_M0 = P('sm0', 7), STORM_M1 = P('sm1', 2.2), DECAY = P('decay', 1.2), BUSY = P('busy', 1), AWAY = P('away', 4), STORM_S = P('ss', 2), CONT = P('cont', 1.5), AMP = P('amp', 0.45), BURSTP = P('burstp', 0.1), TBONUS = P('tb', 4), CBONUS = P('cb', 8), BRILL = P('brill', 3), LIFTB = P('liftb', 2), MOOD0 = P('mood0', 70), RETURN_AT = P('ret', 3), SLOTN = P('slots', 3);
+  const NEED = P('need', 6), CLASH_M = P('cm', 24), CLASH_D = P('cd', 6), CLASH_S = P('cs', 20);      // a careless pair: the mood and points it costs, and how long it holds a floor place
+  const PAY = P('pm', 1.6), CPAY = P('cpm', 1), INIT = P('init', 7);      // what a good pair and a full conga line pay (times the dancers' gems), and how many wait at the start
   const DOOR = { x: 50, y: 192 };
   const SLOTX = 180, SLOTY = [272, 412, 552];
   const SPOTS = []; [240, 315, 390, 465, 540].forEach((y) => { SPOTS.push({ x: 46, y, side: 1 }); SPOTS.push({ x: 314, y, side: -1 }); });
   const KF = 1.5;       // the figures' scale
-  const DANCES = { waltz: { name: 'WALTZ', rule: 'ANY TWO DANCERS' }, tango: { name: 'TANGO', rule: 'TALL WITH SHORT' }, conga: { name: 'CONGA', rule: 'A LINE OF FIVE' } };
+  const DANCES = { waltz: { name: 'WALTZ', rule: 'SIX GEMS, OR EQUAL' }, tango: { name: 'TANGO', rule: 'TALL WITH SHORT' }, conga: { name: 'CONGA', rule: 'A LINE OF FIVE' } };
 
   // ---------- sounds (every one has energy above 400 Hz, so a phone speaker plays it) ----------
   const sq = (f0, f1, at, dur, vol, type) => ({ type: type || 'square', f0, f1, at, dur, vol });
@@ -53,13 +56,13 @@
       seed, rA, rC, rF, t: 0, state: S.fixed ? 'play' : 'title', won: false, why: '', score: 0, mood: MOOD0, step: 0,
       dancers: [], pairs: [], line: null, spots: Array(SPOTS.length).fill(null), slots: Array(SLOTN).fill(null), nid: 1,
       arriveT: 0.6, burst: 0, phase: rA() * TAU, dance: 'waltz', nextDance: 'waltz', callT: 0, callDur: 9 + rC() * 4, callAge: 0, warned: false,
-      tangoAt: 9, congaAt: 26 + rC() * 5, widowerAt: 46 + rC() * 8, widowerIn: false,
+      tangoAt: 9, congaAt: P('cga', 26) + rC() * 5, widowerAt: P('wid', 32) + rC() * 8, widowerIn: false,
       floats: [], parts: [], spot: null, dimT: 0, selected: null, held: null, px: 0, py: 0, moved: 0, msg: '', msgT: 0, endT: 0, flashT: 0, callFlash: 0,
-      stats: { pairs: 0, storms: 0, lifts: 0, congas: 0, away: 0, widower: 0 },
+      stats: { stumbles: 0, pairs: 0, storms: 0, lifts: 0, congas: 0, away: 0, widower: 0 },
     };
     G.nextDance = planNext();
     // the hall opens with a few guests already waiting, some already a while
-    for (let i = 0; i < 4; i++) { const d = makeDancer(false); if (d) { seat(d, true); d.pat = d.patMax * (0.55 + rA() * 0.45); } }
+    for (let i = 0; i < INIT; i++) { const d = makeDancer(false); if (d) { seat(d, true); d.pat = d.patMax * (0.55 + rA() * 0.45); } }
     return G;
   }
   function makeDancer(widower) {
@@ -104,12 +107,14 @@
   function say(txt, ramp, x, y) { G.floats.push({ txt, x: Math.max(40, Math.min(320, x)), y: Math.max(TOP + 12, Math.min(BOT - 10, y)), t: 0, r: ramp || 'gold' }); }
   function addScore(n) { G.score = Math.max(0, G.score + n); }
   function addMood(n) { G.mood = Math.max(0, Math.min(100, G.mood + n)); }
+  const matched = (a, b) => a.widower || b.widower || a.skill === b.skill || a.skill + b.skill >= NEED;      // equals, or six gems between them: a strong dancer can carry a weak one
   function pairValue(a, b, dance) {      // what a pair would score, and how long it dances
     const sa = a.skill, sb = b.skill;
     if (a.widower || b.widower) { const o = a.widower ? b : a; return { score: 22 + o.skill, dur: 8, kind: 'widower', brill: true, lift: false }; }
+    if (!matched(a, b)) return { score: 0, dur: CLASH_D, kind: 'clash', brill: false, lift: false };
     const brill = sa >= 4 && sb >= 4, lift = Math.min(sa, sb) <= 2 && Math.max(sa, sb) >= 4;
-    if (dance === 'tango') return { score: sa + sb + TBONUS, dur: TDUR0 + TDUR1 * (sa + sb), kind: 'tango', brill, lift };
-    return { score: sa + sb + (brill ? BRILL : 0) + (lift ? LIFTB : 0), dur: WDUR0 + WDUR1 * (sa + sb), kind: 'waltz', brill, lift };
+    if (dance === 'tango') return { score: Math.round(PAY * (sa + sb + TBONUS)), dur: TDUR0 + TDUR1 * (sa + sb), kind: 'tango', brill, lift };
+    return { score: Math.round(PAY * (sa + sb + (brill ? BRILL : 0) + (lift ? LIFTB : 0))), dur: WDUR0 + WDUR1 * (sa + sb), kind: 'waltz', brill, lift };
   }
   function illegalPair(a, b) {
     if (slotFree() < 0) return 'FLOOR FULL';
@@ -185,6 +190,7 @@
   }
   function finishPair(p) {
     G.slots[p.slot] = null; G.pairs.splice(G.pairs.indexOf(p), 1);
+    if (p.kind === 'clash') { afterStumble(p.a); afterStumble(p.b); return; }
     addScore(p.score); G.stats.pairs++;
     const sum = p.a.skill + p.b.skill, big = p.brill || p.lift || p.kind === 'widower';
     addMood(1 + sum * 0.6 + (big ? 5 : 0) + (p.kind === 'widower' ? 20 : 0));
@@ -195,13 +201,14 @@
     S.sfx(big ? 'spin' : 'bell');
     afterDance(p.a); afterDance(p.b);
   }
+  function afterStumble(d) { d.st = 'leave'; d.pair = null; d.danced = true; }      // they go home after it: no second turn
   function finishLine(L) {
     let sum = 0; L.members.forEach((d) => { sum += d.skill; });
     G.slots[L.slots[0]] = null; G.slots[L.slots[1]] = null; G.line = null;
-    addScore(sum + CBONUS); G.stats.congas++; addMood(12);
+    const pts = Math.round(CPAY * (sum + CBONUS)); addScore(pts); G.stats.congas++; addMood(12);
     G.dancers.forEach((o) => { if (o.st === 'wait') o.pat = Math.min(o.patMax, o.pat + 2); });
     const my = (SLOTY[L.slots[0]] + SLOTY[L.slots[1]]) / 2;
-    say('+' + (sum + CBONUS), 'gold', SLOTX, my - 100); confetti(SLOTX, my, 34); S.sfx('cheer2');
+    say('+' + pts, 'gold', SLOTX, my - 100); confetti(SLOTX, my, 34); S.sfx('cheer2');
     L.members.forEach((d) => afterDance(d));
   }
   function confetti(x, y, n) {
@@ -245,7 +252,9 @@
       const sy = SLOTY[p.slot];
       if (!p.arr) {
         const ra = moveTo(p.a, SLOTX - 13, sy, 150, dt), rb = moveTo(p.b, SLOTX + 13, sy, 150, dt);
-        if (ra && rb) { p.arr = true; p.a.st = p.b.st = 'dance'; if (p.brill || p.lift || p.kind === 'widower') { G.spot = { x: SLOTX, y: sy - 20, t: 0, life: Math.min(p.dur, 3.4) }; G.dimT = G.spot.life; say(p.kind === 'widower' ? 'THE WIDOWER DANCES!' : 'ALL EYES ON THEM!', 'gold', SLOTX, sy - 90); S.sfx('spin'); } }
+        if (ra && rb) { p.arr = true; p.a.st = p.b.st = 'dance';
+          if (p.kind === 'clash') { addMood(-CLASH_M); G.stats.stumbles++; addScore(-CLASH_S); p.a.shake = p.b.shake = 0.6; say('THEY STUMBLE!', 'red', SLOTX, sy - 70); S.sfx('nope'); }
+          if (p.brill || p.lift || p.kind === 'widower') { G.spot = { x: SLOTX, y: sy - 20, t: 0, life: Math.min(p.dur, 3.4) }; G.dimT = G.spot.life; say(p.kind === 'widower' ? 'THE WIDOWER DANCES!' : 'ALL EYES ON THEM!', 'gold', SLOTX, sy - 90); S.sfx('spin'); } }
       } else {
         p.t += dt; p.ph += dt * 2.4;
         const c = Math.cos(p.ph), s = Math.sin(p.ph);
@@ -267,7 +276,7 @@
     }
     G.dancers = G.dancers.filter((d) => !d.gone);
     // the hall's mood: it drains, a busy floor refills it
-    let busy = G.pairs.filter((p) => p.arr).length; if (G.line && G.line.complete) busy += 2;
+    let busy = G.pairs.filter((p) => p.arr && p.kind !== 'clash').length; if (G.line && G.line.complete) busy += 2;
     addMood((busy * BUSY - DECAY) * dt);
     if (G.spot) { G.spot.t += dt; if (G.spot.t >= G.spot.life) G.spot = null; }
     // the end
@@ -372,7 +381,7 @@
       if (!o.freeSlot || o.waiting.length < 2) return null;
       const w = o.waiting.slice(); let best = null, bv = -1e9;
       for (let i = 0; i < w.length; i++) for (let j = i + 1; j < w.length; j++) {
-        const a = w[i], b = w[j]; if (!legalO(o, a, b)) continue;
+        const a = w[i], b = w[j]; if (!legalO(o, a, b) || (mode === 'intended' && !matched(a, b))) continue;      // the intended player holds rather than make them stumble
         let v;
         if (mode === 'greedy') v = (a.skill + b.skill) * 10 + (a.widower || b.widower ? 100 : 0);
         else if (mode === 'split') v = -Math.abs(Math.max(a.skill, b.skill) - 5) * 3 + (5 - Math.min(a.skill, b.skill)) * 3 + Math.abs(a.skill - b.skill) * 2;
@@ -484,7 +493,7 @@
       if (d === holding || !(d.st === 'wait' || (d.st === 'conga' && G.dance === 'conga'))) continue;
       let ok;
       if (G.dance === 'conga') ok = !(d.widower || holding.widower) && (G.line ? d.st === 'conga' && !G.line.complete && G.line.members.length < 5 : d.st === 'wait');
-      else ok = !illegalPair(holding, d);
+      else ok = !illegalPair(holding, d) && matched(holding, d);
       ellRing(b, d.x, d.y + 1, 22, 6, ok ? 'sp3' : 'red', ok ? 5 : 3, 60);
     }
     if (G.selected && G.selected.st === 'wait') { ellRing(b, G.selected.x, G.selected.y + 1, 24, 7, 'white', 5, 70); }
@@ -519,23 +528,23 @@
     T(b, 'NIGHT', 246, 36, 'gold', 1, 'l', 4); T(b, Math.max(0, Math.ceil(ROUND - G.t)) + 'S', 346, 36, 'cream', 1, 'r', 4); bar(b, 246, 47, 100, 5, Math.max(0, 1 - G.t / ROUND), 'sp1');
     // the bottom strip
     b.rect(0, BOT, W, H - BOT, 'ink', (px, py) => (py < BOT + 3 ? 2 : 1)); b.rect(0, BOT, W, 1, 'gold', 2, 0, 1);
-    const l1 = G.dance === 'waltz' ? 'WALTZ: DRAG ANY DANCER ONTO ANY OTHER' : G.dance === 'tango' ? 'TANGO: ONLY A TALL DANCER WITH A SHORT ONE' : 'CONGA: DRAG DANCERS ONTO THE LINE, FIVE IN ALL';
+    const l1 = G.dance === 'waltz' ? 'WALTZ: EQUAL GEMS, OR SIX OR MORE BETWEEN THEM' : G.dance === 'tango' ? 'TANGO: TALL WITH SHORT, EQUAL OR SIX GEMS' : 'CONGA: DRAG DANCERS ONTO THE LINE, FIVE IN ALL';
     let l2 = '';
-    if (G.msgT > 0) l2 = G.msg; else if (G.line) l2 = 'CONGA LINE ' + G.line.members.length + ' OF 5'; else if (G.t < 9) l2 = 'GEMS ARE SKILL. THE BAR IS HOW LONG THEY WAIT.';
+    if (G.msgT > 0) l2 = G.msg; else if (G.line) l2 = 'CONGA LINE ' + G.line.members.length + ' OF 5'; else if (G.t < 9) l2 = 'GEMS ARE SKILL. A CARELESS PAIR STUMBLES.';
     else if (G.dancers.some((d) => d.widower && d.st === 'wait')) l2 = 'THE WIDOWER ONLY DANCES WITH A DANCER WHO HAS DANCED';
     else l2 = 'THOSE WHO WAIT TOO LONG STORM OUT AND TAKE POINTS';
     T(b, l1, 180, BOT + 8, 'cream', 1, 'c', 4); T(b, l2, 180, BOT + 22, G.msgT > 0 ? 'red' : 'sp3', 1, 'c', 4);
     if (G.state === 'title') {
       b.rect(30, 220, 300, 190, 'ink', 1, 0, 1); b.rect(30, 220, 300, 2, 'gold', 4, 0, 1); b.rect(30, 408, 300, 2, 'gold', 3, 0, 1);
       HD.big(b, 'TEA DANCE', 180, 240, 34, 'gold', 'c');
-      T(b, 'DRAG A DANCER ONTO A PARTNER', 180, 300, 'cream', 1, 'c', 5); T(b, 'MATCHED PAIRS WALTZ, SCORE, GO HOME', 180, 316, 'cream', 1, 'c', 4);
+      T(b, 'DRAG A DANCER ONTO A PARTNER', 180, 300, 'cream', 1, 'c', 5); T(b, 'PAIR EQUALS, OR SIX GEMS BETWEEN THEM', 180, 316, 'cream', 1, 'c', 4);
       T(b, 'WAIT TOO LONG AND THEY STORM OUT', 180, 340, 'red', 1, 'c', 4); T(b, 'FOLLOW THE CALLER', 180, 356, 'sp3', 1, 'c', 4);
       if (Math.floor(t * 2) % 2 === 0) T(b, 'TAP TO START', 180, 384, 'white', 2, 'c');
     } else if (G.state === 'end') {
       b.rect(30, 230, 300, 170, 'ink', 1, 0, 1); b.rect(30, 230, 300, 2, 'gold', 4, 0, 1); b.rect(30, 398, 300, 2, 'gold', 3, 0, 1);
       T(b, G.why, 180, 246, G.won ? 'gold' : 'red', 2, 'c'); T(b, 'SCORE ' + G.score + ' OF ' + GOAL, 180, 280, 'cream', 2, 'c');
       T(b, 'PAIRS ' + G.stats.pairs + '  LIFTS ' + G.stats.lifts + '  CONGAS ' + G.stats.congas, 180, 316, 'sp3', 1, 'c', 4);
-      T(b, 'STORMED OUT ' + G.stats.storms + '  TURNED AWAY ' + G.stats.away, 180, 332, 'sp3', 1, 'c', 4);
+      T(b, 'STORMED OUT ' + G.stats.storms + '  STUMBLES ' + G.stats.stumbles + '  TURNED AWAY ' + G.stats.away, 180, 332, 'sp3', 1, 'c', 4);
       if (G.endT > 0.8 && Math.floor(G.endT * 2) % 2 === 0) T(b, 'TAP TO DANCE AGAIN', 180, 366, 'white', 1, 'c');
     }
   }
