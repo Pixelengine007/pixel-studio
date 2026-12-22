@@ -226,6 +226,21 @@ From the restart, the series follows `PLAN.md` in this folder (proposed 21 Dec, 
    - **Web check (one search):** Mandora (phone) is a polished game about pulling mandrakes, by speed. Not found: pulling at the speed a sleeper allows.
    - **Not checked:** the sound by ear, a real phone, fun.
 
+12. **Moon Batter** (#69, 22 Dec 23:47, on Thomas's "go on"): `games/moon-batter/`. The series' first guarding game. Card: `games/moon-batter/look.md`.
+   - **You are** the moon rabbit with a bat, in front of its burrow on top of the moon.
+   - **Move:** tap to swing. The list said "swipe"; a tap is enough, because the whole skill is when.
+   - **Rule:** the swing meets the meteor nearest the burrow within reach (110 px). On the gold ring (53 to 67 px out) it flies straight back, faster, through everything behind it. Nearer or further (44 to 80) it flies off to one side, up to 43 degrees, and stops at the first meteor it meets. Further out still (80 to 110) it is only nudged back. A swing at nothing costs half a second. A meteor that reaches the burrow leaves a crater: a life.
+   - **Scoring:** 100 on the ring (200 for a big rock), 40 beside it, and 100, 200, 300 for each further meteor one hit knocks out. 100 for a night without a crater.
+   - **Levels:** 1 FIRST METEORS. 2 TWINS. 3 FAST ONES. 4 BIG ROCKS. 5 THE SWARM (three in a row on one path).
+   - **Fairness:** no two meteors reach the ring within 0.42 s of each other (the bat is ready again after 0.3 s), and a dotted line shows where the next meteor would fly if met now.
+   - **The grey toy** passed every check on its first run, the difficulty mark of 22 Dec included; the rules and numbers were not changed after it.
+   - **Measured (the toy; only the drawing changed after it):**
+     - Order test, all five nights, three runs each (nothing, random, slow, average, perfect): 0, 127, 986, 1147, 1329 (perfect against average 1.16) / 0, 220, 1312, 1435, 1573 (1.10) / 0, 47, 1179, 1622, 1828 (1.13) / 0, 113, 1553, 1738, 2125 (1.22) / 0, 153, 2298, 2357, 3451 (1.46). In order on every night.
+     - Lives lost a night, slow / average / perfect: 0/0/0, 0/0/0, 1.3/0/0, 1.0/0.3/0, 0.3/1.0/0. The average test player loses about one life in a run, most of it on the last night: the mark Thomas's "a bit harder" was taken to mean.
+     - Bot test (6 runs, final file): idle and hold die in 7 s, random in 11 s, spam in 26 s with 818 points; none wins. Intended 6 of 6 over all five nights in 112 s.
+   - **Web check (one search):** nothing found with this rule. Near it: The Moon is our Friend (Playdate), where you are the moon and pull meteors aside with gravity.
+   - **Not checked:** the sound by ear, a real phone, fun. On night 5 the slow test player lost fewer lives than the average one (0.3 against 1.0): three runs each, so that may be noise.
+
 ## Improve pass on all 8 games (13 Dec, 19:25, on Thomas's "imrpove all existing games")
 
 Each game was reviewed from frames: the title, level 1 early and late, levels 3 and 5, and the end of a lost game. Each was also measured per level with the test players. The biggest weaknesses were fixed, and each game passed the bot test again. All four shared files were left untouched, because the other chat's arcade uses them.
@@ -390,7 +405,7 @@ What the table says:
 
 ## Queue
 
-**22 Dec:** the build goes on, on Thomas's "build new games" and, a minute later, "no restart begin to build the 9 game and so on": nothing is started over, the series continues where it stood. Game 9 is the next in the list, #11 Sock Monster (built). The 18 ideas after it in the list are also throwing games, so the next games are taken by rotating the kinds, as the plan says, each with its web check before the build. Game 10 is #36 Star Net (built), the first catching game. Game 11 is #66 Mandrakes (built), the first grow-and-tend game. Kinds not built yet: swing and pull, run and jump, timing, guard, light, pour, fight, shape-shift. Game 12 is planned as #69 Moon Batter (guard).
+**22 Dec:** the build goes on, on Thomas's "build new games" and, a minute later, "no restart begin to build the 9 game and so on": nothing is started over, the series continues where it stood. Game 9 is the next in the list, #11 Sock Monster (built). The 18 ideas after it in the list are also throwing games, so the next games are taken by rotating the kinds, as the plan says, each with its web check before the build. Game 10 is #36 Star Net (built), the first catching game. Game 11 is #66 Mandrakes (built), the first grow-and-tend game. Game 12 is #69 Moon Batter (built), the first guarding game. Kinds not built yet: swing and pull, run and jump, timing, light, pour, fight, shape-shift.
 
 The rank order is in `worlds.json`. #12 Bone Fetch, #13 Head Hoops, #14 Frog Rain, ... The build had stopped after Hedgehog Bowling on Thomas's word (13 Dec 18:28, "finisch the game and stop"). On 21 Dec he wrote "making the 100 games has to stay": the count stays, and the build restarts only on his word. At 17:46 he added "use only info of this project not others", so the method proposed for the restart rests on this series' own record only. At 18:01 he added "i dont want time in the plan, include in the plan to amke te games more fun". The plan is now `PLAN.md` in this folder (project doc `claude/2026-12-21-invented-worlds-plan.md`); the decision log of 21 Dec 18:01 has the reasons. At 23:45 he sent it again with "more fun to play", so the plan now puts a play list first, built on the measurements in "How the 8 play" above (decision log of 21 Dec 23:45). Before anything is shown: an itch.io game is called Rocket Snail and has the same premise, so ours needs a new name (`ideas/setup/fantasy-test.md`). A skipped idea keeps its row with status `skipped` and a note.
 

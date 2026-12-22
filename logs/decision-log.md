@@ -1892,3 +1892,15 @@ Also operational: run.py stalls when detached; foreground chunks with --first-se
 - **Not reached:** "a bit harder". The average test player loses no life in a whole run. The test players pull with a steadier hand than people have, so this number says little; it is reported as it is.
 - **Measured:** `arcade/worlds/README.md`, entry 11. Bot test 6 runs: trivial players 0%, intended 100%.
 - **Not checked:** the sound by ear, a real phone, fun; the web check was one search.
+
+## 22 Dec 2026 (23:47) - Invented Worlds game 12: Moon Batter
+- **His words:** "go on" (23:47), after Claude had named Moon Batter as game 12.
+- **Decided, with reasons:**
+  - A tap instead of the list's swipe: the skill is when to swing, and a tap is the most exact thing a thumb can do.
+  - Timing sets the direction: on the ring straight back and through everything, beside it off to one side. That turns one tap into aiming, and gives a better player something to do that a weaker one cannot (the plan's first play point).
+  - A dotted line shows where the next meteor would fly if met now, so the aiming can be read and learned.
+  - A swing far too early only nudges the meteor back, and a swing at nothing costs half a second: mashing the screen keeps meteors away for a while but never ends a night.
+  - No two meteors reach the ring within 0.42 s, so a batter who never misses can always answer.
+  - Built to the difficulty mark of this afternoon from the start. The grey toy met it on its first run (the average test player loses about one life a run), so nothing was tuned afterwards.
+- **Measured:** `arcade/worlds/README.md`, entry 12. Bot test 6 runs on the final file: trivial players 0%, intended 100%.
+- **Not checked:** the sound by ear, a real phone, fun; the web check was one search.

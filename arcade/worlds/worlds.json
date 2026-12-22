@@ -1113,8 +1113,9 @@
   "reel": 4,
   "build": 5,
   "star": false,
-  "cast": "creatures only",
-  "status": "todo"
+  "cast": "you: the moon rabbit with a bat; meteors; the Earth far off",
+  "status": "built",
+  "line": "You are the moon rabbit, batting meteors away from your burrow. Tap to swing: on the gold ring a meteor flies straight back out, a little early or late it flies sideways, into the next one if you aim it."
  },
  {
   "rank": 70,
