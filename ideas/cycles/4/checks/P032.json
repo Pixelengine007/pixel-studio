@@ -1,0 +1,108 @@
+{
+ "id": "P032",
+ "name": "Chasing Rain",
+ "descriptions": {
+  "premise": "Drought farmer tows a seed drill after the only rain cloud",
+  "rule": "Steer a dragging vehicle to sow where a drifting cloud rains or will rain; dry seed gets eaten",
+  "genre": "one-thumb steering arcade farming with prediction"
+ },
+ "searches": [
+  "game tractor follow rain cloud sow seeds drifting cloud farming arcade",
+  "itch.io game chase the rain cloud plant crops drought tractor jam",
+  "game rain cloud moves on its own, plant seeds where it will rain, predict cloud drift farming puzzle",
+  "Google Play App Store game follow the rain cloud with your farm drought mobile",
+  "Ludum Dare game only one rain cloud, drive tractor under it to sow before crows eat seeds",
+  "steam game tractor towing seeder chasing storm cloud dry season small indie",
+  "YouTube indie game tractor rain cloud planting race gameplay one cloud",
+  "Poki CrazyGames tractor seed rain cloud game thumb steering crows",
+  "Flash game rain cloud follow farmer sow seeds Flashpoint drought",
+  "Global Game Jam game farmer chases the only rain cloud across dry field",
+  "Steam farming arcade sow seeds in the rain cloud's shadow before birds eat them"
+ ],
+ "closest": [
+  {
+   "name": "Chasing Clouds",
+   "link": "https://erkberg.itch.io/chasing-clouds",
+   "core_rule": "Mouse-only: chase clouds and summon rain over hills; no scoring or lose condition described",
+   "look": "Randomly generated hills turning brown to green; clouds move in simple patterns",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Cloud Shepherd",
+   "link": "https://foosel.itch.io/cloud-shepherd",
+   "core_rule": "Drag rain clouds over fields so crops grow (you move the cloud, not the farmer)",
+   "look": "Cozy, apparently pixel art (ENDESGA 64 palette); top-down fields",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Cumulus",
+   "link": "https://lowcase.itch.io/cumulus",
+   "core_rule": "Drag to blow rain clouds toward villages so none dies of thirst",
+   "look": "8-bit TIC-80 pixel art",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Rain-to-green-the-land games are common in jams, and Chasing Clouds already has the chase and the brown ground turning green. But in every one found the player is the rain or moves the cloud; none has the player as a sower who cannot control the cloud, with mud drag and crows on dry seed.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {
+  "name": "Chasing Clouds",
+  "link": "https://erkberg.itch.io/chasing-clouds",
+  "how_ours_differs": "Ours cannot make or move rain: you steer a loaded seed drill that drags in wet ground and must bet where the cloud goes, with crows taking seed that stays dry."
+ },
+ "games_found": [
+  {
+   "name": "Chasing Clouds",
+   "link": "https://erkberg.itch.io/chasing-clouds",
+   "one_line_rule": "Chase clouds and summon rain."
+  },
+  {
+   "name": "Cloud Shepherd",
+   "link": "https://foosel.itch.io/cloud-shepherd",
+   "one_line_rule": "Drag clouds over fields to grow crops."
+  },
+  {
+   "name": "Cumulus",
+   "link": "https://lowcase.itch.io/cumulus",
+   "one_line_rule": "Blow rain clouds to thirsty villages."
+  },
+  {
+   "name": "Pray For Rain",
+   "link": "https://stretchcodes.itch.io/pray-for-rain",
+   "one_line_rule": "Place clouds to water fields, planning for a wind that changes each turn."
+  },
+  {
+   "name": "Cloudy Farm",
+   "link": "https://q34dev.itch.io/cloudy-farm",
+   "one_line_rule": "Play the weather and stop a farmer from harvesting his crops."
+  },
+  {
+   "name": "Sprout Or Drought",
+   "link": "https://nightmodegames.itch.io/sprout-or-drought",
+   "one_line_rule": "Move a cloud to water growing trees between spinning platforms."
+  },
+  {
+   "name": "be cloud",
+   "link": "https://alekaim.itch.io/be-cloud",
+   "one_line_rule": "Be a cloud, gather moisture and rain on a flower garden."
+  },
+  {
+   "name": "it rains",
+   "link": "https://ratrogue.itch.io/it-rains",
+   "one_line_rule": "Make clouds rain to shape and keep a small forest."
+  },
+  {
+   "name": "Make It Rain",
+   "link": "https://dromadoros.itch.io/make-it-rain",
+   "one_line_rule": "Move a cloud to flood every region before time runs out."
+  },
+  {
+   "name": "Bring the Rain",
+   "link": "https://nalucagames.itch.io/bring-the-rain",
+   "one_line_rule": "Orbit a planet as a cloud and keep its sectors green."
+  }
+ ]
+}

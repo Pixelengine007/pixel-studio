@@ -1,0 +1,83 @@
+{
+ "id": "P027",
+ "name": "Loose Beep",
+ "descriptions": {
+  "premise": "your forklift's reversing beep has run away and you sneak it home",
+  "rule": "hold to whistle a sound-creature closer, let go and hide; listeners follow it",
+  "genre": "one-thumb top-down stealth lure puzzle"
+ },
+ "searches": [
+  "game your forklift's reversing beep runs away, sneak it home",
+  "stealth game lure an escaped sound by whistling, guards follow the noise",
+  "game where a sound is a character that escaped and you lead it back itch.io",
+  "hold to whistle lure creature, release to hide stealth game mobile warehouse",
+  "\"beep\" ran away game sneak sound back home lure noise follower jam \"Global Game Jam\" sound creature",
+  "Ludum Dare game you are a forklift driver stealth escaped noise",
+  "Untitled Goose Game like lure sound creature follows your whistle, keep hidden from guards, puzzle Steam \"sound\" \"escaped\"",
+  "YouTube indie game your sound ran away, catch the noise, whistle stealth warehouse gameplay",
+  "App Store game lead a noisy thing home past sleeping guards by whistling",
+  "forklift whistle lure noise hide behind shelves stealth game (itch.io, Steam, Google Play, App Store, CrazyGames, Poki)",
+  "Global Game Jam game escaped sound you must bring it back guards attracted to it (globalgamejam.org, ldjam.com, foon, itch.io)"
+ ],
+ "closest": [
+  {
+   "name": "Sneaky Whistle",
+   "link": "https://mosfetx9.itch.io/sneaky-whistle",
+   "core_rule": "Reach the exit of a dark facility; blow a whistle to lure the hunting creature off your path, at the risk of giving away your position",
+   "look": "first-person 3D horror",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Hush",
+   "link": "https://raditz1024.itch.io/hush",
+   "core_rule": "Avoid blind sound-hunting monsters; walk quietly, keep heart rate low, whistle to freeze them",
+   "look": "top-down 2D pixel horror",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "A Sound Escaped",
+   "link": "https://baddreamgames.itch.io/a-sound-escaped",
+   "core_rule": "Move sounds around to change how objects and creatures behave in open-ended puzzles",
+   "look": "colourful first-person 3D",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Whistling to move a listener is an old stealth verb (Sneaky Whistle lures a hunter with it, Hush ties monsters to the noise you make), and A Sound Escaped already treats sounds as things you carry about to change who reacts. A runaway sound led past guards who hear it could be read as a noise-decoy stealth game with a new skin. Against that: none found has a lured object that is both your goal and the thing drawing guards, so whistle-near versus let-stray is not a decision any of them asks.",
+ "label": "nothing found",
+ "verdict": "keep",
+ "closest_game": {
+  "name": "Sneaky Whistle",
+  "link": "https://mosfetx9.itch.io/sneaky-whistle",
+  "how_ours_differs": "There the whistle is a decoy that pulls a hunter away while you head for an exit; here the whistle pulls your own runaway beep, which you must get home, and calling it near brings the listeners with it. One thumb, hold to call and release to hide."
+ },
+ "games_found": [
+  {
+   "name": "Sneaky Whistle",
+   "link": "https://mosfetx9.itch.io/sneaky-whistle",
+   "one_line_rule": "Whistle to lure a creature while escaping a dark facility"
+  },
+  {
+   "name": "Hush",
+   "link": "https://raditz1024.itch.io/hush",
+   "one_line_rule": "Sneak past sound-tracking monsters; whistle freezes them"
+  },
+  {
+   "name": "A Sound Escaped",
+   "link": "https://baddreamgames.itch.io/a-sound-escaped",
+   "one_line_rule": "Manipulate sounds to solve puzzles"
+  },
+  {
+   "name": "Hold Still: Stealth Heist",
+   "link": "https://apps.apple.com/app/id6831017926",
+   "one_line_rule": "Hold to move, release to freeze past cameras and guards (same hold/release control, no lure)"
+  },
+  {
+   "name": "Untitled Goose Game",
+   "link": "https://store.steampowered.com/app/837470",
+   "one_line_rule": "Honk and grab things to lure people in a stealth sandbox (from search result, not opened)"
+  }
+ ]
+}

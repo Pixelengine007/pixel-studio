@@ -1,0 +1,84 @@
+{
+ "id": "P031",
+ "name": "Steamed Up",
+ "descriptions": {
+  "premise": "Wipe a steamed-up window to let light reach tiny lodgers in a dark kitchen while a giant looks in",
+  "rule": "Rub paths that let light through; creatures move only where it is lit; paths fog over; a watcher punishes exposure",
+  "genre": "draw-a-path escort puzzle with stealth"
+ },
+ "searches": [
+  "game wipe steamed window to make light path for tiny creatures",
+  "game draw path of light creatures can only walk in light, light fades over time puzzle",
+  "itch.io game foggy window wipe condensation guide little creatures giant watching",
+  "Lumen puzzle game draw light trail creatures walk only on lit floor mobile App Store Google Play",
+  "Steam game wipe fogged glass to reveal and guide small creatures, fog returns",
+  "Ludum Dare game wipe the window steam light lets creatures move avoid giant eye",
+  "Global Game Jam game breath on window draw with finger light spirits cross dark room",
+  "CrazyGames Poki draw light path to guide characters through the dark game",
+  "YouTube game wipe the foggy window to make a path with light little creatures gameplay",
+  "Flashpoint flash game erase darkness to draw light path, characters only move in light",
+  "fogged mirror steam wipe puzzle game glass mists over again tiny people",
+  "itch.io jam game you control the light, little creatures only move where light falls, draw with finger, light fades"
+ ],
+ "closest": [
+  {
+   "name": "little light",
+   "link": "https://littlelightgame.itch.io/little-light",
+   "core_rule": "You are the light on a lost creature's path: click-drag to draw light paths that guide it out of puzzles",
+   "look": "3D, atmospheric (screenshots not viewed; page gives no description)",
+   "same_rule": true,
+   "same_look": false
+  },
+  {
+   "name": "Luminth",
+   "link": "https://raphaeleg.itch.io/luminth",
+   "core_rule": "Summon light at the cursor to find the exit of a dark maze; more light costs life, and a fish hunts you",
+   "look": "2D/art-horror, dream maze; page gives little detail",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "foggy window",
+   "link": "https://sebnozzi.itch.io/foggy-window",
+   "core_rule": "Drag to wipe a fogged window and reveal the view outside; no goal described",
+   "look": "Fogged glass with animated droplets, landscape behind",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Drawing light with a drag so a small creature can get through the dark already exists (little light), and wiping a fogged window with the pointer exists as a toy (foggy window). Put together, a player would again be dragging a lit path from start to goal. What I could not find in either is the path closing again, or a watcher that makes a long or bright path a risk; little light's page does not say whether its light fades, so that part is unverified.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {
+  "name": "little light",
+  "link": "https://littlelightgame.itch.io/little-light",
+  "how_ours_differs": "Ours wipes steam from a window: the path fogs over at a rate tied to its length, and a giant's eye punishes some routes, so short-and-bright versus long-and-winding is a real choice. little light's page describes only drawing light paths in 3D puzzles."
+ },
+ "games_found": [
+  {
+   "name": "little light",
+   "link": "https://littlelightgame.itch.io/little-light",
+   "one_line_rule": "Draw light paths to guide a lost creature out."
+  },
+  {
+   "name": "Luminth",
+   "link": "https://raphaeleg.itch.io/luminth",
+   "one_line_rule": "Spend life to summon light and find the exit of a dark maze."
+  },
+  {
+   "name": "foggy window",
+   "link": "https://sebnozzi.itch.io/foggy-window",
+   "one_line_rule": "Wipe a fogged window to see outside."
+  },
+  {
+   "name": "Maze: Path of Light",
+   "link": "https://poki.com/en/g/maze-path-of-light",
+   "one_line_rule": "Choose a branch at each crossroad before the moving light beam reaches it."
+  },
+  {
+   "name": "Little Shadow",
+   "link": "https://rodzilla.itch.io/little-shadow",
+   "one_line_rule": "Third-person stealth: a shadow creature avoids light (the reverse rule)."
+  }
+ ]
+}

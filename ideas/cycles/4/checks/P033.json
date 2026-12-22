@@ -1,0 +1,83 @@
+{
+ "id": "P033",
+ "name": "Solid Snores",
+ "descriptions": {
+  "premise": "Snores are solid lumps at a night campsite; get them out without waking anyone",
+  "rule": "Pull an object from a sleeper and fling it; it makes noise where it lands, scaring animals or waking people",
+  "genre": "physics fling puzzle with noise management"
+ },
+ "searches": [
+  "game snores physical objects throw them away don't wake campers",
+  "itch.io game snoring is solid object fling snore campsite animals",
+  "game \"snores\" become blobs you grab and throw, sleepers wake up from noise puzzle",
+  "throw noisemakers keep campers asleep scare bears away camping night game",
+  "Ludum Dare OR Global Game Jam game catch snores before they wake everyone",
+  "Steam game snoring wakes monsters physics fling sound bubbles sleepwalkers follow noise",
+  "App Store snoring game keep the camp asleep throw snore physics puzzle",
+  "YouTube game pull snores out of sleeping characters and throw them gameplay",
+  "Poki CrazyGames Flash snoring game stop the snoring wake up animals sling",
+  "\"snore\" game mechanic visible snore bubble catch and toss to distract animals cozy camping jam",
+  "Google Play snoring campsite game don't wake the campers"
+ ],
+ "closest": [
+  {
+   "name": "Snoring 3",
+   "link": "https://kiz10.com/snoring-3",
+   "core_rule": "Tap animals to wake them in the right order; the chain reaction ends by waking the snorer",
+   "look": "Cartoon physics puzzle, one screen per level",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Sound Asleep",
+   "link": "https://soundasleepofficial.itch.io/sound-asleep",
+   "core_rule": "Sneak through a nightmare house; every noise has a visible radius that a blind creature hunts",
+   "look": "3D first-person dreamlike horror",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Slumber Sam",
+   "link": "https://apps.apple.com/ca/app/slumber-sam/id652756870",
+   "core_rule": "Throw objects at Sam to keep him awake",
+   "look": "Not described on the page",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Snoring is a well-used puzzle theme (the Snoring elephant series), and throwing something to make a noise where it lands is a familiar stealth tool; noise with a visible reach that draws a creature is in Sound Asleep. No game found makes the snore itself a solid thing that is pulled out, flung and stuck together.",
+ "label": "nothing found",
+ "verdict": "keep",
+ "closest_game": {
+  "name": "Snoring 3",
+  "link": "https://kiz10.com/snoring-3",
+  "how_ours_differs": "Ours is about keeping the camp asleep by carrying the noise away as a throwable lump, choosing where it goes off; Snoring 3 is about waking the snorer through an ordered chain reaction."
+ },
+ "games_found": [
+  {
+   "name": "Snoring 3",
+   "link": "https://kiz10.com/snoring-3",
+   "one_line_rule": "Wake animals in order to stop the snoring."
+  },
+  {
+   "name": "Snoring: Elephant logic puzzle",
+   "link": "https://apps.apple.com/app/id1212210972",
+   "one_line_rule": "Physics logic puzzle to wake a snoring elephant (from search listing, page not opened)."
+  },
+  {
+   "name": "Sound Asleep",
+   "link": "https://soundasleepofficial.itch.io/sound-asleep",
+   "one_line_rule": "Avoid a creature that hunts your noises."
+  },
+  {
+   "name": "Slumber Sam",
+   "link": "https://apps.apple.com/ca/app/slumber-sam/id652756870",
+   "one_line_rule": "Throw things to keep a sleeper awake."
+  },
+  {
+   "name": "Let Me Sleep",
+   "link": "https://nintendo.com/games/detail/let-me-sleep-switch",
+   "one_line_rule": "Solve puzzles so a tired man can sleep in a haunted house."
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "id": "P029",
+ "name": "Sock Train",
+ "descriptions": {
+  "premise": "a nurse slides the ward corridor in socks and collects wandering patients on their arm back to bed",
+  "rule": "pull back and release to slide without steering; followers lengthen and weigh down the chain",
+  "genre": "slingshot slide collector / snake-conga"
+ },
+ "searches": [
+  "slide in socks hospital corridor collect patients game",
+  "nurse sliding game round up wandering patients back to beds conga line",
+  "slingshot slide can't steer collect followers train gets longer harder to stop game",
+  "sock sliding game nurse hospital patients itch.io jam",
+  "sock slide game pull back and release slide across floor collect people Poki CrazyGames",
+  "Back in Beds Please game wandering patients legiongames",
+  "sleepwalker patients night shift game gather them in a line and lead to beds app",
+  "\"socks\" sliding game launch yourself down hallway pick up followers mobile App Store",
+  "Flashpoint flash game hospital patients escape nurse slide collect them back to bed",
+  "hospital patient slide on floor conga line followers game (Steam, Google Play, App Store, CrazyGames, Poki, itch.io)",
+  "Global Game Jam Ludum Dare nurse sliding socks collect patients (globalgamejam.org, ldjam.com, foon, youtube.com)",
+  "\"sock\" sliding game you cannot steer push off walls momentum pick up friends chain (itch.io, Google Play, App Store, Steam)",
+  "slingshot launch game pick up passengers into a trailing chain, longer chain harder to stop, land them in slots (Google Play, App Store, CrazyGames, Poki, itch.io, Steam)"
+ ],
+ "closest": [
+  {
+   "name": "Back in Beds, Please",
+   "link": "https://legiongames.itch.io/back-in-beds-please",
+   "core_rule": "Lure patients who left their beds back into them without catching their illness, then reach the critical patient",
+   "look": "2D pixel art hospital",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Conga Master",
+   "link": "https://store.steampowered.com/app/489720/Conga_Master/",
+   "core_rule": "Steer a dancer past people to add them to a growing conga line; hazards break it",
+   "look": "2D pixel art club",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Come Together Conga",
+   "link": "https://stevenhart.itch.io/come-together-conga",
+   "core_rule": "Walk to freed friends so they join your conga line; everyone must join",
+   "look": "not described on page",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Rounding up wandering patients back to bed is already a pixel jam game (Back in Beds, Please), collecting people into a trailing line is the snake/conga formula (Conga Master), and pull-and-release sliding with no steering is a stock phone control. A reviewer could call it snake with a slingshot in a hospital. None found combines them: the growing chain changing how far and how hard to stop each slide was not seen.",
+ "label": "nothing found",
+ "verdict": "keep",
+ "closest_game": {
+  "name": "Back in Beds, Please",
+  "link": "https://legiongames.itch.io/back-in-beds-please",
+  "how_ours_differs": "Same premise in part (patients back to bed), but there you walk freely and lure them while avoiding infection (controls not spelled out on the page); ours is aim-and-release sliding with breath cost, a chain that adds momentum, and bank-now-or-collect-more."
+ },
+ "games_found": [
+  {
+   "name": "Back in Beds, Please",
+   "link": "https://legiongames.itch.io/back-in-beds-please",
+   "one_line_rule": "Lure wandering patients back to bed"
+  },
+  {
+   "name": "Conga Master",
+   "link": "https://store.steampowered.com/app/489720/Conga_Master/",
+   "one_line_rule": "Recruit dancers into a growing line while dodging hazards"
+  },
+  {
+   "name": "Come Together Conga",
+   "link": "https://stevenhart.itch.io/come-together-conga",
+   "one_line_rule": "Gather friends into a conga line"
+  }
+ ]
+}

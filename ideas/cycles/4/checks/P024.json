@@ -1,0 +1,86 @@
+{
+ "id": "P024",
+ "name": "Onion House",
+ "descriptions": {
+  "premise": "a customer who lives inside an onion; going deeper makes you cry blind",
+  "rule": "swipe off layer strips of chosen width to reveal rooms below, navigate from a glimpse while tears blur the view",
+  "genre": "peeling / reveal maze puzzle with a vision handicap"
+ },
+ "searches": [
+  "game where customer lives inside an onion peel layers to reach them tears blur screen",
+  "onion peeling game swipe layers tears blind your vision rooms underneath navigate",
+  "itch.io game peel onion layers crying blurs screen puzzle maze",
+  "Steam game inside a giant onion explore layers delivery crying",
+  "\"peel\" onion layers puzzle game each layer is a floor tears obscure vision",
+  "Google Play onion peel game tears cut onion don't cry arcade app",
+  "App Store onion peeling game peel layer by layer find what's inside",
+  "Ludum Dare \"layers\" onion game tears vision blurry peel maze",
+  "Global Game Jam onion house game crying character peels walls",
+  "Poki CrazyGames onion game peel layers cry",
+  "Flashpoint flash game onion peel tears maze inside an onion",
+  "YouTube indie game you are inside an onion peeling layers, eyes watering screen blurs gameplay",
+  "video game mechanic crying blurs your vision tears obscure screen onion puzzle",
+  "peel away layers to find path through concentric rotating mazes game under each layer glimpse"
+ ],
+ "closest": [
+  {
+   "name": "Onion Ranger",
+   "link": "https://michl-bayer.itch.io/onionranger",
+   "core_rule": "Draw circles round an onion with the mouse to peel it stage by stage, keeping a combo while it changes behaviour.",
+   "look": "2D, described as Pokemon Ranger style; eyes watering appears only as flavour text on the page.",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Peel",
+   "link": "https://www.moddb.com/games/peel",
+   "core_rule": "Strip wallpaper for pay per strip before the battery light dies; layers are found by peeling.",
+   "look": "Rooms with layered walls (screenshots only, not viewed).",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Perfect Peel",
+   "link": "https://poki.com/en/g/perfect-peel",
+   "core_rule": "Hold to peel fruit, vegetables and objects as cleanly as possible for coins.",
+   "look": "Relaxing peeling animations; page gives little detail.",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Peeling games are common, peeling an onion for score exists (Onion Ranger), and peeling walls to discover what is layered beneath against a clock exists (Peel). Tears as a screen blur is an obvious onion joke and vision obstruction is a known device. None of the pages found combines peeling with navigating a hidden interior, or makes strip width the price of blindness.",
+ "label": "nothing found",
+ "verdict": "keep",
+ "closest_game": {
+  "name": "Onion Ranger",
+  "link": "https://michl-bayer.itch.io/onionranger",
+  "how_ours_differs": "Ours uses peeling to reveal and route through rooms inside the onion, with strip width trading distance against blinding tears; Onion Ranger is a circle-drawing combo game whose goal is just to finish peeling."
+ },
+ "games_found": [
+  {
+   "name": "Onion Ranger",
+   "link": "https://michl-bayer.itch.io/onionranger",
+   "one_line_rule": "Circle the onion to peel it while keeping a combo."
+  },
+  {
+   "name": "Peel",
+   "link": "https://www.moddb.com/games/peel",
+   "one_line_rule": "Strip layered wallpaper for money before the lights die."
+  },
+  {
+   "name": "Perfect Peel",
+   "link": "https://poki.com/en/g/perfect-peel",
+   "one_line_rule": "Peel objects cleanly by holding the mouse."
+  },
+  {
+   "name": "i Peel Good",
+   "link": "https://apps.apple.com/app/id1471374791",
+   "one_line_rule": "Peel, shave and carve rotating fruit and vegetables accurately."
+  },
+  {
+   "name": "Onion Seasoning",
+   "link": "https://simonxpto.itch.io/onion-seasoning",
+   "one_line_rule": "Side-scrolling platformer where an onion hero peels through platforms; premise word only."
+  }
+ ]
+}

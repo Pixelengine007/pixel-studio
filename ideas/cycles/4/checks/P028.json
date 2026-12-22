@@ -1,0 +1,73 @@
+{
+ "id": "P028",
+ "name": "Butter Steep",
+ "descriptions": {
+  "premise": "carve steps up a butter roof while a hot potato climbs them behind you",
+  "rule": "drag to scoop footholds; your climber and the pursuer both use what you carve",
+  "genre": "terrain-carving indirect-control chase climber"
+ },
+ "searches": [
+  "game carve footholds in butter climbing a roof hot potato chasing",
+  "drag to dig footholds character climbs what you carve chased from below game",
+  "butter climbing game melting terrain carve steps itch.io jam",
+  "potato climbing game roof character climbs your carved path butter Poki CrazyGames",
+  "carve a path for your climber game Google Play dig handholds chimney chased",
+  "hot potato follows you climbing game sculpt the wall you and enemy both use the holds",
+  "Steam game climber follows the holds you dig, soft wall sculpting, rising pursuer",
+  "butter roof climbing game potato (itch.io, ldjam.com, foon, globalgamejam.org, Steam)",
+  "dig steps in soft wall character climbs automatically towards top game (Google Play, App Store, CrazyGames, Poki)",
+  "Ludum Dare butter melting climbing game you carve the terrain (foon, ldjam.com, itch.io, youtube.com)",
+  "\"carve\" your own handholds climbing game pursuer below mobile \"dig your way up\" jam butter knife"
+ ],
+ "closest": [
+  {
+   "name": "CARVE UP",
+   "link": "https://itch.io/t/7432033/carve-up-carve-your-own-route-to-the-summit-free-windows",
+   "core_rule": "Dig staircases and tunnels into floating islands and grow foam bridges to reach a portal; no pursuer",
+   "look": "3D robot character (Unreal); visual style not described on page",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Draw Climber",
+   "link": "https://www.crazygames.com/game/draw-climber",
+   "core_rule": "Draw the legs of a block that runs a course on its own, racing an opponent",
+   "look": "simple 3D obstacle course",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Butter Run",
+   "link": "https://kungam.itch.io/butter-run",
+   "core_rule": "Play a pat of butter and jump upward out of a bowl without falling in hot chocolate",
+   "look": "2D platformer; look not described on page",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "CARVE UP already sells 'carve your own route to the summit', and drawing or digging the thing a self-moving character uses is a familiar mobile idea (Draw Climber; dig-a-path games). Butter and vertical escape have been done (Butter Run). But none found has a pursuer that climbs the same cuts, so the trade between quick steps for you and quick steps for it was not found.",
+ "label": "nothing found",
+ "verdict": "keep",
+ "closest_game": {
+  "name": "CARVE UP",
+  "link": "https://itch.io/t/7432033/carve-up-carve-your-own-route-to-the-summit-free-windows",
+  "how_ours_differs": "CARVE UP is a PC 3D exploration and time-trial game where you control the climber and carve freely with no chaser; ours is a phone game where you only carve, the roofer climbs by itself, and a hot potato uses the same steps, so depth of cut is a trade-off."
+ },
+ "games_found": [
+  {
+   "name": "CARVE UP",
+   "link": "https://itch.io/t/7432033/carve-up-carve-your-own-route-to-the-summit-free-windows",
+   "one_line_rule": "Carve terrain to make your own climbing route"
+  },
+  {
+   "name": "Draw Climber",
+   "link": "https://www.crazygames.com/game/draw-climber",
+   "one_line_rule": "Draw your climber's legs to get over obstacles"
+  },
+  {
+   "name": "Butter Run",
+   "link": "https://kungam.itch.io/butter-run",
+   "one_line_rule": "Butter climbs out of a bowl by jumping"
+  }
+ ]
+}

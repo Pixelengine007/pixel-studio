@@ -1,0 +1,80 @@
+{
+ "id": "P025",
+ "name": "Pike Ceiling",
+ "descriptions": {
+  "premise": "a frozen lake hangs over a town; saw pieces out of it to drop on fires",
+  "rule": "draw a closed shape overhead, that exact piece falls; hole size decides what escapes, holes refreeze",
+  "genre": "cut-to-drop physics puzzle / firefighting arcade"
+ },
+ "searches": [
+  "frozen lake in the sky saw ice pieces drop on fires puzzle game",
+  "draw a shape to cut ice ceiling piece falls put out fires game",
+  "itch.io game cut a hole in frozen lake above city, ice falls to extinguish burning buildings",
+  "Steam puzzle firefighting cut ice blocks overhead drop on flames fish fall out",
+  "\"ice\" cutting physics game draw closed loop piece falls crush enemies below (Cut the Rope like, slice ceiling)",
+  "App Store firefighting game drop ice cubes on burning town draw to cut",
+  "Google Play ice saw game cut circle in ice falls on fire firefighter puzzle",
+  "Ludum Dare game lake above your head pike fish fall from ice sky",
+  "Poki CrazyGames draw to cut shape falls put out fire puzzle game",
+  "Flash game saw shapes out of ceiling to drop on things below physics draw polygon",
+  "Global Game Jam frozen sky ice hole falling water fire cats fishmonger game",
+  "YouTube game carve chunk of ice from sky drop it on fire gameplay indie",
+  "frozen lake over a town game cut ice blocks fall on fires monsters fall through holes"
+ ],
+ "closest": [
+  {
+   "name": "ice drop",
+   "link": "https://jeuvoard.itch.io/ice-drop",
+   "core_rule": "Cut out ice by closing a loop while moving, avoiding spikes and urchins, to rescue your homeland.",
+   "look": "Top-down pixel art on snow and water.",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Slice the Ice",
+   "link": "https://apps.apple.com/us/app/id372344620",
+   "core_rule": "Slice ice blocks and ropes so rubber ducks reach a weasel.",
+   "look": "HD cartoon snow and reef levels.",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Fire & Ice Puzzles",
+   "link": "https://apps.apple.com/us/app/-/id1498016046",
+   "core_rule": "Create ice blocks in a grid level and remove all the fires with a wand.",
+   "look": "Little described on the store page.",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Slicing something so that it falls onto targets is a well-worn physics genre (Slice the Ice, Cut the Rope relatives), ice against fire is an old puzzle pairing (Fire & Ice), and cutting ice by drawing a loop exists (ice drop). A player could read it as a slicing puzzle with a firefighting skin. No game found lets the drawn outline be the falling piece while the hole left behind is itself the hazard.",
+ "label": "nothing found",
+ "verdict": "keep",
+ "closest_game": {
+  "name": "ice drop",
+  "link": "https://jeuvoard.itch.io/ice-drop",
+  "how_ours_differs": "ice drop is a top-down game where you move to close loops on the floor; ours cuts a ceiling so that the exact shape falls on fires below, and the hole left releases pike and weakens later cuts."
+ },
+ "games_found": [
+  {
+   "name": "ice drop",
+   "link": "https://jeuvoard.itch.io/ice-drop",
+   "one_line_rule": "Cut out ice by making a loop while dodging spikes."
+  },
+  {
+   "name": "Slice the Ice",
+   "link": "https://apps.apple.com/us/app/id372344620",
+   "one_line_rule": "Slice ice and ropes to deliver ducks."
+  },
+  {
+   "name": "Fire & Ice Puzzles",
+   "link": "https://apps.apple.com/us/app/-/id1498016046",
+   "one_line_rule": "Create ice and clear every fire in a level."
+  },
+  {
+   "name": "Ice Alarm Fire",
+   "link": "https://littler-fish.itch.io/ice-project",
+   "one_line_rule": "Firefighters save people from a freezing building by shooting flames; premise words only."
+  }
+ ]
+}

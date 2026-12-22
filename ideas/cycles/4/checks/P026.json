@@ -1,0 +1,87 @@
+{
+ "id": "P026",
+ "name": "Woken Houses",
+ "descriptions": {
+  "premise": "every house you deliver a parcel to stands up and follows you",
+  "rule": "each delivery adds a follower whose size and speed you chose; followers block streets or form walls",
+  "genre": "delivery arcade with snake-like growing tail and obstacle"
+ },
+ "searches": [
+  "delivery game houses stand up and follow you after delivering parcel",
+  "itch.io game houses with legs follow you paperboy snake delivery walking houses",
+  "game where buildings come alive and chase the mailman after mail delivery",
+  "snake-like delivery game each customer's house joins your tail",
+  "Steam game walking houses follow you delivery bike town wake up",
+  "App Store Google Play paperboy game houses come to life and follow you",
+  "Ludum Dare game delivering wakes sleeping houses, they grow legs and follow",
+  "Global Game Jam house with legs delivery parcel postman living houses game",
+  "Poki CrazyGames delivery game buildings follow you snake houses",
+  "flash game postman every house you visit follows you in a line",
+  "YouTube indie game mail carrier living houses stand up and run after you gameplay",
+  "game listen at the door guess who is sleeping deliver package without waking",
+  "\"Moving Out\" OR \"Walking house\" game deliver parcels to houses that walk away on legs indie",
+  "itch.io game each delivery adds a follower that blocks your path, delivery gets harder customers follow you",
+  "\"village follows you\" game deliver to houses they grow legs and walk behind you jam"
+ ],
+ "closest": [
+  {
+   "name": "Mail Run",
+   "link": "https://pancakeattack.itch.io/mail-run",
+   "core_rule": "A postman delivers to moving houses within 30 seconds; a house stops once it has its mail.",
+   "look": "2D isometric tilemap.",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Delivery Snake",
+   "link": "https://nateycakes.itch.io/delivery-snake",
+   "core_rule": "Snake: collect pellets to grow, then bring the whole body into a delivery zone to score and reset.",
+   "look": "Pixel art.",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Delivery (piffle)",
+   "link": "https://piffle.itch.io/delivery",
+   "core_rule": "Drive through a neighbourhood and throw packages at the right houses for money.",
+   "look": "Little described on the page.",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "At heart it can be read as snake with a delivery skin: every success lengthens the thing that blocks you (Delivery Snake and many snake variants). Delivering to houses that move already exists (Mail Run). The pitch stands on the guess-the-sleeper choice and on followers that behave as differently sized, self-moving walls you can use.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {
+  "name": "Mail Run",
+  "link": "https://pancakeattack.itch.io/mail-run",
+  "how_ours_differs": "In Mail Run the houses move before delivery and stop once served; in ours delivery wakes them, they follow you, and which one you wake shapes the streets and hiding places."
+ },
+ "games_found": [
+  {
+   "name": "Mail Run",
+   "link": "https://pancakeattack.itch.io/mail-run",
+   "one_line_rule": "Deliver to moving houses before time runs out."
+  },
+  {
+   "name": "Delivery Snake",
+   "link": "https://nateycakes.itch.io/delivery-snake",
+   "one_line_rule": "Grow a snake and cash its length in at a delivery zone."
+  },
+  {
+   "name": "Delivery (piffle)",
+   "link": "https://piffle.itch.io/delivery",
+   "one_line_rule": "Throw packages at the correct houses from a van."
+  },
+  {
+   "name": "House Of Legs",
+   "link": "https://darrenh.itch.io/house-of-legs",
+   "one_line_rule": "A walking house runs, collects people and couches and dodges hazards."
+  },
+  {
+   "name": "Moving Houses",
+   "link": "https://gordgames.itch.io/moving-houses",
+   "one_line_rule": "Title match on itch.io, not opened; rule unchecked."
+  }
+ ]
+}
