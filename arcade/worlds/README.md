@@ -188,6 +188,27 @@ From the restart, the series follows `PLAN.md` in this folder (proposed 21 Dec, 
    - **Web check (two searches):** colour-feeding monsters exist (Monster Snack and Feed Me Munchy on phones; Feed the Fiend and Hungry Zombies on the web). Sock-pair puzzles exist (Odd Socks, with a sock monster as a hazard; SockSense). No game was found where pairs are thrown into a moving mouth. Two searches are not a full check.
    - **Not checked:** the sound by ear, a real phone, fun. No fixed-habit player was run (one that always throws the same sock). The test players wait for a sock to land before the next throw; a person can throw faster.
 
+10. **Star Net** (#36, 22 Dec): `games/star-net/`. Taken out of the list's order: the 18 ideas after Sock Monster are all throwing games, and this is the series' first catching game. Card: `games/star-net/look.md`.
+   - **You are** two owls carrying a net over a sleeping town.
+   - **Move:** hold and drag to fly the net under the falling stars (it flies 520 px a second); let go to toss what it holds back into the sky.
+   - **Rule:** stars in the net heat it, each one more faster (a gold star 0.08 a second, a blue one 0.16). At the top the net burns through: the stars pop up and come down again, and the hole mends in 0.7 s, in time to catch them once more. A star on the roofs is a life (at most one every 1.5 s).
+   - **Scoring:** a toss pays 10 times the square of its stars, plus 20 a blue one. At the end of a night: 100 for no roof lost and 100 for a net that never burnt. No pay for speed: the sky sets the pace.
+   - **Progress:** every star tossed back takes its place in the night's constellation, and the lines draw the figure.
+   - **Levels:**
+     1. FIRST LIGHT (the hare): gold stars, slowly.
+     2. BLUE STARS (the fish): faster and twice as hot.
+     3. THE WIND (the cat): gusts push falling stars sideways.
+     4. THE CLOUD (the bear): a cloud hides what falls behind it.
+     5. THE SHOWER (the dragon): four stars at once, with the wind and the cloud.
+   - **Fairness:** a new star appears only where a net flown well can still reach it between the stars already falling.
+   - **The grey toy** passed the checks on its first run; the rules were not changed after it.
+   - **Measured:**
+     - Order test (levels 1, 3, 5; three runs each; nothing, random, slow, average, perfect): 0, 13, 717, 761, 841 (perfect against average 1.11) / 0, 10, 978, 997, 1127 (1.13) / 0, 30, 1036, 1271, 1500 (1.18). In order on every level; the lead grows, but it is small: the stars' spacing caps a net at about four, so the perfect player gains one star a toss at most.
+     - Lives lost a night (slow, average, perfect): 0, 0, 0 on night 1; 1.3, 0.3, 0 on night 3; 2.0, 1.3, 0 on night 5, where the slow player fails one run in three.
+     - Bot test (6 runs): idle, spam, hold and random 0 of 6 (they last about 12 s). Intended 6 of 6 over all five nights in 122 s.
+   - **Web check (one search):** catching falling stars is common (Star Fall, Starfall Keeper, Tiny Star Fall on phones), and filling a basket before you score exists (Catch a Falling Star, Windows). Not found: a net that heats with its load and burns through, and stars caught again after the burn.
+   - **Not checked:** the sound by ear, a real phone, fun. The cloud changes nothing for the test players (they know where a hidden star is); it only makes it harder for people.
+
 ## Improve pass on all 8 games (13 Dec, 19:25, on Thomas's "imrpove all existing games")
 
 Each game was reviewed from frames: the title, level 1 early and late, levels 3 and 5, and the end of a lost game. Each was also measured per level with the test players. The biggest weaknesses were fixed, and each game passed the bot test again. All four shared files were left untouched, because the other chat's arcade uses them.

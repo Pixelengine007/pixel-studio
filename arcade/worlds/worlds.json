@@ -583,8 +583,9 @@
   "reel": 4,
   "build": 5,
   "star": false,
-  "cast": "creatures only",
-  "status": "todo"
+  "cast": "two owls with a net; the stars; a town of little houses",
+  "status": "built",
+  "line": "Two owls carry a net over a sleeping town: fly it under the falling stars, then let go to toss them back into the sky. More stars in one toss pay far more, but they heat the net until it burns through."
  },
  {
   "rank": 37,

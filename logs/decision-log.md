@@ -1857,3 +1857,17 @@ Also operational: run.py stalls when detached; foreground chunks with --first-se
   - After this game the kinds rotate, as the plan says: the 18 ideas after it in the list are also throwing games.
 - **Measured:** `arcade/worlds/README.md`, entry 9. Bot test 6 runs: trivial players 0%, intended 100%.
 - **Not checked:** the sound by ear, a real phone, fun; no fixed-habit player; the web check was two searches.
+
+## 22 Dec 2026 (after 14:03) - Invented Worlds game 10: Star Net
+- **On:** his "begin to build the 9 game and so on" (14:03). After Sock Monster the build goes on with game 10.
+- **Decided, with reasons:**
+  - Game 10 is #36 Star Net, not #12 Bone Fetch. The 18 ideas after Sock Monster in the list are all throwing games, and the plan rotates the kinds. Star Net is the first catching idea, and its pitch already holds a real choice (hold on or let go). Told to him when game 9 was delivered.
+  - Let go to toss, instead of carrying the stars somewhere: one thumb, one decision. A toss pays by the square of its stars, so holding on is the daring way and it pays.
+  - The burn costs no life by itself: the stars pop out and can be caught again. It is the idea's promised moment and a mistake, so it is a setback first.
+  - No pay for speed here: the sky sets the pace, so a fast night is not the player's doing.
+  - No night filter and no light pools in this game: with them every star drew a disc around itself, and the vignette drew an arch over the sky.
+  - A new star appears only where a well-flown net can still reach it, so the perfect player never loses a roof to an impossible pair.
+- **Measured:** `arcade/worlds/README.md`, entry 10. Order test in order on nights 1, 3, 5 (perfect against average 1.11, 1.13, 1.18). Bot test 6 runs: trivial players 0%, intended 100%.
+- **Found:** the skill gap is small. The stars' spacing caps a net at about four stars, so a perfect player gains one star a toss at most. Wider gaps would need stars that sometimes fall close together on purpose.
+- **Also:** `arcade/worlds/HOWTO.md` (how a game of the series is put together) and `arcade/worlds/shots.py` (a sheet of frames for the review), so the next session does not have to work them out again.
+- **Not checked:** the sound by ear, a real phone, fun; the web check was one search.
