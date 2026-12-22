@@ -1904,3 +1904,15 @@ Also operational: run.py stalls when detached; foreground chunks with --first-se
   - Built to the difficulty mark of this afternoon from the start. The grey toy met it on its first run (the average test player loses about one life a run), so nothing was tuned afterwards.
 - **Measured:** `arcade/worlds/README.md`, entry 12. Bot test 6 runs on the final file: trivial players 0%, intended 100%.
 - **Not checked:** the sound by ear, a real phone, fun; the web check was one search.
+
+## 23 Dec 2026 (on his "go on" of 22 Dec 23:57) - Invented Worlds game 13: Death's Arm Wrestle
+- **His words:** "go on" (22 Dec 23:57).
+- **Decided, with reasons:**
+  - Game 13 is #95 Death's Arm Wrestle: a kind not built yet (fight), and the first game of the series with an opponent who acts on his own timing. None of the 12 before it has one.
+  - The cat for "you": no humans in this series, and nine lives give the five levels their meaning (lives 5 to 9).
+  - The web check found that phone arm-wrestle games are won by tapping fast. Here mashing loses: every tap costs strength and a cramp loses the round. The game is the list's own sentence: "tap when he tires, and don't let him see you're tired too".
+  - His tricks are told apart by his eyes (dim is real, gold is a trick), and his look at your arm is drawn as a red dotted line. What decides a round has to be visible.
+  - The first toy was unwinnable beyond level 1 even for the perfect test player. It was rebalanced on plain shapes before anything was drawn: Death strong but slow, rest wins strength back, a trick never chains two pushes.
+- **Measured:** `arcade/worlds/README.md`, entry 13. Order test in order on all five levels; bot test 6 runs: trivial players 0%, intended 100%.
+- **Against the difficulty mark:** the average test player loses about a third of a life in a run (the mark says about one), but needs 89 s for level 5 and finishes it in 2 runs of 3. The slow one does not finish level 5. Left there: the last level is already long.
+- **Not checked:** the sound by ear, a real phone, fun; whether his eyes can be read on a phone; the web check was one search.

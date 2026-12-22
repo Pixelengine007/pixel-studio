@@ -1530,8 +1530,9 @@
   "reel": 4,
   "build": 5,
   "star": false,
-  "cast": "you: a cat on its ninth life",
-  "status": "todo"
+  "cast": "you: an old tomcat on his fifth life; Death",
+  "status": "built",
+  "line": "An old tomcat arm-wrestles Death for one more life. Tap to push, but every tap costs strength: rest while he pushes, push when he tires, and watch his eyes, because sometimes he only pretends."
  },
  {
   "rank": 96,
