@@ -36,6 +36,8 @@
   // ---------- the world ----------
   function setup(G) { return { t: 0, guests: [], spell: null, parts: [], cool: 0, startT: 0, kingFrog: false, demoOver: false, shots: 0 }; }
   function level(G, w, n) {
+    if (w.lvN === n) G.score = w.score0; else { w.lvN = n; w.score0 = G.score; }
+    w.streak = 0;
     const L = LV[n - 1]; w.L = L; G.goal = L.greens.length; G.limit = 45; w.spells = L.greens.length + 2; w.startT = 0; w.spell = null; w.parts = []; w.cool = 0.4; w.kingFrog = false; w.dt0 = w.t; w.shots = 0;
     w.guests = []; for (let i = 0; i < L.couples * 2; i++) w.guests.push({ id: i, sp: SPECIES[(i * 3 + n) % 4], hat: L.greens.includes(i) ? GREEN : HATS[(i * 5 + n) % 4], gown: GOWNS[(i * 3 + n) % GOWNS.length], frog: 0 });
     G.repaint();
@@ -60,13 +62,13 @@
   }
   function bounce(G, w) { const sp = w.spell; sp.b += 1; G.sfx('ping'); for (let i = 0; i < 5; i++) w.parts.push({ x: sp.x, y: sp.y, vx: G.rnd(-50, 50), vy: G.rnd(-50, 50), life: 0.3, c: '#b8ff9a' }); if (sp.b > BOUNCES) fizzle(G, w); }
   function outOf(G, w) { if (w.spells > 0 || w.spell || G.got >= G.goal) return; if (G.mode === 'play') { G.hurt('NO SPELLS!'); if (G.mode === 'play') { const h = G.hurtLv, g0 = G.got; level(G, w, G.level); G.hurtLv = h; G.got = 0; } } else w.demoOver = true; }
-  function fizzle(G, w) { const sp = w.spell; if (!sp) return; for (let i = 0; i < 8; i++) w.parts.push({ x: sp.x, y: sp.y, vx: G.rnd(-40, 40), vy: G.rnd(-40, 40), life: 0.4, c: '#8ae07a' }); w.spell = null; w.cool = 0.25; G.sfx('fizz'); outOf(G, w); }
+  function fizzle(G, w) { const sp = w.spell; if (!sp) return; for (let i = 0; i < 8; i++) w.parts.push({ x: sp.x, y: sp.y, vx: G.rnd(-40, 40), vy: G.rnd(-40, 40), life: 0.4, c: '#8ae07a' }); w.spell = null; w.cool = 0.25; w.streak = 0; G.sfx('fizz'); outOf(G, w); }
   function poof(G, w, x, y) { for (let i = 0; i < 18; i++) { const a = G.rnd(0, TAU), v = G.rnd(30, 110); w.parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0.6, c: G.pick(['#9aff7a', '#e8ffd0', '#5ae05a']) }); }
     for (let i = 0; i < 6; i++) { const a = i / 6 * TAU; w.parts.push({ x: x + Math.cos(a) * 6, y: y - 8 + Math.sin(a) * 4, vx: Math.cos(a) * 22, vy: Math.sin(a) * 14 - 10, life: 0.7, c: i % 2 ? '#c8f4b8' : '#9ad88a', puff: 1 }); }
     w.parts.push({ x, y: y - 6, vx: 0, vy: 0, life: 0.3, c: '#e8ffd0', ring: 1 }); G.shake(2, 0.15); }
   function hitGuest(G, w, gq, d) { const play = G.mode === 'play'; w.spell = null; w.cool = 0.35; gq.frog = 1; poof(G, w, d.x, d.y); G.sfx('ribbit');
-    if (gq.hat === GREEN) { w.kingMood = ['joy', 1.4]; if (play) { G.add(100, d.x, d.y - 16); G.callout('RIBBIT!', 'green'); G.gain(1); } else if (w.guests.filter((q) => q.hat === GREEN && !q.frog).length === 0) w.demoOver = true; }
-    else { G.sfx('oops'); gq.wrong = true; w.kingMood = ['angry', 1.6]; if (play) { G.score = Math.max(0, G.score - 50); G.rt += 3; G.callout('WRONG HAT!', 'red'); } outOf(G, w); } }      // a wrong frog croaks, costs a spell, time and points, and turns back
+    if (gq.hat === GREEN) { w.kingMood = ['joy', 1.4]; w.streak = (w.streak || 0) + 1; if (play) { const k = Math.min(3, w.streak); G.add(50 + 50 * k, d.x, d.y - 16); G.callout(k === 1 ? 'RIBBIT!' : k === 2 ? 'DOUBLE!' : 'TRIPLE!', k === 1 ? 'green' : 'gold'); if (G.got + 1 >= G.goal && w.spells > 0) G.add(50 * w.spells); G.gain(1); } else if (w.guests.filter((q) => q.hat === GREEN && !q.frog).length === 0) w.demoOver = true; }
+    else { G.sfx('oops'); gq.wrong = true; w.streak = 0; w.kingMood = ['angry', 1.6]; if (play) { G.score = Math.max(0, G.score - 50); G.rt += 3; G.callout('WRONG HAT!', 'red'); } outOf(G, w); } }      // a wrong frog croaks, costs a spell, time and points, and turns back
   function hitKing(G, w) { const K = kingAt(w.L, T(w)); w.spell = null; w.cool = 0.5; w.kingFrog = true; w.kingT = 0; poof(G, w, K.x, K.y); G.sfx('roar'); G.shake(5, 0.4); if (G.mode === 'play') G.hurt('THE KING!'); else w.demoOver = true; }
   function stepBits(G, w, dt) { if (w.kingMood) { w.kingMood[1] -= dt; if (w.kingMood[1] <= 0) w.kingMood = null; } for (const p of w.parts) { p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt; } w.parts = w.parts.filter((p) => p.life > 0); for (const gq of w.guests) if (gq.frog) { gq.frog += dt; if (gq.wrong && gq.frog > 4) { gq.frog = 0; gq.wrong = false; } } if (w.kingFrog) { w.kingT = (w.kingT || 0) + dt; if (w.kingT > 4) w.kingFrog = false; } }
   function idle(G, w, dt) { if (G.mode === 'title' || !w.L) return; w.t += dt; stepBits(G, w, dt); }
@@ -165,7 +167,11 @@
         for (const d of D) { if (o.frogs[d.id]) continue; if (Math.hypot(x - d.x, y - d.y) < GR + 5) return { what: o.green[d.id] ? 'green' : 'wrong', b, t: f * dt }; } } }
     return { what: 'none' };
   }
-  function choose(o, t0, err) { let best = null; for (let a = 0.24; a < Math.PI - 0.24; a += 0.012) { const r = flight(o, a + err, t0); if (r.what !== 'green') continue; const v = -r.b * 0.5 - r.t; if (!best || v > best.v) best = { a, v }; } return best; }
+  // the planner takes the quickest throw that still lands on a green hat when it goes a hair to either side (a throw on a knife's edge is no plan)
+  function choose(o, t0, err) { const R = []; for (let a = 0.24; a < Math.PI - 0.24; a += 0.012) R.push([a, flight(o, a + err, t0)]);
+    let best = null, any = null; for (let i = 0; i < R.length; i++) { const [a, r] = R[i]; if (r.what !== 'green') continue; const v = -r.b * 0.5 - r.t; if (!any || v > any.v) any = { a, v };
+      if (i > 0 && i < R.length - 1 && R[i - 1][1].what === 'green' && R[i + 1][1].what === 'green' && (!best || v > best.v)) best = { a, v }; }
+    return best || any; }
   function observe(G, w) { if (!w.L) return {}; return { L: w.L, t: T(w), ready: !w.spell && w.cool <= 0, frogs: w.guests.map((q) => q.frog > 0), green: w.guests.map((q) => q.hat === GREEN), kingFrog: w.kingFrog, seed: S.seed || 1 }; }
   function tapToward(a) { return { down: true, x: LX + Math.cos(a) * 180, y: LY - Math.sin(a) * 180 }; }
   const M0 = { step: 0, a: 0, wait: 0 };
