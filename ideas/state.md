@@ -90,8 +90,11 @@ Plan: Claude Project doc `claude/2026-12-13-idea-plan.md` (read it whole at the 
   the spec, `adapters/hearsay.js` the reference.
 - Thomas's decisions go in the Project doc `claude/creative-log-part-2.md` (rule 14).
 
-## Cycle 3 progress (21 Dec, after the rate-limit pause)
-- toy-depot: part 1 FAIL round 1 (skill_shows 1.85 vs 2.0; sameRhythm blind depot-calling within 1% of noisy). Fix brief: blind calling must cost (whistle wakes houses in earshot); fixer running. Adapter strong bot has the depot-call tactic (writer updated it on request). NOTE: run.py stalls when detached - run it foreground only.
-- toy-teadance: KILLED 22 Dec (second fail). Fix (careless pairs stumble) hit its target but the re-run failed skill_shows (noisy>strong, equal play) and it_gets_harder (noisy lost 0 of 200): a player who knows the rule can never lose. Fun test 0 of 5 - purest chore signature yet. Kill note written.
-- toy-lampduel: KILLED 22 Dec (second fail). Path: finisher completed it (ducking, breath/block; trivial 0%, intended 88%, verified, committed) -> part 1 FAIL r1 (fixed mid stance won 200/200) -> one fix (half stance punished, counter pays; adapter strong bot updated by its writer to switch stances) -> part 1 PASS, part 2 PASS 4/5, fun test PASS 4/5 (FIRST EVER) -> part 3 FAIL (D1 sliding, D2-class arm over frame border; D6/D7 overturned by my verification). Kill note written; mechanic flagged for re-pitch.
-- Next per toy: verify myself, commit, parts 1-5 (part 5 fun_test report-only), one fix then kill; reels for passers (--scale 1); close.
+## Cycle 3: CLOSED 22 Dec 2026
+- Tea Dance KILLED (2nd fail: a player who knows the pairing rule never loses; fun test 0/5). Lamp Duel KILLED (2nd fail: no walk animation + arm over the frame border; first-ever fun-test pass 4/5 noted, mechanic flagged for re-pitch). Night Depot SHELF: parts 1 (after fix) to 4 pass, fun test 3/5 (first M2 pass), reel ready NOT posted, play page https://claude.ai/artifact/NQAVfdHWpui6Fb5issLhie.
+- Results: ideas/cycles/3/results.md. Wildcard-vs-ranked tally there; kill-notes pattern review due after cycle 4 closes.
+- Viewer ids used through v55; next v56.
+- Operational: run.py STALLS when run detached (nohup/background) - foreground only; chunk long runs with --first-seed and merge results/errors/rounds/seconds.
+
+## Resume point
+- Next: CYCLE 4, step 1: deal 15 cards (python3 tools/ideas/deal.py 15 --write), then the loop as the plan doc says.
