@@ -7,7 +7,8 @@
 //   depot fast, and it gets there sooner. Risk: fast trams spark and bang more, which wakes the town, and three lit houses
 //   lose the night. The safe options are push (a longer gap, slower tram), whistle and wait. Note: no on-screen text tells
 //   the player about the fast bonus; it shows only in the score counter.
-// Decisions (polled twice a second; a choice stays in force): which loose tram or bus to deal with and how, or to wait.
+// Decisions (polled twice a second; a choice stays in force): which loose tram or bus to deal with and how, to stand at
+//   the depot and call (added after the first smoke run; move kind whistle), or to wait.
 // Move kinds: push, rush, whistle (call it from the depot side), wait (stand still), dodge (step out of a charge, a reflex,
 //   recorded when it starts, not a decision).
 // Bots read only observe(): positions, headings and states of what is drawn, lit houses, blinking and lit rails, the clock
@@ -64,6 +65,8 @@
   const depotGoals = []; for (let i = 0; i < N; i++) if (cy(i) > 572 && OD[i] >= 10) depotGoals.push(i);
   const DEPOT = field(depotGoals, 10);   // how far a tram has to drive from anywhere to the depot
 
+  const CACHE = new Map();             // walking ways already worked out (a way depends only on the drawn map)
+
   // ---------- walking: the finger point that takes you to (gx, gy) round the walls ----------
   function walk(V, m, gx, gy, avoid) {
     const P = V.player; gx = clamp(gx, 16, 344); gy = clamp(gy, 52, 620);
@@ -72,7 +75,16 @@
     if (near && clearLine(P.x, P.y, gx, gy, 4) && (!avoid || segDist(avoid.x, avoid.y, P.x, P.y, gx, gy) > 34)) return { down: true, x: gx, y: gy };
     let g = cellOf(gx, gy);
     if (OD[g] < 5) { let bd = 1e9; for (let i = 0; i < N; i++) if (OD[i] >= 5) { const q = hyp(cx(i) - gx, cy(i) - gy); if (q < bd) { bd = q; g = i; } } }
-    const D = field([g], 5, avoid ? (j) => { const q = hyp(cx(j) - avoid.x, cy(j) - avoid.y); return q < 46 ? 5 * (1 - q / 46) : 0; } : null);
+    // a way is worked out once for a goal (and a tram to walk round), then used again while neither has moved a cell
+    const coarse = (i) => { const j = (Math.floor(i / NX) | 1) * NX + Math.min(NX - 1, (i % NX) | 1); return j < N && OD[j] >= 5 ? j : i; };   // to 16 px, so ways are reused
+    g = coarse(g);
+    const a = avoid ? coarse(cellOf(avoid.x, avoid.y)) : -1, key = g * (N + 1) + a + 1;
+    let D = CACHE.get(key);
+    if (!D) {
+      D = field([g], 5, avoid ? (j) => { const q = hyp(cx(j) - cx(a), cy(j) - cy(a)); return q < 46 ? 5 * (1 - q / 46) : 0; } : null);
+      if (CACHE.size > 1500) CACHE.clear();
+      CACHE.set(key, D);
+    }
     const path = downhill(D, P.x, P.y, 9); if (!path.length) return { down: true, x: gx, y: gy };
     let q = farthest(path, P.x, P.y, 4);
     const l = hyp(q[0] - P.x, q[1] - P.y) || 1, k = Math.max(1, 20 / l);   // a finger at least 20 px off walks at full speed
@@ -113,6 +125,24 @@
 
   const PUSH_GAP = 54, RUSH_GAP = 24;
 
+  // ---------- calling them home: stand at the depot's mouth and whistle for whoever is in earshot ----------
+  // Added after the first smoke run, where the one-trick sameRhythm bot (depot and whistle on a timer) beat the strong bot.
+  // The strong bot now knows the trick and uses it with its eyes open: it calls only when a tram can hear it, goes out for
+  // trams that cannot, steps out of a charge when it is out herding, and calls its first calls from the middle of the map so
+  // the far trams start down. Settings were chosen on seeds 101-130, not on the seeds of the smoke run (1-30).
+  const POST = [180, 590], MID = [180, 334], EARSHOT = 236;
+  const callable = (V, x, y) => loose(V).filter((t) => {
+    if (hyp(t.x - x, t.y - y) > EARSHOT || t.y > y - 20) return false;
+    if (t.kind === 'old' && (t.cs === 'tele' || t.cs === 'charge')) return false;
+    return !(t.kind === 'bus' && V.penned < V.quota);
+  });
+  // how much calling is worth now: above any push while someone would hear it at the post, nothing when no one would
+  function callValue(V, m) {
+    const P = V.player, n = callable(V, POST[0], POST[1]).length; if (!n) return -400;
+    const spoil = V.trams.filter((t) => t.st === 'pen' && t.y < POST[1] + 10 && hyp(t.x - POST[0], t.y - POST[1]) < 80).length;
+    return 1500 + 100 * Math.min(4, n) - hyp(P.x - POST[0], P.y - POST[1]) * 0.4 - spoil * 80 + (m.cur && m.cur.how === 'call' ? 90 : 0) - (V.houses.filter((h) => h.awake).length >= 2 ? 80 : 0);
+  }
+
   // ---------- the decision: which one, and how ----------
   function options(V, m) {
     const P = V.player, list = loose(V), lit = V.houses.filter((h) => h.awake).length, out = [];
@@ -136,8 +166,9 @@
       out.push({ label: 'rush:' + id, value: o.s - 25 - careful * 200, calm: -o.pd - 1000, risky: true, id, how: 'rush' });
       out.push({ label: 'whistle:' + id, value: o.s + (canCall ? 10 : -120), calm: -o.pd - 500, risky: false, id, how: 'whistle' });
     });
-    const done = V.penned >= V.quota && lit >= 2;
-    out.push({ label: 'wait:still', value: done ? 5000 : -500, calm: -5000, risky: false, how: 'wait' });
+    // the calm player's rule of thumb has no calling from the depot
+    if (m.bot !== 'calm') out.push({ label: 'whistle:depot', value: callValue(V, m), calm: -6000, risky: false, how: 'call' });
+    out.push({ label: 'wait:still', value: -500, calm: -5000, risky: false, how: 'wait' });
     out.sort((a, b) => (a.label < b.label ? -1 : 1));      // a fixed order, so the same choices read as the same situation
     return out;
   }
@@ -168,6 +199,7 @@
 
   function input(V, ctx) {
     const m = ctx.mem, bot = ctx.bot, P = V.player;
+    m.bot = bot;
     if (V.mode !== 'play') return { down: false };
     m.f = (m.f || 0) + 1;
     m.vel = m.vel || {}; m.prev = m.prev || {}; m.stale = m.stale || {};
@@ -194,13 +226,19 @@
       if (m.tid !== t.id) { m.tid = t.id; ctx.rec.move('push:' + t.id); }
       return walk(V, m, t.x, t.y - 40, null);
     }
-    const d = dodge(V, ctx); if (d) return d;
+    // at the post it keeps calling; out herding it steps out of the old tram's way
+    const d = m.cur && m.cur.how === 'call' ? null : dodge(V, ctx); if (d) return d;
     const L = loose(V);
     const gone = !m.cur || (m.cur.id !== undefined && !L.some((t) => t.id === m.cur.id));
     if (gone || (m.f % 30) === 0) {
       m.cur = GC.decide(ctx, options(V, m));
     }
     const c = m.cur; if (!c) return { down: false };
+    if (c.how === 'call') {             // go to the post; whistle when someone will hear it and the last call is wearing off
+      const [x, y] = V.t < 8 ? MID : POST;
+      if (V.whistleReady && m.f - (m.called || -999) > 118 && callable(V, P.x, P.y).length) { tap(m, P); return m.taps.shift(); }
+      return hyp(x - P.x, y - P.y) < 4 ? { down: false } : { down: true, x, y };     // a straight finger, as a thumb held on a spot
+    }
     if (c.how === 'wait') return { down: false };
     const t = L.find((q) => q.id === c.id); if (!t) { m.cur = null; return { down: false }; }
     // a tram that will not come nearer home is put down the list for a while (not for the calm player)
