@@ -93,5 +93,5 @@ Plan: Claude Project doc `claude/2026-12-13-idea-plan.md` (read it whole at the 
 ## Cycle 3 progress (21 Dec, after the rate-limit pause)
 - toy-depot: built, verified, committed (trivial 0%, intended 38%). Adapter being written.
 - toy-teadance: build committed (trivial 0%, intended 100%); part 1 FAIL round 1 (random structured pairing wins 177/200; skill_shows 1.01 vs gate 2.0; calm/atOnce above noisy). Fix brief at ideas/cycles/3/build/fix-toy-teadance.md; fixer running. Second fail = kill.
-- toy-lampduel: builder cut off at the 5h limit with a failing bot test (idle 12%, spam 12%, random 25%); finisher running against both briefs.
+- toy-lampduel: KILLED 22 Dec (second fail). Path: finisher completed it (ducking, breath/block; trivial 0%, intended 88%, verified, committed) -> part 1 FAIL r1 (fixed mid stance won 200/200) -> one fix (half stance punished, counter pays; adapter strong bot updated by its writer to switch stances) -> part 1 PASS, part 2 PASS 4/5, fun test PASS 4/5 (FIRST EVER) -> part 3 FAIL (D1 sliding, D2-class arm over frame border; D6/D7 overturned by my verification). Kill note written; mechanic flagged for re-pitch.
 - Next per toy: verify myself, commit, parts 1-5 (part 5 fun_test report-only), one fix then kill; reels for passers (--scale 1); close.
