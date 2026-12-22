@@ -1,5 +1,7 @@
-// Gameplay-check adapter: TEA DANCE (grey toy, games/toy-teadance).
-// ROUND: one dance night, from the first call to the end (80 s on the band's clock): won at the goal score (130), lost when the hall's
+// Gameplay-check adapter: TEA DANCE (grey toy, games/toy-teadance, VERSION 2).
+// THE VERSION 2 RULE: in a waltz or tango a pair dances well only with equal gems or six or more between them (a widower's pair always
+// counts); any other pair stumbles (no score, points and mood lost, a floor place held 6 s). The conga takes anyone but him.
+// ROUND: one dance night, from the first call to the end (80 s on the band's clock): won at the goal score (140), lost when the hall's
 // mood reaches 0 or the time runs out. That is one go as a player meets it (a tap after it starts a new night).
 // ESCALATION STEPS: the game's own status().step: 0 waltz only, 1 the tango has been called, 2 the conga, 3 the widower has arrived.
 // A lost round belongs to the step it ended in. A strong night can be won before step 3.
@@ -13,14 +15,16 @@
 // line already started is not counted as a new risk.
 // MOVE KINDS (what sort of pair goes out, not which dance is being called, so the caller alone cannot change the mix):
 //   even (an ordinary pair), lift (2 gems or fewer with 4 or more), star (both 4+), widower (the widower's partner), conga (start a
-//   line or add to it), hold (do nothing until the situation changes). Detail: gems, Tall/Short and floor spot of both dancers.
+//   line or add to it), clash (a waltz or tango pair that will stumble), hold (do nothing until the situation changes). Detail: gems, Tall/Short and floor spot of both dancers.
 // What bots read: the game's observe() only (the waiting dancers' place, gems, height, patience bar and flower; the line; the caller's
 // dance, the 3 s warning of the next one and the time since the call; mood, score, time left; whether there is room on the floor).
 // Decisions: 'poll', because "hold" stays in force: the bot looks again and again and a decision counts when the options or the
 // best of them change. A pair is one drag (press on one dancer, release on the other).
-// Strong bot: the game's own intended test player, rewritten over observe() (it reads nothing hidden): what the pair scores, the
-// walk-outs it prevents, and points per second of floor held when the hall is crowded; it starts a conga line only with four or
-// more waiting and early in the call.
+// Strong bot: the game's own intended test player, rewritten over observe() (it reads nothing hidden): only pairs that dance well,
+// and it holds when none is on offer; among them what the pair scores, the walk-outs it prevents, and points per second of floor
+// held when the hall is crowded; it starts a conga line only with four or more waiting and early in the call.
+// noisy, greedy, safe and random choose from the same options. A pair that would stumble stays on offer, valued below holding: the
+// strong bot never takes it, noisy can slip into it (when holding was best), random and calm can pick it.
 // Calm bot: whoever has the lowest patience bar, with the next lowest legal partner, at a slower pace.
 // One-trick bots: atOnce drags the newest arrival onto the first legal partner as soon as it can; sameSide always takes the
 // leftmost, topmost dancer onto the next legal one in that order; sameRhythm drags spot to spot in a fixed cycle once a second,
@@ -46,13 +50,15 @@
     if ((a.widower && !b.danced) || (b.widower && !a.danced)) return false;
     return true;
   }
-  // score and seconds of the dance, as the rules give them for a waltz or tango
+  // the rule: equals, or six gems between them; the widower's pairs always count
+  const matched = (a, b) => a.widower || b.widower || a.skill === b.skill || a.skill + b.skill >= 6;
+  // score and seconds of the dance, as the rules give them for a waltz or tango that goes well
   function pairValue(a, b, dance) {
     const sa = a.skill, sb = b.skill;
     if (a.widower || b.widower) return { score: 22 + (a.widower ? sb : sa), dur: 8 };
     const brill = sa >= 4 && sb >= 4, lift = Math.min(sa, sb) <= 2 && Math.max(sa, sb) >= 4;
-    if (dance === 'tango') return { score: sa + sb + 4, dur: 3.6 + 0.3 * (sa + sb) };
-    return { score: sa + sb + (brill ? 3 : 0) + (lift ? 2 : 0), dur: 3.2 + 0.45 * (sa + sb) };
+    if (dance === 'tango') return { score: Math.round(1.6 * (sa + sb + 4)), dur: 3.6 + 0.3 * (sa + sb) };
+    return { score: Math.round(1.6 * (sa + sb + (brill ? 3 : 0) + (lift ? 2 : 0))), dur: 3.2 + 0.45 * (sa + sb) };
   }
   function strongValue(o, a, b) {
     const pv = pairValue(a, b, o.dance);
@@ -70,6 +76,7 @@
   function kindOf(o, a, b) {
     if (o.dance === 'conga') return 'conga';
     if (a.widower || b.widower) return 'widower';
+    if (!matched(a, b)) return 'clash';
     if (Math.min(a.skill, b.skill) >= 4) return 'star';
     if (Math.min(a.skill, b.skill) <= 2 && Math.max(a.skill, b.skill) >= 4) return 'lift';
     return 'even';
@@ -106,7 +113,7 @@
       if (!legal(o, a, b)) continue;
       const star = !a.widower && !b.widower && Math.min(a.skill, b.skill) >= 4;
       if (star) risk = true;
-      out.push({ a, b, label: label(o, a, b), value: strongValue(o, a, b), calm: calmValue(a, b), risky: star });
+      out.push({ a, b, label: label(o, a, b), value: matched(a, b) ? strongValue(o, a, b) : -1000, calm: calmValue(a, b), risky: star });
     }
     if (!out.length) return [];
     out.push({ label: 'hold:', value: -100, calm: -1000, risky: false });
