@@ -86,7 +86,7 @@
     c.x += c.vx * dt; c.y += c.vy * dt; if (c.y < 60) { c.y = 60; c.vy = 0; }
     if (c.y >= GROUND - R && !c.ground) { c.y = GROUND - R; c.ground = true; c.vy = 0;
       if (C.ponds.some(([a, b]) => c.x > a && c.x < b)) { crash(G, w, 'SPLASH!'); return; }
-      if (C.goal && c.x > C.goal[0] && c.x < C.goal[1]) { w.done = true; G.sfx('cheer2'); if (G.mode === 'play') { G.callout('LANDED!', 'green'); G.add(Math.max(0, Math.round((L.par * 2 - G.rt) * 10))); if (G.hurtLv === 0) { G.add(100); G.float('NOT A BUMP! +100', c.x, c.y - 44, 'gold'); } G.gain(1); } else w.demoOver = true; return; }
+      if (C.goal && c.x > C.goal[0] && c.x < C.goal[1]) { w.done = true; G.sfx('cheer2'); if (G.mode === 'play') { G.callout('LANDED!', 'green'); { const sp = Math.max(0, Math.round((L.par * 2 - G.rt) * 10)); G.add(sp); if (sp) G.float('FAST +' + sp, c.x, c.y - 70, 'cream'); } if (G.hurtLv === 0) { G.add(100); G.float('NOT A BUMP +100', c.x, c.y - 44, 'gold'); } G.gain(1); } else w.demoOver = true; return; }
       G.sfx('land'); if (w.safe < c.x - 40) w.safe = Math.max(w.safe, c.x - 60); }
     if (c.x > L.W - 30) { c.x = L.W - 30; c.vx = 0; }
     if (hits(C, movers(L, w.t), c.x, c.y, R)) { crash(G, w, 'BUMP!'); return; }

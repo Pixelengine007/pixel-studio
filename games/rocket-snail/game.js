@@ -112,7 +112,7 @@
     // the thrush and the hedgehog
     stepBird(G, w, dt); stepHog(G, w, dt);
     // the lettuce, the window, the heap: a safe landing there wins the day
-    if (s.st === 'top' && s.x >= L.goal[0] && s.y <= L.goal[1] && !w.done) { w.done = true; G.sfx('party'); if (G.mode === 'play') { G.callout(G.level === 5 ? 'PARTY!' : 'MADE IT!', 'green'); G.add(Math.max(0, Math.round((L.par * 2 - G.rt) * 10))); G.add(Math.round(s.slime), s.x, s.y - 30); if (G.hurtLv === 0) G.add(100); G.gain(1); } else w.demoOver = true; }
+    if (s.st === 'top' && s.x >= L.goal[0] && s.y <= L.goal[1] && !w.done) { w.done = true; G.sfx('party'); if (G.mode === 'play') { G.callout(G.level === 5 ? 'PARTY!' : 'MADE IT!', 'green'); { const sp = Math.max(0, Math.round((L.par * 2 - G.rt) * 10)), sl = Math.round(s.slime); G.add(sp + sl); if (sp) G.float('FAST +' + sp, s.x, s.y - 82, 'cream'); G.float('SLIME LEFT +' + sl, s.x, s.y - 56, 'cream'); } if (G.hurtLv === 0) { G.add(100); G.float('NOT A SCRATCH +100', s.x, s.y - 30, 'gold'); } G.gain(1); } else w.demoOver = true; }
   }
   function crawl(G, w, dt) {
     const L = w.L, s = w.sn, o = L.solids[s.i]; s.walk += dt * 6;

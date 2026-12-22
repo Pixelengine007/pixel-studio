@@ -116,7 +116,7 @@
     const c = Math.cos(e.th), sn = Math.sin(e.th), hx = e.x + c * 30, hy = e.y + sn * 30;
     if (!w.carry && !w.done && e.floured <= 0) { const it = w.tgt, tx = w.tgtFloor ? w.tgtFloor.x : it.x, ty = w.tgtFloor ? w.tgtFloor.y : it.y;
       if (Math.hypot(hx - tx, hy - ty) < REACH) { w.carry = it; it.dead = true; it.tb.items = it.tb.items.filter((q) => q !== it); w.tgtFloor = null; e.pickT = 1; G.sfx('pick'); if (G.mode === 'play') G.callout('GOT IT!', 'green'); } }
-    if (w.carry && !w.done && e.y > 842 && Math.abs(e.x - DX) < 28) { w.done = true; G.sfx('bell'); if (G.mode === 'play') { G.add(100, e.x, e.y - 60); G.add(Math.max(0, Math.round((w.L.par * 2 - G.rt) * 10))); G.add(Math.max(0, 200 - 50 * w.broken)); if (w.broken === 0) G.callout('NOT A CHIP!', 'gold'); if (G.hurtLv === 0) G.add(100);      // what pays: a quick errand, a careful one, one nobody caught you on
+    if (w.carry && !w.done && e.y > 842 && Math.abs(e.x - DX) < 28) { w.done = true; G.sfx('bell'); if (G.mode === 'play') { G.add(100, e.x, e.y - 60); { const sp = Math.max(0, Math.round((w.L.par * 2 - G.rt) * 10)), care = Math.max(0, 200 - 50 * w.broken); G.add(sp + care); if (sp) G.float('QUICK +' + sp, e.x, e.y - 80, 'cream'); if (care) G.float('CAREFUL +' + care, e.x, e.y - 100, 'cream'); } if (w.broken === 0) G.callout('NOT A CHIP!', 'gold'); if (G.hurtLv === 0) { G.add(100); G.float('NOT CAUGHT +100', e.x, e.y - 120, 'gold'); }      // what pays: a quick errand, a careful one, one nobody caught you on
       G.gain(1); } else w.demoOver = true; }
   }
   function stepEl(G, w, dt, sx, sy) {
