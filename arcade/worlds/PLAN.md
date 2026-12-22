@@ -1,6 +1,6 @@
 # Plan: the 100 Invented Worlds games, built to be fun to play
 
-Proposed on 21 Dec 2026. Changed on 22 Dec, after Thomas asked for research on how to make fun games and then said "go on": the research is now in this plan, and the steps before the build have begun. The build of new games restarts only on Thomas's word. A newer message from him wins over this plan.
+Proposed on 21 Dec 2026. Changed on 22 Dec, after Thomas asked for research on how to make fun games and then said "go on": the research is now in this plan, and the steps before the build have begun. On 22 Dec Thomas said "build new games" and "no restart begin to build the 9 game and so on": the build goes on from game 9, and nothing is started over. The steps under "Before the build restarts" that are still open no longer wait: the web check and the choice of the next kind are done for each game just before it is built. A newer message from him wins over this plan.
 
 ## What is fixed
 

@@ -1843,3 +1843,17 @@ Also operational: run.py stalls when detached; foreground chunks with --first-se
 - **Not done:** the dead stretches in Rocket Snail and China Shop, Frog Spell's three-throw first dance, a choice or a deeper skill in the four flat games, one shared recipe for the test players, the generator's first draw, the web check of the 92, the new build order. Not checked: the sound by ear, a real phone, fun.
 - **Said to him:** the research says nothing predicts enjoyment without people; the scoring cannot make a level deeper than it is.
 - **Sources:** `arcade/worlds/RESEARCH.md`, `arcade/worlds/README.md`, `arcade/worlds/PLAN.md`, the runs saved by `playfeel.py`.
+
+## 22 Dec 2026 (14:02, 14:03) - Invented Worlds: "build new games"; game 9, Sock Monster
+- **His words:** "build  new games" (14:02) and, when Claude answered that the build "restarts", "no restart begin to build the 9 game and so on" (14:03).
+- **Read as:** the build of new games goes on from where the series stood: game 9, then the next ones. Nothing is started over and the 8 built games are not rebuilt. Game 9 is the next in the list, #11 Sock Monster. The plan's open steps (web check of all 92, a new build order) no longer wait; they are done per game, just before its build.
+- **Decided, with reasons:**
+  - The rule is pairs, not "the colour it shows". The web check found polished phone games in which a monster is fed the colour it asks for (Monster Snack, Feed Me Munchy), so that rule could not be the core. With pairs the player's first sock sets the colour, which also puts a choice into the hand: open with a sock whose twin you hold.
+  - Drag to throw, with the landing point shown, instead of the list's "swipe": the player has to pick one of three socks and aim in one gesture.
+  - Points for the combo (pairs in a row without a miss) and nothing for a sock as such; a sneeze takes back the points of the pairs it returns, so failing cannot pay (the fault found in Frog Spell and Hedgehog Bowling on 22 Dec).
+  - The sneeze, the idea's promised moment, never costs a life: it is a mistake, so it costs pairs and is the biggest show. The start screen shows it once.
+  - The grey toy came first and passed the order test on its first run (perfect against average 1.53, 1.90, 2.38 on nights 1, 3, 5); only then was the picture drawn. The rules were not changed after the toy; the hunger on nights 3 to 5 was tightened.
+  - Difficulty is left on the easy side (the average test player clears all five nights): the research says early levels should be easier than a designer expects, and the test players know the rules.
+  - After this game the kinds rotate, as the plan says: the 18 ideas after it in the list are also throwing games.
+- **Measured:** `arcade/worlds/README.md`, entry 9. Bot test 6 runs: trivial players 0%, intended 100%.
+- **Not checked:** the sound by ear, a real phone, fun; no fixed-habit player; the web check was two searches.

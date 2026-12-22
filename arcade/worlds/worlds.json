@@ -182,8 +182,9 @@
   "reel": 4,
   "build": 5,
   "star": false,
-  "cast": "creatures only",
-  "status": "todo"
+  "cast": "you: a house mouse; the sock monster and its little one; a cat (its paw)",
+  "status": "built",
+  "line": "You are the house mouse who feeds the sock monster under the bed: drag socks into its waddling mouth in matching pairs. An odd sock makes it sneeze them all back."
  },
  {
   "rank": 12,

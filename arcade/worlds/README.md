@@ -165,6 +165,29 @@ From the restart, the series follows `PLAN.md` in this folder (proposed 21 Dec, 
    - **Web check:** hedgehog-and-balloon games exist (Hedgehog Balloon Race, Hedgy Pop, Hedgehog Go! Go!), and so does a thorn ball bounced into balloons (Thorn And Balloons, a slingshot puzzle with gravity). No game of bowling a rolling hedgehog at balloon gangs that carry things away was found.
    - **Not checked:** the sound by ear, a real phone, fun. Real players aim worse than the test players, who know the physics.
 
+9. **Sock Monster** (#11, 22 Dec, on Thomas's "build new games" and "begin to build the 9 game and so on"): `games/sock-monster/`. The first game built by the plan of 22 Dec: a card, a grey toy, the play checks, and only then the picture. Card: `games/sock-monster/look.md`.
+   - **You are** the house mouse who feeds the sock monster under the bed.
+   - **Move:** press a sock, drag towards the mouth, let go. The sock flies 2.6 times the drag; a dotted arc and a ring show where it lands. You aim ahead of the waddling mouth.
+   - **Rule:** it eats pairs. The first sock in its mouth decides what the second must be. An odd sock makes it sneeze back every pair it has not swallowed for good (three pairs and a burp make them safe), and their points go back too. The sneeze never costs a life.
+   - **Hand:** three socks, a new one 0.45 s after a throw. Socks differ in pattern as well as colour. A laundry basket takes socks you want to put away; a sock on the floor breaks the combo.
+   - **Push-back:** its hunger runs down; a pair feeds it. When it runs out it eats a slipper (a life). The bar flashes, it turns red and glares before that.
+   - **Scoring:** a pair pays 100 times the combo (pairs in a row without a miss, up to 5). At the end of a night a fast night and a night without a lost slipper pay.
+   - **Levels:**
+     1. FIRST PAIRS: two kinds, a slow waddle.
+     2. LAUNDRY DAY: three kinds, so the hand does not always hold a pair.
+     3. THE CAT: its eyes show at the side, then its paw sweeps the floor and bats socks away.
+     4. THE LITTLE ONE: a second, smaller, faster mouth with its own pair.
+     5. MIDNIGHT FEAST: four kinds, both mouths and the cat.
+   - **Changed from the list's pitch:** the pitch said "the wrong colour". Feeding a monster the colour it asks for exists as polished phone games, so the rule became pairs: the player's own first sock sets the colour.
+   - **The grey toy** (plain shapes, before any art) passed the checks on its first run, and the rules were not changed after it. The only change was the hunger on nights 3 to 5 (17, 14 and 12 s, from 18, 16 and 14) and a burp that feeds 0.3 instead of filling the bar.
+   - **Measured:**
+     - Order test (levels 1, 3, 5; three runs each; nothing, random, slow, average, perfect): 0, 0, 1644, 1733, 2654 (perfect against average 1.53) / 0, 0, 2105, 2301, 4369 (1.90) / 0, 0, 2269, 2517, 6064 (2.41). In order on every level, and the perfect player's lead grows from night 1 to night 5.
+     - Seconds a night (slow, average, perfect): 20.8, 16.2, 8.9 on night 1; 56.5, 41.4, 18.1 on night 5. The longest wait without a move is 1.4 s.
+     - Bot test (6 runs): idle, spam, hold and random 0 of 6. Intended 6 of 6 over all five nights in 69 s.
+     - On the easy side: the slow and the average test player clear every night, and lose a slipper in one run of three on night 5.
+   - **Web check (two searches):** colour-feeding monsters exist (Monster Snack and Feed Me Munchy on phones; Feed the Fiend and Hungry Zombies on the web). Sock-pair puzzles exist (Odd Socks, with a sock monster as a hazard; SockSense). No game was found where pairs are thrown into a moving mouth. Two searches are not a full check.
+   - **Not checked:** the sound by ear, a real phone, fun. No fixed-habit player was run (one that always throws the same sock). The test players wait for a sock to land before the next throw; a person can throw faster.
+
 ## Improve pass on all 8 games (13 Dec, 19:25, on Thomas's "imrpove all existing games")
 
 Each game was reviewed from frames: the title, level 1 early and late, levels 3 and 5, and the end of a lost game. Each was also measured per level with the test players. The biggest weaknesses were fixed, and each game passed the bot test again. All four shared files were left untouched, because the other chat's arcade uses them.
@@ -329,6 +352,8 @@ What the table says:
 
 ## Queue
 
-The rank order is in `worlds.json`. #11 Sock Monster, #12 Bone Fetch, #13 Head Hoops, #14 Frog Rain, ... Stopped after Hedgehog Bowling on Thomas's word (13 Dec 18:28, "finisch the game and stop"). On 21 Dec he wrote "making the 100 games has to stay": the count stays, and the build restarts only on his word. At 17:46 he added "use only info of this project not others", so the method proposed for the restart rests on this series' own record only. At 18:01 he added "i dont want time in the plan, include in the plan to amke te games more fun". The plan is now `PLAN.md` in this folder (project doc `claude/2026-12-21-invented-worlds-plan.md`); the decision log of 21 Dec 18:01 has the reasons. At 23:45 he sent it again with "more fun to play", so the plan now puts a play list first, built on the measurements in "How the 8 play" above (decision log of 21 Dec 23:45). Before anything is shown: an itch.io game is called Rocket Snail and has the same premise, so ours needs a new name (`ideas/setup/fantasy-test.md`). A skipped idea keeps its row with status `skipped` and a note.
+**22 Dec:** the build goes on, on Thomas's "build new games" and, a minute later, "no restart begin to build the 9 game and so on": nothing is started over, the series continues where it stood. Game 9 is the next in the list, #11 Sock Monster (built). The 18 ideas after it in the list are also throwing games, so the next games are taken by rotating the kinds, as the plan says, each with its web check before the build.
+
+The rank order is in `worlds.json`. #12 Bone Fetch, #13 Head Hoops, #14 Frog Rain, ... The build had stopped after Hedgehog Bowling on Thomas's word (13 Dec 18:28, "finisch the game and stop"). On 21 Dec he wrote "making the 100 games has to stay": the count stays, and the build restarts only on his word. At 17:46 he added "use only info of this project not others", so the method proposed for the restart rests on this series' own record only. At 18:01 he added "i dont want time in the plan, include in the plan to amke te games more fun". The plan is now `PLAN.md` in this folder (project doc `claude/2026-12-21-invented-worlds-plan.md`); the decision log of 21 Dec 18:01 has the reasons. At 23:45 he sent it again with "more fun to play", so the plan now puts a play list first, built on the measurements in "How the 8 play" above (decision log of 21 Dec 23:45). Before anything is shown: an itch.io game is called Rocket Snail and has the same premise, so ours needs a new name (`ideas/setup/fantasy-test.md`). A skipped idea keeps its row with status `skipped` and a note.
 
 Of the 100, 21 are throwing games and 16 are catching games, and the queue runs in blocks of one kind: #11 to #29 are 19 throwing games in a row, and #36 to #51 are 16 catching games. Built in that order, the series will feel like one game reskinned. So the proposed build order rotates through the kinds, and each game needs its own rule and look.
