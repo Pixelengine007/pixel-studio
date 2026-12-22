@@ -60,7 +60,7 @@
   }
   function startPip(G, w) {      // Pip on a rocket leaving the pier
     const L = LEVELS[G.level - 1], q = newRocket(G, w, 276, PIER.y - 4, Math.sqrt(2 * GR * 380), Math.sqrt(2 * GR * 380) / GR * 0.92);
-    q.vx = 0; w.frog = { x: q.x, y: q.y, vx: 0, vy: 0, state: 'ride', rock: q, left: null, leftT: 9, face: 1, airT: 0, rideT: 0, spin: 0 };
+    q.vx = 0; w.frog = { x: q.x, y: q.y, vx: 0, vy: 0, state: 'ride', rock: q, left: null, leftT: 9, face: 1, airT: 0, rideT: 0, spin: 0, ride0: alt(q.y), lastRide: 0 };
     w.best = 0; w.chain = 0; w.goalHit = false; w.wind = 0; w.windTo = L.wind ? L.wind : 0; w.windT = 3;
   }
   function level(G, w, n) {
@@ -79,7 +79,7 @@
     if (q.kind === 'cracker') { w.rings.push({ x: q.x, y: q.y, r: 4, t: 0 }); G.sfx('crackle'); } else G.sfx('boom');
     const f = w.frog;
     if (f && f.state === 'ride' && f.rock === q) blast(G, w, q.kind === 'cracker' ? 'CRACKED!' : 'KABOOM!');
-    else if (f && q === f.left && f.leftT < 0.6 && (f.state === 'air' || f.state === 'ride') && G.mode === 'play') { G.callout('CLOSE ONE!', 'gold'); G.add(50, f.x, f.y - 34); G.shake(3, 0.25); }
+    else if (f && q === f.left && f.leftT < 0.6 && f.lastRide >= 90 && (f.state === 'air' || f.state === 'ride') && G.mode === 'play') { G.callout('CLOSE ONE!', 'gold'); G.shake(3, 0.25); }
   }
   function blast(G, w, msg) {
     const f = w.frog; f.state = 'air'; f.vy = -250; f.vx = G.rnd(-70, 70); f.left = f.rock; f.leftT = 0; f.rock = null; f.spin = 1; w.soot = 2.8; w.chain = 0; f.airT = 0;
@@ -97,14 +97,18 @@
     const dx = best.vx - ivx, dy = best.vy - ivy, l = Math.hypot(dx, dy) || 1; return { vx: ivx + dx / l * HOP, vy: ivy + dy / l * HOP, ok: false, tau: best.tau };      // out of reach: she jumps for it anyway, and falls short
   }
   // which rocket a tap means: the nearest to where the thumb came down (as it is now, or a moment ago: people tap what they saw)
-  function tapped(w, f, tx, ty) { let best = null, bd = 74;
-    for (const q of w.rockets) { if (q === f.rock || !q.alive) continue; let d = Math.hypot(q.x - tx, q.y + 16 - ty); for (let b = 0; b <= 0.46; b += 0.115) { const bt = Math.min(b, q.t), vy = q.vy - GR * bt; d = Math.min(d, Math.hypot(q.x - q.vx * bt - tx, q.y - (q.vy * bt - 0.5 * GR * bt * bt) - ty)); } if (d < bd) { bd = d; best = q; } }
+  function tapped(w, f, tx, ty) { let best = null, bd = 74; w.tapD = 999;
+    for (const q of w.rockets) { if (q === f.rock || !q.alive) continue; let d = Math.hypot(q.x - tx, q.y + 16 - ty); for (let b = 0; b <= 0.46; b += 0.115) { const bt = Math.min(b, q.t), vy = q.vy - GR * bt; d = Math.min(d, Math.hypot(q.x - q.vx * bt - tx, q.y - (q.vy * bt - 0.5 * GR * bt * bt) - ty)); } if (d < w.tapD) w.tapD = d; if (d < bd) { bd = d; best = q; } }
     return best; }
+  function endPay(G, L) { G.add(Math.max(0, Math.round((L.par * 2 - G.rt) * 20))); if (G.hurtLv === 0) { G.add(100); G.callout('CLEAN CLIMB!', 'gold'); } }
+  // a ride is graded when she leaves it: the height gained on that rocket
+  function rideEnd(G, w) { const f = w.frog, gain = alt(f.y) - (f.ride0 === undefined ? alt(f.y) : f.ride0); f.lastRide = gain; }
   function hop(G, w, tx, ty) {      // a tap on a rocket hops to meet it; a tap on empty sky hops that way
     const f = w.frog, q0 = f.rock, q = tapped(w, f, tx, ty), L = LEVELS[G.level - 1]; let v;
     if (q) { v = aimAt(f, q0, q, w.wind); if (v.ok) q.fuse = Math.max(q.fuse, q.t + v.tau + 0.35); }
     else if (L.moon && Math.hypot(tx - MOON.x, ty - MOON.y) < MOON.r + 40) v = aimAt(f, q0, { x: clamp(tx, MOON.x - MOON.r, MOON.x + MOON.r * 0.4), y: Math.min(ty, MOON.y - MOON.r * 0.5), vx: 0, vy: 0 }, w.wind);
-    else return;
+    else { if (w.tapD > 130) f.whiff = 0.3; return; }
+    rideEnd(G, w);
     f.vx = v.vx; f.vy = v.vy; f.state = 'air'; f.left = q0; f.leftT = 0; f.rock = null; f.face = f.vx >= 0 ? 1 : -1; f.airT = 0; f.spin = 0; f.target = q || null;
     G.sfx('hop');
   }
@@ -170,14 +174,14 @@
     for (const q of w.rockets) q.reach = f.state === 'ride' && q !== f.rock && q.fuse - q.t > 0.35 && Math.abs(q.x - f.x) < 220 && aimAt(f, f.rock, q, w.wind).ok;
     // Pip
     f.leftT += dt;
-    if (f.state === 'ride') { const q = f.rock; f.x = q.x; f.y = q.y; f.rideT += dt; if (I.pressed && f.rideT > 0.2) hop(G, w, I.wx, I.wy); }
+    if (f.state === 'ride') { const q = f.rock; f.x = q.x; f.y = q.y; f.rideT += dt; f.whiff = Math.max(0, (f.whiff || 0) - dt); if (I.pressed && f.rideT > 0.2 && !(f.whiff > 0)) hop(G, w, I.wx, I.wy); }
     else if (f.state === 'air') { f.airT += dt; f.vx += w.wind * dt; f.vy += GF * dt; f.x += f.vx * dt; f.y += f.vy * dt; if (f.x < 12) { f.x = 12; f.vx = Math.abs(f.vx) * 0.4; } if (f.x > WW - 12) { f.x = WW - 12; f.vx = -Math.abs(f.vx) * 0.4; }
       const q = catchCheck(f, w.rockets);
-      if (q) { f.state = 'ride'; f.rock = q; f.rideT = 0; w.landT = 0.45; w.landAt = { x: f.x, y: f.y, t: 0 }; w.chain += 1; f.spin = 0; G.sfx('land'); if (G.mode === 'play') { G.add(10 * Math.min(5, w.chain), f.x, f.y - 30); if (w.blown) G.callout('SAVED!', 'green'); else if (w.chain === 3) G.callout('NICE HOPS!', 'green'); else if (w.chain === 6) G.callout('ON FIRE!'); } w.blown = false; }
+      if (q) { f.state = 'ride'; f.rock = q; f.rideT = 0; w.landT = 0.45; w.landAt = { x: f.x, y: f.y, t: 0 }; w.chain += 1; f.spin = 0; f.ride0 = alt(f.y); G.sfx('land'); if (G.mode === 'play' && w.blown) G.callout('SAVED!', 'green'); w.blown = false; }
       else if (L.moon && Math.hypot(f.x - MOON.x, f.y - MOON.y) < MOON.r + 4 && f.y < MOON.y + MOON.r * 0.35) {      // the moon: any touch above its middle is a landing
         f.state = 'moon'; f.ma = clamp(Math.atan2(f.y - MOON.y, f.x - MOON.x), -2.7, -0.4); f.mx = MOON.x + Math.cos(f.ma) * MOON.r; f.my = MOON.y + Math.sin(f.ma) * MOON.r; f.x = f.mx; f.y = f.my; G.sfx('land');
         for (let i = 0; i < 5; i++) { const q2 = { x: G.rnd(60, 500), y: f.y + G.rnd(-60, 160), vx: 0, vy: 0, fc: G.pick(FW), burst: G.pick(['peony', 'chrys', 'willow']), kind: 'rocket', alive: true }; q2.fc = G.pick(FW); w.rockets.push(q2); q2.t = 0; q2.fuse = 0.15 + i * 0.25; q2.puffT = 9; }
-        if (G.mode === 'play') { G.callout('THE MOON!', 'green'); G.gain(1); } } }
+        if (G.mode === 'play') { endPay(G, LEVELS[G.level - 1]); G.callout('THE MOON!', 'green'); G.gain(1); } } }
     else if (f.state === 'moon') { moonWalk(f, dt); }
     else if (f.state === 'garland') { f.x = f.gx; f.y = f.gy; }
     // fell out of the picture: a rescue rocket comes up under her (a life lost)
@@ -185,10 +189,10 @@
     if (f.state === 'air' && (f.y > camB + 36 || f.y > LAKE + 4)) {
       if (G.mode !== 'play') { w.demoOver = true; }
       else { G.sfx('splash'); G.hurt(f.y > LAKE - 40 ? 'SPLASH!' : 'FELL!', f.x, Math.min(f.y, camB) - 30); w.chain = 0; w.blown = false;
-        if (G.mode === 'play') { const vy0 = Math.sqrt(2 * GR * 330), q = newRocket(G, w, clamp(f.x, 40, WW - 40), Math.min(camB + 20, PIER.y - 4), vy0, vy0 / GR * 0.95); q.vx = 0; f.state = 'ride'; f.rock = q; f.x = q.x; f.y = q.y; f.rideT = 0; f.spin = 0; } } }
+        if (G.mode === 'play') { const vy0 = Math.sqrt(2 * GR * 330), q = newRocket(G, w, clamp(f.x, 40, WW - 40), Math.min(camB + 20, PIER.y - 4), vy0, vy0 / GR * 0.95); q.vx = 0; f.state = 'ride'; f.rock = q; f.x = q.x; f.y = q.y; f.rideT = 0; f.spin = 0; f.ride0 = alt(f.y); } } }
     // height, goal
     const a = alt(f.y); if (a > w.best) { if (G.mode === 'play') G.score += Math.floor(a / 10) - Math.floor(w.best / 10); w.best = a; }
-    if (!L.moon && a >= L.goal && !w.goalHit && (f.state === 'ride' || f.state === 'air')) { w.goalHit = true; f.state = 'garland'; f.gx = f.x; f.gy = yAt(L.goal) + 10 * 4 * ((f.x % 80) / 80) * (1 - (f.x % 80) / 80); f.x = f.gx; f.y = f.gy; G.sfx('land'); for (let i = 0; i < 4; i++) { const q2 = newRocket(G, w, f.x + G.rnd(-120, 120), f.y + G.rnd(-80, 40), 0, 0.1 + i * 0.22); q2.vy = 0; q2.puffT = 9; } if (G.mode === 'play') { G.callout(L.name + '!', 'green'); G.gain(1); } }
+    if (!L.moon && a >= L.goal && !w.goalHit && (f.state === 'ride' || f.state === 'air')) { w.goalHit = true; if (f.state === 'ride') rideEnd(G, w); if (G.mode === 'play') endPay(G, L); f.state = 'garland'; f.gx = f.x; f.gy = yAt(L.goal) + 10 * 4 * ((f.x % 80) / 80) * (1 - (f.x % 80) / 80); f.x = f.gx; f.y = f.gy; G.sfx('land'); for (let i = 0; i < 4; i++) { const q2 = newRocket(G, w, f.x + G.rnd(-120, 120), f.y + G.rnd(-80, 40), 0, 0.1 + i * 0.22); q2.vy = 0; q2.puffT = 9; } if (G.mode === 'play') { G.callout(L.name + '!', 'green'); G.gain(1); } }
     if (G.mode !== 'play' && (alt(f.y) > 640)) w.demoOver = true;
     effects(G, w, dt);
   }
