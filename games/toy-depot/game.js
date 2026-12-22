@@ -4,6 +4,7 @@
 // (momentum, a wide swing, a drift), its pole sparks and the sparks wake sleepers (noise costs), a waking rail captures a wandering tram and
 // carries it the wrong way, and the old tram charges your lantern on its own timing. Escalation (status().step): 0 trams only, 1 buses
 // join and honk, 2 the old tram wakes and charges, 3 the rails wake.
+// VERSION 2: the whistle carries to the houses (much further and louder when no loose tram answers it), and sleeping houses score only on a won night.
 (function () {
   'use strict';
   const S = window.Studio, HD = window.HD, W = 360, H = 640, DT = 1 / 60, TAU = Math.PI * 2, PI = Math.PI;
@@ -13,6 +14,8 @@
   const DAWN = 84, QUOTA = 5, NTRAM = 8, PENY = 552;
   const LANE = [40, 180, 320];                               // left alley, main street, right alley
   const LR = 84;                                              // the lantern's reach
+  const WHISTLE_ANSWER = 230;                                 // a whistle is answered if a loose tram is this near
+  const WH_HEARD = { r: 240, amt: 0.08 }, WH_BLIND = { r: 600, amt: 0.55 };      // how far it carries to the houses, and how much it stirs them
   const RECTS = [
     { x0: 70, y0: 46, x1: 148, y1: 296 }, { x0: 212, y0: 46, x1: 290, y1: 296 },
     { x0: 70, y0: 436, x1: 148, y1: 536 }, { x0: 212, y0: 436, x1: 290, y1: 536 },
@@ -106,6 +109,14 @@
     }
     if (loud) for (const t of g.trams) if (t.st === 'pen') { const d = hyp(t.x - x, t.y - y); if (d < 170) t.rs += amt * 3 * (1 - d / 170); }
   }
+  function whistleNoise(x, y) {      // answered, the trams' bells soak it up; unanswered, it rings out over the whole street
+    const answered = g.trams.some((t) => t.kind !== 'bus' && (t.st === 'graze' || t.st === 'escape') && hyp(t.x - x, t.y - y) < WHISTLE_ANSWER);
+    const w = answered ? WH_HEARD : WH_BLIND, muffle = x < 68 || x > 292 ? 0.45 : 1;
+    for (const h of g.houses) {
+      const f = Math.max(0, 1 - rectDist(x, y, h.d) / w.r) * muffle; if (f <= 0) continue;
+      h.rest += w.amt * f; if (h.awake) h.quiet = 0;
+    }
+  }
   function spook(x, y, R, skip) { for (const t of g.trams) { if (t === skip || t.st === 'rail') continue; const d = hyp(t.x - x, t.y - y); if (d < R) { t.panic = 1.3; t.px = x; t.py = y; } } }
 
   // ---------- input ----------
@@ -123,7 +134,7 @@
     const p = g.p; p.imm = Math.max(0, p.imm - DT); p.wh = Math.max(0, p.wh - DT);
     if (p.stun > 0) { p.stun -= DT; if (p.stun <= 0) p.imm = 1; p.moving = 0; return; }
     if (inp.walk && inp.down) { const dx = inp.tx - p.x, dy = inp.ty - p.y, d = hyp(dx, dy); if (d > 3) { const sp = 78 * Math.min(1, d / 14); p.x += dx / d * sp * DT; p.y += dy / d * sp * DT; p.fx = dx / d; p.fy = dy / d; p.moving += DT; g.hintT = Math.min(g.hintT, 3); } else p.moving = 0; } else p.moving = 0;
-    if (inp.tap && p.wh <= 0) { p.wh = 1.0; p.whT = 0.001; S.sfx('whistle'); noise(p.x, p.y, 0.04, false); g.hintT = Math.min(g.hintT, 3); for (const t of g.trams) { const d = hyp(t.x - p.x, t.y - p.y); if (d < 240 && t.st !== 'rail' && (t.kind !== 'bus' || rnd() < 0.5) && !(t.kind === 'old' && t.cs !== 'idle' && t.cs !== 'dorm')) { t.lure = 2.6; t.lx = p.x; t.ly = p.y; } } }
+    if (inp.tap && p.wh <= 0) { p.wh = 1.0; p.whT = 0.001; S.sfx('whistle'); whistleNoise(p.x, p.y); g.hintT = Math.min(g.hintT, 3); for (const t of g.trams) { const d = hyp(t.x - p.x, t.y - p.y); if (d < 240 && t.st !== 'rail' && (t.kind !== 'bus' || rnd() < 0.5) && !(t.kind === 'old' && t.cs !== 'idle' && t.cs !== 'dorm')) { t.lure = 2.6; t.lx = p.x; t.ly = p.y; } } }
     if (p.whT > 0) { p.whT += DT; if (p.whT > 0.7) p.whT = 0; }
     for (let k = 0; k < 2; k++) { const q = pushAll(p.x, p.y, 5); if (q) { p.x += q.nx * q.pen; p.y += q.ny * q.pen; } }
   }
@@ -274,13 +285,13 @@
     for (const r of g.rings) r.t += DT; g.rings = g.rings.filter((r) => r.t < 0.7);
     // the count, the score, the end
     let pn = 0, pb = 0, bonus = 0; for (const t of g.trams) if (t.st === 'pen') { if (t.kind === 'bus') pb++; else { pn++; bonus += t.bonus; } }
-    g.penned = pn; g.score = pn * 100 + bonus + pb * 30 + g.houses.filter((h) => !h.awake).length * 20;
+    g.penned = pn; g.score = pn * 100 + bonus + pb * 30;
     if (pn === NTRAM) g.allT += DT; else g.allT = 0;
     if (g.awake >= 3) finish(false, 'THE TOWN WOKE UP');
     else if (g.allT > 3) finish(true, 'ALL EIGHT TUCKED IN');
     else if (g.t >= DAWN) finish(pn >= QUOTA, pn >= QUOTA ? 'DAWN: ENOUGH TRAMS HOME' : 'DAWN: TRAMS STILL LOOSE');
   }
-  function finish(won, reason) { g.over = true; g.won = won; g.reason = reason; g.mode = 'end'; g.endT = 0; S.sfx(won ? 'dawn' : 'lose'); }
+  function finish(won, reason) { if (won) g.score += g.houses.filter((h) => !h.awake).length * 20; g.over = true; g.won = won; g.reason = reason; g.mode = 'end'; g.endT = 0; S.sfx(won ? 'dawn' : 'lose'); }
 
   // ---------- the test player ----------
   let pol = { ph: 0 };
