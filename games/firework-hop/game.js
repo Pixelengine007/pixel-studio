@@ -487,7 +487,7 @@
     if (G.won) { ui.big('PIP REACHED', 180, 452, 22, '#fff4a8', '#ffb31a'); ui.big('THE MOON!', 180, 478, 22, '#fff4a8', '#ffb31a'); }
     else { ui.big('THE SHOW', 180, 452, 22, '#ffc0b4', '#ec5550'); ui.big('IS OVER', 180, 478, 22, '#ffc0b4', '#ec5550'); }
     ui.text('HEIGHT ' + Math.round(w.best) + '   STARS ' + tot + ' OF 15', 180, 512, '#ffd23a');
-    if (Math.floor(G.t * 2) % 2 === 0) ui.text('TAP TO GO ON', 180, 536, '#ffffff');
+    if (Math.floor(G.t * 2) % 2 === 0) ui.text((G.won ? 'TAP TO GO ON' : 'TAP TO TRY AGAIN'), 180, 536, '#ffffff');
   }
   function titlePanel(G, w, ui) { }
 
@@ -507,7 +507,7 @@
     const h = o.late(Math.round(delay * 60)), a = h && (eager ? h.any : h.go || (h.left < 1.0 + delay ? h.any : null)); if (o.state === 'ride' && a && fr - last > 14) { last = fr; return { down: true, x: a.x + (o.rnd() - 0.5) * 2 * err, y: a.y + (o.rnd() - 0.5) * 2 * err }; }
     return { down: false }; }; }
   window.Stage.run({
-    slug: 'firework-hop', title: 'Firework Hop', world: { W: WW, H: WH }, scales: [0.8, 1], night: true, lives: 3,
+    slug: 'firework-hop', quickRetry: true, title: 'Firework Hop', world: { W: WW, H: WH }, scales: [0.8, 1], night: true, lives: 3,
     levels: LEVELS.map((l) => ({ name: l.name, par: l.par })), uiColors: { edge: '#ff9a3c', text: '#ffd23a', panel: 'rgba(14, 10, 34, 0.84)' },
     setup, level, update, idle, draw, far, paint, hud, clearPanel, endPanel, titlePanel, levelAt, badges: false, demo: true, demoLen: 13, demoDone: (G, w) => w.demoOver,
     camera: (G, w) => { const f = w.frog; return { x: clamp(f.x, 180, WW - 180), y: f.state === 'moon' ? f.y : f.y - (f.state === 'air' && f.vy > 0 ? 40 : 90), k: 1 }; },

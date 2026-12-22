@@ -153,7 +153,7 @@
     for (let q = 0; q < 3; q++) if (G.modeT > 0.3 + q * 0.25) ui.star(150 + q * 30, 292, q < G.lastStars, true); if (G.level < 5) ui.text('NEXT: ' + LV[G.level].name, 180, 318, '#ffe8d8'); }
   function endPanel(G, w, ui) { if (G.modeT < 1) return; const tot = G.save.lv.reduce((a, l) => a + (l ? l.stars : 0), 0); ui.box(30, 470, 300, 124, 'rgba(30, 8, 16, 0.9)', '#e8b830');
     if (G.won) { ui.big('A BALL', 180, 482, 22, '#d8ffc0', '#4ade3a'); ui.big('OF FROGS!', 180, 508, 22, '#fff4a8', '#ffb31a'); } else { ui.big('BANISHED', 180, 482, 22, '#ffc0b4', '#ec5550'); ui.big('FROM COURT', 180, 508, 22, '#ffc0b4', '#ec5550'); }
-    ui.text('STARS ' + tot + ' OF 15', 180, 544, '#ffd23a'); if (Math.floor(G.t * 2) % 2 === 0) ui.text('TAP TO GO ON', 180, 568, '#ffffff'); }
+    ui.text('STARS ' + tot + ' OF 15', 180, 544, '#ffd23a'); if (Math.floor(G.t * 2) % 2 === 0) ui.text((G.won ? 'TAP TO GO ON' : 'TAP TO TRY AGAIN'), 180, 568, '#ffffff'); }
 
   // ---------- the planner: for every angle, the spell's flight with its bounces against the dance as it will be; take a throw whose first touch is a green hat ----------
   function flight(o, ang, t0) {
@@ -184,7 +184,7 @@
     const c = choose(o, o.t + delay + Math.sin(f * 0.29 + o.seed * 2.7) * delay * 0.6, 0); if (!c) { me.wait = 8; return { down: false }; } me.a = c.a; me.at = f + Math.round(delay * 60); return { down: false }; }; }
 
   window.Stage.run({
-    slug: 'frog-spell', title: 'Frog Spell', world: { W, H }, scales: [1], night: true, lives: 3, vig: true,
+    slug: 'frog-spell', quickRetry: true, title: 'Frog Spell', world: { W, H }, scales: [1], night: true, lives: 3, vig: true,
     levels: LV.map((l) => ({ name: l.name, par: l.par })), uiColors: { edge: '#e8b830', text: '#ffd23a', panel: 'rgba(30, 8, 16, 0.86)' }, timeMsg: 'LAST DANCE!',
     setup, level, update, idle, draw, paint, hud, clearPanel, endPanel, titlePanel: () => {}, levelAt, badges: false, demo: true, demoLen: 30, demoDone: (G, w) => w.demoOver,
     camera: () => ({ x: W / 2, y: H / 2, k: 1 }), establish: () => ({ x: W / 2, y: H / 2, k: 1 }),

@@ -484,7 +484,7 @@
     for (let q = 0; q < 3; q++) if (G.modeT > 0.3 + q * 0.25) ui.star(150 + q * 30, 292, q < G.lastStars, true); ui.text(w.broken ? w.broken + ' BROKEN' : 'NOTHING BROKEN', 180, 310, w.broken ? '#ffb0a0' : '#7cf08a'); if (G.level < 5) ui.text('NEXT: ' + LV[G.level].name, 180, 324, '#ffe8d8'); }
   function endPanel(G, w, ui) { if (G.modeT < 1) return; const tot = G.save.lv.reduce((a, l) => a + (l ? l.stars : 0), 0); ui.box(30, 470, 300, 124, 'rgba(40, 24, 18, 0.88)', '#e8b830');
     if (G.won) { ui.big('ALL FIVE', 180, 482, 22, '#cfe0ff', '#3a66c8'); ui.big('TAKEN HOME', 180, 508, 22, '#fff4a8', '#e8b830'); } else { ui.big('SHOOED', 180, 482, 22, '#ffc0b4', '#ec5550'); ui.big('OUT!', 180, 508, 22, '#ffc0b4', '#ec5550'); }
-    ui.text('STARS ' + tot + ' OF 15', 180, 544, '#ffd23a'); if (Math.floor(G.t * 2) % 2 === 0) ui.text('TAP TO GO ON', 180, 568, '#ffffff'); }
+    ui.text('STARS ' + tot + ' OF 15', 180, 544, '#ffd23a'); if (Math.floor(G.t * 2) % 2 === 0) ui.text((G.won ? 'TAP TO GO ON' : 'TAP TO TRY AGAIN'), 180, 568, '#ffffff'); }
 
   // ---------- the planner: a map of how much room there is everywhere, and the way to the piece and to the door ----------
   const CELL = 6, GX = Math.ceil(WW / CELL), GY = Math.ceil(WH / CELL), FREE = 19;
@@ -541,7 +541,7 @@
     const [sx, sy] = drive(st, o, aim); return stickOf(sx, sy, ctl); }; }
 
   window.Stage.run({
-    slug: 'china-shop', title: 'China Shop', world: { W: WW, H: WH }, scales: [0.711, 1, 1.25, 1.5], night: false, lives: 3,
+    slug: 'china-shop', quickRetry: true, title: 'China Shop', world: { W: WW, H: WH }, scales: [0.711, 1, 1.25, 1.5], night: false, lives: 3,
     levels: LV.map((l) => ({ name: l.name, par: l.par })), uiColors: { edge: '#e8b830', text: '#ffd23a', panel: 'rgba(40, 24, 18, 0.86)' }, timeMsg: 'CLOSING TIME!',
     stars: (G, w) => 1 + (G.rt <= LV[G.level - 1].par ? 1 : 0) + (w.broken === 0 ? 1 : 0),
     setup, level, update, idle, draw, paint, hud, clearPanel, endPanel, titlePanel: () => {}, levelAt, badges: false, demo: true, demoLen: 45, demoDone: (G, w) => w.demoOver,

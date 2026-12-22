@@ -97,7 +97,8 @@
 
     // ---------- levels, the run, the end ----------
     function startLevel(n) { G.level = n; G.got = 0; G.rt = 0; G.goal = 1; G.limit = 30; G.hurtLv = 0; G.punch = null; if (def.level) def.level(G, G.w, n); }
-    function reset(seed, lv) { if (seed !== undefined) S.seed = seed; G.rand = S.rng(S.seed); G.score = 0; G.lives = LIVES; G.t = 0; G.time = 0; G.won = false; G.parts = []; G.floats = []; G.callT = 0; G.w = def.setup ? def.setup(G) : {}; G.startLv = lv || 1; startLevel(G.startLv); }
+    function reset(seed, lv) { if (seed !== undefined) S.seed = seed; else if (!S.fixed) S.seed = ((S.seed * 1664525 + 1013904223) ^ Date.now()) >>> 0;      // a real player gets a new run every time; tests and clips keep their seed
+      G.rand = S.rng(S.seed); G.score = 0; G.lives = LIVES; G.t = 0; G.time = 0; G.won = false; G.parts = []; G.floats = []; G.callT = 0; G.w = def.setup ? def.setup(G) : {}; G.startLv = lv || 1; startLevel(G.startLv); }
     function levelClear() {
       const par = def.levels && def.levels[G.level - 1] ? def.levels[G.level - 1].par : 0, st = def.stars ? def.stars(G, G.w) : 1 + (par && G.rt <= par ? 1 : 0) + (G.hurtLv === 0 ? 1 : 0);
       G.lastStars = st; G.add(Math.max(0, Math.ceil((G.limit - G.rt) * 2))); const L = save.lv[G.level - 1] || { stars: 0, score: 0 };
@@ -155,7 +156,9 @@
           if (lv) { G.demo = false; demo.on = false; reset(undefined, lv); G.mode = 'play'; G.modeT = 0; G.sfx('tap'); startMove(); return; } }
         if (def.demo) demoStep(); return; }
       if (G.mode === 'clear') { if (def.idle) def.idle(G, G.w, DT); if (G.modeT > 2.2 || (!S.fixed && G.modeT > 0.8 && I.tap)) { startLevel(G.level + 1); G.mode = 'play'; G.modeT = 0; startMove(); } return; }
-      if (G.mode === 'end') { if (def.idle) def.idle(G, G.w, DT); if (!S.fixed && G.modeT > 1.4 && I.released) { G.mode = 'title'; G.modeT = 0; demo.on = false; G.w = def.setup ? def.setup(G) : {}; startLevel(1); startMove(); G.sfx('tap'); } return; }
+      if (G.mode === 'end') { if (def.idle) def.idle(G, G.w, DT); if (!S.fixed && G.modeT > 1.4 && I.released) {
+        if (def.quickRetry && !G.won) { const lv = G.level; G.demo = false; demo.on = false; reset(undefined, lv); G.mode = 'play'; G.modeT = 0; G.sfx('tap'); startMove(); }      // after the last life, one tap starts the same level again
+        else { G.mode = 'title'; G.modeT = 0; demo.on = false; G.w = def.setup ? def.setup(G) : {}; startLevel(1); startMove(); G.sfx('tap'); } } return; }
       if (move) return;      // nothing is played while the view moves
       if (I.pressed) G.hintShown = true; G.rt += DT; G.time += DT;
       def.update(G, G.w, DT);

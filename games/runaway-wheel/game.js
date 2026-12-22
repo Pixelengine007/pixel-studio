@@ -277,7 +277,7 @@
     for (let q = 0; q < 3; q++) if (G.modeT > 0.3 + q * 0.25) ui.star(150 + q * 30, 294, q < G.lastStars, true); if (G.level < 5) ui.text('NEXT: ' + LV[G.level].name, 180, 318, '#ffe8d8'); }
   function endPanel(G, w, ui) { if (G.modeT < 1) return; const tot = G.save.lv.reduce((a, l) => a + (l ? l.stars : 0), 0); ui.box(30, 494, 300, 120, 'rgba(40, 20, 30, 0.86)', '#ff8a5a');
     if (G.won) { ui.big('SAFE BY', 180, 506, 22, '#fff4a8', '#ffb31a'); ui.big('THE RIVER!', 180, 532, 22, '#fff4a8', '#ffb31a'); } else { ui.big('THE WHEEL', 180, 506, 22, '#ffc0b4', '#ec5550'); ui.big('GOT AWAY', 180, 532, 22, '#ffc0b4', '#ec5550'); }
-    ui.text('STARS ' + tot + ' OF 15', 180, 566, '#ffd23a'); if (Math.floor(G.t * 2) % 2 === 0) ui.text('TAP TO GO ON', 180, 590, '#ffffff'); }
+    ui.text('STARS ' + tot + ' OF 15', 180, 566, '#ffd23a'); if (Math.floor(G.t * 2) % 2 === 0) ui.text((G.won ? 'TAP TO GO ON' : 'TAP TO TRY AGAIN'), 180, 590, '#ffffff'); }
 
   // ---------- the intended player: a speed it wants at each point (humps, jumps, steps) and braking in time for the zone ----------
   const BRK = 230;      // the deceleration it plans on when braking (a little under what a full lean gives)
@@ -301,7 +301,7 @@
     if (Math.abs(lean) < 0.08) { hd = false; return { down: false }; } if (!hd) { hd = true; return { down: true, x: 180, y: 420 }; } return { down: true, x: 180 + lean * 60, y: 420 }; }; }
 
   window.Stage.run({
-    slug: 'runaway-wheel', title: 'Runaway Wheel', world: { W: 4000, H: WH }, scales: [0.55, 0.85], night: false, lives: 3,
+    slug: 'runaway-wheel', quickRetry: true, title: 'Runaway Wheel', world: { W: 4000, H: WH }, scales: [0.55, 0.85], night: false, lives: 3,
     levels: LV.map((l) => ({ name: l.name, par: l.par })), uiColors: { edge: '#ff8a5a', text: '#ffd23a', panel: 'rgba(40, 20, 30, 0.84)' },
     stars: (G, w) => 1 + (G.rt <= LV[G.level - 1].par ? 1 : 0) + (w.perfect ? 1 : 0),
     setup, level, update, idle, draw, far, paint, hud, clearPanel, endPanel, titlePanel: () => {}, levelAt, badges: false, demo: true, demoLen: 16, demoDone: (G, w) => w.demoOver,

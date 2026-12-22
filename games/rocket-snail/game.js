@@ -296,7 +296,7 @@
     for (let q = 0; q < 3; q++) if (G.modeT > 0.3 + q * 0.25) ui.star(150 + q * 30, 292, q < G.lastStars, true); if (G.level < 5) ui.text('NEXT: ' + LV[G.level].name, 180, 318, '#e8ffd8'); }
   function endPanel(G, w, ui) { if (G.modeT < 1) return; const tot = G.save.lv.reduce((a, l) => a + (l ? l.stars : 0), 0); ui.box(30, 470, 300, 124, 'rgba(20, 34, 24, 0.88)', '#8ae05a');
     if (G.won) { ui.big('PARTY ON', 180, 482, 22, '#d8ffc0', '#5ab040'); ui.big('THE HEAP!', 180, 508, 22, '#ffe0a8', '#ff8a3a'); } else { ui.big('THE GARDEN', 180, 482, 22, '#ffc0b4', '#ec5550'); ui.big('WON TODAY', 180, 508, 22, '#ffc0b4', '#ec5550'); }
-    ui.text('STARS ' + tot + ' OF 15', 180, 544, '#ffd23a'); if (Math.floor(G.t * 2) % 2 === 0) ui.text('TAP TO GO ON', 180, 568, '#ffffff'); }
+    ui.text('STARS ' + tot + ' OF 15', 180, 544, '#ffd23a'); if (Math.floor(G.t * 2) % 2 === 0) ui.text((G.won ? 'TAP TO GO ON' : 'TAP TO TRY AGAIN'), 180, 568, '#ffffff'); }
 
   // ---------- the planner: from where she sits, try burns of different lengths and take the best landing ----------
   const TRY = [0.08, 0.14, 0.2, 0.28, 0.36, 0.45, 0.55, 0.66, 0.8, 0.95, 1.15];
@@ -333,7 +333,7 @@
     const v = decide(o, P.burn > 0 ? o : Object.assign({}, o, st), P); return { down: v, x: 180, y: 420 }; }; }
 
   window.Stage.run({
-    slug: 'rocket-snail', title: 'Rocket Snail', world: { W: 2900, H: 1200 }, scales: [0.62, 1.25], night: false, lives: 3,
+    slug: 'rocket-snail', quickRetry: true, title: 'Rocket Snail', world: { W: 2900, H: 1200 }, scales: [0.62, 1.25], night: false, lives: 3,
     levels: LV.map((l) => ({ name: l.name, par: l.par })), uiColors: { edge: '#8ae05a', text: '#ffd23a', panel: 'rgba(20, 34, 24, 0.86)' },
     setup, level, update, idle, draw, far, paint, hud, clearPanel, endPanel, titlePanel: () => {}, levelAt, badges: false, demo: true, demoLen: 40, demoDone: (G, w) => w.demoOver,
     camera: (G, w) => { const s = w.sn, L = w.L; return { x: Math.min(s.x + 72, L.W - 144), y: Math.min(s.y - 110, L.H - 256), k: 1.25 }; },

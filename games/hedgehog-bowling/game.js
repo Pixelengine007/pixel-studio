@@ -220,7 +220,7 @@
     for (let q = 0; q < 3; q++) if (G.modeT > 0.3 + q * 0.25) ui.star(150 + q * 30, 292, q < G.lastStars, true); if (G.level < 5) ui.text('NEXT: ' + LV[G.level].name, 180, 318, '#ffe8d8'); }
   function endPanel(G, w, ui) { if (G.modeT < 1) return; const tot = G.save.lv.reduce((a, l) => a + (l ? l.stars : 0), 0); ui.box(30, 230, 300, 124, 'rgba(70, 34, 24, 0.92)', '#f2c43a');
     if (G.won) { ui.big('HAPPY', 180, 242, 22, '#fff4f8', '#e8485a'); ui.big('BIRTHDAY!', 180, 268, 22, '#fff4a8', '#ffb31a'); } else { ui.big('NO CAKE', 180, 242, 22, '#ffc0b4', '#ec5550'); ui.big('THIS YEAR', 180, 268, 22, '#ffc0b4', '#ec5550'); }
-    ui.text('SCORE ' + G.score + '   STARS ' + tot + ' OF 15', 180, 304, '#ffd23a'); if (Math.floor(G.t * 2) % 2 === 0) ui.text('TAP TO GO ON', 180, 328, '#ffffff'); }
+    ui.text('SCORE ' + G.score + '   STARS ' + tot + ' OF 15', 180, 304, '#ffd23a'); if (Math.floor(G.t * 2) % 2 === 0) ui.text((G.won ? 'TAP TO GO ON' : 'TAP TO TRY AGAIN'), 180, 328, '#ffffff'); }
 
   // ---------- the planner: from where Spike sits, every direction at four strengths, his roll against the gangs as they will be ----------
   const NF = 150;
@@ -257,7 +257,7 @@
       if (!o.ready || me.wait-- > 0) return { down: false }; const m = 1 + 0.6 * Math.sin(f * 0.29 + o.seed * 2.1), c = choose(o, o.t + (2 + delay * 60 * m) * DT, 1) || homeRoll(o); if (!c) { me.wait = 12; return { down: false }; } me.c = c; me.at = f + Math.round(delay * 60); return { down: false }; }; }
 
   window.Stage.run({
-    slug: 'hedgehog-bowling', title: 'Hedgehog Bowling', world: { W, H }, scales: [1], night: false, lives: 3,
+    slug: 'hedgehog-bowling', quickRetry: true, title: 'Hedgehog Bowling', world: { W, H }, scales: [1], night: false, lives: 3,
     levels: LV.map((l) => ({ name: l.name, par: l.par })), uiColors: { edge: '#f2c43a', text: '#ffd23a', panel: 'rgba(70, 34, 24, 0.88)' },
     setup, level, update, idle, draw, paint, hud, clearPanel, endPanel, titlePanel: () => {}, levelAt, badges: false, demo: true, demoLen: 35, demoDone: (G, w) => w.demoOver,
     camera: () => ({ x: W / 2, y: H / 2, k: 1 }), establish: () => ({ x: W / 2, y: H / 2, k: 1 }),

@@ -204,7 +204,7 @@
     for (let q = 0; q < 3; q++) if (G.modeT > 0.3 + q * 0.25) ui.star(150 + q * 30, 292, q < G.lastStars, true); if (G.level < 5) ui.text('NEXT: ' + LV[G.level].name, 180, 318, '#ffe8d8'); }
   function endPanel(G, w, ui) { if (G.modeT < 1) return; const tot = G.save.lv.reduce((a, l) => a + (l ? l.stars : 0), 0); ui.box(30, 470, 300, 124, 'rgba(60, 40, 30, 0.88)', '#c88a4a');
     if (G.won) { ui.big('TEA AT', 180, 482, 22, '#f0e0ff', '#b88ad8'); ui.big('THE FAIR!', 180, 508, 22, '#fff4a8', '#ffb31a'); } else { ui.big('GRANNY', 180, 482, 22, '#ffc0b4', '#ec5550'); ui.big('WALKS HOME', 180, 508, 22, '#ffc0b4', '#ec5550'); }
-    ui.text('STARS ' + tot + ' OF 15', 180, 544, '#ffd23a'); if (Math.floor(G.t * 2) % 2 === 0) ui.text('TAP TO GO ON', 180, 568, '#ffffff'); }
+    ui.text('STARS ' + tot + ' OF 15', 180, 544, '#ffd23a'); if (Math.floor(G.t * 2) % 2 === 0) ui.text((G.won ? 'TAP TO GO ON' : 'TAP TO TRY AGAIN'), 180, 568, '#ffffff'); }
 
   // ---------- the planner: a flight path over the still village, then a height to hold at each point; taps that rock to that height ----------
   const CW = 8, YB = 8;
@@ -259,7 +259,7 @@
     return { down: false }; }; }
 
   window.Stage.run({
-    slug: 'rocking-chair-pilot', title: 'Rocking Chair Pilot', world: { W: 3000, H: WH }, scales: [0.64, 1.25], night: false, lives: 3,
+    slug: 'rocking-chair-pilot', quickRetry: true, title: 'Rocking Chair Pilot', world: { W: 3000, H: WH }, scales: [0.64, 1.25], night: false, lives: 3,
     levels: LV.map((l) => ({ name: l.name, par: l.par })), uiColors: { edge: '#c88a4a', text: '#ffd23a', panel: 'rgba(60, 40, 30, 0.86)' }, timeMsg: 'TEA IS COLD!',
     setup, level, update, idle, draw, far, paint, hud, clearPanel, endPanel, titlePanel: () => {}, levelAt, badges: false, demo: true, demoLen: 40, demoDone: (G, w) => w.demoOver,
     camera: (G, w) => { const c = w.ch, L = w.L; return { x: Math.min(c.x + 70, L.W - 144), y: Math.min(c.y - 30, WH - 256), k: 1.25 }; },

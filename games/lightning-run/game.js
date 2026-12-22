@@ -206,7 +206,7 @@
     for (let q = 0; q < 3; q++) if (G.modeT > 0.3 + q * 0.25) ui.star(150 + q * 30, 292, q < G.lastStars, true); if (G.level < 5) ui.text('NEXT: ' + LV[G.level].name, 180, 318, '#e8e8ff'); }
   function endPanel(G, w, ui) { if (G.modeT < 1) return; const tot = G.save.lv.reduce((a, l) => a + (l ? l.stars : 0), 0); ui.box(30, 470, 300, 124, 'rgba(14, 14, 40, 0.88)', '#ffe86a');
     if (G.won) { ui.big('THE STORM', 180, 482, 22, '#e8f4ff', '#6a9ad8'); ui.big('IS OVER', 180, 508, 22, '#fff4a8', '#ffb31a'); } else { ui.big('THE TOWN', 180, 482, 22, '#ffc0b4', '#ec5550'); ui.big('IS DARK', 180, 508, 22, '#ffc0b4', '#ec5550'); }
-    ui.text('STARS ' + tot + ' OF 15', 180, 544, '#ffd23a'); if (Math.floor(G.t * 2) % 2 === 0) ui.text('TAP TO GO ON', 180, 568, '#ffffff'); }
+    ui.text('STARS ' + tot + ' OF 15', 180, 544, '#ffd23a'); if (Math.floor(G.t * 2) % 2 === 0) ui.text((G.won ? 'TAP TO GO ON' : 'TAP TO TRY AGAIN'), 180, 568, '#ffffff'); }
 
   // ---------- the planner: pick a rod it can reach, aim for where it will be, steer round rain clouds, mind the gusts ----------
   function aim(o, st) {
@@ -232,7 +232,7 @@
     const e = Math.sin(f * 0.05 + o.seed * 1.7 + delay * 5) * err, gx = st.x + st.d * SX * o.L.speed * delay * 0.6, gy = st.y + SY * o.L.speed * delay * 0.6, want = steer(o, Object.assign({}, st, { x: gx, y: gy, d: o.d }), e); return want !== o.d ? { down: true, x: want < 0 ? 60 : 300, y: 420 } : { down: false }; }; }
 
   window.Stage.run({
-    slug: 'lightning-run', title: 'Lightning Run', world: { W, H: WH }, scales: [0.58, 0.8, 1], night: true, lives: 3, vig: true,
+    slug: 'lightning-run', quickRetry: true, title: 'Lightning Run', world: { W, H: WH }, scales: [0.58, 0.8, 1], night: true, lives: 3, vig: true,
     levels: LV.map((l) => ({ name: l.name, par: l.par })), uiColors: { edge: '#ffe86a', text: '#ffe86a', panel: 'rgba(14, 14, 40, 0.86)' }, timeMsg: 'STORM OVER!',
     setup, level, update, idle, draw, far, paint, hud, clearPanel, endPanel, titlePanel: () => {}, levelAt, badges: false, demo: true, demoLen: 40, demoDone: (G, w) => w.demoOver,
     camera: (G, w) => { const b = w.bolt; if (!b) return { x: W / 2, y: 320, k: 1 }; const y = b.st === 'charge' ? TOP + 200 : b.st === 'hit' ? Math.max(b.y - 120, 700) : b.y + 130; return { x: W / 2, y, k: 1 }; },
