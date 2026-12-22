@@ -2628,3 +2628,5 @@ cycle,id,check,test,result,measure,reason
 3,toy-depot,gameplay part 1,no_simple_plan_wins,pass (barely),sameRhythm 682.9 vs noisy 690.1,passes by 7 points
 3,toy-depot,gameplay part 1,risk_pays,warn,"greedy surv 0.31 vs safe 0.90, scores 654 vs 774",rush is a pure loss
 3,toy-depot,gameplay part 1,verdict,FAIL round 1,,"one fix: blind calling must cost, then kill on second fail"
+3,toy-teadance,gameplay part 1 (after fix),skill_shows + it_gets_harder,FAIL (second fail -> kill),noisy 147.2 > strong 146.5 (not rising); noisy lost 0.000 of 200 rounds,"the fix worked for its target (noisy/random 4.01, simple plans crushed) but a player who knows the rule can never lose; no acting opposition"
+3,toy-teadance,"fun test (part 5, report only)",verdict,FAIL 0 of 5,M1 w=1.0; M4 cvW=0.078 endModeShare=1.0; M5 no losses,"agrees with the kill: no suspense, no acting opposition, every round ends the same way"
