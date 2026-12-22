@@ -1,0 +1,117 @@
+{
+ "id": "P001",
+ "name": "Deep Ladle",
+ "descriptions": {
+  "premise": "Serve a cold queue from one soup pot; each dip changes what is left for the next person",
+  "rule": "Hold to sink the ladle, release to lift; depth decides meat or broth; the pot thins; decide who gets the thick part",
+  "genre": "Serving / rationing arcade game"
+ },
+ "searches": [
+  "game serving soup from a pot with a ladle, scoop depth decides meat or broth for a queue of hungry people",
+  "soup kitchen ladle game hold to sink ladle deeper for meat, pot thins, rationing game itch.io",
+  "\"soup kitchen\" game ladle depth chunks broth queue Steam indie \"bread line\" serving",
+  "gulag soup ladle game: prisoner serving rations decide who gets thick from the bottom of the pot video game",
+  "ladle game mobile app store \"soup\" scoop ingredients for hungry customers dip depth",
+  "Global Game Jam soup line game ration meat for the queue ladle",
+  "itch.io soup game ladle scoop from bottom of pot serve line of people physics (itch.io only)",
+  "App Store game soup line ladle winter prisoners \"soup\" rationing strategy mobile thick or thin",
+  "Flashpoint flash game serve soup to hungry line ladle from cauldron"
+ ],
+ "shortfall": "9 searches, under the 10-17 the brief expects: the shared WebSearch budget ran out. No targeted search of Poki, CrazyGames, Ludum Dare or YouTube for this pitch.",
+ "closest": [
+  {
+   "name": "Sweet Soup Cart",
+   "link": "https://coworkgames.itch.io/sweet-soup-cart",
+   "core_rule": "Idle: tap Scoop to serve a lining-up queue of customers, earn money, buy upgrades; no depth or portion choice.",
+   "look": "Paper-cut Vietnamese street (from page text).",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "More Soup!",
+   "link": "https://apps.apple.com/app/id804212906",
+   "core_rule": "Cook soup from about 100 ingredients or 40 recipes, add toppings, eat it; no queue or ladle depth on the page.",
+   "look": "Not described on the page; bowls and tablecloths to choose.",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Ladle Me This",
+   "link": "https://feralmittens.itch.io/ladle-me-this",
+   "core_rule": "Puzzle: collect the right ingredients for soup to feed starving forest friends; wrong ones may poison them.",
+   "look": "Bitsy 8x8 pixel art (from tags).",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Ladling soup to a waiting line is an everyday image and soup-serving games are common; Sweet Soup Cart already has a scooping button and a queue. None of the pages opened has depth choosing the contents, a pot that thins, or a choice about who gets the good part.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {
+  "name": "Sweet Soup Cart",
+  "link": "https://coworkgames.itch.io/sweet-soup-cart",
+  "how_ours_differs": "Theirs is a no-pressure idle scoop-and-upgrade game; ours makes hold depth decide the portion from a finite pot and asks who gets the meat."
+ },
+ "games_found": [
+  {
+   "name": "Sweet Soup Cart",
+   "link": "https://coworkgames.itch.io/sweet-soup-cart",
+   "one_line_rule": "Tap to scoop dessert soup for a queue and upgrade the cart."
+  },
+  {
+   "name": "More Soup!",
+   "link": "https://apps.apple.com/app/id804212906",
+   "one_line_rule": "Make soups from ingredients and eat them."
+  },
+  {
+   "name": "Ladle Me This",
+   "link": "https://feralmittens.itch.io/ladle-me-this",
+   "one_line_rule": "Gather the right soup ingredients for forest friends."
+  },
+  {
+   "name": "Soup Rush",
+   "link": "https://tzdevil.itch.io/soup-rush",
+   "one_line_rule": "Balance ingredients in a burning cauldron and serve customers by dragging."
+  },
+  {
+   "name": "Prisoner Food Frenzy",
+   "link": "https://apps.apple.com/us/app/id6463801287",
+   "one_line_rule": "Run a prison food supply, serve meals, upgrade the kitchen."
+  },
+  {
+   "name": "Give Me A Soup",
+   "link": "https://apps.apple.com/sc/app/give-me-a-soup/id6463801290",
+   "one_line_rule": "Soup-shop management: serve, earn, upgrade."
+  },
+  {
+   "name": "Soup Kitchen: Season Pass",
+   "link": "https://bqworp.itch.io/soupemup",
+   "one_line_rule": "Throw soup from a tower at peasants (prototype)."
+  },
+  {
+   "name": "Souper Soup",
+   "link": "https://emipvg.itch.io/souper-soup",
+   "one_line_rule": "Two players in bubbles fight above a soup pot."
+  },
+  {
+   "name": "The Queue (GGJ 2022)",
+   "link": "https://tophatmuffin.itch.io/the-queue",
+   "one_line_rule": "Rule not checked: the page failed to load."
+  },
+  {
+   "name": "lunch line",
+   "link": "https://glorpingames.itch.io/lunch-line",
+   "one_line_rule": "Rule not checked: seen only as a search-result title, page not opened."
+  },
+  {
+   "name": "Group Soup",
+   "link": "https://olivieryc.itch.io/group-soup",
+   "one_line_rule": "Rule not checked: seen only as a search-result title, page not opened."
+  },
+  {
+   "name": "Soup Scramble",
+   "link": "https://apps.apple.com/us/app/id1563461227",
+   "one_line_rule": "Rule not checked: seen only as a search-result title, page not opened."
+  }
+ ]
+}

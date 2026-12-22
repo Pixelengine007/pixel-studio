@@ -1,0 +1,100 @@
+{
+ "id": "P012",
+ "name": "Mate's Mug",
+ "descriptions": {
+  "premise": "ship's watch: you pour two mugs, the mate picks first, you drink the other",
+  "rule": "I cut, you choose: split a pot, sweeten one side, the opponent picks by a taste you learn",
+  "genre": "bluffing / fair-division mind game against an AI"
+ },
+ "searches": [
+  "game you pour two drinks and opponent chooses first, you get the other one \"I cut you choose\"",
+  "video game divide and choose mechanic opponent picks first pirate tavern pouring mugs",
+  "itch.io \"I split you choose\" game food portions with a guest who picks first",
+  "Steam game split the loot, the other player chooses first, deduce their preferences [store.steampowered.com]",
+  "app game cut the cake fairly, opponent takes the bigger piece first [play.google.com, apps.apple.com, poki.com, crazygames.com]",
+  "Ludum Dare game pour drinks, the other one picks a glass first, you drink the rest [ldjam.com, globalgamejam.org, itch.io]",
+  "\"divide and choose\" game jam itch.io pouring tea shipmate",
+  "\"I cut you choose\" video game roguelike AI opponent learns what it likes",
+  "youtube indie game \"you pour, they choose\" drink mug bluff bait cookie",
+  "\"The Last Slice\" OR \"portion\" game divide snacks opponent picks first puzzle sailors",
+  "board game pour drinks into mugs, other player picks mug first, sailors grog split game",
+  "mobile game share the drink with a friend who always takes the fuller glass, trick them puzzle App Store"
+ ],
+ "search_shortfall": "Session search budget ran out: the Flashpoint search was refused and not performed. 12 searches were completed.",
+ "closest": [
+  {
+   "name": "Pacts (tabletop card game)",
+   "link": "https://www.skeletoncodemachine.com/p/pacts-cut-choose",
+   "core_rule": "One player splits cards into two piles and adds a token to one to make it more tempting; the other picks first.",
+   "look": "Physical card game.",
+   "same_rule": true,
+   "same_look": false
+  },
+  {
+   "name": "Poisoner's Pour (tabletop)",
+   "link": "https://rulespal.com/poisoners-pour/rulebook",
+   "core_rule": "The Pourer lays out drink cards, others choose first blind, the Pourer takes the last.",
+   "look": "Physical card game with drinks and poison.",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "A.. B.. Ration",
+   "link": "https://leplacard.itch.io/a-b-ration",
+   "core_rule": "Cut leftovers into portions for two friends with their own preferences.",
+   "look": "2D casual browser puzzle.",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "I cut, you choose is a very old procedure and a known tabletop mechanic; Pacts even has the sweetener token the biscuit plays. Sharing games with picky eaters exist (A.. B.. Ration, An Equal Share). On paper this is that rule with mugs.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {
+  "name": "Pacts",
+  "link": "https://www.skeletoncodemachine.com/p/pacts-cut-choose",
+  "how_ours_differs": "Ours is a solo video game: a continuous pour, computer mates with tastes learned by watching, and later two mates choosing in turn. Those change what you split and where you bait. No video game with this rule was found (Flashpoint not searched)."
+ },
+ "games_found": [
+  {
+   "name": "Pacts",
+   "link": "https://www.skeletoncodemachine.com/p/pacts-cut-choose",
+   "one_line_rule": "Split into two piles, sweeten one, opponent picks."
+  },
+  {
+   "name": "Poisoner's Pour",
+   "link": "https://rulespal.com/poisoners-pour/rulebook",
+   "one_line_rule": "Pourer sets drinks, others choose first."
+  },
+  {
+   "name": "A.. B.. Ration",
+   "link": "https://leplacard.itch.io/a-b-ration",
+   "one_line_rule": "Cut food to suit two friends' preferences."
+  },
+  {
+   "name": "An Equal Share",
+   "link": "https://yntana.itch.io/an-equal-share",
+   "one_line_rule": "Divide food as evenly as possible between two children."
+  },
+  {
+   "name": "Portion Control",
+   "link": "https://eysp.itch.io/portion-control",
+   "one_line_rule": "Slice food into even pieces against a timer."
+  },
+  {
+   "name": "Schrodinger's Cup",
+   "link": "https://schonstal.itch.io/schrodingers-cup",
+   "one_line_rule": "Party game: pick between your drink and an imitation."
+  },
+  {
+   "name": "HMS Dolores",
+   "link": "https://www.shutupandsitdown.com/?p=4700",
+   "one_line_rule": "Two players choose how to split loot, with a first-pick option."
+  },
+  {
+   "name": "Grogmaster",
+   "link": "https://greenflamingostudios.itch.io/grogmaster",
+   "one_line_rule": "Mix pirate grog to order."
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "id": "P018",
+ "name": "Torn Sheet",
+ "descriptions": {
+  "premise": "A postie bouncing on a giant sheet of postage stamps, tearing stamps out",
+  "rule": "Steer an auto-bounce; hold on landing to remove that tile, which leaves a hole and can cut loose or sag the floor",
+  "genre": "Auto-bounce arcade with a destructible floor"
+ },
+ "searches": [
+  "bouncing on a sheet of stamps game, tear out stamps leaving holes, postman",
+  "game bounce on tiles that leave holes where you collect them, trampoline floor destroyed arcade",
+  "bouncing character breaks the floor he lands on, collect by tearing out squares, don't fall through holes game (itch.io, ldjam.com, poki.com, crazygames.com, store.steampowered.com)",
+  "stamp sheet game perforations tear stamps bounce platformer (itch.io, ldjam.com, globalgamejam.org, store.steampowered.com, apps.apple.com, play.google.com)",
+  "Stamp Peel crazygames OR tear stamps from sheet puzzle game",
+  "arcade game jumping on a hanging cloth that gets holes, Qix-like cut the ground you stand on, island falls",
+  "Ludum Dare bouncing game each bounce removes platform tile you must choose which tile to collect stamps"
+ ],
+ "searches_not_run": [
+  "postman bouncing game postage stamps App Store Google Play jump collect stamps holes",
+  "game you jump on paper and it tears, holes remain, bouncing tear the floor youtube",
+  "Flashpoint trampoline sheet tears holes flash game bounce collect"
+ ],
+ "shortfall": "Search budget ran dry (shared 200-search limit): 7 searches performed for this pitch, short of the 10 to 17 asked. Not run: YouTube, Flashpoint and a dedicated App Store/Google Play query. The 'nothing found' result is therefore less certain than a full check.",
+ "closest": [
+  {
+   "name": "FloorBreaker",
+   "link": "https://store.steampowered.com/app/3672250",
+   "core_rule": "Two players launch bouncing balls to break the fragile floor under the opponent until they fall.",
+   "look": "Cute, colourful, physics-driven cartoon arena.",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Stamp Peel",
+   "link": "https://www.crazygames.com/game/stamp-peel",
+   "core_rule": "Press stamp blocks and tape in the right order to recreate a postcard.",
+   "look": "Calm printmaking puzzle with washi paper.",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Don't Let It Fall!",
+   "link": "https://teusgamer09.itch.io/dont-let-it-fall",
+   "core_rule": "Move and rotate a platform to keep a ball up and collect squares.",
+   "look": "Simple coloured shapes.",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Bouncing on a floor that disappears where you land is a familiar arcade shape, and FloorBreaker already builds play on knocking holes in a floor. From memory (not searched or verified here), crumbling-tile survival games and territory-cutting games such as Qix overlap with the idea that removing floor is both reward and danger. None of the pages opened lets you choose which tile to tear out as score while the holes join into flaps and hanging islands.",
+ "label": "nothing found",
+ "verdict": "keep",
+ "closest_game": {
+  "name": "FloorBreaker",
+  "link": "https://store.steampowered.com/app/3672250",
+  "how_ours_differs": "FloorBreaker is a two-player duel breaking the opponent's floor with balls. Torn Sheet is one player bouncing on the floor they are selling, choosing each tile to remove and living with the holes."
+ },
+ "games_found": [
+  {
+   "name": "FloorBreaker",
+   "link": "https://store.steampowered.com/app/3672250",
+   "one_line_rule": "Break the floor under your opponent with bouncing balls."
+  },
+  {
+   "name": "Stamp Peel",
+   "link": "https://www.crazygames.com/game/stamp-peel",
+   "one_line_rule": "Recreate postcards by stamping in the right order."
+  },
+  {
+   "name": "Don't Let It Fall!",
+   "link": "https://teusgamer09.itch.io/dont-let-it-fall",
+   "one_line_rule": "Keep a ball up with a movable platform."
+  },
+  {
+   "name": "Paper-Cut",
+   "link": "https://xor-11.itch.io/paper-cut",
+   "one_line_rule": "Fold a page to reshape solid ink platforms."
+  }
+ ]
+}

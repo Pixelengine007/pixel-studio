@@ -1,0 +1,86 @@
+{
+ "id": "P017",
+ "name": "Last Roll",
+ "descriptions": {
+  "premise": "Cashier with one paper roll left and a queue that all want receipts",
+  "rule": "Swipe to tear a creeping receipt in the gap between lines; choose how long to print from one finite roll",
+  "genre": "One-thumb timing and resource-rationing arcade"
+ },
+ "searches": [
+  "game tear the receipt off the paper roll, running out of paper, customers queue",
+  "swipe to tear at the right moment game, cut paper between lines, limited roll arcade",
+  "cashier receipt printer game timing tear receipt itch.io",
+  "receipt printing game one paper roll ration receipts shop queue game jam",
+  "\"receipt\" game tear off receipts customers Steam running out of paper roll (store.steampowered.com, itch.io, ldjam.com, globalgamejam.org)",
+  "receipt tear game Google Play OR App Store cashier tear the receipt (play.google.com, apps.apple.com, poki.com, crazygames.com)",
+  "youtube game tear the receipt at the perforation timing mobile game \"receipt\" arcade",
+  "toilet paper roll tearing game tear off at dotted line arcade timing swipe"
+ ],
+ "searches_not_run": [
+  "Poki CrazyGames cashier game cut receipt at the line one tap timing",
+  "Flashpoint flash game ticket tear queue customers limited paper",
+  "Global Game Jam receipt printer game queue paper"
+ ],
+ "shortfall": "Search budget ran dry (shared 200-search limit): 8 searches performed for this pitch, short of the 10 to 17 asked. Not run: a dedicated Poki/CrazyGames query, Flashpoint, and Global Game Jam/Ludum Dare beyond the one filtered query. Also the App Store page of 'Tear Down!' (https://apps.apple.com/us/app/tear-down/id1463994538) could not be opened (permission request unanswered), so its rule is unchecked.",
+ "closest": [
+  {
+   "name": "Ticket Cutter",
+   "link": "https://samoilenkoanna.itch.io/ticket-cutter",
+   "core_rule": "Tap at the right moment to slice each ticket cleanly; one miss ends the game; a line of guests grows.",
+   "look": "Clean cartoon style, split screen with a queue on one side and flying tickets on the other.",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Toilet Paper Swipe",
+   "link": "https://apps.apple.com/us/app/id892978984",
+   "core_rule": "Swipe as fast as possible to unroll three toilet paper rolls.",
+   "look": "Not described on the page.",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Docket",
+   "link": "https://odd-assembly.itch.io/docket",
+   "core_rule": "A to-do tool, not a game: print a task ticket and drag up to tear it off.",
+   "look": "Thermal receipt paper, retro and pixel themes.",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Ticket Cutter already pairs a one-tap timed cut with a waiting queue on phones, and tearing or unrolling paper by swipe is an old gimmick (Toilet Paper Swipe). A player could read Last Roll as a timing-cut game with a cashier skin. What was found has no finite roll, no choice of receipt length and no customers coming back over short receipts.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {
+  "name": "Ticket Cutter",
+  "link": "https://samoilenkoanna.itch.io/ticket-cutter",
+  "how_ours_differs": "Ticket Cutter is pure timing with one-miss failure. Last Roll makes each tear a budgeting decision on a shared, shrinking roll, with coupons and returning customers feeding back into it."
+ },
+ "games_found": [
+  {
+   "name": "Ticket Cutter",
+   "link": "https://samoilenkoanna.itch.io/ticket-cutter",
+   "one_line_rule": "Tap at the right moment to slice tickets while a queue grows."
+  },
+  {
+   "name": "Toilet Paper Swipe",
+   "link": "https://apps.apple.com/us/app/id892978984",
+   "one_line_rule": "Swipe fast to unroll toilet rolls."
+  },
+  {
+   "name": "Receipt Please",
+   "link": "https://adminbenni.itch.io/receipt-please",
+   "one_line_rule": "Check self-checkout carts against receipts and reject cheats against a timer."
+  },
+  {
+   "name": "Docket",
+   "link": "https://odd-assembly.itch.io/docket",
+   "one_line_rule": "To-do tool with printed tickets you tear off."
+  },
+  {
+   "name": "Tear Down!",
+   "link": "https://apps.apple.com/us/app/tear-down/id1463994538",
+   "one_line_rule": "Unknown: page could not be opened; seen only as a search result title."
+  }
+ ]
+}

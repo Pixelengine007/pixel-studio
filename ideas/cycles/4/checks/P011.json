@@ -1,0 +1,89 @@
+{
+ "id": "P011",
+ "name": "Balloon Shift",
+ "descriptions": {
+  "premise": "get-well balloons escape upward; each one you catch lifts you too",
+  "rule": "drag a line to hook rising balloons; each adds lift; spend string or let one go to sink",
+  "genre": "one-screen physics lift / grapple arcade"
+ },
+ "searches": [
+  "game get well balloons float away catch them and they lift you",
+  "game throw a line hook balloons that pull you up into the air arcade",
+  "balloon grappling physics climbing game, each balloon adds lift, itch.io",
+  "itch.io game collect balloons to float higher, hospital patient balloons jam",
+  "Steam game grab balloons to float up, rope throw balloons lift character [store.steampowered.com]",
+  "mobile game hook balloons with rope to fly upward Google Play [play.google.com, apps.apple.com]",
+  "Poki CrazyGames balloon game grab balloons to rise ceiling fans [poki.com, crazygames.com]",
+  "Ludum Dare OR \"Global Game Jam\" game holding balloons you float, too many balloons lift you away [ldjam.com, globalgamejam.org]",
+  "youtube gameplay balloon lasso game character floats with many balloons rope",
+  "game \"each balloon you catch\" lifts you higher, let go of a balloon to descend",
+  "Flashpoint flash game grapple onto balloons rising swing rope balloon climber",
+  "Balloonacy game balloons lift character collect and release balloons puzzle"
+ ],
+ "closest": [
+  {
+   "name": "Balloonacy",
+   "link": "https://rawg.io/games/balloonacy",
+   "core_rule": "Character floats on balloons; more balloons give more lift; inflate and pop them to steer through a timed level.",
+   "look": "2D sprites, cute girl; page gives little detail.",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Grapple The Balloons",
+   "link": "https://flasheddierocks.itch.io/grapple-the-balloons",
+   "core_rule": "Swing around a level with a grapple and collect balloons (prototype).",
+   "look": "Not described on the page.",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "UPDOG: The Ascension of 180 Sadie",
+   "link": "https://alchemical.itch.io/updog-the-ascension-of-180-sadie",
+   "core_rule": "Grapple between clouds, collect balloons and tie them to a sky raft so it climbs and stays level.",
+   "look": "Sky, clouds, raft; keyboard and mouse.",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Lift from held balloons is old (Balloonacy, Balloon Fight), grappling for balloons exists as a prototype (Grapple The Balloons), and UPDOG has you grapple, gather balloons and use them to climb. A player could call it another balloon-ascent game.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {
+  "name": "Balloonacy",
+  "link": "https://rawg.io/games/balloonacy",
+  "how_ours_differs": "Ours hooks rising balloons with a thrown line from below, with limited string and a choice to release one and sink to cheaper low ones; Balloonacy has you inflate and pop your own balloons to pilot through a level. No game found with the hook-to-gain-lift rule plus a string budget."
+ },
+ "games_found": [
+  {
+   "name": "Balloonacy",
+   "link": "https://rawg.io/games/balloonacy",
+   "one_line_rule": "Inflate and pop balloons to float through a timed level."
+  },
+  {
+   "name": "Grapple The Balloons",
+   "link": "https://flasheddierocks.itch.io/grapple-the-balloons",
+   "one_line_rule": "Grapple-swing to collect balloons."
+  },
+  {
+   "name": "UPDOG: The Ascension of 180 Sadie",
+   "link": "https://alchemical.itch.io/updog-the-ascension-of-180-sadie",
+   "one_line_rule": "Grapple and tie balloons to a raft to keep climbing."
+  },
+  {
+   "name": "Make me Float",
+   "link": "https://store.steampowered.com/app/2165530/Make_me_Float/",
+   "one_line_rule": "Co-op players inflate each other to float through 3D levels."
+  },
+  {
+   "name": "Balloon Catch",
+   "link": "https://xorpheous.itch.io/balloon-catch",
+   "one_line_rule": "Run left and right catching falling balloons for points; no lift."
+  },
+  {
+   "name": "Untethered",
+   "link": "https://linkio.itch.io/untethered",
+   "one_line_rule": "Pilot a hot air balloon up to space."
+  }
+ ]
+}

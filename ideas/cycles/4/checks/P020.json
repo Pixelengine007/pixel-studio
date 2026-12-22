@@ -1,0 +1,84 @@
+{
+ "id": "P020",
+ "name": "Crust Street",
+ "descriptions": {
+  "premise": "A town built on a giant pie that must be vented before it bursts, while a giant spoon digs",
+  "rule": "Swipe to cut pressure vents; each cut's position trades local relief against attracting a hunter to weak spots",
+  "genre": "Slash-to-relieve-pressure survival arcade / town defence"
+ },
+ "searches": [
+  "game slash vents in pie crust before it bursts, giant spoon",
+  "game town built on a giant pie, cut steam vents, pressure bulge puzzle arcade",
+  "pie game cut vents to release steam before the pie explodes (itch.io, ldjam.com, globalgamejam.org, poki.com, crazygames.com, store.steampowered.com, apps.apple.com, play.google.com)",
+  "swipe to cut cracks release pressure under town game, volcano vent slicing arcade",
+  "game pie town giant spoon eating houses arcade itch.io pie crust village",
+  "game relieve pressure by slicing bulges before they burst, sleeping monster hunts your cuts, mobile"
+ ],
+ "searches_not_run": [
+  "town on a pie game spoon scoops houses App Store Google Play Poki",
+  "Ludum Dare game volcano village release pressure by cutting vents before eruption burst",
+  "youtube game pop the pressure bubbles rising ground before explosion slash to vent town defense"
+ ],
+ "shortfall": "Search budget ran dry (shared 200-search limit): 6 searches performed for this pitch, short of the 10 to 17 asked. Not run: YouTube, Flashpoint, a dedicated app-store/Poki query and a dedicated Ludum Dare query. Two pages could not be opened: Steam Valve (https://hedrosgames.itch.io/steam-valve, site error) and Compressure (https://weloveit.io/game/1528120/, permission not answered; the first address was only a redirect stub). The 'nothing found' result is less certain than a full check.",
+ "closest": [
+  {
+   "name": "Eat the Pie",
+   "link": "https://martin-pritula.itch.io/eat-the-pie",
+   "core_rule": "Click on the pie and the ventilation; the page gives no further rule.",
+   "look": "Not described on the page.",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Pie Game",
+   "link": "https://dave22153.itch.io/piegame",
+   "core_rule": "Bake pies from ingredients and sell them to tourists.",
+   "look": "Not described on the page.",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Ventilate",
+   "link": "https://store.steampowered.com/app/3364220/",
+   "core_rule": "Shoot exploding robots before they reach you (matched on the word only).",
+   "look": "Isometric steampunk shooter.",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Release-the-pressure-before-it-bursts is a common arcade task (Steam Valve: Arcade Challenge appeared in the results, unopened), and swipe-slicing is a saturated phone genre, so the core could read as whack-the-bulge with a slash. Nothing found has a town on the crust, vents that clog and harden, or a hunter drawn to where you cut.",
+ "label": "nothing found",
+ "verdict": "keep",
+ "closest_game": {
+  "name": "Eat the Pie",
+  "link": "https://martin-pritula.itch.io/eat-the-pie",
+  "how_ours_differs": "Only the pie-and-venting words are shared as far as the page shows. Crust Street is about where to cut a bulging town crust, balancing house safety against luring the spoon."
+ },
+ "games_found": [
+  {
+   "name": "Eat the Pie",
+   "link": "https://martin-pritula.itch.io/eat-the-pie",
+   "one_line_rule": "Click the pie and ventilation; rules not stated."
+  },
+  {
+   "name": "Pie Game",
+   "link": "https://dave22153.itch.io/piegame",
+   "one_line_rule": "Bake and sell pies."
+  },
+  {
+   "name": "Ventilate",
+   "link": "https://store.steampowered.com/app/3364220/",
+   "one_line_rule": "Shoot self-destructing robots."
+  },
+  {
+   "name": "Steam Valve: Arcade Challenge",
+   "link": "https://hedrosgames.itch.io/steam-valve",
+   "one_line_rule": "Unknown: page could not be opened; title suggests releasing steam valves."
+  },
+  {
+   "name": "Compressure",
+   "link": "https://weloveeverygame.com/games/1528120-compressure.html",
+   "one_line_rule": "Unknown from the pages opened; a search result calls it a Zachtronics-like puzzler."
+  }
+ ]
+}

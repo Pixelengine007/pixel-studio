@@ -1,0 +1,79 @@
+{
+ "id": "P005",
+ "name": "Tent Tethers",
+ "descriptions": {
+  "premise": "campsite where tents grow light at dusk and float; you rope them together",
+  "rule": "launch a rope between two floating objects; the pair rises or sinks by joint weight",
+  "genre": "physics weight-pairing puzzle / arcade management"
+ },
+ "searches": [
+  "game balance floating tents tie ropes together weight puzzle rise sink",
+  "puzzle game connect balloons with ropes combined weight float or sink",
+  "game launch ropes between floating tents campers dusk",
+  "tether islands together so buoyancy balances physics puzzle game shoot rope pair objects rise or sink by total weight",
+  "camping tent balancing game floating tents anchor weight puzzle mobile app",
+  "itch.io game harpoon rope connect two floating objects weights average altitude puzzle",
+  "GMTK jam tie things together so they float buoyant and heavy tether game \"rope\" lighter at night",
+  "Steam puzzle game link floating houses with ropes balance weight keep them from drifting away",
+  "App Store Google Play balloon weight rope puzzle tie heavy object to balloon hover level",
+  "Poki CrazyGames rope tie balloons together float puzzle",
+  "YouTube indie game glowing tents float into the sky tie them down with ropes",
+  "Flashpoint flash game shoot ropes between balloons to balance weight floating objects"
+ ],
+ "closest": [
+  {
+   "name": "Pop Balloons! (GMTK 2021)",
+   "link": "https://itch.io/jam/gmtk-2021/rate/1081233",
+   "core_rule": "Attach balloons to crates to lift them, pop balloons for thrust, deliver the crate.",
+   "look": "Simple stylised 2D (screens not seen).",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Balloon Adventure",
+   "link": "https://orourke.itch.io/balloon-adventure",
+   "core_rule": "Unfinished physics sandbox: envelope and gondola joined by breakable ropes, drop weights for lift.",
+   "look": "Not described; screenshots not seen.",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Even Harbor",
+   "link": "https://kateryna-katya.github.io/evenharbor/",
+   "core_rule": "Place limited anchors so drifting docks become balanced and stable.",
+   "look": "Minimal calm water.",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Joining things by rope so lift and weight add up is a familiar jam physics idea (balloon-and-crate entries, GMTK 'joined together'), and anchoring drifting objects to balance them exists (Even Harbor). No game found has you launch ropes to pair floating objects against each other by combined weight.",
+ "label": "nothing found",
+ "verdict": "keep",
+ "closest_game": {
+  "name": "Pop Balloons! (GMTK 2021)",
+  "link": "https://itch.io/jam/gmtk-2021/rate/1081233",
+  "how_ours_differs": "That is delivering one crate with balloons. Ours pairs many tents so each pair's joint weight decides rise or sink, with campers moving weight and geese dragging the tied chain."
+ },
+ "games_found": [
+  {
+   "name": "Pop Balloons!",
+   "link": "https://itch.io/jam/gmtk-2021/rate/1081233",
+   "one_line_rule": "Balloons lift crates; pop them for thrust."
+  },
+  {
+   "name": "Balloon Adventure",
+   "link": "https://orourke.itch.io/balloon-adventure",
+   "one_line_rule": "Roped balloon sandbox with droppable weights."
+  },
+  {
+   "name": "Even Harbor",
+   "link": "https://kateryna-katya.github.io/evenharbor/",
+   "one_line_rule": "Anchor drifting docks into balance."
+  },
+  {
+   "name": "heavy buoy",
+   "link": "https://nerudas.itch.io/heavy-buoy",
+   "one_line_rule": "Merge floating objects of different weights and keep them in the pool."
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "id": "P009",
+ "name": "Fence Crowd",
+ "descriptions": {
+  "premise": "A crane driver watched by neighbours works out who keeps phoning in complaints",
+  "rule": "Do a noisy job on purpose or quietly, watch how onlookers react, accuse one",
+  "genre": "Observation / social deduction with a physics crane"
+ },
+ "searches": [
+  "game crane operator watch neighbours find who is phoning complaints social deduction",
+  "game find the neighbour who reported you while working construction, watch faces and accuse",
+  "itch.io game crane operator spy on neighbours who is complaining",
+  "Steam crane operator game neighbors watching deduction construction site complaints",
+  "deduction game find the informant in crowd by making noise and watching who reaches for phone",
+  "game spot who is secretly calling the police among onlookers, accuse the caller, phone rings",
+  "Google Play crane game angry neighbours complain noise find the snitch",
+  "Ludum Dare OR Global Game Jam game find the snitch neighbor noise complaint deduction",
+  "\"neighbourhood watch\" game watch neighbors window find the busybody who reports you to council",
+  "YouTube gameplay game where you do your job and figure out which neighbor keeps calling complaints",
+  "Poki CrazyGames crane game drag swing loads onlookers accuse",
+  "NOT RUN (search budget used up): Flashpoint flash game find who is the snitch watching crowd reactions while doing a job stealth accuse"
+ ],
+ "search_shortfall": "11 searches ran; the 12th (Flashpoint) was refused because the turn's web search budget was used up. No separate App Store search by name.",
+ "closest": [
+  {
+   "name": "Lost in the Crowd",
+   "link": "https://filtrax.itch.io/lost-in-the-crowd",
+   "core_rule": "Find your contact in a crowd of look-alikes by matching their random actions to your agent's reports, before assassins find you",
+   "look": "2D dark noir",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "The Root of the Problem",
+   "link": "https://melophilus.itch.io/the-root-of-the-problem",
+   "core_rule": "Talk to residents to find the cause of an anonymous noise complaint",
+   "look": "Short visual novel with colourful characters",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Noise Complaint",
+   "link": "https://plasmastudios1.itch.io/noise-complaint",
+   "core_rule": "Woken at night, find the source of a noise and stop it",
+   "look": "Pixel art, retro",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Picking the guilty one out of a watched crowd by behaviour is a familiar deduction rule (Lost in the Crowd, and it is the heart of SpyParty), and neighbour complaints have been used as a mystery premise. No result combines it with a job whose noise you use as bait.",
+ "label": "nothing found",
+ "verdict": "keep",
+ "closest_game": {
+  "name": "Lost in the Crowd",
+  "link": "https://filtrax.itch.io/lost-in-the-crowd",
+  "how_ours_differs": "Ours lets you provoke the reaction by how you swing the crane, and the job's complaints are the price of better evidence; theirs is watching a crowd against spoken clues."
+ },
+ "games_found": [
+  {
+   "name": "Lost in the Crowd",
+   "link": "https://filtrax.itch.io/lost-in-the-crowd",
+   "one_line_rule": "Spot your contact in a crowd by their actions"
+  },
+  {
+   "name": "The Root of the Problem",
+   "link": "https://melophilus.itch.io/the-root-of-the-problem",
+   "one_line_rule": "Visual novel: find why a neighbour complained"
+  },
+  {
+   "name": "Noise Complaint",
+   "link": "https://plasmastudios1.itch.io/noise-complaint",
+   "one_line_rule": "Find and stop the noise keeping you awake"
+  },
+  {
+   "name": "Neighborhood Watch (GmoneyGdog)",
+   "link": "https://gmoneygdog.itch.io/neighborhood-watch",
+   "one_line_rule": "Manage a neighbourhood watch's budget and residents"
+  },
+  {
+   "name": "SpyParty",
+   "link": "https://spyparty.com/about/",
+   "one_line_rule": "Page not opened (site down); from general knowledge: one player watches a party to pick out the human spy"
+  }
+ ]
+}

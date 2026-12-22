@@ -1,0 +1,85 @@
+{
+ "id": "P013",
+ "name": "Borrowed Roar",
+ "descriptions": {
+  "premise": "the lion's only roar is passed around; the zoo moves the way its holder moves",
+  "rule": "choose which single leader the whole crowd copies; move leadership to change group behaviour",
+  "genre": "indirect-control crowd puzzle"
+ },
+ "searches": [
+  "game lion lost his roar pass it between animals everyone copies the king's movement",
+  "puzzle game give the crown to an animal and all other animals behave like it itch.io",
+  "zoo game everyone moves like the leader, transfer leadership to change herd behaviour game jam",
+  "Steam game lion's roar pass to animals, whoever holds it leads the zoo [store.steampowered.com]",
+  "mobile game make one animal king and the others copy its walk, puzzle app [play.google.com, apps.apple.com, poki.com, crazygames.com]",
+  "Ludum Dare game the king decides how everyone moves, pass the crown to change movement rules animals [ldjam.com, globalgamejam.org, itch.io]",
+  "game control the king, all subjects mimic your animal form, swap body copy behaviour puzzle \"all animals copy\"",
+  "youtube game mole becomes king every animal digs, lion's voice stolen puzzle",
+  "itch.io game \"roar\" pass between animals zoo follow king jam lion can't roar [itch.io]",
+  "puzzle game where all animals move the same way as the chosen leader animal, switch leader to change movement",
+  "game where a whole crowd of creatures takes on the abilities of whoever holds the single power token, pass it to solve puzzles",
+  "Global Game Jam game lion lost roar animals imitate whoever has the roar [globalgamejam.org, ldjam.com, youtube.com]"
+ ],
+ "search_shortfall": "Session search budget ran out: the Flashpoint search was refused and not performed. 12 searches were completed.",
+ "closest": [
+  {
+   "name": "Waddle",
+   "link": "https://pickydogfish.itch.io/waddle",
+   "core_rule": "The flock moves in a line until a wall; the leading duckling sets the direction and coloured ducklings turn it.",
+   "look": "3D, cute, cozy.",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Mimic",
+   "link": "https://github.com/SourenP/mimic",
+   "core_rule": "Grid puzzle: the player takes an animal's form by mimicking its movement.",
+   "look": "Likely PICO-8 pixel art.",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Crosspaws",
+   "link": "https://nuriia.itch.io/crosspaws",
+   "core_rule": "Arrange tiles so animals, each with its own movement rule, reach goals.",
+   "look": "Isometric low-poly.",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Puzzles built on animals with distinct movement rules are common, a leader that sets how a group moves exists (Waddle), and copying an animal's movement is the whole of Mimic and Mimic Meadows. Passing the role could be read as a character-switch puzzle.",
+ "label": "nothing found",
+ "verdict": "keep",
+ "closest_game": {
+  "name": "Waddle",
+  "link": "https://pickydogfish.itch.io/waddle",
+  "how_ours_differs": "In ours every animal adopts the walk and habits of whoever holds one movable roar, so choosing the holder changes the whole zoo; Waddle only orders a duckling line. No game with that rule was found (Flashpoint not searched)."
+ },
+ "games_found": [
+  {
+   "name": "Waddle",
+   "link": "https://pickydogfish.itch.io/waddle",
+   "one_line_rule": "Lead duckling's colour sets how the line turns."
+  },
+  {
+   "name": "Mimic",
+   "link": "https://github.com/SourenP/mimic",
+   "one_line_rule": "Copy an animal's movement to become it."
+  },
+  {
+   "name": "Mimic Meadows",
+   "link": "https://playtester.io/mimic-meadows",
+   "one_line_rule": "Mimic animals to transform and solve puzzles."
+  },
+  {
+   "name": "Crosspaws",
+   "link": "https://nuriia.itch.io/crosspaws",
+   "one_line_rule": "Guide animals with different movement rules to goals."
+  },
+  {
+   "name": "Metamorpimal",
+   "link": "https://thiberg.itch.io/metamorpimal/devlog/586148/week-1-devlog",
+   "one_line_rule": "Morph between animals to use their abilities."
+  }
+ ]
+}

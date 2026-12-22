@@ -1,0 +1,105 @@
+{
+ "id": "P002",
+ "name": "Crowd Rudder",
+ "descriptions": {
+  "premise": "A ferry with no rudder is steered by letting passengers out to one side",
+  "rule": "Tap a side door; people move to that rail, the boat leans and turns, the pool of spare people empties",
+  "genre": "Physics steering arcade game"
+ },
+ "searches": [
+  "steer a ship by moving passengers to one side, boat leans and turns, game",
+  "ferry no rudder game open doors passengers rush to rail heel turn itch.io",
+  "tilt boat by moving crowd game steer with people weight Poki CrazyGames",
+  "Ludum Dare game steer the ship using passengers weight, broken rudder",
+  "Google Play game balance ferry passengers tilt boat steer around rocks crowd moves to one side",
+  "passengers run to one side of the boat to turn it game itch.io steer with people (itch.io only)",
+  "YouTube gameplay game steer boat by sending passengers to one side (youtube.com only)"
+ ],
+ "shortfall": "7 searches, under the 10-17 the brief expects: the shared WebSearch budget ran out; two more attempts were refused (Gravity Crowd how to play; store-only search for crowd-leaning ferry games). No targeted search of Steam, Global Game Jam or Flashpoint. https://www.crazygames.com/game/gravity-crowd could not be opened (a permission request went unanswered), so its rule is unknown.",
+ "closest": [
+  {
+   "name": "Captain Capsize (Ludum Dare 40)",
+   "link": "https://yellowcakegames.itch.io/captain-capsize",
+   "core_rule": "Ship with no working wheel: steer by balancing collected loot on the deck; loot can also be fired at enemies, spending it.",
+   "look": "Low-poly 3D (page tag).",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Tiltanic: Daily Arcade Game",
+   "link": "https://play.google.com/store/apps/details?id=com.tiltanic.app",
+   "core_rule": "Tilt the phone to move the water and the boat through gates, avoiding mines; no passengers on the page.",
+   "look": "Art style not described.",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "One More Passenger",
+   "link": "https://apps.apple.com/app/id6821363409",
+   "core_rule": "Tap to drop passengers onto a ferry and keep it from keeling over; stacking, not steering.",
+   "look": "Crane, swinging passenger, small ferry (from page text).",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Captain Capsize already has a boat with a broken wheel that is steered by where weight sits on deck, with a supply that can be spent. That is the pitch's core physical idea, with loot in place of people.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {
+  "name": "Captain Capsize",
+  "link": "https://yellowcakegames.itch.io/captain-capsize",
+  "how_ours_differs": "Ours is one tap per side door releasing a crowd that cannot be reused freely, so turn strength is weighed against people kept spare; theirs balances loot placed with the mouse and shared with the cannons. Exact physics of theirs is not described on the page."
+ },
+ "games_found": [
+  {
+   "name": "Captain Capsize",
+   "link": "https://yellowcakegames.itch.io/captain-capsize",
+   "one_line_rule": "Steer a wheel-less pirate ship by balancing loot."
+  },
+  {
+   "name": "Tiltanic",
+   "link": "https://play.google.com/store/apps/details?id=com.tiltanic.app",
+   "one_line_rule": "Tilt to steer a boat through gates."
+  },
+  {
+   "name": "One More Passenger",
+   "link": "https://apps.apple.com/app/id6821363409",
+   "one_line_rule": "Stack passengers on a ferry without capsizing."
+  },
+  {
+   "name": "Charon (LD49)",
+   "link": "https://ludum-dare.foon.uk/games/49/262739",
+   "one_line_rule": "First-person boat where dropped barrels act as weights; commenters say they steer it."
+  },
+  {
+   "name": "Dead Weight",
+   "link": "https://manicmoleman.itch.io/dead-weight",
+   "one_line_rule": "Key-steered ship whose performance drops with gold, ammo and crew weight."
+  },
+  {
+   "name": "Keep the boat right",
+   "link": "https://demonskiddy.itch.io/keep-the-boat-right",
+   "one_line_rule": "Keep a boat upright with cargo while steering it with keys."
+  },
+  {
+   "name": "Gravity Crowd",
+   "link": "https://www.crazygames.com/game/gravity-crowd",
+   "one_line_rule": "Rule not checked: page not opened (permission request unanswered)."
+  },
+  {
+   "name": "boat balance",
+   "link": "https://spooderluke.itch.io/boat-balance",
+   "one_line_rule": "Rule not stated on the page."
+  },
+  {
+   "name": "Boat Journey",
+   "link": "https://gridbugs.itch.io/boat-journey",
+   "one_line_rule": "Rule not checked: seen only as a search-result title, page not opened."
+  },
+  {
+   "name": "The Other Side of the Boat",
+   "link": "https://kay-leigh.itch.io/the-other-side-of-the-boat",
+   "one_line_rule": "Rule not checked: seen only as a search-result title, page not opened."
+  }
+ ]
+}

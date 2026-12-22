@@ -1,0 +1,83 @@
+{
+ "id": "P014",
+ "name": "Heavy News",
+ "descriptions": {
+  "premise": "Juggling sealed letters: opened good news floats, opened bad news drops like iron",
+  "rule": "Tap objects to keep them airborne; choose to open one (big points, its weight changes) or send it out sealed (small safe points); some cling or copy weight",
+  "genre": "One-screen physics juggling / keepie-uppie arcade"
+ },
+ "searches": [
+  "game juggle letters good news floats bad news is heavy",
+  "tap to keep objects in the air juggling game open them to change their weight",
+  "keepie uppie physics juggling arcade game letters envelopes mail",
+  "itch.io game juggle envelopes postman sealed letters open or send jam",
+  "\"juggle mail\" kuviman game jam juggling letters mail",
+  "Steam juggling game mailman keep letters in the air deliver",
+  "Google Play juggle balls that get heavier or lighter emotions game news",
+  "Ludum Dare juggling game heavy news \"bad news\" falls faster letters",
+  "Poki CrazyGames juggling game keep envelopes up hold to open flick away",
+  "Global Game Jam juggle mail postman juggling parcels game",
+  "YouTube indie game juggling letters before they hit the ground open letters gameplay",
+  "App Store game keep the letters up, opening them adds weight, juggling mail app",
+  "game where balloons float and weights drop, open envelope reveals good or bad, keep from falling",
+  "Flash game juggle mail letters don't let them drop Flashpoint postman juggling",
+  "\"Mail Madness\" gravity game letters heavy juggle experimental gameplay"
+ ],
+ "closest": [
+  {
+   "name": "Juggle Mail (Ludum Dare 53)",
+   "link": "https://kuviman.itch.io/juggle-mail",
+   "core_rule": "Juggle newspapers by dragging and throwing; score slowly over time or shoot them into mailboxes; score multiplied by number juggled",
+   "look": "Paint.NET art (page text does not describe it)",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "You've Got Mail",
+   "link": "https://acidicduck.itch.io/ygm",
+   "core_rule": "Catch falling letters and drop each into the correct pipe as sorting conditions appear; mouse/touch",
+   "look": "2D pixel art",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "This Side Up",
+   "link": "https://sinclairgames.itch.io/this-side-up",
+   "core_rule": "1-4 player local co-op: pick up and throw letters and bags to organise mail",
+   "look": "Unity 3D-style physics with textures (page gives little detail)",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Juggle Mail already does the frame: juggle pieces of post on a touch screen and choose when to send one out of the air for points, with more items in play raising the reward. A player would recognise 'juggling mail' as done. It has no opening, no hidden good/bad content, no weight change and no sticking or spreading letters, so the open-or-post-sealed gamble, the heart of the pitch, was not found anywhere.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {
+  "name": "Juggle Mail",
+  "link": "https://kuviman.itch.io/juggle-mail",
+  "how_ours_differs": "Ours lets you open a letter, turning it floating or leaden for bigger points, against posting it sealed; later letters cling together or copy weight. Juggle Mail's newspapers have no contents and no changing weight."
+ },
+ "games_found": [
+  {
+   "name": "Juggle Mail",
+   "link": "https://kuviman.itch.io/juggle-mail",
+   "one_line_rule": "Juggle newspapers, shoot them into mailboxes, score multiplied by number in the air"
+  },
+  {
+   "name": "You've Got Mail",
+   "link": "https://acidicduck.itch.io/ygm",
+   "one_line_rule": "Catch falling letters and drop them into the correct pipes"
+  },
+  {
+   "name": "This Side Up",
+   "link": "https://sinclairgames.itch.io/this-side-up",
+   "one_line_rule": "Co-op physics game throwing letters and bags to organise mail"
+  },
+  {
+   "name": "The Real Juggle",
+   "link": "https://poki.com/en/g/the-real-juggle",
+   "one_line_rule": "Freestyle football keep-ups with challenges (click and hold to move feet)"
+  }
+ ],
+ "notes": "Mail Madness (a CMU experimental gameplay 'gravity' .doc) appeared in search but failed to load, so its rule is unchecked. Itch post links without titles were not opened."
+}

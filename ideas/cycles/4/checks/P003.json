@@ -1,0 +1,107 @@
+{
+ "id": "P003",
+ "name": "Heavy Shrew",
+ "descriptions": {
+  "premise": "Animals lend each other weight so a small one can launch a big one home on a seesaw",
+  "rule": "Drag to swap two animals' weights, then drop one on a seesaw to fling the other; weight also holds gate plates",
+  "genre": "Physics puzzle"
+ },
+ "searches": [
+  "seesaw launch animals puzzle game swap weights between animals shrew elephant",
+  "game transfer weight between characters puzzle seesaw pressure plate animals itch.io Ludum Dare",
+  "weight swapping puzzle game exchange mass between objects animals Steam",
+  "animals on seesaw fling each other home puzzle game weight app",
+  "puzzle game give your weight to another character, weight transfer mechanic seesaw catapult GMTK jam",
+  "Flash game catapult animals onto seesaw weight puzzle \"weights\" swap elephant mouse launch level home",
+  "Poki CrazyGames seesaw animals launch puzzle weight",
+  "puzzle platformer swap weight between animals mouse becomes heavy elephant becomes light game",
+  "YouTube puzzle game swap weight animals seesaw gameplay shrew launches elephant"
+ ],
+ "shortfall": "9 searches, under the 10-17 the brief expects: the shared WebSearch budget ran out; one more attempt was refused (itch.io/Steam search for seesaw weight lending and fattening). No targeted search of Google Play or Global Game Jam.",
+ "closest": [
+  {
+   "name": "Seesaw Eject",
+   "link": "https://apps.apple.com/us/app/id1551561154",
+   "core_rule": "Physics puzzle: control a weight falling on a seesaw to launch an object to a target spot.",
+   "look": "Not described on the page.",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Finding Balance",
+   "link": "https://wooshings.itch.io/balanced",
+   "core_rule": "Switch characters, carry boxes, stand on coloured pressure plates while keeping the level balanced.",
+   "look": "Not described; small glowing boxes.",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Weighted Seesaw",
+   "link": "https://gamepix.com/play/weighted-seesaw",
+   "core_rule": "Place all blocks on a seesaw so they stay for five seconds.",
+   "look": "Portrait 2D blocks and seesaw.",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Launching things with a weight dropped on a seesaw is old and Seesaw Eject is a phone puzzle built on it; moving weights around to work pressure plates also exists. No game found where weight itself is swapped between animals.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {
+  "name": "Seesaw Eject",
+  "link": "https://apps.apple.com/us/app/id1551561154",
+  "how_ours_differs": "Ours lets the player move weight between living animals and then has to budget that heaviness between launching and holding gates; theirs only controls a falling weight. Theirs is thinly described, so this rests on a short store text."
+ },
+ "games_found": [
+  {
+   "name": "Seesaw Eject",
+   "link": "https://apps.apple.com/us/app/id1551561154",
+   "one_line_rule": "Drop weight on a seesaw to launch an object."
+  },
+  {
+   "name": "Finding Balance",
+   "link": "https://wooshings.itch.io/balanced",
+   "one_line_rule": "Balance a level and hold pressure plates with characters and boxes."
+  },
+  {
+   "name": "Weighted Seesaw",
+   "link": "https://gamepix.com/play/weighted-seesaw",
+   "one_line_rule": "Stack blocks so a seesaw stays put."
+  },
+  {
+   "name": "Animal Seesaw",
+   "link": "https://toucharcade.com/games/animal-seesaw",
+   "one_line_rule": "Play the heavier animal block to win each round."
+  },
+  {
+   "name": "Animal Tilt-A-Show",
+   "link": "https://rawg.io/games/animal-tilt-a-show",
+   "one_line_rule": "Stack circus animals on a seesaw and keep it balanced."
+  },
+  {
+   "name": "Heavy Weight",
+   "link": "https://megdon.itch.io/heavy-weight",
+   "one_line_rule": "Platformer: pick up and drop weights that change the jump."
+  },
+  {
+   "name": "Light Heavy Step",
+   "link": "https://stemsteamcoder.itch.io/light-heavy-step",
+   "one_line_rule": "Platformer: toggle own weight mode."
+  },
+  {
+   "name": "This Weigh Up",
+   "link": "https://spraberry.itch.io/thisweighup",
+   "one_line_rule": "Pick up and drop weights to match a target number on a scale."
+  },
+  {
+   "name": "Oh Weight",
+   "link": "https://rawg.io/games/oh-weight",
+   "one_line_rule": "Player shape-shifts into ball, spring or weight."
+  },
+  {
+   "name": "tipping the scales",
+   "link": "https://jjera.itch.io/tipping-the-scales",
+   "one_line_rule": "Rule not checked: seen only as a search-result title, page not opened."
+  }
+ ]
+}

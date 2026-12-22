@@ -1,0 +1,85 @@
+{
+ "id": "P008",
+ "name": "Tail End",
+ "descriptions": {
+  "premise": "You are a cow's tail keeping flies off the cow",
+  "rule": "Swipe to swing a tail; big swings hit hard but drain stamina, resting restores it; pick which flies to hit first",
+  "genre": "One-thumb fly-swatting arcade with stamina and target priority"
+ },
+ "searches": [
+  "game you are a cow's tail swat flies",
+  "itch.io cow tail fly swatting game swing tail stamina",
+  "cow tail game shoo flies off cow idle tap browser game \"tail\" flies cow pixel",
+  "Ludum Dare game play as a tail swat flies cow horse",
+  "Steam game you are a tail swatting insects farm animal physics",
+  "Google Play cow swat flies with tail game swipe",
+  "Global Game Jam \"tail\" game keep flies off the cow swing",
+  "Zelda OR Harvest Moon OR WarioWare minigame swing cow's tail to hit flies microgame",
+  "Flashpoint flash game cow swats flies with tail",
+  "YouTube gameplay cow tail fly swatter mobile game",
+  "WarioWare microgame cow tail swat fly \"tail\" microgame",
+  "Poki CrazyGames fly swatting game protect cow with tail",
+  "App Store game horse tail swipe to shoo flies stamina arcade one thumb"
+ ],
+ "closest": [
+  {
+   "name": "Unstabled Horse Game",
+   "link": "https://2kah.itch.io/unstabled-horse-game",
+   "core_rule": "Click to swish a horse's tail; only the tip swats; clear the flies before the horse gets frustrated (a comment mentions timers on flies)",
+   "look": "2D, likely hand-painted (not described on the page)",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Shoo, Fly (WarioWare microgame)",
+   "link": "https://www.mariowiki.com/Shoo,_Fly",
+   "core_rule": "You are a cow; swing the controller like its tail to swat the flies on its back",
+   "look": "Cartoon cow seen with flies on its back; three cow colours by level",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Cow Swat",
+   "link": "https://www.mariowiki.com/Cow_Swat",
+   "core_rule": "Tap three bees off a cow with the stylus before time runs out",
+   "look": "Nintendo DS cartoon cow",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "The premise and the basic action already exist: a WarioWare microgame has you swing a cow's tail at flies, and the jam game Unstabled Horse Game is a whole game of swishing a tail at flies before the animal loses patience. A player could call ours those games with a stamina bar. What was not found is the tiring swing, the big-or-small swing choice, mud weight or the swallow to avoid.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {
+  "name": "Unstabled Horse Game",
+  "link": "https://2kah.itch.io/unstabled-horse-game",
+  "how_ours_differs": "Ours is swung with the thumb and tires, so swing size and resting matter, mud changes its weight and a swallow must not be hit; theirs is a click that swishes the tail with a tip-only hitbox."
+ },
+ "games_found": [
+  {
+   "name": "Unstabled Horse Game",
+   "link": "https://2kah.itch.io/unstabled-horse-game",
+   "one_line_rule": "Swish a horse's tail by clicking to swat flies"
+  },
+  {
+   "name": "Shoo, Fly (WarioWare)",
+   "link": "https://www.mariowiki.com/Shoo,_Fly",
+   "one_line_rule": "Swing a cow's tail to swat flies"
+  },
+  {
+   "name": "Cow Swat",
+   "link": "https://www.mariowiki.com/Cow_Swat",
+   "one_line_rule": "Tap bees off a cow before time runs out"
+  },
+  {
+   "name": "Cow Vs Fly",
+   "link": "https://toucharcade.com/games/cow-vs-fly",
+   "one_line_rule": "Shoot flies with a small helicopter across levels"
+  },
+  {
+   "name": "Tail Flick",
+   "link": "https://apps.apple.com/us/app/tail-flick/id1587712307",
+   "one_line_rule": "Grow and bat things with your tail to clear the area (no flies)"
+  }
+ ]
+}

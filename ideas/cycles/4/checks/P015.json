@@ -1,0 +1,87 @@
+{
+ "id": "P015",
+ "name": "Peel Down",
+ "descriptions": {
+  "premise": "Your house sits on a hanging orange and you peel a way down for your family",
+  "rule": "Drag a knife round a sphere; the cut strip hangs as a path; strip width trades capacity against exposed flesh (wasps); uneven weight rolls the fruit",
+  "genre": "Physics path-making rescue puzzle"
+ },
+ "searches": [
+  "peel an orange game make a path for characters to climb down",
+  "fruit peeling puzzle game knife peel strip becomes bridge ladder",
+  "game peel orange spiral peel path wasps house on fruit",
+  "itch.io peeling an orange game peel is the platform descend jam",
+  "Steam puzzle game cut fruit peel rope family climb down giant fruit",
+  "game cut a spiral strip from a sphere it hangs down and becomes a walkway for little people",
+  "\"orange peel\" puzzle game family escape home on top of fruit balancing tips over",
+  "Google Play peeling game save people, peel the fruit to make a slide or stairs rescue puzzle",
+  "Ludum Dare peel an apple to make a path for tiny villagers game",
+  "Poki CrazyGames peel game draw path on fruit characters walk down rescue",
+  "YouTube game trailer peel a giant fruit to create paths puzzle indie",
+  "Global Game Jam orange peel path puzzle globalgamejam fruit house",
+  "game where the peel you cut stays attached and characters walk along it, apple peel path puzzle",
+  "Flashpoint flash game peel the fruit puzzle help little characters get down",
+  "App Store puzzle peel orange with knife drag, strip becomes road for family, wasps"
+ ],
+ "closest": [
+  {
+   "name": "Perfect Peel",
+   "link": "https://poki.com/en/g/perfect-peel",
+   "core_rule": "Hold to peel fruit, vegetables and footballs for coins and tools; aim for a perfect peel",
+   "look": "Casual 3D-style peeling simulation",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "i Peel Good",
+   "link": "https://apps.apple.com/app/id1471374791",
+   "core_rule": "Peel or carve rotating produce down to the centre without missing",
+   "look": "Realistic 3D produce",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "rePeel",
+   "link": "https://steven-miller.itch.io/repeel",
+   "core_rule": "Grid puzzle: push red-outlined peels, wear blue-outlined ones",
+   "look": "Minimalist, surreal 2D",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Peeling fruit by dragging is a well-worn mobile action (Perfect Peel, i Peel Good, Peel Master, Happy Peeling), and 'make a path so little people get down safely' is a standard rescue-puzzle goal. None of those found joins the two: no game where the peel itself is the route, nothing with a house on the fruit or weight that rolls it.",
+ "label": "nothing found",
+ "verdict": "keep",
+ "closest_game": {
+  "name": "Perfect Peel",
+  "link": "https://poki.com/en/g/perfect-peel",
+  "how_ours_differs": "Perfect Peel only rewards clean peeling; ours uses the strip as the family's path, with width, wasps and the orange's balance deciding how you cut."
+ },
+ "games_found": [
+  {
+   "name": "Perfect Peel",
+   "link": "https://poki.com/en/g/perfect-peel",
+   "one_line_rule": "Peel items cleanly to earn coins and tools"
+  },
+  {
+   "name": "i Peel Good",
+   "link": "https://apps.apple.com/app/id1471374791",
+   "one_line_rule": "Peel/carve produce to the centre"
+  },
+  {
+   "name": "Peel Master",
+   "link": "https://apps.apple.com/us/app/id1584728877",
+   "one_line_rule": "Peeling casual game (seen in search, not opened)"
+  },
+  {
+   "name": "rePeel",
+   "link": "https://steven-miller.itch.io/repeel",
+   "one_line_rule": "Push or wear peels to solve grid puzzles"
+  },
+  {
+   "name": "Fruit Roots",
+   "link": "https://ryan3079.itch.io/fruit-roots",
+   "one_line_rule": "Precision platformer: an orange climbs back up a tree"
+  }
+ ]
+}

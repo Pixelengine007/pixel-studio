@@ -1,0 +1,74 @@
+{
+ "id": "P006",
+ "name": "Mirror Guests",
+ "descriptions": {
+  "premise": "bar where some guests exist only in the mirror",
+  "rule": "compare the mirror with the room and tap the empty seat where the mirror shows someone",
+  "genre": "observation / hidden-object deduction with a mirror"
+ },
+ "searches": [
+  "game mirror shows guests who aren't there bar find the seat tap",
+  "mirror anomaly game bar customers only visible in reflection",
+  "game where only some people appear in the mirror, bartender deduction hidden guests reflection",
+  "Steam mirror bar ghost customers find them by comparing reflection pixel game",
+  "itch.io jam game mirror guests invisible in real room click empty chair",
+  "\"mirror\" spot the ghost bar game compare reflection with room tap the invisible person vampire",
+  "Google Play App Store game find hidden ghost in mirror cafe customers spot difference reflection",
+  "Ludum Dare game mirror reflects guests that are not there hotel bar deduce seat",
+  "vampire hunter bartender game check mirror for customers without reflection",
+  "Poki CrazyGames mirror ghost find the guest reflection game",
+  "YouTube gameplay \"only in the mirror\" people horror game bar reflection anomaly",
+  "Flash game mirror reveals invisible ghosts in bar click their seat"
+ ],
+ "closest": [
+  {
+   "name": "Reverse Vampire Fix",
+   "link": "https://thehandsonguy.itch.io/reverse-vampire-fix",
+   "core_rule": "Ghosts show only in the mirror; work out the matching real position and hit the invisible ghost there.",
+   "look": "Split mirror/real view in a browser game; art not described.",
+   "same_rule": true,
+   "same_look": false
+  },
+  {
+   "name": "Reflection Detection",
+   "link": "https://rawg.io/games/reflection-detection",
+   "core_rule": "Spot vampires among party dancers by their reflections and throw holy water at them.",
+   "look": "2D pixel art.",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "A Mirror, Darkly",
+   "link": "https://rawg.io/games/a-mirror-darkly",
+   "core_rule": "Look in a hand mirror and identify objects that appear differently in the reflection.",
+   "look": "First-person horror.",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "The base act, seeing someone only in the mirror and hitting the matching empty spot in the real room, is already Reverse Vampire Fix, and reflection-checking for the unreal is a stock anomaly and vampire idea. What was not found: a cost where each catch erases a real guest.",
+ "label": "same rule, new premise, and a twist that changes the player's decisions",
+ "verdict": "keep",
+ "closest_game": {
+  "name": "Reverse Vampire Fix",
+  "link": "https://thehandsonguy.itch.io/reverse-vampire-fix",
+  "how_ours_differs": "Ours is a bar with seats and real guests; every catch removes a real guest you must choose (spender or view blocker), mirror guests move when blocked, and a second mirror appears. Without that trade-off the rule would be the same."
+ },
+ "games_found": [
+  {
+   "name": "Reverse Vampire Fix",
+   "link": "https://thehandsonguy.itch.io/reverse-vampire-fix",
+   "one_line_rule": "Use mirror positions to hit invisible ghosts."
+  },
+  {
+   "name": "Reflection Detection",
+   "link": "https://rawg.io/games/reflection-detection",
+   "one_line_rule": "Identify vampires by reflections and throw holy water."
+  },
+  {
+   "name": "A Mirror, Darkly",
+   "link": "https://rawg.io/games/a-mirror-darkly",
+   "one_line_rule": "Find things that differ in a mirror's reflection."
+  }
+ ]
+}

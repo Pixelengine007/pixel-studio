@@ -1,0 +1,86 @@
+{
+ "id": "P016",
+ "name": "Cat Scrap",
+ "descriptions": {
+  "premise": "A scrapyard cat naps in one of the wrecks; find it before the press runs",
+  "rule": "Probe containers for clues that may move the hidden cat to a neighbour; destroy only the ones you believe are empty",
+  "genre": "Hidden moving target deduction puzzle"
+ },
+ "searches": [
+  "scrapyard magnet crane find hiding cat before car crusher game",
+  "hidden animal deduction game lift objects listen for clue it moves to neighbour",
+  "scrapyard cat game find the cat in wrecked cars magnet crane crusher",
+  "itch.io junkyard crane operator crush cars don't crush the cat",
+  "find the cat hiding in one of the cars game it moves every time you guess deduction",
+  "\"catch the cat\" moving hiding spot game cat jumps to adjacent box puzzle",
+  "Steam game junkyard cat rescue magnet crane car compactor",
+  "Google Play App Store save the cat from car crusher scrapyard magnet game",
+  "Ludum Dare scrapyard cat magnet press game \"cat\" crusher jam",
+  "Global Game Jam scrapyard cat hiding in cars crusher game",
+  "Poki CrazyGames scrap car crusher magnet crane game cat",
+  "shell game style cat hiding puzzle shake container to hear where the cat is, safe to crush",
+  "Flash game scrapyard magnet crane stray cat hiding Flashpoint",
+  "YouTube indie game crush empty cars but one has a sleeping cat inside"
+ ],
+ "closest": [
+  {
+   "name": "Catch the Cat",
+   "link": "https://reddave.itch.io/catch-the-cat",
+   "core_rule": "Check one box per turn; the cat then moves to an adjacent box; some boxes are special or cannot be opened",
+   "look": "Plain 2D grid of boxes, light grey",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Escaping Kittens",
+   "link": "https://rift-interactive.itch.io/escapingkittens",
+   "core_rule": "Boxes ride a conveyor; guess from sound and visual clues whether a cat is inside; 7 lives",
+   "look": "Cute pixel art",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Cat-in-boxes logic puzzle app (App Store id6760998079)",
+   "link": "https://apps.apple.com/us/app/-/id6760998079",
+   "core_rule": "Cats hide in boxes following logic rules and clues; a wrong pick costs",
+   "look": "Cute, relaxing, decorated rooms",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "A cat that hides in one of several containers and shifts to a neighbour after you probe is an old logic puzzle, already playable as Catch the Cat, and clue-based 'is the cat in this box' games exist (Escaping Kittens). A player could call this that puzzle in a junkyard. But in those you only look or guess; nothing found has you permanently remove containers you judge empty, weigh a probe that may move the cat against acting on current knowledge, or has dogs and kittens reshuffling the field.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {
+  "name": "Catch the Cat",
+  "link": "https://reddave.itch.io/catch-the-cat",
+  "how_ours_differs": "Ours is about safely crushing empty wrecks, not landing on the cat: probing is optional and can move it, and crushing shrinks the yard for good."
+ },
+ "games_found": [
+  {
+   "name": "Catch the Cat",
+   "link": "https://reddave.itch.io/catch-the-cat",
+   "one_line_rule": "Check a box, the cat moves to a neighbour"
+  },
+  {
+   "name": "Escaping Kittens",
+   "link": "https://rift-interactive.itch.io/escapingkittens",
+   "one_line_rule": "Judge from clues whether conveyor boxes hold cats"
+  },
+  {
+   "name": "Cat-in-boxes logic app",
+   "link": "https://apps.apple.com/us/app/-/id6760998079",
+   "one_line_rule": "Deduce which box hides the cat from rules and clues"
+  },
+  {
+   "name": "Find the Cat: A Visual Tracking Game",
+   "link": "https://capybobagames.itch.io/playfindthecat",
+   "one_line_rule": "Shell game: track the shuffled box with the cat"
+  },
+  {
+   "name": "Magnetic Scrap Rush",
+   "link": "https://www.crazygames.com/game/magnetic-scrap-rush",
+   "one_line_rule": "Drive a magnet rover collecting scrap to sell (theme only, no cat)"
+  }
+ ]
+}

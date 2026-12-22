@@ -1,0 +1,96 @@
+{
+ "id": "P007",
+ "name": "Borrowed Pillow",
+ "descriptions": {
+  "premise": "Keep hospital patients asleep by taking pillows from under their heads to stop noisy rolling things",
+  "rule": "Drag a cushion from a sleeper into the path of a moving object; which sleeper you take it from decides risk and delay",
+  "genre": "Real-time physics interception puzzle (keep-them-asleep)"
+ },
+ "searches": [
+  "game take pillows from sleeping patients to stop rolling objects from waking them",
+  "puzzle game drag pillows to cushion falling objects don't wake the sleepers hospital ward",
+  "itch.io game pillow catch noisy objects before they wake sleeping people jam",
+  "\"don't wake\" sleeping game move pillows under falling things puzzle Google Play",
+  "Steam night nurse game keep patients asleep catch bedpan noise",
+  "Ludum Dare game silence noisy objects with pillows before baby wakes",
+  "Poki CrazyGames game don't wake up sleeping use pillows to stop falling objects",
+  "Global Game Jam game catch falling items with pillow keep sleeper asleep",
+  "game steal pillow from under sleeping person's head without waking them",
+  "App Store game cushion falling vase so grandpa doesn't wake pillow drag",
+  "YouTube gameplay \"don't wake the patients\" hospital night shift game pillows snoring",
+  "game protect sleeper from noise by placing cushions under falling objects itch \"wake\" physics puzzle cat knocks things off shelf catch with pillow",
+  "drag soft objects to stop rolling bottles physics puzzle game noise meter sleeping ward"
+ ],
+ "closest": [
+  {
+   "name": "Shhhcat",
+   "link": "https://rawg.io/games/shhhcat",
+   "core_rule": "As a cat, keep your owner asleep: avoid and stop loud noises, watch for warnings of loud events, drag objects with your tongue",
+   "look": "2D pixel art",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Don't Wake Them Up",
+   "link": "https://overnight-oatmeal.itch.io/dont-wake-them-up",
+   "core_rule": "Keep a baby asleep by answering noise events (cat, dog, TV, window) with a click or drag",
+   "look": "Cute, cozy 2D point-and-click (art not described on the page)",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Slumber Sentinel",
+   "link": "https://cloudyheavengames.itch.io/slumber-sentinel",
+   "core_rule": "Walk around and switch off lights, TVs and alarms before the sleep gauge runs out",
+   "look": "Rough prototype (by the author's own account)",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Keeping someone asleep by intercepting noise is a well-worn jam premise, and Shhhcat already does it in pixel art with dragging objects and warnings of coming noise. None of the pages opened uses a limited cushion that has to be taken from another sleeper, so no find makes the same decision.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {
+  "name": "Shhhcat",
+  "link": "https://rawg.io/games/shhhcat",
+  "how_ours_differs": "Ours has one kind of blocker, pillows that must be taken from under a sleeper's head, so every save risks another patient; Shhhcat has a cat that stops separate noise events."
+ },
+ "games_found": [
+  {
+   "name": "Shhhcat",
+   "link": "https://rawg.io/games/shhhcat",
+   "one_line_rule": "Cat stops loud noises so its owner stays asleep"
+  },
+  {
+   "name": "Don't Wake Them Up",
+   "link": "https://overnight-oatmeal.itch.io/dont-wake-them-up",
+   "one_line_rule": "Click/drag away noise sources so a baby sleeps"
+  },
+  {
+   "name": "Slumber Sentinel",
+   "link": "https://cloudyheavengames.itch.io/slumber-sentinel",
+   "one_line_rule": "Turn off noisy and bright items to keep an NPC asleep"
+  },
+  {
+   "name": "Don't Wake the House",
+   "link": "https://playgama.com/game/dont-wake-the-house",
+   "one_line_rule": "Stealth heist: steal items without filling a noise meter"
+  },
+  {
+   "name": "Purr-fect Bedtime",
+   "link": "https://chengnan17.itch.io/purr-fect-bedtime",
+   "one_line_rule": "Drag body joints to reach the pillow without waking cats"
+  },
+  {
+   "name": "Sleep Well!!",
+   "link": "https://apps.apple.com/us/app/sleep-well/id1557243855",
+   "one_line_rule": "Push and pull characters into shapes to meet sleep-themed goals"
+  },
+  {
+   "name": "Quiet Hours",
+   "link": "https://app.cinevva.com/arcade/quiet-hours",
+   "one_line_rule": "Night care-team choices that move comfort and distress meters"
+  }
+ ],
+ "search_shortfall": "No Flashpoint search by name was run; the turn's shared web search budget ran out before it could be added."
+}

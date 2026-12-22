@@ -1,0 +1,80 @@
+{
+ "id": "P004",
+ "name": "Bedroom Lamps",
+ "descriptions": {
+  "premise": "night street sweeper cleans a sleeping street without waking people with the street lamps",
+  "rule": "passing near a lamp lights it, which reveals dirt but wakes a window; later a power cut reverses this",
+  "genre": "arcade steering with light as a risk/reward trade-off"
+ },
+ "searches": [
+  "game street sweeper at night lamps wake residents bedroom windows",
+  "game proximity lights turn on as you pass, reveal to clean but wakes sleepers",
+  "itch.io game don't wake the neighbors street lamps night cleaning cart stealth",
+  "lamplighter game light lamps street without waking people sleeping in houses",
+  "Steam game night street cleaner don't wake residents light windows",
+  "Google Play App Store game sweep streets at night quietly lamps wake people",
+  "Ludum Dare OR \"Global Game Jam\" game motion sensor street lamps wake the town avoid lights",
+  "Poki CrazyGames street sweeper night game sleeping neighborhood",
+  "YouTube indie game street lamps turn off when you get close power cut reversed light mechanic night sweeper",
+  "\"Don't Wake Them\" game lamps night sleeping rule",
+  "arcade game sweep street in the dark only see what lamps light, neighbors complain windows",
+  "Flashpoint flash game street sweeper lamps sleeping town don't wake",
+  "game \"turn on the lights\" wakes people in windows as you walk past, choose dark or lit path cleaning score"
+ ],
+ "closest": [
+  {
+   "name": "Lamp City",
+   "link": "https://apps.apple.com/us/app/id1508524426",
+   "core_rule": "Tap street lights on; light wakes the hero and enemies, dark puts them to sleep; get the hero to the finish.",
+   "look": "Not described on the store page.",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Street Sweeper",
+   "link": "https://store.steampowered.com/app/1228950",
+   "core_rule": "Drive a sweeper and clean a neighbourhood at night before the shift ends without damaging property. No lamps or sleepers mentioned.",
+   "look": "3D (Unity/Blender), night city.",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Don't Wake Them",
+   "link": "https://karadi-studios.itch.io/dont-wake-them",
+   "core_rule": "Sneak out of the house at night, find the key, stay quiet.",
+   "look": "Dark top-down pixel art.",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Night street sweeping already exists as a game (Street Sweeper), light that wakes sleepers is the rule of Lamp City, and 'don't wake them' night stealth is common. None found combines steering past lamps that light by proximity, so that seeing the dirt costs someone's sleep.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {
+  "name": "Lamp City",
+  "link": "https://apps.apple.com/us/app/id1508524426",
+  "how_ours_differs": "Lamp City is a switch-tapping escape puzzle. Ours steers a sweeper, lamps react to distance, light both reveals the dirt and wakes a window, and the power cut reverses the lamps."
+ },
+ "games_found": [
+  {
+   "name": "Lamp City",
+   "link": "https://apps.apple.com/us/app/id1508524426",
+   "one_line_rule": "Switch lights to wake or put to sleep hero and enemies."
+  },
+  {
+   "name": "Street Sweeper (Steam)",
+   "link": "https://store.steampowered.com/app/1228950",
+   "one_line_rule": "Clean a night-time neighbourhood before the shift ends."
+  },
+  {
+   "name": "Don't Wake Them",
+   "link": "https://karadi-studios.itch.io/dont-wake-them",
+   "one_line_rule": "Sneak out at midnight without waking your parents."
+  },
+  {
+   "name": "Lamplighter (Let's Eat Labs)",
+   "link": "https://letseatlabs.itch.io/lamplighter",
+   "one_line_rule": "Light every campsite lamp so you can go back to bed."
+  }
+ ]
+}
