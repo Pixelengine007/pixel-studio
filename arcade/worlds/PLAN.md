@@ -1,98 +1,108 @@
 # Plan: the 100 Invented Worlds games, built to be fun to play
 
-Proposed on 21 Dec 2026. Not approved yet: the build restarts only on Thomas's word. A newer message from him wins over this plan.
+Proposed on 21 Dec 2026. Changed on 22 Dec, after Thomas asked for research on how to make fun games and then said "go on": the research is now in this plan, and the steps before the build have begun. The build of new games restarts only on Thomas's word. A newer message from him wins over this plan.
 
 ## What is fixed
 
 - **100 games.** The count stays (Thomas, 21 Dec: "making the 100 games has to stay"). The list is `arcade/worlds/worlds.json`: 8 built, 2 skipped, 92 to go.
-- **Only this series' own record.** (Thomas: "use only info of this project not others".) Every rule below comes from the list of 100, the series' bar in `arcade/STANDARD.md`, the 8 built games, the three improve rounds of 13 Dec, or the play measurements of 21 Dec (`README.md`, "How the 8 play"). Each rule names its source.
+- **Two sources, and no others.** The series' own record (the list of 100, the bar in `arcade/STANDARD.md`, the 8 built games, the improve rounds, the play measurements in `README.md`), and the research Thomas asked for on 22 Dec, kept in `RESEARCH.md`. Nothing comes from other chats or from the idea loop (Thomas, 21 Dec: "use only info of this project not others"). Each rule below names its source.
 - **No time.** (Thomas: "i dont want time in the plan".) This plan has no hours, dates or pace. Steps run in order, and a step is done when its test is met. Where a test names seconds, they are seconds of play inside a game, counted by the test players.
-- **Fun to play comes first.** (Thomas: "include in the plan to amke te games more fun to play".) The play list below is the first part of what "built" means. It is about what the thumb does: whether there is always something to do, a choice to make, a score that follows skill, controls that obey, mistakes that cost little, and levels that push back.
+- **Fun to play comes first.** (Thomas: "include in the plan to amke te games more fun to play".) The research puts it in one line: a small game is fun to play when a better move earns a visibly better result, and the next result is not certain. The play list below is built on that line.
 - **The series' rules stay:** no humans as characters, original art and sound, the shared engine, bot tests before publishing, and nothing posted to Instagram without Thomas.
 
 ## Before the build restarts
 
 Do these once, in order.
 
-1. **Web-check all 92 remaining ideas.**
+1. **Web-check all 92 remaining ideas.** *Open.*
    - *Done when:* every row in the list has the closest game found and a verdict: keep, twist or skip. A skipped idea is replaced by the next one in the bank, so the count stays 100.
    - *Source:* the quick check before each build found that 2 of the first 10 already existed, and the list changed twice mid-build.
-2. **Set a new build order for the same 100.** Rotate through the kinds, so that no two neighbours are the same kind.
+2. **Set a new build order for the same 100.** Rotate through the kinds, so that no two neighbours are the same kind. *Open.*
    - *Done when:* the list holds the order.
-   - *Source:* the list runs in blocks. #11 to #29 are 19 throwing games in a row, and #36 to #51 are 16 catching games.
-3. **Fix the measuring.**
-   - Write one recipe for the test players, the same for every game: a perfect player, an average one (it reacts 0.4 seconds late) and a slow one (0.6 seconds late); the average one again with an unsteady thumb; and a careful and a daring setting of the perfect player.
-   - `arcade/worlds/playfeel.py` plays every level with them and reports the moves, the longest wait, the lives and the score.
-   - Repair the shared random generator's first draw.
-   - *Done when:* every game uses the one recipe, and the bot tests pass again for the 8 built games and for every other game that uses the shared files.
-   - *Source:* each game's test players were written anew, so their numbers do not compare: Firework Hop's first show measured 6–8 of 8 at build and 2 of 6 later. The generator's first draw leans high for small seeds, which hid China Shop's variety in tests.
-4. **Bring the 8 built games up to the two lists below,** the end screen they share included.
-   - *Done when:* each of them passes every test in both lists.
-   - *Source:* `README.md`, "How the 8 play", shows where each one stands.
+   - *Source:* the list runs in blocks: #11 to #29 are 19 throwing games in a row, and #36 to #51 are 16 catching games. The research adds that a game too much like the ones before it loses the curiosity that keeps people playing.
+3. **Fix the measuring.** *Partly done.*
+   - Five test players, the same for every game: one that does nothing, one that taps at random, a slow one (it reacts 0.6 seconds late), an average one (0.4 seconds late) and a perfect one. *Done:* `arcade/worlds/playfeel.py` plays every level with all five and prints the order test (see the play list, point 1).
+   - Still open: one shared recipe for the slow, average and perfect players (each game still has its own), the average one with an unsteady thumb, a set of fixed habits (always the same side, always at once, always waiting), and the shared random generator's first draw.
+   - *Source:* each game's test players were written anew, so their numbers do not compare. The five players and their order are the research's first check.
+4. **Bring the 8 built games up to the two lists below.** *Begun on 22 Dec;* `README.md`, "How the 8 play", holds where each one stands.
+   - *Done when:* each of them passes every test in both lists. A game that cannot pass the first point of the play list is rebuilt around a move that can, or replaced from the bank.
 
 ## For every game
 
-1. **Write the game's sheet before any code,** in `games/<slug>/look.md`.
-   - *Done when:* every line below is filled in.
-   - Who you are, and what is at stake.
-   - What the thumb does, what answers the first touch, and what there is to do while a move plays out.
-   - The safe way and the daring way to play, and what the daring way wins.
-   - What earns points: the perfect, the chain and the close call, each with the name it shows on screen.
-   - What a mistake costs first, how the player wins it back, and where a lost life puts the player.
-   - What pushes back, and how the player sees it coming.
-   - Five levels, each with the one thing the player must do differently.
-   - What is random in each level, and what each of the three stars asks.
-   - The promised moment (the list's `clip` field) and the feel (its `feel` field).
-2. **Build it** on the shared engine.
-3. **Work through the play list.**
-4. **Work through the show-and-clarity list.**
-5. **Check it:** the bot test, the play measures (`playfeel.py`), and a review sheet of frames (the start screen, level 1 early and late, levels 3 and 5, and the end of a lost game).
-   - *Done when:* every test in both lists passes, and a fresh review sheet shows no fault.
+The order matters: the play is proven on plain shapes before anything is drawn. *Source:* the research. The three improve rounds of 13 Dec added callouts, particles and shakes to games whose scores did not follow skill; they made the games prettier, not better to play.
+
+1. **Write the game's card before any code,** in `games/<slug>/look.md`. Six lines about the play:
+   - What the thumb does.
+   - What a better player does differently from a weaker one. If the answer is "nothing", the idea is not built.
+   - The risky way and what it wins. If there is none: what makes the one skill deep, so that a first try and a hundredth try look different.
+   - What is not certain in a run.
+   - What is new in each of levels 2 to 5.
+   - How it differs from the ten games built before it.
+
+   And three lines about the show: who you are and what is at stake, the promised moment (the list's `clip` field), the feel (its `feel` field).
+2. **Build a grey toy of level 1:** plain shapes, no effects, and the five test players.
+3. **Run the checks in this order.** A check that fails is fixed before the next one is run.
+   1. *The skill order.* The five test players' scores rise in order (play list, point 1). If not, fix what gives points before anything else.
+   2. *No trick wins.* No fixed habit beats the average test player.
+   3. *No dead stretches* (play list, point 5).
+   4. *The difficulty curve* (play list, point 4), once all five levels exist as grey toys.
+   5. *The cause of every lost life can be seen* (play list, point 6).
+   6. *One tap to try again.*
+
+   An idea whose toy cannot pass the first check gives way to the next one in the bank. The count stays 100.
+4. **Only then draw it, and add effects and sound** (the show-and-clarity list).
+5. **Check it:** the bot test, the play measures, and a review sheet of frames (the start screen, level 1 early and late, levels 3 and 5, the end of a lost game). The sound is marked "not heard by a person" until someone has listened once.
 6. **Publish** to the Invented Worlds page, write the game's entry in `README.md`, log and push.
 
 ## The play list
 
-A game counts as built only when it passes all seven. The tests use the test players of step 3. The numbers in the tests are starting values, set from the 8 built games.
+Ten points, the most important first. *Source for the order:* the research ranks them by how strong the evidence is. The numbers in the tests are starting values and partly guesses; they are flags to look at, not laws.
 
-1. **There is always something worth doing.** While one move plays out, the next is already there to choose. The player never watches the hero do the work. When the player clears what is on screen, the next thing comes at once, so the game keeps up with a good player.
-   - *Test:* the average test player makes at least 10 moves in level 1. (A move is a press, a release or a clear change of direction. Holding still to let a threat pass counts.) No test player goes more than 6 seconds of play without one, in any level.
-   - *Source:* measured on 21 Dec. Six of the 8 stay under 6 seconds. In Rocket Snail the average test player goes up to 13 seconds on the first lawn, and up to 36 in the vegetable patch, without a move, because the snail crawls by herself. On China Shop's first day it is 19 seconds of walking straight. Frog Spell's first dance is over after 3 throws. Hedgehog Bowling's gangs come out on a clock, so the perfect player waits about 5 seconds for the next ones.
-2. **The player chooses, and does not only time or aim.** In every level there is a safe way and a daring way, and the daring way wins more. Where a pitch has only timing or aiming in it, the sheet adds a choice: two targets at once, something to spend or save, a short cut that costs.
-   - *Test:* the careful and the daring player both finish level 1. The daring one scores at least a quarter more and loses more lives.
-   - *Source:* Hedgehog Bowling only pushed back once the gangs came out two or three at a time, so that you had to choose. By their rules, Rocking Chair Pilot is one tap rhythm, Runaway Wheel is one speed to manage, and Frog Spell is mostly aiming.
-3. **Playing better scores more, and the game says so at once.** Points come from what the player does well: a perfect, a chain, a close call taken on purpose. Each has a name that shows on screen when it happens. Failing never pays: a level that starts again starts its score again, and no reward can be collected by being slow.
-   - *Test:* on every level the perfect player scores at least a quarter more than the average test player, and the slow one scores no more than the average one.
-   - *Source:* measured on 21 Dec. In Firework Hop a slower player outscores the perfect one in every show (first show: 179 for the perfect player, 615 and 676 for the two slower ones), because points come per hop and a slower player needs more hops. In Frog Spell a player who fails the grand ball and starts it again ends on 974, against 676 for the perfect one. Rocket Snail and Rocking Chair Pilot give no points for anything the player does, and China Shop gives 100 once. Rocket Snail, Rocking Chair Pilot and Frog Spell have no perfect, chain or close call at all. Only Hedgehog Bowling and Lightning Run pay for playing well.
-4. **The controls obey the thumb.** A tap means what the player meant: a target still counts where it was a moment ago, a near miss is pulled in, a move made a moment early is remembered, and a stray tap never costs a life. The first touch answers at once with motion and a sound.
+1. **Playing better scores more, and the game says so at once.** Points come only from something done well: a level cleared fast, cleared without a lost life, a stop on the mark, a streak. A tap as such earns nothing. Failing never pays: a level that starts again starts its score again, and nothing can be collected by being slow.
+   - *Test (the order test):* on every level the mean scores rise in this order: nothing, random, slow, average, perfect. The perfect player's lead over the average one is larger on level 5 than on level 1.
+   - *Source:* the research's strongest finding (a study with 1,699 players: feedback tied to success raised the wish to play, feedback made bigger without that tie lowered it). Own record, 21 Dec: in Firework Hop's first show the perfect player scored 179 and the two slower ones 615 and 676, because every hop paid and a slower player needs more hops. After the change of 22 Dec: 525 against 321 and 114.
+2. **The controls obey the thumb.** A tap means what the player meant: a target still counts where it was a moment ago, a near miss is pulled in, a move made a moment early is remembered, and a stray tap never costs a life. The first touch answers at once with motion and a sound.
    - *Test:* the average test player with an unsteady thumb clears level 1 at least nine times for every ten clears with a steady one. No test player loses a life to an input made in a safe moment.
-   - *Source:* the bar ("difficulty never comes from fighting the controls"). Firework Hop was the hardest game until round 1 made its taps forgiving and took the life out of a stray tap. Hedgehog Bowling remembers a flick made while Spike still rolls, and Lightning Run's rods pull a near bolt in.
-5. **A mistake is a setback first, and the player is back in play at once.** Every threat shows before it strikes. A mistake first costs something the player can win back (a spell, slime, speed, a place), and a life goes only when the player does not recover. After a lost life the player is back at the last safe place with the action already going, never at the start of the level. After the last life, one tap starts the same level again.
-   - *Test:* in the average test player's runs some mistakes are recovered without a lost life, and the game counts them. After a lost life the hero is no further back than the last safe place. From the end screen, one tap restarts the level.
-   - *Source:* the bar ("one bad try costs little", "a quick restart"). Firework Hop's SAVED!, Rocket Snail's return to the last wide place with full slime, and Rocking Chair Pilot's restart already rocking do this. Runaway Wheel starts the whole street again after a crash, and Frog Spell the whole dance when the spells run out. In all 8 the end screen leads back to the start screen, so trying again takes two taps.
-6. **It pushes back in an arc, and every level asks for something new.** Teach, pressure, payoff, and a breath after the tension. Each level adds one thing that changes what the player does, not only more speed. No trick wins.
-   - *Test:* the perfect player wins every run. The average test player clears level 1 nearly always and level 5 about one time in four, and no level is easier than the one before it. Doing nothing, mashing, holding, random taps and every single habit (always the same side, always at once, always waiting) lose.
-   - *Source:* the bar, and the series' own target. At first publish 5 of the 8 missed that target on the easy side, and Firework Hop missed it on the hard side. In Lightning Run a bolt held to one side used to ride the screen's edge down onto a rod.
-7. **No two runs are alike, and there is a reason to come back.** Every level has something random and something alive that reacts to the player. The three stars ask for three ways of playing: finish it, finish it clean, finish it daring. Each level shows its best score.
-   - *Test:* two plays of the same level open differently, checked by script. The careful player can win the clean star and the daring player the daring star.
-   - *Source:* the bar ("something reacts in its own way", "a reason to replay"). China Shop was identical every time until round 3. In 6 of the 8 the stars are the shared ones: finished, fast, no life lost.
+   - *Source:* the research (a feeling of control is among the strongest predictors of enjoyment), and the bar ("difficulty never comes from fighting the controls"). Firework Hop was the hardest game until its taps were made forgiving.
+3. **Something is left to learn.** Each level adds one thing that changes what the player does, not only more speed: teach it, develop it, twist it, close it.
+   - *Test:* the card names the new thing for each level, and the perfect player's lead grows from level 1 to level 5.
+   - *Source:* the research (curiosity and not yet knowing whether you will succeed predict enjoyment best, and are the only predictor of how long people play).
+4. **It starts easier than the builder thinks, and pushes back in an arc.** Almost everyone clears level 1. New things, not harder numbers, carry the later levels. No trick wins.
+   - *Test:* the perfect player wins every run. The average test player clears level 1 nearly always, and still clears level 5 about half the time (a guess; real players' numbers replace it). Doing nothing, mashing, holding, random taps and every fixed habit lose.
+   - *Source:* the research (large tests found that easier early levels keep more players; a close match of difficulty to skill matters less than designers think, so nothing adjusts itself to the player). The earlier target of one clear in four on level 5 was a guess on the hard side.
+5. **There is always something worth doing.** While one move plays out, the next is already there to choose. The player never watches the hero do the work.
+   - *Flags:* fewer than 10 moves by the average test player in level 1; more than 6 seconds of play without a move by any test player.
+   - *Source:* own record, 21 Dec: Rocket Snail up to 13 seconds on the first lawn and 36 in the vegetable patch, China Shop 19 seconds of walking straight, Frog Spell's first dance over after 3 throws.
+6. **A lost life is fair, and the player is back at once.** Every threat shows before it strikes, and the player can see what took the life. Losing a life at once is fine under those two conditions. After a lost life the player is back in play at the last safe place. After the last life, one tap starts the same level again.
+   - *Test:* on the review sheet, the frame before each lost life shows the cause. From the end screen, one tap restarts the level.
+   - *Source:* the research (failure that teaches and costs little keeps people playing; this part is theory, not measured), and the bar ("one bad try costs little", "a quick restart"). Until 22 Dec all 8 needed two taps to try again.
+7. **Effects are earned and can be read.** Callouts, particles, shakes and sounds go to graded success, and the biggest one to the best play. Nothing fires on every tap, and nothing hides the threat. Effects are added last.
+   - *Source:* the research (a study with 3,018 players: some effects help, a lot of them do not help more; effects that are not tied to success lower the wish to play).
+8. **No two runs are alike.** Every level has something random or something alive that reacts to the player, and every new try is a new run.
+   - *Test:* two plays of the same level open differently, checked by script.
+   - *Source:* the research (an uncertain outcome), and the bar ("something reacts in its own way"). Found on 22 Dec: every retry replayed the same random run, and in China Shop and Rocket Snail a level has nothing random in it at all.
+9. **A real choice, or one deep skill.** Either there is a safe way and a daring way and the daring one wins more, or the one skill is deep enough that a perfect player and an average one end far apart.
+   - *Test:* the card says which of the two the game has. For a choice: a careful and a daring setting of the perfect player both finish level 1, and the daring one scores more and loses more lives. For a skill: the order test, with a clear gap.
+   - *Source:* the research (many loved small games are one skill done well; a choice is not needed in every game). The earlier plan asked for a choice everywhere.
+10. **It is different from the games before it.** The card names how.
+    - *Source:* the research (curiosity), and the blocks in the list.
 
 ## The show-and-clarity list
 
-1. **The promised moment happens in play.** The list names, for every idea, the one moment that sells it. Good play shows it in level 1, and so does the start screen. Where the moment is a mistake (a flip, a wrong head, a sneeze), it costs little and is the game's biggest show, or good play can trigger it on purpose for a reward.
-   - *Test:* the average test player's run of level 1 shows the moment at least once.
-   - *Source:* in 3 of the 8, good play never shows it. Measured on 21 Dec, the computer player never flips the rocking chair, never turns the king into a frog, and breaks no china on China Shop's first day.
-2. **It delivers the feel the list promises.** For 70 of the 100 that is "Funny". Every way to lose is a small scene worth watching, and every character reacts to the play with its face and body.
-   - *Test:* on the review sheet, each way to lose has its own scene, and each character shows at least two expressions that follow the play.
-   - *Source:* the bar ("Faces and expressions follow the play"). Round 3 gave Frog Spell a king who laughs and scowls.
-3. **The key moment pays off** with a callout, particles, a sound and a shake.
-   - *Source:* all 8 games got this only in round 2.
-4. **The hero reads.** It is at least 50 px tall in play and has a face.
-   - *Source:* the snail and the chair were too small until round 3, and China Shop's elephant read as a slug from behind.
-5. **What to do is in the picture, and nothing covers the play.** The goal and the targets are marked. No panel or line of text lies over the play while the game runs.
-   - *Source:* Runaway Wheel's stopping zone, Frog Spell's green hats, and Lightning Run's teaching lines under a callout. In Frog Spell and Hedgehog Bowling the level's name sits over the middle of the floor while the game already runs.
-6. **A phone can play the sounds,** checked by script.
-   - *Source:* Hedgehog Bowling's bounce and landing were pitched too low.
+Worked through after the play list is passed.
+
+1. **The promised moment happens in play.** Good play shows it in level 1, and so does the start screen. Where the moment is a mistake (a flip, a wrong head, a sneeze), it costs little and is the game's biggest show.
+   - *Source:* in 3 of the 8, good play never shows it.
+2. **It delivers the feel the list promises.** For 70 of the 100 that is "Funny": every way to lose is a small scene worth watching, and every character reacts to the play with its face and body.
+3. **The hero reads:** at least 50 px tall in play, with a face.
+4. **What to do is in the picture, and nothing covers the play.** The goal and the targets are marked. What is graded is marked too (a stop on the mark needs a mark).
+5. **A phone can play the sounds,** checked by script.
 
 ## What this plan cannot do
 
-It cannot show that a game is fun to play. The play list checks that what makes play good is in the game: something to do, a choice, a score that follows skill, controls that obey, cheap mistakes, a rising arc and variety. The test players are computer players that know each game's rules, so real people will play differently. The record behind the tests holds no remark from anyone's play: every entry ends with "not checked: the sound by ear, a real phone, fun". If Thomas says anything after playing a game, that outranks every test here.
+It cannot show that a game is fun to play. The research is plain about this: test players can show whether skill pays, whether a trick wins, how hard a level is and where the dead stretches are. No method predicts enjoyment without people. Two things can:
+
+- **One person who has never seen the game plays it without help.** Do they tap to try again without being asked, and do they reach level 2?
+- **The page's own counts, once people play there:** how often a lost run is followed by a new one, how many runs a visit has, the furthest level reached, and who comes back. A reel tests the idea; only these counts test the play.
+
+The record behind this plan still holds no remark from anyone's play. If Thomas says anything after playing a game, that outranks every test here.

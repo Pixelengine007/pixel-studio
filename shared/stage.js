@@ -97,7 +97,7 @@
 
     // ---------- levels, the run, the end ----------
     function startLevel(n) { G.level = n; G.got = 0; G.rt = 0; G.goal = 1; G.limit = 30; G.hurtLv = 0; G.punch = null; if (def.level) def.level(G, G.w, n); }
-    function reset(seed, lv) { if (seed !== undefined) S.seed = seed; else if (!S.fixed) S.seed = ((S.seed * 1664525 + 1013904223) ^ Date.now()) >>> 0;      // a real player gets a new run every time; tests and clips keep their seed
+    function reset(seed, lv) { if (seed !== undefined) S.seed = seed; else if (def.freshRuns && !S.fixed) S.seed = ((S.seed * 1664525 + 1013904223) ^ Date.now()) >>> 0;      // freshRuns: a real player gets a new run every time; tests and clips keep their seed
       G.rand = S.rng(S.seed); G.score = 0; G.lives = LIVES; G.t = 0; G.time = 0; G.won = false; G.parts = []; G.floats = []; G.callT = 0; G.w = def.setup ? def.setup(G) : {}; G.startLv = lv || 1; startLevel(G.startLv); }
     function levelClear() {
       const par = def.levels && def.levels[G.level - 1] ? def.levels[G.level - 1].par : 0, st = def.stars ? def.stars(G, G.w) : 1 + (par && G.rt <= par ? 1 : 0) + (G.hurtLv === 0 ? 1 : 0);

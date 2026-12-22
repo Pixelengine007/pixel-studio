@@ -276,6 +276,57 @@ Limits:
 - Not measured, because the players for it do not exist yet: an unsteady thumb, and a careful against a daring way of playing.
 - None of this shows whether people enjoy a game.
 
+## The score follows skill (22 Dec, on Thomas's "research on how to make fun games" and "go on")
+
+The research (`RESEARCH.md`) puts one check before all others: five test players play every level, and their mean scores must rise in this order: nothing, random taps, slow (0.6 s late), average (0.4 s late), perfect. `python3 arcade/worlds/playfeel.py <slug>` now runs that order test (levels 1, 3 and 5, three runs each; a tie within 2% of the perfect score counts as level).
+
+**What changed in the games.** Points now come only from something done well. Nothing else in the rules changed.
+
+| Game | What paid before | What pays now |
+|---|---|---|
+| Firework Hop | every hop, a long ride, a close one, a save | new height, a fast climb, a climb without a fall. A wild tap (far from every rocket) is a miss of 0.3 s |
+| Frog Spell | 100 a green hat, and a dance that started again kept its points | green hats in a row (100, 150, 200), every spell left over; a dance that starts again starts its score again |
+| Runaway Wheel | 25 a burst stall, the stop (up to 100) | the stop in four grades (hub within 12 of the new gold mark: 300), a fast ride, a ride nobody was thrown about on |
+| China Shop | 100 for the errand, minus 15 a break | the errand, a quick one, a careful one (200, minus 50 a break), one nobody caught you on |
+| Rocket Snail | nothing | a fast crossing, the slime left, a crossing without a death |
+| Rocking Chair Pilot | nothing | a fast flight, a flight without a crash |
+| Hedgehog Bowling | pops, saves, strikes, and 50 extra for a save at the last moment | the same without the 50 (being slow must not pay), and 200 for a level without a lost cake |
+| Lightning Run | 100 a grounded bolt, 150 a bullseye | unchanged |
+
+**The order test after the change** (mean score that one level adds: nothing, random, slow, average, perfect; then perfect against average):
+
+| Game | Level 1 | Level 3 | Level 5 |
+|---|---|---|---|
+| Firework Hop | 55, 57, 114, 321, 525 (1.64) | 48, 140, 120, 706, 891 (1.26) | 44, 113, 679, 664, 1008 (1.52) |
+| Frog Spell | 0, 67, 610, 632, 634 (1.00) | 0, 200, 939, 834, 1030 (1.24) | 0, 433, 823, 995, 1226 (1.23) |
+| Runaway Wheel | 0, 0, 599, 621, 636 (1.02) | 0, 0, 480, 504, 684 (1.36) | 0, 0, 0, 674, 719 (1.07) |
+| China Shop | 0, 0, 591, 666, 770 (1.16) | 0, 0, 642, 644, 679 (1.05) | 0, 0, 630, 188, 867 (4.61) |
+| Rocket Snail | 0, 0, 670, 716, 770 (1.07) | 0, 0, 791, 623, 999 (1.60) | 0, 0, 335, 884, 874 (0.99) |
+| Rocking Chair Pilot | 0, 0, 495, 646, 655 (1.01) | 0, 0, 542, 706, 704 (1.00) | 0, 0, 0, 314, 738 (2.35) |
+| Lightning Run | 133, 174, 299, 435, 439 (1.01) | 217, 283, 495, 528, 575 (1.09) | 67, 150, 200, 407, 773 (1.90) |
+| Hedgehog Bowling | 0, 547, 920, 1003, 1250 (1.25) | 0, 500, 1487, 1430, 2050 (1.43) | 0, 630, 1967, 2073, 2870 (1.38) |
+
+What the table says:
+
+- **Level 1 is in order in all 8.** On 21 Dec it was in 3 (Lightning Run, Rocking Chair Pilot, Hedgehog Bowling). Firework Hop's first show was 179 for the perfect player against 615 and 676 for the two slower ones; it is now 525 against 321 and 114.
+- **The perfect player is on top, or level with the average one, on all 24 levels measured.**
+- **Where the order still breaks, it is between the two weaker players,** on one level each in five games: Firework Hop 3 (random and slow both fail and end level), Frog Spell 3, Rocket Snail 3, Hedgehog Bowling 3 (slow above average) and China Shop 5 (the average test player is caught once there in every run). With three runs each, these are within what the test players' own noise gives.
+- **In four games the perfect player is only 1 to 2% ahead of the average one on level 1:** Frog Spell, Rocking Chair Pilot, Lightning Run and Runaway Wheel. The scoring cannot widen that: in those levels there is little a better player can do better. That is point 9 of the play list (a real choice, or one deep skill), and it is open.
+- **Runaway Wheel:** no test player reaches the top grade of the stop (hub within 12 of the mark). All stop within 30.
+
+**Also found:**
+
+- **Every retry replayed the same random run.** The stage started its random generator from the same seed on every try. With `freshRuns: true` a real player now gets a new run on every try (tests and clips keep their seed). Switched on in these 8 games only; the other 36 games that share the stage are untouched.
+- **China Shop and Rocket Snail have nothing random in a level:** six runs of China Shop's last day gave the same three numbers to the last digit. A new seed changes nothing there. Open (play list, point 8).
+- **Lightning Run's first storm can clear itself:** the player who does nothing cleared it in 1 run of 3 and scores on every level, because a rod pulls a near bolt in. Open.
+- **Hedgehog Bowling's first lane falls to random flicks** (3 runs of 3, with 2 of 3 lives lost). Open.
+- **One tap to try again.** With `quickRetry: true` a tap on the end screen of a lost game starts the same level again (it went back to the start screen, two taps). The end panels now say TAP TO TRY AGAIN. Switched on in these 8 games only.
+- **Rocket Snail's perfect player was slower than its average one** (32.5 s against 24.6 s on the first lawn), because its planner hoarded slime. It now spends slime on speed when it has plenty and no hot stretch is ahead (16.9 s).
+
+**Bot tests after the changes** (4 runs each; 6 for Firework Hop and Frog Spell): idle, spam, hold and random win 0% in all 8, and the intended player wins 100% in all 8.
+
+**Not done:** the dead stretches in Rocket Snail and China Shop, Frog Spell's three-throw first dance, a choice or a deeper skill in the four flat games, one shared recipe for the test players, the web check of the 92, the new build order. **Not checked:** the sound by ear, a real phone, fun.
+
 ## Queue
 
 The rank order is in `worlds.json`. #11 Sock Monster, #12 Bone Fetch, #13 Head Hoops, #14 Frog Rain, ... Stopped after Hedgehog Bowling on Thomas's word (13 Dec 18:28, "finisch the game and stop"). On 21 Dec he wrote "making the 100 games has to stay": the count stays, and the build restarts only on his word. At 17:46 he added "use only info of this project not others", so the method proposed for the restart rests on this series' own record only. At 18:01 he added "i dont want time in the plan, include in the plan to amke te games more fun". The plan is now `PLAN.md` in this folder (project doc `claude/2026-12-21-invented-worlds-plan.md`); the decision log of 21 Dec 18:01 has the reasons. At 23:45 he sent it again with "more fun to play", so the plan now puts a play list first, built on the measurements in "How the 8 play" above (decision log of 21 Dec 23:45). Before anything is shown: an itch.io game is called Rocket Snail and has the same premise, so ours needs a new name (`ideas/setup/fantasy-test.md`). A skipped idea keeps its row with status `skipped` and a note.

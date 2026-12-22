@@ -112,7 +112,7 @@
     // the thrush and the hedgehog
     stepBird(G, w, dt); stepHog(G, w, dt);
     // the lettuce, the window, the heap: a safe landing there wins the day
-    if (s.st === 'top' && s.x >= L.goal[0] && s.y <= L.goal[1] && !w.done) { w.done = true; G.sfx('party'); if (G.mode === 'play') { G.callout(G.level === 5 ? 'PARTY!' : 'MADE IT!', 'green'); G.gain(1); } else w.demoOver = true; }
+    if (s.st === 'top' && s.x >= L.goal[0] && s.y <= L.goal[1] && !w.done) { w.done = true; G.sfx('party'); if (G.mode === 'play') { G.callout(G.level === 5 ? 'PARTY!' : 'MADE IT!', 'green'); G.add(Math.max(0, Math.round((L.par * 2 - G.rt) * 10))); G.add(Math.round(s.slime), s.x, s.y - 30); if (G.hurtLv === 0) G.add(100); G.gain(1); } else w.demoOver = true; }
   }
   function crawl(G, w, dt) {
     const L = w.L, s = w.sn, o = L.solids[s.i]; s.walk += dt * 6;
@@ -304,7 +304,7 @@
     const p0 = prog(L, x, y); let best = null;
     for (const t of TRY) { const cost = t * BURN + 2; if (cost > slime - (danger ? 2 : 12)) continue; const r = sim(L, x, y, 0, 0, t, 5); if ((r.k !== 'top' && r.k !== 'wall') || r.i === here) continue;      // the pond, the pipes, nothing, or the same perch: no
       const o2 = L.solids[r.i], gain = o.dew.filter((d) => Math.abs(d.x - r.x) < 34 && Math.abs(d.y - r.y) < 34).length * DEW, after = Math.min(100, slime - cost + gain);
-      let v = prog(L, r.x, r.y) - p0 + (after - slime) * 4; if (after < 18 && !danger) v -= 200; if (r.k === 'wall') v -= (r.y - (o2[1] - R)) / CRAWL * 9; else if (o2[0] + o2[2] - r.x < 60 && o2[4] !== 'lawn') v -= 90;      // no room left on it to start the next burn
+      let v = prog(L, r.x, r.y) - p0 + (after - slime) * (after > 45 && !L.hot.some(([a, b]) => b > x && a < x + 700) ? 1.5 : 4);      // with plenty of slime and no hot stretch ahead she spends it on speed if (after < 18 && !danger) v -= 200; if (r.k === 'wall') v -= (r.y - (o2[1] - R)) / CRAWL * 9; else if (o2[0] + o2[2] - r.x < 60 && o2[4] !== 'lawn') v -= 90;      // no room left on it to start the next burn
       if (o.bird && o2[4] === 'lawn' && Math.abs(r.x - o.bird.x) < 220) v -= 400; if (o.hog && o2[4] === 'lawn' && Math.abs(r.x - o.hog.x) < 120) v -= 400; if (L.hot.some(([a, b]) => r.x > a - 20 && r.x < b) && o2[4] === 'lawn') v -= 140;
       if (!best || v > best.v) best = { t, v, r }; }
     return best;
@@ -333,7 +333,7 @@
     const v = decide(o, P.burn > 0 ? o : Object.assign({}, o, st), P); return { down: v, x: 180, y: 420 }; }; }
 
   window.Stage.run({
-    slug: 'rocket-snail', quickRetry: true, title: 'Rocket Snail', world: { W: 2900, H: 1200 }, scales: [0.62, 1.25], night: false, lives: 3,
+    slug: 'rocket-snail', quickRetry: true, freshRuns: true, title: 'Rocket Snail', world: { W: 2900, H: 1200 }, scales: [0.62, 1.25], night: false, lives: 3,
     levels: LV.map((l) => ({ name: l.name, par: l.par })), uiColors: { edge: '#8ae05a', text: '#ffd23a', panel: 'rgba(20, 34, 24, 0.86)' },
     setup, level, update, idle, draw, far, paint, hud, clearPanel, endPanel, titlePanel: () => {}, levelAt, badges: false, demo: true, demoLen: 40, demoDone: (G, w) => w.demoOver,
     camera: (G, w) => { const s = w.sn, L = w.L; return { x: Math.min(s.x + 72, L.W - 144), y: Math.min(s.y - 110, L.H - 256), k: 1.25 }; },

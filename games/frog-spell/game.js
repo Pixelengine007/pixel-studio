@@ -184,7 +184,7 @@
     const c = choose(o, o.t + delay + Math.sin(f * 0.29 + o.seed * 2.7) * delay * 0.6, 0); if (!c) { me.wait = 8; return { down: false }; } me.a = c.a; me.at = f + Math.round(delay * 60); return { down: false }; }; }
 
   window.Stage.run({
-    slug: 'frog-spell', quickRetry: true, title: 'Frog Spell', world: { W, H }, scales: [1], night: true, lives: 3, vig: true,
+    slug: 'frog-spell', quickRetry: true, freshRuns: true, title: 'Frog Spell', world: { W, H }, scales: [1], night: true, lives: 3, vig: true,
     levels: LV.map((l) => ({ name: l.name, par: l.par })), uiColors: { edge: '#e8b830', text: '#ffd23a', panel: 'rgba(30, 8, 16, 0.86)' }, timeMsg: 'LAST DANCE!',
     setup, level, update, idle, draw, paint, hud, clearPanel, endPanel, titlePanel: () => {}, levelAt, badges: false, demo: true, demoLen: 30, demoDone: (G, w) => w.demoOver,
     camera: () => ({ x: W / 2, y: H / 2, k: 1 }), establish: () => ({ x: W / 2, y: H / 2, k: 1 }),

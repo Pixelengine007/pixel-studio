@@ -86,7 +86,7 @@
     c.x += c.vx * dt; c.y += c.vy * dt; if (c.y < 60) { c.y = 60; c.vy = 0; }
     if (c.y >= GROUND - R && !c.ground) { c.y = GROUND - R; c.ground = true; c.vy = 0;
       if (C.ponds.some(([a, b]) => c.x > a && c.x < b)) { crash(G, w, 'SPLASH!'); return; }
-      if (C.goal && c.x > C.goal[0] && c.x < C.goal[1]) { w.done = true; G.sfx('cheer2'); if (G.mode === 'play') { G.callout('LANDED!', 'green'); G.gain(1); } else w.demoOver = true; return; }
+      if (C.goal && c.x > C.goal[0] && c.x < C.goal[1]) { w.done = true; G.sfx('cheer2'); if (G.mode === 'play') { G.callout('LANDED!', 'green'); G.add(Math.max(0, Math.round((L.par * 2 - G.rt) * 10))); if (G.hurtLv === 0) { G.add(100); G.float('NOT A BUMP! +100', c.x, c.y - 44, 'gold'); } G.gain(1); } else w.demoOver = true; return; }
       G.sfx('land'); if (w.safe < c.x - 40) w.safe = Math.max(w.safe, c.x - 60); }
     if (c.x > L.W - 30) { c.x = L.W - 30; c.vx = 0; }
     if (hits(C, movers(L, w.t), c.x, c.y, R)) { crash(G, w, 'BUMP!'); return; }
@@ -259,7 +259,7 @@
     return { down: false }; }; }
 
   window.Stage.run({
-    slug: 'rocking-chair-pilot', quickRetry: true, title: 'Rocking Chair Pilot', world: { W: 3000, H: WH }, scales: [0.64, 1.25], night: false, lives: 3,
+    slug: 'rocking-chair-pilot', quickRetry: true, freshRuns: true, title: 'Rocking Chair Pilot', world: { W: 3000, H: WH }, scales: [0.64, 1.25], night: false, lives: 3,
     levels: LV.map((l) => ({ name: l.name, par: l.par })), uiColors: { edge: '#c88a4a', text: '#ffd23a', panel: 'rgba(60, 40, 30, 0.86)' }, timeMsg: 'TEA IS COLD!',
     setup, level, update, idle, draw, far, paint, hud, clearPanel, endPanel, titlePanel: () => {}, levelAt, badges: false, demo: true, demoLen: 40, demoDone: (G, w) => w.demoOver,
     camera: (G, w) => { const c = w.ch, L = w.L; return { x: Math.min(c.x + 70, L.W - 144), y: Math.min(c.y - 30, WH - 256), k: 1.25 }; },

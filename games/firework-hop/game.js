@@ -507,7 +507,7 @@
     const h = o.late(Math.round(delay * 60)), a = h && (eager ? h.any : h.go || (h.left < 1.0 + delay ? h.any : null)); if (o.state === 'ride' && a && fr - last > 14) { last = fr; return { down: true, x: a.x + (o.rnd() - 0.5) * 2 * err, y: a.y + (o.rnd() - 0.5) * 2 * err }; }
     return { down: false }; }; }
   window.Stage.run({
-    slug: 'firework-hop', quickRetry: true, title: 'Firework Hop', world: { W: WW, H: WH }, scales: [0.8, 1], night: true, lives: 3,
+    slug: 'firework-hop', quickRetry: true, freshRuns: true, title: 'Firework Hop', world: { W: WW, H: WH }, scales: [0.8, 1], night: true, lives: 3,
     levels: LEVELS.map((l) => ({ name: l.name, par: l.par })), uiColors: { edge: '#ff9a3c', text: '#ffd23a', panel: 'rgba(14, 10, 34, 0.84)' },
     setup, level, update, idle, draw, far, paint, hud, clearPanel, endPanel, titlePanel, levelAt, badges: false, demo: true, demoLen: 13, demoDone: (G, w) => w.demoOver,
     camera: (G, w) => { const f = w.frog; return { x: clamp(f.x, 180, WW - 180), y: f.state === 'moon' ? f.y : f.y - (f.state === 'air' && f.vy > 0 ? 40 : 90), k: 1 }; },

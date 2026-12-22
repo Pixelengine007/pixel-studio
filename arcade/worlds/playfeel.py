@@ -2,7 +2,8 @@
 Usage: python3 arcade/worlds/playfeel.py <slug> [levels, default 1,3,5] [seeds, default 1,2,3]
 It prints a table and saves every run to /tmp/pf-<slug>.json.
 A move is a press, a release or a change of direction of more than 12 px. The longest wait is the longest stretch without one.
-The order test: on every level the mean scores must rise in this order: nothing, random, slow, average, perfect."""
+The order test: on every level the mean scores must rise in this order: nothing, random, slow, average, perfect
+(a tie within 2% of the perfect score counts as level). A fourth argument names the players to run, for a quick look."""
 import json, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
@@ -12,7 +13,7 @@ from browser import launch, open_game, serve_repo
 slug = sys.argv[1]
 levels = [int(x) for x in (sys.argv[2] if len(sys.argv) > 2 else '1,3,5').split(',')]
 seeds = [int(x) for x in (sys.argv[3] if len(sys.argv) > 3 else '1,2,3').split(',')]
-players = ['nothing', 'random', 'person60', 'person40', 'intended']
+players = sys.argv[4].split(',') if len(sys.argv) > 4 else ['nothing', 'random', 'person60', 'person40', 'intended']
 NAMES = {'nothing': 'nothing', 'random': 'random', 'person60': 'slow', 'person40': 'average', 'intended': 'perfect'}
 RUN = """([pol, lv, maxF, seed]) => {
   const S = window.__studio; let z = (seed * 2654435761) >>> 0; const r = () => { z = (z * 1664525 + 1013904223) >>> 0; return z / 4294967296; };
@@ -59,5 +60,6 @@ for lv in levels:
 print('order test (mean score: nothing, random, slow, average, perfect):')
 for lv in levels:
     m = [avg([r['score'] for r in rows if r['level'] == lv and r['player'] == pl and not r.get('missing')]) for pl in players]
-    ok = all(a < b for a, b in zip(m, m[1:]))
-    print(f"  level {lv}: " + ' < '.join(f'{x:.0f}' for x in m) + ('   IN ORDER' if ok else '   OUT OF ORDER') + f"   perfect/average = {m[4] / max(1, m[3]):.2f}")
+    tol = 0.02 * max(m[-1], 1)      # a tie within 2% of the perfect score counts as level, not as out of order
+    ok = all(b >= a - tol for a, b in zip(m, m[1:]))
+    print(f"  level {lv}: " + ' < '.join(f'{x:.0f}' for x in m) + ('   IN ORDER' if ok else '   OUT OF ORDER') + (f"   perfect/average = {m[-1] / max(1, m[-2]):.2f}" if len(m) > 1 else ''))

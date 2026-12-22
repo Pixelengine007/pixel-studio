@@ -88,7 +88,7 @@
     const pit = L.t.pits.find((p) => wh.x > p[0] && wh.x < p[1] - R * 0.3); if (pit && wh.y + R > pit[3] + 30) crash(G, w, 'CRASH!');      // down in the gap, below the far side's edge
     else if (wh.x > L.endX - R * 0.7) crash(G, w, L.end === 'river' ? 'SPLASH!' : L.end === 'fountain' ? 'SPLOSH!' : 'BONK!');
     // the stalls burst; the townsfolk scatter
-    for (const sx of L.t.stalls) if (!w.smashed.includes(sx) && Math.abs(wh.x + R * 0.6 - sx) < 22 && wh.y + R > gY(L, sx) - 60) { w.smashed.push(sx); G.sfx('smash'); wh.v *= 0.94; if (G.mode === 'play') G.add(25, sx, gY(L, sx) - 60);
+    for (const sx of L.t.stalls) if (!w.smashed.includes(sx) && Math.abs(wh.x + R * 0.6 - sx) < 22 && wh.y + R > gY(L, sx) - 60) { w.smashed.push(sx); G.sfx('smash'); wh.v *= 0.94; 
       for (let i = 0; i < 18; i++) w.parts.push({ x: sx, y: gY(L, sx) - 30, vx: G.rnd(-40, 220), vy: G.rnd(-320, -80), life: 1.2, c: G.pick(['#e8402a', '#ffb02a', '#7ac83a', '#f0e04a', '#b06a3a']), k: 'fruit' }); }
     for (const f of w.folk) { if (f.gone) continue; if (f.x - wh.x < 230 && f.x > wh.x - 40) { f.run = 1; } if (f.run) { f.x += 160 * dt; f.hop += dt; if (f.hop > 0.7) f.gone = true; } }
     // gondolas swing with every push and jolt
@@ -100,7 +100,9 @@
     if (wh.ground && wh.lean < -0.5 && wh.v > 120) for (let i = 0; i < 2; i++) w.parts.push({ x: wh.x + G.rnd(-4, 6), y: wh.y + R - 1, vx: G.rnd(60, 220), vy: G.rnd(-220, -60), life: G.rnd(0.2, 0.4), c: G.pick(['#fff6a0', '#ffd23a', '#ff9a3a']), k: 'spark' });
     // stopped: inside the zone it is done; anywhere else you just push on
     if (wh.ground && Math.abs(wh.v) < 6) w.stopT += dt; else w.stopT = 0;
-    if (w.stopT > 0.5 && !w.ended && wh.x > L.zone[0] && wh.x < L.zone[1]) { w.ended = true; G.sfx('cheer2'); if (G.mode === 'play') { const d = Math.abs(wh.x - (L.zone[0] + L.zone[1]) / 2); w.perfect = d < 30; G.add(Math.round(100 - d), wh.x, wh.y - R - 20); G.callout(d < 30 ? 'PERFECT STOP!' : 'STOPPED!', 'green'); G.gain(1); } else w.demoOver = true; }
+    if (w.stopT > 0.5 && !w.ended && wh.x > L.zone[0] && wh.x < L.zone[1]) { w.ended = true; G.sfx('cheer2'); if (G.mode === 'play') { const d = Math.abs(wh.x - (L.zone[0] + L.zone[1]) / 2); const k = d < 12 ? 0 : d < 30 ? 1 : d < (L.zone[1] - L.zone[0]) * 0.3 ? 2 : 3; w.perfect = k < 2; G.add([300, 220, 140, 60][k], wh.x, wh.y - R - 20); G.callout(['PERFECT STOP!', 'GREAT STOP!', 'GOOD STOP!', 'STOPPED!'][k], k < 2 ? 'gold' : 'green');      // the hub over the gold mark
+      G.add(Math.max(0, Math.round((L.par * 2 - G.rt) * 20))); if (G.hurtLv === 0) { G.add(100); G.float('SMOOTH RIDE! +100', wh.x, wh.y - R - 48, 'gold'); }      // what pays: the stop, a fast ride, a ride nobody was thrown about on
+      G.gain(1); } else w.demoOver = true; }
   }
   function idle(G, w, dt) { if (G.mode === 'title' || !w.wh) return; w.t += dt; for (const p of w.parts) { p.vy += 600 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt; } w.parts = w.parts.filter((p) => p.life > 0); const wh = w.wh; for (let i = 0; i < wh.sw.length; i++) { wh.swv[i] += (-30 * wh.sw[i] - 3 * wh.swv[i]) * dt; wh.sw[i] += wh.swv[i] * dt; } }
 
@@ -192,6 +194,7 @@
       if (!gap && Math.abs(u - 0.72) < 0.0045) { const cy = base + 8 + 0.44 * 40; g.rect(x, cy - 20, 12, 22, '#9a5a3a', 2, 0); g.rect(x - 2, cy - 22, 16, 4, '#7a3a24', 2, 0); } }
     // the stopping zone: a chequered band on the cobbles, and what waits beyond it
     const [z0, z1] = L.zone; for (let x = z0; x < z1; x += 8) { const y = gY(L, x); for (let r = 0; r < 3; r++) g.rect(x, y - 1 + r * 5, 8, 5, (Math.floor((x - z0) / 8) + r) % 2 ? 'white' : '#3ac85a', 4, 0); }
+    { const mx = (z0 + z1) / 2, y = gY(L, mx); g.rect(mx - 6, y - 1, 12, 15, '#ffd23a', 4, 0); g.rect(mx - 2, y - 1, 4, 15, '#fff6a0', 4, 0); }      // the gold mark in its middle: stop with the hub over it
     { const zm = (z0 + z1) / 2, y = gY(L, zm); g.rect(zm - 2, y - 2, 4, 17, 'white', 5, 0); g.rect(zm - 30, y + 14, 60, 2, 'white', 4, 0); }
     [z0, z1].forEach((zx, i) => { const y = gY(L, zx); g.rect(zx - 2, y - 74, 4, 74, 'white', (px) => (px < zx ? 5 : 3), 255); g.poly([[zx + 2, y - 74], [zx + 30, y - 66], [zx + 2, y - 58]], '#3ac85a', (px, py) => (py < y - 66 ? 4 : 3), 255); });
     { const zm = (z0 + z1) / 2, y = gY(L, zm); g.rect(zm - 3, y - 236, 6, 236, '#8a8a96', (px) => (px < zm ? 4 : 2), 254); g.rect(zm - 40, y - 280, 80, 44, '#e8402a', (px, py) => (py < y - 276 ? 5 : 4), 254); g.rect(zm - 36, y - 276, 72, 36, '#e8402a', 3, 254); b.outline(254); HD.big(b, 'STOP', g.X(zm), g.Y(y - 271), Math.max(10, Math.round(24 * g.K)), 'white'); }
@@ -301,7 +304,7 @@
     if (Math.abs(lean) < 0.08) { hd = false; return { down: false }; } if (!hd) { hd = true; return { down: true, x: 180, y: 420 }; } return { down: true, x: 180 + lean * 60, y: 420 }; }; }
 
   window.Stage.run({
-    slug: 'runaway-wheel', quickRetry: true, title: 'Runaway Wheel', world: { W: 4000, H: WH }, scales: [0.55, 0.85], night: false, lives: 3,
+    slug: 'runaway-wheel', quickRetry: true, freshRuns: true, title: 'Runaway Wheel', world: { W: 4000, H: WH }, scales: [0.55, 0.85], night: false, lives: 3,
     levels: LV.map((l) => ({ name: l.name, par: l.par })), uiColors: { edge: '#ff8a5a', text: '#ffd23a', panel: 'rgba(40, 20, 30, 0.84)' },
     stars: (G, w) => 1 + (G.rt <= LV[G.level - 1].par ? 1 : 0) + (w.perfect ? 1 : 0),
     setup, level, update, idle, draw, far, paint, hud, clearPanel, endPanel, titlePanel: () => {}, levelAt, badges: false, demo: true, demoLen: 16, demoDone: (G, w) => w.demoOver,

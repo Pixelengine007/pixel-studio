@@ -232,7 +232,7 @@
     const e = Math.sin(f * 0.05 + o.seed * 1.7 + delay * 5) * err, gx = st.x + st.d * SX * o.L.speed * delay * 0.6, gy = st.y + SY * o.L.speed * delay * 0.6, want = steer(o, Object.assign({}, st, { x: gx, y: gy, d: o.d }), e); return want !== o.d ? { down: true, x: want < 0 ? 60 : 300, y: 420 } : { down: false }; }; }
 
   window.Stage.run({
-    slug: 'lightning-run', quickRetry: true, title: 'Lightning Run', world: { W, H: WH }, scales: [0.58, 0.8, 1], night: true, lives: 3, vig: true,
+    slug: 'lightning-run', quickRetry: true, freshRuns: true, title: 'Lightning Run', world: { W, H: WH }, scales: [0.58, 0.8, 1], night: true, lives: 3, vig: true,
     levels: LV.map((l) => ({ name: l.name, par: l.par })), uiColors: { edge: '#ffe86a', text: '#ffe86a', panel: 'rgba(14, 14, 40, 0.86)' }, timeMsg: 'STORM OVER!',
     setup, level, update, idle, draw, far, paint, hud, clearPanel, endPanel, titlePanel: () => {}, levelAt, badges: false, demo: true, demoLen: 40, demoDone: (G, w) => w.demoOver,
     camera: (G, w) => { const b = w.bolt; if (!b) return { x: W / 2, y: 320, k: 1 }; const y = b.st === 'charge' ? TOP + 200 : b.st === 'hit' ? Math.max(b.y - 120, 700) : b.y + 130; return { x: W / 2, y, k: 1 }; },

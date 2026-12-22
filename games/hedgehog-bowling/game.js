@@ -85,7 +85,8 @@
     const h = w.hog, p = gangAt(w.L, q, w.lt), strike = q.firstRoll === h.roll; q.done = true; q.saved = true; h.saves += 1; w.cheer = 1.5;
     w.drops.push({ q, x: p.x, y: p.y, t: 0, big: q.nb > 5 }); G.sfx(strike ? 'strike' : 'saved'); G.shake(strike ? 3 : 1.5, 0.2);
     if (strike) for (let k = 0; k < 30; k++) { const a = G.rnd(-Math.PI, 0), v = G.rnd(80, 220); w.parts.push({ k: 'bit', x: p.x, y: p.y - 10, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: G.rnd(0.6, 1.1), c: BCOL[k % BCOL.length] }); }
-    if (G.mode === 'play') { G.add(strike ? 150 : 50, p.x, p.y - 30); const late = p.y < ESC + 45; if (late) G.add(50); G.callout(strike && h.saves > 1 ? 'DOUBLE STRIKE!' : strike ? 'STRIKE!' : h.saves > 1 ? 'DOUBLE!' : late ? 'JUST IN TIME!' : 'CAKE SAVED!', strike || late ? 'gold' : 'green'); G.gain(1); return G.mode !== 'play'; }
+    if (G.mode === 'play') { G.add(strike ? 150 : 50, p.x, p.y - 30); const late = p.y < ESC + 45; if (G.got + 1 >= G.goal && G.hurtLv === 0) { G.add(200); G.float('EVERY CAKE SAVED! +200', p.x, p.y - 58, 'gold'); }      // a save at the last moment is called out but pays nothing extra: being slow must not pay; a level without a lost cake does
+      G.callout(strike && h.saves > 1 ? 'DOUBLE STRIKE!' : strike ? 'STRIKE!' : h.saves > 1 ? 'DOUBLE!' : late ? 'JUST IN TIME!' : 'CAKE SAVED!', strike || late ? 'gold' : 'green'); G.gain(1); return G.mode !== 'play'; }
     if (w.gangs.every((g2) => g2.done)) w.demoOver = true; return false;
   }
   function tick(G, w, dt) {
@@ -257,7 +258,7 @@
       if (!o.ready || me.wait-- > 0) return { down: false }; const m = 1 + 0.6 * Math.sin(f * 0.29 + o.seed * 2.1), c = choose(o, o.t + (2 + delay * 60 * m) * DT, 1) || homeRoll(o); if (!c) { me.wait = 12; return { down: false }; } me.c = c; me.at = f + Math.round(delay * 60); return { down: false }; }; }
 
   window.Stage.run({
-    slug: 'hedgehog-bowling', quickRetry: true, title: 'Hedgehog Bowling', world: { W, H }, scales: [1], night: false, lives: 3,
+    slug: 'hedgehog-bowling', quickRetry: true, freshRuns: true, title: 'Hedgehog Bowling', world: { W, H }, scales: [1], night: false, lives: 3,
     levels: LV.map((l) => ({ name: l.name, par: l.par })), uiColors: { edge: '#f2c43a', text: '#ffd23a', panel: 'rgba(70, 34, 24, 0.88)' },
     setup, level, update, idle, draw, paint, hud, clearPanel, endPanel, titlePanel: () => {}, levelAt, badges: false, demo: true, demoLen: 35, demoDone: (G, w) => w.demoOver,
     camera: () => ({ x: W / 2, y: H / 2, k: 1 }), establish: () => ({ x: W / 2, y: H / 2, k: 1 }),

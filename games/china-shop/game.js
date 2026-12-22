@@ -116,7 +116,8 @@
     const c = Math.cos(e.th), sn = Math.sin(e.th), hx = e.x + c * 30, hy = e.y + sn * 30;
     if (!w.carry && !w.done && e.floured <= 0) { const it = w.tgt, tx = w.tgtFloor ? w.tgtFloor.x : it.x, ty = w.tgtFloor ? w.tgtFloor.y : it.y;
       if (Math.hypot(hx - tx, hy - ty) < REACH) { w.carry = it; it.dead = true; it.tb.items = it.tb.items.filter((q) => q !== it); w.tgtFloor = null; e.pickT = 1; G.sfx('pick'); if (G.mode === 'play') G.callout('GOT IT!', 'green'); } }
-    if (w.carry && !w.done && e.y > 842 && Math.abs(e.x - DX) < 28) { w.done = true; G.sfx('bell'); if (G.mode === 'play') { G.add(100, e.x, e.y - 60); G.gain(1); } else w.demoOver = true; }
+    if (w.carry && !w.done && e.y > 842 && Math.abs(e.x - DX) < 28) { w.done = true; G.sfx('bell'); if (G.mode === 'play') { G.add(100, e.x, e.y - 60); G.add(Math.max(0, Math.round((w.L.par * 2 - G.rt) * 10))); G.add(Math.max(0, 200 - 50 * w.broken)); if (w.broken === 0) G.callout('NOT A CHIP!', 'gold'); if (G.hurtLv === 0) G.add(100);      // what pays: a quick errand, a careful one, one nobody caught you on
+      G.gain(1); } else w.demoOver = true; }
   }
   function stepEl(G, w, dt, sx, sy) {
     const e = w.el, vdx = sx * VMAX, vdy = sy * VMAX; let dvx = vdx - e.vx, dvy = vdy - e.vy; const dl = Math.hypot(dvx, dvy), lim = (Math.hypot(vdx, vdy) > Math.hypot(e.vx, e.vy) ? ACC : BRK) * dt;
@@ -541,7 +542,7 @@
     const [sx, sy] = drive(st, o, aim); return stickOf(sx, sy, ctl); }; }
 
   window.Stage.run({
-    slug: 'china-shop', quickRetry: true, title: 'China Shop', world: { W: WW, H: WH }, scales: [0.711, 1, 1.25, 1.5], night: false, lives: 3,
+    slug: 'china-shop', quickRetry: true, freshRuns: true, title: 'China Shop', world: { W: WW, H: WH }, scales: [0.711, 1, 1.25, 1.5], night: false, lives: 3,
     levels: LV.map((l) => ({ name: l.name, par: l.par })), uiColors: { edge: '#e8b830', text: '#ffd23a', panel: 'rgba(40, 24, 18, 0.86)' }, timeMsg: 'CLOSING TIME!',
     stars: (G, w) => 1 + (G.rt <= LV[G.level - 1].par ? 1 : 0) + (w.broken === 0 ? 1 : 0),
     setup, level, update, idle, draw, paint, hud, clearPanel, endPanel, titlePanel: () => {}, levelAt, badges: false, demo: true, demoLen: 45, demoDone: (G, w) => w.demoOver,
