@@ -9,6 +9,23 @@
    "reason": "nearest 0.66 (r541 Pinsetter)",
    "avoid_max": 0.66,
    "avoid_nearest": "r541 Pinsetter"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "L never says when the ball wakes, so it may not be late.",
+   "D": {
+    "pass": true,
+    "reason": "Repeated choice of hard yank or soft tug, with sweep against rip outcomes."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Adds clinging wet patches and pins that hold hands."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Under Late vs early, the ball waking and wrapping the cape differs from the sleeping ball at the start."
+   }
   }
  },
  "c4-01-p2": {
@@ -23,6 +40,23 @@
    "avoid_nearest": "r343 Runaway Balloon",
    "cycle_max": 0.512,
    "cycle_nearest": "c4-01-p1 Cape Alley"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "The drifting ball in L is only movement of an existing object.",
+   "D": {
+    "pass": true,
+    "reason": "Short cord for strong swings or long cord to reach the rival post, with different results."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Washing lines add a second swing point."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Late, the ball starts drifting and towing both posts, which did not happen at the start."
+   }
   }
  },
  "c4-01-p3": {
@@ -37,6 +71,23 @@
    "avoid_nearest": "r772 Tug Rope",
    "cycle_max": 0.527,
    "cycle_nearest": "c4-01-p2 Loose Post"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Slackening or tightening might always have one right moment, making it mostly timing.",
+   "D": {
+    "pass": true,
+    "reason": "Which end to slacken or tighten, toppling or saving different teams."
+   },
+   "E": {
+    "pass": true,
+    "reason": "New pullers bring new habits such as tying to a tree or letting go."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A third team adds a third end late."
+   }
   }
  },
  "c4-01-p4": {
@@ -51,6 +102,23 @@
    "avoid_nearest": "c3-07-p4 Chair Chase",
    "cycle_max": 0.45,
    "cycle_nearest": "c4-01-p1 Cape Alley"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "L does not say 'late', so seated guests' capes might be present from the start.",
+   "D": {
+    "pass": true,
+    "reason": "Each catch chooses a light quick dancer or a heavy steal-proof one."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Dancers holding hands brings partners that can tip the chair."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Seated guests throwing capes exist only once guests are seated, so not at the start."
+   }
   }
  },
  "c4-01-p5": {
@@ -65,6 +133,23 @@
    "avoid_nearest": "p-dig-under-the-enemy Dig under the enemy",
    "cycle_max": 0.529,
    "cycle_nearest": "c4-01-p3 Middle Rope"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "L never says that the rival piece comes late.",
+   "D": {
+    "pass": true,
+    "reason": "Keep captives or snip them, trading sling strength against aim."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Crowned enemies that swing the tail by themselves add a new element."
+   },
+   "L": {
+    "pass": true,
+    "reason": "The rival piece made of snipped captives cannot exist at the start."
+   }
   }
  },
  "c4-01-p6": {
@@ -79,6 +164,23 @@
    "avoid_nearest": "r384 Wreck Swim",
    "cycle_max": 0.353,
    "cycle_nearest": "c4-01-p5 Plaited Draughts"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Gentle or hard pull could read as a matter of force rather than a distinct choice.",
+   "D": {
+    "pass": true,
+    "reason": "Feel gently or pull hard and lose track, with different outcomes on each comb."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Anchors that knot the water add a new rule."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A huge thing combing back appears later."
+   }
   }
  },
  "c4-01-p7": {
@@ -93,6 +195,23 @@
    "avoid_nearest": "w287 Grandma Wolf",
    "cycle_max": 0.33,
    "cycle_nearest": "c4-01-p4 Picky Chairs"
+  },
+  "rules": {
+   "pass": false,
+   "reason": "L: The field names no late timing; creepers reaching the ponytail could happen from the start.",
+   "case_against": "Late vs early never says these clinging creepers are late; they could reach the ponytail in the first seconds.",
+   "D": {
+    "pass": true,
+    "reason": "Which to stare at: the one nearest the biscuits or the bigger crowd."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Creepers with mirrors that redirect the stare are new."
+   },
+   "L": {
+    "pass": false,
+    "reason": "The field names no late timing; creepers reaching the ponytail could happen from the start."
+   }
   }
  },
  "c4-01-p8": {
@@ -107,6 +226,23 @@
    "avoid_nearest": "w189 Snake Rope",
    "cycle_max": 0.426,
    "cycle_nearest": "c4-01-p5 Plaited Draughts"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Snakes belong to the premise, so living ladders turning into snakes might be read as nothing new.",
+   "D": {
+    "pass": true,
+    "reason": "Long one-use climb or short shared climb is chosen at each re-hang."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Snakes tying tails to ladders adds a new linking rule."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Ladders becoming snakes and snakes hung as ladders is a later new behaviour."
+   }
   }
  },
  "c4-02-p1": {
@@ -121,6 +257,23 @@
    "avoid_nearest": "x-cleany-s-window-service Cleany's Window Service",
    "cycle_max": 0.293,
    "cycle_nearest": "c4-01-p1 Cape Alley"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "'Stalls differ' could be fixed variety present from the start rather than something added during play.",
+   "D": {
+    "pass": true,
+    "reason": "Big or small panes trades pay against the width of the burning patch."
+   },
+   "E": {
+    "pass": true,
+    "reason": "The field adds stall types with their own reactions, including laundry that wants sun."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A glass building bouncing patches onto the rope comes late."
+   }
   }
  },
  "c4-02-p2": {
@@ -136,6 +289,23 @@
    "cycle_max": 0.311,
    "cycle_nearest": "c4-02-p1 Low Sun",
    "same_name": "c3-05-p5 Black Ice"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "The ice the ladder must stand on is already made early, so only its placement demand is new.",
+   "D": {
+    "pass": true,
+    "reason": "Send water to the busy or the quiet side, with different ice results."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Icicles brought down by slammed doors are a new hazard."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Having to stand the ladder on your own ice is a late constraint."
+   }
   }
  },
  "c4-02-p3": {
@@ -151,6 +321,23 @@
    "cycle_max": 0.505,
    "cycle_nearest": "c4-01-p1 Cape Alley",
    "same_name": "c2-15-p1 Heavy Pockets"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Odd payments in E could be coins reskinned with no stated effect beyond the fish slipping.",
+   "D": {
+    "pass": true,
+    "reason": "Each payment is pocketed (strains rope) or thrown to the mate (loses some)."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Live hen, clock and slippery fish are new kinds of payment."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Late knots that only pass light pockets are new."
+   }
   }
  },
  "c4-02-p4": {
@@ -165,6 +352,23 @@
    "avoid_nearest": "w373 Clockwork Monster",
    "cycle_max": 0.418,
    "cycle_nearest": "c4-02-p1 Low Sun"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Rich versus poor window could be solved once by a fixed order.",
+   "D": {
+    "pass": true,
+    "reason": "Which window to clean trades reward against keeping the way down free."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Objects on open sills, including a cat on the ladder, are new elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Late shutters that close neighbouring windows are new."
+   }
   }
  },
  "c4-02-p5": {
@@ -179,6 +383,23 @@
    "avoid_nearest": "x-snip-it Snip It!",
    "cycle_max": 0.395,
    "cycle_nearest": "c4-02-p1 Low Sun"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "One pane fully or several partly may settle into the safe option every time.",
+   "D": {
+    "pass": true,
+    "reason": "How to spread the light is chosen repeatedly, trading speed against bursting."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Clouds and new light-sensitive plants add elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Vines pushing panes and shading beds come late."
+   }
   }
  },
  "c4-02-p6": {
@@ -193,6 +414,23 @@
    "avoid_nearest": "c3-08-p5 Late Round",
    "cycle_max": 0.282,
    "cycle_nearest": "c4-02-p3 Heavy Pockets"
+  },
+  "rules": {
+   "pass": false,
+   "reason": "E: Neighbours joining adds more customers of the kind already there, not a new element.",
+   "case_against": "Escalation is only more customers joining the round, which is more of the same thing.",
+   "D": {
+    "pass": true,
+    "reason": "Knock at a new door or wash an old customer, repeatedly, with different payoffs."
+   },
+   "E": {
+    "pass": false,
+    "reason": "Neighbours joining adds more customers of the kind already there, not a new element."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A lad you can hand houses to, with streaks as the cost, appears late."
+   }
   }
  },
  "c4-02-p7": {
@@ -208,6 +446,23 @@
    "cycle_max": 0.454,
    "cycle_nearest": "c4-02-p6 Same Again",
    "same_name": "p-nine-minutes Nine Minutes"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Hidden attic windows and ivy could be read as just more washing.",
+   "D": {
+    "pass": true,
+    "reason": "Repeated choice of bidding lower to win or leaving the house to the rival."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Hidden work behind houses, such as windows, ivy and a conservatory, adds new elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Rivals bluffing with low bids starts late."
+   }
   }
  },
  "c4-02-p8": {
@@ -222,6 +477,23 @@
    "avoid_nearest": "c1-06-p5 Hairline",
    "cycle_max": 0.517,
    "cycle_nearest": "c4-02-p1 Low Sun"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Thick foam's double pay against memory may favour one choice for a good memory.",
+   "D": {
+    "pass": true,
+    "reason": "Thick or thin foam per window trades pay against visibility."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Cracks growing under foam when scraped close is a new rule."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Stained glass with sliding pieces arrives late."
+   }
   }
  },
  "c4-03-p1": {
@@ -236,6 +508,23 @@
    "avoid_nearest": "x-weighted-seesaw Weighted Seesaw",
    "cycle_max": 0.405,
    "cycle_nearest": "c4-01-p5 Plaited Draughts"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Wind might always make keeping the heavy shrew the safe choice.",
+   "D": {
+    "pass": true,
+    "reason": "Spend the shrew on a launch or keep it holding the gate."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Wind adds a new rule that light animals are carried off."
+   },
+   "L": {
+    "pass": true,
+    "reason": "The feed store, where weights grow, comes later."
+   }
   }
  },
  "c4-03-p2": {
@@ -250,6 +539,23 @@
    "avoid_nearest": "w370 Lava Tag",
    "cycle_max": 0.311,
    "cycle_nearest": "c4-03-p1 Heavy Shrew"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "D's fast chase versus split may be steering with one best route.",
+   "D": {
+    "pass": true,
+    "reason": "Drive the crowd together or split it, with different dangers, throughout."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Goats that ignore lava and spread disbelief are a new element."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A child pouring pretend water, making sea, comes later."
+   }
   }
  },
  "c4-03-p3": {
@@ -278,6 +584,23 @@
    "avoid_nearest": "r837 Swift Night",
    "cycle_max": 0.399,
    "cycle_nearest": "c4-03-p1 Heavy Shrew"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Two sleepers facing one body is only a combination of pieces already present.",
+   "D": {
+    "pass": true,
+    "reason": "Repeated choice of which animal to nap, trading clever movement against latch paws."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Snorers that wake neighbours are a new element."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A body split between two dreamers is new late on."
+   }
   }
  },
  "c4-03-p5": {
@@ -292,6 +615,23 @@
    "avoid_nearest": "w463 Chimera Farm",
    "cycle_max": 0.444,
    "cycle_nearest": "c4-03-p1 Heavy Shrew"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "The cheetah or tortoise example might be a single obvious pick per round.",
+   "D": {
+    "pass": true,
+    "reason": "Which animals go front and back changes speed, stitch strain and lateness, for each costume."
+   },
+   "E": {
+    "pass": true,
+    "reason": "A middle animal drawn to food is a new element and rule."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Later an empty costume takes two animals by itself."
+   }
   }
  },
  "c4-03-p6": {
@@ -306,6 +646,23 @@
    "avoid_nearest": "c1-03-p8 Frost Crumbs",
    "cycle_max": 0.526,
    "cycle_nearest": "c4-03-p1 Heavy Shrew"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "The example choice between hedge and bench may be a one-off puzzle answer.",
+   "D": {
+    "pass": true,
+    "reason": "Where to pour each hunger changes what gets eaten."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Mixed hungers make new appetites, a new rule."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Fed furniture having hungry babies comes late in the day."
+   }
   }
  },
  "c4-03-p7": {
@@ -320,6 +677,23 @@
    "avoid_nearest": "r11 Calf Home",
    "cycle_max": 0.523,
    "cycle_nearest": "c4-03-p1 Heavy Shrew"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "The two examples could be read as a single scripted solution per situation.",
+   "D": {
+    "pass": true,
+    "reason": "Which animal gets the roar, changing what everyone does."
+   },
+   "E": {
+    "pass": true,
+    "reason": "A parrot creates a second king."
+   },
+   "L": {
+    "pass": true,
+    "reason": "The searching lion comes later."
+   }
   }
  },
  "c4-03-p8": {
@@ -334,6 +708,23 @@
    "avoid_nearest": "x-charm-farm Charm Farm",
    "cycle_max": 0.492,
    "cycle_nearest": "c4-03-p7 Borrowed Roar"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Which animal to leave out may have a fixed best answer depending only on the score wanted.",
+   "D": {
+    "pass": true,
+    "reason": "Which animal is left out each silence changes the next tune and the points."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Enclosure weather freezing or flooding the lawn is a new element."
+   },
+   "L": {
+    "pass": true,
+    "reason": "An enclosure posing as an animal appears only later."
+   }
   }
  },
  "c4-04-p1": {
@@ -348,6 +739,23 @@
    "avoid_nearest": "c2-08-p8 Scale Drain",
    "cycle_max": 0.399,
    "cycle_nearest": "c4-01-p6 Combed Sea"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "L: a second ring is just more tanks.",
+   "D": {
+    "pass": true,
+    "reason": "Which tank to empty, trading reach against lean."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Contaminating water that must be drained is a new element."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A second ring sharing a tank lets pours cross over, new late."
+   }
   }
  },
  "c4-04-p2": {
@@ -363,6 +771,23 @@
    "cycle_max": 0.454,
    "cycle_nearest": "c4-02-p2 Black Ice",
    "same_name": "c3-05-p5 Black Ice"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Going round may always beat icing the walkway.",
+   "D": {
+    "pass": true,
+    "reason": "Push straight and ice the walkway, or go round and leave muck, again and again."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Freezing drains and a warm engine vent are new elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Passengers with trolleys appear only in late rounds."
+   }
   }
  },
  "c4-04-p3": {
@@ -377,6 +802,23 @@
    "avoid_nearest": "c3-09-p5 Boil Over",
    "cycle_max": 0.376,
    "cycle_nearest": "c4-01-p5 Plaited Draughts"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "'Depth' could be read as mere control, with saving meat always the safer habit.",
+   "D": {
+    "pass": true,
+    "reason": "Repeated choice of thick bottom or broth per person, affecting what is left for others."
+   },
+   "E": {
+    "pass": true,
+    "reason": "The swell adds a rolling pot that moves the meat sideways."
+   },
+   "L": {
+    "pass": true,
+    "reason": "People who swap bowls with neighbours appear only late."
+   }
   }
  },
  "c4-04-p4": {
@@ -391,6 +833,23 @@
    "avoid_nearest": "r91 Narrowboat",
    "cycle_max": 0.425,
    "cycle_nearest": "c4-01-p6 Combed Sea"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Rain only weakens one door's turn, which could read as a smaller number.",
+   "D": {
+    "pass": true,
+    "reason": "Which door and how many to let out, trading turn strength against people kept spare."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Rain adds a new element that moves people indoors and changes a door's effect."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Seals that pull everyone to one rail are met late."
+   }
   }
  },
  "c4-04-p5": {
@@ -405,6 +864,23 @@
    "avoid_nearest": "p-heavy-sword Heavy sword",
    "cycle_max": 0.431,
    "cycle_nearest": "c4-01-p5 Plaited Draughts"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "D's length choice could be made once and then left alone, especially as E and L add little to it.",
+   "D": {
+    "pass": true,
+    "reason": "Long chain for grip or short to avoid neighbours, adjusted as conditions change."
+   },
+   "E": {
+    "pass": true,
+    "reason": "A mid-round tide turn swinging every boat adds a new element."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Old seabed chains that snag and block the winch come on late nights."
+   }
   }
  },
  "c4-04-p6": {
@@ -419,6 +895,23 @@
    "avoid_nearest": "c2-02-p3 Fog Horns",
    "cycle_max": 0.32,
    "cycle_nearest": "c4-04-p4 Crowd Rudder"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Blowing or not could be read as only choosing when to tap.",
+   "D": {
+    "pass": true,
+    "reason": "Whether to spend steam on sight is chosen repeatedly, with drift against blind paddling."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Other boats turning to your horn adds a new rule."
+   },
+   "L": {
+    "pass": true,
+    "reason": "False second echoes appear only on late crossings."
+   }
   }
  },
  "c4-04-p7": {
@@ -433,6 +926,23 @@
    "avoid_nearest": "r461 Dishwasher",
    "cycle_max": 0.44,
    "cycle_nearest": "c4-02-p1 Low Sun"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "D: 'pull now or wash more first' could be read as only choosing when to pull.",
+   "D": {
+    "pass": true,
+    "reason": "Pulling now versus washing more first changes what water the lower sink receives."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Lipstick, egg and tar each spoil water in their own way."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A fourth basin, the mop bucket, opens in late shifts."
+   }
   }
  },
  "c4-04-p8": {
@@ -447,6 +957,23 @@
    "avoid_nearest": "r705 Pulled Tea",
    "cycle_max": 0.372,
    "cycle_nearest": "c4-02-p3 Heavy Pockets"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "The mate's choice may be predictable enough that one split is always right.",
+   "D": {
+    "pass": true,
+    "reason": "How to split and which mug gets the biscuit, with different outcomes."
+   },
+   "E": {
+    "pass": true,
+    "reason": "New crewmates bring new tastes to learn."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Two mates choosing before you happens late."
+   }
   }
  },
  "c4-05-p1": {
@@ -461,6 +988,23 @@
    "avoid_nearest": "c3-11-p5 Thump Machine",
    "cycle_max": 0.269,
    "cycle_nearest": "c4-01-p1 Cape Alley"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Push now or wait could come down to timing the push.",
+   "D": {
+    "pass": true,
+    "reason": "Whether to push with few items or wait for a fuller, less stable belt."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Rolling melons and leaking bags with slippery patches are new."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A child grabbing items appears only with late customers."
+   }
   }
  },
  "c4-05-p2": {
@@ -475,6 +1019,23 @@
    "avoid_nearest": "c2-06-p7 Whisper Queue",
    "cycle_max": 0.349,
    "cycle_nearest": "c4-02-p6 Same Again"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Skipping words happens by holding and releasing, which could be mostly timing.",
+   "D": {
+    "pass": true,
+    "reason": "Saying the whole message or dropping words trades running dry against misunderstanding."
+   },
+   "E": {
+    "pass": true,
+    "reason": "A squeal when held too long adds a new rule forcing breaks."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Two messages sharing one breath is new late on."
+   }
   }
  },
  "c4-05-p3": {
@@ -489,6 +1050,23 @@
    "avoid_nearest": "c3-08-p5 Late Round",
    "cycle_max": 0.354,
    "cycle_nearest": "c4-05-p2 One Lungful"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Coupons could be read as just more printing from the same roll.",
+   "D": {
+    "pass": true,
+    "reason": "Each customer: tear short and risk an argument, or print all and use up roll."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Coupons and customers who insist on them are a new element."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Short-receipted customers come back late and cost extra paper."
+   }
   }
  },
  "c4-05-p4": {
@@ -503,6 +1081,23 @@
    "avoid_nearest": "c3-08-p5 Late Round",
    "cycle_max": 0.381,
    "cycle_nearest": "c4-02-p6 Same Again"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Sticker now or wait is close to pure timing.",
+   "D": {
+    "pass": true,
+    "reason": "Whether to take the sure buyer or wait for a riskier crowd is a repeated choice with different outcomes."
+   },
+   "E": {
+    "pass": true,
+    "reason": "The bargain hunter adds a shopper who repels others."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Sticker-moving shoppers arrive only in late evenings."
+   }
   }
  },
  "c4-05-p5": {
@@ -517,6 +1112,23 @@
    "avoid_nearest": "r397 Walk-in Freezer",
    "cycle_max": 0.385,
    "cycle_nearest": "c4-04-p2 Black Ice"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "D can be read as merely when to open the door, which is timing.",
+   "D": {
+    "pass": true,
+    "reason": "Admit one now or wait for a group, weighing heat against losing the first person."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Snow gusts with a doubled cost for an open door add a new rule."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Shoppers wanting out with trolleys is a late addition."
+   }
   }
  },
  "c4-05-p6": {
@@ -531,6 +1143,23 @@
    "avoid_nearest": "c1-06-p3 Polish Off",
    "cycle_max": 0.414,
    "cycle_nearest": "c4-02-p4 Open Sash"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "The choice is partly buried in swing timing.",
+   "D": {
+    "pass": true,
+    "reason": "Cut round a shelf or recross clean floor trades shine against cable."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Night staff parking pallets adds a new obstacle."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A second socket with a blackout on replugging is new late on."
+   }
   }
  },
  "c4-05-p7": {
@@ -545,6 +1174,23 @@
    "avoid_nearest": "c2-06-p7 Whisper Queue",
    "cycle_max": 0.506,
    "cycle_nearest": "c4-05-p2 One Lungful"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "L: returning customers depend on earlier play and may read as only a payoff.",
+   "D": {
+    "pass": true,
+    "reason": "Spend a sentence on this face or save it for someone further back."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Customers who answer back add a rule of leaving silence."
+   },
+   "L": {
+    "pass": true,
+    "reason": "People you spoke to return late and cheer strangers."
+   }
   }
  },
  "c4-05-p8": {
@@ -559,6 +1205,23 @@
    "avoid_nearest": "r214 Shelf Stacker",
    "cycle_max": 0.484,
    "cycle_nearest": "c4-02-p3 Heavy Pockets"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "E's trolleys only alter the sway rhythm, which could be seen as harder timing.",
+   "D": {
+    "pass": true,
+    "reason": "Which hole to fill: the load-bearing low one or the threatening high one."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Passing trolleys are a new element that changes the rhythm and loosens tins."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Shoppers putting tins back wrongly is a late addition."
+   }
   }
  },
  "c4-06-p1": {
@@ -573,6 +1236,23 @@
    "avoid_nearest": "r613 Gull Watch",
    "cycle_max": 0.464,
    "cycle_nearest": "c4-05-p8 Four Tins"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "L: the half-roll is only a variant of the bell roll present from the start.",
+   "D": {
+    "pass": true,
+    "reason": "Loose pallets versus bolted racks, chosen before each bell."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Ceiling doors, oil and magnetic boots are new elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A roll that moves only your half is a new late rule."
+   }
   }
  },
  "c4-06-p2": {
@@ -587,6 +1267,23 @@
    "avoid_nearest": "c1-13-p2 Shadow Stamp",
    "cycle_max": 0.395,
    "cycle_nearest": "c4-04-p4 Crowd Rudder"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "L: ownerless shadows may only be a change in how walkers move.",
+   "D": {
+    "pass": true,
+    "reason": "Wide wrong-way shadow or skinny right-way one, at each hop."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Swinging lamps and forklift headlights are new elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Shadows walking without owners appear only after the power cut."
+   }
   }
  },
  "c4-06-p3": {
@@ -601,6 +1298,23 @@
    "avoid_nearest": "p-midnight-snack Midnight snack",
    "cycle_max": 0.425,
    "cycle_nearest": "c4-03-p8 Sitting Cages"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "The late reversal in L changes an existing effect of the song more than it brings something new.",
+   "D": {
+    "pass": true,
+    "reason": "Repeated choice of soaking or drying, each with its own size and noise outcome."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Adds footprints that guards follow and a copying calf."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Past midnight a new rule applies: the song lulls guards and silence draws them."
+   }
   }
  },
  "c4-06-p4": {
@@ -615,6 +1329,23 @@
    "avoid_nearest": "c2-13-p5 Tray Tip",
    "cycle_max": 0.27,
    "cycle_nearest": "c4-02-p4 Open Sash"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "L never says the backwards counting happens late.",
+   "D": {
+    "pass": true,
+    "reason": "Repeated choice of staying behind uncounted stock or crossing bare rows."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Adds a second counter and helpers moving stock."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Under Late vs early, counting backwards brings stock back, which the start does not have."
+   }
   }
  },
  "c4-06-p5": {
@@ -629,6 +1360,23 @@
    "avoid_nearest": "r397 Walk-in Freezer",
    "cycle_max": 0.436,
    "cycle_nearest": "c4-05-p5 Shut It"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "D could be read as when to lift the thumb, which is timing.",
+   "D": {
+    "pass": true,
+    "reason": "Whether to breathe out a decoy that blocks the way or walk slower unseen."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Guards testing copies and warm lamps with footprints are new elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Old copies thawing and walking old routes happens only late."
+   }
   }
  },
  "c4-06-p6": {
@@ -643,6 +1391,23 @@
    "avoid_nearest": "c1-13-p4 Shoebox Tower",
    "cycle_max": 0.48,
    "cycle_nearest": "c4-01-p5 Plaited Draughts"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "The D choice may settle into one answer per spot between noise and drifting.",
+   "D": {
+    "pass": true,
+    "reason": "Repeated choice of keeping or shedding weight, with different movement and noise."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Adds weight scales on doors and someone tidying away dropped weights."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Guards shedding weight and patrolling the ceiling is new later."
+   }
   }
  },
  "c4-06-p7": {
@@ -657,6 +1422,23 @@
    "avoid_nearest": "c2-11-p3 Cable Snake",
    "cycle_max": 0.399,
    "cycle_nearest": "c4-06-p3 Whale Shift"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Whistle or let stray might be set by where the listeners are, but both have real costs.",
+   "D": {
+    "pass": true,
+    "reason": "Whistle the beep near with listeners, or let it stray and lose ground."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Other escaped sounds that scare or attract the beep are new."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Guards' footsteps running off happens near the end."
+   }
   }
  },
  "c4-06-p8": {
@@ -671,6 +1453,23 @@
    "avoid_nearest": "c2-13-p8 Label Rush",
    "cycle_max": 0.377,
    "cycle_nearest": "c4-05-p4 Ten Stickers"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "'Once the roof leaks' does not itself say how late that happens.",
+   "D": {
+    "pass": true,
+    "reason": "Which label to wear changes who bumps, watches or ignores you, chosen repeatedly as boxes pass."
+   },
+   "E": {
+    "pass": true,
+    "reason": "New labels bring new handlers with new effects."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Wet labels jumping between people starts only once the roof leaks."
+   }
   }
  },
  "c4-07-p1": {
@@ -685,6 +1484,23 @@
    "avoid_nearest": "w605 Sky Leak",
    "cycle_max": 0.342,
    "cycle_nearest": "c4-04-p6 Last Steam"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "D's vent option could be a one-off rather than a choice at every leak.",
+   "D": {
+    "pass": true,
+    "reason": "Patch or leave as a vent, moving pressure or losing air, at each leak."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Currents that shift bubbles and lifting patches with blisters are new elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Two streets sharing one hole is new late in play."
+   }
   }
  },
  "c4-07-p2": {
@@ -699,6 +1515,23 @@
    "avoid_nearest": "c1-11-p8 Armful",
    "cycle_max": 0.407,
    "cycle_nearest": "c4-06-p2 Shadow Lift"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "The late sitting house is vaguely marked 'later' and may happen as soon as a house is woken.",
+   "D": {
+    "pass": true,
+    "reason": "Which house to wake, small and fast or big and blocking."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Neighbour-waking terraces and crouching flats add new behaviour."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Woken houses sitting down as hiding walls is named as a later behaviour."
+   }
   }
  },
  "c4-07-p3": {
@@ -713,6 +1546,23 @@
    "avoid_nearest": "r943 Cuckoo",
    "cycle_max": 0.434,
    "cycle_nearest": "c4-01-p1 Cape Alley"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "L: hatched chicks follow from warm eggs already introduced by the escalation.",
+   "D": {
+    "pass": true,
+    "reason": "Spin to learn and wear neighbours, or ride untested, egg after egg."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Half-boiled and hatching eggs are new elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Following chicks that add weight are met late and not at the start."
+   }
   }
  },
  "c4-07-p4": {
@@ -727,6 +1577,23 @@
    "avoid_nearest": "c2-02-p4 Rake Luck",
    "cycle_max": 0.393,
    "cycle_nearest": "c4-07-p2 Woken Houses"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Vents, doorways and salt are listed with no moment of arrival, so may be there from the start.",
+   "D": {
+    "pass": true,
+    "reason": "Pinch dough to pay now or let it rise for a bigger loaf."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Vents, cold doorways and salted streets are new elements with their own rules."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A crust that protects but blocks squeezing appears late."
+   }
   }
  },
  "c4-07-p5": {
@@ -741,6 +1608,23 @@
    "avoid_nearest": "w75 Teapot Balloon",
    "cycle_max": 0.429,
    "cycle_nearest": "c4-04-p6 Last Steam"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "The steam cloud is there from the start, so its hanging low is only more of the same.",
+   "D": {
+    "pass": true,
+    "reason": "Full kettle for a slow high lift or near-empty for a short hop, at each kettle."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Burnt-dry kettles blocking landings and rain from cold windows are new."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Near the top you must open windows and give up lift, a demand not present at the start."
+   }
   }
  },
  "c4-07-p6": {
@@ -755,6 +1639,23 @@
    "avoid_nearest": "c2-12-p2 Lunch Swap",
    "cycle_max": 0.42,
    "cycle_nearest": "c4-01-p7 Ponytail Guard"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "D's open-wide or peek may settle into one best habit.",
+   "D": {
+    "pass": true,
+    "reason": "How far to open trades knowledge against waking the food, every round."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Hiding jars and milk that mimics the order are new elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "The freezer drawer with its chilling and frosting is met only late."
+   }
   }
  },
  "c4-07-p7": {
@@ -769,6 +1670,23 @@
    "avoid_nearest": "p-tablecloth-trick Tablecloth trick",
    "cycle_max": 0.43,
    "cycle_nearest": "c4-07-p4 Rising Dough"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "The D choice could be read as just the speed of one drag.",
+   "D": {
+    "pass": true,
+    "reason": "Repeated choice of slow pull or snatch, one closing in, one risking toppling."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Adds gluing gravy and falling towers."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Customers pulling back on the cloth appears late in the round."
+   }
   }
  },
  "c4-07-p8": {
@@ -783,6 +1701,23 @@
    "avoid_nearest": "r284 Torch Under Covers",
    "cycle_max": 0.345,
    "cycle_nearest": "c4-07-p7 Tablecloth Town"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Thick strips could be always best whenever daylight is short, but the tears cost counts against it.",
+   "D": {
+    "pass": true,
+    "reason": "Thick or thin strip each peel, trading shortcut and tears against daylight."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Turning rooms and green shoots are new elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Cold taps in deep layers are not there at the start."
+   }
   }
  },
  "c4-08-p1": {
@@ -797,6 +1732,23 @@
    "avoid_nearest": "r748 Barn Raising",
    "cycle_max": 0.41,
    "cycle_nearest": "c4-06-p1 Bell Roll"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Quiet work may simply be worse, so the noisy lift could be automatic.",
+   "D": {
+    "pass": true,
+    "reason": "Noisy lift with complaints or quiet lift with thinner clues."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Hat swapping and a passed phone are new behaviours."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Two callers covering for each other appear late."
+   }
   }
  },
  "c4-08-p2": {
@@ -811,6 +1763,23 @@
    "avoid_nearest": "c1-03-p6 Depot Cats",
    "cycle_max": 0.43,
    "cycle_nearest": "c4-03-p1 Heavy Shrew"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Rocking for a clue may be a near-automatic first step before pressing, but the field still sets information against the cat moving.",
+   "D": {
+    "pass": true,
+    "reason": "Rock again for a clue or press now; the cat may move or be crushed."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Dogs arrive with a new bark-moves-the-cat rule."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A mother cat carrying kittens appears only late."
+   }
   }
  },
  "c4-08-p3": {
@@ -825,6 +1794,23 @@
    "avoid_nearest": "c3-11-p2 Steam Cover",
    "cycle_max": 0.499,
    "cycle_nearest": "c4-08-p1 Fence Crowd"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "E: bailiffs in pairs could be just more bailiffs.",
+   "D": {
+    "pass": true,
+    "reason": "Coffee or hoist for each visitor, with different risk and speed."
+   },
+   "E": {
+    "pass": true,
+    "reason": "The pairs bring a new behaviour, one questioning while the other reads plates."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A paying customer who snoops like a bailiff appears late."
+   }
   }
  },
  "c4-08-p4": {
@@ -839,6 +1825,23 @@
    "avoid_nearest": "r455 Fish Deck",
    "cycle_max": 0.453,
    "cycle_nearest": "c4-08-p1 Fence Crowd"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "L: the gang hand-off may only be a stronger form of the gulls' guarding.",
+   "D": {
+    "pass": true,
+    "reason": "Swing low to test one gull or stay high and compare, repeatedly."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Gulls guarding shiny rubbish changes what staying put means."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Mid-air hand-offs by a gang are new late on."
+   }
   }
  },
  "c4-08-p5": {
@@ -853,6 +1856,23 @@
    "avoid_nearest": "c3-11-p6 Radio Hush",
    "cycle_max": 0.463,
    "cycle_nearest": "c4-08-p1 Fence Crowd"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Turning backs only hides a cue, which could count as harder rather than new.",
+   "D": {
+    "pass": true,
+    "reason": "Following briefly or refusing is chosen per order, with load risk against lost time."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Workers turning their backs changes how the speaker must be found, to shadows and dropped tools."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Recordings of honest workers appear only late."
+   }
   }
  },
  "c4-08-p6": {
@@ -867,6 +1887,23 @@
    "avoid_nearest": "r292 Desk Nap",
    "cycle_max": 0.43,
    "cycle_nearest": "c4-08-p3 Bailiff Day"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "D could be read as only how long to hold the shadow, which is close to timing.",
+   "D": {
+    "pass": true,
+    "reason": "Each hiding place offers long shading (certain, may wake the boss) or brief (safer, trusts a small twitch)."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Clouds arrive as a new element that cools several places and muddles the test."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Late, other nappers in the boss's coat and a warning whistle appear."
+   }
   }
  },
  "c4-08-p7": {
@@ -881,6 +1918,23 @@
    "avoid_nearest": "c2-02-p4 Rake Luck",
    "cycle_max": 0.495,
    "cycle_nearest": "c4-06-p7 Loose Beep"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "The pipes are not said to arrive during play, so E could be a fixed feature of the site.",
+   "D": {
+    "pass": true,
+    "reason": "Repeated choice to switch a machine off (hear better, lose time) or leave it running and read dust."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Joining pipes are a new element and rule: a rattle can show up far from its bolt."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Late, two loose bolts can cancel out so silence becomes a clue."
+   }
   }
  },
  "c4-08-p8": {
@@ -895,6 +1949,23 @@
    "avoid_nearest": "c3-11-p7 Mystery Guest",
    "cycle_max": 0.372,
    "cycle_nearest": "c4-08-p1 Fence Crowd"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "The doubling-back inspector could be seen as only more checking of the same kind.",
+   "D": {
+    "pass": true,
+    "reason": "Repeated choice to fix the predicted fault or leave it as bait and fix a worse one."
+   },
+   "E": {
+    "pass": true,
+    "reason": "New rule: spotless places draw suspicion and get rechecked."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A second inspector who writes nothing down appears late."
+   }
   }
  },
  "c4-09-p1": {
@@ -909,6 +1980,23 @@
    "avoid_nearest": "w835 Shadow Cutting",
    "cycle_max": 0.511,
    "cycle_nearest": "c4-08-p6 Boss Nap"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "The far tree shades nobody, so it may be the right pick whenever the throw is not rushed.",
+   "D": {
+    "pass": true,
+    "reason": "Near or far tree is chosen each throw, trading exposed picnickers against aiming difficulty."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Clouds drop temporary shadows that dissolve after three throws."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Freezing moonlight shadows appear only late."
+   }
   }
  },
  "c4-09-p2": {
@@ -923,6 +2011,23 @@
    "avoid_nearest": "w408 Snore Song",
    "cycle_max": 0.453,
    "cycle_nearest": "c4-09-p1 Loose Shade"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "The fox-or-lake choice depends on a fox being there, so it may not recur.",
+   "D": {
+    "pass": true,
+    "reason": "Spend each thrown snore on the fox or dump it safely in the lake."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Snores sticking into bigger ones is a new rule."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Sleepwalkers who follow noises arrive on late nights."
+   }
   }
  },
  "c4-09-p3": {
@@ -937,6 +2042,23 @@
    "avoid_nearest": "r647 Toad Patrol",
    "cycle_max": 0.497,
    "cycle_nearest": "c4-03-p1 Heavy Shrew"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "The edge option's cost is only 'tipping the field', which could make the middle right until it is full.",
+   "D": {
+    "pass": true,
+    "reason": "Middle or edge is chosen for each caravan, trading safety and space against tilt."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Wandering families add weight that moves after parking."
+   },
+   "L": {
+    "pass": true,
+    "reason": "The toad's tongue removing caravans appears only late."
+   }
   }
  },
  "c4-09-p4": {
@@ -951,6 +2073,23 @@
    "avoid_nearest": "x-king-of-the-hat King of the Hat",
    "cycle_max": 0.436,
    "cycle_nearest": "c4-08-p8 Inspector's Tail"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Copying neighbours may be a rule present from the start, so nothing is shown as added.",
+   "D": {
+    "pass": true,
+    "reason": "Repeated choice of which head gets the hat, stopping damage or repairing."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Campers beginning to copy neighbours is a new rule that starts during play."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A hat-eating goat joins late."
+   }
   }
  },
  "c4-09-p5": {
@@ -965,6 +2104,23 @@
    "avoid_nearest": "r621 Bear Bins",
    "cycle_max": 0.539,
    "cycle_nearest": "c4-09-p3 Toad Park"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Keeping the end shut over moles may only be right when moles are there, leaving little to weigh.",
+   "D": {
+    "pass": true,
+    "reason": "Opening to swallow rubbish or staying shut to hold moles is a repeated choice with different outcomes."
+   },
+   "E": {
+    "pass": true,
+    "reason": "A crossing second seam adds a jam-or-free rule."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Buried tents with lost campers rise only late."
+   }
   }
  },
  "c4-09-p6": {
@@ -979,6 +2135,23 @@
    "avoid_nearest": "r343 Runaway Balloon",
    "cycle_max": 0.483,
    "cycle_nearest": "c4-06-p6 Weight Off"
+  },
+  "rules": {
+   "pass": false,
+   "reason": "E: Owners spreading into two groups is a rearrangement of the same pieces, with no new element or rule.",
+   "case_against": "Owners drifting into two groups adds no element or rule, only a harder layout under the same recoil rule.",
+   "D": {
+    "pass": true,
+    "reason": "Heavy or light item is a repeated choice with different push now and later."
+   },
+   "E": {
+    "pass": false,
+    "reason": "Owners spreading into two groups is a rearrangement of the same pieces, with no new element or rule."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Sleeping bags with campers who wake and spin appear only late."
+   }
   }
  },
  "c4-09-p7": {
@@ -993,6 +2166,23 @@
    "avoid_nearest": "r377 Storm Tent",
    "cycle_max": 0.64,
    "cycle_nearest": "c4-09-p5 Field Zip"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "E's punctures might be read as just less air, a smaller number.",
+   "D": {
+    "pass": true,
+    "reason": "Peg the bulging pitch or leave it rising, with different outcomes for tent and guest."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Slow punctures are a new element that changes how each peg behaves."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A hedgehog making new holes appears only late."
+   }
   }
  },
  "c4-09-p8": {
@@ -1007,6 +2197,23 @@
    "avoid_nearest": "r377 Storm Tent",
    "cycle_max": 0.563,
    "cycle_nearest": "c4-09-p7 Airbed Field"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "'Pair two for later' is vague about what the other option leads to.",
+   "D": {
+    "pass": true,
+    "reason": "Which tents to tie together, using an anchor now or keeping it."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Campers moving along ropes add a new rule that shifts weight."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Geese landing on floating tents come late."
+   }
   }
  },
  "c4-10-p1": {
@@ -1021,6 +2228,23 @@
    "avoid_nearest": "c3-06-p7 Rising Stage",
    "cycle_max": 0.53,
    "cycle_nearest": "c4-01-p4 Picky Chairs"
+  },
+  "rules": {
+   "pass": false,
+   "reason": "E: The field describes a standing option to tip students out and adds no element or rule during play.",
+   "case_against": "Tipping students out early is an action available all along, not something added during play.",
+   "D": {
+    "pass": true,
+    "reason": "Which fall to cover, the next one or the tall one, is a repeated choice with different outcomes."
+   },
+   "E": {
+    "pass": false,
+    "reason": "The field describes a standing option to tip students out and adds no element or rule during play."
+   },
+   "L": {
+    "pass": true,
+    "reason": "The swaying surgeon behind glass, reached by a door, appears only late."
+   }
   }
  },
  "c4-10-p2": {
@@ -1035,6 +2259,23 @@
    "avoid_nearest": "r343 Runaway Balloon",
    "cycle_max": 0.481,
    "cycle_nearest": "c4-09-p6 Quiet Hour"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Fans mostly make aiming harder.",
+   "D": {
+    "pass": true,
+    "reason": "Which balloon to chase or release, changing height and reach."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Ceiling fans add pushing and line cutting."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Heavy foil balloons with teddy bears appear late."
+   }
   }
  },
  "c4-10-p3": {
@@ -1049,6 +2290,23 @@
    "avoid_nearest": "r2 Bat Dawn",
    "cycle_max": 0.5,
    "cycle_nearest": "c4-08-p6 Boss Nap"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "The late second bat is more of the same thing.",
+   "D": {
+    "pass": true,
+    "reason": "Short risky route or long slow route is chosen as the lamps are picked."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Woken patients' lamps add a competing pull that must be settled."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A second bat is not there at the start."
+   }
   }
  },
  "c4-10-p4": {
@@ -1063,6 +2321,23 @@
    "avoid_nearest": "w234 Nightmare Fort",
    "cycle_max": 0.404,
    "cycle_nearest": "c4-03-p4 Nap Drivers"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "The near light-sleeper pillow may be the only one that arrives in time, making it pure timing.",
+   "D": {
+    "pass": true,
+    "reason": "Which pillow to take, trading waking risk against arriving too late."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Snores shaking things loose is a new rule."
+   },
+   "L": {
+    "pass": true,
+    "reason": "The oxygen bottle needing two pillows appears late."
+   }
   }
  },
  "c4-10-p5": {
@@ -1077,6 +2352,23 @@
    "avoid_nearest": "c2-14-p6 Shower Flood",
    "cycle_max": 0.395,
    "cycle_nearest": "c4-07-p1 Slow Puncture"
+  },
+  "rules": {
+   "pass": false,
+   "reason": "E: No new element or rule is said to appear during play; dripping tiles only accumulate and emptying reads as a rule from the start.",
+   "case_against": "E states standing rules (emptying costs a trip, poked tiles drip on) with nothing shown arriving during play, only piling up.",
+   "D": {
+    "pass": true,
+    "reason": "Poke now for a small pour or wait for a big one while beds get wet."
+   },
+   "E": {
+    "pass": false,
+    "reason": "No new element or rule is said to appear during play; dripping tiles only accumulate and emptying reads as a rule from the start."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Late, water reaches the lights and lit tiles may not be poked."
+   }
   }
  },
  "c4-10-p6": {
@@ -1092,6 +2384,23 @@
    "cycle_max": 0.508,
    "cycle_nearest": "c4-07-p7 Tablecloth Town",
    "same_name": "w884 Soft Landing"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Keeping a deep pile could be right until the cart is full.",
+   "D": {
+    "pass": true,
+    "reason": "Keep the pile for soft landings or tip it for room, repeatedly."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Wet sheets that flatten the pile add a new rule."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A runaway cat that leaps out appears late."
+   }
   }
  },
  "c4-10-p7": {
@@ -1106,6 +2415,23 @@
    "avoid_nearest": "c3-14-p8 Marco Polo",
    "cycle_max": 0.488,
    "cycle_nearest": "c4-10-p3 Bat Out"
+  },
+  "rules": {
+   "pass": false,
+   "reason": "E: Sound hints and meaningless corridor noises are stated as a standing feature, with nothing added during play.",
+   "case_against": "E describes how sound works, with nothing shown as arriving or changing during play.",
+   "D": {
+    "pass": true,
+    "reason": "Repeated choice of which half to stop seeing, weighing activity against eye tiredness."
+   },
+   "E": {
+    "pass": false,
+    "reason": "Sound hints and meaningless corridor noises are stated as a standing feature, with nothing added during play."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Dreamed things seen by a very tired eye appear late."
+   }
   }
  },
  "c4-10-p8": {
@@ -1120,6 +2446,23 @@
    "avoid_nearest": "r889 Bed Race",
    "cycle_max": 0.447,
    "cycle_nearest": "c4-06-p2 Shadow Lift"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Collecting more may be simply greed against safety, yet the outcomes differ each time.",
+   "D": {
+    "pass": true,
+    "reason": "Bring one home now or gather more for longer, harder slides."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Mopped stretches and rugs are new floor elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A sleepwalker who curves the train joins late."
+   }
   }
  },
  "c4-11-p1": {
@@ -1134,6 +2477,23 @@
    "avoid_nearest": "r649 Gritter",
    "cycle_max": 0.441,
    "cycle_nearest": "c4-09-p1 Loose Shade"
+  },
+  "rules": {
+   "pass": false,
+   "reason": "D: As written it is a single route choice per path, with no repeated decision named.",
+   "case_against": "D: the field names one pick between two whole routes, not a choice made again and again.",
+   "D": {
+    "pass": false,
+    "reason": "As written it is a single route choice per path, with no repeated decision named."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Meltwater refreezing in shade is a new rule."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A parked van with an immovable shadow arrives late."
+   }
   }
  },
  "c4-11-p2": {
@@ -1148,6 +2508,23 @@
    "avoid_nearest": "c1-01-p1 Toast Alarm",
    "cycle_max": 0.494,
    "cycle_nearest": "c4-02-p1 Low Sun"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "D could be read as only how hard to drag, with shifting everyone simply the bigger version of the same move.",
+   "D": {
+    "pass": true,
+    "reason": "Repeated choice of shifting many (more crumbs, spill risk) or nudging a few."
+   },
+   "E": {
+    "pass": true,
+    "reason": "A cloud reverses how customers respond to shade, a new rule."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A sleeping dog that drags a chair arrives late."
+   }
   }
  },
  "c4-11-p3": {
@@ -1162,6 +2539,23 @@
    "avoid_nearest": "w835 Shadow Cutting",
    "cycle_max": 0.535,
    "cycle_nearest": "c4-06-p2 Shadow Lift"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Shrinking shadows in E could be seen as only harder discrimination.",
+   "D": {
+    "pass": true,
+    "reason": "Each dot: judge now or wait for a clearer view at the cost of room, then sweep or pocket."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Halfway the shadows shrink and shapes must be told apart by width, a new rule."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Late, two things share one shadow."
+   }
   }
  },
  "c4-11-p4": {
@@ -1176,6 +2570,23 @@
    "avoid_nearest": "r187 Rope Turner",
    "cycle_max": 0.452,
    "cycle_nearest": "c4-09-p1 Loose Shade"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "The sliding shade in E mostly makes drying faster in some places.",
+   "D": {
+    "pass": true,
+    "reason": "Repeated choice of the quick-drying sunny line or the lasting but slippery detour."
+   },
+   "E": {
+    "pass": true,
+    "reason": "At noon the shade moves and already wet stones dry first, a new rule."
+   },
+   "L": {
+    "pass": true,
+    "reason": "An ice-cream van that turns children back arrives late."
+   }
   }
  },
  "c4-11-p5": {
@@ -1190,6 +2601,23 @@
    "avoid_nearest": "c3-07-p8 Night Depot",
    "cycle_max": 0.578,
    "cycle_nearest": "c4-11-p3 Long Dawn"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Passing close may always be better, leaving no real choice.",
+   "D": {
+    "pass": true,
+    "reason": "Pass close and light windows, or stay dark and guess, with different outcomes."
+   },
+   "E": {
+    "pass": true,
+    "reason": "A power cut reverses how the lamps behave."
+   },
+   "L": {
+    "pass": true,
+    "reason": "The night nurse appears late."
+   }
   }
  },
  "c4-11-p6": {
@@ -1204,6 +2632,23 @@
    "avoid_nearest": "c2-06-p6 Noon Shadows",
    "cycle_max": 0.476,
    "cycle_nearest": "c4-11-p3 Long Dawn"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "E: new chalk dens are more of the same thing as the sun moves.",
+   "D": {
+    "pass": true,
+    "reason": "Which den to erase, crowded or lone, with different people affected."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Dens overlapping old outlines add a new element beyond count or speed."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Merged dens freed or trapped by either line are a late rule."
+   }
   }
  },
  "c4-11-p7": {
@@ -1232,6 +2677,23 @@
    "avoid_nearest": "c2-04-p5 Shadow Net",
    "cycle_max": 0.571,
    "cycle_nearest": "c4-11-p3 Long Dawn"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "E's wind could be seen as only fewer leaves in piles.",
+   "D": {
+    "pass": true,
+    "reason": "One big suspicious pile or several small ones, with different risks."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Turning wind with wall shelter adds a new rule about where piles last."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Found children joining as extra seekers happens only late."
+   }
   }
  },
  "c4-13-p1": {
@@ -1246,6 +2708,23 @@
    "avoid_nearest": "c1-11-p5 Net Weight",
    "cycle_max": 0.484,
    "cycle_nearest": "c4-10-p2 Balloon Shift"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "L: pond and trailer are only scenery in later fields.",
+   "D": {
+    "pass": true,
+    "reason": "Through thistles or around them, with hay traded against bale speed."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Hedges, ditches and a second colliding bale are new."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A pond that swallows bales and a catching trailer are late elements."
+   }
   }
  },
  "c4-13-p2": {
@@ -1260,6 +2739,23 @@
    "avoid_nearest": "c1-05-p3 Stopcock",
    "cycle_max": 0.527,
    "cycle_nearest": "c4-04-p2 Black Ice"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Springing back longer could be read as only a bigger number.",
+   "D": {
+    "pass": true,
+    "reason": "Repeated choice of wrapping another post or running for the valve."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Posts that snap under tight wrapping are a new rule."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A second knottable hose and washing lines appear in later yards."
+   }
   }
  },
  "c4-13-p3": {
@@ -1274,6 +2770,23 @@
    "avoid_nearest": "c1-14-p4 Fly Season",
    "cycle_max": 0.509,
    "cycle_nearest": "c4-13-p1 Bale Loose"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Mud only makes the tail heavier, which is close to bigger numbers.",
+   "D": {
+    "pass": true,
+    "reason": "Swat the horsefly or the growing cluster."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Drying mud is a new element that changes how the tail hits and tires."
+   },
+   "L": {
+    "pass": true,
+    "reason": "The swallow that must not be hit arrives later."
+   }
   }
  },
  "c4-13-p4": {
@@ -1288,6 +2801,23 @@
    "avoid_nearest": "c1-14-p7 Quick Release",
    "cycle_max": 0.45,
    "cycle_nearest": "c4-13-p3 Tail End"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Dig in or give rope could collapse into when to press.",
+   "D": {
+    "pass": true,
+    "reason": "Repeated whether to turn her now at the cost of grip or give rope and save strength."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Gateposts allow a turn of rope, a new rule."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Late show ring with band, judge and rival heifer."
+   }
   }
  },
  "c4-13-p5": {
@@ -1302,6 +2832,23 @@
    "avoid_nearest": "c1-11-p7 Loose Lane",
    "cycle_max": 0.441,
    "cycle_nearest": "c4-03-p6 Hunger Bucket"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Wide versus narrow strip might have one best width, weakening D.",
+   "D": {
+    "pass": true,
+    "reason": "Strip width trades calm cows against wasted grass, chosen at each move."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Wet ground adds leaning posts and sagging wire that must be propped."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Clover patches appear in late fields with their own risk."
+   }
   }
  },
  "c4-13-p6": {
@@ -1316,6 +2863,23 @@
    "avoid_nearest": "c1-14-p6 Gateway Mud",
    "cycle_max": 0.45,
    "cycle_nearest": "c4-05-p5 Shut It"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "D could collapse into one best answer if the boot loss is always small.",
+   "D": {
+    "pass": true,
+    "reason": "Free the boot and lose time or leave it and walk slower, at each stuck step."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Passing cows add new holes and firm ridges to step on."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A frozen crust with its own tread rule appears in late gateways."
+   }
   }
  },
  "c4-13-p7": {
@@ -1330,6 +2894,23 @@
    "avoid_nearest": "r62 Tractor Pull",
    "cycle_max": 0.434,
    "cycle_nearest": "c4-13-p6 Stuck Boots"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Sowing under the cloud or ahead could collapse into always following the cloud.",
+   "D": {
+    "pass": true,
+    "reason": "Where to sow, mud now or a bet on dry ground, has different outcomes and recurs."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Crows taking seed that stays dry add a new element and consequence."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A split cloud with a hail half appears only later."
+   }
   }
  },
  "c4-13-p8": {
@@ -1344,6 +2925,23 @@
    "avoid_nearest": "r175 Lasso Ranch",
    "cycle_max": 0.503,
    "cycle_nearest": "c4-10-p6 Soft Landing"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "E describes a standing consequence of feeding, not clearly something added later.",
+   "D": {
+    "pass": true,
+    "reason": "Repeated choice of letting a calf drag on or stopping to feed it, with different outcomes."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Sleeping calves become new obstacles in the lane, with their own blocking rule."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A weak calf that must ride and needs warm milk appears late."
+   }
   }
  },
  "c4-14-p1": {
@@ -1358,6 +2956,23 @@
    "avoid_nearest": "g-tanglefoot Tanglefoot",
    "cycle_max": 0.446,
    "cycle_nearest": "c4-05-p8 Four Tins"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "The D choice is a plain greed-or-bank trade that could be called the same move repeated.",
+   "D": {
+    "pass": true,
+    "reason": "Repeated choice of banking now or taking another ring, with different risk and load."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Adds ice cubes that block and a straw that sucks things in."
+   },
+   "L": {
+    "pass": true,
+    "reason": "The giant swirling the glass and moving rings is new late."
+   }
   }
  },
  "c4-14-p2": {
@@ -1372,6 +2987,23 @@
    "avoid_nearest": "r981 Housekeeper",
    "cycle_max": 0.349,
    "cycle_nearest": "c4-10-p1 Faint Chair"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "The action is only tapping the empty stool, so the field's choice of which guest to give up has no stated control.",
+   "D": {
+    "pass": true,
+    "reason": "Names a repeated choice of which real guest to lose, with different costs."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Mirror guests gain a new rule of swapping seats when blocked."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A second mirror is added late."
+   }
   }
  },
  "c4-14-p3": {
@@ -1386,6 +3018,23 @@
    "avoid_nearest": "c1-01-p6 Ring Marks",
    "cycle_max": 0.459,
    "cycle_nearest": "c4-14-p2 Mirror Guests"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Refusing the tip may always be the right answer if tips matter little.",
+   "D": {
+    "pass": true,
+    "reason": "Take the tip and lose the face or refuse and keep it, at each tip."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Guests swapping hats and coats is a new element."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Blank guests ordering, identified only by habits, is new late."
+   }
   }
  },
  "c4-14-p4": {
@@ -1400,6 +3049,23 @@
    "avoid_nearest": "x-coin-pusher Coin Pusher",
    "cycle_max": 0.506,
    "cycle_nearest": "c4-02-p3 Heavy Pockets"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Leaving a coin as a weight may always lose to scoring until late.",
+   "D": {
+    "pass": true,
+    "reason": "Repeated choice of peeling each coin for points or leaving it to hold the floor flat."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Spilled drinks add new flavour effects on the tongue."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Closing teeth that need stacked coins are new late."
+   }
   }
  },
  "c4-14-p5": {
@@ -1414,6 +3080,23 @@
    "avoid_nearest": "p-noisy-neighbours Noisy neighbours",
    "cycle_max": 0.508,
    "cycle_nearest": "c4-06-p3 Whale Shift"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "D: keeping a sound may look like the obvious pick whenever the landlord is not near.",
+   "D": {
+    "pass": true,
+    "reason": "Keep for points or release for cover, per jarred sound, with opposed outcomes."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Echoes add false ripples, a new element."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Your own footsteps becoming jarrable is new late on."
+   }
   }
  },
  "c4-14-p6": {
@@ -1428,6 +3111,23 @@
    "avoid_nearest": "w136 Moon Flip",
    "cycle_max": 0.32,
    "cycle_nearest": "c4-12-p2 Moon Rows"
+  },
+  "rules": {
+   "pass": false,
+   "reason": "E: A darker sky and thinner crescent is only harder visibility, not a new element or rule.",
+   "case_against": "Darkening to a thin crescent only makes the same reading harder, with no new element.",
+   "D": {
+    "pass": true,
+    "reason": "Sip or tilt, with different information and risks."
+   },
+   "E": {
+    "pass": false,
+    "reason": "A darker sky and thinner crescent is only harder visibility, not a new element or rule."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Clouds that hide reflections come late."
+   }
   }
  },
  "c4-14-p7": {
@@ -1442,6 +3142,23 @@
    "avoid_nearest": "w974 Lost Things Museum",
    "cycle_max": 0.51,
    "cycle_nearest": "c4-14-p2 Mirror Guests"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "'Things change hands several times' could be read as merely more moves of the same kind.",
+   "D": {
+    "pass": true,
+    "reason": "Rewind everybody at full cost or one guest cheaply, per lost thing."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Handovers that pass a trail from one guest to another add a new complication."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A guest moving forward in time appears late."
+   }
   }
  },
  "c4-14-p8": {
@@ -1456,6 +3173,23 @@
    "avoid_nearest": "w579 Bottled Sunlight",
    "cycle_max": 0.464,
    "cycle_nearest": "c4-11-p5 Bedroom Lamps"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "D's small notes and touch search may rarely beat one big burn.",
+   "D": {
+    "pass": true,
+    "reason": "Which note to burn trades sight against money, repeatedly."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Bottles that glow only in darkness add a new rule."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Note-eating moths arrive late."
+   }
   }
  },
  "c4-15-p1": {
@@ -1470,6 +3204,23 @@
    "avoid_nearest": "w175 Night Curtain",
    "cycle_max": 0.473,
    "cycle_nearest": "c4-12-p4 Second Noon"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "D's wide or thin slot may have one best answer in most spots.",
+   "D": {
+    "pass": true,
+    "reason": "Slot width trades plank safety against ivy growth, at every cut."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Clouds switching off planks and bending mirrors are new elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Moonlight planks and moths appear only in late lofts."
+   }
   }
  },
  "c4-15-p2": {
@@ -1484,6 +3235,23 @@
    "avoid_nearest": "c1-04-p5 Butter Sculpture",
    "cycle_max": 0.382,
    "cycle_nearest": "c4-15-p1 Sun Planks"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "The melted butter resealing steps follows from the potato that is there at the start.",
+   "D": {
+    "pass": true,
+    "reason": "Deep or shallow cuts, trading your speed and the potato's against slipping."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Butter resetting to seal routes and make slides adds a new rule."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Frozen butter layers that blunt the scoop appear on late roofs."
+   }
   }
  },
  "c4-15-p3": {
@@ -1498,6 +3266,23 @@
    "avoid_nearest": "r103 Water Bomber",
    "cycle_max": 0.442,
    "cycle_nearest": "c4-04-p2 Black Ice"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "The cats could be background that only adds another thing to avoid.",
+   "D": {
+    "pass": true,
+    "reason": "Big slab or small chips, with different effects on fires, pike and melting."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Cats drawn under your next slab by flopping pike are a new element."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Refrozen holes with stuck pike that collapse everything come late."
+   }
   }
  },
  "c4-15-p4": {
@@ -1512,6 +3297,23 @@
    "avoid_nearest": "w28 Ember Ants",
    "cycle_max": 0.402,
    "cycle_nearest": "c4-03-p1 Heavy Shrew"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "E's brittle strings could be read as merely weaker strings.",
+   "D": {
+    "pass": true,
+    "reason": "Short or long droopy strings, each with its own benefit and cost."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Cold that makes old strings shatter with their ants adds a new rule."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A queen ant that pulls chimneys together is new late."
+   }
   }
  },
  "c4-15-p5": {
@@ -1526,6 +3328,23 @@
    "avoid_nearest": "r367 Keeper",
    "cycle_max": 0.512,
    "cycle_nearest": "c4-11-p5 Bedroom Lamps"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "The short path past the eye may simply be the obviously better or worse one, but the field still offers two routes.",
+   "D": {
+    "pass": true,
+    "reason": "Short risky path or long path that refogs sooner, chosen at each wipe."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Kettle refogging and drips opening streaks are new elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Breath-frost that must be scratched instead of wiped is new late on."
+   }
   }
  },
  "c4-15-p6": {
@@ -1540,6 +3359,23 @@
    "avoid_nearest": "c3-13-p1 Drip Home",
    "cycle_max": 0.412,
    "cycle_nearest": "c4-07-p8 Onion House"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Imbalance grows from the first cut, so it may be only more of the same effect.",
+   "D": {
+    "pass": true,
+    "reason": "Cut a wide or narrow strip, trading speed against wasp exposure."
+   },
+   "E": {
+    "pass": true,
+    "reason": "The orange becoming unbalanced and rolling the house adds a rule beyond cutting a path."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Rotten patches appear on late oranges."
+   }
   }
  },
  "c4-15-p7": {
@@ -1554,6 +3390,23 @@
    "avoid_nearest": "p-tablecloth-trick Tablecloth trick",
    "cycle_max": 0.492,
    "cycle_nearest": "c4-04-p8 Mate's Mug"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Running past the biscuits may be right whenever they are still firm.",
+   "D": {
+    "pass": true,
+    "reason": "Short softening route or long lossy route is chosen for each line drawn."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Sugar cubes that drink and then block the spill are a new element."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Wobbling short-legged tables come only late."
+   }
   }
  },
  "c4-15-p8": {
@@ -1568,6 +3421,23 @@
    "avoid_nearest": "w26 Hungry Holes",
    "cycle_max": 0.427,
    "cycle_nearest": "c4-07-p1 Slow Puncture"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "The scabs are a by-product of venting and could be there almost from the first cut.",
+   "D": {
+    "pass": true,
+    "reason": "Cut near the bulge or far off, trading houses saved against luring the spoon."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Filling that bubbles through vents and bakes into scabs adds a new rule."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Late pies have a second crust whose steam lifts streets."
+   }
   }
  },
  "c4-12-p1": {
@@ -1582,6 +3452,23 @@
    "avoid_nearest": "r70 Parade Float",
    "cycle_max": 0.505,
    "cycle_nearest": "c4-09-p6 Quiet Hour"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "L: drifting like paper only restates the lighter weight that builds from the first delivery.",
+   "D": {
+    "pass": true,
+    "reason": "Deliver now and get floatier or keep the weight to smash awnings, repeatedly."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Crosswinds and iron shutters are new elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Collecting outgoing mail for weight is a late task absent at the start."
+   }
   }
  },
  "c4-12-p2": {
@@ -1596,6 +3483,23 @@
    "avoid_nearest": "w245 Moon Castle",
    "cycle_max": 0.515,
    "cycle_nearest": "c4-12-p1 Light Bag"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Posting a full row could be the near-automatic choice early on.",
+   "D": {
+    "pass": true,
+    "reason": "Post a row or keep it as ballast, each time one fills."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Lifting of paper parcels and then tides are new effects."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Parcels falling up into a ceiling stack is new late."
+   }
   }
  },
  "c4-12-p3": {
@@ -1610,6 +3514,23 @@
    "avoid_nearest": "w873 Moon Bounce Mail",
    "cycle_max": 0.522,
    "cycle_nearest": "c4-12-p2 Moon Rows"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "The late paper islands are only the natural result of the holes made from the start.",
+   "D": {
+    "pass": true,
+    "reason": "Which stamp to tear: valuable middle against safe cheap edge."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Sagging flaps and customers whose weight tilts the sheet are new."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Islands hanging by single perforations that swing are not there on the early flat sheet."
+   }
   }
  },
  "c4-12-p4": {
@@ -1624,6 +3545,23 @@
    "avoid_nearest": "w861 Trampoline Town",
    "cycle_max": 0.498,
    "cycle_nearest": "c4-12-p1 Light Bag"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "'Later the moon rises' could be read as just a second copy of the sun.",
+   "D": {
+    "pass": true,
+    "reason": "Per house: serve it for points or keep its roof as a springboard."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Clouds that swallow a bounce and a moon that must never touch the sun are new rules."
+   },
+   "L": {
+    "pass": true,
+    "reason": "The late moon bouncing with the sun was not there at the start."
+   }
   }
  },
  "c4-12-p5": {
@@ -1638,6 +3576,23 @@
    "avoid_nearest": "r471 Mail Train",
    "cycle_max": 0.481,
    "cycle_nearest": "c4-01-p1 Cape Alley"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Big points against a swallowed house may have one best answer until the village thins.",
+   "D": {
+    "pass": true,
+    "reason": "Each shot aims for the hole or a doorstep, with different outcomes."
+   },
+   "E": {
+    "pass": true,
+    "reason": "The slot sucking parcels and growing legs are new behaviours."
+   },
+   "L": {
+    "pass": true,
+    "reason": "A prowling slot you aim away from was not there early."
+   }
   }
  },
  "c4-12-p6": {
@@ -1652,6 +3607,23 @@
    "avoid_nearest": "c3-08-p1 Still Tray",
    "cycle_max": 0.533,
    "cycle_nearest": "c4-10-p3 Bat Out"
+  },
+  "rules": {
+   "pass": false,
+   "reason": "D: The field names a cargo choice but no repeated point during play where it is made.",
+   "case_against": "Parcel or letter is one cargo choice with nothing saying it is made again during the ride to the front door.",
+   "D": {
+    "pass": false,
+    "reason": "The field names a cargo choice but no repeated point during play where it is made."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Dream bones and a chasing cat are new elements made by thuds."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Solid dream creatures are absent from the empty lawn at the start."
+   }
   }
  },
  "c4-12-p7": {
@@ -1666,6 +3638,23 @@
    "avoid_nearest": "r305 Ball Boy",
    "cycle_max": 0.491,
    "cycle_nearest": "c4-01-p1 Cape Alley"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "D's 'hit' could be only a matter of aim or luck, since angle comes from where the counter meets the parcel.",
+   "D": {
+    "pass": true,
+    "reason": "Fierce or gentle shot, repeated, trading points against catching it next round."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Balloon parcels that bounce off the ceiling are a new element, beyond more past shots."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Shots from three days returning together and colliding is not there at the start."
+   }
   }
  },
  "c4-12-p8": {
@@ -1680,6 +3669,23 @@
    "avoid_nearest": "r978 Typesetter",
    "cycle_max": 0.513,
    "cycle_nearest": "c4-12-p1 Light Bag"
+  },
+  "rules": {
+   "pass": true,
+   "reason": "D, E and L pass",
+   "case_against": "Floating and sinking letters exist from the first opening, so late is mostly more crowding.",
+   "D": {
+    "pass": true,
+    "reason": "Open for big points and weight, or post sealed for safe points."
+   },
+   "E": {
+    "pass": true,
+    "reason": "Clinging love letters and weight-copying gossip are new elements."
+   },
+   "L": {
+    "pass": true,
+    "reason": "Stuck-together letters are not there at the start."
+   }
   }
  }
 }
