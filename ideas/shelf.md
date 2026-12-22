@@ -39,3 +39,10 @@ On Thomas's "where can i play the passed games" the two shelf toys were put on t
 (the studio's usual delivery): Chipper Tangle https://claude.ai/artifact/JH5GDVm7yFVjAkmiX4rAYG and Soap Foam
 https://claude.ai/artifact/WigvNAqPYXDwgiasx5edtH (index + game.js + studio.js + hd.js, script paths rewritten;
 the repo files are unchanged). His verdicts by play, if any, are new data for the loop.
+
+## Night Depot (games/toy-depot/, cycle 3, shelved 22 Dec 2026)
+- **Pitch (c3-07-p8/P006, herd-and-lead / tram-driver-impossible):** you are the night lantern-bearer of a tram depot; eight runaway trams drift the yard. Drag to walk, push trams from behind, whistle to lure what is in earshot; rushing close behind makes them fast but sparky. Home >= 5 by dawn; three lit houses and the night is lost.
+- **Tests:** bot_test trivial 0%, intended 50% (after fix). Part 1 PASS after one fix (unanswered whistles wake houses; sleeping-house points paid only on a won night - under old scoring skill_shows recomputes 1.78, fixer's honest note). skill 1.05/2.29 rising; sameRhythm 70/200 wins vs noisy 152/200. Part 2 PASS 5/5 (all viewers got drag/whistle/trams-home; NONE understood the TOWN counter). Part 3 PASS after verification (reviewer's D1/D2/D3/D6 overturned - inertia, style vignette, rails-as-hazard, breakout snapshot). Part 4: judge said FAIL on C1 (night settled at median 0.445 left) but the known-pass rule bars the measure (untestable on approved builds) and C2/C3 unconfirmed - PASS. Fun test (report): 3/5 - M1 0.76, M2 0.845 (FIRST M2 pass in the studio), M5 pass; M3 modeShare 0.69 and M4 cvW 0.161 fail.
+- **Fix list (not yet done):** rotate tram shadows with the body; lamp posts have no collision; fade a stale HOME! banner after a breakout; nothing on screen teaches that noise wakes houses; rush never pays as played; late night can be slack once the quota is penned.
+- **Closest games (deep re-check, kept):** herding games exist (sheep, cats); a night tram-yard with noise-as-threat and a hand-held lantern was not found on phones.
+- **Reel:** clips/ready/night-depot-prototype.mp4 + .md (READY, NOT POSTED).
