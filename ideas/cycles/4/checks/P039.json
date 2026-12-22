@@ -1,0 +1,79 @@
+{
+ "id": "P039",
+ "name": "Combed Sea",
+ "descriptions": {
+  "premise": "battleships where you comb the sea so hidden ships crash into each other",
+  "rule": "drag the water to stretch it; it springs back carrying hidden ships; collide them",
+  "genre": "physics puzzle / hidden-object naval game"
+ },
+ "searches": [
+  "battleship game drag the water move hidden ships to crash into each other comb waves puzzle",
+  "game pull the sea surface like fabric spring back hidden ships collide physics",
+  "game comb the water with your finger hidden ships battleship ram them together mobile",
+  "itch.io reverse battleship push the ocean to collide invisible ships jam game",
+  "Steam naval puzzle drag waves to move hidden fleet make ships crash, Battleship twist sonar",
+  "Google Play App Store make ships collide by swiping waves game",
+  "Poki CrazyGames crash boats into each other drag the water puzzle",
+  "Ludum Dare game stretch the sea rubber band water launches hidden boats",
+  "App Store Poki \"drag to make waves\" ships hidden fog collide game",
+  "YouTube game make battleships crash by moving the ocean puzzle gameplay",
+  "Flashpoint flash game move hidden ships with waves collide battleship variant"
+ ],
+ "closest": [
+  {
+   "name": "Shipping Shock",
+   "link": "https://lvl3mage.itch.io/shipping-shock",
+   "core_rule": "Play the ocean: click and drag currents and use sea monsters to destroy cargo ships before they reach port.",
+   "look": "Hand-drawn 2D top-down.",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Tide Shift",
+   "link": "https://apps.apple.com/us/app/id6768507951",
+   "core_rule": "Drag up and down to raise and lower the tide so a boat avoids storms, mines and caves.",
+   "look": "Not described on the store page.",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Bumpy Boats",
+   "link": "https://oscartulkens.itch.io/bumpy-boats",
+   "core_rule": "Bump enemy boats away with your own boat and survive.",
+   "look": "Water shaders; not otherwise described.",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Moving the ocean by dragging in order to wreck ships exists (Shipping Shock). It steers visible ships with currents toward monsters, though; no hit had hidden ships, a spring-back drag, or colliding two ships you have only located by feel.",
+ "label": "nothing found",
+ "verdict": "keep",
+ "closest_game": {
+  "name": "Shipping Shock",
+  "link": "https://lvl3mage.itch.io/shipping-shock",
+  "how_ours_differs": "Ships are hidden, the water stretches and snaps back, and the trade-off is feeling where ships are against losing track of them by pulling hard."
+ },
+ "games_found": [
+  {
+   "name": "Shipping Shock",
+   "link": "https://lvl3mage.itch.io/shipping-shock",
+   "one_line_rule": "Drag ocean currents and use monsters to sink cargo ships."
+  },
+  {
+   "name": "Tide Shift",
+   "link": "https://apps.apple.com/us/app/id6768507951",
+   "one_line_rule": "Raise and lower the tide to keep a boat safe."
+  },
+  {
+   "name": "Bumpy Boats",
+   "link": "https://oscartulkens.itch.io/bumpy-boats",
+   "one_line_rule": "Bump enemy boats away and survive."
+  },
+  {
+   "name": "Bumper Bergs",
+   "link": "https://coloredasterisk.itch.io/bumper-bergs",
+   "one_line_rule": "Tap to move an iceberg and sink ships."
+  }
+ ],
+ "notes": "Searched with several wordings; no same-rule game appeared. No search-budget shortfall."
+}

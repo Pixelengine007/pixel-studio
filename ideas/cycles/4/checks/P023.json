@@ -1,0 +1,84 @@
+{
+ "id": "P023",
+ "name": "Twelve Pushes",
+ "descriptions": {
+  "premise": "A cashier with a dying belt pedal must bring all the shopping to their hands in twelve pushes",
+  "rule": "Hold to run the belt, release to coast; limited number of pushes; items topple",
+  "genre": "Momentum-control physics puzzle arcade"
+ },
+ "searches": [
+  "game supermarket checkout conveyor belt hold to move belt, limited number of pushes, items topple",
+  "conveyor belt game hold to move release to coast, stop items at your hands, itch.io cashier",
+  "cashier conveyor belt physics game don't let groceries fall over, stop belt momentum",
+  "Ludum Dare supermarket checkout conveyor belt pedal game",
+  "Steam checkout simulator conveyor pedal groceries topple game cashier physics",
+  "game control conveyor belt start and stop so fragile items don't fall, one button grocery stacking momentum",
+  "Poki CrazyGames conveyor belt checkout game tap hold to run belt items fall off",
+  "youtube conveyor belt cashier game pedal limited pushes puzzle",
+  "Global Game Jam checkout conveyor belt game groceries slide momentum cashier",
+  "App Store Google Play checkout belt game hold to move groceries don't topple the bottle",
+  "flash game Flashpoint supermarket conveyor belt stop items fall cashier"
+ ],
+ "closest": [
+  {
+   "name": "Checkout Champion",
+   "link": "https://jmfcomo.itch.io/checkout-champion",
+   "core_rule": "The belt feeds groceries constantly; you pack them all into a crate.",
+   "look": "Not described.",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Belt Rush (LD53)",
+   "link": "https://ludum-dare.foon.uk/games/53/366566",
+   "core_rule": "Send packages down the belt of matching colour as belts swap and speed up.",
+   "look": "Chalky pastel children's-book style.",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Conveyor Belt! (iOS, could not be opened)",
+   "link": "https://apps.apple.com/us/app/conveyor-belt/id1482015144",
+   "core_rule": "Unknown: page not read.",
+   "look": "Unknown.",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Checkout and conveyor games are very common, and a phone app named Conveyor Belt! turns up repeatedly for these queries; its rule could not be read, so it cannot be ruled out. No search result showed a belt you drive with coasting under a fixed push budget.",
+ "label": "nothing found",
+ "verdict": "keep",
+ "closest_game": {
+  "name": "Checkout Champion",
+  "link": "https://jmfcomo.itch.io/checkout-champion",
+  "how_ours_differs": "You control the belt itself, with momentum and only twelve pushes, instead of packing what an automatic belt delivers."
+ },
+ "games_found": [
+  {
+   "name": "Checkout Champion",
+   "link": "https://jmfcomo.itch.io/checkout-champion",
+   "one_line_rule": "Bag everything the belt brings."
+  },
+  {
+   "name": "Belt Rush",
+   "link": "https://ludum-dare.foon.uk/games/53/366566",
+   "one_line_rule": "Sort packages to colour belts."
+  },
+  {
+   "name": "Conveyor Belt! (not read)",
+   "link": "https://apps.apple.com/us/app/conveyor-belt/id1482015144",
+   "one_line_rule": "Unknown."
+  },
+  {
+   "name": "Conveyor Line Chaos (not opened)",
+   "link": "https://jaredscode.itch.io/conveyor-line-chaos",
+   "one_line_rule": "Conveyor-line game (from title only)."
+  },
+  {
+   "name": "Checkout Cashier Simulator (not opened)",
+   "link": "https://store.steampowered.com/app/2969140/Checkout_Cashier_Simulator/",
+   "one_line_rule": "Cashier simulator (from title only)."
+  }
+ ],
+ "shortfall": "Search budget did not run dry. The Conveyor Belt! App Store page was tried twice and both calls were interrupted by restarts (possibly waiting on permission), so it was skipped and only two close results were actually read. Its rule and look are unchecked."
+}

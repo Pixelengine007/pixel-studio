@@ -1,0 +1,82 @@
+{
+ "id": "P036",
+ "name": "Black Ice",
+ "descriptions": {
+  "premise": "Hosing fish muck off a winter ferry/fishing deck where the water freezes",
+  "rule": "Aim a hose to push dirt into drains; every wet tile turns to ice that affects what crosses it",
+  "genre": "top-down cleaning puzzle-arcade with a self-made hazard"
+ },
+ "searches": [
+  "hose ice game water freezes behind you push dirt to drains winter deck cleaning game",
+  "game spraying water that turns to ice slippery floor cleaning puzzle itch.io",
+  "fishing boat deck hose down fish guts game freezing ice passengers slip",
+  "Viscera Cleanup style hose water freezing game \"ice\" deck scrubbing Steam fishmonger ship cleaning",
+  "Global Game Jam ship deck cleaning water turns to ice hose game",
+  "Ludum Dare water freezes into ice trail behind you cleaning game slippery crowd",
+  "\"ice\" \"hose\" puzzle game push mud to drain without trapping yourself frozen path App Store",
+  "PowerWash style mobile game freezing cold water ice hazard people slip itch.io mop wet floor customers slip",
+  "\"ice trail\" game you leave ice behind while cleaning, avoid slipping puzzle mop freezes \"freezes behind you\"",
+  "Poki CrazyGames hose water clean deck boat game winter ice slide crates passengers"
+ ],
+ "closest": [
+  {
+   "name": "!CAUTION! WET FLOOR",
+   "link": "https://neltile.itch.io/caution-wet-floor",
+   "core_rule": "Wash a floor against the clock; wet spots make travellers slip, so place a wet-floor sign or sponge them up.",
+   "look": "2D, cute and cosy",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Clueless Customers",
+   "link": "https://wickedvision.itch.io/clueless-customers",
+   "core_rule": "Clean up leaks in a mall with signs, buckets and towels so customers do not slip.",
+   "look": "Page text gives no visual description",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "When the Mud Came",
+   "link": "https://brazenbraden.itch.io/when-the-mud-came",
+   "core_rule": "First-person power-washing of mud off a town, spending earnings on gear.",
+   "look": "3D first-person, muddy town",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "The nearest thing is wet-floor games where your own cleaning endangers passers-by (!CAUTION! WET FLOOR, Clueless Customers), plus the many power-washing games. A player could call this 'wet floor management on ice'. None of the found pages has water from your own hose freezing into lasting ice, or pushing muck to drains under that cost.",
+ "label": "nothing found",
+ "verdict": "keep",
+ "closest_game": {
+  "name": "!CAUTION! WET FLOOR",
+  "link": "https://neltile.itch.io/caution-wet-floor",
+  "how_ours_differs": "Ours aims a jet that pushes muck to drains and leaves permanent ice that changes routes and how people and crates move; theirs is walking around washing and marking wet spots."
+ },
+ "games_found": [
+  {
+   "name": "!CAUTION! WET FLOOR",
+   "link": "https://neltile.itch.io/caution-wet-floor",
+   "one_line_rule": "Wash the floor and keep travellers from slipping."
+  },
+  {
+   "name": "Clueless Customers",
+   "link": "https://wickedvision.itch.io/clueless-customers",
+   "one_line_rule": "Manage leaks so mall customers do not slip."
+  },
+  {
+   "name": "When the Mud Came",
+   "link": "https://brazenbraden.itch.io/when-the-mud-came",
+   "one_line_rule": "Power-wash mud for money and upgrades."
+  },
+  {
+   "name": "Hose Em Down",
+   "link": "https://maiden-magnificent.itch.io/hose-em-down",
+   "one_line_rule": "Wash a filthy museum with a soapy hose."
+  },
+  {
+   "name": "Frozen Garden",
+   "link": "https://bengad.itch.io/frozen-garden",
+   "one_line_rule": "Sokoban-style: melt ice cubes to water flowers."
+  }
+ ]
+}

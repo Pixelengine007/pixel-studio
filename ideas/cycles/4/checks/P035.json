@@ -1,0 +1,88 @@
+{
+ "id": "P035",
+ "name": "Short Cable",
+ "descriptions": {
+  "premise": "Night-shift polishing of a dark shop with a wild floor machine on a cable that is too short",
+  "rule": "Machine swings side to side, release to glide; cable length is spent going round shelves; replug at a second socket",
+  "genre": "one-touch timing / route-planning cleaning game"
+ },
+ "searches": [
+  "floor polisher game swinging cable too short puzzle cleaning shop at night",
+  "game where your power cord limits how far you can clean, plug into another socket, vacuum cable puzzle game",
+  "itch.io floor buffer game polisher swing momentum release to glide",
+  "\"floor polisher\" game Steam OR CrazyGames OR Poki polish the floor arcade spinning buffer",
+  "Ludum Dare \"cable\" too short vacuum cleaner game plug socket",
+  "Google Play vacuum cleaner cord puzzle game cable wraps around furniture unplug replug",
+  "floor buffer physics game swings side to side, release to glide, janitor night shift mall polish shine",
+  "janitor polish supermarket floor before opening game pallets block aisle itch.io janitor cord",
+  "Flashpoint flash game vacuum cleaner cord limited length housework game",
+  "swinging appliance game tap to release floor cleaning mobile \"cord\" limited rope length coverage puzzle Google Play mop robot on a leash",
+  "YouTube game jam vacuum cleaner cord too short puzzle gameplay plug into outlets house"
+ ],
+ "closest": [
+  {
+   "name": "SUCC (Mini Jam 82)",
+   "link": "https://can217.itch.io/succ",
+   "core_rule": "Vacuum the dust in a room; the vacuum only works plugged in, the cord is short, so you move the plug between outlets. Steered with turn and forward/back keys.",
+   "look": "Page text gives no visual description",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "B.E.L. A.I.R.",
+   "link": "https://studio313.itch.io/bel-air",
+   "core_rule": "Autonomous 1950s vacuum cleans rooms and replugs into new outlets to extend reach, within a short time limit on replugging.",
+   "look": "Cute, minimal, retro, top-down with 3D elements",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Vacuum Cable",
+   "link": "https://apps.apple.com/us/app/vacuum-cable/id6443503789",
+   "core_rule": "Vacuum a messy house without snagging the cable; earn money to extend it.",
+   "look": "Not described in page text (screenshots not seen)",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Cleaning on a short cord with replugging into other sockets is already a small genre: SUCC, B.E.L. A.I.R. and the phone app Vacuum Cable. A player would recognise the cable routing and the second socket at once. What none of the opened pages shows is the swing-and-release glide control, the dark shop with shine, or staff pallets that close the way back.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {
+  "name": "SUCC",
+  "link": "https://can217.itch.io/succ",
+  "how_ours_differs": "Ours is a one-button swing-and-release glide with a polish-quality trade-off, pallets closing aisles and lights going out on replug; SUCC is free tank-style steering where you carry the plug between outlets."
+ },
+ "games_found": [
+  {
+   "name": "SUCC",
+   "link": "https://can217.itch.io/succ",
+   "one_line_rule": "Vacuum dust with a short cord, moving the plug between outlets."
+  },
+  {
+   "name": "B.E.L. A.I.R.",
+   "link": "https://studio313.itch.io/bel-air",
+   "one_line_rule": "Robot-style vacuum replugs into new outlets to extend reach."
+  },
+  {
+   "name": "Vacuum Cable",
+   "link": "https://apps.apple.com/us/app/vacuum-cable/id6443503789",
+   "one_line_rule": "Vacuum without snagging the cable; buy a longer one."
+  },
+  {
+   "name": "SocketTear",
+   "link": "https://xdevily.itch.io/sockettear",
+   "one_line_rule": "First-person puzzle: route a cable to an awkwardly placed socket."
+  },
+  {
+   "name": "Extend that cord (LD39)",
+   "link": "https://zirrrus.itch.io/extend-that-cord",
+   "one_line_rule": "2D puzzle about making cable connections; page does not state the rule."
+  },
+  {
+   "name": "Aisle Maintenance",
+   "link": "https://dudikik.itch.io/aisle-maintenance",
+   "one_line_rule": "First-person horror mopping of stains in an empty supermarket; no cable."
+  }
+ ]
+}

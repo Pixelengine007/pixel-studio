@@ -1,0 +1,87 @@
+{
+ "id": "P037",
+ "name": "Soft Landing",
+ "descriptions": {
+  "premise": "Catching things that fall down a laundry chute in a cart of dirty sheets",
+  "rule": "Slide a catcher under three chutes; the pile of caught laundry cushions later breakables; dump it to make room",
+  "genre": "catch-the-falling-objects arcade with load management"
+ },
+ "searches": [
+  "catch falling objects in laundry cart game laundry chute arcade soft landing sheets",
+  "catch game where caught items pile up and cushion fragile falling objects, dump the basket to make room",
+  "itch.io laundry chute game jam catch dirty laundry cart three chutes",
+  "game catch falling patients or vases in a cart of laundry, soft pile prevents breaking, chute",
+  "Poki CrazyGames laundry catch game cart under chute fragile items",
+  "YouTube laundry chute game catch falling items hospital basket pile gets soft breakables",
+  "\"laundry\" game \"catch\" falling baby OR cat OR vase pile of clothes cushions the fall game jam \"soft landing\"",
+  "Steam \"Soft Landing\" game catch falling things pile of pillows cushion arcade",
+  "Ludum Dare game catch falling eggs cushions stack in cart, empty cart at side to keep soft",
+  "App Store Google Play laundry chute catch game"
+ ],
+ "closest": [
+  {
+   "name": "Laundry Lunacy",
+   "link": "https://peternatewood.itch.io/laundry-lunacy",
+   "core_rule": "Washing machines fling clothes out; catch them in a physics basket and get them back into a washer before time runs out.",
+   "look": "Page text gives no visual description",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Baby Splat",
+   "link": "https://sky-katchr.itch.io/baby-splat",
+   "core_rule": "Catch babies thrown from a burning building before they hit the ground.",
+   "look": "Cute cartoon 3D, unfinished background",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Catch",
+   "link": "https://wiredlamb.itch.io/catch",
+   "core_rule": "Catch falling objects with mouse or touch to collect them; unlock tools.",
+   "look": "Tagged retro, lo-fi, surreal",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Moving a container under falling things is one of the oldest games there is, and catching laundry or fragile falling beings has been done (Laundry Lunacy, Baby Splat). At a glance players will read it as a catch game. No found game makes the caught load itself the cushion that decides whether the next fragile thing survives.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {
+  "name": "Laundry Lunacy",
+  "link": "https://peternatewood.itch.io/laundry-lunacy",
+  "how_ours_differs": "Ours adds pile depth as a resource: keep it to cushion breakables or tip it out for room, with wet sheets flattening it. Laundry Lunacy is catch-and-deliver against a timer."
+ },
+ "games_found": [
+  {
+   "name": "Laundry Lunacy",
+   "link": "https://peternatewood.itch.io/laundry-lunacy",
+   "one_line_rule": "Catch flung clothes in a basket and return them to a washer."
+  },
+  {
+   "name": "Baby Splat",
+   "link": "https://sky-katchr.itch.io/baby-splat",
+   "one_line_rule": "Catch babies falling from a burning building."
+  },
+  {
+   "name": "Catch",
+   "link": "https://wiredlamb.itch.io/catch",
+   "one_line_rule": "Catch falling objects to rebuild collections."
+  },
+  {
+   "name": "Laundry Trouble",
+   "link": "https://misato.itch.io/laundry-trouble",
+   "one_line_rule": "Collect same-colour clothes and load the washer."
+  },
+  {
+   "name": "Save the Laundry",
+   "link": "https://skotta.itch.io/save-the-laundry",
+   "one_line_rule": "Jump to grab laundry off the line before a storm."
+  },
+  {
+   "name": "Balcony Rescue (seen in search only; page failed to open)",
+   "link": "https://app.cinevva.com/arcade/balcony-rescue",
+   "one_line_rule": "Rule not verified."
+  }
+ ]
+}

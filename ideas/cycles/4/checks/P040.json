@@ -1,0 +1,84 @@
+{
+ "id": "P040",
+ "name": "One Lungful",
+ "descriptions": {
+  "premise": "cashier must make a shop announcement on one breath",
+  "rule": "hold to speak, release to pause; fit words between noises before breath runs out",
+  "genre": "one-button timing / stamina comedy game"
+ },
+ "searches": [
+  "hold to speak release to breathe game announcement one breath microphone supermarket",
+  "itch.io supermarket PA announcement game hold button to talk breath meter noise interruptions",
+  "\"one breath\" game hold button to talk don't run out of breath announcer",
+  "Steam supermarket announcement game cashier intercom comedy speak between noises",
+  "game announcer must finish sentence before running out of breath hold spacebar words itch.io jam \"one breath\"",
+  "game speak between the noises: hold to talk, stop when baby cries or truck passes, words lost if drowned out",
+  "Google Play App Store announcement game hold to talk lung meter store announcer",
+  "Ludum Dare \"announcement\" game breath meter intercom \"lost child\" speak",
+  "Poki CrazyGames YouTube breath game hold to talk release to inhale say the whole sentence",
+  "game hold mouse to recite speech, breath runs out, release to inhale, pause during loud noises so audience hears you",
+  "itch.io PA system game read announcement over intercom hold to talk shoppers misunderstand missing words",
+  "Global Game Jam game out of breath speaking choose which words to skip message understood",
+  "Flashpoint flash game hold to talk breath meter speech run out of air comedy",
+  "game where you give a speech and must breathe between words, stamina bar for talking, timing interruptions comedy",
+  "Steam \"announcement\" simulator supermarket PA microphone comedy game",
+  "\"Breather Speaker\" itch.io game speech breathe rule"
+ ],
+ "closest": [
+  {
+   "name": "Keep It Short",
+   "link": "https://jckelly.itch.io/keep-it-short",
+   "core_rule": "Give a speech in first person, toggling the microphone and choosing lines while keeping angry guests from stealing it.",
+   "look": "3D first-person, dark and funny.",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Hold Your Breath",
+   "link": "https://tinytouchtales.itch.io/hold-your-breath",
+   "core_rule": "One button: click and hold to hold your breath while playing.",
+   "look": "Not described in text.",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "A Game About Breathing",
+   "link": "https://thecodeotter.itch.io/a-game-about-breathing",
+   "core_rule": "Switch between inhaling and exhaling with Space to keep the breath bar in range.",
+   "look": "2D vector.",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Holding one button to manage breath, and delivering a speech against interruptions, both exist separately. Breather Speaker (itch.io), judged by its title only, may combine breathing and speaking; its page could not be read, so this is an open risk.",
+ "label": "nothing found",
+ "verdict": "keep",
+ "closest_game": {
+  "name": "Keep It Short",
+  "link": "https://jckelly.itch.io/keep-it-short",
+  "how_ours_differs": "Ours is one button of breath against timed noises, with a choice of which words to drop; Keep It Short is about moving away from guests and picking dialogue."
+ },
+ "games_found": [
+  {
+   "name": "Keep It Short",
+   "link": "https://jckelly.itch.io/keep-it-short",
+   "one_line_rule": "Finish a speech while dodging guests who grab the microphone."
+  },
+  {
+   "name": "Breather Speaker",
+   "link": "https://stevopineapple.itch.io/breather-speaker",
+   "one_line_rule": "Rule not read (title suggests speaking and breathing)."
+  },
+  {
+   "name": "Hold Your Breath",
+   "link": "https://tinytouchtales.itch.io/hold-your-breath",
+   "one_line_rule": "Hold the mouse to hold your breath."
+  },
+  {
+   "name": "A Game About Breathing",
+   "link": "https://thecodeotter.itch.io/a-game-about-breathing",
+   "one_line_rule": "Alternate inhale and exhale."
+  }
+ ],
+ "notes": "FLAG: Breather Speaker not checked. Its page redirects to https://wetlandsheepfarm.itch.io/breather-speaker and both fetches of that address ended without a recorded result (session interrupted), so it was skipped. Open it before building. No search-budget shortfall."
+}

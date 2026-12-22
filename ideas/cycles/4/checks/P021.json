@@ -1,0 +1,89 @@
+{
+ "id": "P021",
+ "name": "Middle Rope",
+ "descriptions": {
+  "premise": "You are the rope in a tug-of-war and dunk both teams",
+  "rule": "Drag the rope's middle so one end goes tight and the other slack; topple or save each team",
+  "genre": "Physics balance / comedy timing arcade"
+ },
+ "searches": [
+  "game you play as the rope in a tug of war, balance both teams",
+  "itch.io you are the rope tug of war game jam",
+  "Ludum Dare \"you are the rope\" game",
+  "tug of war trolling game slacken rope to make both teams fall in mud, physics mobile game",
+  "Global Game Jam play as the rope pulled by two teams, keep the balance",
+  "Steam game control the rope in tug of war, make pullers fall over by going slack",
+  "tug of war reverse game Poki CrazyGames drag the rope middle to balance teams",
+  "youtube game \"I am the rope\" tug of war gameplay",
+  "App Store Google Play game tug of war let go to make them fall comedy rope tension",
+  "itch.io game \"tug of war\" \"you are the rope\" balance don't let either side win",
+  "game play as a dog's rope toy or the rope itself, two sides pulling, you control slack and tension"
+ ],
+ "closest": [
+  {
+   "name": "Dog Always Wins",
+   "link": "https://scawtie.itch.io/dog-always-wins",
+   "core_rule": "One button: you are one side against a dog; hold to grip, let go as it yanks so it flies back, regrab before it lands.",
+   "look": "Tagged cute and funny; page does not describe visuals.",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Tug Of War (Archie_Arch, Juice Jam)",
+   "link": "https://itch.io/jam/gdb-juice-jam/rate/1349938",
+   "core_rule": "You are one side; press keys to keep pulling, the required key changes.",
+   "look": "Minimal, small jiggling figures.",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Tug (harbingersmark)",
+   "link": "https://harbingersmark.itch.io/tug",
+   "core_rule": "Two players place units with abilities on a rope; pull it to your side.",
+   "look": "Not described.",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Releasing tension so the puller falls over is already the joke and the timing skill of Dog Always Wins, and tug-of-war games are very common. There, though, you are one of the pullers against one opponent; none found lets you be the rope between two sides, choose which side goes slack, or wait to dunk both.",
+ "label": "nothing found",
+ "verdict": "keep",
+ "closest_game": {
+  "name": "Dog Always Wins",
+  "link": "https://scawtie.itch.io/dog-always-wins",
+  "how_ours_differs": "You are the rope, not a puller: you shift your middle to trade tension between two teams (later three) and aim to make both fall at once."
+ },
+ "games_found": [
+  {
+   "name": "Dog Always Wins",
+   "link": "https://scawtie.itch.io/dog-always-wins",
+   "one_line_rule": "Let go at the right moment in a tug-of-war with a dog."
+  },
+  {
+   "name": "Tug Of War (Archie_Arch)",
+   "link": "https://itch.io/jam/gdb-juice-jam/rate/1349938",
+   "one_line_rule": "Key-press pulling contest."
+  },
+  {
+   "name": "Tug (harbingersmark)",
+   "link": "https://harbingersmark.itch.io/tug",
+   "one_line_rule": "Place units on a rope and out-pull the opponent."
+  },
+  {
+   "name": "Tug of War (Dev_Usas, GMTK 2021)",
+   "link": "https://itch.io/jam/gmtk-2021/rate/1080415",
+   "one_line_rule": "Turn-based team tactics tug-of-war."
+  },
+  {
+   "name": "Nice Haul",
+   "link": "https://nicegeargames.itch.io/nice-haul",
+   "one_line_rule": "Duck tug-of-war platformer; head stomps earn pulls."
+  },
+  {
+   "name": "Doggy Tug-of-war (not opened)",
+   "link": "https://2bam.itch.io/doggy-tug-of-war",
+   "one_line_rule": "Tug-of-war with a dog, alt-controller entry (from title only)."
+  }
+ ],
+ "shortfall": "Search budget did not run dry. Site searches were general web searches naming the site; no dedicated Flashpoint query was run. Doggy Tug-of-war and the itch page gulzar.itch.io/tug-o-war (redirects) were not opened."
+}

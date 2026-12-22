@@ -1,0 +1,81 @@
+{
+ "id": "P038",
+ "name": "Blank Regulars",
+ "descriptions": {
+  "premise": "bartender whose tips erase regulars' faces and who must still serve the right person",
+  "rule": "match an order slip face to a guest and serve; taking a tip removes that face, so later you rely on clothes and habits",
+  "genre": "memory / find-the-customer serving game"
+ },
+ "searches": [
+  "game where taking a tip erases a customer's face, remember who ordered the drink bartender",
+  "bartender memory game match face on order slip to guest serve drink faceless customers",
+  "itch.io faceless customers bar game memory \"forget faces\" bartender jam",
+  "Steam game every coin you take you lose memory of faces serve regulars",
+  "game bartender tips make customers lose their faces, identify faceless regulars by habits",
+  "game identify faceless people by clothes and mannerisms serve correct person \"no faces\" deduction game",
+  "Google Play bartender game remember faces serve the right customer tip jar",
+  "Ludum Dare OR \"Global Game Jam\" game money costs your memory of customers faces shop",
+  "Poki CrazyGames find the customer who ordered face memory bar serve drinks game",
+  "YouTube indie game \"their faces disappear\" bartender customers memory horror tip",
+  "itch.io game \"faceless\" customers serve drinks remember them by their hats and habits",
+  "game prosopagnosia bartender recognise regulars without faces",
+  "Flashpoint flash game bartender remember customer face tip"
+ ],
+ "closest": [
+  {
+   "name": "Familiar Faces (Lumosity)",
+   "link": "https://help.lumosity.com/hc/en-us/articles/360042552554-Familiar-Faces-instructions",
+   "core_rule": "Remember returning customers' names and drag each order to whoever ordered it; correct answers earn tips.",
+   "look": "Not described on the instructions page; screenshots not seen.",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Face Value",
+   "link": "https://goofanader.itch.io/face-value",
+   "core_rule": "Pick replies to customers and drag masks onto a scanner to ring them up while keeping your own friendly mask.",
+   "look": "2D pixel art, cyberpunk (page tags).",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Don't Forget My Order",
+   "link": "https://scorbvnny.itch.io/dont-forget-my-order",
+   "core_rule": "Seat customers, remember each order, cook it and take it to them before they lose patience.",
+   "look": "Cute cat cafe, textless.",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Remembering which regular ordered what and delivering it for tips is an established memory game (Familiar Faces), and serve-the-remembered-customer games are common. But in none of those read does taking money destroy the information you need, or force a switch from faces to clothes and habits.",
+ "label": "same premise, different core rule",
+ "verdict": "keep",
+ "closest_game": {
+  "name": "Familiar Faces (Lumosity)",
+  "link": "https://help.lumosity.com/hc/en-us/articles/360042552554-Familiar-Faces-instructions",
+  "how_ours_differs": "Tips are a choice with a price: each one erases that guest's face, so you then identify them by clothes and habits. In Familiar Faces tips are just score and you recall names."
+ },
+ "games_found": [
+  {
+   "name": "Familiar Faces",
+   "link": "https://help.lumosity.com/hc/en-us/articles/360042552554-Familiar-Faces-instructions",
+   "one_line_rule": "Recall customers' names and give each their order for tips."
+  },
+  {
+   "name": "Face Value",
+   "link": "https://goofanader.itch.io/face-value",
+   "one_line_rule": "Answer customers and scan masks to check them out."
+  },
+  {
+   "name": "Don't Forget My Order",
+   "link": "https://scorbvnny.itch.io/dont-forget-my-order",
+   "one_line_rule": "Seat, remember orders and serve in a cat cafe."
+  },
+  {
+   "name": "Strange Cafe (demo)",
+   "link": "https://gracklins.itch.io/strange-cafe-demo",
+   "one_line_rule": "Serve strange customers in strange places; page gives no recognition rule."
+  }
+ ],
+ "notes": "No search hit showed a game where payment erases faces. The general search tool was used with site names in the queries; itch.io forum-post hits without titles were not opened. No search-budget shortfall."
+}

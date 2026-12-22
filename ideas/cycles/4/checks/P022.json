@@ -1,0 +1,85 @@
+{
+ "id": "P022",
+ "name": "Black Ice",
+ "descriptions": {
+  "premise": "A window cleaner's rinse water freezes on the pavement where their customers walk",
+  "rule": "Tilt the sill to send water left or right; choose which side builds up ice",
+  "genre": "Choice-of-side hazard management arcade"
+ },
+ "searches": [
+  "game wash windows water freezes on pavement pedestrians slip, tilt water left or right",
+  "game window cleaner water turns to ice customers slip itch.io",
+  "Ludum Dare game window washer drips freeze icicles pedestrians slide",
+  "game pour water to make ice on sidewalk so people slide to shops, salt, winter street puzzle",
+  "Global Game Jam ice sidewalk game postman slips, you create the ice",
+  "window cleaning arcade game ladder dirty water falls on people below, Poki CrazyGames Google Play",
+  "game you are a window cleaner and your dripping water ice makes people slip chaos",
+  "Flashpoint flash game window cleaner drips people slip on ice",
+  "itch.io window washer game water freezes slippery street winter jam",
+  "Steam game make the pavement icy so passersby slide, winter chaos puzzle water freezes",
+  "App Store game tilt to pour water that freezes, people slip on ice outside shops",
+  "YouTube indie game window cleaner icy street icicles fall gameplay"
+ ],
+ "closest": [
+  {
+   "name": "Clean Fall",
+   "link": "https://apps.apple.com/us/app/clean-fall/id1614241733",
+   "core_rule": "Hold to clean a skyscraper window, release to drop, avoid obstacles.",
+   "look": "Not described in the page text (screenshots only).",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Slycicle",
+   "link": "https://slavturtle.itch.io/slycicle",
+   "core_rule": "Place short ice slides to get your slime through platform levels.",
+   "look": "Low-resolution pixel art.",
+   "same_rule": false,
+   "same_look": false
+  },
+  {
+   "name": "Sleet Slip",
+   "link": "https://matthewwojtechko.itch.io/sleet-slip",
+   "core_rule": "Move the mouse to dodge icicles.",
+   "look": "Clip-art background.",
+   "same_rule": false,
+   "same_look": false
+  }
+ ],
+ "case_against": "Window-cleaning games are plentiful and ice that you make yourself (Slycicle) exists. None found joins the two: nothing where your own waste water becomes a lasting street hazard that you steer between two sides and later must stand a ladder on.",
+ "label": "nothing found",
+ "verdict": "keep",
+ "closest_game": {
+  "name": "Clean Fall",
+  "link": "https://apps.apple.com/us/app/clean-fall/id1614241733",
+  "how_ours_differs": "Ours is about where the runoff goes: each wash permanently changes the pavement and endangers walkers and yourself. Clean Fall is timed cleaning while descending."
+ },
+ "games_found": [
+  {
+   "name": "Clean Fall",
+   "link": "https://apps.apple.com/us/app/clean-fall/id1614241733",
+   "one_line_rule": "Hold to clean, release to fall."
+  },
+  {
+   "name": "Slycicle",
+   "link": "https://slavturtle.itch.io/slycicle",
+   "one_line_rule": "Place ice slides to cross levels."
+  },
+  {
+   "name": "Sleet Slip",
+   "link": "https://matthewwojtechko.itch.io/sleet-slip",
+   "one_line_rule": "Dodge icicles."
+  },
+  {
+   "name": "Window wiping (not opened)",
+   "link": "https://bdstudios.itch.io/window-wiping",
+   "one_line_rule": "Window-wiping game (from title only)."
+  },
+  {
+   "name": "Window Washing (not opened)",
+   "link": "https://cyt0chrome.itch.io/window-washing",
+   "one_line_rule": "Window-washing game (from title only)."
+  }
+ ],
+ "shortfall": "Search budget did not run dry. Site searches were general web searches naming the site."
+}
