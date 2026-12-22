@@ -1,0 +1,1685 @@
+{
+ "c4-01-p1": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.66 (r541 Pinsetter)",
+   "avoid_max": 0.66,
+   "avoid_nearest": "r541 Pinsetter"
+  }
+ },
+ "c4-01-p2": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.531 (r343 Runaway Balloon)",
+   "avoid_max": 0.531,
+   "avoid_nearest": "r343 Runaway Balloon",
+   "cycle_max": 0.512,
+   "cycle_nearest": "c4-01-p1 Cape Alley"
+  }
+ },
+ "c4-01-p3": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.56 (r772 Tug Rope)",
+   "avoid_max": 0.56,
+   "avoid_nearest": "r772 Tug Rope",
+   "cycle_max": 0.527,
+   "cycle_nearest": "c4-01-p2 Loose Post"
+  }
+ },
+ "c4-01-p4": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.608 (c3-07-p4 Chair Chase)",
+   "avoid_max": 0.608,
+   "avoid_nearest": "c3-07-p4 Chair Chase",
+   "cycle_max": 0.45,
+   "cycle_nearest": "c4-01-p1 Cape Alley"
+  }
+ },
+ "c4-01-p5": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.549 (p-dig-under-the-enemy Dig under the enemy)",
+   "avoid_max": 0.549,
+   "avoid_nearest": "p-dig-under-the-enemy Dig under the enemy",
+   "cycle_max": 0.529,
+   "cycle_nearest": "c4-01-p3 Middle Rope"
+  }
+ },
+ "c4-01-p6": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.591 (r384 Wreck Swim)",
+   "avoid_max": 0.591,
+   "avoid_nearest": "r384 Wreck Swim",
+   "cycle_max": 0.353,
+   "cycle_nearest": "c4-01-p5 Plaited Draughts"
+  }
+ },
+ "c4-01-p7": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.482 (w287 Grandma Wolf)",
+   "avoid_max": 0.482,
+   "avoid_nearest": "w287 Grandma Wolf",
+   "cycle_max": 0.33,
+   "cycle_nearest": "c4-01-p4 Picky Chairs"
+  }
+ },
+ "c4-01-p8": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.59 (w189 Snake Rope)",
+   "avoid_max": 0.59,
+   "avoid_nearest": "w189 Snake Rope",
+   "cycle_max": 0.426,
+   "cycle_nearest": "c4-01-p5 Plaited Draughts"
+  }
+ },
+ "c4-02-p1": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.567 (x-cleany-s-window-service Cleany's Window Service)",
+   "avoid_max": 0.567,
+   "avoid_nearest": "x-cleany-s-window-service Cleany's Window Service",
+   "cycle_max": 0.293,
+   "cycle_nearest": "c4-01-p1 Cape Alley"
+  }
+ },
+ "c4-02-p2": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.535 (r649 Gritter)",
+   "avoid_max": 0.535,
+   "avoid_nearest": "r649 Gritter",
+   "cycle_max": 0.311,
+   "cycle_nearest": "c4-02-p1 Low Sun",
+   "same_name": "c3-05-p5 Black Ice"
+  }
+ },
+ "c4-02-p3": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.62 (r760 Paper Bridge)",
+   "avoid_max": 0.62,
+   "avoid_nearest": "r760 Paper Bridge",
+   "cycle_max": 0.505,
+   "cycle_nearest": "c4-01-p1 Cape Alley",
+   "same_name": "c2-15-p1 Heavy Pockets"
+  }
+ },
+ "c4-02-p4": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.513 (w373 Clockwork Monster)",
+   "avoid_max": 0.513,
+   "avoid_nearest": "w373 Clockwork Monster",
+   "cycle_max": 0.418,
+   "cycle_nearest": "c4-02-p1 Low Sun"
+  }
+ },
+ "c4-02-p5": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.441 (x-snip-it Snip It!)",
+   "avoid_max": 0.441,
+   "avoid_nearest": "x-snip-it Snip It!",
+   "cycle_max": 0.395,
+   "cycle_nearest": "c4-02-p1 Low Sun"
+  }
+ },
+ "c4-02-p6": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.465 (c3-08-p5 Late Round)",
+   "avoid_max": 0.465,
+   "avoid_nearest": "c3-08-p5 Late Round",
+   "cycle_max": 0.282,
+   "cycle_nearest": "c4-02-p3 Heavy Pockets"
+  }
+ },
+ "c4-02-p7": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.482 (r878 Going Once)",
+   "avoid_max": 0.482,
+   "avoid_nearest": "r878 Going Once",
+   "cycle_max": 0.454,
+   "cycle_nearest": "c4-02-p6 Same Again",
+   "same_name": "p-nine-minutes Nine Minutes"
+  }
+ },
+ "c4-02-p8": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.484 (c1-06-p5 Hairline)",
+   "avoid_max": 0.484,
+   "avoid_nearest": "c1-06-p5 Hairline",
+   "cycle_max": 0.517,
+   "cycle_nearest": "c4-02-p1 Low Sun"
+  }
+ },
+ "c4-03-p1": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.526 (x-weighted-seesaw Weighted Seesaw)",
+   "avoid_max": 0.526,
+   "avoid_nearest": "x-weighted-seesaw Weighted Seesaw",
+   "cycle_max": 0.405,
+   "cycle_nearest": "c4-01-p5 Plaited Draughts"
+  }
+ },
+ "c4-03-p2": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.587 (w370 Lava Tag)",
+   "avoid_max": 0.587,
+   "avoid_nearest": "w370 Lava Tag",
+   "cycle_max": 0.311,
+   "cycle_nearest": "c4-03-p1 Heavy Shrew"
+  }
+ },
+ "c4-03-p3": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": false,
+   "reason": "0.742 against c3-07-p3 Shadow Fold",
+   "avoid_max": 0.742,
+   "avoid_nearest": "c3-07-p3 Shadow Fold",
+   "cycle_max": 0.377,
+   "cycle_nearest": "c4-03-p1 Heavy Shrew"
+  }
+ },
+ "c4-03-p4": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.463 (r837 Swift Night)",
+   "avoid_max": 0.463,
+   "avoid_nearest": "r837 Swift Night",
+   "cycle_max": 0.399,
+   "cycle_nearest": "c4-03-p1 Heavy Shrew"
+  }
+ },
+ "c4-03-p5": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.468 (w463 Chimera Farm)",
+   "avoid_max": 0.468,
+   "avoid_nearest": "w463 Chimera Farm",
+   "cycle_max": 0.444,
+   "cycle_nearest": "c4-03-p1 Heavy Shrew"
+  }
+ },
+ "c4-03-p6": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.64 (c1-03-p8 Frost Crumbs)",
+   "avoid_max": 0.64,
+   "avoid_nearest": "c1-03-p8 Frost Crumbs",
+   "cycle_max": 0.526,
+   "cycle_nearest": "c4-03-p1 Heavy Shrew"
+  }
+ },
+ "c4-03-p7": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.604 (r11 Calf Home)",
+   "avoid_max": 0.604,
+   "avoid_nearest": "r11 Calf Home",
+   "cycle_max": 0.523,
+   "cycle_nearest": "c4-03-p1 Heavy Shrew"
+  }
+ },
+ "c4-03-p8": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.571 (x-charm-farm Charm Farm)",
+   "avoid_max": 0.571,
+   "avoid_nearest": "x-charm-farm Charm Farm",
+   "cycle_max": 0.492,
+   "cycle_nearest": "c4-03-p7 Borrowed Roar"
+  }
+ },
+ "c4-04-p1": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.477 (c2-08-p8 Scale Drain)",
+   "avoid_max": 0.477,
+   "avoid_nearest": "c2-08-p8 Scale Drain",
+   "cycle_max": 0.399,
+   "cycle_nearest": "c4-01-p6 Combed Sea"
+  }
+ },
+ "c4-04-p2": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.542 (c1-09-p5 Deck Hose)",
+   "avoid_max": 0.542,
+   "avoid_nearest": "c1-09-p5 Deck Hose",
+   "cycle_max": 0.454,
+   "cycle_nearest": "c4-02-p2 Black Ice",
+   "same_name": "c3-05-p5 Black Ice"
+  }
+ },
+ "c4-04-p3": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.516 (c3-09-p5 Boil Over)",
+   "avoid_max": 0.516,
+   "avoid_nearest": "c3-09-p5 Boil Over",
+   "cycle_max": 0.376,
+   "cycle_nearest": "c4-01-p5 Plaited Draughts"
+  }
+ },
+ "c4-04-p4": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.594 (r91 Narrowboat)",
+   "avoid_max": 0.594,
+   "avoid_nearest": "r91 Narrowboat",
+   "cycle_max": 0.425,
+   "cycle_nearest": "c4-01-p6 Combed Sea"
+  }
+ },
+ "c4-04-p5": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.472 (p-heavy-sword Heavy sword)",
+   "avoid_max": 0.472,
+   "avoid_nearest": "p-heavy-sword Heavy sword",
+   "cycle_max": 0.431,
+   "cycle_nearest": "c4-01-p5 Plaited Draughts"
+  }
+ },
+ "c4-04-p6": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.688 (c2-02-p3 Fog Horns)",
+   "avoid_max": 0.688,
+   "avoid_nearest": "c2-02-p3 Fog Horns",
+   "cycle_max": 0.32,
+   "cycle_nearest": "c4-04-p4 Crowd Rudder"
+  }
+ },
+ "c4-04-p7": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.58 (r461 Dishwasher)",
+   "avoid_max": 0.58,
+   "avoid_nearest": "r461 Dishwasher",
+   "cycle_max": 0.44,
+   "cycle_nearest": "c4-02-p1 Low Sun"
+  }
+ },
+ "c4-04-p8": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.567 (r705 Pulled Tea)",
+   "avoid_max": 0.567,
+   "avoid_nearest": "r705 Pulled Tea",
+   "cycle_max": 0.372,
+   "cycle_nearest": "c4-02-p3 Heavy Pockets"
+  }
+ },
+ "c4-05-p1": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.388 (c3-11-p5 Thump Machine)",
+   "avoid_max": 0.388,
+   "avoid_nearest": "c3-11-p5 Thump Machine",
+   "cycle_max": 0.269,
+   "cycle_nearest": "c4-01-p1 Cape Alley"
+  }
+ },
+ "c4-05-p2": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.502 (c2-06-p7 Whisper Queue)",
+   "avoid_max": 0.502,
+   "avoid_nearest": "c2-06-p7 Whisper Queue",
+   "cycle_max": 0.349,
+   "cycle_nearest": "c4-02-p6 Same Again"
+  }
+ },
+ "c4-05-p3": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.524 (c3-08-p5 Late Round)",
+   "avoid_max": 0.524,
+   "avoid_nearest": "c3-08-p5 Late Round",
+   "cycle_max": 0.354,
+   "cycle_nearest": "c4-05-p2 One Lungful"
+  }
+ },
+ "c4-05-p4": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.495 (c3-08-p5 Late Round)",
+   "avoid_max": 0.495,
+   "avoid_nearest": "c3-08-p5 Late Round",
+   "cycle_max": 0.381,
+   "cycle_nearest": "c4-02-p6 Same Again"
+  }
+ },
+ "c4-05-p5": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.514 (r397 Walk-in Freezer)",
+   "avoid_max": 0.514,
+   "avoid_nearest": "r397 Walk-in Freezer",
+   "cycle_max": 0.385,
+   "cycle_nearest": "c4-04-p2 Black Ice"
+  }
+ },
+ "c4-05-p6": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.523 (c1-06-p3 Polish Off)",
+   "avoid_max": 0.523,
+   "avoid_nearest": "c1-06-p3 Polish Off",
+   "cycle_max": 0.414,
+   "cycle_nearest": "c4-02-p4 Open Sash"
+  }
+ },
+ "c4-05-p7": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.468 (c2-06-p7 Whisper Queue)",
+   "avoid_max": 0.468,
+   "avoid_nearest": "c2-06-p7 Whisper Queue",
+   "cycle_max": 0.506,
+   "cycle_nearest": "c4-05-p2 One Lungful"
+  }
+ },
+ "c4-05-p8": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.65 (r214 Shelf Stacker)",
+   "avoid_max": 0.65,
+   "avoid_nearest": "r214 Shelf Stacker",
+   "cycle_max": 0.484,
+   "cycle_nearest": "c4-02-p3 Heavy Pockets"
+  }
+ },
+ "c4-06-p1": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.477 (r613 Gull Watch)",
+   "avoid_max": 0.477,
+   "avoid_nearest": "r613 Gull Watch",
+   "cycle_max": 0.464,
+   "cycle_nearest": "c4-05-p8 Four Tins"
+  }
+ },
+ "c4-06-p2": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.598 (c1-13-p2 Shadow Stamp)",
+   "avoid_max": 0.598,
+   "avoid_nearest": "c1-13-p2 Shadow Stamp",
+   "cycle_max": 0.395,
+   "cycle_nearest": "c4-04-p4 Crowd Rudder"
+  }
+ },
+ "c4-06-p3": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.603 (p-midnight-snack Midnight snack)",
+   "avoid_max": 0.603,
+   "avoid_nearest": "p-midnight-snack Midnight snack",
+   "cycle_max": 0.425,
+   "cycle_nearest": "c4-03-p8 Sitting Cages"
+  }
+ },
+ "c4-06-p4": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.361 (c2-13-p5 Tray Tip)",
+   "avoid_max": 0.361,
+   "avoid_nearest": "c2-13-p5 Tray Tip",
+   "cycle_max": 0.27,
+   "cycle_nearest": "c4-02-p4 Open Sash"
+  }
+ },
+ "c4-06-p5": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.601 (r397 Walk-in Freezer)",
+   "avoid_max": 0.601,
+   "avoid_nearest": "r397 Walk-in Freezer",
+   "cycle_max": 0.436,
+   "cycle_nearest": "c4-05-p5 Shut It"
+  }
+ },
+ "c4-06-p6": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.488 (c1-13-p4 Shoebox Tower)",
+   "avoid_max": 0.488,
+   "avoid_nearest": "c1-13-p4 Shoebox Tower",
+   "cycle_max": 0.48,
+   "cycle_nearest": "c4-01-p5 Plaited Draughts"
+  }
+ },
+ "c4-06-p7": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.504 (c2-11-p3 Cable Snake)",
+   "avoid_max": 0.504,
+   "avoid_nearest": "c2-11-p3 Cable Snake",
+   "cycle_max": 0.399,
+   "cycle_nearest": "c4-06-p3 Whale Shift"
+  }
+ },
+ "c4-06-p8": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.489 (c2-13-p8 Label Rush)",
+   "avoid_max": 0.489,
+   "avoid_nearest": "c2-13-p8 Label Rush",
+   "cycle_max": 0.377,
+   "cycle_nearest": "c4-05-p4 Ten Stickers"
+  }
+ },
+ "c4-07-p1": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.597 (w605 Sky Leak)",
+   "avoid_max": 0.597,
+   "avoid_nearest": "w605 Sky Leak",
+   "cycle_max": 0.342,
+   "cycle_nearest": "c4-04-p6 Last Steam"
+  }
+ },
+ "c4-07-p2": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.543 (c1-11-p8 Armful)",
+   "avoid_max": 0.543,
+   "avoid_nearest": "c1-11-p8 Armful",
+   "cycle_max": 0.407,
+   "cycle_nearest": "c4-06-p2 Shadow Lift"
+  }
+ },
+ "c4-07-p3": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.583 (r943 Cuckoo)",
+   "avoid_max": 0.583,
+   "avoid_nearest": "r943 Cuckoo",
+   "cycle_max": 0.434,
+   "cycle_nearest": "c4-01-p1 Cape Alley"
+  }
+ },
+ "c4-07-p4": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.489 (c2-02-p4 Rake Luck)",
+   "avoid_max": 0.489,
+   "avoid_nearest": "c2-02-p4 Rake Luck",
+   "cycle_max": 0.393,
+   "cycle_nearest": "c4-07-p2 Woken Houses"
+  }
+ },
+ "c4-07-p5": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.667 (w75 Teapot Balloon)",
+   "avoid_max": 0.667,
+   "avoid_nearest": "w75 Teapot Balloon",
+   "cycle_max": 0.429,
+   "cycle_nearest": "c4-04-p6 Last Steam"
+  }
+ },
+ "c4-07-p6": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.529 (c2-12-p2 Lunch Swap)",
+   "avoid_max": 0.529,
+   "avoid_nearest": "c2-12-p2 Lunch Swap",
+   "cycle_max": 0.42,
+   "cycle_nearest": "c4-01-p7 Ponytail Guard"
+  }
+ },
+ "c4-07-p7": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.683 (p-tablecloth-trick Tablecloth trick)",
+   "avoid_max": 0.683,
+   "avoid_nearest": "p-tablecloth-trick Tablecloth trick",
+   "cycle_max": 0.43,
+   "cycle_nearest": "c4-07-p4 Rising Dough"
+  }
+ },
+ "c4-07-p8": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.398 (r284 Torch Under Covers)",
+   "avoid_max": 0.398,
+   "avoid_nearest": "r284 Torch Under Covers",
+   "cycle_max": 0.345,
+   "cycle_nearest": "c4-07-p7 Tablecloth Town"
+  }
+ },
+ "c4-08-p1": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.538 (r748 Barn Raising)",
+   "avoid_max": 0.538,
+   "avoid_nearest": "r748 Barn Raising",
+   "cycle_max": 0.41,
+   "cycle_nearest": "c4-06-p1 Bell Roll"
+  }
+ },
+ "c4-08-p2": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.557 (c1-03-p6 Depot Cats)",
+   "avoid_max": 0.557,
+   "avoid_nearest": "c1-03-p6 Depot Cats",
+   "cycle_max": 0.43,
+   "cycle_nearest": "c4-03-p1 Heavy Shrew"
+  }
+ },
+ "c4-08-p3": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.51 (c3-11-p2 Steam Cover)",
+   "avoid_max": 0.51,
+   "avoid_nearest": "c3-11-p2 Steam Cover",
+   "cycle_max": 0.499,
+   "cycle_nearest": "c4-08-p1 Fence Crowd"
+  }
+ },
+ "c4-08-p4": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.64 (r455 Fish Deck)",
+   "avoid_max": 0.64,
+   "avoid_nearest": "r455 Fish Deck",
+   "cycle_max": 0.453,
+   "cycle_nearest": "c4-08-p1 Fence Crowd"
+  }
+ },
+ "c4-08-p5": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.509 (c3-11-p6 Radio Hush)",
+   "avoid_max": 0.509,
+   "avoid_nearest": "c3-11-p6 Radio Hush",
+   "cycle_max": 0.463,
+   "cycle_nearest": "c4-08-p1 Fence Crowd"
+  }
+ },
+ "c4-08-p6": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.541 (r292 Desk Nap)",
+   "avoid_max": 0.541,
+   "avoid_nearest": "r292 Desk Nap",
+   "cycle_max": 0.43,
+   "cycle_nearest": "c4-08-p3 Bailiff Day"
+  }
+ },
+ "c4-08-p7": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.496 (c2-02-p4 Rake Luck)",
+   "avoid_max": 0.496,
+   "avoid_nearest": "c2-02-p4 Rake Luck",
+   "cycle_max": 0.495,
+   "cycle_nearest": "c4-06-p7 Loose Beep"
+  }
+ },
+ "c4-08-p8": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.473 (c3-11-p7 Mystery Guest)",
+   "avoid_max": 0.473,
+   "avoid_nearest": "c3-11-p7 Mystery Guest",
+   "cycle_max": 0.372,
+   "cycle_nearest": "c4-08-p1 Fence Crowd"
+  }
+ },
+ "c4-09-p1": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.604 (w835 Shadow Cutting)",
+   "avoid_max": 0.604,
+   "avoid_nearest": "w835 Shadow Cutting",
+   "cycle_max": 0.511,
+   "cycle_nearest": "c4-08-p6 Boss Nap"
+  }
+ },
+ "c4-09-p2": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.56 (w408 Snore Song)",
+   "avoid_max": 0.56,
+   "avoid_nearest": "w408 Snore Song",
+   "cycle_max": 0.453,
+   "cycle_nearest": "c4-09-p1 Loose Shade"
+  }
+ },
+ "c4-09-p3": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.575 (r647 Toad Patrol)",
+   "avoid_max": 0.575,
+   "avoid_nearest": "r647 Toad Patrol",
+   "cycle_max": 0.497,
+   "cycle_nearest": "c4-03-p1 Heavy Shrew"
+  }
+ },
+ "c4-09-p4": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.639 (x-king-of-the-hat King of the Hat)",
+   "avoid_max": 0.639,
+   "avoid_nearest": "x-king-of-the-hat King of the Hat",
+   "cycle_max": 0.436,
+   "cycle_nearest": "c4-08-p8 Inspector's Tail"
+  }
+ },
+ "c4-09-p5": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.593 (r621 Bear Bins)",
+   "avoid_max": 0.593,
+   "avoid_nearest": "r621 Bear Bins",
+   "cycle_max": 0.539,
+   "cycle_nearest": "c4-09-p3 Toad Park"
+  }
+ },
+ "c4-09-p6": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.521 (r343 Runaway Balloon)",
+   "avoid_max": 0.521,
+   "avoid_nearest": "r343 Runaway Balloon",
+   "cycle_max": 0.483,
+   "cycle_nearest": "c4-06-p6 Weight Off"
+  }
+ },
+ "c4-09-p7": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.542 (r377 Storm Tent)",
+   "avoid_max": 0.542,
+   "avoid_nearest": "r377 Storm Tent",
+   "cycle_max": 0.64,
+   "cycle_nearest": "c4-09-p5 Field Zip"
+  }
+ },
+ "c4-09-p8": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.595 (r377 Storm Tent)",
+   "avoid_max": 0.595,
+   "avoid_nearest": "r377 Storm Tent",
+   "cycle_max": 0.563,
+   "cycle_nearest": "c4-09-p7 Airbed Field"
+  }
+ },
+ "c4-10-p1": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.527 (c3-06-p7 Rising Stage)",
+   "avoid_max": 0.527,
+   "avoid_nearest": "c3-06-p7 Rising Stage",
+   "cycle_max": 0.53,
+   "cycle_nearest": "c4-01-p4 Picky Chairs"
+  }
+ },
+ "c4-10-p2": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.644 (r343 Runaway Balloon)",
+   "avoid_max": 0.644,
+   "avoid_nearest": "r343 Runaway Balloon",
+   "cycle_max": 0.481,
+   "cycle_nearest": "c4-09-p6 Quiet Hour"
+  }
+ },
+ "c4-10-p3": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.66 (r2 Bat Dawn)",
+   "avoid_max": 0.66,
+   "avoid_nearest": "r2 Bat Dawn",
+   "cycle_max": 0.5,
+   "cycle_nearest": "c4-08-p6 Boss Nap"
+  }
+ },
+ "c4-10-p4": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.487 (w234 Nightmare Fort)",
+   "avoid_max": 0.487,
+   "avoid_nearest": "w234 Nightmare Fort",
+   "cycle_max": 0.404,
+   "cycle_nearest": "c4-03-p4 Nap Drivers"
+  }
+ },
+ "c4-10-p5": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.512 (c2-14-p6 Shower Flood)",
+   "avoid_max": 0.512,
+   "avoid_nearest": "c2-14-p6 Shower Flood",
+   "cycle_max": 0.395,
+   "cycle_nearest": "c4-07-p1 Slow Puncture"
+  }
+ },
+ "c4-10-p6": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.559 (c1-08-p1 Balcony Baskets)",
+   "avoid_max": 0.559,
+   "avoid_nearest": "c1-08-p1 Balcony Baskets",
+   "cycle_max": 0.508,
+   "cycle_nearest": "c4-07-p7 Tablecloth Town",
+   "same_name": "w884 Soft Landing"
+  }
+ },
+ "c4-10-p7": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.511 (c3-14-p8 Marco Polo)",
+   "avoid_max": 0.511,
+   "avoid_nearest": "c3-14-p8 Marco Polo",
+   "cycle_max": 0.488,
+   "cycle_nearest": "c4-10-p3 Bat Out"
+  }
+ },
+ "c4-10-p8": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.519 (r889 Bed Race)",
+   "avoid_max": 0.519,
+   "avoid_nearest": "r889 Bed Race",
+   "cycle_max": 0.447,
+   "cycle_nearest": "c4-06-p2 Shadow Lift"
+  }
+ },
+ "c4-11-p1": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.546 (r649 Gritter)",
+   "avoid_max": 0.546,
+   "avoid_nearest": "r649 Gritter",
+   "cycle_max": 0.441,
+   "cycle_nearest": "c4-09-p1 Loose Shade"
+  }
+ },
+ "c4-11-p2": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.469 (c1-01-p1 Toast Alarm)",
+   "avoid_max": 0.469,
+   "avoid_nearest": "c1-01-p1 Toast Alarm",
+   "cycle_max": 0.494,
+   "cycle_nearest": "c4-02-p1 Low Sun"
+  }
+ },
+ "c4-11-p3": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.624 (w835 Shadow Cutting)",
+   "avoid_max": 0.624,
+   "avoid_nearest": "w835 Shadow Cutting",
+   "cycle_max": 0.535,
+   "cycle_nearest": "c4-06-p2 Shadow Lift"
+  }
+ },
+ "c4-11-p4": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.526 (r187 Rope Turner)",
+   "avoid_max": 0.526,
+   "avoid_nearest": "r187 Rope Turner",
+   "cycle_max": 0.452,
+   "cycle_nearest": "c4-09-p1 Loose Shade"
+  }
+ },
+ "c4-11-p5": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.581 (c3-07-p8 Night Depot)",
+   "avoid_max": 0.581,
+   "avoid_nearest": "c3-07-p8 Night Depot",
+   "cycle_max": 0.578,
+   "cycle_nearest": "c4-11-p3 Long Dawn"
+  }
+ },
+ "c4-11-p6": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.573 (c2-06-p6 Noon Shadows)",
+   "avoid_max": 0.573,
+   "avoid_nearest": "c2-06-p6 Noon Shadows",
+   "cycle_max": 0.476,
+   "cycle_nearest": "c4-11-p3 Long Dawn"
+  }
+ },
+ "c4-11-p7": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": false,
+   "reason": "0.725 against c2-06-p6 Noon Shadows",
+   "avoid_max": 0.725,
+   "avoid_nearest": "c2-06-p6 Noon Shadows",
+   "cycle_max": 0.509,
+   "cycle_nearest": "c4-06-p2 Shadow Lift"
+  }
+ },
+ "c4-11-p8": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.617 (c2-04-p5 Shadow Net)",
+   "avoid_max": 0.617,
+   "avoid_nearest": "c2-04-p5 Shadow Net",
+   "cycle_max": 0.571,
+   "cycle_nearest": "c4-11-p3 Long Dawn"
+  }
+ },
+ "c4-13-p1": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.554 (c1-11-p5 Net Weight)",
+   "avoid_max": 0.554,
+   "avoid_nearest": "c1-11-p5 Net Weight",
+   "cycle_max": 0.484,
+   "cycle_nearest": "c4-10-p2 Balloon Shift"
+  }
+ },
+ "c4-13-p2": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.481 (c1-05-p3 Stopcock)",
+   "avoid_max": 0.481,
+   "avoid_nearest": "c1-05-p3 Stopcock",
+   "cycle_max": 0.527,
+   "cycle_nearest": "c4-04-p2 Black Ice"
+  }
+ },
+ "c4-13-p3": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.601 (c1-14-p4 Fly Season)",
+   "avoid_max": 0.601,
+   "avoid_nearest": "c1-14-p4 Fly Season",
+   "cycle_max": 0.509,
+   "cycle_nearest": "c4-13-p1 Bale Loose"
+  }
+ },
+ "c4-13-p4": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.53 (c1-14-p7 Quick Release)",
+   "avoid_max": 0.53,
+   "avoid_nearest": "c1-14-p7 Quick Release",
+   "cycle_max": 0.45,
+   "cycle_nearest": "c4-13-p3 Tail End"
+  }
+ },
+ "c4-13-p5": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.588 (c1-11-p7 Loose Lane)",
+   "avoid_max": 0.588,
+   "avoid_nearest": "c1-11-p7 Loose Lane",
+   "cycle_max": 0.441,
+   "cycle_nearest": "c4-03-p6 Hunger Bucket"
+  }
+ },
+ "c4-13-p6": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.568 (c1-14-p6 Gateway Mud)",
+   "avoid_max": 0.568,
+   "avoid_nearest": "c1-14-p6 Gateway Mud",
+   "cycle_max": 0.45,
+   "cycle_nearest": "c4-05-p5 Shut It"
+  }
+ },
+ "c4-13-p7": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.636 (r62 Tractor Pull)",
+   "avoid_max": 0.636,
+   "avoid_nearest": "r62 Tractor Pull",
+   "cycle_max": 0.434,
+   "cycle_nearest": "c4-13-p6 Stuck Boots"
+  }
+ },
+ "c4-13-p8": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.513 (r175 Lasso Ranch)",
+   "avoid_max": 0.513,
+   "avoid_nearest": "r175 Lasso Ranch",
+   "cycle_max": 0.503,
+   "cycle_nearest": "c4-10-p6 Soft Landing"
+  }
+ },
+ "c4-14-p1": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.612 (g-tanglefoot Tanglefoot)",
+   "avoid_max": 0.612,
+   "avoid_nearest": "g-tanglefoot Tanglefoot",
+   "cycle_max": 0.446,
+   "cycle_nearest": "c4-05-p8 Four Tins"
+  }
+ },
+ "c4-14-p2": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.514 (r981 Housekeeper)",
+   "avoid_max": 0.514,
+   "avoid_nearest": "r981 Housekeeper",
+   "cycle_max": 0.349,
+   "cycle_nearest": "c4-10-p1 Faint Chair"
+  }
+ },
+ "c4-14-p3": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.538 (c1-01-p6 Ring Marks)",
+   "avoid_max": 0.538,
+   "avoid_nearest": "c1-01-p6 Ring Marks",
+   "cycle_max": 0.459,
+   "cycle_nearest": "c4-14-p2 Mirror Guests"
+  }
+ },
+ "c4-14-p4": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.484 (x-coin-pusher Coin Pusher)",
+   "avoid_max": 0.484,
+   "avoid_nearest": "x-coin-pusher Coin Pusher",
+   "cycle_max": 0.506,
+   "cycle_nearest": "c4-02-p3 Heavy Pockets"
+  }
+ },
+ "c4-14-p5": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.655 (p-noisy-neighbours Noisy neighbours)",
+   "avoid_max": 0.655,
+   "avoid_nearest": "p-noisy-neighbours Noisy neighbours",
+   "cycle_max": 0.508,
+   "cycle_nearest": "c4-06-p3 Whale Shift"
+  }
+ },
+ "c4-14-p6": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.542 (w136 Moon Flip)",
+   "avoid_max": 0.542,
+   "avoid_nearest": "w136 Moon Flip",
+   "cycle_max": 0.32,
+   "cycle_nearest": "c4-12-p2 Moon Rows"
+  }
+ },
+ "c4-14-p7": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.555 (w974 Lost Things Museum)",
+   "avoid_max": 0.555,
+   "avoid_nearest": "w974 Lost Things Museum",
+   "cycle_max": 0.51,
+   "cycle_nearest": "c4-14-p2 Mirror Guests"
+  }
+ },
+ "c4-14-p8": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.596 (w579 Bottled Sunlight)",
+   "avoid_max": 0.596,
+   "avoid_nearest": "w579 Bottled Sunlight",
+   "cycle_max": 0.464,
+   "cycle_nearest": "c4-11-p5 Bedroom Lamps"
+  }
+ },
+ "c4-15-p1": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.458 (w175 Night Curtain)",
+   "avoid_max": 0.458,
+   "avoid_nearest": "w175 Night Curtain",
+   "cycle_max": 0.473,
+   "cycle_nearest": "c4-12-p4 Second Noon"
+  }
+ },
+ "c4-15-p2": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.499 (c1-04-p5 Butter Sculpture)",
+   "avoid_max": 0.499,
+   "avoid_nearest": "c1-04-p5 Butter Sculpture",
+   "cycle_max": 0.382,
+   "cycle_nearest": "c4-15-p1 Sun Planks"
+  }
+ },
+ "c4-15-p3": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.664 (r103 Water Bomber)",
+   "avoid_max": 0.664,
+   "avoid_nearest": "r103 Water Bomber",
+   "cycle_max": 0.442,
+   "cycle_nearest": "c4-04-p2 Black Ice"
+  }
+ },
+ "c4-15-p4": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.584 (w28 Ember Ants)",
+   "avoid_max": 0.584,
+   "avoid_nearest": "w28 Ember Ants",
+   "cycle_max": 0.402,
+   "cycle_nearest": "c4-03-p1 Heavy Shrew"
+  }
+ },
+ "c4-15-p5": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.51 (r367 Keeper)",
+   "avoid_max": 0.51,
+   "avoid_nearest": "r367 Keeper",
+   "cycle_max": 0.512,
+   "cycle_nearest": "c4-11-p5 Bedroom Lamps"
+  }
+ },
+ "c4-15-p6": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.526 (c3-13-p1 Drip Home)",
+   "avoid_max": 0.526,
+   "avoid_nearest": "c3-13-p1 Drip Home",
+   "cycle_max": 0.412,
+   "cycle_nearest": "c4-07-p8 Onion House"
+  }
+ },
+ "c4-15-p7": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.536 (p-tablecloth-trick Tablecloth trick)",
+   "avoid_max": 0.536,
+   "avoid_nearest": "p-tablecloth-trick Tablecloth trick",
+   "cycle_max": 0.492,
+   "cycle_nearest": "c4-04-p8 Mate's Mug"
+  }
+ },
+ "c4-15-p8": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.452 (w26 Hungry Holes)",
+   "avoid_max": 0.452,
+   "avoid_nearest": "w26 Hungry Holes",
+   "cycle_max": 0.427,
+   "cycle_nearest": "c4-07-p1 Slow Puncture"
+  }
+ },
+ "c4-12-p1": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.534 (r70 Parade Float)",
+   "avoid_max": 0.534,
+   "avoid_nearest": "r70 Parade Float",
+   "cycle_max": 0.505,
+   "cycle_nearest": "c4-09-p6 Quiet Hour"
+  }
+ },
+ "c4-12-p2": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.622 (w245 Moon Castle)",
+   "avoid_max": 0.622,
+   "avoid_nearest": "w245 Moon Castle",
+   "cycle_max": 0.515,
+   "cycle_nearest": "c4-12-p1 Light Bag"
+  }
+ },
+ "c4-12-p3": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.502 (w873 Moon Bounce Mail)",
+   "avoid_max": 0.502,
+   "avoid_nearest": "w873 Moon Bounce Mail",
+   "cycle_max": 0.522,
+   "cycle_nearest": "c4-12-p2 Moon Rows"
+  }
+ },
+ "c4-12-p4": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.564 (w861 Trampoline Town)",
+   "avoid_max": 0.564,
+   "avoid_nearest": "w861 Trampoline Town",
+   "cycle_max": 0.498,
+   "cycle_nearest": "c4-12-p1 Light Bag"
+  }
+ },
+ "c4-12-p5": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.503 (r471 Mail Train)",
+   "avoid_max": 0.503,
+   "avoid_nearest": "r471 Mail Train",
+   "cycle_max": 0.481,
+   "cycle_nearest": "c4-01-p1 Cape Alley"
+  }
+ },
+ "c4-12-p6": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.599 (c3-08-p1 Still Tray)",
+   "avoid_max": 0.599,
+   "avoid_nearest": "c3-08-p1 Still Tray",
+   "cycle_max": 0.533,
+   "cycle_nearest": "c4-10-p3 Bat Out"
+  }
+ },
+ "c4-12-p7": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.517 (r305 Ball Boy)",
+   "avoid_max": 0.517,
+   "avoid_nearest": "r305 Ball Boy",
+   "cycle_max": 0.491,
+   "cycle_nearest": "c4-01-p1 Cape Alley"
+  }
+ },
+ "c4-12-p8": {
+  "form": {
+   "pass": true,
+   "reason": "all fields filled, within the word limits"
+  },
+  "dupes": {
+   "pass": true,
+   "reason": "nearest 0.542 (r978 Typesetter)",
+   "avoid_max": 0.542,
+   "avoid_nearest": "r978 Typesetter",
+   "cycle_max": 0.513,
+   "cycle_nearest": "c4-12-p1 Light Bag"
+  }
+ }
+}
