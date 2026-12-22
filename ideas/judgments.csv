@@ -2620,3 +2620,5 @@ cycle,id,check,test,result,measure,reason
 3,toy-lampduel,gameplay part 1,no_simple_plan_wins,FAIL,"calm 190.3 wins 200/200, above noisy 150.4","stand at mid distance, strike in reach, never dodge or change stance beats everything; the stance game is unnecessary"
 3,toy-lampduel,gameplay part 1,risk_pays,warn,greedy 179.6 surv 0.68 vs safe 190.7 surv 1.00,the giant stance is a pure loss for the strong player
 3,toy-lampduel,gameplay part 1,verdict,FAIL round 1,,"one fix: mid stance must be punishable, then kill on second fail"
+3,toy-lampduel,gameplay part 1 (after fix),all gates,PASS,skill 1.32/3.21 rising; calm 47.9 < noisy 128.8; harder later 0.311; fair start 1.00,"warns: rounds_differ 0.19, risk_pays (giant pays less than always-small); safe (always small) wins 183/200 vs strong 179/200 - flag for part 4"
+3,toy-lampduel,"fun test (part 5, report only)",verdict,PASS 4 of 5,M1 w=0.52 auc=0.50; M2 share=0.0 FAIL; M3 cvS=0.369; M4 cvW=0.933 clockShare=0.0; M5 near=0.979 flip=0.453,"first studio build to pass; M2 fail is partly artifact: status().score stays 0 until the duel ends, so no drawdown can show"
