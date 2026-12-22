@@ -97,4 +97,4 @@ Plan: Claude Project doc `claude/2026-12-13-idea-plan.md` (read it whole at the 
 - Operational: run.py STALLS when run detached (nohup/background) - foreground only; chunk long runs with --first-seed and merge results/errors/rounds/seconds.
 
 ## Resume point
-- Next: CYCLE 4, step 1: deal 15 cards (python3 tools/ideas/deal.py 15 --write), then the loop as the plan doc says.
+- Cycle 4, step 2 in flight: 15 cards dealt (ideas/cycles/4/cards.json), avoid samples built, 15 opus writers launched (each writes ideas/cycles/4/gen/c4-NN.md). On hand-backs: parse to raw.jsonl (sheet_rows or the cycle-3 parse), cleanup.py (form, dupes 0.70, cleanup judges), then web checks in waves, skeptic, pairs, picks. NOTE: deal.py's positional arg is the CYCLE NUMBER (deal.py 4 --write), not the card count.
