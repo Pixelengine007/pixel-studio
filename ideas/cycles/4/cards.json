@@ -1,0 +1,140 @@
+{
+ "cycle": 4,
+ "cards": [
+  {
+   "id": "c4-01",
+   "kind": "swing, pull and stretch",
+   "kind_group": "studio",
+   "twist": "swap who controls what",
+   "source": "one rule changed in a classic game",
+   "persona": "a hairdresser",
+   "premise": "impossible"
+  },
+  {
+   "id": "c4-02",
+   "kind": "daring",
+   "kind_group": "Opie",
+   "twist": "turn the goal into the danger",
+   "source": "board game mechanisms (the BoardGameGeek list)",
+   "persona": "a window cleaner",
+   "premise": "real-world"
+  },
+  {
+   "id": "c4-03",
+   "kind": "acting",
+   "kind_group": "Opie",
+   "twist": "swap who controls what",
+   "source": "playground games",
+   "persona": "a zookeeper",
+   "premise": "impossible"
+  },
+  {
+   "id": "c4-04",
+   "kind": "pour and flow",
+   "kind_group": "studio",
+   "twist": "one action does two things",
+   "source": "board game mechanisms (the BoardGameGeek list)",
+   "persona": "a ferry deckhand",
+   "premise": "real-world"
+  },
+  {
+   "id": "c4-05",
+   "kind": "timing and rhythm",
+   "kind_group": "studio",
+   "twist": "limit one resource hard",
+   "source": "trends, for clip hooks only",
+   "persona": "a supermarket cashier",
+   "premise": "real-world"
+  },
+  {
+   "id": "c4-06",
+   "kind": "sneak and hide",
+   "kind_group": "studio",
+   "twist": "let one rule change during play",
+   "source": "trends, for clip hooks only",
+   "persona": "a forklift driver in a warehouse",
+   "premise": "impossible"
+  },
+  {
+   "id": "c4-07",
+   "kind": "guessing",
+   "kind_group": "Opie",
+   "twist": "turn the goal into the danger",
+   "source": "everyday life and kitchen physics",
+   "persona": "a bicycle courier",
+   "premise": "impossible"
+  },
+  {
+   "id": "c4-08",
+   "kind": "spot and deduce",
+   "kind_group": "studio",
+   "twist": "reverse who chases whom",
+   "source": "old and forgotten games (Game & Watch, Flash games in Flashpoint, Ludum Dare and Global Game Jam entries)",
+   "persona": "a retired crane operator",
+   "premise": "real-world"
+  },
+  {
+   "id": "c4-09",
+   "kind": "throw and launch",
+   "kind_group": "studio",
+   "twist": "one action does two things",
+   "source": "trends, for clip hooks only",
+   "persona": "a campsite warden",
+   "premise": "impossible"
+  },
+  {
+   "id": "c4-10",
+   "kind": "catching",
+   "kind_group": "Opie",
+   "twist": "limit one resource hard",
+   "source": "the Game Mechanic Explorer (mechanics written in Phaser)",
+   "persona": "a night-shift nurse",
+   "premise": "real-world"
+  },
+  {
+   "id": "c4-11",
+   "kind": "light and shadow",
+   "kind_group": "studio",
+   "twist": "let one rule change during play",
+   "source": "playground games",
+   "persona": "a street sweeper",
+   "premise": "real-world"
+  },
+  {
+   "id": "c4-12",
+   "kind": "gravity and bounce",
+   "kind_group": "studio",
+   "twist": "make the score cost something",
+   "source": "one rule changed in a classic game",
+   "persona": "a postal worker",
+   "premise": "impossible"
+  },
+  {
+   "id": "c4-13",
+   "kind": "exerting",
+   "kind_group": "Opie",
+   "twist": "reverse who chases whom",
+   "source": "the Game Mechanic Explorer (mechanics written in Phaser)",
+   "persona": "a dairy farmer",
+   "premise": "real-world"
+  },
+  {
+   "id": "c4-14",
+   "kind": "seeking",
+   "kind_group": "Opie",
+   "twist": "make the score cost something",
+   "source": "old and forgotten games (Game & Watch, Flash games in Flashpoint, Ludum Dare and Global Game Jam entries)",
+   "persona": "a student bartender",
+   "premise": "impossible"
+  },
+  {
+   "id": "c4-15",
+   "kind": "draw and carve",
+   "kind_group": "studio",
+   "twist": "what helps you also helps the threat",
+   "source": "everyday life and kitchen physics",
+   "persona": "a roofer",
+   "premise": "impossible"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+You are a night-shift nurse. You are not a game designer.
+Card: kind of play catching; twist move limit one resource hard; source the Game Mechanic Explorer (mechanics written in Phaser); premise real-world.
+Format: a small upright phone game, one screen, one thumb, short rounds.
+
+Step 1. List 15 one-line game ideas drawn from your own life and this card. After each, give the probability (0 to 1) that a typical AI assistant would also suggest it.
+Step 2. Strike the 5 ideas with the highest probability.
+Step 3. Rewrite the other 10 so they differ from each other and from these existing ideas:
+- Telephone game (real-life): Telephone game (real-life): A whispered message passes along a line and changes
+- Bedtime Bandits: Bedtime Bandits: Educational telling-time game, not opened
+- Lunch Swap (board game): Lunch Swap (board game): Tabletop game of the same name (not opened)
+- Midnight Watcher: Village: Midnight Watcher: Village: Survival sim; day actions decide the night
+- Night Janitor: Night Janitor: Steam night-janitor game (not opened)
+- Queue Master!: Queue Master!: queue-serving game (unverified)
+- Night Bus: Night Bus: Horror sim of driving a bus at night (from search snippet only)
+- Pharmacy Rush: Pharmacy Rush: pharmacy serving game (title only)
+Step 4. Write up the 8 most different ideas in this exact format, each field at most 20 words:
+Name:
+One line:
+You do:
+You decide:
+It escalates:
+Late vs early:
+Clip moment:
+
+Form rules for Step 4 (the studio's clean-up drops a write-up that breaks one):
+- Every field filled. Name: at most 2 words. One line: at most 15 words. Every other field: at most 20 words.
+- "You decide" names a choice between at least two options with different outcomes, made again and again during play. Pressing at the right moment is timing, not a decision. The choice must not have one always-right answer: a player should sometimes do better picking the other option.
+- "It escalates" adds a new element or rule, not only more speed.
+- "Late vs early" names something the player meets late in play that was not there at the start.
+- Original only: no names, characters or worlds from existing games, films or books.
+
+How to answer: write your whole answer, Steps 1 to 4, in plain text with the headings "## Step 1", "## Step 2", "## Step 3" and "## Step 4". In Step 4, give the 8 write-ups one after another, each starting with its "Name:" line, the seven field labels exactly as above, one field per line, a blank line between write-ups, nothing else in Step 4.
