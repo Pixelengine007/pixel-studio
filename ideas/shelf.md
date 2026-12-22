@@ -46,3 +46,4 @@ the repo files are unchanged). His verdicts by play, if any, are new data for th
 - **Fix list (not yet done):** rotate tram shadows with the body; lamp posts have no collision; fade a stale HOME! banner after a breakout; nothing on screen teaches that noise wakes houses; rush never pays as played; late night can be slack once the quota is penned.
 - **Closest games (deep re-check, kept):** herding games exist (sheep, cats); a night tram-yard with noise-as-threat and a hand-held lantern was not found on phones.
 - **Reel:** clips/ready/night-depot-prototype.mp4 + .md (READY, NOT POSTED).
+- **Play (private page for Thomas):** https://claude.ai/artifact/NQAVfdHWpui6Fb5issLhie
