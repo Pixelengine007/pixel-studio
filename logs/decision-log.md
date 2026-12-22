@@ -1880,3 +1880,15 @@ Also operational: run.py stalls when detached; foreground chunks with --first-se
 - **Star Net:** only nights 2 and 4 were tightened; the average test player already lost about two lives a run there.
 - **Measured and tested:** `arcade/worlds/README.md`, entries 9 and 10. Bot tests (6 runs each) pass on the final files.
 - **Not checked:** whether people find it too hard. The test players know the rules; real players will lose more.
+
+## 22 Dec 2026 (after 14:46) - Invented Worlds game 11: Mandrakes
+- **On:** his "go on the games van a bit harder" (14:46).
+- **Decided, with reasons:**
+  - Game 11 is #66 Mandrakes: a kind not built yet (grow and tend), and its pitch holds a skill no built game has: how fast the thumb moves.
+  - Three beds instead of one: with one sleeper the player would wait while it is awake. With three there is always a deeper sleeper to go to.
+  - A gauge beside the root shows the thumb's speed and a green band close under the limit. What is graded has to be marked (plan, show list, point 4).
+  - The first toy's pay (a combo) left all three skilled test players level, so the pay was changed before drawing: the share of the pull done inside the green band. The combo is gone.
+  - A late stop is punished less steeply than in the first toy (the red bar fills at most 2.1 a second): with the steep rule the slow test player lost all three lives in five seconds on the last night.
+- **Not reached:** "a bit harder". The average test player loses no life in a whole run. The test players pull with a steadier hand than people have, so this number says little; it is reported as it is.
+- **Measured:** `arcade/worlds/README.md`, entry 11. Bot test 6 runs: trivial players 0%, intended 100%.
+- **Not checked:** the sound by ear, a real phone, fun; the web check was one search.

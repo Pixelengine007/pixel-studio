@@ -211,6 +211,21 @@ From the restart, the series follows `PLAN.md` in this folder (proposed 21 Dec, 
    - **Web check (one search):** catching falling stars is common (Star Fall, Starfall Keeper, Tiny Star Fall on phones), and filling a basket before you score exists (Catch a Falling Star, Windows). Not found: a net that heats with its load and burns through, and stars caught again after the burn.
    - **Not checked:** the sound by ear, a real phone, fun. The cloud changes nothing for the test players (they know where a hidden star is); it only makes it harder for people.
 
+11. **Mandrakes** (#66, 22 Dec, on Thomas's "go on the games van a bit harder"): `games/mandrakes/`. The series' first "grow and tend" game. Card: `games/mandrakes/look.md`.
+   - **You are** the apothecary's mole in a night garden with three beds.
+   - **Move:** press a bed and drag up to pull its mandrake; let go to leave it.
+   - **Rule:** deep sleep (big Z) allows 120 px a second, light sleep (small z) 36, awake none. Over the limit a red bar fills: halfway a grumble, at the top a scream (a life; the root sinks half its way back; the others sleep lightly for a second). A "?" shows a sleeper about to turn. Dawn ends the night: a life, and the night starts again.
+   - **Scoring:** a root pays 100 (an old one 200), up to 200 for the share of its pull done close under the limit (the green band of the gauge), and 50 if it never grumbled. At the end: a night done before dawn and a night without a scream pay.
+   - **Levels:** 1 SOUND ASLEEP. 2 LIGHT SLEEPERS. 3 THE OWL (its hoot makes all sleep lightly; it opens its eyes first). 4 OLD ROOTS (longer, touchier, double). 5 FULL MOON (moonlight makes all sleep lightly; with the owl and old roots).
+   - **What the grey toy changed:** the first toy failed the plan's first check in spirit: all three skilled test players scored the same (perfect against average 1.01 to 1.05), because a combo paid and nobody ever broke it. So before any drawing the pay became the share of the pull done close under the limit, the tells were shortened and the nights given less time. That is the plan's order doing its work.
+   - **Measured:**
+     - Order test (levels 1, 3, 5; three runs each; nothing, random, slow, average, perfect): 0, 0, 1652, 1828, 2104 (perfect against average 1.15) / 0, 0, 1946, 2428, 2935 (1.21) / 0, 0, 2303, 3121, 3726 (1.19). In order on every level.
+     - Lives lost a night (slow, average, perfect): 0, 0, 0 on night 1; 0.3, 0, 0 on night 3; 1.3, 0, 0 on night 5.
+     - Bot test (6 runs): idle, spam, hold and random 0 of 6. Intended 6 of 6 over all five nights in 145 s.
+   - **Not as hard as asked, by the test players:** the average one loses no life in a whole run. Shorter tells did not change that; they only stopped the slow one from passing night 5. The test players pull with a steadier hand than a thumb on glass has, so people will find it harder than these numbers; how much is not known.
+   - **Web check (one search):** Mandora (phone) is a polished game about pulling mandrakes, by speed. Not found: pulling at the speed a sleeper allows.
+   - **Not checked:** the sound by ear, a real phone, fun.
+
 ## Improve pass on all 8 games (13 Dec, 19:25, on Thomas's "imrpove all existing games")
 
 Each game was reviewed from frames: the title, level 1 early and late, levels 3 and 5, and the end of a lost game. Each was also measured per level with the test players. The biggest weaknesses were fixed, and each game passed the bot test again. All four shared files were left untouched, because the other chat's arcade uses them.
@@ -375,7 +390,7 @@ What the table says:
 
 ## Queue
 
-**22 Dec:** the build goes on, on Thomas's "build new games" and, a minute later, "no restart begin to build the 9 game and so on": nothing is started over, the series continues where it stood. Game 9 is the next in the list, #11 Sock Monster (built). The 18 ideas after it in the list are also throwing games, so the next games are taken by rotating the kinds, as the plan says, each with its web check before the build. Game 10 is #36 Star Net (built), the first catching game. Kinds not built yet: swing and pull, run and jump, timing, grow, guard, light, pour, fight, shape-shift.
+**22 Dec:** the build goes on, on Thomas's "build new games" and, a minute later, "no restart begin to build the 9 game and so on": nothing is started over, the series continues where it stood. Game 9 is the next in the list, #11 Sock Monster (built). The 18 ideas after it in the list are also throwing games, so the next games are taken by rotating the kinds, as the plan says, each with its web check before the build. Game 10 is #36 Star Net (built), the first catching game. Game 11 is #66 Mandrakes (built), the first grow-and-tend game. Kinds not built yet: swing and pull, run and jump, timing, guard, light, pour, fight, shape-shift. Game 12 is planned as #69 Moon Batter (guard).
 
 The rank order is in `worlds.json`. #12 Bone Fetch, #13 Head Hoops, #14 Frog Rain, ... The build had stopped after Hedgehog Bowling on Thomas's word (13 Dec 18:28, "finisch the game and stop"). On 21 Dec he wrote "making the 100 games has to stay": the count stays, and the build restarts only on his word. At 17:46 he added "use only info of this project not others", so the method proposed for the restart rests on this series' own record only. At 18:01 he added "i dont want time in the plan, include in the plan to amke te games more fun". The plan is now `PLAN.md` in this folder (project doc `claude/2026-12-21-invented-worlds-plan.md`); the decision log of 21 Dec 18:01 has the reasons. At 23:45 he sent it again with "more fun to play", so the plan now puts a play list first, built on the measurements in "How the 8 play" above (decision log of 21 Dec 23:45). Before anything is shown: an itch.io game is called Rocket Snail and has the same premise, so ours needs a new name (`ideas/setup/fantasy-test.md`). A skipped idea keeps its row with status `skipped` and a note.
 

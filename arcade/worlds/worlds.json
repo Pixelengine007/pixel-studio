@@ -1064,8 +1064,9 @@
   "reel": 4,
   "build": 5,
   "star": false,
-  "cast": "the apothecary and the village: hedgehogs",
-  "status": "todo"
+  "cast": "you: a mole in an apron; the mandrakes; an owl; a village on the hill",
+  "status": "built",
+  "line": "You are the apothecary's mole in a night garden: drag up to pull sleeping mandrakes, fast in deep sleep, slowly in light sleep, and never when one is awake, or it screams and wakes the village."
  },
  {
   "rank": 67,
