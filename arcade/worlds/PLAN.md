@@ -4,7 +4,7 @@ Proposed on 21 Dec 2026. Changed on 22 Dec, after Thomas asked for research on h
 
 ## What is fixed
 
-- **100 games.** The count stays (Thomas, 21 Dec: "making the 100 games has to stay"). The list is `arcade/worlds/worlds.json`: 8 built, 2 skipped, 92 to go.
+- **100 games.** The count stays (Thomas, 21 Dec: "making the 100 games has to stay"). The list is `arcade/worlds/worlds.json`: 13 built, 2 skipped, 87 to go (23 Dec). An idea of Thomas's own that he asks for by name (the first: Undertow, 23 Dec) is built by this same plan and shown on the page, but is not one of the hundred.
 - **Two sources, and no others.** The series' own record (the list of 100, the bar in `arcade/STANDARD.md`, the 8 built games, the improve rounds, the play measurements in `README.md`), and the research Thomas asked for on 22 Dec, kept in `RESEARCH.md`. Nothing comes from other chats or from the idea loop (Thomas, 21 Dec: "use only info of this project not others"). Each rule below names its source.
 - **No time.** (Thomas: "i dont want time in the plan".) This plan has no hours, dates or pace. Steps run in order, and a step is done when its test is met. Where a test names seconds, they are seconds of play inside a game, counted by the test players.
 - **Fun to play comes first.** (Thomas: "include in the plan to amke te games more fun to play".) The research puts it in one line: a small game is fun to play when a better move earns a visibly better result, and the next result is not certain. The play list below is built on that line.

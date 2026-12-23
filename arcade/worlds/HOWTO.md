@@ -37,3 +37,12 @@ Read `PLAN.md` first: it says what to build in which order and what a game must 
 - Points only for something done well; a mistake that gives progress back takes its points back too.
 - At the end of a level: `max(0, round((par * 2 - G.rt) * 10))` for a fast level and 100 for a level without a lost life, each as a labelled `G.float` below the clear panel.
 - The clear panel sits where it does not cover the hero.
+
+## Learned on Undertow (23 Dec)
+
+- **A drag game needs test players with a hand.** With only a reaction delay, the slow player dragged as fast as the perfect one and scored the same. `player(delay, noise, thumb speed, circling speed)` in `games/undertow/game.js` limits how fast the thumb travels.
+- **A test player must wait for what it has seen.** One that came back up by its own count of the seconds was hit by a harpoon it thought had landed. It now stays under until the (late) picture shows the splash.
+- **Count what happens, not only the score.** A small script per game (`tools/dev/undertow_feel.py`: throws, cuts, plucks, ships for each test player; one page per level, `S.api.reset(seed)` for every run) showed in minutes what the order test could not: that nobody was ever hit.
+- **When a safe move is free, nobody takes a risk.** If ducking costs nothing and nothing is lost by it, every test player ducks and all score the same. Something has to be lost while you are safe (here: the crew run below deck, and the ship sails on).
+- **The tip above the thumb:** `gy = I.y - OFF` keeps what is dragged in view. `HD.tube` draws a tapering limb between two points; `b.clip` cuts a drawing off at a row (a ship going under).
+- **Results that flip between runs** usually mean one thing decides a whole level (one cut, one ship). Measure with six or eight seeds before changing a number.
