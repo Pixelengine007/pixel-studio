@@ -164,3 +164,7 @@
 - 00:27, in the Fist Fight chat, right after setting it to a newer model: the bare pitch, **"Undertow. You're a single kraken tentacle. Whip it up from the deep, pluck sailors off decks to grow longer, and coil masts to pull ships under. Harpoons sever everything past the cut, so length is both your power and your exposure."**
   No verb, no verdict on the two Undertows he already has (the page from the ideas chat; game 14 of Invented Worlds, where he had added "the greed is built into the tentacle itself").
   Read as: build it again, here. Answered with a third, from scratch, as a grey toy (`games/toy-undertow/`). His verdict by play is open.
+
+## 2026-12-25 — Undertow: "Go on", then "Build the real game"
+- After the grey toy and a report that ended with a rule question, he wrote only **"Go on"**. Asked by card what he meant; he chose **"Build the real game (Recommended)"**. So a bare "go on" after a finished toy again meant: the real game, chapter one, HD art, the toy's rules unchanged (as "build" and "continue" did for Floor Thirteen, Thin Ice, Black Box and Hearsay).
+- He did not answer the rule question (making "everything past the cut" literal) and did not say he had played the toy. Read as: not now, not no.

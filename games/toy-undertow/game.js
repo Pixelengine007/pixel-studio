@@ -498,7 +498,7 @@
       sim.input(use, x, y);
       if (this.armed) sim.step(dt);
       this.tell(dt);
-      if (sim.over) { this.state = sim.won ? 'won' : 'lost'; this.endT = 0; }
+      if (sim.over) { this.state = sim.won ? 'won' : 'lost'; this.endT = 0; this.endSecs = Math.round(sim.t); }      // the card shows what the hunt took (the clock ran on under it before)
     }
 
     // turn what the rules report into sound, marks and a line of words
@@ -520,7 +520,7 @@
         else if (e.k === 'armed') { S.sfx('armed'); if ((seen.armed += 1) <= 3) say('HARPOON IN HAND. TAKE HIM AFTER HE HAS THROWN', 2.6); }
         else if (e.k === 'mast') S.sfx('mast');
         else if (e.k === 'coil') { S.sfx('coil', 1 + (e.n - 1) * 0.18); seen.coil = true; this.coilT = this.clock; }
-        else if (e.k === 'slip') { S.sfx('slip'); say(`IT SLIPS. ${sim.lv.coils === 2 ? 'TWO' : 'THREE'} COILS HOLD HER`, 2.4); }
+        else if (e.k === 'slip') { S.sfx('slip'); say(`IT SLIPS. ${['', 'ONE', 'TWO', 'THREE', 'FOUR'][sim.lv.coils]} COILS HOLD HER`, 2.4); }
         else if (e.k === 'taut') { S.sfx('taut'); const w = sim.arm.wrap; if (w) say(w.y < sim.lv.band[1] - 12 ? 'TOO SHORT UP HERE. COIL LOWER, OR EAT MORE' : 'TOO SHORT. EAT MORE', 1.8); }
         else if (e.k === 'pull') { S.sfx('pull'); S.sfx('under'); this.shake = 0.5; this.pull = { y: e.y, side: e.side, ax: sim.arm.trail.length ? sim.arm.trail[0].x : K.MX }; const t0 = Math.round(sim.t); this.wasBest = best[this.li]; if (best[this.li] === undefined || t0 < best[this.li]) best[this.li] = t0; }
         else if (e.k === 'port') S.sfx('port');
@@ -684,7 +684,7 @@
         const py = 300, last = this.li === LEVELS.length - 1;
         ctx.fillStyle = 'rgba(6,14,22,0.9)'; ctx.fillRect(28, py, 304, 96); ctx.strokeStyle = won ? C.gold : C.red; ctx.lineWidth = 2; ctx.strokeRect(28, py, 304, 96);
         txt(won ? 'PULLED UNDER' : 'SHE MADE PORT', 180, py + 30, 'bold 20px monospace', won ? C.gold : C.red);
-        txt(won ? `${Math.round(sim.t)} S${this.wasBest !== undefined ? (Math.round(sim.t) < this.wasBest ? '  (BEST!)' : `  (BEST ${best[this.li]})`) : ''}   ${sim.eaten} EATEN   ${sim.cuts} ${sim.cuts === 1 ? 'CUT' : 'CUTS'}` : `${sim.eaten} EATEN   ${sim.cuts} ${sim.cuts === 1 ? 'CUT' : 'CUTS'}   ARM ${Math.round((a.len - 338) / 10)} OF ${Math.round((sim.need - 338) / 10)}`, 180, py + 52, '11px monospace', C.white);
+        txt(won ? `${this.endSecs} S${this.wasBest !== undefined ? (this.endSecs < this.wasBest ? '  (BEST!)' : `  (BEST ${best[this.li]})`) : ''}   ${sim.eaten} EATEN   ${sim.cuts} ${sim.cuts === 1 ? 'CUT' : 'CUTS'}` : `${sim.eaten} EATEN   ${sim.cuts} ${sim.cuts === 1 ? 'CUT' : 'CUTS'}   ARM ${Math.round((a.len - 338) / 10)} OF ${Math.round((sim.need - 338) / 10)}`, 180, py + 52, '11px monospace', C.white);
         if (e > cardAt + 0.6) txt(won ? (last ? 'THAT WAS THE LAST SHIP. TAP TO START OVER' : 'TAP FOR THE NEXT SHIP') : 'TAP TO TRY AGAIN', 180, py + 78, 'bold 11px monospace', Math.sin(t * 5) > -0.4 ? C.white : C.foam);
       }
       ctx.restore();

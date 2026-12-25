@@ -1,5 +1,6 @@
 # Undertow (grey toy): the real page in play mode, driven by real touches (two phone sizes) and a real mouse (a desktop window).
-# Usage:  python3 tools/dev/ut_live.py [site]      `site` tests the bundle in dist/toy-undertow-site/ (bundle first)
+# Usage:  python3 tools/dev/ut_live.py [site]      `site` tests the bundle in dist/<game>-site/ (bundle first)
+#   UT_GAME=undertow-deep in front tests the real game (same rules, same checks); pictures then go to /home/claude/shots/ud/
 # Checks per screen: it loads without errors and the loading line goes; nothing runs before the first touch; a drag raises the arm;
 # letting go takes it back under; a reach to a sailor holds him and eats him; circles on the mast are coils and letting go pulls her under;
 # the end card comes and a tap brings the next ship; the RETRY corner starts the ship again.
@@ -9,7 +10,8 @@ from playwright.sync_api import sync_playwright
 from browser import launch, serve_repo
 
 SITE = len(sys.argv) > 1 and sys.argv[1] == 'site'
-out = '/home/claude/shots/ut'
+GAME = os.environ.get('UT_GAME', 'toy-undertow')
+out = '/home/claude/shots/' + ('ut' if GAME == 'toy-undertow' else 'ud')
 os.makedirs(out, exist_ok=True)
 fails, errors, n_ok = [], [], 0
 
@@ -23,7 +25,7 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 
 def serve_site():
-    h = functools.partial(Quiet, directory='/home/claude/pixel-studio/dist/toy-undertow-site')
+    h = functools.partial(Quiet, directory=f'/home/claude/pixel-studio/dist/{GAME}-site')
     httpd = socketserver.TCPServer(('127.0.0.1', 0), h)
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     return httpd, f'http://127.0.0.1:{httpd.server_address[1]}/index.html'
@@ -40,7 +42,7 @@ def run(p, base, name, w, h, phone):
     page = b.new_page(viewport={'width': w, 'height': h}, has_touch=phone, is_mobile=phone, device_scale_factor=3 if phone else 1)
     page.on('pageerror', lambda e: errors.append(f'{tag}: {e}'))
     page.on('console', lambda m: errors.append(f'{tag}: {m.text}') if m.type == 'error' else None)
-    page.goto(base if SITE else f'{base}/games/toy-undertow/index.html')
+    page.goto(base if SITE else f'{base}/games/{GAME}/index.html')
     page.wait_for_function('window.__studio && window.__studio.ready && window.__studio.api', timeout=20000)
     page.wait_for_timeout(500)
     cdp = page.context.new_cdp_session(page)
