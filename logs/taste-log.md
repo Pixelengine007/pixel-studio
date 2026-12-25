@@ -159,3 +159,8 @@
 ## 2026-12-21 — The first two shelf toys, by play
 - Chipper Tangle (toy, v2) and Soap Foam (toy, v2), the cycle-2 toys that passed every part of the gameplay
   check: **"the thing is these games are not [fun]"** — both rejected. No detail given yet.
+
+## 2026-12-25 — Undertow, pasted a third time
+- 00:27, in the Fist Fight chat, right after setting it to a newer model: the bare pitch, **"Undertow. You're a single kraken tentacle. Whip it up from the deep, pluck sailors off decks to grow longer, and coil masts to pull ships under. Harpoons sever everything past the cut, so length is both your power and your exposure."**
+  No verb, no verdict on the two Undertows he already has (the page from the ideas chat; game 14 of Invented Worlds, where he had added "the greed is built into the tentacle itself").
+  Read as: build it again, here. Answered with a third, from scratch, as a grey toy (`games/toy-undertow/`). His verdict by play is open.
