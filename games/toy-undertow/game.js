@@ -460,7 +460,7 @@
     line: 'rgba(255,255,255,0.75)', red: '#ff4b3e', arm: '#4fc0a6', deep: '#2c7f79', suck: '#cdf5e8', gold: '#ffd766', ink: '#0b1420', white: '#ffffff',
   };
   const params = new URLSearchParams(window.location.search);
-  const seen = { drag: false, eat: false, lock: false, coil: false, took: 0, port: false };      // what the player has already done (hints stop then)
+  const seen = { drag: false, eat: false, lock: false, coil: false, took: 0, port: false, cut: 0, armed: 0 };      // what the player has already done (hints stop then)
   const best = [];      // the quickest time for each ship, on this page
   let current = null, levelIndex = 0, plays = 0;
 
@@ -505,18 +505,19 @@
     tell(dt) {
       const sim = this.sim, ev = sim.ev, say = (text, secs) => { this.msg = { text, t: secs || 2.2 }; };
       const pop = (s, x, y, col, big) => this.pops.push({ s, x, y, t: 0, life: big ? 1.3 : 0.9, col: col || C.white, big: !!big });
+      let meal = 0;
       for (let i = 0; i < ev.length; i++) {
         const e = ev[i];
         if (e.k === 'rise') { S.sfx('rise'); this.rings.push({ x: e.x, t: 0 }); seen.drag = true; }
         else if (e.k === 'dive') { S.sfx('dive'); this.rings.push({ x: e.x, t: 0 }); }
         else if (e.k === 'grab') { S.sfx('grab', 1 + (e.n - 1) * 0.15); if (e.guard) seen.took = 9; }
-        else if (e.k === 'eat') { S.sfx('eat', 1 + e.i * 0.12); seen.eat = true; if (e.i === e.n - 1) pop(e.n === 1 ? '+6 FATHOMS' : e.n === 2 ? 'TWO AT ONCE  +14' : 'THREE AT ONCE  +24', e.x, K.SEA - 14, e.n > 1 ? C.gold : C.suck, e.n > 1); }
+        else if (e.k === 'eat') { S.sfx('eat', 1 + e.i * 0.12); seen.eat = true; meal += e.gain; if (e.i === e.n - 1) { const f = Math.round(meal / 10); meal = 0; pop(e.n === 1 ? `+${f} FATHOMS` : `${e.n === 2 ? 'TWO' : 'THREE'} AT ONCE  +${f}`, e.x, K.SEA - 14, e.n > 1 ? C.gold : C.suck, e.n > 1); } }
         else if (e.k === 'lock') { S.sfx('lock'); if (!seen.lock) say('RED LINE: HE THROWS. LET GO AND DIVE!', 2.6); }
         else if (e.k === 'throw') { S.sfx('throw'); this.threw = sim.t; }
         else if (e.k === 'miss') { S.sfx('miss'); this.rings.push({ x: e.x, t: 0 }); if (seen.took < 3) { seen.took += 1; say('HIS HAND IS EMPTY NOW. TAKE HIM!', 2.2); } }
         else if (e.k === 'close') { S.sfx('close'); seen.lock = true; pop('CLOSE!', e.x, K.SEA - 22, C.gold, true); }
-        else if (e.k === 'cut') { S.sfx('cut'); this.shake = 0.3; seen.lock = true; this.bits.push({ pts: e.pts, t: 0 }); pop(`CUT  -${Math.round(e.lost / 10)}`, e.x, K.SEA - 26, C.red, true); say('THE HARPOON TOOK ALL THAT WAS OUT', 2.4); }
-        else if (e.k === 'armed') { S.sfx('armed'); say('HARPOON IN HAND. TAKE HIM AFTER HE HAS THROWN', 2.6); }
+        else if (e.k === 'cut') { S.sfx('cut'); this.shake = 0.3; seen.lock = true; this.bits.push({ pts: e.pts, t: 0 }); pop(`CUT  -${Math.round(e.lost / 10)}`, e.x, K.SEA - 26, C.red, true); if ((seen.cut += 1) <= 3) say('THE HARPOON TOOK ALL THAT WAS OUT', 2.4); }
+        else if (e.k === 'armed') { S.sfx('armed'); if ((seen.armed += 1) <= 3) say('HARPOON IN HAND. TAKE HIM AFTER HE HAS THROWN', 2.6); }
         else if (e.k === 'mast') S.sfx('mast');
         else if (e.k === 'coil') { S.sfx('coil', 1 + (e.n - 1) * 0.18); seen.coil = true; this.coilT = this.clock; }
         else if (e.k === 'slip') { S.sfx('slip'); say(`IT SLIPS. ${sim.lv.coils === 2 ? 'TWO' : 'THREE'} COILS HOLD HER`, 2.4); }
@@ -643,7 +644,7 @@
       this.rings.forEach((r) => { ctx.globalAlpha = 1 - r.t / 0.5; ctx.beginPath(); ctx.ellipse(r.x, SEA, 6 + r.t * 44, 2 + r.t * 6, 0, 0, TAU); ctx.stroke(); });
       ctx.globalAlpha = 0.55; ctx.beginPath(); for (let x = -10; x <= 370; x += 10) { const y = SEA + Math.sin(x * 0.06 + t * 1.6) * 1.4; if (x > -10) ctx.lineTo(x, y); else ctx.moveTo(x, y); } ctx.stroke(); ctx.globalAlpha = 1;
       if (won) for (let i = 0; i < 9; i++) { const k = (e * 0.9 + i * 0.37) % 1; ctx.globalAlpha = (1 - k) * Math.min(1, e); ctx.fillStyle = C.foam; disc(MX - 70 + ((i * 53) % 140), SEA + 70 - k * 70, 2 + (i % 3)); ctx.globalAlpha = 1; }
-      this.pops.forEach((p) => { ctx.globalAlpha = Math.min(1, (p.life - p.t) * 3); txt(p.s, clamp(p.x, 60, 300), p.y - p.t * 26, p.big ? 'bold 14px monospace' : 'bold 11px monospace', p.col); ctx.globalAlpha = 1; });
+      this.pops.forEach((p) => { ctx.globalAlpha = Math.min(1, (p.life - p.t) * 3); txt(p.s, clamp(p.x, 70, 290), p.y - p.t * 26, p.big ? 'bold 14px monospace' : 'bold 12px monospace', p.col); ctx.globalAlpha = 1; });
 
       // ---- the top strip: which ship, how near port she is, how long the arm is and how long it must be
       ctx.fillStyle = 'rgba(8,14,26,0.6)'; ctx.fillRect(-20, -OY - 10, 400, OY + 52);
@@ -669,7 +670,7 @@
         else if (ready && !seen.coil) hint = 'LONG ENOUGH. TOUCH THE MAST, THEN DRAW CIRCLES';
         else if (seen.eat && !ready && sim.eaten < 2) hint = 'EAT UNTIL THE ARM REACHES THE FLAG';
       }
-      if (hint) { ctx.font = 'bold 11px monospace'; const wd = ctx.measureText(hint).width + 16; ctx.fillStyle = 'rgba(6,14,22,0.72)'; ctx.fillRect(180 - wd / 2, SEA + 46, wd, 20); txt(hint, 180, SEA + 60, 'bold 11px monospace', this.msg ? C.gold : C.white); }
+      if (hint) { ctx.font = 'bold 12px monospace'; const wd = ctx.measureText(hint).width + 16; ctx.fillStyle = 'rgba(6,14,22,0.78)'; ctx.fillRect(180 - wd / 2, SEA + 45, wd, 22); txt(hint, 180, SEA + 60.5, 'bold 12px monospace', this.msg ? C.gold : C.white); }
       if (!seen.drag && !sim.over) {
         const k = (t % 1.5) / 1.5, hy = 548 - Math.min(1, k * 1.5) * 86;
         ctx.globalAlpha = k < 0.8 ? 0.85 : (1 - k) * 4; ctx.strokeStyle = C.white; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(180, hy, 15, 0, TAU); ctx.stroke(); ctx.fillStyle = 'rgba(255,255,255,0.25)'; disc(180, hy, 15);
