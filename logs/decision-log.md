@@ -1936,3 +1936,19 @@ Also operational: run.py stalls when detached; foreground chunks with --first-se
 - **Measured:** `arcade/worlds/README.md`, entry 14. Order test in order on all five tides (tide 1 level between the slow and the average player); bot test 6 runs: trivial players 0%, intended 100%.
 - **Against the difficulty mark:** the average test player loses about 0.7 of a life in a run, most on the last tide. The slow one does not pass tide 5 in eight tries (the mark says now and then). Left at the harder setting, by his "a bit harder" of 22 Dec.
 - **Not checked:** the sound by ear, a real phone, fun. No hand has tried the tip above the thumb or the circling gesture; whether the white and red aim line read on a phone.
+
+## 25 Dec 2026 (00:20) - Undertow: review pass on his "Review and improve"
+
+- **His words:** "Review and improve", with the Invented Worlds page open. Read as: review the game added last (Undertow, his own idea) against the studio's review list and fix what is found, without adding rules. Told to him in one sentence at the start; not asked.
+- **Found and changed** (the full list with numbers: `arcade/worlds/README.md`, entry 14, "Review pass"):
+  - the circle round a mast was unforgiving (within 46 px, counted round the mast only): now within 75 px and counted round the mast and round the circle's own middle; a thumb that lifts for an instant keeps its turns. A centred circle takes the same time as before.
+  - a harpoon in the air had no mark; the fixed aim was told by colour only; on a sloop the harpooner could stand under the ring of marks, where a tip that followed the ring was jabbed (he now stands at an end of the deck: a change of where one harpooner stands, not a new rule).
+  - the start screen played the drag and the circle without a thumb; the first tide's hint pointed at where the boat had been; the goal of a tide was a one-pixel line under the ships.
+  - the warning sounds ran backwards (the throw was the second quietest sound of the game).
+  - picture-only sparks drew from the game's random numbers.
+  - the perfect test player lost a life on the last tide in 4 of 48 fleets (in the live game too): it now allows for an aim that slides down the arm.
+- **Decided not to change:** the pluck zone (a taller one was tried: the slow test player then passed tide 5 in 3 of 60 fleets against 14 of 60); that all ships of a tide come from one side; the level table. No rule added, no number of the level table changed.
+- **Why the pluck zone went back:** it was meant as forgiveness for the thumb, with no hand to try it on; what could be measured was that it made the last tide harder for the slow player. An untested kindness that measurably costs is not an improvement.
+- **Measured (24 fleets each, slow / average / perfect):** lives lost 0/0/0, 0/0/0, 0.2/0/0, 0.7/0.3/0, 2.6/0.9/0 on tides 1 to 5; tide 5 cleared in 5, 21, 24 of 24. Order test in order on all five tides; bot test: trivial players 0%, intended 100%. Against the difficulty mark: tide 1 costs no life, the average one loses about 1.2 of three lives in a run (most on the last tide), the slow one loses lives from tide 3 and passes tide 5 about one time in five.
+- **Wrong on 23 Dec:** "the perfect player loses no life" rested on eight fleets; over 48 it lost one in 4. And the card said each ship's side was uncertain; it is the whole fleet's side.
+- **Not checked:** the sound by ear, a real phone, fun; no hand has tried the circle. The forgiveness of the circle is measured with a scripted thumb only.

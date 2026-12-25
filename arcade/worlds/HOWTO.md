@@ -46,3 +46,14 @@ Read `PLAN.md` first: it says what to build in which order and what a game must 
 - **When a safe move is free, nobody takes a risk.** If ducking costs nothing and nothing is lost by it, every test player ducks and all score the same. Something has to be lost while you are safe (here: the crew run below deck, and the ship sails on).
 - **The tip above the thumb:** `gy = I.y - OFF` keeps what is dragged in view. `HD.tube` draws a tapering limb between two points; `b.clip` cuts a drawing off at a row (a ship going under).
 - **Results that flip between runs** usually mean one thing decides a whole level (one cut, one ship). Measure with six or eight seeds before changing a number.
+
+## Learned on Undertow's review (25 Dec)
+
+- **Picture-only sparks must not draw from `G.rnd`.** Every `G.rnd` call moves the game's random numbers on, so one more puff changes which ships and waits come after it, and two files can no longer be compared run for run. Give such sparks their own small generator (Undertow: `puff(..., own)`).
+- **Eight runs hide a fault that comes once in twelve.** The perfect test player lost a life on the last tide in 4 of 48 fleets and showed none in 8. Count with 24 seeds or more before writing "never", and compare two files only on the same seeds, side by side (a copy of the old file in a second folder, the same tool on both).
+- **Two files that differ by one frame give different runs.** A change that makes one moment a frame earlier shifts everything after it; the means of 24 fleets then differ by chance (a clear rate by 2 of 24, lives lost by 0.3). To tell a real shift from that, run the same change on 60 fleets.
+- **A mark the game draws must be safe to follow.** The ring of marks round a sloop's mast passed 9 px from where a harpooner could stand. Check every guide (ring, arrow, hint hand) against what can hurt on its path.
+- **A gesture counts round its target and round itself.** A circle is measured round the mast and round the circle's own running middle, whichever is further on; the middle is taken no further than a few pixels from the target, so a loop beside it does not count. Test it with a scripted thumb that is wrong on purpose: small, large, off to the side, oval, jittery, lifting for a few frames.
+- **The warning has to get louder as the danger grows.** Measure every sound with `tools/dev/hs_sound.py <slug> 0` (`HS_NAMES=a,b,c`): here the throw was the second quietest sound of the game.
+- **One hand at a time, and none in a clip.** A game's own teaching hand follows the stage's rule (`!S.fixed`) and waits until the stage's hint is gone (`G.hintShown`). A hint that points at something that moves has to move with it.
+- **`demoHand: false`** (stage option): the game draws the demo's thumb itself with `Stage.hand`, for a drag or a circle that has to be followed all the way. Let the demo be played by a player whose thumb travels at a person's speed.

@@ -9,6 +9,7 @@
 //                         demoLen (seconds before the demo starts over, default 14), demoDone(G, w) (true to start over sooner), demoLevel
 //   badges: false         no shared row of level badges: the game draws its own picker in titlePanel and says where a tap lands with
 //   levelAt(G, x, y)      the level a tap on the start screen picks (0: none), in place of the badges
+//                         demoHand: false (the game draws the demo's thumb itself, with Stage.hand, e.g. for a drag that has to be followed all the way)
 //   G.demo                true while the demo plays (the game may skip sounds or effects then)
 (function () {
   'use strict';
@@ -191,7 +192,7 @@
       G.floats.forEach((f) => HD.btext(NB, f.txt, g.X(f.x), g.Y(f.y), f.r, 5, 'c'));
       if (def.art && (G.mode === 'title' || G.mode === 'end')) def.art(G, G.w, g, NB);      // the game's own title or end picture, part of the world picture
       if (G.mode === 'play' && !G.hintShown && G.level === 1 && !S.fixed && !move) drawHint(NB, def.hint, G.t);
-      if (G.mode === 'title' && def.demo && demo.tap && G.t - demo.tap.t < 0.75) { const k = (G.t - demo.tap.t) / 0.75, pr = k < 0.22 ? 3 : 0; if (k > 0.12) ringS(NB, demo.tap.x, demo.tap.y, 5 + (k - 0.12) * 26); hand(NB, demo.tap.x - 1, demo.tap.y + 4 - pr, pr); }
+      if (G.mode === 'title' && def.demo && def.demoHand !== false && demo.tap && G.t - demo.tap.t < 0.75) { const k = (G.t - demo.tap.t) / 0.75, pr = k < 0.22 ? 3 : 0; if (k > 0.12) ringS(NB, demo.tap.x, demo.tap.y, 5 + (k - 0.12) * 26); hand(NB, demo.tap.x - 1, demo.tap.y + 4 - pr, pr); }
       HD.resolve(NB, FB, o32, G.mood);
       octx.putImageData(img, 0, 0);
       ctx.imageSmoothingEnabled = false; let dx = 0, dy = 0; if (G.shakeT > 0) { dx = Math.round((G.rand() - 0.5) * 2 * G.shakeA) * K; dy = Math.round((G.rand() - 0.5) * 2 * G.shakeA) * K; }
