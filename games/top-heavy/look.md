@@ -18,6 +18,6 @@
 
 ## What is weaker than it should be
 - The thief is 16 x 26 px, as the rules have him: his mask, his stripes and the headlamp read, a face does not. The studio's rule of thumb asks 48 px for faces; that needs a view that moves in, which changes how the room plays and is for Thomas to decide. The giant's face (about 140 px) carries the expressions.
-- His hand when he wakes is a plain shape (palm, four fingers, a thumb, a flannel sleeve), less finished than his face.
+- (Fixed in review pass 1, 26 Dec 23:18: the hand has an arm with an elbow and a cuff, knuckles, joints and nails, closes into a fist round you and lifts you; the end card sits above his head so his open eye stays in view; his chin follows the rules' outline.)
 - On a tall phone the ceiling and the floor take the extra height; they are plain.
 - Seen in headless Chrome only, enlarged and in film strips; not on a real phone.

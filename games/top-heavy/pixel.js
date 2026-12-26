@@ -287,7 +287,7 @@
     const lx = -0.62, ly = -0.55;      // the lamp is up and to his left
     const skinShade = (nx, ny) => { const z = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny)), l = nx * lx + ny * ly + 0.45 * z; return l > 0.62 ? 5 : l > 0.3 ? 4 : l > -0.05 ? 3 : l > -0.4 ? 2 : 1; };
     // the jaw and chin, then the skull, so the face has a front
-    b.ell(cx - 50, Y(cy + 32), 30, 20, 'skin', (px, py, nx, ny) => skinShade(nx * 0.7 - 0.3, ny * 0.6 + 0.3));
+    b.ell(cx - 38, Y(cy + 34), 28, 20, 'skin', (px, py, nx, ny) => skinShade(nx * 0.7 - 0.3, ny * 0.6 + 0.3));      // the chin sits back behind the nose, where the rules have it
     b.ell(cx, Y(cy), rx, ry, 'skin', (px, py, nx, ny) => skinShade(nx, ny));
     // stubble: the jaw a step darker, a clean edge
     darken(b, cx - 82, Y(cy + 36 - lift * 0) - 0, cx + 10, Y(cy + 56), 1, (x, y) => { const fy = y - oy - cy, fx = x - cx; return b.R[y * W + x] === rk.skin && fy > 30 - (fx + 60) * 0.12 && fx < 4; });
@@ -299,8 +299,8 @@
     b.ell(cx - 57, Y(cy + 21), 6, 4, 'skin', (px, py, nx, ny) => (ny < 0 ? -9 : 2));
     b.ell(cx - 70, Y(cy + 21), 3 + st.nostril, 1.6 + st.nostril * 0.4, 'skin', 0);
     // the mouth, a little open while he breathes out
-    b.line(cx - 62, Y(cy + 42), cx - 40, Y(cy + 40), 'skin', 1, 1); b.line(cx - 60, Y(cy + 43), cx - 44, Y(cy + 42), 'blush', 2, 1);
-    if (st.out) b.rect(cx - 58, Y(cy + 41), 10, 2, 'ink', 1);
+    b.line(cx - 58, Y(cy + 39), cx - 38, Y(cy + 38), 'skin', 1, 1); b.line(cx - 57, Y(cy + 40), cx - 42, Y(cy + 40), 'blush', 2, 1);
+    if (st.out) b.rect(cx - 57, Y(cy + 38), 9, 2, 'ink', 1);
     // the ear, with its fold
     b.ell(cx + 14, Y(cy + 4), 9, 14, 'skin', (px, py, nx, ny) => (nx * nx + ny * ny > 0.62 ? (nx < 0 ? 4 : 3) : ny < 0 ? 4 : 3));
     b.ell(cx + 16, Y(cy + 6), 4, 8, 'skin', (px, py, nx, ny) => (nx < -0.3 ? 1 : 2));
@@ -360,7 +360,7 @@
   // ======================================================================================================
   // the frame
   // ======================================================================================================
-  function newFx(sim) { return { sim, t: -1, landT: -9, dust: [], motes: [], prevLand: 0, flapUntil: -9, lampRattle: 0, clothes: 0, moth: { x: 200, y: 330, a: 0 }, wakeT: -1 }; }
+  function newFx(sim) { return { sim, scatter: null, t: -1, landT: -9, dust: [], motes: [], prevLand: 0, flapUntil: -9, lampRattle: 0, clothes: 0, moth: { x: 200, y: 330, a: 0 }, wakeT: -1 }; }
 
   function frame(sc, ctx) {
     if (!U) { U = window.THRules; K = U.K; IT = U.ITEMS; R = U.ROOM; LG = U.LEDGE; rk = {}; ['rock', 'porcel', 'white', 'gold', 'red', 'ink', 'sp4', 'cream', 'wood', 'skin', 'skinB', 'velvet', 'plank', 'dust', 'fire'].forEach((n) => { rk[n] = r(n); }); }
@@ -431,12 +431,14 @@
       drawItem(b, Lo.id, Lo.x, Lo.y - I.h / 2 - (walk !== undefined ? 1 : 0), Lo.rest ? 0 : (Lo.rot || 0), id, { face: Lo.id === 'chicken' ? (Lo.rest ? Lo.wdir : (Lo.vx < 0 ? -1 : 1)) : 1, walk, flap: Lo.id === 'chicken' && !Lo.rest && Math.floor(t * 14) & 1 });
       ring1(b, id);
       if (Lo.rest && !over) { const w = String(I.val), x = Math.round(Lo.x), y = Math.round(Lo.y - I.h - 10); HD.btext(b, w, x, Y(y), 'gold', 4, 'c'); }
+      // loot glints: a little star on what shines, now and then
+      if (Lo.rest && !over && Lo.id !== 'chicken' && Lo.id !== 'pillow') { const gl = (t * 0.5 + hash(I.val, I.w)) % 1; if (gl < 0.15) { const big = gl > 0.04 && gl < 0.11, gx = Math.round(Lo.x + I.w * 0.24), gy = Y(Lo.y - I.h * 0.78); b.rect(gx - (big ? 2 : 1), gy, big ? 5 : 3, 1, 'white', 5, 0, 1); b.rect(gx, gy - (big ? 2 : 1), 1, big ? 5 : 3, 'white', 5, 0, 1); } }
     }
 
     // ---- the thief and his tower
     const g = sim.geom(), st = sim.st, carry = st.items.length > 0, sliding = st.slideOn.some(Boolean);
     if (sc.landed.length) fx.landT = t;
-    const showThief = !(sim.caught && e > 0.12) && !(sim.escaped && e > 0.35);
+    const showThief = !sim.caught && !(sim.escaped && e > 0.35);
     if (showThief) {
       const walk = p.on && Math.abs(p.vx) > 5 ? Math.floor(p.phase * 2) & 3 : -1;
       drawThief(b, p.x, p.y, { face: p.face, walk, air: !p.on, carry, squash: t - fx.landT < 0.12, brace: sliding }, 20);
@@ -470,12 +472,49 @@
     if (hd) {
       if (hd.st === 'wind') { const u = clamp(hd.t / K.WIND_UP, 0, 1), sy = Y(hd.sy); darken(b, Math.round(hd.sx - K.REACH), sy - 4, Math.round(hd.sx + K.REACH), sy + 1, u > 0.5 ? 2 : 1, (x, y) => { const nx = (x - hd.sx) / K.REACH, ny = (y - sy + 1.5) / 4; return nx * nx + ny * ny < 1; });
         const n = 26; for (let k = 0; k < n; k++) { if ((k + Math.floor(t * 18)) % 3 === 0) continue; const a = k / n * TAU; b.rect(Math.round(hd.sx + Math.cos(a) * K.REACH), Math.round(sy - 1 + Math.sin(a) * 4), 2, 1, 'red', 5, 0, 1); } }
-      const hy = hd.st === 'wind' ? hd.y - 16 * clamp(hd.t / K.WIND_UP, 0, 1) : hd.y, hx = hd.x, slam = hd.st === 'slam';
-      HD.tube(b, hx + 22, Y(hy - 12), W + 30, Y(hy - 150), 15, 20, 'flannel', 2, 9);
-      b.ell(hx, Y(hy), 25, 15, 'skin', (px, py, nx, ny) => (nx * -0.6 + ny * -0.7 > 0.35 ? 4 : ny > 0.5 ? 2 : 3), 9);
-      for (let k = 0; k < 4; k++) { const fxk = hx - 18 + k * 11.5, len = slam ? 9 : 14; HD.tube(b, fxk, Y(hy + 6), fxk - 2, Y(hy + 6 + len), 4.2, 3.6, 'skin', k === 0 ? 2 : 3, 9); b.rect(Math.round(fxk - 3), Y(hy + 6 + len), 3, 2, 'cream', 4, 9); }
-      HD.tube(b, hx - 22, Y(hy - 2), hx - 30, Y(hy + 8), 5, 4, 'skin', 3, 9);
+      const grab = sim.caught, liftU = grab ? clamp((e - 0.18) / 0.45, 0, 1) : 0, up = liftU * liftU * (3 - 2 * liftU) * 46;
+      const shk = grab && e > 0.75 && e < 1.6 ? Math.round(Math.sin(t * 34) * 2) : 0;
+      const hy = (hd.st === 'wind' ? hd.y - 16 * clamp(hd.t / K.WIND_UP, 0, 1) : hd.y) - up, hx = hd.x + shk, slam = hd.st === 'slam' && !grab, wind = hd.st === 'wind';
+      // caught: what was on your back flies off (a picture only: the night is over)
+      if (grab) {
+        if (!fx.scatter) fx.scatter = sim.geom().map((q, k) => ({ id: q.id, x: q.cx, y: q.cy, vx: (k % 2 ? 1 : -1) * (50 + hash(k, 21) * 90), vy: -150 - hash(k, 22) * 110, rot: sim.st.th, spin: (k % 2 ? 1 : -1) * (4 + hash(k, 23) * 5), rest: false }));
+        fx.scatter.forEach((q, k) => {
+          if (!q.rest) { const hh = IT[q.id].h / 2, y0 = q.y + hh; q.vy += (q.id === 'chicken' ? 300 : 800) * dt; q.x = clamp(q.x + q.vx * dt, 14, 232); q.y += q.vy * dt; q.rot += q.spin * dt;
+            if (q.vy > 0) for (const l of R.ledges) { if (q.x < l.x0 || q.x > l.x1 || y0 > l.y + 0.5 || q.y + hh < l.y) continue;      // it comes down on whatever is under it
+              q.y = l.y - hh; if (q.vy > 120 && q.id !== 'vase') { q.vy *= -0.35; q.vx *= 0.5; q.spin *= 0.4; } else { q.rest = true; q.rot = 0; } break; } }
+          if (q.id === 'vase' && q.rest) { [[-8, 0, 3], [-3, -1, 2], [2, 0, 4], [6, -1, 2]].forEach(([dx, dy, w], j) => b.rect(Math.round(q.x) + dx, Y(q.y + IT.vase.h / 2 - 1 + dy), w, 1 + (j & 1), j % 2 ? 'porcel' : 'white', j % 2 ? 3 : 4)); return; }
+          drawItem(b, q.id, q.x, q.y, q.rot, 70 + k, { face: q.vx < 0 ? -1 : 1, flap: q.id === 'chicken' && !q.rest && Math.floor(t * 14) & 1 }); ring1(b, 70 + k);
+        });
+      }
+      // the arm: his shoulder is off the right edge; an elbow; the wrist, in a cream cuff
+      const wx = hx + 19, wy = hy - 11, sx2 = W + 16, sy2 = 456 - lift, ex2 = (wx + sx2) / 2 + 8, ey2 = Math.min(wy, sy2) - 30, al = hyp(ex2 - wx, ey2 - wy) || 1, ax = (ex2 - wx) / al, ay = (ey2 - wy) / al;
+      HD.tube(b, ex2, Y(ey2), sx2, Y(sy2), 17, 21, 'flannel', 2, 9);
+      HD.tube(b, wx + ax * 8, Y(wy + ay * 8), ex2, Y(ey2), 14, 17, 'flannel', 2, 9);
+      HD.tube(b, wx + ax * 2, Y(wy + ay * 2), wx + ax * 7, Y(wy + ay * 7), 15, 15, 'cream', 1, 9);
+      if (grab) {
+        // your legs, kicking, out of the bottom of his fist
+        const kick = Math.round(Math.sin(t * 17) * 3), ly = hy + 15;
+        HD.tube(b, hx - 3, Y(ly), hx - 4 + kick, Y(ly + 11), 1.8, 1.6, 'ink', 2, 21); HD.tube(b, hx + 3, Y(ly), hx + 4 - kick, Y(ly + 11), 1.8, 1.6, 'ink', 2, 21);
+        b.rect(Math.round(hx - 7 + kick), Y(ly + 11), 5, 2, 'ink', 1, 21); b.rect(Math.round(hx + 2 - kick), Y(ly + 11), 5, 2, 'ink', 1, 21); ring1(b, 21, 'cream', 3);
+        // the fist: the back of the hand, four curled fingers, the thumb across them
+        b.ell(hx, Y(hy + 1), 22, 16, 'skin', (px, py, nx, ny) => (ny < -0.35 ? 4 : ny > 0.55 ? 2 : 3), 9);
+        for (let k = 0; k < 4; k++) { const kx = hx - 15 + k * 10; b.ell(kx, Y(hy + 11), 5.6, 6, 'skin', (px, py, nx, ny) => (ny < -0.2 ? 4 : nx > 0.55 ? 2 : 3), 9); b.rect(Math.round(kx + 5), Y(hy + 8), 1, 7, 'skin', 1, 9); }
+        HD.tube(b, hx - 21, Y(hy + 3), hx - 4, Y(hy + 12), 5.2, 4.6, 'skin', 3, 9); b.rect(Math.round(hx - 6), Y(hy + 10), 4, 3, 'cream', 4, 9);
+      } else {
+        // the open hand, palm down: knuckles, four fingers with a joint and a nail each, the thumb
+        const len = slam ? 8 : wind ? 16 : 13, spread = wind ? 2.2 : slam ? 1.2 : 0.4;
+        b.ell(hx, Y(hy), 25, 15, 'skin', (px, py, nx, ny) => (ny < -0.35 ? 4 : ny > 0.6 ? 2 : 3), 9);
+        for (let k = 0; k < 4; k++) {
+          const kx = hx - 17 + k * 11.5, tx = kx + (k - 1.5) * spread, ty = hy + 7 + len;
+          HD.tube(b, kx, Y(hy + 7), tx, Y(ty), 4.6, 4, 'skin', k === 3 ? 2 : 3, 9);
+          b.ell(kx, Y(hy + 7), 4.8, 3.6, 'skin', (px, py, nx, ny) => (ny < 0 ? 5 : 4), 9);      // the knuckle
+          b.rect(Math.round((kx + tx) / 2 - 3), Y(hy + 7 + len * 0.52), 6, 1, 'skin', 1, 9);      // the joint
+          b.rect(Math.round(tx - 2), Y(ty + 1), 4, 3, 'cream', 4, 9);      // the nail
+        }
+        HD.tube(b, hx - 21, Y(hy - 1), hx - 31, Y(hy + 9), 5.4, 4.6, 'skin', 3, 9); b.rect(Math.round(hx - 34), Y(hy + 9), 4, 3, 'cream', 4, 9);
+      }
       ring1(b, 9);
+      heroLight(b, 9, 9, 1.25, 2.4);      // his hand reads wherever it comes down, also in the dark under the table
     }
 
     // ---- dust where things land, shards of the vase, rings of noise, the worth of what you take
@@ -491,7 +530,7 @@
     // ---- the top strip: what is on your back, how near he is to waking, best, retry
     const best = sc.best();
     b.rect(0, 0, W, 27, 'ink', 1, 0, 1); b.rect(0, 27, W, 1, 'gold', 1, 0, 1);
-    HD.btext(b, 'ON YOUR BACK ' + sim.worth(), 7, best >= 0 ? 5 : 10, carry ? 'gold' : 'cream', carry ? 5 : 3, 'l');
+    { const has = carry && !sim.caught; HD.btext(b, 'ON YOUR BACK ' + (sim.caught ? 0 : sim.worth()), 7, best >= 0 ? 5 : 10, has ? 'gold' : 'cream', has ? 5 : 3, 'l'); }
     if (best >= 0) HD.btext(b, 'BEST ' + best, 7, 16, 'cream', 2, 'l');
     { const mx = 150, mw = 104, my = 9, dw = Math.round(mw * Math.min(1, sim.dawn() / 100)), nw = sim.awake ? mw : Math.round(mw * Math.min(1, (sim.dawn() + sim.z) / 100));
       b.rect(mx - 1, my - 1, mw + 2, 10, 'ink', 3, 0, 1); b.rect(mx, my, mw, 8, 'ink', 0, 0, 1);
@@ -508,7 +547,7 @@
     const sk = sc.stick;
     if (sk && !over) { HD.ring(b, sk.ax, sk.ay + oy, 26, 'cream', 2); b.ell(sk.x, sk.y + oy, 7, 7, 'cream', 3, 0, 1); }
     // the start: the name over the room, until the first move
-    if (!sc.armed && !over && !fixed) { bigSay('TOP HEAVY', 180, Y(50), 40, 'gold'); HD.btext(b, 'CHAPTER ONE: THE KITCHEN', 180, Y(98), 'cream', 4, 'c'); }
+    if (!sc.armed && !over && !fixed) { bigSay('TOP HEAVY', 180, Y(50), 40, 'gold'); HD.btext(b, 'STEAL WHAT YOU CAN. DO NOT WAKE HIM', 180, Y(98), 'cream', 5, 'c'); HD.btext(b, 'CHAPTER ONE: THE KITCHEN', 180, Y(37), 'cream', 3, 'c'); }
     // the end card
     if (over) endCard(sc, sim, t, e, best);
 
@@ -521,14 +560,16 @@
 
   function endCard(sc, sim, t, e, best) {
     const b = NB, u = clamp(e / 0.4, 0, 1); if (u < 0.3) return;
-    const py = 232 + oy, ph = 156, gold = sim.escaped;
+    const py = 92 + oy, ph = 156, gold = sim.escaped;      // high on the wall, so his face (and his open eye) stay in view under it
     b.rect(20, py, 320, ph, 'ink', 1, 0, 1); b.rect(20, py, 320, 2, gold ? 'gold' : 'red', 4, 0, 1); b.rect(20, py + ph - 2, 320, 2, gold ? 'gold' : 'red', 3, 0, 1);
     if (gold) {
       bigSay('HOME!', 180, py + 10, 30, 'gold');
-      HD.btext(b, 'YOU CARRIED OUT ' + sim.haul, 180, py + 52, 'cream', 5, 'c');
-      const ids = sim.st.items.map((it) => it.id), w = ids.reduce((a, id) => a + IT[id].w + 6, -6); let x = 180 - w / 2, k = 0;
-      ids.forEach((id) => { drawItem(b, id, x + IT[id].w / 2, py - oy + 92, 0, 60 + k, { face: 1 }); ring1(b, 60 + k); x += IT[id].w + 6; k++; });
-      HD.btext(b, sim.haul >= 100 ? 'ALL SIX. A PERFECT NIGHT' : `BEST ${best} OF 100`, 180, py + 116, 'cream', 3, 'c');
+      const ids = sim.st.items.map((it) => it.id), shown = Math.min(ids.length, Math.max(0, Math.floor((e - 0.5) / 0.22) + 1)), done = e > 0.5 + ids.length * 0.22 + 0.15;
+      let sum = 0; for (let k = 0; k < shown; k++) sum += IT[ids[k]].val;
+      HD.btext(b, 'YOU CARRIED OUT ' + sum, 180, py + 52, done ? 'gold' : 'cream', 5, 'c');
+      const w = ids.reduce((a, id) => a + IT[id].w + 6, -6); let x = 180 - w / 2;
+      ids.forEach((id, k) => { if (k < shown) { const pop = k === shown - 1 && !done ? -3 : 0; drawItem(b, id, x + IT[id].w / 2, py - oy + 92 + pop, 0, 60 + k, { face: 1 }); ring1(b, 60 + k); } x += IT[id].w + 6; });
+      if (done) HD.btext(b, sim.haul >= 100 ? 'ALL SIX. A PERFECT NIGHT' : `BEST ${best} OF 100`, 180, py + 116, 'cream', 3, 'c');
     } else {
       bigSay('CAUGHT!', 180, py + 10, 30, 'red');
       HD.btext(b, sim.wokeBy === 'DAWN' ? 'DAWN WOKE HIM' : `${sim.wokeBy} WOKE HIM`, 180, py + 52, 'cream', 5, 'c');

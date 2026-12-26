@@ -323,12 +323,22 @@
       banner: false,
     });
     studio.game = game;
+    if (fixed) gate(game);
     game.events.once('ready', () => {
       if (fixed) game.loop.sleep();
       studio.ready = true;
     });
     return game;
   };
+
+  // Bot and clip modes: only the tools may advance the game. Phaser starts its own loop right after 'ready' (so the sleep() there does
+  // nothing) and until 26 Dec 2026 the game also ran in real time between the tools' steps: the same seed played differently every time,
+  // and a clip skipped whatever happened while a frame was being saved. The game's step is now shut to everything but studio.step.
+  function gate(game) {
+    const real = game.step; let tool = false;
+    game.step = function (time, delta) { if (tool) real.call(game, time, delta); };
+    studio.toolStep = function (time, delta) { tool = true; try { real.call(game, time, delta); } finally { tool = false; } };
+  }
 
   // Smooth (painted) games: a fixed logical playfield (default 360 x 640) rendered at 2x for crisp
   // painted art. Taller phones get extra height (logical units) above the playfield, never wider.
@@ -351,6 +361,7 @@
     });
     studio.game = game;
     studio.view = { width: LW, height: lh, playHeight: LH, extra: lh - LH, res: RES };
+    if (fixed) gate(game);
     game.events.once('ready', () => {
       if (fixed) game.loop.sleep();
       studio.ready = true;
@@ -363,7 +374,7 @@
     const g = studio.game;
     for (let i = 0; i < (n || 1); i++) {
       studio.frameIndex += 1;
-      g.step(studio.frameIndex * DT, DT);
+      (studio.toolStep || g.step.bind(g))(studio.frameIndex * DT, DT);
     }
   };
   studio.setInput = function (v) { studio.input._virtual = Object.assign({ down: false, left: false, right: false }, v); };

@@ -181,3 +181,6 @@
 ## 2026-12-26 — Undertow, chapter one: "Review and improve", "Pause", "go on"
 - On the chapter-one page he wrote **"Review and improve"** (11:11), then **"Pause"** (11:50), then **"go on"** (15:48, with the page open). No word about the game itself, and still no verdict by play on any Undertow.
 - Read by his standing meaning (smoother, find errors, no new rule). Done as that: fingers, sound levels, speed with the same picture, picture faults. Nothing of his taste to record beyond that he keeps the game open and asks for another pass.
+
+## 2026-12-26 22:57 — Top Heavy, chapter one: "review and impove"
+- Seven hours after chapter one went on its page he wrote **"review and impove"**, nothing else: no verdict in words on the picture or the play. Read as on the other games: a review pass, no new rule. Done as pass 1 (decision log, 23:18).

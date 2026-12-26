@@ -603,27 +603,27 @@
   window.THRules = { K, ITEMS, ROOM, LEDGE, giantLeft, inHead };
   const N = (type, f0, f1, at, dur, vol, x) => Object.assign({ type, f0, f1, at, dur, vol }, x || {});
   S.defineSfx('jump', [N('square', 300, 520, 0, 0.08, 0.1)]);
-  S.defineSfx('land', [N('triangle', 150, 70, 0, 0.08, 0.22)]);
+  S.defineSfx('land', [N('triangle', 150, 70, 0, 0.08, 0.2), N('triangle', 430, 210, 0, 0.06, 0.12)]);
   S.defineSfx('take', [N('square', 660, 990, 0, 0.07, 0.13), N('square', 990, 1320, 0.06, 0.06, 0.1)]);
-  S.defineSfx('creak', [N('sawtooth', 210, 150, 0, 0.16, 0.08, { bp: 900, q: 2 })]);
+  S.defineSfx('creak', [N('sawtooth', 430, 330, 0, 0.11, 0.3, { bp: 1300, q: 3 }), N('sawtooth', 520, 380, 0.1, 0.12, 0.26, { bp: 1500, q: 3 })]);
   S.defineSfx('clang', [N('square', 880, 860, 0, 0.5, 0.18), N('square', 1318, 1300, 0, 0.35, 0.1), N('noise', 0, 0, 0, 0.08, 0.3, { bp: 2500, q: 1 })]);
   S.defineSfx('smash', [N('noise', 0, 0, 0, 0.35, 0.32, { bp: 3200, q: 1 }), N('noise', 0, 0, 0.05, 0.2, 0.2, { bp: 6000, q: 2 }), N('square', 1800, 2400, 0, 0.05, 0.08)]);
-  S.defineSfx('thud', [N('triangle', 120, 55, 0, 0.18, 0.32), N('noise', 0, 0, 0, 0.1, 0.18, { bp: 400, q: 1 })]);
-  S.defineSfx('boing', [N('triangle', 240, 540, 0, 0.13, 0.2)]);
+  S.defineSfx('thud', [N('triangle', 120, 55, 0, 0.18, 0.3), N('triangle', 360, 150, 0, 0.12, 0.26), N('noise', 0, 0, 0, 0.1, 0.3, { bp: 900, q: 1 })]);
+  S.defineSfx('boing', [N('triangle', 240, 540, 0, 0.13, 0.16), N('square', 480, 1080, 0, 0.13, 0.07)]);
   S.defineSfx('soft', [N('noise', 0, 0, 0, 0.12, 0.08, { bp: 600, q: 1 })]);
   S.defineSfx('squawk', [N('square', 900, 620, 0, 0.14, 0.14), N('square', 1250, 820, 0.12, 0.16, 0.12)]);
   S.defineSfx('bok', [N('square', 520, 470, 0, 0.07, 0.11), N('square', 560, 500, 0.12, 0.08, 0.11)]);
-  S.defineSfx('flap', [N('noise', 0, 0, 0, 0.06, 0.16, { bp: 1400, q: 1 }), N('noise', 0, 0, 0.09, 0.06, 0.16, { bp: 1400, q: 1 }), N('noise', 0, 0, 0.18, 0.06, 0.14, { bp: 1400, q: 1 })]);
-  S.defineSfx('bonk', [N('triangle', 220, 110, 0, 0.16, 0.3), N('noise', 0, 0, 0, 0.06, 0.2, { bp: 800, q: 1 })]);
+  S.defineSfx('flap', [N('noise', 0, 0, 0, 0.06, 0.5, { bp: 1400, q: 1 }), N('noise', 0, 0, 0.09, 0.06, 0.5, { bp: 1400, q: 1 }), N('noise', 0, 0, 0.18, 0.06, 0.44, { bp: 1400, q: 1 })]);
+  S.defineSfx('bonk', [N('triangle', 220, 110, 0, 0.16, 0.26), N('square', 440, 230, 0, 0.12, 0.09), N('noise', 0, 0, 0, 0.06, 0.3, { bp: 1100, q: 1 })]);
   S.defineSfx('clink', [N('square', 1700, 1650, 0, 0.12, 0.1), N('square', 2550, 2500, 0, 0.08, 0.06)]);
   S.defineSfx('inhale', [N('noise', 0, 0, 0, 1.5, 0.06, { bp: 700, q: 1, att: 1.2 })]);
   S.defineSfx('exhale', [N('noise', 0, 0, 0, 0.9, 0.12, { bp: 380, q: 1, att: 0.15 }), N('sawtooth', 70, 60, 0, 0.7, 0.05, { bp: 300, q: 1, att: 0.1 })]);
   S.defineSfx('stir', [N('sawtooth', 95, 70, 0, 0.55, 0.16, { bp: 500, q: 1, att: 0.08 })]);
   S.defineSfx('wake', [N('sawtooth', 130, 55, 0, 1.3, 0.24, { bp: 700, q: 1, att: 0.1 }), N('noise', 0, 0, 0, 1.0, 0.16, { bp: 500, q: 1, att: 0.1 })]);
-  S.defineSfx('windup', [N('square', 180, 360, 0, 0.45, 0.06)]);
-  S.defineSfx('slam', [N('noise', 0, 0, 0, 0.3, 0.38, { bp: 300, q: 1 }), N('triangle', 90, 38, 0, 0.32, 0.36)]);
+  S.defineSfx('windup', [N('square', 330, 700, 0, 0.45, 0.07)]);
+  S.defineSfx('slam', [N('noise', 0, 0, 0, 0.3, 0.75, { bp: 1000, q: 0.6 }), N('triangle', 90, 38, 0, 0.32, 0.3), N('square', 330, 120, 0, 0.22, 0.16)]);
   S.defineSfx('out', [523, 659, 784, 1047].map((f, i) => N('square', f, f, i * 0.09, 0.12, 0.13)));
-  S.defineSfx('caught', [N('square', 392, 196, 0, 0.5, 0.16), N('triangle', 98, 49, 0.1, 0.6, 0.24)]);
+  S.defineSfx('caught', [N('square', 392, 196, 0, 0.5, 0.15), N('triangle', 98, 49, 0.1, 0.6, 0.22), N('square', 740, 370, 0.5, 0.35, 0.08)]);
 
   const seen = { walk: false, jump: false, take: false, stack: false, slide: 0, stir: false, drop: false, out: false, lamp: false, breath: false, empty: 0 };      // what the player has already done (hints stop then)
   let best = -1, current = null, plays = 0;
@@ -637,7 +637,7 @@
       if (!window.__thHooked) { window.__thHooked = true; this.game.events.on('postrender', () => current && current.draw()); }
       this.sim = new Sim(S.rng(S.fixed ? S.seed * 31 + 7 : (Date.now() % 100000) + plays * 977));
       this.state = 'playing'; this.endT = 0; this.clock = 0; this.shake = 0; this.msg = null; this.rings = []; this.bits = []; this.pops = []; this.creakT = -9; this.lastBreath = ''; this.landed = [];
-      this.stick = null; this.jumpQ = false; this.dropQ = false; this.keyT = 0; this.started = S.fixed; this.armed = S.fixed; this.plays = plays;
+      this.countK = 0; this.stick = null; this.jumpQ = false; this.dropQ = false; this.keyT = 0; this.started = S.fixed; this.armed = S.fixed; this.plays = plays;
       this.registerTools();
       if (!S.fixed) {
         while (this.input.manager.pointersTotal < 3) this.input.addPointer(1);
@@ -710,6 +710,7 @@
       S.input.update(); this.clock += dt;
       if (this.state !== 'playing') {
         this.endT += dt; sim.step(dt); this.tell(dt);
+        if (sim.escaped) { const n = sim.st.items.length, k = Math.min(n, Math.max(0, Math.floor((this.endT - 0.5) / 0.22) + 1)); while (this.countK < k) { S.sfx('take', 1 + this.countK * 0.1); this.countK += 1; } }
         if (S.fixed && this.endT > 0.5) return;
         if (!S.fixed && this.endT > 1.2 && this.keys && (this.keys.SPACE.isDown || this.keys.UP.isDown)) this.scene.restart();
         return;
