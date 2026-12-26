@@ -437,30 +437,43 @@
   // =====================================================================================================
   const S = window.Studio, RES = 1;
   window.UDRules = { K, LEVELS, sight, angleOf };
-  // every tone above 300 Hz, for a phone's speaker; the danger (the red line, the throw, the cut) is the loudest
+  // Sound, measured as a phone's small speaker plays it (tools/dev/hs_sound.py; nothing below about 400 Hz comes out of one).
+  // Loudest: the pull, the cut, the red line, the throw. The splash of every rise and dive is quiet but heard.
   const N = (type, f0, f1, at, dur, vol, x) => Object.assign({ type, f0, f1, at, dur, vol }, x || {});
-  S.defineSfx('rise', [N('noise', 0, 0, 0, 0.08, 0.1, { bp: 1800, q: 1 })]);
-  S.defineSfx('dive', [N('noise', 0, 0, 0, 0.1, 0.09, { bp: 900, q: 1 })]);
-  S.defineSfx('grab', [N('square', 520, 780, 0, 0.06, 0.13)]);
-  S.defineSfx('eat', [N('square', 392, 311, 0, 0.11, 0.17), N('triangle', 587, 784, 0.08, 0.1, 0.15)]);
+  S.defineSfx('rise', [N('noise', 0, 0, 0, 0.2, 0.2, { bp: 1700, q: 0.7 }), N('triangle', 620, 990, 0, 0.07, 0.05)]);
+  S.defineSfx('dive', [N('noise', 0, 0, 0, 0.18, 0.22, { bp: 950, q: 0.7 }), N('triangle', 740, 440, 0, 0.08, 0.05)]);
+  S.defineSfx('grab', [N('square', 520, 780, 0, 0.07, 0.17)]);
+  S.defineSfx('eat', [N('square', 494, 392, 0, 0.12, 0.19), N('triangle', 659, 880, 0.08, 0.1, 0.17)]);
   S.defineSfx('lock', [N('square', 1245, 1245, 0, 0.06, 0.24), N('square', 1245, 1245, 0.1, 0.06, 0.24)]);
-  S.defineSfx('throw', [N('noise', 0, 0, 0, 0.14, 0.26, { bp: 2600, q: 1 }), N('square', 880, 440, 0, 0.1, 0.14)]);
-  S.defineSfx('miss', [N('noise', 0, 0, 0, 0.14, 0.1, { bp: 1000, q: 1 })]);
-  S.defineSfx('close', [N('triangle', 880, 1320, 0, 0.1, 0.15)]);
+  S.defineSfx('throw', [N('noise', 0, 0, 0, 0.14, 0.34, { bp: 2600, q: 1 }), N('square', 880, 440, 0, 0.1, 0.16)]);
+  S.defineSfx('miss', [N('noise', 0, 0, 0, 0.2, 0.27, { bp: 1100, q: 0.7 })]);
+  S.defineSfx('close', [N('triangle', 880, 1320, 0, 0.1, 0.16)]);
   S.defineSfx('cut', [N('noise', 0, 0, 0, 0.22, 0.36), N('square', 466, 311, 0, 0.24, 0.26)]);
-  S.defineSfx('armed', [N('square', 330, 330, 0, 0.08, 0.13)]);
-  S.defineSfx('mast', [N('triangle', 440, 392, 0, 0.08, 0.15)]);
-  S.defineSfx('coil', [N('triangle', 440, 523, 0, 0.1, 0.19)]);
-  S.defineSfx('slip', [N('triangle', 494, 330, 0, 0.18, 0.14)]);
-  S.defineSfx('taut', [N('square', 330, 330, 0, 0.05, 0.11)]);
+  S.defineSfx('armed', [N('square', 440, 415, 0, 0.09, 0.15)]);
+  S.defineSfx('mast', [N('triangle', 587, 523, 0, 0.09, 0.2)]);
+  S.defineSfx('coil', [N('triangle', 523, 698, 0, 0.11, 0.26), N('square', 1047, 1397, 0, 0.05, 0.05)]);
+  S.defineSfx('slip', [N('triangle', 587, 392, 0, 0.18, 0.15)]);
+  S.defineSfx('taut', [N('square', 466, 466, 0, 0.05, 0.14)]);
   S.defineSfx('pull', [N('triangle', 660, 311, 0, 1.2, 0.26), N('noise', 0, 0, 0.1, 1.0, 0.14, { bp: 600, q: 1 })]);
-  S.defineSfx('port', [392, 349, 311].map((f, i) => N('square', f, f, i * 0.16, 0.16, 0.15)));
+  S.defineSfx('port', [523, 466, 415].map((f, i) => N('square', f, f, i * 0.16, 0.16, 0.16)));
   S.defineSfx('under', [392, 494, 587, 784].map((f, i) => N('square', f, f, 1.3 + i * 0.1, 0.13, 0.15)));
 
   const params = new URLSearchParams(window.location.search);
   const seen = { drag: false, eat: false, lock: false, coil: false, took: 0, port: false, cut: 0, armed: 0 };      // what the player has already done (hints stop then)
   const best = [];      // the quickest time for each ship, on this page
   let current = null, levelIndex = 0, plays = 0;
+  // every line the page can say: the ones that tell what just happened (gold) and the ones that tell what to do next (plain).
+  // The picture gets the list when a ship starts and cuts the letters ahead of time, so the first showing of a line costs no frame.
+  const LINE = { red: 'RED LINE: LET GO, DIVE!', empty: 'HIS HAND IS EMPTY: TAKE HIM!', took: 'IT TOOK ALL THAT WAS OUT', after: 'TAKE HIM AFTER HE THROWS', lower: 'TOO SHORT UP HERE. COIL LOWER', more: 'TOO SHORT. EAT MORE', port: 'SHE IS NEARLY IN PORT!',
+    slips: (n) => `IT SLIPS: ${n} COILS HOLD HER` };
+  const NEXT = { drag: 'DRAG: THE ARM FOLLOWS YOUR THUMB', letgo: 'LET GO: IT PULLS HIM UNDER', pull: 'LET GO: PULL HER UNDER', mast: 'TOUCH THE MAST, DRAW CIRCLES', grow: 'GROW THE ARM TO THE FLAG', circles: (k, n) => `DRAW CIRCLES: ${k} OF ${n}` };
+  const linesOf = (lv) => [NEXT.drag, NEXT.letgo, NEXT.grow, NEXT.mast, NEXT.pull].map((t) => [t, 0]).concat(Array.from({ length: lv.coils }, (_, k) => [NEXT.circles(k, lv.coils), 0]),
+    [LINE.red, LINE.took, LINE.empty, LINE.after, LINE.lower, LINE.more, LINE.port, LINE.slips(lv.coils)].map((t) => [t, 1]));
+  // The thumb. Several fingers may be on the glass: the one that plays is the first down, until another one drags (a tap, or a finger
+  // that only rests there, never takes over). A change of finger is not a jump: the arm goes on from where it is. Lifting the finger
+  // that plays lets go, whatever else is on the glass; a finger left there plays again once it moves.
+  const hand = { id: -1, ox: 0, oy: 0, rest: {}, tapX: 0, tapY: 0 };      // outside the scene: a finger can stay down while a ship starts again
+  const SLOP = 12;      // how far a finger must travel before it takes over (a tap rolls a few px)
 
   class Hunt extends Phaser.Scene {
     constructor() { super('hunt'); }
@@ -469,17 +482,42 @@
       current = this; plays += 1;
       this.H = S.view.height; this.OY = Math.floor(clamp(this.H - 640, 0, 60) * 0.4);      // on a tall phone the sea gets the extra room
       if (S.fixed) levelIndex = params.get('level') !== null ? clamp(parseInt(params.get('level'), 10) - 1, 0, LEVELS.length - 1) : (S.seed - 1) % LEVELS.length;
-      if (!window.__udHooked) { window.__udHooked = true; this.game.events.on('postrender', () => current && current.draw()); }
+      if (!window.__udHooked) { window.__udHooked = true; this.game.events.on('postrender', () => current && current.draw());
+        const drop = () => { hand.id = -1; hand.rest = {}; S.input.down = false; };      // the page is left or loses the window: no thumb is left holding the arm
+        if (!S.fixed) { this.game.events.on('hidden', drop); this.game.events.on('blur', drop); } }
       this.li = levelIndex;
       this.sim = new Sim(this.li, S.rng(S.fixed ? S.seed * 31 + 7 : (Date.now() % 100000) + plays * 977));
       this.armed = S.fixed;      // in play the ship's clock starts with the first touch
       this.state = 'playing'; this.endT = 0; this.clock = 0; this.skip = !S.fixed; this.shake = 0; this.flash = 0;
       this.pops = []; this.bits = []; this.rings = []; this.msg = null; this.pull = null; this.coilT = -9; this.wasBest = undefined;
+      this.lines = linesOf(this.sim.lv);
       this.marks = []; this.markN = 0;      // what happened, for the picture (it makes spray, bubbles and ink of them)
       this.seen = seen; this.best = best; seen.port = false;
       this.registerTools();
-      S.bindInput(this);
-      if (!S.fixed) this.input.on('pointerupoutside', () => { S.input.down = false; });      // a mouse let go outside the picture is still let go
+      if (!S.fixed) this.bindThumb();
+    }
+
+    bindThumb() {
+      const M = this.input.manager; while (M.pointersTotal < 4) this.input.addPointer(1);      // three fingers are followed
+      const begin = (p) => { hand.id = p.id; hand.ox = 0; hand.oy = 0; S.input.x = p.x; S.input.y = p.y; S.input.down = true; };
+      this.input.on('pointerdown', (p) => {
+        S.unlockAudio(); S.input._tap = true; S.input.touch = !!p.wasTouch; hand.tapX = p.x; hand.tapY = p.y;
+        if (hand.id < 0) begin(p); else if (p.id !== hand.id) hand.rest[p.id] = { x: p.x, y: p.y };
+      });
+      this.input.on('pointermove', (p) => {
+        if (p.id === hand.id) { S.input.x = p.x + hand.ox; S.input.y = p.y + hand.oy; return; }
+        const r = hand.rest[p.id]; if (!r || !p.isDown || Math.hypot(p.x - r.x, p.y - r.y) < SLOP) return;
+        delete hand.rest[p.id];
+        if (hand.id < 0) { begin(p); return; }      // nothing was playing: a new reach starts here
+        const old = M.pointers[hand.id]; if (old && old.isDown) hand.rest[hand.id] = { x: old.x, y: old.y };      // the finger it takes over from waits its turn
+        hand.ox = S.input.x - p.x; hand.oy = S.input.y - p.y; hand.id = p.id;      // the arm goes on from where it is
+      });
+      const end = (p) => {
+        S.unlockAudio(); delete hand.rest[p.id]; if (p.id !== hand.id) return;
+        hand.id = -1; S.input.down = false;
+        M.pointers.forEach((q) => { if (q && q !== p && q.isDown) hand.rest[q.id] = { x: q.x, y: q.y }; });      // fingers still on the glass play again once they move
+      };
+      this.input.on('pointerup', end); this.input.on('pointerupoutside', end);      // a mouse let go outside the picture is still let go
     }
 
     update(time, delta) {
@@ -492,7 +530,7 @@
         if (this.endT > (this.state === 'won' ? 2.8 : 1.6) && S.input.pressed) { if (this.state === 'won') levelIndex = (this.li + 1) % LEVELS.length; this.scene.restart(); }
         return;
       }
-      if (!S.fixed && S.input.pressed && y < 28 && x > 300) { this.scene.restart(); return; }      // the RETRY corner
+      if (!S.fixed && S.input.pressed && hand.tapY / RES - this.OY < 28 && hand.tapX / RES > 300) { this.scene.restart(); return; }      // the RETRY corner, by whichever finger tapped it
       const use = down && !this.skip;
       if (use) this.armed = true;
       sim.input(use, x, y);
@@ -512,22 +550,22 @@
         else if (e.k === 'dive') { S.sfx('dive'); this.rings.push({ x: e.x, t: 0 }); }
         else if (e.k === 'grab') { S.sfx('grab', 1 + (e.n - 1) * 0.15); if (e.guard) seen.took = 9; }
         else if (e.k === 'eat') { S.sfx('eat', 1 + e.i * 0.12); seen.eat = true; meal += e.gain; if (e.i === e.n - 1) { const f = Math.round(meal / 10); meal = 0; pop(e.n === 1 ? `+${f} FATHOMS` : `${e.n === 2 ? 'TWO' : 'THREE'} AT ONCE +${f}`, e.x, K.SEA - 16, e.n > 1 ? 'gold' : 'sp1', e.n > 1); } }
-        else if (e.k === 'lock') { S.sfx('lock'); if (!seen.lock) say('RED LINE: LET GO, DIVE!', 2.6); }
+        else if (e.k === 'lock') { S.sfx('lock'); if (!seen.lock) say(LINE.red, 2.6); }
         else if (e.k === 'throw') S.sfx('throw');
-        else if (e.k === 'miss') { S.sfx('miss'); this.rings.push({ x: e.x, t: 0 }); if (seen.took < 3) { seen.took += 1; say('HIS HAND IS EMPTY: TAKE HIM!', 2.2); } }
+        else if (e.k === 'miss') { S.sfx('miss'); this.rings.push({ x: e.x, t: 0 }); if (seen.took < 3) { seen.took += 1; say(LINE.empty, 2.2); } }
         else if (e.k === 'close') { S.sfx('close'); seen.lock = true; pop('CLOSE!', e.x, K.SEA - 24, 'gold', true); }
-        else if (e.k === 'cut') { S.sfx('cut'); this.shake = 0.3; this.flash = 0.1; seen.lock = true; this.bits.push({ pts: e.pts, t: 0 }); pop(`CUT -${Math.round(e.lost / 10)}`, e.x, K.SEA - 28, 'red', true); if ((seen.cut += 1) <= 3) say('IT TOOK ALL THAT WAS OUT', 2.4); }
-        else if (e.k === 'armed') { S.sfx('armed'); if ((seen.armed += 1) <= 3) say('TAKE HIM AFTER HE THROWS', 2.6); }
+        else if (e.k === 'cut') { S.sfx('cut'); this.shake = 0.3; this.flash = 0.1; seen.lock = true; this.bits.push({ pts: e.pts, t: 0 }); pop(`CUT -${Math.round(e.lost / 10)}`, e.x, K.SEA - 28, 'red', true); if ((seen.cut += 1) <= 3) say(LINE.took, 2.4); }
+        else if (e.k === 'armed') { S.sfx('armed'); if ((seen.armed += 1) <= 3) say(LINE.after, 2.6); }
         else if (e.k === 'mast') S.sfx('mast');
         else if (e.k === 'coil') { S.sfx('coil', 1 + (e.n - 1) * 0.18); seen.coil = true; this.coilT = this.clock; }
-        else if (e.k === 'slip') { S.sfx('slip'); say(`IT SLIPS: ${sim.lv.coils} COILS HOLD HER`, 2.4); }
-        else if (e.k === 'taut') { S.sfx('taut'); const w = sim.arm.wrap; if (w) say(w.y < sim.lv.band[1] - 12 ? 'TOO SHORT UP HERE. COIL LOWER' : 'TOO SHORT. EAT MORE', 1.8); }
+        else if (e.k === 'slip') { S.sfx('slip'); say(LINE.slips(sim.lv.coils), 2.4); }
+        else if (e.k === 'taut') { S.sfx('taut'); const w = sim.arm.wrap; if (w) say(w.y < sim.lv.band[1] - 12 ? LINE.lower : LINE.more, 1.8); }
         else if (e.k === 'pull') { S.sfx('pull'); S.sfx('under'); this.shake = 0.5; this.pull = { y: e.y, side: e.side, ax: sim.arm.trail.length ? sim.arm.trail[0].x : K.MX }; const t0 = Math.round(sim.t); this.wasBest = best[this.li]; if (best[this.li] === undefined || t0 < best[this.li]) best[this.li] = t0; }
         else if (e.k === 'port') S.sfx('port');
         else if (e.k === 'splash') { S.sfx('miss', 0.8); this.rings.push({ x: e.x, t: 0 }); }
       }
       ev.length = 0; if (this.marks.length > 80) this.marks.splice(0, 40);
-      if (!seen.port && sim.port > 0.8 && !sim.over) { seen.port = true; say('SHE IS NEARLY IN PORT!', 2.4); }
+      if (!seen.port && sim.port > 0.8 && !sim.over) { seen.port = true; say(LINE.port, 2.4); }
       if (this.shake > 0) this.shake -= dt;
       if (this.flash > 0) this.flash -= dt;
       if (this.msg && (this.msg.t -= dt) <= 0) this.msg = null;
@@ -541,12 +579,12 @@
       const sim = this.sim, a = sim.arm, lv = sim.lv, w = a.wrap, ready = a.len >= sim.need;
       if (this.msg) return { text: this.msg.text, gold: true };
       if (sim.over) return null;
-      if (!seen.drag) return { text: 'DRAG: THE ARM FOLLOWS YOUR THUMB' };
+      if (!seen.drag) return { text: NEXT.drag };
       if (!this.armed) return null;      // a new ship shows her name first
-      if (a.held.length && !seen.eat) return { text: 'LET GO: IT PULLS HIM UNDER' };
-      if (w) return { text: w.coils >= lv.coils ? 'LET GO: PULL HER UNDER' : `DRAW CIRCLES: ${w.coils} OF ${lv.coils}` };
-      if (ready && !seen.coil) return { text: 'TOUCH THE MAST, DRAW CIRCLES' };
-      if (seen.eat && !ready && sim.eaten < 2) return { text: 'GROW THE ARM TO THE FLAG' };
+      if (a.held.length && !seen.eat) return { text: NEXT.letgo };
+      if (w) return { text: w.coils >= lv.coils ? NEXT.pull : NEXT.circles(w.coils, lv.coils) };
+      if (ready && !seen.coil) return { text: NEXT.mast };
+      if (seen.eat && !ready && sim.eaten < 2) return { text: NEXT.grow };
       return null;
     }
 

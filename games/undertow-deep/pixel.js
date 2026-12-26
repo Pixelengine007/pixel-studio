@@ -22,9 +22,9 @@
 
   let U = null, SEA = 268, HZ = 256, MX = 180, BX = 180, BY = 606, RING = 9;      // the rules' numbers, read from game.js on the first frame
   let NB = null, img = null, o32 = null, GL = null, VH = 0, oy = 0, bot = 640;    // the frame, its pixels, the glow marks; the view's height; world y to row; the world y of the picture's foot
-  let BG = null, FG = null, SHIP = null, SBOX = null, bgKey = '', TILES = null, FX = null;
+  let BG = null, BGS = null, MASK = null, STARS = null, FG = null, SHIP = null, SBOX = null, bgKey = '', TILES = null, FX = null;      // BGS: the still picture with the ship in it; MASK: where she is, above the water
   const MOON = { x: 300, y: 138, r: 15 };
-  const TEST = { slowShip: false };      // for tools/dev/ud_exact.py: draw the upright ship by the general path, to prove the quick path draws the same
+  const TEST = { words: () => WORDS.size };      // for the tools: how many words have been cut (tools/dev/ud_spikes.py)
 
   // ---------- small tools ----------
   // a limb: a tapering tube with round ends, shaded across its width like a cylinder lit from the upper right (as HD.tube, but it may give light);
@@ -48,22 +48,71 @@
     }
   }
   // part of one picture laid on another, where it has anything
-  function stamp(dst, src, dx, dy, x0, y0, x1, y1) {
+  function stamp(dst, src, dx, dy, x0, y0, x1, y1, mk) {      // mk: pixels to keep off (the ship, when she is part of the still picture)
     const DW = dst.W, SW = src.W;
     for (let y = y0; y <= y1; y++) { const ty = y + dy; if (ty < 0 || ty >= dst.H) continue;
-      for (let x = x0; x <= x1; x++) { const si = y * SW + x, r = src.R[si]; if (r < 0) continue; const tx = x + dx; if (tx < 0 || tx >= DW) continue; const di = ty * DW + tx; dst.R[di] = r; dst.S[di] = src.S[si]; dst.EM[di] = src.EM[si]; dst.ID[di] = 0; } }
+      for (let x = x0; x <= x1; x++) { const si = y * SW + x, r = src.R[si]; if (r < 0) continue; const tx = x + dx; if (tx < 0 || tx >= DW) continue; const di = ty * DW + tx; if (mk && mk[di]) continue; dst.R[di] = r; dst.S[di] = src.S[si]; dst.EM[di] = src.EM[si]; dst.ID[di] = 0; } }
+  }
+  // a patch of one colour that gives its own light (the same pixels as the kit's rect), kept off a mask
+  function patch(x, y, w, h, ri, sh, mk) {
+    const b = NB, ya = Math.max(Math.round(y), 0), yb = Math.min(Math.round(y + h), b.H), xa = Math.max(Math.round(x), 0), xb = Math.min(Math.round(x + w), W);
+    for (let py = ya; py < yb; py++) for (let px = xa, i = py * W + xa; px < xb; px++, i++) { if (mk && mk[i]) continue; b.R[i] = ri; b.S[i] = sh; b.EM[i] = 1; b.ID[i] = 0; }
+  }
+  // a picture that slides over the sky and comes round again (the same pixels as the kit's blit), kept off a mask
+  function drift(tile, off, y0, mk) {
+    const b = NB, tw = tile.W, s0 = ((off % tw) + tw) % tw;
+    for (let y = 0; y < tile.H; y++) { const dy = y + y0; if (dy < 0 || dy >= b.H) continue;
+      for (let x = 0, sx = s0, di = dy * W, si = y * tw + s0; x < W; x++, di++) { const r = tile.R[si]; if (r >= 0 && !(mk && mk[di])) { b.R[di] = r; b.S[di] = tile.S[si]; b.EM[di] = tile.EM[si]; b.ID[di] = 0; } if (++sx === tw) { sx = 0; si = y * tw; } else si++; } }
+  }
+  // the kit's light of a lamp that does not move, worked out once: the pixels it reaches and what it adds to each. Added in the same order
+  // with the same numbers as the kit adds them, so the light is the same to the last bit (the kit's falloff table is made again here)
+  const FALL = new Float32Array(257); for (let i = 0; i < 257; i++) FALL[i] = Math.pow(Math.max(0, 1 - i / 256), 1.3);
+  const FALLSQ = new Float32Array(1025); for (let i = 0; i <= 1024; i++) FALLSQ[i] = FALL[Math.min(255, (Math.sqrt(i / 1024) * 256) | 0)];
+  function lightMap(x, y, r, s) {
+    const x0 = Math.max(0, Math.floor(x - r)), x1 = Math.min(W - 1, Math.ceil(x + r)), y0 = Math.max(0, Math.floor(y - r)), y1 = Math.min(VH - 1, Math.ceil(y + r)), r2 = r * r, inv = 1024 / r2, idx = [], val = [];
+    for (let py = y0; py <= y1; py++) { const dy2 = (py - y) * (py - y); if (dy2 >= r2) continue; for (let px = x0; px <= x1; px++) { const d2 = (px - x) * (px - x) + dy2; if (d2 < r2) { idx.push(py * W + px); val.push(s * FALLSQ[(d2 * inv) | 0]); } } }
+    return { idx: Int32Array.from(idx), val: Float64Array.from(val) };
+  }
+  // the arm's light in the water. glowMark: every pixel within rout of one part of the arm gets a 1 in the marks, within the inner radius a 2
+  // (rin2 is that radius squared); glowApply: marked water, rock and shafts of light take the lit ramps. (Small functions of their own, for speed.)
+  const GBOX = new Int32Array(4);
+  function glowMark(x0, y0, x1, y1, rout, rin2, top) {
+    const dx = x1 - x0, dy = y1 - y0, l2 = dx * dx + dy * dy || 1, r2 = rout * rout, G = GL;
+    const ya = Math.max(top, Math.floor(Math.min(y0, y1) - rout)), yb = Math.min(VH - 1, Math.ceil(Math.max(y0, y1) + rout)), xa = Math.max(0, Math.floor(Math.min(x0, x1) - rout)), xb = Math.min(W - 1, Math.ceil(Math.max(x0, x1) + rout));
+    for (let py = ya; py <= yb; py++) for (let px = xa; px <= xb; px++) { const q = clamp(((px - x0) * dx + (py - y0) * dy) / l2, 0, 1), ux = px - x0 - dx * q, uy = py - y0 - dy * q, d2 = ux * ux + uy * uy; if (d2 > r2) continue; const k = py * W + px, v = d2 <= rin2 ? 2 : 1; if (G[k] < v) G[k] = v; }
+    if (xa < GBOX[0]) GBOX[0] = xa; if (ya < GBOX[1]) GBOX[1] = ya; if (xb > GBOX[2]) GBOX[2] = xb; if (yb > GBOX[3]) GBOX[3] = yb;
+  }
+  function glowApply(b) {
+    const SEAr = RI.sea, BEDr = RI.bed, G1 = RI.seaG, G2 = RI.seaH, BG1 = RI.bedG, SKYr = RI.sky, R = b.R, S = b.S, G = GL, gx0 = GBOX[0], gy0 = GBOX[1], gx1 = GBOX[2], gy1 = GBOX[3];
+    for (let py = gy0; py <= gy1; py++) for (let px = gx0, k = py * W + gx0; px <= gx1; px++, k++) { const g = G[k]; if (!g) continue; G[k] = 0; const r = R[k]; if (r === SEAr) R[k] = g === 2 ? G2 : G1; else if (r === BEDr) R[k] = BG1; else if (r === SKYr) { R[k] = g === 2 ? G2 : G1; S[k] = Math.min(5, S[k] + 2); } }
+  }
+  function addLight(LL, m) { const idx = m.idx, val = m.val; for (let j = 0, n = idx.length; j < n; j++) LL[idx[j]] += val[j]; }      // (a function of its own: the browser makes fast code of a short loop, not of one inside a very long function)
+  // the arm: its body and the dark line round it in one go. A pixel within the limb's radius is body (shaded across its width, as tube does);
+  // one within `edge` px more is line, unless a part drawn before has it as body. The same pixels as all the lines first and then all the bodies.
+  function limb(b, x0, y0, x1, y1, r0, r1, ramp, base, edge) {
+    const dx = x1 - x0, dy = y1 - y0, l2 = dx * dx + dy * dy || 1, l1 = Math.sqrt(l2), m = Math.max(r0, r1) + edge, BW = b.W, ri = typeof ramp === 'number' ? ramp : RI[ramp], R = b.R, S = b.S, E = b.EM, D = b.ID;
+    const ya = Math.max(b.top || 0, Math.floor(Math.min(y0, y1) - m)), yb = Math.min((b.clip || b.H) - 1, Math.ceil(Math.max(y0, y1) + m)), xa = Math.max(0, Math.floor(Math.min(x0, x1) - m)), xb = Math.min(BW - 1, Math.ceil(Math.max(x0, x1) + m));
+    for (let py = ya; py <= yb; py++) for (let px = xa; px <= xb; px++) {
+      const q = clamp(((px + 0.5 - x0) * dx + (py + 0.5 - y0) * dy) / l2, 0, 1), ex = px + 0.5 - x0 - dx * q, ey = py + 0.5 - y0 - dy * q, h = r0 + (r1 - r0) * q, d2 = ex * ex + ey * ey;
+      if (d2 > (h + edge) * (h + edge)) continue;
+      const k = py * BW + px;
+      if (d2 > h * h) { if (D[k] === 2) continue; R[k] = ri; S[k] = 0; E[k] = 1; D[k] = 3; continue; }
+      const pd = ((px + 0.5 - x0) * -dy + (py + 0.5 - y0) * dx) / l1, sd = (-dy / l1 * pd * 0.8 - dx / l1 * pd * 0.6) / h, v = base + (sd > 0.35 ? 2 : sd > -0.4 ? 1 : 0);
+      R[k] = ri; S[k] = v < 0 ? 0 : v > 5 ? 5 : v; E[k] = 1; D[k] = 2;
+    }
   }
   // words: a heavy face cut at its own size (HD.big), drawn once into a small picture and laid down from then on
   const WORDS = new Map();
   function word(str, size, ramp) {
     const key = size + '|' + ramp + '|' + str; let w = WORDS.get(key); if (w) return w;
-    if (WORDS.size > 240) WORDS.clear();
+    if (WORDS.size > 420) WORDS.clear();
     const m = HD.bigMask(str, size), b = HD.Buf(m.w + 4, m.bot - m.top + 6, true), d = HD.big(b, str, 2, 1, size, ramp, 'l');
     w = { b, w: m.w + 4, h: b.H, tw: d.w }; WORDS.set(key, w); return w;
   }
   // the largest of these sizes at which the words fit in maxW; x is the middle (or the left edge with align 'l'), y the top of the letters, in rows
+  const fits = (str, sizes, maxW) => { for (const s of sizes) if (HD.bigMask(str, s).w + 4 <= maxW) return s; return sizes[sizes.length - 1]; };
   function say(str, x, y, sizes, ramp, maxW, align) {
-    let w = null; for (const s of sizes) { w = word(str, s, ramp); if (w.w <= maxW) break; }
+    const w = word(str, fits(str, sizes, maxW), ramp);
     const x0 = Math.round(align === 'l' ? x : align === 'r' ? x - w.w : x - w.w / 2);
     stamp(NB, w.b, x0, Math.round(y) - 1, 0, 0, w.w - 1, w.h - 1); return w;
   }
@@ -210,15 +259,26 @@
   }
   function hatch(b, x, D, dy) { b.rect(x, D - 4 + dy, 17, 4, 'wood', (px, py) => (py === D - 4 + dy ? 4 : px === x || px === x + 16 ? 1 : (px - x) % 4 === 0 ? 2 : 3)); }
 
+  // While she lies still (all of a hunt but its end) the ship is part of the still picture, her lamps' light is worked out once, and what
+  // moves in the sky keeps off her by a mask: the same pixels as laying her in every frame, for less work.
+  function still(lv) {
+    TR = { sx: 0, sy: 0, c: 1, s: 0, D: lv.deck };
+    BGS = HD.Buf(W, VH, true); BGS.R.set(BG.R); BGS.S.set(BG.S); BGS.EM.set(BG.EM); BGS.ID.set(BG.ID);
+    MASK = new Uint8Array(W * VH); shipDraw(BGS, MASK);
+    for (const L of LAMPS) L.maps = [0, 1].map((fl) => lightMap(L.x, L.y + oy, L.r - fl * 2, L.s - fl * 0.2));
+    STARS = []; const top = -oy + 2, span = HZ - 30 - top;
+    for (let i = 0; i < 90; i++) { const sx = Math.floor(hash(i, 1) * W), sy = Math.round(top + hash(i, 2) * span), br = hash(i, 3), dx = sx - MOON.x, dy = sy - MOON.y; if (dx * dx + dy * dy >= 35 * 35) STARS.push({ x: sx, y: sy + oy, br, i }); }
+  }
+
   // ---------- the ship laid into the frame: where she is, how she heels; what is under the surface is seen through the water ----------
   let TR = { sx: 0, sy: 0, c: 1, s: 0, D: 246 };
   const tp = (x, y) => [MX + TR.c * (x - MX) - TR.s * (y - TR.D) + TR.sx, TR.D + TR.s * (x - MX) + TR.c * (y - TR.D) + TR.sy];      // a point of the ship, where it is now
-  function shipDraw() {
-    const b = NB, t = SHIP, R = b.R, S = b.S, E = b.EM, D = b.ID, seaRow = SEA + oy, SEAr = RI.sea, SKYr = RI.sky, c = TR.c, s = TR.s, H = b.H;
+  function shipDraw(b, mark) {      // mark: an array that gets a 1 wherever she is drawn above the water
+    const t = SHIP, R = b.R, S = b.S, E = b.EM, D = b.ID, seaRow = SEA + oy, SEAr = RI.sea, SKYr = RI.sky, c = TR.c, s = TR.s, H = b.H;
     const sea = (di, si) => { let base = S[di]; if (R[di] === SKYr) base += 1; else if (R[di] !== SEAr) return; const d = t.S[si] >= 4 || t.EM[si] === 1 ? 1 : t.S[si] >= 3 ? 0 : -1, v = base + d; R[di] = d ? SEAr : RI.seaG; S[di] = v < 0 ? 0 : v > 5 ? 5 : v; };      // what is under the surface: a lighter or darker shape in the water
-    if (s === 0 && !TEST.slowShip) {      // upright (all of a hunt but its last two seconds): row for row
+    if (s === 0) {      // upright: row for row
       for (let y = SBOX[1]; y <= SBOX[3]; y++) { const py = y + TR.sy + oy; if (py < 0 || py >= H) continue; const under = py >= seaRow, x0 = Math.max(SBOX[0], -TR.sx), x1 = Math.min(SBOX[2], W - 1 - TR.sx);
-        for (let x = x0, si = y * W + x0, di = py * W + x0 + TR.sx; x <= x1; x++, si++, di++) { const r = t.R[si]; if (r < 0) continue; if (under) { sea(di, si); continue; } R[di] = r; S[di] = t.S[si]; E[di] = t.EM[si]; D[di] = 0; } }
+        for (let x = x0, si = y * W + x0, di = py * W + x0 + TR.sx; x <= x1; x++, si++, di++) { const r = t.R[si]; if (r < 0) continue; if (under) { sea(di, si); continue; } R[di] = r; S[di] = t.S[si]; E[di] = t.EM[si]; D[di] = 0; if (mark) mark[di] = 1; } }
       return;
     }
     const cs = [tp(SBOX[0], SBOX[1]), tp(SBOX[2], SBOX[1]), tp(SBOX[0], SBOX[3]), tp(SBOX[2], SBOX[3])];
@@ -295,7 +355,7 @@
   // ---------- the picture's own small things, which the rules know nothing of: bubbles, spray, ink, caps afloat, fish ----------
   function newFx(sim) {
     const rr = (i) => hash(i, 91 + sim.li);
-    const fx = { sim, t: -1, n: 0, bub: [], drops: [], ink: [], caps: [], fish: [], snow: [], prev: new WeakMap(), kind: new WeakMap(), held: [], blink: 2, len: sim.arm.len, grow: 0, lose: 0, lenAt: 0, eyeShut: 0, yum: 0 };
+    const fx = { sim, t: -1, n: 0, bub: [], drops: [], ink: [], caps: [], fish: [], snow: [], prev: new WeakMap(), kind: new WeakMap(), held: [], blink: 2, len: sim.arm.len, grow: 0, lose: 0, lenAt: 0, eyeShut: 0, yum: 0, warm: null };
     for (let i = 0; i < 8; i++) fx.fish.push({ x: rr(i) * W, y: i < 5 ? 318 + rr(i + 20) * 70 : 430 + rr(i + 20) * 80, v: (i < 5 ? 1 : -1) * (13 + rr(i + 40) * 9), sc: 0, big: i % 3 === 0 });
     for (let i = 0; i < 40; i++) fx.snow.push({ x: rr(i + 60) * W, y: SEA + 14 + rr(i + 100) * (bot - SEA - 40), ph: rr(i + 140) * TAU, k: rr(i + 180) });
     return fx;
@@ -331,40 +391,59 @@
   }
   const lookOf = (sim, c) => (c.kind === 'guard' ? OIL : LOOKS[sim.crew.indexOf(c) % LOOKS.length]);
 
+  function starsDraw(b, t, k, mk) {
+    const R = b.R, S = b.S, E = b.EM, D = b.ID, WH = RI.white, dot = (x, y, sh) => { if (x < 0 || x >= W || y < 0 || y >= VH) return; const i = y * W + x; if (mk && mk[i]) return; R[i] = WH; S[i] = sh; E[i] = 1; D[i] = 0; };
+    for (const st of STARS) { const br = st.br; if (br < k * 1.2) continue; const tw = Math.sin(t * (1 + br * 2) + st.i); if (br > 0.55 && tw < -0.86) continue;
+      dot(st.x, st.y, br > 0.78 ? 5 : br > 0.4 ? 4 : 3); if (br > 0.93 && tw > 0.2) { dot(st.x - 1, st.y, 3); dot(st.x + 1, st.y, 3); dot(st.x, st.y - 1, 3); dot(st.x, st.y + 1, 3); } }
+  }
+  // the surface: a line that rolls, and the water just under it lighter
+  function surfaceDraw(b, t, seaRow) {
+    const R = b.R, S = b.S, E = b.EM, D = b.ID, SP = RI.sp1, SEAr = RI.sea;
+    for (let x = 0; x < W; x++) {
+      const wv = Math.round(1.1 * Math.sin(x * 0.09 + t * 1.9) + 0.7 * Math.sin(x * 0.23 - t * 2.6)), i0 = (seaRow + wv) * W + x;
+      R[i0] = SP; S[i0] = wv < 0 ? 5 : 4; E[i0] = 1; D[i0] = 0; for (let j = 1; j <= 2 - wv; j++) { const i = i0 + j * W; if (R[i] === SEAr) S[i] = 5; }
+    }
+  }
+
   // ---------- one frame ----------
   function frame(sc, ctx) {
     if (!U) { U = window.UDRules; SEA = U.K.SEA; HZ = SEA - 12; MX = U.K.MX; BX = U.K.BX; BY = U.K.BY; RING = U.K.RING; }
     const sim = sc.sim, lv = sim.lv, a = sim.arm, t = sc.clock, won = sc.state === 'won', lost = sc.state === 'lost', e = sc.endT, fixed = window.Studio.fixed;
     if (!NB || VH !== sc.H) { VH = sc.H; NB = HD.Buf(W, VH); img = ctx.createImageData(W, VH); o32 = new Uint32Array(img.data.buffer); GL = new Uint8Array(W * VH); bgKey = ''; }
     oy = sc.OY; bot = VH - oy;
-    const key = sc.li + '|' + VH + '|' + oy; if (key !== bgKey) { bgKey = key; BG = buildBG(sc.li); FG = buildFG(); SHIP = buildShip(lv, sc.li); if (!TILES) TILES = buildTiles(); }
+    const key = sc.li + '|' + VH + '|' + oy; if (key !== bgKey) { bgKey = key; BG = buildBG(sc.li); FG = buildFG(); SHIP = buildShip(lv, sc.li); if (!TILES) TILES = buildTiles(); still(lv); }
     if (!FX || FX.sim !== sim) FX = newFx(sim);
     const fx = FX, dt = fx.t < 0 ? 0 : clamp(t - fx.t, 0, 0.05); fx.t = t;
     // where the ship is: she goes under when pulled, and sails off when she makes port (the toy's own numbers)
     const sink = won ? Math.min(1, e / 2.2) : 0, th = won ? Math.round((sc.pull ? sc.pull.side : -1) * 0.1 * sink * 80) / 80 : 0;
     TR = { sx: lost ? Math.round(e * e * 150) : 0, sy: Math.round(sink * sink * (SEA - lv.top + 70)), c: Math.cos(th), s: Math.sin(th), D: lv.deck };
     stepFx(sc, fx, dt);
+    // the words this ship can show are cut ahead of time, one a frame, so none of them costs a frame at the moment it is first needed
+    if (!fx.warm) { const n = lv.coils, H5 = [15, 14, 13, 12, 11];
+      fx.warm = (sc.lines || []).map(([str, gold]) => [str, H5, gold ? 'gold' : 'cream', 348]).concat([['!', [18], 'red', 40], ['+6 FATHOMS', [13], 'sp1', 200], ['CLOSE!', [16], 'gold', 200], ['TWO AT ONCE +13', [16], 'gold', 200], ['THREE AT ONCE +21', [16], 'gold', 200]]);
+      for (let k = 0; k <= n; k++) fx.warm.push([`${k}/${n}`, [15], k === n ? 'gold' : 'cream', 60], [`${k}/${n}`, [20], 'gold', 60]);
+      for (let k = 1; k <= 30; k++) fx.warm.push([`CUT -${k}`, [16], 'red', 200]); }
+    if (fx.warm.length && t > 0.15) { const q = fx.warm.shift(); word(q[0], fits(q[0], q[1], q[3]), q[2]); }
     const hour = HD.hourKeys(0.45 + 0.55 * sim.port, 'night'), ready = !sim.over && a.len >= sim.need, seaRow = SEA + oy, b = NB;
 
-    HD.copyWin(b, BG, 0, 0);
+    const lies = TR.sx === 0 && TR.sy === 0 && TR.s === 0, mk = lies ? MASK : null;      // she lies still: she is in the still picture already
+    HD.copyWin(b, lies ? BGS : BG, 0, 0);
     // ---- the sky's moving things
-    const top = -oy + 2, span = HZ - 30 - top;
-    for (let i = 0; i < 90; i++) { const sx = Math.floor(hash(i, 1) * W), sy = Math.round(top + hash(i, 2) * span), br = hash(i, 3), dx = sx - MOON.x, dy = sy - MOON.y;
-      if (dx * dx + dy * dy < 35 * 35 || br < hour.k * 1.2) continue; const tw = Math.sin(t * (1 + br * 2) + i); if (br > 0.55 && tw < -0.86) continue;
-      b.put(sx, sy + oy, 'white', br > 0.78 ? 5 : br > 0.4 ? 4 : 3, 0, 1); if (br > 0.93 && tw > 0.2) { b.put(sx - 1, sy + oy, 'white', 3, 0, 1); b.put(sx + 1, sy + oy, 'white', 3, 0, 1); b.put(sx, sy - 1 + oy, 'white', 3, 0, 1); b.put(sx, sy + 1 + oy, 'white', 3, 0, 1); } }
-    HD.blit(b, TILES.far, Math.round(t * 2.2 + sim.port * 60), 172 + oy); HD.blit(b, TILES.near, Math.round(t * 4.5 + sim.port * 130), 52 + oy);
+    starsDraw(b, t, hour.k, mk);
+    drift(TILES.far, Math.round(t * 2.2 + sim.port * 60), 172 + oy, mk); drift(TILES.near, Math.round(t * 4.5 + sim.port * 130), 52 + oy, mk);
     // the port comes nearer along the horizon; its lamp turns
-    const px0 = Math.round(366 - sim.port * 172), lampOn = (t % 2.6) < 0.5;
-    stamp(b, TILES.port, px0, HZ - 68 + oy, 0, 0, 169, 69);
-    { const lx = Math.min(W - 4, px0 + 39), ly = HZ - 52 + oy; if (lampOn) { b.rect(lx - 6, ly, 13, 1, 'fire', 5, 0, 1); b.rect(lx - 1, ly - 3, 3, 7, 'fire', 5, 0, 1); b.rect(lx - 3, ly - 1, 7, 3, 'fire', 5, 0, 1); } else if (px0 + 39 > W - 4) b.rect(lx, ly, 2, 2, 'fire', 3, 0, 1); }
-    HD.blit(b, TILES.mist, Math.round(t * 5 + sim.port * 200), HZ - 7 + oy);
+    const px0 = Math.round(366 - sim.port * 172), lampOn = (t % 2.6) < 0.5, FIRE = RI.fire;
+    stamp(b, TILES.port, px0, HZ - 68 + oy, 0, 0, 169, 69, mk);
+    { const lx = Math.min(W - 4, px0 + 39), ly = HZ - 52 + oy; if (lampOn) { patch(lx - 6, ly, 13, 1, FIRE, 5, mk); patch(lx - 1, ly - 3, 3, 7, FIRE, 5, mk); patch(lx - 3, ly - 1, 7, 3, FIRE, 5, mk); } else if (px0 + 39 > W - 4) patch(lx, ly, 2, 2, FIRE, 3, mk); }
+    drift(TILES.mist, Math.round(t * 5 + sim.port * 200), HZ - 7 + oy, mk);
     // the moon's road on the far sea
-    for (let j = 1; j < SEA - HZ - 1; j += 2) { const wdt = 6 + j * 2.2; for (let k = 0; k < 4; k++) { const hx = hash(j * 7 + k, Math.floor(t * 3 + k * 0.4)); if (hx < 0.3) continue; const x = Math.round(MOON.x + (hash(j * 13 + k, Math.floor(t * 1.5)) - 0.5) * 2 * wdt); b.rect(x, HZ + j + oy, 2 + Math.round(hx * 3), 1, 'cream', hx > 0.7 ? 5 : 4, 0, 1); } }
+    for (let j = 1; j < SEA - HZ - 1; j += 2) { const wdt = 6 + j * 2.2; for (let k = 0; k < 4; k++) { const hx = hash(j * 7 + k, Math.floor(t * 3 + k * 0.4)); if (hx < 0.3) continue; const x = Math.round(MOON.x + (hash(j * 13 + k, Math.floor(t * 1.5)) - 0.5) * 2 * wdt); patch(x, HZ + j + oy, 2 + Math.round(hx * 3), 1, RI.cream, hx > 0.7 ? 5 : 4, mk); } }
 
-    // ---- the ship, her lamps, her flag
-    shipDraw();
+    // ---- the ship (when she moves), her lamps, her flag
+    if (!lies) shipDraw(b);
     const shipUp = (y) => y + oy < seaRow;
-    for (const L of LAMPS) { const q = tp(L.x, L.y); if (!shipUp(q[1] + 4)) continue; const fl = hash(Math.floor(t * 9), L.x) > 0.7 ? 1 : 0; b.light(q[0], q[1] + oy, L.r - fl * 2, L.s - fl * 0.2); }
+    if (lies) for (const L of LAMPS) addLight(b.L, L.maps[hash(Math.floor(t * 9), L.x) > 0.7 ? 1 : 0]);
+    else for (const L of LAMPS) { const q = tp(L.x, L.y); if (!shipUp(q[1] + 4)) continue; const fl = hash(Math.floor(t * 9), L.x) > 0.7 ? 1 : 0; b.light(q[0], q[1] + oy, L.r - fl * 2, L.s - fl * 0.2); }
     { const q = tp(MX + 4, lv.top - 2), fy = Math.round(q[1]) + oy; if (fy < seaRow - 8) for (let i = 0; i < 15; i++) { const wv = Math.round(Math.sin(t * 7 - i * 0.6) * (i / 14) * 2.6), h = i < 10 ? 7 - (i >> 2) : 15 - i; b.rect(Math.round(q[0]) + i, fy + wv, 1, h, 'red', (i + Math.floor(t * 7)) % 6 < 3 ? 4 : 3, 0, 1); } }
     // the band on the mast turns gold when the arm is long enough to coil it, and a light runs up it
     if (ready && !a.wrap) { const B0 = lv.band[0], B1 = lv.band[1], run = B1 - Math.floor((t * 46) % (B1 - B0 + 14));
@@ -418,10 +497,7 @@
     b.clip = 0;
 
     // ---- the surface: a line that rolls, foam where the hull cuts it, lamplight on it
-    for (let x = 0; x < W; x++) {
-      const wv = Math.round(1.1 * Math.sin(x * 0.09 + t * 1.9) + 0.7 * Math.sin(x * 0.23 - t * 2.6)), y = seaRow + wv, i0 = y * W + x;
-      b.put(x, y, 'sp1', wv < 0 ? 5 : 4, 0, 1); for (let j = 1; j <= 2 - wv; j++) { const i = i0 + j * W; if (b.R[i] === RI.sea) b.S[i] = 5; }
-    }
+    surfaceDraw(b, t, seaRow);
     if (!won) { const bw = Math.floor(t * 8) % 3; b.rect(lv.dr + 5 + TR.sx, seaRow - 2, 4 + bw, 2, 'white', 5, 0, 1); b.rect(lv.dr + 10 + TR.sx + bw, seaRow - 1, 4, 1, 'white', 4, 0, 1); b.rect(lv.dl - 12 + TR.sx - bw * 2, seaRow - 1, 6 + bw, 1, 'white', 4, 0, 1); b.rect(lv.dl - 24 + TR.sx - bw * 3, seaRow, 5, 1, 'white', 3, 0, 1); }
     for (const L of LAMPS) { const q = tp(L.x, L.y); if (!shipUp(q[1] + 4) || q[1] < SEA - 60) continue; for (let k = 0; k < 7; k++) { const h = hash(k, Math.floor(t * 5) + L.x), x = Math.round(q[0] + (h - 0.5) * 34); b.rect(x, seaRow + (k % 3) - 1, 2 + (k & 1), 1, 'fire', Math.abs(h - 0.5) < 0.2 ? 5 : 4, 0, 1); } }
     for (const c of fx.caps) { const x = Math.round(c.x), y = seaRow - 2 + Math.round(Math.sin(x * 0.09 + t * 1.9)); b.rect(x - 2, y, 5, 2, c.cap, 3, 0, 1); b.rect(x - 1, y - 1, 3, 1, c.cap, 4, 0, 1); }
@@ -512,18 +588,12 @@
     const L = cum[n - 1] || 1, Lu = cum[under - 1] || 1, rb = 10.4 + (a.len - 400) / 70, rs = U.K.TOUCH + 0.4, rt = 3.2, out = n > under, hurt = a.stun > 0;
     const rad = (i) => (!out ? rb - (rb - rt) * Math.pow(cum[i] / L, 0.8) : i < under ? rb - (rb - rs) * Math.pow(cum[i] / Lu, 0.8) : rs - (rs - rt) * (cum[i] - Lu) / ((L - Lu) || 1));
     // its light in the water: two clean rings round the part that is under
-    let gx0 = W, gy0 = VH, gx1 = 0, gy1 = 0;
-    for (let i = 1; i < under; i++) { const x0 = pts[i - 1][0], y0 = pts[i - 1][1] + oy, x1 = pts[i][0], y1 = pts[i][1] + oy, r = rad(i) + 11, dx = x1 - x0, dy = y1 - y0, l2 = dx * dx + dy * dy || 1, r2 = r * r, rin = (rad(i) + 5) * (rad(i) + 5);
-      const ya = Math.max(seaRow + 3, Math.floor(Math.min(y0, y1) - r)), yb = Math.min(VH - 1, Math.ceil(Math.max(y0, y1) + r)), xa = Math.max(0, Math.floor(Math.min(x0, x1) - r)), xb = Math.min(W - 1, Math.ceil(Math.max(x0, x1) + r));
-      for (let py = ya; py <= yb; py++) for (let px = xa; px <= xb; px++) { const q = clamp(((px - x0) * dx + (py - y0) * dy) / l2, 0, 1), ux = px - x0 - dx * q, uy = py - y0 - dy * q, d2 = ux * ux + uy * uy; if (d2 > r2) continue; const k = py * W + px, v = d2 <= rin ? 2 : 1; if (GL[k] < v) GL[k] = v; }
-      if (xa < gx0) gx0 = xa; if (xb > gx1) gx1 = xb; if (ya < gy0) gy0 = ya; if (yb > gy1) gy1 = yb; }
-    const SEAr = RI.sea, BEDr = RI.bed, G1 = RI.seaG, G2 = RI.seaH, BG1 = RI.bedG, SKYr = RI.sky;
-    for (let py = gy0; py <= gy1; py++) for (let px = gx0, k = py * W + gx0; px <= gx1; px++, k++) { const g = GL[k]; if (!g) continue; GL[k] = 0; const r = b.R[k]; if (r === SEAr) b.R[k] = g === 2 ? G2 : G1; else if (r === BEDr) b.R[k] = BG1; else if (r === SKYr) { b.R[k] = g === 2 ? G2 : G1; b.S[k] = Math.min(5, b.S[k] + 2); } }
-    // the dark line round it first (the same limb, a pixel wider), then the limb
-    const seg = (i, grow, ramp, base, flat) => { const y0 = pts[i - 1][1] + oy, y1 = pts[i][1] + oy; tube(b, pts[i - 1][0], y0, pts[i][0], y1, rad(i - 1) + grow, rad(i) + grow, ramp, base, 2, 1, flat); };
-    const sore = (i) => hurt && cum[i] > L - 44;
-    for (let i = 1; i < n; i++) seg(i, 1.2, sore(i) ? 'hurt' : 'arm', 0, true);
-    for (let i = 1; i < n; i++) { const up = i >= under, dark = cum[i] < 40 ? 0 : 1; seg(i, 0, sore(i) ? 'hurt' : 'arm', up ? 3 : dark, false); }
+    GBOX[0] = W; GBOX[1] = VH; GBOX[2] = 0; GBOX[3] = 0;
+    for (let i = 1; i < under; i++) glowMark(pts[i - 1][0], pts[i - 1][1] + oy, pts[i][0], pts[i][1] + oy, rad(i) + 11, (rad(i) + 5) * (rad(i) + 5), seaRow + 3);
+    glowApply(b);
+    // the limb, part by part from the lair to the tip, each with the dark line round it
+    const sore = (i) => hurt && cum[i] > L - 44, ARM = RI.arm, HURT = RI.hurt;
+    for (let i = 1; i < n; i++) limb(b, pts[i - 1][0], pts[i - 1][1] + oy, pts[i][0], pts[i][1] + oy, rad(i - 1), rad(i), sore(i) ? HURT : ARM, i >= under ? 3 : cum[i] < 40 ? 0 : 1, 1.2);
     // suckers along one side, brighter out of the water
     let next = 20; for (let i = 1; i < n; i++) { while (next <= cum[i]) { const k = (next - cum[i - 1]) / ((cum[i] - cum[i - 1]) || 1), x = pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * k, y = pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * k, dx = pts[i][0] - pts[i - 1][0], dy = pts[i][1] - pts[i - 1][1], l = hyp(dx, dy) || 1, r = rad(i) - 2.2;
       const sx = Math.round(x + dy / l * r - 0.5), sy = Math.round(y - dx / l * r - 0.5) + oy; b.rect(sx, sy, 2, 2, 'arm', i >= under ? 5 : next < 60 ? 3 : 4, 2, 1); next += 9; } }
@@ -551,7 +621,7 @@
   // ---------- the top strip: which ship, how near port she is, how long the arm is and how long it must be ----------
   function hud(sc, fx, t, ready, fixed) {
     const b = NB, sim = sc.sim, a = sim.arm, y = oy;
-    b.rect(0, 0, W, y + 46, 'ink', 0, 0, 1); b.rect(0, y + 46, W, 1, 'ink', 3, 0, 1);
+    { const n = (y + 46) * W, INK = RI.ink; b.R.fill(INK, 0, n + W); b.S.fill(0, 0, n); b.S.fill(3, n, n + W); b.EM.fill(1, 0, n + W); b.ID.fill(0, 0, n + W); }      // the strip's flat ground and the line under it
     const boat = (x, yy, r, s) => { b.rect(x, yy + 6, 9, 2, r, s, 0, 1); b.rect(x + 1, yy + 8, 7, 1, r, s, 0, 1); b.rect(x + 4, yy, 1, 6, r, s, 0, 1); b.rect(x + 5, yy + 1, 3, 4, r, s > 3 ? s - 1 : s, 0, 1); };
     for (let i = 0; i < 3; i++) boat(7 + i * 13, y + 8, i === sc.li ? 'gold' : i < sc.li ? 'arm' : 'ink', i === sc.li ? 4 : i < sc.li ? 3 : 4);
     // the way to port: a ship on a line of waves, a lighthouse at its end; both turn red when she is nearly in
