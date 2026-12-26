@@ -177,3 +177,7 @@
 ## 2026-12-26 15:48 — Top Heavy: "build"
 - With the grey toy open beside the chat, about four and a half hours after it was made, he wrote only **"build"**.
 - Read as before (Floor Thirteen's "build" with the toy open; "continue" and "go on" on other toys): the toy passed his play, so the real game, chapter one, HD art, the toy's rules unchanged. Built directly, no card. His verdict by play on chapter one is open.
+
+## 2026-12-26 — Undertow, chapter one: "Review and improve", "Pause", "go on"
+- On the chapter-one page he wrote **"Review and improve"** (11:11), then **"Pause"** (11:50), then **"go on"** (15:48, with the page open). No word about the game itself, and still no verdict by play on any Undertow.
+- Read by his standing meaning (smoother, find errors, no new rule). Done as that: fingers, sound levels, speed with the same picture, picture faults. Nothing of his taste to record beyond that he keeps the game open and asks for another pass.

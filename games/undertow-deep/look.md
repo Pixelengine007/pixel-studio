@@ -14,6 +14,13 @@
 - **Motion:** something always moves: waves, the moon's road, clouds, mist, the pennant, lamp flicker, sailors (walk, startle, run, kick when held, cower aloft, climb the hatch), the sweep of the sight lines, fish that dart from the arm, weed, bubbles, the kraken's eyes (they follow the tip, blink, widen at a red line, shut at a cut, narrow when it eats).
 - **Interface:** thin: a flat dark strip with three small hulls (which ship), a boat on a dotted line to a lighthouse (how near port), and the arm as a bar with a flag where it is long enough. Words are cut at their own size, never enlarged.
 
+## Settled in the review pass of 26 Dec
+- **What the arm holds stays readable.** A held sailor is gripped by the legs, so his head and body show; while the arm coils the mast those it holds hang beside the coils; when she is pulled under they go down with the mast.
+- **The coils on the mast are as bright as the arm out of the water**, with a sucker on every turn: they are the goal, so they are among the lightest things on the ship.
+- **The red line has an even width** along its whole length: an ink edge, red, and a bright core once it thickens.
+- **The arm grows out of the kraken:** a fold of the body lies over its foot. No dark hollow behind it (it read as a mouth with the arm as a tongue).
+- **Small signals for the rules' own moments:** a white star over a harpooner who has a harpoon again; a gold arrow over the flag on the length bar while the line about the flag is up; a reload ring that empties dot by dot and leaves nothing behind.
+
 ## What is weaker than it should be
 - By the tool's count the opening is cool: about 8% of coloured pixels are warm (Floor Thirteen: 40%). More than half the screen is the sea, which has to stay blue for the arm to read. It rises to about 17% as dawn comes.
 - Sailors are 21 px tall (about 23 px on a 390-wide phone); the studio's own rule of thumb is 48 px for faces. Larger sailors need a view that moves in on the deck, which is a change for Thomas to decide.

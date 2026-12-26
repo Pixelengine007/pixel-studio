@@ -86,6 +86,12 @@
     const SEAr = RI.sea, BEDr = RI.bed, G1 = RI.seaG, G2 = RI.seaH, BG1 = RI.bedG, SKYr = RI.sky, R = b.R, S = b.S, G = GL, gx0 = GBOX[0], gy0 = GBOX[1], gx1 = GBOX[2], gy1 = GBOX[3];
     for (let py = gy0; py <= gy1; py++) for (let px = gx0, k = py * W + gx0; px <= gx1; px++, k++) { const g = G[k]; if (!g) continue; G[k] = 0; const r = R[k]; if (r === SEAr) R[k] = g === 2 ? G2 : G1; else if (r === BEDr) R[k] = BG1; else if (r === SKYr) { R[k] = g === 2 ? G2 : G1; S[k] = Math.min(5, S[k] + 2); } }
   }
+  // a straight line of one even width (the kit's line stamps squares, which swell at every step), in a colour that gives its own light
+  function beam(b, x0, y0, x1, y1, t, ri, sh) {
+    const dx = x1 - x0, dy = y1 - y0, steep = Math.abs(dy) >= Math.abs(dx), n = Math.max(1, Math.round(steep ? Math.abs(dy) : Math.abs(dx))), h = (t - 1) >> 1, R = b.R, S = b.S, E = b.EM, D = b.ID, BW = b.W, BH = b.H;
+    for (let i = 0; i <= n; i++) { const x = Math.round(x0 + dx * i / n), y = Math.round(y0 + dy * i / n);
+      for (let j = -h; j < t - h; j++) { const px = steep ? x + j : x, py = steep ? y : y + j; if (px < 0 || px >= BW || py < 0 || py >= BH) continue; const k = py * BW + px; R[k] = ri; S[k] = sh; E[k] = 1; D[k] = 0; } }
+  }
   function addLight(LL, m) { const idx = m.idx, val = m.val; for (let j = 0, n = idx.length; j < n; j++) LL[idx[j]] += val[j]; }      // (a function of its own: the browser makes fast code of a short loop, not of one inside a very long function)
   // the arm: its body and the dark line round it in one go. A pixel within the limb's radius is body (shaded across its width, as tube does);
   // one within `edge` px more is line, unless a part drawn before has it as body. The same pixels as all the lines first and then all the bodies.
@@ -355,7 +361,7 @@
   // ---------- the picture's own small things, which the rules know nothing of: bubbles, spray, ink, caps afloat, fish ----------
   function newFx(sim) {
     const rr = (i) => hash(i, 91 + sim.li);
-    const fx = { sim, t: -1, n: 0, bub: [], drops: [], ink: [], caps: [], fish: [], snow: [], prev: new WeakMap(), kind: new WeakMap(), held: [], blink: 2, len: sim.arm.len, grow: 0, lose: 0, lenAt: 0, eyeShut: 0, yum: 0, warm: null };
+    const fx = { sim, t: -1, n: 0, bub: [], drops: [], ink: [], caps: [], fish: [], snow: [], prev: new WeakMap(), kind: new WeakMap(), held: [], blink: 2, len: sim.arm.len, grow: 0, lose: 0, lenAt: 0, eyeShut: 0, yum: 0, warm: null, glints: [] };
     for (let i = 0; i < 8; i++) fx.fish.push({ x: rr(i) * W, y: i < 5 ? 318 + rr(i + 20) * 70 : 430 + rr(i + 20) * 80, v: (i < 5 ? 1 : -1) * (13 + rr(i + 40) * 9), sc: 0, big: i % 3 === 0 });
     for (let i = 0; i < 40; i++) fx.snow.push({ x: rr(i + 60) * W, y: SEA + 14 + rr(i + 100) * (bot - SEA - 40), ph: rr(i + 140) * TAU, k: rr(i + 180) });
     return fx;
@@ -367,6 +373,7 @@
       if (m.k === 'rise' || m.k === 'dive') for (let i = 0; i < (m.k === 'rise' ? 7 : 4); i++) fx.drops.push({ x: m.x + (hash(i, m.n) - 0.5) * 10, y: SEA - 1, vx: (hash(i, m.n + 3) - 0.5) * 90, vy: -50 - hash(i, m.n + 7) * 110 });
       else if (m.k === 'miss' || m.k === 'splash') for (let i = 0; i < 6; i++) fx.drops.push({ x: m.x + (hash(i, m.n) - 0.5) * 8, y: SEA - 1, vx: (hash(i, m.n + 3) - 0.5) * 70, vy: -70 - hash(i, m.n + 7) * 90 });
       else if (m.k === 'eat') { for (let i = 0; i < 5; i++) fx.bub.push({ x: m.x + (hash(i, m.n) - 0.5) * 16, y: SEA + 8 + hash(i, m.n + 2) * 26, v: 26 + hash(i, m.n + 5) * 30, big: i % 2 === 0 }); const L = fx.held[m.i]; if (L) fx.caps.push({ x: m.x + (m.i - 1) * 7, cap: L.cap, t: 0 }); fx.yum = 0.7; }
+      else if (m.k === 'ready') fx.glints.push({ x: m.x, y: m.y, t: 0 });
       else if (m.k === 'cut') { for (let i = 0; i < 6; i++) fx.ink.push({ x: m.x + (hash(i, m.n) - 0.5) * 22, y: SEA + 6 + hash(i, m.n + 2) * 20, r: 2 + hash(i, m.n + 4) * 2, t: -i * 0.05 }); for (let i = 0; i < 8; i++) fx.drops.push({ x: m.x + (hash(i, m.n) - 0.5) * 12, y: SEA - 2, vx: (hash(i, m.n + 3) - 0.5) * 150, vy: -80 - hash(i, m.n + 7) * 140 }); fx.eyeShut = 0.5; }
     }
     // the arm grew, or lost a length: the bar shows which part for a moment
@@ -376,6 +383,7 @@
     if (dt <= 0) return;
     if (fx.eyeShut > 0) fx.eyeShut -= dt;
     if (fx.yum > 0) fx.yum -= dt;
+    for (const g of fx.glints) g.t += dt; fx.glints = fx.glints.filter((g) => g.t < 0.32);
     if ((fx.blink -= dt) < -0.14) fx.blink = 2.5 + hash(Math.floor(t * 3), 5) * 3.5;
     for (const d of fx.drops) { d.vy += 520 * dt; d.x += d.vx * dt; d.y += d.vy * dt; } fx.drops = fx.drops.filter((d) => d.y < SEA);
     for (const q of fx.bub) { q.y -= q.v * dt; q.x += Math.sin(t * 5 + q.v) * 8 * dt; } fx.bub = fx.bub.filter((q) => q.y > SEA + 2);
@@ -454,7 +462,7 @@
     b.clip = seaRow;
     let cid = 10;
     sim.crew.forEach((c, i) => {
-      const id = cid++; if (c.state === 'gone' || c.state === 'held') { fx.prev.set(c, c.state); return; }
+      const id = 10 + (cid++ - 10) % 64; if (c.state === 'gone' || c.state === 'held') { fx.prev.set(c, c.state); return; }
       const was = fx.prev.get(c); if (was !== c.state) { if (c.state === 'stun') fx.kind.set(c, was === undefined ? 'hatch' : was === 'swim' ? 'aboard' : 'thud'); fx.prev.set(c, c.state); }
       const L = lookOf(sim, c), g = c.kind === 'guard' ? c.g : null, q = tp(c.x, c.y + 8), x = q[0], fy = q[1];
       if (c.state === 'swim') { swimmer(c.x, L, id, t); return; }
@@ -480,7 +488,7 @@
         ring1(b, id);
         if (g.state === 'reload') {      // a ring that empties: so long his hands are empty
           const n = 12, left = Math.ceil(n * clamp(g.t / g.reloadT, 0, 1)), cx = Math.round(x), cy = Math.round(fy) - 30 + oy;
-          for (let k = 0; k < n; k++) { const aa = -Math.PI / 2 - k / n * TAU, rx = Math.round(cx + Math.cos(aa) * 6), ry = Math.round(cy + Math.sin(aa) * 6); b.rect(rx - 1, ry - 1, 4, 4, 'ink', 0, 0, 1); }
+          for (let k = 0; k < left; k++) { const aa = -Math.PI / 2 - k / n * TAU, rx = Math.round(cx + Math.cos(aa) * 6), ry = Math.round(cy + Math.sin(aa) * 6); b.rect(rx - 1, ry - 1, 4, 4, 'ink', 0, 0, 1); }
           for (let k = 0; k < n; k++) { const aa = -Math.PI / 2 - k / n * TAU, rx = Math.round(cx + Math.cos(aa) * 6), ry = Math.round(cy + Math.sin(aa) * 6); if (k < left) b.rect(rx, ry, 2, 2, 'cream', 5, 0, 1); }
         }
         return;
@@ -525,7 +533,7 @@
         for (let i = 9; i <= n; i++) { if (((i - ph) % 9 + 9) % 9 > 4) continue; const x = Math.round(g.x + (s[0] - g.x) * i / n), y = Math.round(g.y + (s[1] - g.y) * i / n) + oy; b.put(x, y, 'cream', 5, 0, 1); if (steep) b.put(x + 1, y, 'cream', 4, 0, 1); else b.put(x, y + 1, 'cream', 4, 0, 1); }
         const ex = Math.round(s[0]), ey = Math.round(s[1]) + oy; b.rect(ex - 2, ey - 1, 5, 3, 'cream', 5, 0, 1); b.rect(ex - 1, ey - 2, 3, 5, 'cream', 5, 0, 1); b.put(ex, ey, 'ink', 0, 0, 1);
       } else if (g.state === 'lock') { const k = 1 - g.t / g.lockT, th2 = k > 0.5 ? 3 : 2;
-        b.line(g.x, g.y + oy, g.tx, g.ty + oy, 'red', 4, th2, 0, 1); b.line(g.x, g.y + oy, g.tx, g.ty + oy, 'red', 5, 1, 0, 1);
+        beam(b, g.x, g.y + oy, g.tx, g.ty + oy, th2 + 2, RI.ink, 0); beam(b, g.x, g.y + oy, g.tx, g.ty + oy, th2, RI.red, 4); if (th2 > 2) beam(b, g.x, g.y + oy, g.tx, g.ty + oy, 1, RI.red, 5);
         const r = 12 - k * 6, n = 28; for (let i = 0; i < n; i++) { const aa = i / n * TAU; b.rect(Math.round(g.tx + Math.cos(aa) * r), Math.round(g.ty + Math.sin(aa) * r * 0.8) + oy, 2, 2, 'red', 5, 0, 1); }
         if (Math.floor(t * 12) & 1 || k > 0.6) say('!', g.x, g.y - 36 + oy, [18], 'red', 40);
       }
@@ -540,9 +548,12 @@
     // rings on the water, spray
     sc.rings.forEach((r) => { const k = r.t / 0.5, d = Math.round(5 + 26 * k), sh = k < 0.35 ? 5 : k < 0.7 ? 4 : 3; b.rect(Math.round(r.x) - d - 3, seaRow - 1, 4, 1, 'white', sh, 0, 1); b.rect(Math.round(r.x) + d, seaRow - 1, 4, 1, 'white', sh, 0, 1); if (k < 0.5) { b.rect(Math.round(r.x) - d + 2, seaRow - 2, 2, 1, 'white', 5, 0, 1); b.rect(Math.round(r.x) + d - 3, seaRow - 2, 2, 1, 'white', 5, 0, 1); } });
     for (const d of fx.drops) { b.put(d.x, d.y + oy, 'white', 5, 0, 1); b.put(d.x, d.y + 1 + oy, 'sp1', 4, 0, 1); }
+    for (const g of fx.glints) { const k = g.t / 0.32, r = k < 0.5 ? 2 + Math.round(k * 12) : Math.round((1 - k) * 12), x = Math.round(g.x), y = Math.round(g.y) - 9 + oy;      // armed again: a star over his harpoon
+      b.rect(x - r, y, 2 * r + 1, 1, 'white', 5, 0, 1); b.rect(x, y - r, 1, 2 * r + 1, 'white', 5, 0, 1); b.rect(x - 1, y - 1, 3, 3, 'white', 5, 0, 1); }
 
-    hud(sc, fx, t, ready, fixed);
-    words(sc, fx, t, ready);
+    const hint = sc.hint();
+    hud(sc, fx, t, ready, fixed, hint);
+    words(sc, fx, t, ready, hint);
 
     HD.resolve(b, null, o32, { night: 1, hour, vig: true, flash: sc.flash > 0 ? 1 : 0 });
     ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -594,6 +605,7 @@
     // the limb, part by part from the lair to the tip, each with the dark line round it
     const sore = (i) => hurt && cum[i] > L - 44, ARM = RI.arm, HURT = RI.hurt;
     for (let i = 1; i < n; i++) limb(b, pts[i - 1][0], pts[i - 1][1] + oy, pts[i][0], pts[i][1] + oy, rad(i - 1), rad(i), sore(i) ? HURT : ARM, i >= under ? 3 : cum[i] < 40 ? 0 : 1, 1.2);
+    b.ell(BX, BY + 8 + oy, rb + 8, 8, 'arm', (px, py, nx, ny) => (ny < -0.1 ? -9 : ny < 0.25 ? 1 : 0), 2, 1);      // a fold of the body over the limb's foot: it grows out of the body (before, it ended in a round stub lying on the face)
     // suckers along one side, brighter out of the water
     let next = 20; for (let i = 1; i < n; i++) { while (next <= cum[i]) { const k = (next - cum[i - 1]) / ((cum[i] - cum[i - 1]) || 1), x = pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * k, y = pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * k, dx = pts[i][0] - pts[i - 1][0], dy = pts[i][1] - pts[i - 1][1], l = hyp(dx, dy) || 1, r = rad(i) - 2.2;
       const sx = Math.round(x + dy / l * r - 0.5), sy = Math.round(y - dx / l * r - 0.5) + oy; b.rect(sx, sy, 2, 2, 'arm', i >= under ? 5 : next < 60 ? 3 : 4, 2, 1); next += 9; } }
@@ -604,22 +616,26 @@
     if (w) {
       const turns = Math.abs(w.th) / TAU, c0 = tp(MX, w.y);
       for (let k = 0; k < turns; k++) { const f = Math.min(1, turns - k), y0 = c0[1] - k * (U.K.RISE + 1) + 2 + oy, x0 = c0[0] - RING * w.side, x1 = x0 + 2 * RING * w.side * f; if (y0 > VH) continue;
-        tube(b, x0, y0, x1, y0 - 3 * f, 3.9, 3.9, 'arm', 0, 2, 1, true); tube(b, x0, y0, x1, y0 - 3 * f, 2.7, 2.7, 'arm', 2, 2, 1, false);
-        if (f > 0.6) b.rect(Math.round(c0[0]) - 1, Math.round(y0 - 1.5 * f), 2, 2, 'arm', 5, 2, 1); }
+        tube(b, x0, y0, x1, y0 - 3 * f, 4.2, 4.2, 'arm', 0, 2, 1, true); tube(b, x0, y0, x1, y0 - 3 * f, 3, 3, 'arm', 3, 2, 1, false);
+        if (f > 0.6) b.rect(Math.round(c0[0]) - 1, Math.round(y0 - 1.5 * f) - 1, 2, 2, 'arm', 5, 2, 1); }
     }
-    // those it holds: they kick; the tip is wound round them
+    // those it holds: they kick; the tip is wound round their legs, so the rest of them shows. While it coils the mast they hang beside
+    // the coils, on the side the arm came from (a few px from where the rules have them: nothing can touch them there); when the ship
+    // is pulled under they go down with the mast
     if (a.held.length) {
-      let id = 80; b.clip = 0;
-      a.held.forEach((c, i) => { man(c.x, c.y + 8, 'held', i & 1 ? -1 : 1, lookOf(sim, c), id, Math.floor(t * 11) + i, t); ring1(b, id); id++; });
-      const xa = a.held[0].x - 5, xb = a.held[a.held.length - 1].x + 5, yy = a.y - 1 + oy;
-      tube(b, xa, yy, xb, yy, 3, 3, 'arm', 0, 2, 1, true); tube(b, xa, yy, xb, yy, 2, 2, 'arm', 2, 2, 1, false); b.rect(Math.round(xb) - 1, Math.round(yy) - 1, 2, 2, 'sp1', 5, 2, 1);
+      let id = 80; b.clip = pull ? seaRow : 0;
+      const at = a.held.map((c, i) => { const x = w ? MX + w.side * (RING + 10 + 7 * i) : c.x; return pull ? tp(x, c.y + 8) : [x, c.y + 8]; }), xs = at.map((q) => q[0]);
+      a.held.forEach((c, i) => { man(at[i][0], at[i][1], 'held', i & 1 ? -1 : 1, lookOf(sim, c), id, Math.floor(t * 11) + i, t); ring1(b, id); id++; });
+      const xa = Math.min(...xs) - 5, xb = Math.max(...xs) + 5, yy = at[0][1] - 6 + oy, x0 = w ? (w.side < 0 ? xb : xa) : xa, x1 = w ? (w.side < 0 ? xa : xb) : xb;
+      tube(b, x0, yy, x1, yy, 3, 3, 'arm', 0, 2, 1, true); tube(b, x0, yy, x1, yy, 2, 2, 'arm', 3, 2, 1, false); b.rect(Math.round(x1) - 1, Math.round(yy) - 1, 2, 2, 'arm', 5, 2, 1);
+      b.clip = 0;
     }
     // foam where it breaks the surface
     if (a.trail.length && !pull) { const x = Math.round(a.trail[0].x), r = Math.round(rad(under - 1)) + 2, f = Math.floor(t * 9) & 1; b.rect(x - r - 2 - f, seaRow - 1, 3, 1, 'white', 5, 0, 1); b.rect(x + r - f, seaRow - 1, 3, 1, 'white', 5, 0, 1); b.rect(x - r - 1, seaRow, 2, 1, 'white', 4, 0, 1); b.rect(x + r + 1, seaRow, 2, 1, 'white', 4, 0, 1); }
   }
 
   // ---------- the top strip: which ship, how near port she is, how long the arm is and how long it must be ----------
-  function hud(sc, fx, t, ready, fixed) {
+  function hud(sc, fx, t, ready, fixed, hint) {
     const b = NB, sim = sc.sim, a = sim.arm, y = oy;
     { const n = (y + 46) * W, INK = RI.ink; b.R.fill(INK, 0, n + W); b.S.fill(0, 0, n); b.S.fill(3, n, n + W); b.EM.fill(1, 0, n + W); b.ID.fill(0, 0, n + W); }      // the strip's flat ground and the line under it
     const boat = (x, yy, r, s) => { b.rect(x, yy + 6, 9, 2, r, s, 0, 1); b.rect(x + 1, yy + 8, 7, 1, r, s, 0, 1); b.rect(x + 4, yy, 1, 6, r, s, 0, 1); b.rect(x + 5, yy + 1, 3, 4, r, s > 3 ? s - 1 : s, 0, 1); };
@@ -640,10 +656,11 @@
     if (fl && fx.lose) b.rect(ax, y + 31, at(a.len + fx.lose) - ax, 8, 'red', 4, 0, 1);
     if (a.trail.length) b.rect(bx, y + 34, at(sim.used()) - bx, 2, 'white', 5, 0, 1);
     const fxx = at(sim.need); b.rect(fxx - 1, y + 26, 2, 16, 'gold', 5, 0, 1); for (let i = 0; i < 8; i++) b.rect(fxx + 1 + i, y + 26 + (i >> 1), 1, 7 - i - (i >> 1), 'gold', i < 4 ? 4 : 3, 0, 1);
+    if (hint && hint.flag) { const bob = Math.floor(t * 4) & 1, ay = y + 14 + bob; b.rect(fxx - 6, ay - 1, 11, 9, 'ink', 0, 0, 1); b.rect(fxx - 2, ay, 3, 4, 'gold', 5, 0, 1); for (let i = 0; i < 4; i++) b.rect(fxx - 4 + i, ay + 4 + i, 7 - 2 * i, 1, 'gold', 5, 0, 1); }      // "to the flag": an arrow that bobs over it
   }
 
   // ---------- words: one line under the surface, marks that rise from what happened, the cards that open and close a ship ----------
-  function words(sc, fx, t, ready) {
+  function words(sc, fx, t, ready, hint) {
     const b = NB, sim = sc.sim, a = sim.arm, lv = sim.lv, seen = sc.seen, e = sc.endT, won = sc.state === 'won';
     const w = a.wrap;
     if (w && !sim.over) { const hit = t - sc.coilT < 0.25, done = w.coils >= lv.coils; say(`${w.coils}/${lv.coils}`, MX + (w.side < 0 ? 34 : -34), w.y - 6 + oy, [hit ? 20 : 15], done || hit ? 'gold' : 'cream', 60); }
@@ -653,7 +670,7 @@
       for (let i = 0; i < n; i++) { const aa = i / n * TAU - Math.PI / 2, lag = (hd - i + n) % n, x = Math.round(cx + Math.cos(aa) * 20), y = Math.round(cy + Math.sin(aa) * 20); if (lag < 6) b.rect(x - 1, y - 1, 3, 3, 'gold', lag < 2 ? 5 : 4, 0, 1); else b.rect(x, y, 2, 2, 'gold', 3, 0, 1); }
     }
     sc.pops.forEach((p) => { if (p.life - p.t < 0.12 || sc.pops.some((q) => q !== p && q.t < p.t && Math.abs(q.x - p.x) < 130)) return; say(p.s, clamp(p.x, 76, 284), SEA + 22 - p.t * 11 + oy, [p.big ? 16 : 13], p.col, 200); });      // in the water under where it happened (the deck stays clear); a newer mark at the same place takes the older one's place
-    const h = sc.hint(); if (h) say(h.text, 180, SEA + 42 + oy, [15, 14, 13, 12, 11], h.gold ? 'gold' : 'cream', 348);
+    const h = hint; if (h) say(h.text, 180, SEA + 42 + oy, [15, 14, 13, 12, 11], h.gold ? 'gold' : 'cream', 348);
     if (!seen.drag && !sim.over) {
       // the thumb that shows the move, and the game's name over the ship
       const k = (t % 1.6) / 1.6, hy = Math.round(548 - Math.min(1, k * 1.5) * 92) + oy, hx = 180;

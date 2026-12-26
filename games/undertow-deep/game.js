@@ -584,7 +584,7 @@
       if (a.held.length && !seen.eat) return { text: NEXT.letgo };
       if (w) return { text: w.coils >= lv.coils ? NEXT.pull : NEXT.circles(w.coils, lv.coils) };
       if (ready && !seen.coil) return { text: NEXT.mast };
-      if (seen.eat && !ready && sim.eaten < 2) return { text: NEXT.grow };
+      if (seen.eat && !ready && sim.eaten < 2) return { text: NEXT.grow, flag: true };      // flag: the picture points at the flag on the arm's bar
       return null;
     }
 
