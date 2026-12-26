@@ -168,3 +168,8 @@
 ## 2026-12-25 — Undertow: "Go on", then "Build the real game"
 - After the grey toy and a report that ended with a rule question, he wrote only **"Go on"**. Asked by card what he meant; he chose **"Build the real game (Recommended)"**. So a bare "go on" after a finished toy again meant: the real game, chapter one, HD art, the toy's rules unchanged (as "build" and "continue" did for Floor Thirteen, Thin Ice, Black Box and Hearsay).
 - He did not answer the rule question (making "everything past the cut" literal) and did not say he had played the toy. Read as: not now, not no.
+
+## 2026-12-26 — "BUILD Top Heavy"
+- Fourteen days after his Floor Thirteen verdict ("i want that the game is feels new for the first 10 minutes"; the five-night plan put to him then is still unanswered), he wrote **"BUILD Top Heavy"** with a whole pitch under it: a small thief in a sleeping giant's house, everything taken stacks on your back as a real object (a vase, an anvil, a live chicken), the taller the more it sways, what falls makes noise, enough noise wakes the giant, a bot.
+- Lines of the pitch that set the build: **"Start small: One room, six items, a sleep meter and an exit. If carrying the stack is not funny in grey boxes, stop there."** and the risk: **"Stack physics that feel random instead of fair. The player must be able to see why it fell."**
+- Read as: the idea is approved (his BUILD, in capitals), so the grey toy now, with no pitch round. Built as `games/toy-top-heavy/`. His verdict by play is open.
