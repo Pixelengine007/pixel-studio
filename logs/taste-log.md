@@ -173,3 +173,7 @@
 - Fourteen days after his Floor Thirteen verdict ("i want that the game is feels new for the first 10 minutes"; the five-night plan put to him then is still unanswered), he wrote **"BUILD Top Heavy"** with a whole pitch under it: a small thief in a sleeping giant's house, everything taken stacks on your back as a real object (a vase, an anvil, a live chicken), the taller the more it sways, what falls makes noise, enough noise wakes the giant, a bot.
 - Lines of the pitch that set the build: **"Start small: One room, six items, a sleep meter and an exit. If carrying the stack is not funny in grey boxes, stop there."** and the risk: **"Stack physics that feel random instead of fair. The player must be able to see why it fell."**
 - Read as: the idea is approved (his BUILD, in capitals), so the grey toy now, with no pitch round. Built as `games/toy-top-heavy/`. His verdict by play is open.
+
+## 2026-12-26 15:48 — Top Heavy: "build"
+- With the grey toy open beside the chat, about four and a half hours after it was made, he wrote only **"build"**.
+- Read as before (Floor Thirteen's "build" with the toy open; "continue" and "go on" on other toys): the toy passed his play, so the real game, chapter one, HD art, the toy's rules unchanged. Built directly, no card. His verdict by play on chapter one is open.

@@ -9,6 +9,7 @@ import sys
 sys.path.insert(0, '/home/claude/pixel-studio/tools')
 from playwright.sync_api import sync_playwright  # noqa: E402
 from browser import launch, serve_repo  # noqa: E402
+GAME = os.environ.get('GAME', 'toy-top-heavy')      # GAME=top-heavy for chapter one
 
 W, H = (int(sys.argv[1]), int(sys.argv[2])) if len(sys.argv) > 2 else (390, 844)
 OUT = '/home/claude/shots/th'; os.makedirs(OUT, exist_ok=True)
@@ -25,7 +26,7 @@ with serve_repo() as base, sync_playwright() as p:
     page = b.new_page(viewport={'width': W, 'height': H}, has_touch=True, is_mobile=True)
     page.on('pageerror', lambda e: errors.append(f'page error: {e}'))
     page.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
-    page.goto(f'{base}/games/toy-top-heavy/index.html')
+    page.goto(f'{base}/games/{GAME}/index.html')
     page.wait_for_function('window.__studio && window.__studio.ready', timeout=20000); page.wait_for_timeout(500)
     sc = lambda: page.evaluate("""(() => { const s = window.__studio.game.scene.scenes[0], m = s.sim, q = m.p;
       return { st: s.state, x: +q.x.toFixed(1), y: +q.y.toFixed(1), vx: Math.round(q.vx), on: q.on, carry: m.st.items.map((i) => i.id).join(','), t: +m.t.toFixed(2), plays: s.sim === s.sim ? 0 : 0, jumps: s.jumps || 0, over: m.over }; })()""")
@@ -60,7 +61,7 @@ with serve_repo() as base, sync_playwright() as p:
     touch('touchEnd', [(0, cx - 25 * k, cy)]); page.wait_for_timeout(80); s5 = sc()
     expect('a second finger jumps while walking', s5['jumps'] == j0 + 2 and s5['vx'] < -10, str(s5))
     up(); page.wait_for_timeout(900)
-    page.screenshot(path=f'{OUT}/touch_{W}_walk.png')
+    page.screenshot(path=f'{OUT}/touch_{GAME}_{W}_walk.png')
 
     # 4. walk to the pillow (on the floor at x = 150) and stand on it: it is taken
     def walk_to(xt, tol=3, secs=6):
@@ -77,7 +78,7 @@ with serve_repo() as base, sync_playwright() as p:
     walk_to(20, tol=6, secs=8)
     down(cx, cy); move(cx - 40 * k, cy); page.wait_for_timeout(1300); up(); page.wait_for_timeout(500); s7 = sc()
     expect('pushing into the hole leaves', s7['st'] == 'won' or s7['st'] == 'lost', str(s7))
-    page.screenshot(path=f'{OUT}/touch_{W}_home.png')
+    page.screenshot(path=f'{OUT}/touch_{GAME}_{W}_home.png')
     page.wait_for_timeout(1000); down(cx, cy); up(); page.wait_for_timeout(400); s8 = sc()
     expect('a tap on the end card starts again', s8['st'] == 'playing' and s8['carry'] == '' and s8['x'] == 44, str(s8))
     # 6. RETRY (top right) starts again mid-run
@@ -85,7 +86,7 @@ with serve_repo() as base, sync_playwright() as p:
     rx, ry = box[0] + 330 * k, box[1] + 14 * k
     down(rx, ry); up(); page.wait_for_timeout(300); s9 = sc()
     expect('RETRY starts again', s9['x'] == 44 and s9['st'] == 'playing', str(s9))
-    page.screenshot(path=f'{OUT}/touch_{W}_ready.png')
+    page.screenshot(path=f'{OUT}/touch_{GAME}_{W}_ready.png')
     b.close()
 
 for e in errors[:8]: print('ERROR', e)

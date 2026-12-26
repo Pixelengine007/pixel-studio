@@ -10,7 +10,8 @@ sys.path.insert(0, '/home/claude/pixel-studio/tools')
 from playwright.sync_api import sync_playwright  # noqa: E402
 from browser import launch  # noqa: E402
 
-d = '/home/claude/pixel-studio/dist/toy-top-heavy-site'
+import os
+d = '/home/claude/pixel-studio/dist/' + os.environ.get('GAME', 'toy-top-heavy') + '-site'
 
 
 class Q(http.server.SimpleHTTPRequestHandler):

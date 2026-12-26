@@ -3,6 +3,7 @@
 Usage:  python3 tools/dev/th_shots.py W H prefix [stages] [player] [seed]
   stages (comma list, default all): times in seconds of a run by the player (e.g. 4,12,30), or named moments:
     tall   the stack at its tallest, walking        lean  the moment the stack leans furthest
+    rope5  five or more things on the clothesline
     slide  the first frame a thing is sliding        fall  0.25 s after something falls
     breath the giant breathing out at the vase       awake 1.2 s after he wakes   hand  his hand winding up
     end    the end card
@@ -16,6 +17,8 @@ from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from browser import launch, serve_repo  # noqa: E402
+import os  # noqa: E402
+GAME = os.environ.get("GAME", "toy-top-heavy")      # GAME=top-heavy for chapter one
 
 W, H = int(sys.argv[1]), int(sys.argv[2])
 prefix = sys.argv[3]
@@ -33,7 +36,7 @@ STEP_JS = """
     S.step(1);
   }
   const s = S.api.sim();
-  return { t: s.t, over: s.over, n: s.st.items.length, th: s.st.th, slide: s.st.slideOn.some(Boolean), awake: s.awake, wt: s.wt, hand: s.hand ? s.hand.st : null, fell: s.fell, br: s.breath().k, wind: s.windF || 0, endT: s.endT };
+  return { t: s.t, on: s.p.on, over: s.over, n: s.st.items.length, th: s.st.th, slide: s.st.slideOn.some(Boolean), awake: s.awake, wt: s.wt, hand: s.hand ? s.hand.st : null, fell: s.fell, br: s.breath().k, wind: s.windF || 0, endT: s.endT };
 }
 """
 
@@ -43,7 +46,7 @@ with serve_repo() as base, sync_playwright() as p:
     page = browser.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
     page.on("pageerror", lambda e: errors.append(f"page error: {e}"))
     page.on("console", lambda m: errors.append(f"console {m.type}: {m.text}") if m.type == "error" else None)
-    page.goto(f"{base}/games/toy-top-heavy/index.html?mode=clip&seed={seed}")
+    page.goto(f"{base}/games/{GAME}/index.html?mode=clip&seed={seed}")
     page.wait_for_function("window.__studio && window.__studio.ready", timeout=20000)
     page.evaluate("() => { let i = 0; while (!window.__studio.api && i < 120) { window.__studio.step(1); i++; } }")
 
@@ -61,6 +64,7 @@ with serve_repo() as base, sync_playwright() as p:
             hit = False
             if name.replace(".", "").isdigit(): hit = st["t"] >= float(name)
             elif name == "tall": hit = st["n"] >= 5 and not st["over"]
+            elif name == "rope5": hit = st["n"] >= 5 and st.get("on") == "rope" and not st["over"]
             elif name == "lean": hit = abs(st["th"]) > 0.16 and st["n"] >= 3
             elif name == "slide": hit = st["slide"] and st["n"] >= 2
             elif name == "fall":
