@@ -58,7 +58,7 @@ with serve_repo() as base, sync_playwright() as p:
     # 3. a second finger jumps while the first walks
     down(cx, cy); move(cx - 25 * k, cy); page.wait_for_timeout(300)
     touch('touchStart', [(0, cx - 25 * k, cy), (1, cx + 80 * k, cy - 120 * k)]); page.wait_for_timeout(50)
-    touch('touchEnd', [(0, cx - 25 * k, cy)]); page.wait_for_timeout(80); s5 = sc()
+    touch('touchEnd', [(1, cx + 80 * k, cy - 120 * k)]); page.wait_for_timeout(80); s5 = sc()      # touchEnd lists the fingers that lift: the tapping one
     expect('a second finger jumps while walking', s5['jumps'] == j0 + 2 and s5['vx'] < -10, str(s5))
     up(); page.wait_for_timeout(900)
     page.screenshot(path=f'{OUT}/touch_{GAME}_{W}_walk.png')

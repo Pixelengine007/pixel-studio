@@ -184,3 +184,6 @@
 
 ## 2026-12-26 22:57 — Top Heavy, chapter one: "review and impove"
 - Seven hours after chapter one went on its page he wrote **"review and impove"**, nothing else: no verdict in words on the picture or the play. Read as on the other games: a review pass, no new rule. Done as pass 1 (decision log, 23:18).
+
+## 2026-12-26 23:20 — Top Heavy, chapter one: "review and improve" (again)
+- Two minutes after pass 1 was reported he wrote **"review and improve"** again, with chapter one open beside the chat (so on a computer at that moment). Still no verdict in words on the play or the picture. Read as on Hearsay, Black Box and Floor Thirteen: another pass, another angle, no new rule. Done as pass 2 (decision log, 23:58).

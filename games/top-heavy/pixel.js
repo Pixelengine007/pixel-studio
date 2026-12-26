@@ -16,7 +16,7 @@
   HD.addRamp('navy', ['#0a1024', '#121c3a', '#1c2a52', '#28396a', '#384c84', '#4e64a0']);          // his trousers
 
   let U = null, K = null, IT = null, R = null, LG = null;      // the rules' numbers, read from game.js on the first frame
-  let NB = null, img = null, o32 = null, VH = 0, oy = 0, BG = null, bgKey = '', FX = null, LT = null;      // LT: the lamp's light, worked out once (steady, and flickering)
+  let NB = null, img = null, o32 = null, VH = 0, oy = 0, BG = null, bgKey = '', FX = null, LT = null, OC = null, OX = null;      // LT: the lamp's light, worked out once (steady, and flickering)
   const LAMP = { x: 184, y: 368 };      // the bulb, under the shade the rules call the lamp
   const r = (n) => RI[n];
   let rk = null;      // ramp indices, filled on the first frame
@@ -40,6 +40,9 @@
       const n = (k) => R0[k] === ri && E[k] === 1 && D[k] === 0; if (n(i - 1) || n(i + 1) || n(i - BW) || n(i + BW)) mark.push(i); }
     for (const i of mark) { R0[i] = ri; b.S[i] = sh; E[i] = 1; D[i] = 0; }
   }
+  // a Z of its own size in true pixels (a letter of the 5 x 7 font drawn double would be made of blocks of four: a second pixel size)
+  function zed(b, x, y, s, sh) { const th = s > 7 ? 2 : 1, n = s - 2 * th; b.rect(x, y, s, th, 'cream', sh, 0, 1); b.rect(x, y + s - th, s, th, 'cream', sh, 0, 1); for (let k = 0; k < n; k++) b.rect(Math.round(x + (s - th - 1) * (1 - (k + 0.5) / n)), y + th + k, th + 1, 1, 'cream', sh, 0, 1); }
+  function wokeLine(sim) { const w = sim.wokeBy; return w === 'DAWN' ? 'DAWN WOKE HIM' : w === 'IT HIT HIM' ? 'A THING HIT HIM' : w === 'HIS FACE' ? 'YOU BUMPED HIS FACE' : `${w} WOKE HIM`; }
   // part of one picture laid on another, where it has anything
   function stamp(dst, src, dx, dy) {
     const DW = dst.W, SW = src.W;
@@ -456,23 +459,28 @@
     // standing on a thing to take it: a ring fills round it; pushing into the hole: the same
     if (p.takeId && p.takeT > 0 && !over) { const Lo = sim.loose.find((o) => o.id === p.takeId); if (Lo) { const cyy = Lo.y - IT[Lo.id].h / 2, rr = IT[Lo.id].w / 2 + 5, n = 28, k1 = Math.ceil(n * p.takeT / K.TAKE); for (let k = 0; k < k1; k++) { const a = -Math.PI / 2 + k / n * TAU; b.rect(Math.round(Lo.x + Math.cos(a) * rr), Y(cyy + Math.sin(a) * rr), 2, 2, 'gold', 5, 0, 1); } } }
     if (p.leaveT > 0 && !over) { const n = 24, k1 = Math.ceil(n * p.leaveT / R.leave); for (let k = 0; k < k1; k++) { const a = -Math.PI / 2 + k / n * TAU; b.rect(Math.round(13 + Math.cos(a) * 15), Y(R.floor - 20 + Math.sin(a) * 15), 2, 2, 'gold', 5, 0, 1); } }
+    // the lesson "stand still on it to take it": an arrow bobs over the nearest thing
+    if (sc.lesson() === 'take' && !over) { let near = null, nd = 1e9; for (const Lo of sim.loose) { if (Lo.broken || !Lo.rest || sim.inStack(Lo.id)) continue; const d = Math.abs(Lo.x - p.x) + (Lo.on === (p.on || 'floor') ? 0 : 400); if (d < nd) { nd = d; near = Lo; } }
+      if (near) { const ax = Math.round(near.x), ay = near.y - IT[near.id].h - 25 - Math.round(Math.abs(Math.sin(t * 5)) * 4); b.rect(ax - 1, Y(ay), 3, 7, 'gold', 5, 0, 1); b.poly([[ax - 5, Y(ay + 7)], [ax + 6, Y(ay + 7)], [ax + 0.5, Y(ay + 13)]], 'gold', 5, 0, 1); } }
     // before the first move: who you are
     if (!sc.armed && !over && Math.sin(t * 6) > -0.5) { HD.btext(b, 'YOU', Math.round(p.x), Y(p.y - K.PH - 16), 'gold', 5, 'c'); b.poly([[p.x - 4, Y(p.y - K.PH - 7)], [p.x + 5, Y(p.y - K.PH - 7)], [p.x + 0.5, Y(p.y - K.PH - 3)]], 'gold', 5, 0, 1); }
     // the lamp's line: how tall can pass under it, shown while you walk the table with a tall tower
-    if (p.on === 'table' && !over && sim.height() > 30) { const L = R.lamp, clear = LG.table.y - L.y1, tall = K.PH + sim.height(); for (let x = L.x0 - 18; x < L.x1 + 18; x += 4) b.rect(x, Y(L.y1 + 1), 2, 1, tall >= clear ? 'red' : 'cream', tall >= clear ? 5 : 3, 0, 1); }
+    if (p.on === 'table' && !over && sim.height() > 30) { const L = R.lamp, clear = LG.table.y - L.y1, tall = K.PH + sim.height(), x0 = L.x0 - 18, x1 = L.x1 + 18, yy = Y(L.y1 + 1);
+      if (tall >= clear) { b.rect(x0, yy, x1 - x0, 2, 'red', Math.sin(t * 10) > 0 ? 5 : 4, 0, 1); [x0 - 5, x1 + 4].forEach((cx2) => { for (let k = -3; k <= 3; k++) { b.rect(cx2 + k, yy + k, 2, 1, 'red', 5, 0, 1); b.rect(cx2 + k, yy - k, 2, 1, 'red', 5, 0, 1); } }); }      // too tall: a solid bar with a cross at each end (so not by colour alone)
+      else for (let x = x0; x < x1; x += 4) b.rect(x, yy, 2, 1, 'cream', 3, 0, 1); }
 
     // ---- his breath across the table: streaks of mist
     if (br.k === 'out' && !sim.awake) { const nx = R.nose.x - 4, ny = R.nose.y + 6; for (let i = 0; i < 9; i++) { const u = ((t * 1.6 + i * 0.29) % 1), x = Math.round(nx - u * (K.WREACH - 30)), y = Math.round(ny + Math.sin(i * 2.1) * 22 * u + u * 34), len = Math.round(5 + 8 * (1 - u)); if (u > br.w + 0.25) continue; b.rect(x - len, Y(y), len, 1, 'white', u < 0.4 ? 4 : 3, 0, 1); } }
     else if (br.k === 'in' && br.u > 0.2 && !sim.awake) { for (let i = 0; i < 5; i++) { const u = 1 - ((t * 1.2 + i * 0.21) % 1); b.put(R.nose.x - 6 - u * 60, Y(R.nose.y + 8 + Math.sin(i * 1.7) * 16 * u + u * 18), 'white', 3, 0, 1); } }
     // Zzz while he sleeps deeply: fewer the nearer he is to waking
-    if (!sim.awake) { const zN = meter < 40 ? 3 : meter < 70 ? 2 : meter < 88 ? 1 : 0; for (let i = 0; i < zN; i++) { const u = (t * 0.35 + i / 3) % 1; HD.btext(b, 'Z', Math.round(R.head.cx + 2 + u * 18 + i * 3), Y(R.head.cy - R.head.ry - 4 - u * 26), 'cream', u < 0.6 ? 5 : u < 0.85 ? 4 : 3, 'c', u > 0.5 ? 2 : 1); } }
+    if (!sim.awake) { const zN = meter < 40 ? 3 : meter < 70 ? 2 : meter < 88 ? 1 : 0; for (let i = 0; i < zN; i++) { const u = (t * 0.35 + i / 3) % 1; zed(b, Math.round(R.head.cx + u * 18 + i * 3), Y(R.head.cy - R.head.ry - 2 - u * 26), 5 + 2 * Math.floor(u * 3), u < 0.6 ? 5 : u < 0.85 ? 4 : 3); } }
 
     // ---- awake: his hand, its shadow where it will come down
     const hd = sim.hand;
     if (hd) {
       if (hd.st === 'wind') { const u = clamp(hd.t / K.WIND_UP, 0, 1), sy = Y(hd.sy); darken(b, Math.round(hd.sx - K.REACH), sy - 4, Math.round(hd.sx + K.REACH), sy + 1, u > 0.5 ? 2 : 1, (x, y) => { const nx = (x - hd.sx) / K.REACH, ny = (y - sy + 1.5) / 4; return nx * nx + ny * ny < 1; });
         const n = 26; for (let k = 0; k < n; k++) { if ((k + Math.floor(t * 18)) % 3 === 0) continue; const a = k / n * TAU; b.rect(Math.round(hd.sx + Math.cos(a) * K.REACH), Math.round(sy - 1 + Math.sin(a) * 4), 2, 1, 'red', 5, 0, 1); } }
-      const grab = sim.caught, liftU = grab ? clamp((e - 0.18) / 0.45, 0, 1) : 0, up = liftU * liftU * (3 - 2 * liftU) * 46;
+      const grab = sim.caught, liftU = grab ? clamp((e - 0.18) / 0.45, 0, 1) : 0, up = liftU * liftU * (3 - 2 * liftU) * clamp(hd.sy - 14 - 271, 0, 46);      // lifted, but never up behind the end card
       const shk = grab && e > 0.75 && e < 1.6 ? Math.round(Math.sin(t * 34) * 2) : 0;
       const hy = (hd.st === 'wind' ? hd.y - 16 * clamp(hd.t / K.WIND_UP, 0, 1) : hd.y) - up, hx = hd.x + shk, slam = hd.st === 'slam' && !grab, wind = hd.st === 'wind';
       // caught: what was on your back flies off (a picture only: the night is over)
@@ -523,15 +531,14 @@
       const u = q.t / 0.5; for (let k = 0; k < q.n; k++) { const a = Math.PI + (k / (q.n - 1)) * Math.PI, d = 3 + u * 16; b.rect(Math.round(q.x + Math.cos(a) * d * 1.5), Y(q.y - 2 + Math.sin(a) * d * 0.5), u < 0.5 ? 2 : 1, 1, 'dust', u < 0.5 ? 4 : 3, 0, 1); }
     });
     sc.rings.forEach((q) => { const u = q.t / 0.8, rr = 6 + u * (16 + q.n * 1.2), ramp = q.n > 30 ? 'red' : q.n > 12 ? 'gold' : 'cream', sh = u < 0.4 ? 5 : u < 0.7 ? 4 : 3; HD.ring(b, q.x, Y(q.y), rr, ramp, sh); if (q.n > 30) HD.ring(b, q.x, Y(q.y), rr - 2, ramp, sh - 1); });
-    sc.pops.forEach((q) => HD.btext(b, q.s, Math.round(q.x), Y(q.y - q.t * 22), q.col === 'gold' ? 'gold' : 'cream', q.t < 0.6 ? 5 : 4, 'c'));
+    sc.pops.forEach((q) => HD.btext(b, q.s, clamp(Math.round(q.x), 22, 338), Y(q.y - 8 - q.t * 22), q.col === 'gold' ? 'gold' : 'cream', q.t < 0.6 ? 5 : 4, 'c', 2));
 
     // ---- awake: a red pulse round the edge of the screen
     if (sim.awake && !over) { const k = Math.sin(t * 9) > 0 ? 5 : 4, w2 = Math.sin(t * 9) > 0 ? 3 : 2; b.rect(0, 28, w2, VH - 28, 'red', k, 0, 1); b.rect(W - w2, 28, w2, VH - 28, 'red', k, 0, 1); b.rect(0, VH - w2, W, w2, 'red', k, 0, 1); }
     // ---- the top strip: what is on your back, how near he is to waking, best, retry
     const best = sc.best();
     b.rect(0, 0, W, 27, 'ink', 1, 0, 1); b.rect(0, 27, W, 1, 'gold', 1, 0, 1);
-    { const has = carry && !sim.caught; HD.btext(b, 'ON YOUR BACK ' + (sim.caught ? 0 : sim.worth()), 7, best >= 0 ? 5 : 10, has ? 'gold' : 'cream', has ? 5 : 3, 'l'); }
-    if (best >= 0) HD.btext(b, 'BEST ' + best, 7, 16, 'cream', 2, 'l');
+    { const has = carry && !sim.caught; HD.btext(b, 'ON YOUR BACK', 7, 3, 'cream', 3, 'l'); const w = HD.btext(b, String(sim.caught ? 0 : sim.worth()), 7, 12, has ? 'gold' : 'cream', has ? 5 : 3, 'l', 2); if (best >= 0) HD.btext(b, 'BEST ' + best, 7 + w + 9, 19, 'cream', 3, 'l'); }
     { const mx = 150, mw = 104, my = 9, dw = Math.round(mw * Math.min(1, sim.dawn() / 100)), nw = sim.awake ? mw : Math.round(mw * Math.min(1, (sim.dawn() + sim.z) / 100));
       b.rect(mx - 1, my - 1, mw + 2, 10, 'ink', 3, 0, 1); b.rect(mx, my, mw, 8, 'ink', 0, 0, 1);
       b.rect(mx, my, nw, 8, sim.awake || meter > 80 ? 'red' : 'gold', sim.awake || meter > 80 ? 4 : 3, 0, 1); b.rect(mx, my, dw, 8, 'sky', 3, 0, 1);
@@ -542,20 +549,31 @@
     if (!fixed) { b.rect(305, 5, 49, 17, 'cream', 2, 0, 1); b.rect(306, 6, 47, 15, 'ink', 1, 0, 1); HD.btext(b, 'RETRY', 330, 10, 'cream', 4, 'c'); }
 
     // ---- a line of words, on the floor strip
-    if (sc.msg && !over) { const yy = Y(R.floor + 9); b.rect(0, yy - 4, W, 15, 'ink', 1, 0, 1); HD.btext(b, sc.msg.text, 180, yy, 'cream', 5, 'c'); }
+    { const line = sc.line(); if (line && !over) { b.rect(0, 28, W, 24, 'ink', 1, 0, 1); b.rect(0, 52, W, 1, 'gold', 1, 0, 1); HD.btext(b, line, 180, 33, 'cream', 5, 'c', 2); } }
     // the thumb: where it went down, and how far it slid
     const sk = sc.stick;
-    if (sk && !over) { HD.ring(b, sk.ax, sk.ay + oy, 26, 'cream', 2); b.ell(sk.x, sk.y + oy, 7, 7, 'cream', 3, 0, 1); }
+    if (sk && !over) { HD.ring(b, sk.ax, sk.y + oy, 26, 'cream', 2); b.ell(sk.x, sk.y + oy, 7, 7, 'cream', 3, 0, 1); }
     // the start: the name over the room, until the first move
-    if (!sc.armed && !over && !fixed) { bigSay('TOP HEAVY', 180, Y(50), 40, 'gold'); HD.btext(b, 'STEAL WHAT YOU CAN. DO NOT WAKE HIM', 180, Y(98), 'cream', 5, 'c'); HD.btext(b, 'CHAPTER ONE: THE KITCHEN', 180, Y(37), 'cream', 3, 'c'); }
+    if (!sc.armed && !over && !fixed && sc.plays === 1) { const ty = Y(60);
+      b.rect(26, ty, 308, 106, 'ink', 1, 0, 1); b.rect(26, ty, 308, 2, 'gold', 4, 0, 1); b.rect(26, ty + 104, 308, 2, 'gold', 3, 0, 1);
+      HD.btext(b, 'CHAPTER ONE: THE KITCHEN', 180, ty + 8, 'cream', 3, 'c'); bigSay('TOP HEAVY', 180, ty + 19, 34, 'gold');
+      HD.btext(b, 'GRAB LOOT. CARRY IT HOME', 180, ty + 64, 'cream', 5, 'c', 2); HD.btext(b, 'DO NOT WAKE THE GIANT', 180, ty + 84, 'cream', 5, 'c', 2); }
     // the end card
     if (over) endCard(sc, sim, t, e, best);
 
     HD.resolve(b, null, o32, { night: 1, hour: HD.hourKeys(0.08 + 0.92 * dawnU, 'night'), vig: false });
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     const shx = sc.shake > 0 ? Math.round(Math.sin(t * 95) * sc.shake * 5) : 0;
-    if (shx) { ctx.fillStyle = '#140f1a'; ctx.fillRect(0, 0, W, VH); }
-    ctx.putImageData(img, shx, 0);
+    const RS = Math.round(ctx.canvas.width / W);
+    if (RS <= 1) { if (shx) { ctx.fillStyle = '#140f1a'; ctx.fillRect(0, 0, W, VH); } ctx.putImageData(img, shx, 0); }
+    else {
+      // a computer window, where a game pixel is not a whole number of screen pixels: every game pixel is drawn as a block of RS x RS
+      // (sharp), and the browser scales that down a little, smoothly. Letters stay crisp; drawn 1:1 and enlarged they blur
+      if (!OC || OC.height !== VH) { OC = document.createElement('canvas'); OC.width = W; OC.height = VH; OX = OC.getContext('2d'); }
+      OX.putImageData(img, 0, 0); ctx.imageSmoothingEnabled = false;
+      if (shx) { ctx.fillStyle = '#140f1a'; ctx.fillRect(0, 0, W * RS, VH * RS); }
+      ctx.drawImage(OC, shx * RS, 0, W * RS, VH * RS);
+    }
   }
 
   function endCard(sc, sim, t, e, best) {
@@ -566,17 +584,18 @@
       bigSay('HOME!', 180, py + 10, 30, 'gold');
       const ids = sim.st.items.map((it) => it.id), shown = Math.min(ids.length, Math.max(0, Math.floor((e - 0.5) / 0.22) + 1)), done = e > 0.5 + ids.length * 0.22 + 0.15;
       let sum = 0; for (let k = 0; k < shown; k++) sum += IT[ids[k]].val;
-      HD.btext(b, 'YOU CARRIED OUT ' + sum, 180, py + 52, done ? 'gold' : 'cream', 5, 'c');
+      HD.btext(b, 'YOU CARRIED OUT ' + sum, 180, py + 48, done ? 'gold' : 'cream', 5, 'c', 2);
       const w = ids.reduce((a, id) => a + IT[id].w + 6, -6); let x = 180 - w / 2;
-      ids.forEach((id, k) => { if (k < shown) { const pop = k === shown - 1 && !done ? -3 : 0; drawItem(b, id, x + IT[id].w / 2, py - oy + 92 + pop, 0, 60 + k, { face: 1 }); ring1(b, 60 + k); } x += IT[id].w + 6; });
-      if (done) HD.btext(b, sim.haul >= 100 ? 'ALL SIX. A PERFECT NIGHT' : `BEST ${best} OF 100`, 180, py + 116, 'cream', 3, 'c');
+      ids.forEach((id, k) => { if (k < shown) { const pop = k === shown - 1 && !done ? -3 : 0; drawItem(b, id, x + IT[id].w / 2, py - oy + 86 + pop, 0, 60 + k, { face: 1 }); ring1(b, 60 + k); } x += IT[id].w + 6; });
+      heroLight(b, 60, 60 + ids.length, 1.7, 2.2);      // the haul on the card is lit as on your back, wherever the card hangs
+      if (done) HD.btext(b, sim.haul >= 100 ? 'ALL SIX. A PERFECT NIGHT' : `BEST ${best} OF 100`, 180, py + 110, 'cream', 4, 'c');
     } else {
       bigSay('CAUGHT!', 180, py + 10, 30, 'red');
-      HD.btext(b, sim.wokeBy === 'DAWN' ? 'DAWN WOKE HIM' : `${sim.wokeBy} WOKE HIM`, 180, py + 52, 'cream', 5, 'c');
-      HD.btext(b, sim.wokeBy === 'DAWN' ? 'GO HOME BEFORE THE SKY TURNS PINK' : 'WHAT FALLS MAKES NOISE. NEAR HIS EAR, MORE', 180, py + 72, 'cream', 3, 'c');
-      HD.btext(b, `${sim.took} TAKEN  ${sim.fell} DROPPED${sim.smashed ? '  VASE SMASHED' : ''}`, 180, py + 94, 'cream', 2, 'c');
+      HD.btext(b, wokeLine(sim), 180, py + 48, 'cream', 5, 'c', 2);
+      HD.btext(b, sim.wokeBy === 'DAWN' ? 'GO HOME BEFORE THE SKY TURNS PINK' : 'WHAT FALLS MAKES NOISE. NEAR HIS EAR, MORE', 180, py + 74, 'cream', 4, 'c');
+      HD.btext(b, `${sim.took} TAKEN  ${sim.fell} DROPPED${sim.smashed ? '  VASE SMASHED' : ''}`, 180, py + 94, 'cream', 3, 'c');
     }
-    if (e > 1.2 && Math.sin(t * 5) > -0.4) HD.btext(b, 'TAP TO TRY AGAIN', 180, py + ph - 20, 'cream', 5, 'c');
+    if (e > 1.2 && Math.sin(t * 5) > -0.4) HD.btext(b, sc.desk() ? 'SPACE OR CLICK TO RETRY' : 'TAP TO TRY AGAIN', 180, py + ph - 26, 'cream', 5, 'c', 2);
   }
 
   window.THPixel = { frame };

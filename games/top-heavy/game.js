@@ -599,7 +599,10 @@
   // =====================================================================================================
   // The page: the thumb, the sound, the words. The picture is drawn by pixel.js (window.THPixel), which only reads.
   // =====================================================================================================
-  const S = window.Studio, RES = 1;
+  const S = window.Studio;
+  const DESK = !S.fixed && !('ontouchstart' in window) && !(navigator.maxTouchPoints > 0);      // a computer: keys and a mouse, no thumb
+  const FIT = Math.min(window.innerWidth / 360, window.innerHeight / 640) * (window.devicePixelRatio || 1);      // screen pixels per game pixel
+  const RES = S.fixed ? 1 : DESK ? clamp(Math.ceil(FIT - 0.02), 1, 3) : FIT < 1.9 ? 2 : 1;      // a phone: 1, enlarged pixel by pixel by the page; a computer window (or a touch screen that shows it small): the next whole size up, see the last lines of frame in pixel.js
   window.THRules = { K, ITEMS, ROOM, LEDGE, giantLeft, inHead };
   const N = (type, f0, f1, at, dur, vol, x) => Object.assign({ type, f0, f1, at, dur, vol }, x || {});
   S.defineSfx('jump', [N('square', 300, 520, 0, 0.08, 0.1)]);
@@ -623,9 +626,10 @@
   S.defineSfx('windup', [N('square', 330, 700, 0, 0.45, 0.07)]);
   S.defineSfx('slam', [N('noise', 0, 0, 0, 0.3, 0.75, { bp: 1000, q: 0.6 }), N('triangle', 90, 38, 0, 0.32, 0.3), N('square', 330, 120, 0, 0.22, 0.16)]);
   S.defineSfx('out', [523, 659, 784, 1047].map((f, i) => N('square', f, f, i * 0.09, 0.12, 0.13)));
+  S.defineSfx('crow', [N('square', 620, 830, 0, 0.12, 0.05), N('square', 830, 880, 0.14, 0.3, 0.06), N('square', 880, 520, 0.46, 0.28, 0.05)]);      // a cock, far off: dawn is near
   S.defineSfx('caught', [N('square', 392, 196, 0, 0.5, 0.15), N('triangle', 98, 49, 0.1, 0.6, 0.22), N('square', 740, 370, 0.5, 0.35, 0.08)]);
 
-  const seen = { walk: false, jump: false, take: false, stack: false, slide: 0, stir: false, drop: false, out: false, lamp: false, breath: false, empty: 0 };      // what the player has already done (hints stop then)
+  const seen = { walk: false, jump: false, take: false, stack: false, slide: 0, stir: false, drop: false, dropSaid: 0, out: false, lamp: false, breath: false, empty: 0 };      // what the player has already done (hints stop then)
   let best = -1, current = null, plays = 0;
 
   class Night extends Phaser.Scene {
@@ -637,7 +641,7 @@
       if (!window.__thHooked) { window.__thHooked = true; this.game.events.on('postrender', () => current && current.draw()); }
       this.sim = new Sim(S.rng(S.fixed ? S.seed * 31 + 7 : (Date.now() % 100000) + plays * 977));
       this.state = 'playing'; this.endT = 0; this.clock = 0; this.shake = 0; this.msg = null; this.rings = []; this.bits = []; this.pops = []; this.creakT = -9; this.lastBreath = ''; this.landed = [];
-      this.countK = 0; this.stick = null; this.jumpQ = false; this.dropQ = false; this.keyT = 0; this.started = S.fixed; this.armed = S.fixed; this.plays = plays;
+      this.countK = 0; this.stick = null; this.fingers = {}; this.saidDawn = false; this.jumpQ = false; this.dropQ = false; this.keyT = 0; this.started = S.fixed; this.armed = S.fixed; this.plays = plays;
       this.registerTools();
       if (!S.fixed) {
         while (this.input.manager.pointersTotal < 3) this.input.addPointer(1);
@@ -649,25 +653,46 @@
           ['UP', 'W', 'SPACE'].forEach((c) => this.input.keyboard.on('keydown-' + c, (ev) => { if (!ev.repeat) this.jumpQ = true; }));
           ['DOWN', 'S'].forEach((c) => this.input.keyboard.on('keydown-' + c, (ev) => { if (!ev.repeat) this.dropQ = true; }));
         }
-        if (!window.__thMenu) { window.__thMenu = true; window.addEventListener('contextmenu', (ev) => ev.preventDefault()); }
+        if (!window.__thMenu) {
+          window.__thMenu = true; window.addEventListener('contextmenu', (ev) => ev.preventDefault());
+          // the page loses the player (another app, another window, a call): every finger and key is let go, so the thief never walks on by himself
+          const letGo = () => { if (!current) return; current.stick = null; current.fingers = {}; current.jumpQ = false; current.dropQ = false; if (current.input && current.input.keyboard) current.input.keyboard.resetKeys(); };
+          window.addEventListener('blur', letGo); document.addEventListener('visibilitychange', letGo);
+        }
       }
       S.bindInput(this);
-      if (plays === 1 && !S.fixed) this.say('DRAG LEFT OR RIGHT TO WALK', 99);
     }
 
-    // ---------- the thumb: put it down anywhere and slide it sideways to walk (further = faster); flick up to jump,
-    // flick down to drop through a shelf. A second finger anywhere also jumps.
+    // ---------- the fingers. One finger is the thumb: it slides sideways to walk (further = faster), flicks up to jump and down to drop through
+    // a shelf. Any other finger that goes down is a tap: a jump. A finger that went down and has done nothing since is only resting on the glass
+    // (the hand that holds the phone): the next finger down is then the thumb, and if that one goes straight up again it was a tap. When the
+    // thumb lifts, a finger that is still down carries on as the thumb.
     fx(ptr) { return { x: ptr.x / RES, y: ptr.y / RES - this.OY }; }
+    newStick(id, q, relief) { return { id, ax: q.x, x: q.x, y: q.y, x0: q.x, y0: q.y, lx: q.x, ly: q.y, used: false, relief: !!relief, jArm: true, dArm: true, noJump: 0, noDrop: 0, t: 0 }; }
     down(ptr) {
       const q = this.fx(ptr);
       if (this.state !== 'playing') { if (this.endT > 1.2) this.scene.restart(); return; }
       if (ptr.y / RES < 30 && q.x > 300) { this.scene.restart(); return; }      // the RETRY corner (top strip, right)
-      if (!this.stick) this.stick = { id: ptr.id, ax: q.x, ay: q.y, x: q.x, y: q.y, jArm: true, dArm: true, t: 0 };
+      this.fingers[ptr.id] = q;
+      const st = this.stick;
+      if (!st) this.stick = this.newStick(ptr.id, q);
+      else if (st.id === ptr.id) this.stick = this.newStick(ptr.id, q);      // the same finger again without its lift having been seen: start afresh
+      else if (!st.used) this.stick = this.newStick(ptr.id, q, true);      // the finger that was down is resting: this one is the thumb
       else this.jumpQ = true;
       this.started = true;
     }
-    move(ptr) { if (this.stick && ptr.id === this.stick.id) { const q = this.fx(ptr); this.stick.x = q.x; this.stick.y = q.y; } }
-    up(ptr) { if (this.stick && ptr.id === this.stick.id) this.stick = null; }
+    move(ptr) {
+      const q = this.fx(ptr), st = this.stick;
+      if (this.fingers[ptr.id]) this.fingers[ptr.id] = q;
+      if (st && ptr.id === st.id) { st.x = q.x; st.y = q.y; if (Math.abs(q.x - st.x0) > 8 || Math.abs(q.y - st.y0) > 8) st.used = true; }
+    }
+    up(ptr) {
+      delete this.fingers[ptr.id];
+      const st = this.stick; if (!st || ptr.id !== st.id) return;
+      if (st.relief && !st.used && st.t < 0.3) this.jumpQ = true;      // it came down beside a resting finger and went straight up again: a tap
+      const other = Object.keys(this.fingers)[0];
+      this.stick = other !== undefined ? this.newStick(+other, this.fingers[other]) : null;
+    }
 
     readControls(dt) {
       let move = 0, jump = false, drop = false;
@@ -687,12 +712,16 @@
         let dx = st.x - st.ax;
         if (Math.abs(dx) > 52) { st.ax = st.x - 52 * Math.sign(dx); dx = 52 * Math.sign(dx); }
         move = Math.abs(dx) < 4 ? 0 : clamp((dx - 4 * Math.sign(dx)) / 36, -1, 1);
-        let dy = st.y - st.ay;
-        if (dy < -22 && st.jArm) { jump = true; st.jArm = false; st.ay = st.y + 22; dy = -22; }
-        if (dy > -8) st.jArm = true;
-        if (dy > 24 && st.dArm) { drop = true; st.dArm = false; st.ay = st.y - 24; dy = 24; }
-        if (dy < 10) st.dArm = true;
-        if (Math.abs(dy) < 16) st.ay += (st.y - st.ay) * Math.min(1, dt * 1.5);      // a thumb that drifts slowly does not jump: only a flick does
+        // a flick: the thumb is well above (or below) where it was a moment ago, a point that follows it a fifth of a second behind, and it went
+        // more up-and-down than sideways. So a second flick needs no coming back first, a slow drift is no flick, and the slanting arc a thumb
+        // draws when it slides fast is a walk. Coming straight back after a flick is not the opposite flick.
+        const fy = st.y - st.ly, fxx = st.x - st.lx, steep = Math.abs(fy) > 0.7 * Math.abs(fxx);      // steeper than about 35 degrees: a slide with the hand's slant is up to 30, a flick up-and-across 40 and more
+        st.noJump -= dt; st.noDrop -= dt;
+        if (fy < -13 && steep && st.jArm && st.noJump <= 0) { jump = true; st.jArm = false; st.noDrop = 0.35; st.used = true; }
+        if (fy > -5) st.jArm = true;
+        if (fy > 14 && steep && st.dArm && st.noDrop <= 0) { drop = true; st.dArm = false; st.noJump = 0.35; st.used = true; }
+        if (fy < 5) st.dArm = true;
+        const lag = 1 - Math.exp(-dt / 0.2); st.lx += (st.x - st.lx) * lag; st.ly += (st.y - st.ly) * lag;
       }
       const k = this.keys;
       if (k) {
@@ -724,6 +753,15 @@
     }
 
     say(text, secs) { this.msg = { text, t: secs || 2.4, life: secs || 2.4 }; }
+    // the lesson a first visit has not had yet: walk, then take (the pillow lies on the way), then jump
+    lesson() { return S.fixed || this.state !== 'playing' ? null : !seen.walk ? 'walk' : !seen.take ? 'take' : !seen.jump ? 'jump' : null; }
+    // the words on screen: a passing line if there is one, else the lesson's
+    line() {
+      if (this.msg) return this.msg.text;
+      const l = this.lesson();
+      return l === 'walk' ? (DESK ? 'ARROW KEYS OR DRAG TO WALK' : 'DRAG LEFT OR RIGHT TO WALK') : l === 'take' ? 'STAND STILL ON IT TO TAKE IT' : l === 'jump' ? (DESK ? 'SPACE OR FLICK UP TO JUMP' : 'FLICK UP TO JUMP') : null;
+    }
+    desk() { return DESK; }
     best() { return best; }
 
     // turn what the rules report into sound, marks and a line of words (the picture reads the marks)
@@ -737,11 +775,11 @@
         else if (e.k === 'drop') seen.drop = true;
         else if (e.k === 'take') {
           S.sfx('take', 1 + e.n * 0.08); pop(`+${ITEMS[e.id].val}`, p.x, p.y - K.PH - sim.height() - 8, 'gold');
-          if (!seen.take) { seen.take = true; this.say('IT STACKS ON YOUR BACK. EASY DOES IT', 3); }
-          else if (e.n === 2 && !seen.stack) { seen.stack = true; this.say('THE TALLER THE STACK, THE MORE IT SWAYS', 3); }
-          else if (e.n === 3 && !seen.out) { seen.out = true; this.say('GO HOME BY THE HOLE TO KEEP WHAT YOU CARRY', 3.2); }
+          if (!seen.take) { seen.take = true; this.say('IT STACKS ON YOUR BACK', 2.6); }
+          else if (e.n === 2 && !seen.stack) { seen.stack = true; this.say('TALLER STACKS SWAY MORE', 3); }
+          else if (e.n === 3 && !seen.out) { seen.out = true; this.say('GO HOME TO KEEP YOUR LOOT', 3.2); }
         }
-        else if (e.k === 'slide') { if (this.clock - this.creakT > 0.35) { this.creakT = this.clock; S.sfx('creak', 0.9 + (this.clock * 7.31 % 1) * 0.2); } if (seen.slide < 2 && sim.st.items.length > 1) { seen.slide += 1; this.say('IT IS SLIDING! STEP UNDER IT, OR STAND STILL', 2.6); } }
+        else if (e.k === 'slide') { if (this.clock - this.creakT > 0.35) { this.creakT = this.clock; S.sfx('creak', 0.9 + (this.clock * 7.31 % 1) * 0.2); } if (seen.slide < 2 && sim.st.items.length > 1) { seen.slide += 1; this.say('SLIDING! STEP UNDER IT', 2.6); } }
         else if (e.k === 'fall') { if (e.why === 'lamp' && !seen.lamp) { seen.lamp = true; this.say('TOO TALL FOR THE LAMP', 2.4); } }
         else if (e.k === 'beam') { S.sfx('clink'); this.lampKick = (sim.p.vx >= 0 ? 1 : -1); }
         else if (e.k === 'bonk') { S.sfx('bonk'); this.say('YOU BUMPED HIS FACE!', 2.2); }
@@ -753,8 +791,8 @@
         else if (e.k === 'tell') S.sfx('bok');
         else if (e.k === 'flap') { S.sfx('flap'); this.flapT = this.clock; }
         else if (e.k === 'noise') { if (e.n >= 1) ring(e.x, e.y, e.n); }
-        else if (e.k === 'stir') { S.sfx('stir', e.level === 2 ? 0.85 : 1); if (!seen.stir) { seen.stir = true; this.say(e.level === 2 ? 'HE IS WAKING UP! LEAVE, OR BE QUIET' : 'HE STIRS. NOISE WAKES HIM', 2.8); } }
-        else if (e.k === 'wake') { S.sfx('wake'); this.shake = 0.6; this.say(sim.wokeBy === 'DAWN' ? 'DAWN! HE WAKES UP. RUN FOR THE HOLE!' : 'HE IS AWAKE! RUN FOR THE HOLE!', 3); }
+        else if (e.k === 'stir') { S.sfx('stir', e.level === 2 ? 0.85 : 1); if (!seen.stir) { seen.stir = true; this.say(e.level === 2 ? 'HE IS WAKING! BE QUIET' : 'HE STIRS. NOISE WAKES HIM', 2.8); } }
+        else if (e.k === 'wake') { S.sfx('wake'); this.shake = 0.6; this.say(sim.wokeBy === 'DAWN' ? 'DAWN! RUN FOR THE HOLE!' : 'AWAKE! RUN FOR THE HOLE!', 3); }
         else if (e.k === 'windup') S.sfx('windup');
         else if (e.k === 'slam') { S.sfx('slam'); this.shake = 0.45; this.bits.push({ kind: 'dust', x: e.x, y: e.y, t: 0, n: 9 }); }
         else if (e.k === 'exit') { S.sfx('out'); }
@@ -765,15 +803,14 @@
       // his breathing, heard
       const br = sim.breath();
       if (br.k !== this.lastBreath && this.armed) { if (br.k === 'in') S.sfx('inhale'); else if (br.k === 'out') S.sfx('exhale'); this.lastBreath = br.k; }
-      if (!seen.breath && br.k === 'out' && sim.windF > 0.25 && sim.st.items.length) { seen.breath = true; this.say('HIS BREATH BLOWS ACROSS THE TABLE', 2.6); }
-      // first-time lines about the controls
-      if (!seen.walk && Math.abs(p.vx) > 20) { seen.walk = true; if (this.msg && this.msg.life >= 99) this.say('FLICK UP TO JUMP', 99); }
-      if (seen.walk && !seen.jump && this.msg && this.msg.life >= 99 && this.msg.text !== 'FLICK UP TO JUMP') this.say('FLICK UP TO JUMP', 99);
-      if (seen.jump && this.msg && this.msg.text === 'FLICK UP TO JUMP') { if (seen.take) this.msg = null; else this.say('STAND STILL ON A THING TO TAKE IT', 3.2); }
-      if (!seen.take && !this.msg && p.takeT > 0.05) this.say('STAND STILL ON A THING TO TAKE IT', 2);
-      if (!seen.drop && p.on === 'shelfC' && !this.msg) this.say('FLICK DOWN TO DROP THROUGH A SHELF', 2.6);
+      if (!seen.breath && br.k === 'out' && sim.windF > 0.25 && sim.st.items.length) { seen.breath = true; this.say('HIS BREATH BLOWS THE STACK', 2.6); }
+      // the lessons of a first visit (line() says them): walking is learned by walking
+      if (!seen.walk && Math.abs(p.vx) > 20) seen.walk = true;
+      if (!seen.drop && seen.dropSaid < 2 && p.on === 'shelfC' && !this.msg && !this.lesson()) { seen.dropSaid += 1; this.say(DESK ? 'DOWN ARROW TO DROP' : 'FLICK DOWN TO DROP', 2.6); }      // twice at most: the clothesline is the other way on
+      // dawn is near: said once a night, with a cock far off, while there is still time to go home
+      if (!this.saidDawn && !sim.awake && !sim.over && sim.dawn() >= 55) { this.saidDawn = true; S.sfx('crow'); this.say('DAWN IS NEAR. HE WILL WAKE', 3.2); }
       if (this.shake > 0) this.shake -= dt;
-      if (this.msg && this.msg.life < 99 && (this.msg.t -= dt) <= 0) this.msg = null;
+      if (this.msg && (this.msg.t -= dt) <= 0) this.msg = null;
       this.rings = this.rings.filter((r) => (r.t += dt) < 0.8);
       this.pops = this.pops.filter((q) => (q.t += dt) < 1);
       this.landed = this.landed.filter((q) => (q.t += dt) < 0.25);
