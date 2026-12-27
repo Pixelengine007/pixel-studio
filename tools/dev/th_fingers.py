@@ -24,10 +24,11 @@ def expect(name, ok, detail=''):
 with serve_repo() as base, sync_playwright() as p:
     b = launch(p)
 
-    def fresh():
+    def fresh(intro=False):      # intro: with the opening of a first visit (the view on the giant's face until the first tap); the other checks skip it
+        INTRO = '' if intro else '?intro=0'
         page = b.new_page(viewport={'width': W, 'height': H}, has_touch=True, is_mobile=True)
         page.on('pageerror', lambda e: errors.append(f'page error: {e}'))
-        page.goto(f'{base}/games/{GAME}/index.html')
+        page.goto(f'{base}/games/{GAME}/index.html' + INTRO)
         page.wait_for_function('window.__studio && window.__studio.ready', timeout=20000); page.wait_for_timeout(400)
         page.evaluate("(() => { const s = window.__studio.game.scene.scenes[0]; window.__jumps = 0; window.__drops = 0; const hook = () => { const sc = window.__studio.game.scene.scenes[0]; if (sc.sim.__h) return; sc.sim.__h = 1; const o = sc.sim.ev.push; sc.sim.ev.push = function (e) { if (e.k === 'jump') window.__jumps++; if (e.k === 'drop') window.__drops++; return o.call(this, e); }; }; hook(); setInterval(hook, 50); })()")
         box = page.evaluate("(() => { const r = document.querySelector('canvas').getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; })()")
@@ -142,6 +143,22 @@ with serve_repo() as base, sync_playwright() as p:
     touch('touchEnd', []); page.wait_for_timeout(200)
     touch('touchStart', [(0, cx, cy)]); touch('touchMove', [(0, cx + 36 * k, cy)]); page.wait_for_timeout(500); s = st()
     expect('and the next touch walks again', s['vx'] > 30, str(s))
+    touch('touchEnd', []); page.close()
+
+    # the opening of a first visit (look 2, 27 Dec 2026): the view is on the giant's face; the first tap slides it to the thief; nothing is played before it is there
+    page, cdp, box = fresh(True); k, cx, cy, st, touch, grounded = tools(page, cdp, box)
+    pan = lambda: page.evaluate("(() => { const s = window.__studio.game.scene.scenes[0]; return { pan: +s.pan.toFixed(2), t: +s.sim.t.toFixed(2), x: +s.sim.p.x.toFixed(1), line: s.line(), armed: s.armed }; })()")
+    page.wait_for_timeout(600); a = pan(); expect('a first visit waits on his face: nothing runs, no line', a['pan'] == 0 and a['t'] == 0 and a['line'] is None, str(a))
+    touch('touchStart', [(0, cx, cy)]); page.wait_for_timeout(60); touch('touchEnd', []); page.wait_for_timeout(500); c = pan()
+    expect('a tap starts the slide to the thief, and nothing is played during it', 0 < c['pan'] < 1 and c['t'] == 0 and c['x'] == a['x'], str(c))
+    page.wait_for_timeout(1500); d = pan(); expect('the slide ends on the thief, with the first lesson', d['pan'] == 1 and d['t'] == 0 and 'WALK' in (d['line'] or ''), str(d))
+    touch('touchStart', [(0, cx, cy)]); touch('touchMove', [(0, cx + 36 * k, cy)]); page.wait_for_timeout(500); s = st(); expect('then the thumb walks him', s['vx'] > 30, str(s))
+    touch('touchEnd', []); page.close()
+    page, cdp, box = fresh(True); k, cx, cy, st, touch, grounded = tools(page, cdp, box)
+    pan = lambda: page.evaluate("(() => { const s = window.__studio.game.scene.scenes[0]; return { pan: +s.pan.toFixed(2), t: +s.sim.t.toFixed(2), x: +s.sim.p.x.toFixed(1), vx: Math.round(s.sim.p.vx) }; })()")
+    page.wait_for_timeout(400); touch('touchStart', [(0, cx, cy)]); page.wait_for_timeout(500); touch('touchMove', [(0, cx + 40 * k, cy)]); page.wait_for_timeout(1600); a = pan()
+    expect('a finger held and slid during the slide does not walk him when it ends (the thumb starts afresh where it is)', a['pan'] == 1 and a['vx'] == 0, str(a))
+    touch('touchMove', [(0, cx + 76 * k, cy)]); page.wait_for_timeout(500); c = pan(); expect('and sliding on from there walks him', c['vx'] > 30, str(c))
     touch('touchEnd', []); page.close()
     b.close()
 

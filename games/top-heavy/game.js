@@ -637,7 +637,8 @@
 
     create() {
       current = this; plays += 1;
-      this.H = S.view.height; this.OY = Math.floor(clamp(this.H - 640, 0, 120) * 0.5);      // on a tall phone the extra room goes to the ceiling and the floor
+      this.H = S.view.height; this.OY = 0;      // the picture is a close-up that follows the thief (pixel.js); a taller phone sees more of the room above and below him
+      this.pan = S.fixed || plays > 1 || /[?&]intro=0/.test(location.search) ? 1 : 0; this.panGo = false;      // a first visit opens on the giant's sleeping face; the first tap slides the view down to the thief (0: on his face, 1: on you)
       if (!window.__thHooked) { window.__thHooked = true; this.game.events.on('postrender', () => current && current.draw()); }
       this.sim = new Sim(S.rng(S.fixed ? S.seed * 31 + 7 : (Date.now() % 100000) + plays * 977));
       this.state = 'playing'; this.endT = 0; this.clock = 0; this.shake = 0; this.msg = null; this.rings = []; this.bits = []; this.pops = []; this.creakT = -9; this.lastBreath = ''; this.landed = [];
@@ -650,6 +651,7 @@
         this.input.on('pointerup', (ptr) => this.up(ptr)); this.input.on('pointerupoutside', (ptr) => this.up(ptr));
         this.keys = this.input.keyboard ? this.input.keyboard.addKeys('LEFT,RIGHT,A,D,UP,W,SPACE,DOWN,S,SHIFT') : null;
         if (this.input.keyboard) {
+          this.input.keyboard.on('keydown', () => { if (this.pan < 1) this.panGo = true; });
           ['UP', 'W', 'SPACE'].forEach((c) => this.input.keyboard.on('keydown-' + c, (ev) => { if (!ev.repeat) this.jumpQ = true; }));
           ['DOWN', 'S'].forEach((c) => this.input.keyboard.on('keydown-' + c, (ev) => { if (!ev.repeat) this.dropQ = true; }));
         }
@@ -672,7 +674,8 @@
     down(ptr) {
       const q = this.fx(ptr);
       if (this.state !== 'playing') { if (this.endT > 1.2) this.scene.restart(); return; }
-      if (ptr.y / RES < 30 && q.x > 300) { this.scene.restart(); return; }      // the RETRY corner (top strip, right)
+      if (this.pan < 1) this.panGo = true;      // the first tap of a first visit: the view slides to the thief; the finger may stay down and is the thumb once it has arrived
+      else if (ptr.y / RES < 30 && q.x > 300) { this.scene.restart(); return; }      // the RETRY corner (top strip, right)
       this.fingers[ptr.id] = q;
       const st = this.stick;
       if (!st) this.stick = this.newStick(ptr.id, q);
@@ -744,6 +747,12 @@
         if (!S.fixed && this.endT > 1.2 && this.keys && (this.keys.SPACE.isDown || this.keys.UP.isDown)) this.scene.restart();
         return;
       }
+      if (this.pan < 1) {      // the opening slide: nothing is played until the view is on the thief; a finger still down then starts afresh as the thumb
+        if (this.panGo) this.pan = Math.min(1, this.pan + dt / 1.5);
+        this.jumpQ = false; this.dropQ = false;
+        if (this.pan >= 1) { const id = Object.keys(this.fingers)[0]; this.stick = id !== undefined ? this.newStick(+id, this.fingers[id]) : null; }
+        this.tell(dt); return;
+      }
       const c = this.readControls(dt);
       if (c.move || c.jump) this.armed = true;
       sim.input(c.move, c.jump, c.drop);
@@ -757,6 +766,7 @@
     lesson() { return S.fixed || this.state !== 'playing' ? null : !seen.walk ? 'walk' : !seen.take ? 'take' : !seen.jump ? 'jump' : null; }
     // the words on screen: a passing line if there is one, else the lesson's
     line() {
+      if (this.pan < 1) return null;
       if (this.msg) return this.msg.text;
       const l = this.lesson();
       return l === 'walk' ? (DESK ? 'ARROW KEYS OR DRAG TO WALK' : 'DRAG LEFT OR RIGHT TO WALK') : l === 'take' ? 'STAND STILL ON IT TO TAKE IT' : l === 'jump' ? (DESK ? 'SPACE OR FLICK UP TO JUMP' : 'FLICK UP TO JUMP') : null;

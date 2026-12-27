@@ -27,7 +27,7 @@ with socketserver.TCPServer(('127.0.0.1', 0), functools.partial(Q, directory=d))
             touch = w < 600
             page = b.new_page(viewport={'width': w, 'height': h}, has_touch=touch, is_mobile=touch)
             page.on('pageerror', lambda e: errors.append(f'page error: {e}')); page.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
-            page.goto(f'http://127.0.0.1:{httpd.server_address[1]}/index.html')
+            page.goto(f'http://127.0.0.1:{httpd.server_address[1]}/index.html?intro=0')
             page.wait_for_function('window.__studio && window.__studio.ready', timeout=20000); page.wait_for_timeout(500)
             boot = page.evaluate("getComputedStyle(document.getElementById('boot')).display")
             box = page.evaluate("(() => { const r = document.querySelector('canvas').getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; })()")

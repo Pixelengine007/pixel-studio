@@ -26,7 +26,7 @@ with serve_repo() as base, sync_playwright() as p:
     page = b.new_page(viewport={'width': W, 'height': H}, has_touch=True, is_mobile=True)
     page.on('pageerror', lambda e: errors.append(f'page error: {e}'))
     page.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
-    page.goto(f'{base}/games/{GAME}/index.html')
+    page.goto(f'{base}/games/{GAME}/index.html?intro=0')
     page.wait_for_function('window.__studio && window.__studio.ready', timeout=20000); page.wait_for_timeout(500)
     sc = lambda: page.evaluate("""(() => { const s = window.__studio.game.scene.scenes[0], m = s.sim, q = m.p;
       return { st: s.state, x: +q.x.toFixed(1), y: +q.y.toFixed(1), vx: Math.round(q.vx), on: q.on, carry: m.st.items.map((i) => i.id).join(','), t: +m.t.toFixed(2), plays: s.sim === s.sim ? 0 : 0, jumps: s.jumps || 0, over: m.over }; })()""")
