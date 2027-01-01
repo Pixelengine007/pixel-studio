@@ -404,10 +404,31 @@
     for (let y = y0; y < y1; y++) { let si = y * SW + x0, di = (y + dy) * DW + x0 + dx;
       for (let x = x0; x < x1; x++, si++, di++) { const rr = src.R[si]; if (rr < 0) continue; const em = src.EM[si]; dst.R[di] = rr; dst.S[di] = src.S[si]; dst.EM[di] = em; dst.ID[di] = 0; if (em !== 2) { const l = L[di]; L[di] = l < minL ? minL : l > cap ? cap : l; } } }
   }
-  // the view: a window of the room and of its light, copied row by row
-  function winCopy(b) {
-    const R0 = b.R, S0 = b.S, E0 = b.EM, L0 = b.L, sR = BG.R, sS = BG.S, sE = BG.EM; b.box = {}; b.ID.fill(0);
-    for (let y = 0, o = 0, so = cam.y * BW + cam.x; y < VH; y++, o += W, so += BW) { R0.set(sR.subarray(so, so + W), o); S0.set(sS.subarray(so, so + W), o); E0.set(sE.subarray(so, so + W), o); L0.set(LT.subarray(so, so + W), o); }
+  // the view: a window of the room and of its light. A clean copy of it is kept from frame to frame: when the view moves a little, the
+  // copy is shifted in one go and only the rows and columns that came into view are fetched from the room; then the frame starts as
+  // that copy. (Fetching every row afresh made some 2,500 small objects a frame; on a slow phone that cost a quarter of the frame.)
+  let CL = null, clx = 0, cly = 0;
+  function winRows(y0, y1) { const sR = BG.R, sS = BG.S, sE = BG.EM; for (let y = y0, o = y0 * W, so = (cam.y + y0) * BW + cam.x; y < y1; y++, o += W, so += BW) { CL.R.set(sR.subarray(so, so + W), o); CL.S.set(sS.subarray(so, so + W), o); CL.E.set(sE.subarray(so, so + W), o); CL.L.set(LT.subarray(so, so + W), o); } }
+  function winCols(x0, x1, y0, y1) { const sR = BG.R, sS = BG.S, sE = BG.EM; for (let y = y0; y < y1; y++) { const o = y * W, so = (cam.y + y) * BW + cam.x; for (let x = x0; x < x1; x++) { CL.R[o + x] = sR[so + x]; CL.S[o + x] = sS[so + x]; CL.E[o + x] = sE[so + x]; CL.L[o + x] = LT[so + x]; } } }
+  function winClean() {
+    const n = W * VH;
+    if (!CL || CL.n !== n) { CL = { n, R: new Int16Array(n), S: new Uint8Array(n), E: new Uint8Array(n), L: new Float32Array(n) }; clx = cam.x; cly = cam.y; winRows(0, VH); return; }
+    const dx = cam.x - clx, dy = cam.y - cly; if (!dx && !dy) return; clx = cam.x; cly = cam.y;
+    if (Math.abs(dx) > 64 || Math.abs(dy) > 64) { winRows(0, VH); return; }
+    const off = dy * W + dx;      // the pixel that was at index i + off is now at i
+    if (off > 0) { CL.R.copyWithin(0, off, n); CL.S.copyWithin(0, off, n); CL.E.copyWithin(0, off, n); CL.L.copyWithin(0, off, n); }
+    else { CL.R.copyWithin(-off, 0, n + off); CL.S.copyWithin(-off, 0, n + off); CL.E.copyWithin(-off, 0, n + off); CL.L.copyWithin(-off, 0, n + off); }
+    const ya = dy < 0 ? -dy : 0, yb = dy > 0 ? VH - dy : VH;      // the rows that were already in view
+    if (dy > 0) winRows(yb, VH); else if (dy < 0) winRows(0, ya);
+    if (dx > 0) winCols(W - dx, W, ya, yb); else if (dx < 0) winCols(0, -dx, ya, yb);
+  }
+  function winCopy(b) { winClean(); b.R.set(CL.R); b.S.set(CL.S); b.EM.set(CL.E); b.L.set(CL.L); b.ID.fill(0); b.box = {}; }
+  // for tools/dev: move the view about at random and compare the kept copy with one fetched afresh; returns how many pixels differ
+  function winCheck(n) {
+    let bad = 0, sx = cam.x, sy = cam.y; const rnd = HD.hash;
+    for (let k = 0; k < n; k++) { const far = rnd(k, 5) > 0.9; cam.x = clamp(cam.x + Math.round((rnd(k, 1) - 0.5) * (far ? 300 : 14)), 0, BW - W); cam.y = clamp(cam.y + Math.round((rnd(k, 2) - 0.5) * (far ? 400 : 18)), 0, BH - VH); winClean();
+      for (let y = 0; y < VH; y++) { const o = y * W, so = (cam.y + y) * BW + cam.x; for (let x = 0; x < W; x++) if (CL.R[o + x] !== BG.R[so + x] || CL.S[o + x] !== BG.S[so + x] || CL.E[o + x] !== BG.EM[so + x] || CL.L[o + x] !== LT[so + x]) bad++; } }
+    cam.x = sx; cam.y = sy; winClean(); return bad;
   }
 
   // ======================================================================================================
@@ -487,7 +508,7 @@
     [[-33, -14, -25, -18], [-33, -10, -24, -10], [-33, -6, -25, -2]].forEach(([x0, y0, x1, y1]) => Q.line(cx + x0, cy + y0, cx + x1, cy + y1, 'skin', 2, 1));
     // the ear, with its fold
     Q.ell(cx + 14, cy + 4, 9, 14, 'skin', (wx, wy, nx, ny) => (nx * nx + ny * ny > 0.62 ? (nx < 0 ? 4 : 3) : ny < 0 ? 4 : 3));
-    Q.ell(cx + 16, cy + 6, 4, 8, 'skin', (wx, wy, nx, ny) => (nx < -0.3 ? 1 : 2));
+    Q.ell(cx + 15.5, cy + 5, 4.6, 8.5, 'skin', (wx, wy, nx, ny) => { const d = nx * nx + ny * ny; return d > 0.62 ? (nx < 0.2 ? 2 : -9) : d < 0.2 ? 2 : -9; });      // the fold: a curved line and a small hollow
     // hair at the back and a sideburn
     Q.ell(cx + 32, cy - 10, 26, 30, 'wood', (wx, wy, nx, ny) => (wx < (cx + 22) * Z || ny > 0.6 ? -9 : nx * nx + ny * ny > 0.75 ? 3 : (wx + wy) % 9 < 2 ? 5 : 4));
     Q.ell(cx + 4, cy - 2, 3.5, 10, 'wood', (wx, wy, nx, ny) => (ny > 0.5 ? -9 : 3));
@@ -554,11 +575,24 @@
     const sim = sc.sim, p = sim.p, VU = VH / Z, rp = R.rope;
     if (fx.cxw === null) { fx.cxw = p.x; fx.gy = p.y; }
     if (p.x > fx.cxw + 9) fx.cxw = p.x - 9; else if (p.x < fx.cxw - 9) fx.cxw = p.x + 9;
-    if (Math.abs(p.vx) > 60) fx.lead += (Math.sign(p.vx) * 26 - fx.lead) * Math.min(1, dt / 0.9);
-    const tx = clamp(Math.round(fx.cxw * Z) + Math.round((fx.lead + clamp((fx.cxw - 100) / 120, 0, 1) * 34) * Z) - W / 2, 0, BW - W);      // on the table the view leans towards his face
+    // it leads the way he walks, also at the slow walk of a tall tower, once he has kept one way for a third of a second (a step
+    // back to catch a leaning tower does not swing the view); on the table it leans towards his face, less so when he heads home
+    const dir = Math.abs(p.vx) > 20 ? Math.sign(p.vx) : 0; if (dir && dir === fx.dir) fx.dirT += dt; else { fx.dir = dir; fx.dirT = 0; }
+    if (dir && fx.dirT > 0.33 && (p.x - fx.cxw) * dir > 8.99) fx.lead += (dir * 26 - fx.lead) * Math.min(1, dt / 0.9);      // only while he pushes the view along: then he and the view move as one, and he does not stutter on the screen
+    const lean = clamp((fx.cxw - 100) / 120, 0, 1) * 34 * (0.65 + 0.35 * fx.lead / 26);
+    const tx = clamp(Math.round(fx.cxw * Z) + Math.round((fx.lead + lean) * Z) - W / 2, 0, BW - W);
     if (p.on) fx.gy = p.on === 'rope' ? rp.y0 + (rp.y1 - rp.y0) * clamp((p.x - rp.x0) / (rp.x1 - rp.x0), 0, 1) : p.y; else if (p.y > fx.gy) fx.gy = p.y;
     const ty = clamp(Math.min(fx.gy - VU * 0.66, p.y - K.PH - sim.height() - 34) * Z, 0, BH - VH);      // he stands two thirds of the way down: the shelf above and a tall tower are in view
-    if (fx.cy === null) fx.cy = ty; else { fx.cy += (ty - fx.cy) * (1 - Math.exp(-dt / 0.2)); if (Math.abs(ty - fx.cy) < 0.6) fx.cy = ty; }
+    if (fx.cy === null) { fx.cy = ty; fx.vy = 0; }
+    else if (dt > 0) {
+      // a damped spring: it starts gently and comes to rest without creeping (the first version lurched off and then crawled for 0.7 s)
+      const w = 10; fx.vy += (w * w * (ty - fx.cy) - 2 * w * fx.vy) * dt; let ny = fx.cy + fx.vy * dt;
+      if (Math.abs(ty - ny) < 0.5 && Math.abs(fx.vy) < 8) ny = ty;
+      // he never leaves the picture: his feet stay above its lower edge (a long fall), the top of his tower under the strip (a jump)
+      const lo = p.y * Z - (VH - 64), hi = (p.y - K.PH - sim.height()) * Z - 30;
+      if (ny > hi) ny = hi; if (ny < lo) ny = lo;
+      ny = clamp(ny, 0, BH - VH); fx.vy = (ny - fx.cy) / dt; fx.cy = ny;
+    }
     let x = tx, y = Math.round(fx.cy);
     const u = sc.pan === undefined ? 1 : sc.pan;
     if (u < 1) { const s = u * u * (3 - 2 * u), ix = 158 * Z, iy = clamp(Math.round((R.head.cy - VU * 0.37) * Z), 0, BH - VH); x = Math.round(ix + (x - ix) * s); y = Math.round(iy + (y - iy) * s); }
@@ -595,7 +629,7 @@
   // ======================================================================================================
   // the frame
   // ======================================================================================================
-  function newFx(sim) { return { sim, scatter: null, t: -1, landT: -9, lampRattle: 0, moth: 0, cxw: null, lead: 0, gy: 0, cy: null, takeT: -9, nItems: 0, inset: 0 }; }
+  function newFx(sim) { return { sim, scatter: null, t: -1, landT: -9, lampRattle: 0, moth: 0, cxw: null, lead: 0, dir: 0, dirT: 0, gy: 0, cy: null, vy: 0, takeT: -9, nItems: 0, inset: 0 }; }
 
   const PROF = /[?&]prof=1/.test(location.search) ? (window.THProf = {}) : null;
   function frame(sc, ctx) {
@@ -609,8 +643,8 @@
     camera(sc, fx, dt);
     const b = NB, P = pen(b, cam.x, cam.y), SX = P.X, SY = P.Y, dawnU = Math.min(1, sim.t / K.NIGHT), meter = sim.meter(), br = sim.breath(), F = R.floor;
     const seen = (x0, y0, x1, y1) => x1 * Z > cam.x && x0 * Z < cam.x + W && y1 * Z > cam.y && y0 * Z < cam.y + VH;      // is any of this piece of the room (units) in view?
-    winCopy(b);      // the room and its light (the lamp, the lantern, the candle: worked out once)
-    if (hash(Math.floor(t * 7), 3) > 0.86) { const L = b.L; for (let i = 0; i < L.length; i++) L[i] *= 0.9; }      // now and then the bulb flickers
+    winCopy(b);      // the room and its light (the lamp, the lantern, the candles: worked out once)
+    const dimBulb = hash(Math.floor(t * 7), 3) > 0.86;      // now and then the bulb flickers (the bulb itself: dimming the whole room's light for it cost a pass over every pixel)
     mark('copy'); farFill(b, t, dawnU); mark('far');
 
     // ---- the clock: three o'clock at the start, six at dawn; its pendulum behind the glass
@@ -638,11 +672,11 @@
       P.rect(L.cx - 4 + rat, L.y0 - 6, 8, 6, 'gold', (wx) => (wx < (L.cx + rat - 1) * Z ? 5 : wx > (L.cx + rat + 2) * Z ? 2 : 4));
       P.poly([[L.x0 + 11 + rat, L.y0], [L.x1 - 11 + rat, L.y0], [L.x1 + rat, L.y1], [L.x0 + rat, L.y1]], 'enamel', (wx, wy) => { const u = (wx / Z - L.cx - rat) / 22; return wy > (L.y1 - 1.5) * Z ? 1 : u < -0.45 ? 5 : u < -0.1 ? 4 : u > 0.5 ? 2 : 3; });
       P.rect(L.x0 + rat, L.y1 - 1, L.x1 - L.x0, 1, 'enamel', 5);
-      P.ell(L.cx + rat, L.y1 + 1.5, 6, 3.2, 'fire', (wx, wy, nx, ny) => (nx * nx + ny * ny < 0.4 ? 5 : 4), 0, 1);      // the bulb: it hangs no lower than the rules' lamp does, give or take a hair
+      P.ell(L.cx + rat, L.y1 + 1.5, 6, 3.2, 'fire', (wx, wy, nx, ny) => (nx * nx + ny * ny < 0.4 ? (dimBulb ? 4 : 5) : (dimBulb ? 3 : 4)), 0, 1);      // the bulb: it hangs no lower than the rules' lamp does, give or take a hair
       for (let i = 0; i < 22; i++) { const u = (t * (0.05 + hash(i, 9) * 0.06) + hash(i, 8)) % 1; P.rect(L.cx - 34 + hash(i, 7) * 68 + Math.sin(t * 0.7 + i) * 6 + (u - 0.5) * (u * 40), L.y1 + 8 + u * 110, i % 3 ? 0.5 : 1, i % 3 ? 0.5 : 1, 'cream', 3, 0, 1); }
       const ma = fx.moth, mx = L.cx + Math.cos(ma) * 16 + Math.sin(ma * 2.3) * 5, my = L.y1 + 4 + Math.sin(ma * 1.7) * 7, wing = Math.floor(t * 20) & 1; P.rect(mx, my, 1.5, 1, 'cream', 4, 0, 1); P.rect(mx - 1, my - 1 + wing * 0.5, 1, 1, 'cream', 3, 0, 1); P.rect(mx + 1.5, my - 1 + wing * 0.5, 1, 1, 'cream', 3, 0, 1); }
     // ---- home: its name over the hole (gold once you carry something), an arrow to it on the floor; the candle in the den
-    if (seen(0, F - 60, 60, F + 2)) { const has = sim.st.items.length > 0 && !over; HD.btext(b, 'HOME', Math.max(26, SX(15)), SY(F - 46), has ? 'gold' : 'cream', has ? 5 : 3, 'c', 2);
+    if (seen(0, F - 60, 60, F + 2)) { const has = (sim.st.items.length > 0 || sim.awake) && !over; HD.btext(b, 'HOME', Math.max(26, SX(15)), SY(F - 46), has ? 'gold' : 'cream', has ? 5 : 3, 'c', 2);
       if (has && p.on === 'floor' && p.x < 90 && Math.sin(t * 6) > -0.3) { const ax = 36 + Math.sin(t * 6) * 2; P.poly([[ax, F - 19], [ax + 7, F - 25], [ax + 7, F - 13]], 'gold', 5, 0, 1); P.rect(ax + 7, F - 21, 6, 4, 'gold', 5, 0, 1); } }
     [[SCN, 8, 0.5], [SIL, 7, 0.2], [DEN, 9, 0]].forEach(([c, hz, ph]) => { if (!seen(c.x - 4, c.y - 8, c.x + 4, c.y + 4)) return; const q = Math.floor(t * hz + ph) & 1; P.rect(c.x - 1 + q * 0.5, c.y - 4.5 - q * 0.5, 2, 4.5 + q * 0.5, 'fire', 3, 0, 1); P.rect(c.x - 0.5 + q * 0.5, c.y - 3, 1, 3, 'fire', 5, 0, 1); });      // three candle flames, each flickering at its own pace
 
@@ -776,6 +810,9 @@
 
     // ---- his eye, in a frame, while his face is out of view
     if (fx.inset > 0.02) eyePanel(b, fx, sim, t, meter);
+    // ---- he is awake and the hole is out of view: which way home is, at the screen's edge
+    if (sim.awake && !over && !seen(0, F - 60, 60, F + 2) && Math.sin(t * 8) > -0.4) { const hy = clamp(SY(F - 46), 62, VH - 34);
+      b.rect(0, hy - 5, 72, 24, 'ink', 1, 0, 1); b.rect(0, hy - 5, 72, 1, 'gold', 3, 0, 1); b.rect(0, hy + 18, 72, 1, 'gold', 3, 0, 1); b.poly([[4, hy + 7], [13, hy], [13, hy + 14]], 'gold', 5, 0, 1); HD.btext(b, 'HOME', 44, hy, 'gold', 5, 'c', 2); }
     // ---- awake: a red pulse round the edge of the screen
     if (sim.awake && !over) { const k = Math.sin(t * 9) > 0 ? 5 : 4, w2 = Math.sin(t * 9) > 0 ? 3 : 2; b.rect(0, 28, w2, VH - 28, 'red', k, 0, 1); b.rect(W - w2, 28, w2, VH - 28, 'red', k, 0, 1); b.rect(0, VH - w2, W, w2, 'red', k, 0, 1); }
     // ---- the top strip: what is on your back, how near he is to waking, best, retry
@@ -819,6 +856,7 @@
       if (shx) { ctx.fillStyle = '#141c2a'; ctx.fillRect(0, 0, W * RS, VH * RS); }
       ctx.drawImage(OC, shx * RS, 0, W * RS, VH * RS);
     }
+    mark('blit');
   }
 
   function endCard(sc, sim, t, e, best) {
@@ -843,5 +881,5 @@
     if (e > 1.2 && Math.sin(t * 5) > -0.4) HD.btext(b, sc.desk() ? 'SPACE OR CLICK TO RETRY' : 'TAP TO TRY AGAIN', 180, py + ph - 26, 'cream', 5, 'c', 2);
   }
 
-  window.THPixel = { frame };
+  window.THPixel = { frame, cam, winCheck };      // cam: the view's corner in world pixels, for tools/dev/th_cam.py
 })();

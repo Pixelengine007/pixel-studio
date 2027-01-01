@@ -192,3 +192,8 @@
 - With chapter one open beside the chat (the toy in another tab) he wrote **"improve the art"**. The first time on Top Heavy that he names the picture and not "review and improve". No word on what in the art, and still no verdict by play on the toy or on chapter one. The next morning, while the round was under way: **"Go on"**.
 - Read as on Floor Thirteen ("It has to look better"): a look round under the stop rule, judged by research on what many people like and not by his taste (his own words of 8 Dec). Done as look 2 on a fresh page (decision log, 27 Dec 10:45); look 1 keeps its page so he can compare by play.
 - He never answered the three times the thief's size was put to him as his call; this round takes it on a page of its own instead of asking a fourth time. If he prefers the whole room in view, that is a taste to record then.
+
+## 2027-01-01 18:34 — Top Heavy: "review and imrpove" with the old page open; by card: the new close-up
+- Five days after look 2 he wrote **"review and imrpove"**. Beside the chat he had the *old* page open (the whole room in view), not the close-up. No word on either look, no verdict by play.
+- Because a pass on the wrong page would have been wasted, he was asked by card which one. He chose **"The new close-up (Recommended)"**. That is his first choice between the two looks, and it has to be read with care: the card carried my recommendation, and he may simply have followed it. What he had open says he had been looking at the old one.
+- Done as review pass 1 on look 2 (decision log, 1 Jan 19:20): how the view moves, and what a frame costs.
